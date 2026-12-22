@@ -5,6 +5,7 @@ import { remixEnemy, remixRewards } from '../data/remix/remixBattle.js';
 import type { EnemyData } from '../types/index.js';
 import { BattleScene, type BattleSceneDeps, type BattleSceneConfig } from '../scenes/BattleScene.js';
 import { GameOverScene } from '../scenes/GameOverScene.js';
+import { RemixBattleScene } from '../scenes/battle/remix/RemixBattleScene.js';
 import type { EnemyAiPatterns } from '../scenes/battle/BattleSceneTypes.js';
 import type { StatusEffect } from '../battle/StatusEffects.js';
 import { captureBattleSnapshot, type BossBattleConfig } from './BattleRetry.js';
@@ -56,6 +57,16 @@ class RoundCountingBattleScene extends BattleScene {
     const before = this.battleState;
     super.update(dt);
     if (before !== 'execution' && this.battleState === 'execution') this.rounds++;
+  }
+}
+
+/** The Remix scene, or null (and the classic scene opens) when the ATB rules file is broken: a battle always opens. */
+function openRemixScene(...args: ConstructorParameters<typeof RemixBattleScene>): RemixBattleScene | null {
+  try {
+    return new RemixBattleScene(...args);
+  } catch (err) {
+    console.error('Remix battle: the ATB battle could not be built; this battle runs on the classic scene', err);
+    return null;
   }
 }
 
@@ -128,14 +139,18 @@ export class BattleTrigger {
       ...(forms.length > 0 ? { forms } : {}),
       ...(enemyHp ? { enemyHp } : {}),
     };
-    const counting = onEnd ? new RoundCountingBattleScene(deps, sceneConfig) : null;
-    const battleScene = counting ?? new BattleScene(deps, sceneConfig);
+    // Remix: the ATB battle (docs/REMIX_ATB_CORE_PLAN.md 3); a fight with a form chain keeps the classic scene until B6
+    const atb = forms.length === 0 ? RemixWorld.atb : null;
+    const remix = atb ? openRemixScene(deps, { ...sceneConfig, atb }) : null;
+    const counting = !remix && onEnd ? new RoundCountingBattleScene(deps, sceneConfig) : null;
+    const battleScene = remix ?? counting ?? new BattleScene(deps, sceneConfig);
     // Drop old scene references before creating new ones to prevent leaks
     this.game.scenes.unregister('battle');
     this.game.scenes.unregister('gameover');
     this.game.scenes.register('battle', battleScene);
     this.game.scenes.register('gameover', new GameOverScene(this.game));
-    const stop = counting && onEnd ? this.endWith(counting, onEnd) : () => {};
+    // a caller-ended battle reports its rounds; an ATB battle has none and reports its actions
+    const stop = onEnd ? this.endWith(() => remix?.actions ?? counting?.rounds ?? 0, onEnd) : () => {};
     try {
       await this.game.scenes.push('battle');
     } catch (e) {
@@ -160,13 +175,13 @@ export class BattleTrigger {
   }
 
   /** Listen for this battle's end once and hand it to `onEnd`; returns the unsubscribe. */
-  private endWith(scene: RoundCountingBattleScene, onEnd: (data: BattleOutcomeData) => void): () => void {
+  private endWith(rounds: () => number, onEnd: (data: BattleOutcomeData) => void): () => void {
     const events = this.game.events;
     const handler = (data: BattleEndData): void => {
       events.off('battleEnd', handler);
       this.currentBossConfig = null;
       this.game.battleRetry = null;
-      onEnd({ ...data, rounds: scene.rounds });
+      onEnd({ ...data, rounds: rounds() });
     };
     events.on('battleEnd', handler);
     return () => events.off('battleEnd', handler);

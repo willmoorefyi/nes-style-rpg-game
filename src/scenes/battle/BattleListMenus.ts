@@ -3,7 +3,7 @@ import type { Character } from '../../entities/Character.js';
 import type { EventBus } from '../../core/EventBus.js';
 import type { InputManager } from '../../core/InputManager.js';
 import type { SpellData } from '../../types/index.js';
-import type { BattleStateMachine } from '../../battle/BattleStateMachine.js';
+import type { EnemyInstance } from '../../battle/types.js';
 import type { BattleCommand } from '../../battle/BattleCommands.js';
 import { createItemCommand } from '../../battle/BattleCommands.js';
 import type { BattleSceneConfig } from './BattleSceneTypes.js';
@@ -44,9 +44,17 @@ export function canOpenItems(inventory: Inventory | undefined, reserved: (id: st
   return !!inventory && inventory.getAll().some(e => e.quantity - reserved(e.itemId) > 0 && battleUsable(e.itemId));
 }
 
+/** What the lists read of the battle: whose menu is open, who can be aimed at, and the item units already spoken for
+ *  (the classic machine, or the Remix scene's adapter over its own). */
+export interface ListMenuBattle {
+  readonly currentCommandActorId: string | null;
+  readonly livingEnemies: readonly EnemyInstance[];
+  reservedItems(itemId: string): number;
+}
+
 /** What the list menus need from the battle scene. */
 export interface ListMenuHost {
-  readonly battle: BattleStateMachine;
+  readonly battle: ListMenuBattle;
   readonly config: BattleSceneConfig;
   readonly spells: SpellData[];
   readonly events: EventBus;

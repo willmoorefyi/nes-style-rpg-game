@@ -7018,10 +7018,23 @@
     - { class: berserker, name: BSK, level: 20, equipment: [masamune], spells: [] }
     - { class: dragoon, name: DRG, level: 20, equipment: [], spells: [] }
     - { class: rifleman, name: RIF, level: 20, equipment: [mythril_musket, fine_powder], spells: [] }
-    - { class: white_wizard, name: WHW, level: 20, equipment: [], spells: [cure] }
+    - { class: white_wizard, name: WHW, level: 20, equipment: [], spells: [{ id: cure, level: 1 }] }
   items: { potion: 3 }
   gold: 100
   enemies: [ogre, ogre, hill_gigas]
+- id: remix_atb_boss
+  name: ATB - Remix, Garland on the ATB battle (spells, items, his phase line)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: warrior, name: WAR, level: 6, equipment: [rapier, chain_mail], spells: [] }
+    - { class: thief, name: THF, level: 6, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: hunter, name: HNT, level: 6, equipment: [short_bow, leather_armor], spells: [] }
+    - { class: white_mage, name: WHM, level: 6, equipment: [staff, robe], spells: [{ id: cure, level: 1 }] }
+    - { class: black_mage, name: BLM, level: 6, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [garland]
 - id: remix_five_field
   name: RE1 - Remix, a party of five on the field (Cornelia weapon shop)
   mode: field

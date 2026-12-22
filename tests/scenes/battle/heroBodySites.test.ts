@@ -26,6 +26,7 @@ const ALLOW: Record<string, [number, string]> = {
   'src/scenes/battle/fx/texturePixels.ts': [1, 'the headOf definition'],
   'src/scenes/battle/glintPoint.ts': [1, 'enemy only (the heavy attack glint)'],
   'src/scenes/battle/partySprites.ts': [1, 'places the whole sprite (by the body box, 7.1)'],
+  'src/scenes/battle/remix/remixStage.ts': [2, 'moves the whole sprite (the Remix presenter: the advance and the return home)'],
   'src/scenes/battle/slashEffect.ts': [4, 'a box given by the caller (actionNumbers passes heroRect)'],
 };
 

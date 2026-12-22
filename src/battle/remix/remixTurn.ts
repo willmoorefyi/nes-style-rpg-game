@@ -33,6 +33,8 @@ export interface StagedAction {
   damageEvents: DamageEvent[];
   /** A Fight whose every hit missed. */
   missed: boolean;
+  /** The boss phase lines this action brought on (also the last of `messages`): the view shows each with time stopped. */
+  phase: BattleMessage[];
 }
 
 /** The lines and numbers of the action being resolved; the machine's deps write into it. */
@@ -74,9 +76,10 @@ export function playTurn(h: TurnHost, entry: QueueEntry): StagedAction {
     }
     if (!h.decided()) endTurn(subject, start, say);
   }
-  for (const e of h.enemies) if (e.currentHp > 0) checkBossPhases(e, h.bossPatterns, (line) => h.log.messages.push(line));
+  const phase: BattleMessage[] = [];
+  for (const e of h.enemies) if (e.currentHp > 0) checkBossPhases(e, h.bossPatterns, (line) => { h.log.messages.push(line); phase.push(line); });
   return { actorId: entry.id, isEnemy: entry.isEnemy, kind: played.kind, seconds: stageSeconds(h.rules, played.kind, played.hits),
-    command, messages: [...h.log.messages], damageEvents: [...h.log.damageEvents], missed: h.log.missed };
+    command, messages: [...h.log.messages], damageEvents: [...h.log.damageEvents], missed: h.log.missed, phase };
 }
 
 /** A hero's stored command, moved to a living target if its own fell while it waited. */

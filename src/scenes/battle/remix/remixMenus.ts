@@ -1,0 +1,178 @@
+/**
+ * The Remix battle's menus (docs/REMIX_ATB_CORE_PLAN.md 1.2, 1.3, 3): the command menu of the first ready hero, opened
+ * while actions play; the classic spell and item lists and the target cursor. A list or a cursor stops battle time
+ * (`stopsTime`); the root menu does not. `select` hands the menu to the next ready hero; cancel at the root sends the
+ * hero to the end of the ready list. The menu closes by itself when its hero is no longer ready (fell, asleep).
+ */
+import { BitmapText } from 'pixi.js';
+import type { BattleCommand } from '../../../battle/BattleCommands.js';
+import type { RemixBattleMachine } from '../../../battle/remix/RemixBattleMachine.js';
+import type { EventBus } from '../../../core/EventBus.js';
+import type { InputManager } from '../../../core/InputManager.js';
+import type { SpellData } from '../../../types/index.js';
+import { Menu } from '../../../ui/Menu.js';
+import { NES_FONT } from '../../../ui/NESFont.js';
+import type { Window } from '../../../ui/Window.js';
+import type { ActiveHeroMarker } from '../ActiveHeroMarker.js';
+import type { BattleDisplayManager } from '../BattleDisplayManager.js';
+import type { BattleFieldTargeting } from '../BattleFieldTargeting.js';
+import { BattleListMenus, canOpenItems, canOpenSpells } from '../BattleListMenus.js';
+import { PANEL_FONT, type BattleSceneConfig } from '../BattleSceneTypes.js';
+import { NOTICE_FRAMES, holdFrames } from '../battleTiming.js';
+
+export type MenuState = 'closed' | 'command' | 'target' | 'spell_ui' | 'item_ui' | 'notice';
+/** Frames after the menu opens during which confirm is ignored (a press meant for the hero before). */
+export const MENU_CONFIRM_GUARD = 10;
+const TITLE_PITCH = 40;
+
+export interface MenuHost {
+  machine: RemixBattleMachine;
+  config: BattleSceneConfig;
+  spells: SpellData[];
+  events: EventBus;
+  input: InputManager;
+  commandWindow: Window;
+  listWindow: Window;
+  display: BattleDisplayManager;
+  targeting: BattleFieldTargeting;
+  activeHero: ActiveHeroMarker;
+  /** A one-off line ("Silenced."), or null to take it down. */
+  notice(text: string | null): void;
+}
+
+export class RemixMenus {
+  private phase: MenuState = 'closed';
+  private hero: string | null = null;
+  private guard = 0;
+  private noticeTimer = 0;
+  private readonly menu: Menu;
+  private readonly title: BitmapText;
+  private readonly lists: BattleListMenus;
+
+  constructor(private readonly host: MenuHost) {
+    const { commandWindow: w, machine, config } = host;
+    this.title = new BitmapText({ text: '', style: { fontFamily: NES_FONT, fontSize: PANEL_FONT, fill: 0xffff88 } });
+    this.title.position.set(w.contentX, w.contentY);
+    this.menu = new Menu({
+      items: [{ label: 'Fight', value: 'fight' }, { label: 'Magic', value: 'magic' }, { label: 'Item', value: 'item' },
+        { label: 'Run', value: 'run', enabled: config.canRun ?? true }],
+      x: w.contentX, y: w.contentY + TITLE_PITCH, eventBus: host.events,
+      onSelect: (item) => this.choose(item.value), onCancel: () => this.defer(),
+    });
+    w.addChild(this.title, this.menu);
+    this.title.visible = this.menu.visible = false;
+    const menus = this;
+    this.lists = new BattleListMenus({
+      battle: {
+        get currentCommandActorId() { return menus.hero; },
+        get livingEnemies() { return machine.livingEnemies; },
+        reservedItems: (id) => (config.inventory?.getQuantity(id) ?? 0) - machine.freeItems(id),
+      },
+      config, spells: host.spells, events: host.events, listWindow: host.listWindow,
+      showNotice: (text) => this.showNotice(text),
+      enterFieldTargeting: (isParty, revive, onConfirm, onCancel, initialId) => this.aim(isParty, revive, onConfirm, onCancel, initialId),
+      submit: (command) => this.submit(command),
+      setState: (state) => { this.phase = state; },
+      openList: (list) => { host.display.enemyList.visible = false; host.listWindow.addChild(list); this.menu.visible = false; },
+      closeList: (list) => { host.listWindow.removeChild(list); host.display.enemyList.visible = true; this.menu.visible = this.hero !== null; },
+    });
+  }
+
+  get state(): MenuState { return this.phase; }
+  /** The battle id of the hero whose menu is open, or null. */
+  get heroId(): string | null { return this.hero; }
+  /** A list or a target cursor is open: battle time waits. */
+  get stopsTime(): boolean { return this.phase === 'target' || this.phase === 'spell_ui' || this.phase === 'item_ui'; }
+  get commandMenu(): Menu { return this.menu; }
+  get listedItemIds(): readonly string[] { return this.lists.listedItemIds; }
+
+  update(dt: number): void {
+    const { machine, input } = this.host;
+    if (this.hero && (!machine.ready.includes(this.hero) || machine.livingEnemies.length === 0)) this.close();
+    if (this.phase === 'closed') {
+      if (machine.ready.length === 0 || machine.livingEnemies.length === 0) return;
+      this.open(machine.ready[0]);
+    }
+    switch (this.phase) {
+      case 'command':
+        if (input.isJustPressed('select')) { this.defer(); break; }
+        this.guard -= dt;
+        if (this.guard <= 0 || !input.isJustPressed('confirm')) this.menu.update(input);
+        break;
+      case 'target': this.host.targeting.updateFieldTargeting(); this.host.targeting.updateTargetVisuals(); break;
+      case 'spell_ui': this.lists.updateSpells(input); break;
+      case 'item_ui': this.lists.updateItems(input); break;
+      case 'notice':
+        this.noticeTimer -= dt;
+        if (this.noticeTimer <= 0 || input.isJustPressed('confirm')) { this.host.notice(null); this.phase = 'command'; this.guard = MENU_CONFIRM_GUARD; }
+        break;
+    }
+  }
+
+  /** Take every menu down (the hero is no longer ready, or the battle is decided). */
+  close(): void {
+    this.lists.closeAll();
+    this.host.targeting.clearTargetArrow();
+    if (this.phase === 'notice') this.host.notice(null);
+    this.title.visible = this.menu.visible = false;
+    this.host.activeHero.hide();
+    this.host.display.partyPanel.setActive(-1);
+    this.host.display.updatePartySprites();
+    this.phase = 'closed';
+    this.hero = null;
+  }
+
+  private open(heroId: string): void {
+    const { machine, config, display } = this.host;
+    const index = Number(heroId.split('_')[1]);
+    const actor = machine.allParty[index];
+    this.hero = heroId;
+    const sprite = display.partySprites[index];
+    if (sprite) this.host.activeHero.show(sprite);
+    display.partyPanel.setActive(index);
+    this.title.text = actor.name;
+    this.title.visible = this.menu.visible = true;
+    this.menu.setItemEnabled(1, canOpenSpells(actor));
+    this.menu.setItemEnabled(2, canOpenItems(config.inventory, (id) => (config.inventory?.getQuantity(id) ?? 0) - machine.freeItems(id), actor));
+    this.menu.setIndex(0);
+    this.guard = MENU_CONFIRM_GUARD;
+    this.phase = 'command';
+  }
+
+  private choose(value: string): void {
+    const id = this.hero;
+    const actor = id ? this.host.machine.allParty[Number(id.split('_')[1])] : undefined;
+    if (!id || !actor) return;
+    if (value === 'fight') {
+      this.menu.visible = false;
+      this.aim(false, false, (targetId) => this.submit({ type: 'fight', actorId: id, targetId }), () => { this.menu.visible = true; this.phase = 'command'; });
+    } else if (value === 'magic') this.lists.showSpells(actor);
+    else if (value === 'item') this.lists.showItems(actor);
+    else if (value === 'run') this.submit({ type: 'run', actorId: id });
+  }
+
+  /** The target cursor (the active hero's arrow hides while it is up, as in Classic). */
+  private aim(isParty: boolean, revive: boolean, onConfirm: (targetId: string) => void, onCancel: () => void, initialId?: string): void {
+    const done = (f: () => void): void => { this.host.activeHero.setArrowVisible(true); f(); };
+    this.host.activeHero.setArrowVisible(false);
+    if (this.host.targeting.enterFieldTargeting(isParty, revive, (id) => done(() => onConfirm(id)), () => done(onCancel), initialId)) this.phase = 'target';
+  }
+
+  private submit(command: BattleCommand): void {
+    const ok = this.host.machine.submit(command);
+    this.close();
+    if (!ok) console.warn('Remix battle: a command was refused', command.type, command.actorId);
+  }
+
+  /** Cancel at the root, or `select`: this hero goes to the end of the ready list; the next one's menu opens. */
+  private defer(): void {
+    if (this.hero) this.host.machine.defer(this.hero);
+    this.close();
+  }
+
+  private showNotice(text: string): void {
+    this.host.notice(text);
+    this.noticeTimer = holdFrames(NOTICE_FRAMES);
+    this.phase = 'notice';
+  }
+}

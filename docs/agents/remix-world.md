@@ -66,10 +66,21 @@ Plan, review fixes, decisions and measurements: `docs/REMIX_ENGINE_PLAN.md` (sec
 
 ## The ATB battle, step B1a: the headless machine (2026-12-21)
 
-Plan and results: `docs/REMIX_ATB_CORE_PLAN.md` (section 11). Not yet played by a scene (step B1b).
+Plan and results: `docs/REMIX_ATB_CORE_PLAN.md` (section 11).
 
 - `src/battle/remix/`: `RemixBattleMachine` (`begin`, `update(dt)`, `ready`, `submit`, `defer`, `freeItems`, `listOpen`, `paused`), `AtbClock`, the turn boundary (`remixTurn.ts`), the action resolver with FAST / SLOW as Haste / Slow (`remixActions.ts`), the openings on gauges, `atbPredict`. It calls the classic formulas, statuses, spells, AI and rewards; `BattleStateMachine.ts` gains nothing.
 - Numbers: `assets/data/remix/atb.yaml` (`busy`, the clamps, `ref` by stage, Haste and Slow, the stage frames). `ref` is party R's mean agility by stage and is pinned by `tests/battle/remix/atbRules.test.ts`: when a class's agility growth or the kits change, copy the test's measured values into the file.
 - `remix/enemies.yaml` is generated (`python3 -I assets-src/tools/remix_enemy_types.py`): stage, `boss`, the stages' median agility. A boss's speed is its `tempo` (default 1), a hand field the tool does not write yet: add it to the tool when the first boss needs one.
 - Balance: `tests/helpers/remixAtb.ts` (`runAtbBattle`, a per-action `sensible` policy), `tests/balance/remixAtb.test.ts` (guardrails; `ATB_REPORT=1` prints the measurements), the fights of `tests/helpers/remixFights.ts`.
 - `runBattle`'s `enemyAi: true` gives enemies their spells in the turn-based harness (off for the Classic balance tests, which were measured without it).
+
+## The ATB battle, step B1b: the scene (2026-12-22)
+
+Plan and results: `docs/REMIX_ATB_CORE_PLAN.md` (sections 3 and 12).
+
+- In Remix a battle without a form chain opens `RemixBattleScene` (`src/scenes/battle/remix/`); the Chaos fight and Classic keep `BattleScene`. The choice is `BattleTrigger`'s (`RemixWorld.atb` set and no `forms`); `tests/systems/battleTriggerRemix.test.ts` holds it.
+- Modules: `RemixBattleScene` (the frame loop, intro, holds, the end), `remixMenus` (the ready hero's menu; lists and targeting reused from the classic scene), `remixStage` (plays one `StagedAction` with the classic choreography functions inside its stage frames), `remixGauges`, `remixLog` (three lines, or a banner), `remixBackground`. `src/battle/remix/remixInfo.ts` turns a staged action into the display's `NextActionInfo` / `ActionResult`.
+- Battle time stops only in a list or at a target cursor, in the intro, for a boss's phase line, for a hero's fall, at the end and in Pause (`start`). `select`, or cancel at the menu's root, sends the hero to the end of the ready list.
+- A new battle display piece that reads the machine must read `BattleView` (or a narrow host type like `ListMenuBattle`), never `BattleStateMachine`, so both scenes can use it.
+- **Scenarios.** `remix_five_battle` (a random fight), `remix_atb_boss` (Garland: spells, items, the phase line). A scenario's spells are `{ id, level }` entries; a bare id gives no spell.
+- Scene tests: `tests/scenes/battle/remix/RemixBattleScene.test.ts` (the real machine and data through `createMockBattleSceneDeps`).

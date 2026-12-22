@@ -194,3 +194,24 @@ Built as section 2, headless; no scene uses it yet (B1b), so a Remix battle in t
 - **Deviations.** (1) A boss's pace is `tempo x ref(stage)^0.45`, the reference party's mean agility compressed, not the mean of its heroes' paces (one table instead of two; 2 to 3 % apart). (2) A fallen hero's waiting action is dropped when the hero falls, not at its turn boundary (the same result; the held item is free at once). (3) `readAtbRules` is called by whoever builds the machine, not by `RemixWorld.install` (`data/` does not import `battle/`). (4) Haste on a slowed combatant takes the Slow off, and the other way round.
 - **Found.** The classic balance harness (`runBattle`) never gave enemies their data `ai`, so every boss in it only fights. The turn-based Remix reference of B0 was recorded that way; it is re-recorded with `enemyAi: true` (Astos 99.7 / 92.7 -> 75.7 / 45.3 %, Lich 86.3 / 57 -> 56.7 / 22.3 %, the Ashen Queen 96.7 / 83 -> 99.7 / 93.3 %). The Classic balance tests are left as they are (their pins were measured without it).
 - **For B2.** The caster bosses are harder on ATB than turn-based with the same formulas: Astos 52.5 / 31 % (S / R), Lich 20 / 7 %, the Ashen Queen 82 / 63.5 %, the Vampire 89.5 / 96.5 %; the four others 100 %. A boss paced at the reference party's mean acts about 1.1 times per hero action, and party S is slower than party R. The levers are the boss `tempo` in `remix/enemies.yaml` (none set yet) and B2's formulas and HP.
+
+## 12. B1b result (2026-12-22)
+
+Built as section 3: in Remix every battle without a form chain opens `RemixBattleScene` (`BattleTrigger`); the Chaos fight and every Classic battle stay on the classic scene (`tests/systems/battleTriggerRemix.test.ts`). If the Remix scene cannot be built the trigger logs the error and runs that battle on the classic scene.
+
+**Where it differs from section 3**
+
+- `BattleListMenus` is reused after all: its host now asks for a three-field `ListMenuBattle` (the command actor, the living enemies, the reserved items) instead of the classic machine, so the spell and item lists are one piece of code for both scenes. The Remix reservation is the bag minus the machine's `freeItems`.
+- The gauge is a 6 px bar under each hero's HP bar in the same panel row (the row has no room at the right once the HP numbers are wide). Colours: blue filling, yellow ready, white with an order waiting or acting, dark when out.
+- No `remixEnd.ts`: the end sequence (victory banner with the rewards, defeat, the run-away view) is 30 lines of the scene. Level-up lines are not shown in battle (the user's ruling: after the battle only).
+- A caller-ended battle (the debug runner, a scripted fight) is told the number of actions where the classic scene reports rounds.
+- A hero's fall stops battle time for 30 frames. A boss's phase line shows as the banner once its action's result is on screen, with battle time stopped for the classic message time; interlude lines of a form chain do not arise (form chains are classic until B6).
+- The command menu ignores `confirm` for its first 10 frames (`MENU_CONFIRM_GUARD`), so the press that sent one hero's order does not pick Fight for the next.
+
+**Checks**
+
+- `tests/scenes/battle/remix/RemixBattleScene.test.ts` (14): the menu opens for the first ready hero while an action plays; a second order waits and plays next; time stops in a list and at the cursor only; `select` and cancel defer; Pause; each action presented inside its stage time; a lost turn's word; Run; the phase line; victory with XP and gold; the gauge layout for five rows.
+- Browser (headless, `?mute=1`, 2026-12-22; shots under `$TF_WIP_DIR/review/remix-atb/`): `remix_five_battle` (an order given during another hero's action, cycle, Pause with the clock frozen, a failed and a successful Run) and the new `remix_atb_boss` (Garland: the spell list and target, a potion, SLEP and his lost turn, the phase line at 10 s, victory at 41 s with "32 XP each, 312 Gold"); `chaos_forms` opens the classic scene. No console warnings.
+- A defect found by the browser run and fixed: the two Remix battle scenarios listed spells as bare ids, which the scenario format reads as no spells (Magic was grey).
+
+**Left for later steps:** Active mode and the timeline (next), the enemy's type and weakness in view (B3), rows (B4), the Chaos fight on ATB (B6).
