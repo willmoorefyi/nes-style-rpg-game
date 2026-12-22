@@ -274,3 +274,29 @@ Every other ATB pin (`remixAtb`, `remixHeroes`, `remixChaos`) held inside its to
 4. The machine's stagger book moved to `remixStagger.ts` (the machine: 320 lines); the wider queue module of section 9 waits for A4's ability state, when the machine next grows.
 5. Browser (headless, `?mute=1`; shots under `$TF_WIP_DIR/review/remix-atb/b6/a1_*.png`): `remix_defend_battle` to victory, Defend from the right key, Row from the left, the `DEF` tag, a `STG` line; no console warning. The first hint text ran into the window's border and was shortened.
 
+
+## 14. A2 result (2026-12-22)
+
+**Built.** A Remix copy of a mage class (white, black, red and their promotions; a class that is a `copyOf` one of them too) carries `mp` (`rules.mp` of `access.yaml`): pool = base + 5 per level above 1 + INT / 4, base 10 (red 6); a spell of level 1 to 8 costs 2 / 4 / 7 / 10 / 14 / 19 / 25 / 32. `Character`'s charge methods answer from the pool (`src/entities/magicPool.ts`), so the battle, the field Magic screen and the shops needed no second path. Every other Remix class with spells in Classic (knight, ninja and their copies) gets `spellLevels` 0 / 0 and no charges: the magic shop offers it nothing and its Magic row is closed. The Ether restores 30 % of a pool (rounded up), says "No effect." on a hero with no pool or a full one and is then not spent; it is sold from Elfheim on (150 G). A tent restores half a pool, a cabin, a house and the inn all of it; a level-up adds the pool's growth to the points. A cast the pool cannot pay for loses the turn with "NAME has too little MP!"; a spell from a worn item costs nothing. The command title shows the points ("BLM 12MP"), the spell list each level's cost ("Lv3 7MP"), the Status screen "Spells:  MP 20/67" and the party panel "MP 41/96". A debug member takes `mp:`; scenario `remix_mp_battle`.
+
+**Measured** (`tests/balance`, 26 files, 195 tests green).
+
+| Value | Measured | Band |
+|-------|----------|------|
+| H9, the black mage's strongest damage spell from a full pool, stages 2 / 5 / 8 | ICE 10, LIT3 6, NUKE 6 casts | 6 to 12 |
+| H10, the white mage's strongest single heal, stages 2 / 5 / 8 | CURE 21, CUR3 8, CUR3 15 casts | 5 to 10; stages 2 and 8 pinned off the band |
+| A random fight of four, party R, stages 2 / 5 / 8 | 15 / 17 / 18 s, 2.77 / 2.53 / 2.53 hero actions a kill (was 15 / 23 / 26 s, 2.8 / 3.4 / 3.91) | 2 to 4 actions a kill |
+| Thief per warrior action, stages 2 / 5 / 8 | 1.63 / 1.99 / 1.78 | band top raised from 1.8 to 2.05 |
+| Reference bosses, party S / R win % | Garland 100 / 100, pirates 100 / 100, Astos 62 / 79, Vampire 86 / 93.5, Lich 45 / 62, Ashen Queen 57 / 89.5, Tusk King 81 / 100, Nocturne 72 / 97.5 | re-baselined |
+| Chaos, typical / aggressive | 91.25 % / 73.75 %, 60 party turns, 96 s | typical 85 to 98; aggressive under it, as at B6 |
+
+**Decisions log**
+
+1. **`perLevel` is 5, not the 3 of section 4.** At 3 the black mage had 3 to 4 casts of its strongest spell at stages 5 and 8 (pools 86 and 154); 5 gives 6 at both, inside H9.
+2. **Fights of stages 5 and 8 are shorter (17 to 18 s, from 23 to 26 s) and the enemy numbers were left alone.** The cause is the harness, not new power: its knight used to spend turns on RUSE and weak CUREs, which a player would not; with no spells every knight turn is a swing. Actions a kill (2.5) sit inside the 2 to 4 band and the three stages now last about the same. The same change moved the thief-per-warrior ratio (the knight's every action now has the heavy sword's recovery), so that band's top is 2.05. Open to the user: raise `enemyHp` of stages 5 to 8 if these fights play too short.
+3. **Chaos's own factors are 1.55 / 0.75 / 0.6** (HP / attack / spell; 1.4 / 0.7 / 0.6 at B6). With pools the level-40 party's mages cast NUKE and CUR4 far more often than charges allowed, and the B6 factors gave 96.25 % in 54 turns. 1.55 / 0.8 / 0.7 was tried and was too hard (83 % / 57.75 %).
+4. **H10 off the band at stages 2 and 8.** CURE costs 2 at stage 2 (21 casts; the heal is small and the fights short). At stage 8 the kit's strongest single heal is still CUR3 (15 casts); CUR4 is not in the harness kit.
+5. **A copy of a mage class casts with MP until its own abilities exist** (the 25 later lines); every other class casts nothing. The harness's `sensible` policy still casts level-1 spells only; the Chaos policies cast the strongest.
+6. **The Magic row is greyed, not removed, for a class with no spells** (section 4 said absent): the command rows keep fixed places, and step A4 puts the class's ability in a row of its own.
+7. **The Status screen lists only the levels a mage has spells in** (a pool can pay for any level, so "has charges at this level" no longer selects the rows).
+8. Browser (headless, `?mute=1`; shots under `$TF_WIP_DIR/review/remix-atb/a2/`): `remix_mp_battle`: FIR2 took 7 of 12 MP, an Ether gave 39 of 127 back, the knight's Magic row closed, to victory; no console warning. The field Magic and Status screens were checked by unit test, not in the browser.

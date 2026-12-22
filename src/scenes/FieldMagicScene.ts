@@ -1,3 +1,4 @@
+import { castLabel } from '../entities/magicPool.js';
 import { Container, BitmapText } from 'pixi.js';
 import type { Scene, SpellData } from '../types/index.js';
 import type { Game } from '../core/Game.js';
@@ -125,7 +126,7 @@ export class FieldMagicScene implements Scene {
     if (this.spellMenu) this.spellWindow.removeChild(this.spellMenu);
     const items: MenuItem[] = this.spells.map(({ spell, level }) => {
       const charges = caster.getSpellCharges(level);
-      return { label: `L${level} ${spell.name} (${charges})`, value: spell.id, enabled: charges > 0 };
+      return { label: caster.classData.mp ? `L${level} ${spell.name} ${castLabel(caster, level)}` : `L${level} ${spell.name} (${charges})`, value: spell.id, enabled: charges > 0 };
     });
     this.spellMenu = new Menu({
       items,
@@ -198,7 +199,7 @@ export class FieldMagicScene implements Scene {
     const caster = this.game.party.get(this.selectedCasterIdx);
     if (!caster || !this.selected) return;
     const { spell, level } = this.selected;
-    if (!caster.hasCharges(level)) { this.showMessage('No charges left.'); return; }
+    if (!caster.hasCharges(level)) { this.showMessage(caster.classData.mp ? 'Not enough MP.' : 'No charges left.'); return; }
     const result = castFieldSpell(spell, caster, targets, Math.random, RemixWorld.fieldHeal);
     if (result.used && !caster.useCharge(level)) console.error(`FieldMagicScene: ${caster.name} had no charge for ${spell.id}`);
     this.showMessage(result.messages.join('\n'));
@@ -217,7 +218,7 @@ export class FieldMagicScene implements Scene {
   private castTravel({ spell, level }: FieldSpell): void {
     const caster = this.game.party.get(this.selectedCasterIdx);
     if (!caster) return;
-    if (!caster.hasCharges(level)) { this.showMessage('No charges left.'); return; }
+    if (!caster.hasCharges(level)) { this.showMessage(caster.classData.mp ? 'Not enough MP.' : 'No charges left.'); return; }
     this.travelling = true;
     travelTarget(spell.effect as FieldTravelEffect, this.game.currentMapId, fieldMapLoader(this.game.data))
       .then((target) => {

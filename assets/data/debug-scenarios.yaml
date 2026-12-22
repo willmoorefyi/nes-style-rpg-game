@@ -7076,6 +7076,19 @@
   items: { potion: 5 }
   gold: 100
   enemies: [gargoyle, gargoyle, gargoyle]
+- id: remix_mp_battle
+  name: A2 - Remix, MP (a black mage with 12 MP left and two Ethers; a knight whose Magic row is closed; the white mage at full MP)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: knight, name: KNT, level: 20, equipment: [mythril_sword, mythril_mail], spells: [] }
+    - { class: hunter, name: HNT, level: 20, equipment: [long_bow, leather_armor], spells: [] }
+    - { class: thief, name: THF, level: 20, equipment: [large_dagger, leather_armor], spells: [] }
+    - { class: white_mage, name: WHM, level: 20, equipment: [iron_staff, robe], spells: [{ id: cure, level: 1 }, { id: cure2, level: 3 }, { id: heal, level: 3 }] }
+    - { class: black_mage, name: BLM, level: 20, equipment: [large_dagger, robe], spells: [{ id: fire, level: 1 }, { id: fir2, level: 3 }, { id: ice2, level: 4 }], mp: 12 }
+  items: { potion: 5, ether: 2 }
+  gold: 100
+  enemies: [ogre, ogre_mage, ogre]
 - id: remix_heroes_battle
   name: B5 - Remix, the heroes' side (an ogre mage's ICE2 and two ogres on plate, leather and robes; a healer with CURE2 and HEAL; potions heal 30 %)
   mode: battle

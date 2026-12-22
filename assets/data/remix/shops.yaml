@@ -51,7 +51,7 @@
 - id: elfheim_item
   type: item
   name: Elfheim Items
-  inventory: [potion, antidote, soft, cabin, house]
+  inventory: [potion, antidote, soft, cabin, house, ether]
 
 # Melmond: gear stage G4
 - id: melmond_weapon
@@ -67,7 +67,7 @@
 - id: melmond_item
   type: item
   name: Melmond Items
-  inventory: [potion, antidote, tent]
+  inventory: [potion, antidote, tent, ether]
   greeting: ["The carts are through again. Potions and tents for the road."]
 
 # Crescent Lake: gear stage G5
@@ -84,7 +84,7 @@
 - id: crescent_item
   type: item
   name: Crescent Items
-  inventory: [potion, antidote, cabin, house]
+  inventory: [potion, antidote, cabin, house, ether]
 
 # Onrac: gear stages G6, G7
 - id: onrac_weapon
@@ -102,7 +102,7 @@
 - id: onrac_item
   type: item
   name: Onrac Items
-  inventory: [potion, antidote, soft, cabin, house]
+  inventory: [potion, antidote, soft, cabin, house, ether]
 
 # Gaia: gear stages G6, G7
 - id: gaia_weapon
@@ -118,7 +118,7 @@
 - id: gaia_item
   type: item
   name: Gaia Items
-  inventory: [potion, antidote, cabin, house]
+  inventory: [potion, antidote, cabin, house, ether]
 
 # The dwarf hall's keeper: a forge. It opens with the ship (quest S2), so it holds G1 to G3 pieces only (pass RP2)
 - id: dwarf_item

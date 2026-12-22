@@ -32,9 +32,9 @@ function runs(policy: ChaosPolicy): ChaosAtbRun[] {
 
 /** [policy, win % measured, median party turns of a win, median seconds of a win]. */
 const MEASURED: Array<[ChaosPolicy, number, number, number]> = [
-  ['typical', 90.25, 60, 98],
+  ['typical', 91.25, 60, 96],
   // under the plan's [85, 98] band: the policy heals at 30 % only and carries no items (logged, plan section 14)
-  ['aggressive', 77.75, 57, 94],
+  ['aggressive', 73.75, 60, 96],
 ];
 
 describe('the Chaos fight on ATB (step B6)', () => {

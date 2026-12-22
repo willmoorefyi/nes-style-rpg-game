@@ -66,17 +66,20 @@ function field(partyStage: Stage, enemyStage = partyStage): Field {
 }
 
 /** Measured: [stage, cap, hero per enemy action, median seconds]. Re-baselined at step B2: the thief's knife now recovers in
- *  0.85 of a fill, so the thief-per-warrior ratio is the agility cap (1.35 to 1.65 at B1c) times about 1 / 0.85; band 1.5 to 1.8. */
-const ON_LEVEL: Array<[Stage, number, number, number]> = [[2, 1.62, 1.12, 15.9], [5, 1.69, 0.81, 23.9], [8, 1.56, 0.96, 25.8]];
+ *  0.85 of a fill, so the thief-per-warrior ratio is the agility cap (1.35 to 1.65 at B1c) times about 1 / 0.85; band 1.5 to 1.8.
+ *  Re-baselined at step A2 (MP): the knight of stages 5 to 8 casts nothing in Remix, so every one of its turns is a swing with
+ *  the heavy sword's recovery (before, RUSE and CURE turns shortened its mean); the band's top is 2.05 and the fights are
+ *  shorter, since no turn goes to a knight's spell (abilities plan section 14). */
+const ON_LEVEL: Array<[Stage, number, number, number]> = [[2, 1.63, 1.2, 15.9], [5, 1.99, 0.84, 18], [8, 1.78, 1.03, 17.6]];
 
 describe('ATB on-level fights, party R against four random enemies of its stage (guardrails)', () => {
   for (const [stage, cap, ratio, seconds] of ON_LEVEL) {
-    it(`G${stage}: thief per warrior action ${cap} (the cap with the knife's recovery, 1.5 to 1.8), hero per enemy action ${ratio}, ${seconds} s`, () => {
+    it(`G${stage}: thief per warrior action ${cap} (the cap with the knife's recovery, 1.5 to 2.05), hero per enemy action ${ratio}, ${seconds} s`, () => {
       const f = field(stage);
       if (REPORT) console.log(`on-level G${stage}`, JSON.stringify(f));
       expect(Math.abs(f.cap - cap), `cap ${f.cap}`).toBeLessThanOrEqual(0.05);
       expect(f.cap).toBeGreaterThanOrEqual(1.5);
-      expect(f.cap).toBeLessThanOrEqual(1.8);
+      expect(f.cap).toBeLessThanOrEqual(2.05);
       expect(Math.abs(f.ratio - ratio), `ratio ${f.ratio}`).toBeLessThanOrEqual(0.1);
       expect(Math.abs(f.seconds - seconds), `seconds ${f.seconds}`).toBeLessThanOrEqual(4);
       expect(f.wait, 'mean wait in the queue').toBeLessThanOrEqual(2.5);
@@ -97,9 +100,10 @@ describe('ATB on-level fights, party R against four random enemies of its stage 
  *  the boss tables, Lich at tempo 0.55; party S sits at the low edge of each band and party R, with three ranged heroes in the rear, above it; then the rear takes 0.7 of
  *  a strike, the user's ruling of 2026-12-22, and stage 5 and 8 bosses were eased to 2.5 and 6.2); the turn-based number beside each is a reference, not a target. */
 const ATB_FIGHTS: Array<{ win: [number, number]; seconds: [number, number] }> = [
-  { win: [98, 100], seconds: [30, 28] }, { win: [100, 100], seconds: [23, 19] }, { win: [61.5, 78], seconds: [32, 25] },
-  { win: [86, 93.5], seconds: [16, 14] }, { win: [44.5, 62], seconds: [40, 36] }, { win: [55, 84], seconds: [28, 24] },
-  { win: [75.5, 95], seconds: [38, 39] }, { win: [64.5, 92.5], seconds: [41, 43] },
+  // re-baselined at abilities step A2 (MP): no hero turn goes to a knight's spell and the mages cast from a pool
+  { win: [100, 100], seconds: [28, 26] }, { win: [100, 100], seconds: [23, 19] }, { win: [62, 79], seconds: [32, 25] },
+  { win: [86, 93.5], seconds: [16, 14] }, { win: [45, 62], seconds: [41, 36] }, { win: [57, 89.5], seconds: [25, 20] },
+  { win: [81, 100], seconds: [33, 29] }, { win: [72, 97.5], seconds: [36, 32] },
 ];
 
 describe('the reference fights on ATB, beside the turn-based reference (guardrails)', () => {

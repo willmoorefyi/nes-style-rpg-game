@@ -164,3 +164,11 @@ Plan, results and the decisions log: `docs/REMIX_ABILITIES_PLAN.md` (section 13)
 - Stagger: `Staggers` (`remixStagger.ts`). Numbers: `rules.battle.stagger.seconds` / `bossSeconds`. After a change: `ATB_REPORT=1 npx vitest run tests/balance/remixRows.test.ts`, then re-baseline `MEASURED`.
 - Tests: `tests/battle/remix/remixDefend.test.ts`, the stagger tests in `remixRows.test.ts`, `tests/balance/remixAbilities.test.ts`. Scenario: `remix_defend_battle`.
 
+
+## The abilities pass, step A2: MP (2026-12-22)
+
+- **The pool** (`docs/REMIX_ABILITIES_PLAN.md` 4, 14): `rules.mp` of `assets/data/remix/access.yaml` (`perLevel`, `intDiv`, `costs` by spell level, `base` by class id, `ether`). `remixClasses` (`src/data/remix/remixAccess.ts`) gives a mage class (or a `copyOf` one) `mp: MagicPoolRule`; every other class with spells gets `spellLevels` 0 / 0 and no charges. No Classic record has `mp`.
+- **One path**: `Character.getSpellCharges / hasCharges / useCharge / getMaxCharges / restoreAllCharges` answer from the pool when `classData.mp` is set (`src/entities/magicPool.ts`: `poolMax`, `poolCost`, `poolCasts`, `castLabel`, `poolLine`); `setSpellCharges` does nothing there, so a rest or an item calls `restorePool(share)`. New code that shows charges uses `castLabel` / `poolLine`, never `getSpellCharges` for a label.
+- **Items**: the Remix Ether copy carries `mpShare` (`ItemEffects.restorePoints`: "No effect." and not spent on a hero with no pool or a full one); tent 0.5, cabin / house 1. Sold from Elfheim on (`remix/shops.yaml`).
+- **Tests**: `tests/entities/magicPool.test.ts`, `tests/battle/remix/remixMp.test.ts` (Classic unchanged is an invariant there), H9 / H10 in `tests/balance/remixHeroes.test.ts`. Scenario `remix_mp_battle` (a debug member takes `mp:`).
+- The Chaos own factors (`OWN` in `assets-src/tools/remix_enemy_types.py`) were refitted for pools: 1.55 / 0.75 / 0.6.

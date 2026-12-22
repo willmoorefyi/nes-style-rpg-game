@@ -10,6 +10,8 @@ export interface CharacterSaveData {
   currentHp: number;
   equipment: Partial<Record<EquipmentSlot, string | null>>;   // a save from before pass EQ has no `hands`
   spellCharges: number[];
+  /** Remix: a mage's Magic Points (absent in Classic, and for a class with no pool). */
+  mp?: number;
   learnedSpells: Array<{ spellId: string; level: number }>;
   statusEffects?: Array<{ effect: string; duration: number }>;
   /** Remix (step B4): the row the player chose (absent: the class's default). */

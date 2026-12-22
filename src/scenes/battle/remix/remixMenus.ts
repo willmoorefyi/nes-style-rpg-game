@@ -159,7 +159,7 @@ export class RemixMenus {
     const sprite = display.partySprites[index];
     if (sprite) this.host.activeHero.show(sprite);
     display.partyPanel.setActive(index);
-    this.title.text = actor.name;
+    this.title.text = actor.classData.mp ? `${actor.name} ${actor.mp}${actor.classData.mp.name ?? 'MP'}` : actor.name;
     this.title.visible = this.menu.visible = this.hint.visible = true;
     this.menu.setItemEnabled(1, canOpenSpells(actor));
     this.menu.setItemEnabled(2, canOpenItems(config.inventory, (id) => (config.inventory?.getQuantity(id) ?? 0) - machine.freeItems(id), actor));

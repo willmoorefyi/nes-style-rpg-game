@@ -127,3 +127,30 @@ describe('enemy spells on heroes, and heals (guardrails)', () => {
     });
   }
 });
+
+/** Abilities step A2 (docs/REMIX_ABILITIES_PLAN.md 4, 14), arithmetic on party S: casts of the strongest spell a full
+ *  pool pays for. [H9 the black mage's strongest damage spell (6 to 12), H10 the white mage's strongest single heal (5 to 10)]. */
+const CASTS: Record<number, [number, number]> = { 2: [10, 21], 5: [6, 8], 8: [6, 15] };
+/** Stages whose H10 sits off the band, pinned as measured (logged in the plan's section 14). */
+const H10_OFF: number[] = [2, 8];   // CURE costs 2 at stage 2 (21 casts); at stage 8 the kit's strongest single heal is still CUR3 (15)
+
+describe('a full pool in casts (step A2 guardrails)', () => {
+  const casts = (c: Character, pick: (id: string) => boolean): [string, number] => {
+    const best = SPELLS.filter((x) => pick(x.id) && c.getLearnedSpells().some((l) => l.spellId === x.id)).sort((a, b) => b.level - a.level)[0];
+    return best ? [best.id, c.getSpellCharges(best.level)] : ['-', 0];
+  };
+  for (const stage of STAGES) {
+    it(`stage ${stage}: the black mage casts its strongest damage spell ${CASTS[stage]?.[0]} times (6 to 12), the white mage its strongest single heal ${CASTS[stage]?.[1]} times (5 to 10)`, () => {
+      const party = remixParty('S', stage);
+      const [nuke, n] = casts(party[4], (id) => SPELLS.find((x) => x.id === id)!.effect === 'damage');
+      const [heal, h] = casts(party[3], (id) => { const x = SPELLS.find((y) => y.id === id)!; return x.effect === 'heal' && x.targeting === 'single_ally'; });
+      if (REPORT) console.log(`G${stage} H9 ${nuke} ${n} of ${party[4].maxMp} MP, H10 ${heal} ${h} of ${party[3].maxMp} MP`);
+      const pin = CASTS[stage];
+      if (!pin) return;
+      expect([n, h]).toEqual(pin);
+      expect(n).toBeGreaterThanOrEqual(6);
+      expect(n).toBeLessThanOrEqual(12);
+      if (!H10_OFF.includes(stage)) { expect(h).toBeGreaterThanOrEqual(5); expect(h).toBeLessThanOrEqual(10); }
+    });
+  }
+});

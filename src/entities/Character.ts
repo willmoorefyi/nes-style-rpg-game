@@ -4,6 +4,7 @@ import { ItemRegistry } from '../data/ItemRegistry.js';
 import { StatusTracker, type StatusEffect } from '../battle/StatusEffects.js';
 import { equipClassOf, slotOf } from './EquipmentRules.js';
 import { maxChargesFor, SPELL_LEVELS } from './SpellCharges.js';
+import { poolCasts, poolCost, poolMax } from './magicPool.js';
 import { levelForXp, MAX_LEVEL, xpToReach } from './ExperienceTable.js';
 import { gearBonus, partyAttack } from '../battle/CombatStats.js';
 
@@ -25,6 +26,8 @@ export class Character {
   private _currentHp: number;
   private equipment: Map<EquipmentSlot, ItemData | null> = new Map();
   private spellCharges: number[] = [0, 0, 0, 0, 0, 0, 0, 0];
+  /** Remix: the points of a class with a pool (`classData.mp`); the charge methods below answer from it. */
+  private _mp = 0;
   private learnedSpells: Map<string, number> = new Map();
   readonly statusTracker: StatusTracker = new StatusTracker();
 
@@ -53,6 +56,17 @@ export class Character {
   upgrade(newClassData: CharacterClassData): void {
     this._classData = newClassData;
     this._currentHp = this.maxHp;
+  }
+
+  /** The pool's size and points (0 for a class with none). */
+  get maxMp(): number { return this._classData.mp ? poolMax(this._classData.mp, this._level, this.baseStats.intelligence) : 0; }
+  get mp(): number { return Math.min(this._mp, this.maxMp); }
+  set mp(v: number) { this._mp = Math.max(0, Math.min(v, this.maxMp)); }
+  /** Add `share` of the pool (a tent, an Ether); false for a class with none. */
+  restorePool(share: number): boolean {
+    if (!this._classData.mp) return false;
+    this.mp = this.mp + Math.max(1, Math.ceil(share * this.maxMp));
+    return true;
   }
 
   get level(): number { return this._level; }
@@ -122,7 +136,7 @@ export class Character {
     this._xp += amount;
     let leveledUp = false;
     const maxBefore = this.maxChargeList();
-    const hpBefore = this.maxHp;
+    const hpBefore = this.maxHp, mpBefore = this.maxMp;
     while (this._level < MAX_LEVEL && this._xp >= this.xpForNextLevel()) {
       this._level++;
       leveledUp = true;
@@ -130,6 +144,7 @@ export class Character {
     if (leveledUp) {
       // FF1: a level-up adds the max-HP gain, it doesn't heal fully (a KO'd member stays down)
       if (this._currentHp > 0) this.currentHp = this._currentHp + this.maxHp - hpBefore;
+      this.mp = this.mp + this.maxMp - mpBefore;
       // current charges rise by however much the max rose
       const maxAfter = this.maxChargeList();
       for (let i = 0; i < SPELL_LEVELS; i++) {
@@ -144,11 +159,14 @@ export class Character {
     return xpToReach(this._level + 1);
   }
 
+  /** Casts left at `level`: FF1's charges, or what the pool pays for. */
   getSpellCharges(level: number): number {
-    return this.spellCharges[level - 1] ?? 0;
+    const pool = this._classData.mp;
+    return pool ? poolCasts(pool, level, this.mp) : this.spellCharges[level - 1] ?? 0;
   }
 
   setSpellCharges(level: number, charges: number): void {
+    if (this._classData.mp) return;   // a pool has no charges to set (`restorePool`)
     if (level >= 1 && level <= 8) this.spellCharges[level - 1] = charges;
   }
 
@@ -180,17 +198,23 @@ export class Character {
 
   useCharge(level: number): boolean {
     if (!this.hasCharges(level)) return false;
+    const pool = this._classData.mp;
+    if (pool) { this.mp = this.mp - (poolCost(pool, level) ?? 0); return true; }
     this.spellCharges[level - 1]--;
     return true;
   }
 
   restoreAllCharges(): void {
+    this._mp = this.maxMp;
     for (let i = 0; i < SPELL_LEVELS; i++) {
       this.spellCharges[i] = this.getMaxCharges(i + 1);
     }
   }
 
+  /** With a pool: 1 when the full pool pays for a spell of `level`, else 0. */
   getMaxCharges(level: number): number {
+    const pool = this._classData.mp;
+    if (pool) return poolCasts(pool, level, this.maxMp) > 0 ? 1 : 0;
     return maxChargesFor(this._classData, this._level, level);
   }
 
@@ -239,6 +263,7 @@ export class Character {
       learnedSpells: this.getLearnedSpells(),
       statusEffects: this.statusTracker.toJSON(),
       ...(this.row ? { row: this.row } : {}),
+      ...(this._classData.mp ? { mp: this.mp } : {}),
     };
   }
 
@@ -272,6 +297,8 @@ export class Character {
     for (let i = 0; i < Math.min(data.spellCharges.length, SPELL_LEVELS); i++) {
       char.spellCharges[i] = Math.max(0, Math.min(data.spellCharges[i], char.getMaxCharges(i + 1)));
     }
+
+    if (classData.mp) char._mp = data.mp ?? char.maxMp;
 
     // Restore status effects
     if (data.statusEffects) {

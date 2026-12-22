@@ -55,6 +55,8 @@ export interface RemixItemFields {
   enchanted?: boolean;
   /** Step B5 (a Remix copy of a potion): it restores at least this share of the target's max HP. */
   hpShare?: number;
+  /** Abilities step A2 (a Remix copy of the Ether): it restores this share of the target's pool. */
+  mpShare?: number;
   bonusVsType?: EnemyType;
   /** Step B4: a ranged piece strikes from and on the rear at full strength. */
   reach?: 'ranged';
@@ -102,6 +104,9 @@ export interface RemixRules {
   weapons: Array<{ lines: string[]; families: string[] } & import('./classic.js').WeaponRule>;
   /** Step B2: the hero-against-enemy formulas' numbers. */
   battle?: RemixBattleRules;
+  /** Abilities step A2: Magic Points. `base`: the pool's base by mage class id (a copy class takes its source's); a
+   *  class with no row casts nothing in Remix. `ether`: the share of a pool an Ether restores. */
+  mp?: { perLevel: number; intDiv: number; costs: number[]; base: Record<string, number>; ether: number };
 }
 /** Step B3b: an enemy's battle type (docs/REMIX_BATTLE_PLAN.md 3); absent on a row: plain. */
 export type EnemyType = 'plain' | 'armoured' | 'beast' | 'warded' | 'bulwark' | 'swift' | 'spectral';

@@ -1,3 +1,4 @@
+import { poolLine } from '../entities/magicPool.js';
 import { Container, BitmapText, Graphics } from 'pixi.js';
 import { NES_FONT } from './NESFont.js';
 import { Window } from './Window.js';
@@ -38,8 +39,9 @@ export function partyRowData(member: Character, leader = false): PartyRowData {
   const fallen = member.currentHp <= 0;
   const statuses = member.statusTracker.getAll().map((s) => s.effect.toUpperCase());
   if (fallen && statuses.length === 0) statuses.push('FALLEN');
-  const charges: string[] = [];
-  for (let lv = 1; lv <= SPELL_LEVELS; lv++) {
+  const pool = poolLine(member);   // a Remix mage: one "MP cur/max" in place of the levels
+  const charges: string[] = pool ? [pool] : [];
+  for (let lv = 1; !pool && lv <= SPELL_LEVELS; lv++) {
     const max = member.getMaxCharges(lv);
     if (max > 0) charges.push(`L${lv} ${member.getSpellCharges(lv)}/${max}`);
   }

@@ -163,6 +163,15 @@ rules:
     - ["four Warriors of Light", "Warriors of Light"]
     - ["four young warriors reach the gates of Cornelia, each holding a darkened orb", "young warriors reach the gates of Cornelia, bearing the darkened orbs"]
   # Step B2 (docs/REMIX_BATTLE_PLAN.md 2, docs/REMIX_BATTLE_SYSTEM_PLAN.md 2 and 3): what a hero does to an enemy.
+  # Abilities step A2 (docs/REMIX_ABILITIES_PLAN.md 4): Magic Points. Only a class of `base` (or a copy of one) casts:
+  # its pool is base + perLevel x (level - 1) + floor(intelligence / intDiv); a spell of level L costs costs[L - 1].
+  # ether: the share of a pool an Ether restores.
+  mp:
+    perLevel: 5
+    intDiv: 4
+    costs: [2, 4, 7, 10, 14, 19, 25, 32]
+    base: {white_mage: 10, white_wizard: 10, black_mage: 10, black_wizard: 10, red_mage: 6, red_wizard: 6}
+    ether: 0.3
   battle:
     accuracyK: 150         # a gun's shot grows by strength / (strength + K) ("Accuracy")
     intScale: 100          # a spell's damage grows by 1 + INT / intScale

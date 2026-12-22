@@ -1,3 +1,4 @@
+import { castLabel } from '../entities/magicPool.js';
 import { SpellRegistry } from '../data/SpellRegistry.js';
 import { Container } from 'pixi.js';
 import type { SpellData } from '../types/index.js';
@@ -70,7 +71,7 @@ export class SpellSelectionUI extends Container {
     }
 
     const items: MenuItem[] = levels.map(lvl => ({
-      label: `Lv${lvl} (${character.getSpellCharges(lvl)})`,
+      label: character.classData.mp ? `Lv${lvl} ${castLabel(character, lvl)}` : `Lv${lvl} (${character.getSpellCharges(lvl)})`,
       value: String(lvl),
     }));
 
@@ -96,7 +97,7 @@ export class SpellSelectionUI extends Container {
     const { character, spells, contentX, contentY, eventBus } = this.config;
     const spellIds = SpellRegistry.sortIds(character.getSpellsAtLevel(this.currentLevel));   // FF1's order within a level
     // every row carries its level's charges after the name ("CURE  2"), whether or not a level step came first (U13)
-    const charges = `  ${character.getSpellCharges(this.currentLevel)}`;
+    const charges = `  ${castLabel(character, this.currentLevel)}`;   // a Remix mage: the level's cost ("CURE  2MP")
     const items: MenuItem[] = spellIds.map(id => {
       const spell = spells.find(s => s.id === id);
       return { label: `${spell?.name ?? id}${charges}`, value: id };

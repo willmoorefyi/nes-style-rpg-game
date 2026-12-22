@@ -61,8 +61,12 @@ export function classicGear(items: readonly ItemData[], access: RemixAccess): Ma
 /** Step B5: the consumables `rules.battle.heroes.potions` lists, as copies that restore at least a share of max HP. */
 export function remixPotions(items: readonly ItemData[], access: RemixAccess): Map<string, ItemData> {
   const shares = access.rules?.battle?.heroes?.potions ?? {};
-  return new Map(items.filter((i) => shares[i.id] !== undefined).map((i) => [i.id, { ...i, hpShare: shares[i.id],
+  const out = new Map<string, ItemData>(items.filter((i) => shares[i.id] !== undefined).map((i) => [i.id, { ...i, hpShare: shares[i.id],
     description: `Restores ${i.stats.hp} HP, or ${Math.round(shares[i.id] * 100)}% of max HP if that is more.` }]));
+  // abilities step A2: the Ether restores a share of a mage's MP
+  const ether = items.find((i) => i.id === 'ether'), share = access.rules?.mp?.ether;
+  if (ether && share) out.set(ether.id, { ...ether, mpShare: share, description: `Restores ${Math.round(share * 100)}% of one mage's MP.` });
+  return out;
 }
 
 /** The class records Remix changes: a class outside the `unarmed` lines loses the monk's unarmed rule (F2), and a
@@ -81,9 +85,23 @@ export function remixClasses(classes: readonly CharacterClassData[], access: Rem
   for (const c of classes) {
     const unarm = c.unarmedMartial && !keep.has(c.id);
     const weaponRules = rules.get(c.id);
-    if (unarm || weaponRules) out.set(c.id, { ...c, ...(unarm ? { unarmedMartial: false } : {}), ...(weaponRules ? { weaponRules } : {}) });
+    const magic = remixMagic(c, access);
+    if (unarm || weaponRules || magic) out.set(c.id, { ...c, ...(unarm ? { unarmedMartial: false } : {}), ...(weaponRules ? { weaponRules } : {}), ...magic });
   }
   return out;
+}
+
+/**
+ * Abilities step A2 (docs/REMIX_ABILITIES_PLAN.md 4, 12.1): a mage class (one of `rules.mp.base`, or a copy of one)
+ * casts from Magic Points; every other class that can learn spells in Classic learns and casts none in Remix.
+ */
+function remixMagic(c: CharacterClassData, access: RemixAccess): Partial<CharacterClassData> | null {
+  const mp = access.rules?.mp;
+  if (!mp) return null;
+  const base = mp.base[c.copyOf ?? c.id];
+  if (base !== undefined) return { mp: { base, perLevel: mp.perLevel, intDiv: mp.intDiv, costs: mp.costs } };
+  if (c.spellLevels.white === 0 && c.spellLevels.black === 0) return null;
+  return { spellLevels: { white: 0, black: 0 }, spellCharges: [] };
 }
 
 /** The line of a class (its `lines` key), or undefined. */

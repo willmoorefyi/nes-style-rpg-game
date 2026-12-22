@@ -107,8 +107,9 @@ function spellShare(stage: Stage, id: string): number {
 }
 
 describe('step B2 bands at stages 2, 5 and 8 (guardrails: re-baseline with a note)', () => {
-  /** Measured, party R against four random plain enemies, the sensible policy: [stage, median seconds, hero actions per kill]. */
-  const FIGHTS: Array<[Stage, number, number]> = [[2, 15, 2.8], [5, 23, 3.4], [8, 26, 3.91]];
+  /** Measured, party R against four random plain enemies, the sensible policy: [stage, median seconds, hero actions per kill].
+   *  Re-baselined at step A2 (MP): the Remix knight and ninja cast nothing, so no hero turn goes to RUSE or a weak CURE. */
+  const FIGHTS: Array<[Stage, number, number]> = [[2, 15, 2.77], [5, 17, 2.53], [8, 18, 2.53]];
   for (const [stage, seconds, perKill] of FIGHTS) {
     it(`G${stage}: a random fight lasts ${seconds} s and an enemy falls to ${perKill} hero actions (2 to 4), won 95 % or more`, () => {
       const ids = pool(stage);

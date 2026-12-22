@@ -50,7 +50,7 @@ export function chargeStops(caster: Character | EnemyInstance, spell: SpellData,
   if (isEnemy || cmd.viaItem) return false;
   const char = caster as Character;
   if (!char.hasCharges(spell.level)) {
-    say(`${char.name} has no charges!`);
+    say(char.classData.mp ? `${char.name} has too little ${char.classData.mp.name ?? 'MP'}!` : `${char.name} has no charges!`);
     return true;
   }
   char.useCharge(spell.level);

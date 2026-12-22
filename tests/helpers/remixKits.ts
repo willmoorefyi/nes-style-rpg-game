@@ -7,6 +7,7 @@
  * parties also take the G8 pieces (the chest uniques) their class may hold. Spells: up to three a level of those the
  * class learns and a magic shop of the stage sells, damage and healing first.
  */
+import { classCanLearn } from '../../src/scenes/shop/spellLearners.js';
 import { armourFactor, armourMet } from '../../src/battle/remix/remixDamage.js';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
@@ -96,7 +97,8 @@ export function remixMember(cls: string, stage: Stage, index = 0, o: { weapon?: 
   for (const slot of ['armor', 'helmet', 'hands'] as EquipmentSlot[]) best(c, slot, pool, () => partyAbsorb(c));
   // the off hand: ammunition that suits the weapon if it raises the swing, else the best shield
   best(c, 'shield', pool, () => swing(c) * 1000 + partyAbsorb(c));
-  const learns = SPELLS.filter((s) => (s.learnBy ?? []).includes(id) && spellSold(s.id, stage));
+  // abilities step A2: the class as Remix has it decides (a knight or a ninja learns nothing there)
+  const learns = SPELLS.filter((s) => (s.learnBy ?? []).includes(id) && classCanLearn(c.classData, s) && spellSold(s.id, stage));
   const rank = (s: SpellData): number => (s.effect === 'damage' ? 0 : s.effect.startsWith('heal') ? 1 : 2);
   for (let level = 1; level <= 8; level++) {
     const mine = learns.filter((s) => s.level === level).sort((a, b) => rank(a) - rank(b)).slice(0, 3);
@@ -117,5 +119,5 @@ export function remixParty(which: 'S' | 'R', stage: Stage, level?: number): Char
 /** One line per hero: class, level, the worn ids (for a test's report). */
 export function describeParty(party: Character[]): string[] {
   return party.map((c) => `${c.classData.id} L${c.level}: ${(['weapon', 'shield', 'armor', 'helmet', 'hands'] as EquipmentSlot[])
-    .map((s) => c.getEquipped(s)?.id ?? '-').join(' ')} | ${c.getLearnedSpells().map((s) => s.spellId).join(' ')}`);
+    .map((s) => c.getEquipped(s)?.id ?? '-').join(' ')} | ${c.maxMp > 0 ? `MP ${c.maxMp} ` : ''}${c.getLearnedSpells().map((s) => s.spellId).join(' ')}`);
 }

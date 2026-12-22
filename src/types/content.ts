@@ -29,6 +29,8 @@ export interface CharacterClassData extends ClassicClassFields {
   magicDefense?: ClassGrowth;
   /** Spell-charge step breakpoints `[[level, [l1..l8]], ...]` (read by the charge rules; missing means none). */
   spellCharges?: Array<[number, number[]]>;
+  /** Remix copies of the mage classes only (docs/REMIX_ABILITIES_PLAN.md 4): a pool of points in place of charges. */
+  mp?: MagicPoolRule;
   /**
    * FF1 Black Belt / Master rules: unarmed attack ⌊STR/2⌋ + 2 × level with double hits, and absorb at least the
    * level without body armour. Missing means false.
@@ -88,3 +90,7 @@ export interface ShopData extends RemixShopFields {
 
 
 export type EquipmentSlot = 'weapon' | 'armor' | 'shield' | 'helmet' | 'hands';   // hands: FF1's glove slot (pass EQ)
+
+/** A class's pool (entities/magicPool.ts): `base + perLevel x (level - 1) + floor(intelligence / intDiv)` points
+ *  (`intDiv` 0: no intelligence term); a spell of level L costs `costs[L - 1]`. */
+export interface MagicPoolRule { name?: string; base: number; perLevel: number; intDiv: number; costs: number[] }

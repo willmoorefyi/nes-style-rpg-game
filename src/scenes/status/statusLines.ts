@@ -1,3 +1,4 @@
+import { castLabel, poolLine } from '../../entities/magicPool.js';
 import type { Character } from '../../entities/Character.js';
 import type { EquipmentSlot } from '../../types/index.js';
 import { SLOT_LABELS } from '../../ui/labels.js';
@@ -67,8 +68,10 @@ export function spellLines(c: Character): string[] {
   for (let lv = 1; lv <= SPELL_LEVELS; lv++) {
     const max = c.getMaxCharges(lv);
     const names = SpellRegistry.sortIds(c.getSpellsAtLevel(lv)).map((id) => SpellRegistry.getSpell(id)?.name ?? id);
-    if (max === 0 && names.length === 0) continue;
-    out.push(` L${lv} ${c.getSpellCharges(lv)}/${max}  ${names.length > 0 ? names.join(', ') : '-'}`);
+    if (names.length === 0 && (max === 0 || c.classData.mp)) continue;   // a pool lists the levels it has spells in
+    const left = c.classData.mp ? castLabel(c, lv) : `${c.getSpellCharges(lv)}/${max}`;   // a Remix mage: the level's cost
+    out.push(` L${lv} ${left}  ${names.length > 0 ? names.join(', ') : '-'}`);
   }
-  return out.length > 0 ? ['Spells:', ...out] : [];
+  const pool = poolLine(c);
+  return out.length > 0 || pool ? [pool ? `Spells:  ${pool}` : 'Spells:', ...out] : [];
 }
