@@ -6508,6 +6508,93 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# The shield pair on the shared rod (one pole rod; the round shield is painted on the body): SHLD and VALK loop
+# their moves (the preview spear, then their Classic weapons, then bare hands).
+- id: ra_shieldmaiden
+  name: "RA shared rod - shieldmaiden and valkyrie, their attack moves looping (the shield strike, the turn strike)"
+  party:
+    - { class: shieldmaiden, name: SHLD, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+    - { class: valkyrie, name: VALK, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: SHLD strikes with the preview spear, SHLD2 with its long sword, SHLD3 with the preview mace, SHLD4
+# with an axe (one-handed beside the shield, on the sword group's grips).
+- id: ra_shieldmaiden_fight
+  name: "RA shared rod - four shieldmaidens (the preview spear, a long sword, the preview mace, an axe) against two goblins"
+  party:
+    - { class: shieldmaiden, name: SHLD, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+    - { class: shieldmaiden, name: SHLD2, level: 20, equipment: [long_sword, iron_armor], spells: [] }
+    - { class: shieldmaiden, name: SHLD3, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_mace }
+    - { class: shieldmaiden, name: SHLD4, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: hand_axe }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The valkyrie alone, looping its move.
+- id: ra_valkyrie
+  name: "RA shared rod - valkyrie, its attack move looping (the turn strike: the shield punch, the turn, the strike)"
+  party:
+    - { class: valkyrie, name: VALK, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+- id: ra_valkyrie_fight
+  name: "RA shared rod - four valkyries (the preview spear, a long sword, the preview mace, an axe) against two goblins"
+  party:
+    - { class: valkyrie, name: VALK, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+    - { class: valkyrie, name: VALK2, level: 30, equipment: [long_sword, iron_armor], spells: [] }
+    - { class: valkyrie, name: VALK3, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_mace }
+    - { class: valkyrie, name: VALK4, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: hand_axe }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The tinker pair on the shared rod (one knife rod; a drawn long-gun copy kept on sheets A, W, D): TINK and MACH loop
+# their moves (the preview crossbow, then their Classic weapons, then bare hands).
+- id: ra_tinker
+  name: "RA shared rod - tinker and machinist, their attack moves looping (the bonk, the shot in place, the hip fire)"
+  party:
+    - { class: tinker, name: TINK, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: machinist, name: MACH, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: TINK fires the preview crossbow, TINK2 bonks with a hammer (the heavy group's rule: the fist a
+# fifth of the way up it), TINK3 with a knife, TINK4 holds a nunchaku (the monk's gear: the fallback bonk on the
+# knife group's grips, the second stick tucked at rest). There is no tool item yet.
+- id: ra_tinker_fight
+  name: "RA shared rod - four tinkers (the preview crossbow, a hammer, a knife, a nunchaku) against two goblins"
+  party:
+    - { class: tinker, name: TINK, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: tinker, name: TINK2, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: mythril_hammer }
+    - { class: tinker, name: TINK3, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife }
+    - { class: tinker, name: TINK4, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The machinist alone, looping its moves.
+- id: ra_machinist
+  name: "RA shared rod - machinist, its attack moves looping (the bonk, the hip fire)"
+  party:
+    - { class: machinist, name: MACH, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: MACH fires the preview crossbow from the hip, MACH2 bonks with a hammer, MACH3 with a knife, MACH4
+# holds a nunchaku (the master's gear: the fallback bonk on the knife group's grips). There is no pistol item yet.
+- id: ra_machinist_fight
+  name: "RA shared rod - four machinists (the preview crossbow, a hammer, a knife, a nunchaku) against two goblins"
+  party:
+    - { class: machinist, name: MACH, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: machinist, name: MACH2, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: mythril_hammer }
+    - { class: machinist, name: MACH3, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife }
+    - { class: machinist, name: MACH4, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:

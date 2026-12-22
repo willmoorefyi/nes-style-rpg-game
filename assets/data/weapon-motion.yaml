@@ -203,6 +203,10 @@ twoStick:
       dancer_hero: {hold: 8, pit: [31, 38], stick: [43, 40], a: 30}
       # RA5: the blade dancer copies the master's gear on its own sheet (the braid's back edge is at x 56 on the stick's row)
       blade_dancer: {hold: 8, pit: [28, 38], stick: [48, 40], a: 30}
+      # shared rod, round three: the tinker copies the monk's gear on its own sheet (the back edge is at x 54 on the stick's row)
+      tinker: {hold: 8, pit: [29, 40], stick: [45, 42], a: 30}
+      # shared rod, round three: the machinist copies the master's gear on its own sheet (the pack's back edge is at x 53 on the stick's row)
+      machinist: {hold: 8, pit: [29, 40], stick: [46, 42], a: 30}
 
 # D-HW38, the weapon hand rules (user rulings 2026-12-13, H1-H7, docs/HERO_WEAPON_PLAN.md): on every frame each hand is
 # drawn in front of the body or behind it, the weapon is drawn on the layer of the hand that holds it, and within one
@@ -1050,6 +1054,80 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+    shieldmaiden:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_shield_strike: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    valkyrie:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_turn_strike: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    tinker:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_bonk: {weaponHand: lead}
+      attack_mv_fire: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    machinist:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_bonk: {weaponHand: lead}
+      attack_mv_hip_fire: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
   # Pass RA (docs/REMIX_ATTACK_PLAN.md 6): a new class's HURT key is drawn with open hands and no rod (the pack's
   # rule), so its weapon is not shown on it.
   hiddenStaff:
@@ -1073,6 +1151,10 @@ weaponHands:
     abyssal_knight: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     landsknecht: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     dragoon: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    shieldmaiden: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    valkyrie: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    tinker: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    machinist: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     void_walker:
       hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"
       mv_rift_strike_k2: "the rift strike's key 2 is drawn with the hands flung wide and no rod: the weapon has vanished into the rift"
@@ -1161,6 +1243,10 @@ classFamilies:
   abyssal_knight: [spear, knife, hammer, harpoon]
   landsknecht: [spear, polearm, great_sword]
   dragoon: [spear, polearm, great_sword]
+  shieldmaiden: [spear, sword, mace, axe]
+  valkyrie: [spear, sword, mace, axe]
+  tinker: [tool, hammer, crossbow]
+  machinist: [tool, hammer, crossbow, pistol]
 # Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
 # its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
 # (key 1 to 6 = the sheet's frames mv_<id>_k1 .. k6, each shown `frames` 60 fps frames; a move's keys are 1 to the
@@ -1739,6 +1825,76 @@ attackMoves:
         path: leap
         sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
         effects: [{step: 2, effect: stab}]
+        place: held
+  # The shield pair on the shared rod (one pole rod; the round shield is painted on the body). The shieldmaiden's
+  # shield strike, on a lunge: behind the shield (key 1), the shield punch (key 2, a blunt hit), the strike over the
+  # rim (key 3, the action resolves), recovered (key 4). The valkyrie turns between the punch and the strike (five
+  # keys, the wings flared on key 3; the action resolves on key 4). A spear, a sword, a mace or an axe plays it (the
+  # axe one-handed, on the sword group's grips); any other weapon and bare hands play it on the sword group's grips.
+  shieldmaiden:
+    fallback: shield_strike
+    fallbackGroup: sword
+    rest: shown
+    moves:
+      shield_strike:
+        families: [spear, sword, mace, axe]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 6}, {key: 4, frames: 8}]
+        effects: [{step: 2, effect: blunt}, {step: 3, effect: stab}]
+        resolve: 3
+        place: held
+  valkyrie:
+    fallback: turn_strike
+    fallbackGroup: sword
+    rest: shown
+    moves:
+      turn_strike:
+        families: [spear, sword, mace, axe]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 6}, {key: 4, frames: 6}, {key: 5, frames: 8}]
+        effects: [{step: 2, effect: blunt}, {step: 4, effect: stab}]
+        resolve: 4
+        place: held
+  # The tinker pair on the shared rod (one knife rod; a drawn long-gun copy kept on sheets A, W, D). A tool or a
+  # hammer is brought down on a lunge (the bonk; the hammer on the heavy group's rule). The tinker shoulders and fires
+  # a crossbow in place (its row is drawn with the long-gun rod); the machinist fires a crossbow or a pistol from the
+  # hip, one-handed, in place (its row is drawn with the knife rod, which serves both). Any other weapon and bare
+  # hands play the bonk on the knife group's grips. (No item of the tool or the pistol family exists yet.)
+  tinker:
+    fallback: bonk
+    fallbackGroup: knife
+    rest: shown
+    moves:
+      bonk:
+        families: [tool, hammer]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: blunt}]
+        place: held
+      fire:
+        families: [crossbow]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 10}]
+        projectile: {sprite: arrow, fromStep: 2}
+        effects: [{step: arrival, effect: arrow}]
+        place: held
+  machinist:
+    fallback: bonk
+    fallbackGroup: knife
+    rest: shown
+    moves:
+      bonk:
+        families: [tool, hammer]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: blunt}]
+        place: held
+      hip_fire:
+        families: [crossbow, pistol]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 10}]
+        projectile: {sprite: arrow, fromStep: 2}
+        effects: [{step: arrival, effect: arrow}]
         place: held
 
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2): a move's `place`. `held`: in the weapon hand (the rules above).

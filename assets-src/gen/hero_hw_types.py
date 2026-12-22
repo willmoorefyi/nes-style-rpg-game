@@ -377,6 +377,8 @@ POLE_FRONT_KEYS = ("defend", "ready_gauge")
 HEAVY_MID = 0.15
 
 
+MID_KEYS_MIN = 3    # a shared-rod class's kept copy: fewer keys showing the fist's place give the rule's `mid`
+
 def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols, log: list[str],
                 base: str = "sword", scheme: dict | None = None) -> tuple[dict, dict[str, np.ndarray]]:
     """The atlas side of the hold of a class imported with type rod copies: (the sheet's `bladeHold` without
@@ -473,7 +475,13 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
     entry = {"families": [], "frames": {}, "groups": []}
     for name, fams, _t in GROUPS_C:
         grp = {"name": name, "families": list(fams), "frames": rows[name]}
-        if name in gmids and name not in shared:
+        rmid = (rules.get(name) or {}).get("mid") if name != base else None
+        if name in gmids and name not in shared and rmid is not None and len(gmids[name]) < MID_KEYS_MIN:
+            # a kept copy that ends in the fist on nearly every key (the rest hidden) does not say where the fist sits
+            grp["mid"] = float(rmid)
+            log.append(f"{cls}: {name} mid {grp['mid']} (only {len(gmids[name])} drawn keys show the fist's place: "
+                       f"weapon-motion.yaml sharedRod)")
+        elif name in gmids and name not in shared:
             grp["mid"] = float(np.median(gmids[name]))
             log.append(f"{cls}: {name} mid {grp['mid']} (the median of {len(gmids[name])} drawn keys, "
                        f"{min(gmids[name])}-{max(gmids[name])})")

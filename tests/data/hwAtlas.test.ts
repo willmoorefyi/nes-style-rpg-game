@@ -47,7 +47,8 @@ describe('pass HW: the committed @hw sheets', () => {
     expect(classic).toHaveLength(12);
     // 35 with the diver, the first class on the shared rod (ruling 2026-12-21: one rod, no group copies)
     // 38 with the abyssal knight and the lance pair (landsknecht, dragoon: their oversize sheets of pass CL stay as the weapons=0 sheets)
-    expect(HW).toHaveLength(38);
+    // 42 with the shield pair (shieldmaiden, valkyrie) and the tinker pair (tinker, machinist: a kept long-gun copy)
+    expect(HW).toHaveLength(42);
   });
   it.each(HW)('%s: frames and fists inside the page, every grip on a frame, the class profiles drawn', (id) => {
     const s = meta.sheets[id] as HwSheetEntry;
@@ -96,7 +97,7 @@ describe('pass HW: the committed @hw sheets', () => {
       expect(hold.groups!.map((g) => g.name).filter((n) => !['nunchaku', 'bow', 'longgun', 'float'].includes(n)))
         .toEqual(['sword', 'knife', 'fencing', 'heavy', 'pole', 'fist']);
       const own = hold.groups!.map((g) => g.name).filter((n) => ['bow', 'longgun', 'float'].includes(n));
-      expect(own, id).toEqual(['hunter@hw', 'ranger@hw'].includes(id) ? ['bow', 'longgun'] : ['arquebusier@hw', 'rifleman@hw', 'aeronaut@hw', 'sky_captain@hw', 'witch_hunter@hw', 'inquisitor@hw'].includes(id) ? ['longgun'] : id === 'samurai@hw' ? ['bow'] : ['gravity_adept@hw', 'void_walker@hw'].includes(id) ? ['float'] : []);
+      expect(own, id).toEqual(['hunter@hw', 'ranger@hw'].includes(id) ? ['bow', 'longgun'] : ['arquebusier@hw', 'rifleman@hw', 'aeronaut@hw', 'sky_captain@hw', 'witch_hunter@hw', 'inquisitor@hw', 'tinker@hw', 'machinist@hw'].includes(id) ? ['longgun'] : id === 'samurai@hw' ? ['bow'] : ['gravity_adept@hw', 'void_walker@hw'].includes(id) ? ['float'] : []);
       if (own.includes('float')) {
         const fl = hold.groups!.find((g) => g.name === 'float')!;
         expect([fl.families, Object.values(fl.frames).some((r) => (r as { over?: unknown }).over)], id).toEqual([[], false]);

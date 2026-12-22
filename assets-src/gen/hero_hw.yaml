@@ -4903,6 +4903,178 @@ legionnaire:
   sheets: [A, C, D, W]
   types:
     pole: {walk_c: sword}
+machinist:
+  base: knife
+  fallback_group: knife
+  form: newclass
+  types_z: {longgun: {walk_b: back, walk_c: back}}   # hand-set: the long-gun copy's walk on READY's layer (one layer through the walk, ruling R24)
+  grips:   # hand-set (shared-rod import): the knife rod's layer hid a nunchaku's short stick behind the figure (weapon lint H9)
+    cast: {z: front}
+    walk_c: {z: back}   # one stride key read in front, the rest of the walk behind: one layer through the walk (ruling R24)
+    mv_bonk_k1: {z: front}   # the wind-up: the fist beside the head
+  groups: [knife, heavy, longgun]
+  hand_colours:
+  - [57, 33, 41]
+  - [74, 49, 41]
+  - [107, 74, 57]
+  moves: [bonk, hip_fire]
+  palette:
+  - [247, 198, 148]
+  - [107, 74, 57]
+  - [222, 173, 123]
+  - [57, 33, 41]
+  - [148, 115, 82]
+  - [6, 4, 10]
+  - [74, 49, 41]
+  - [173, 123, 82]
+  - [123, 90, 66]
+  - [165, 99, 132]
+  - [198, 148, 107]
+  - [57, 24, 16]
+  - [57, 16, 49]
+  - [90, 57, 49]
+  - [148, 115, 132]
+  - [247, 239, 214]
+  renders:
+  - bare:
+      file: user_art/machinist/hw/hw-machinist-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 9e55688476c2977dc35f1959769692572be24d493dd55181539a5f2f1509d13f
+    copies: [longgun]
+    file: user_art/machinist/hw/hw-machinist-a1.png
+    job: a1
+    key_copies:
+      CAST: [longgun]
+      DEFEND: [longgun]
+      DOWN: [longgun]
+      HURT: []
+      KNEEL: [longgun]
+      READY: [longgun]
+      READY_GAUGE: [longgun]
+      VICTORY: [longgun]
+      VICTORY_B: [longgun]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      key_scale: {READY: 1.02, CAST: 1.03, VICTORY_B: 1.03}   # hand-set: the pack's brass arms leave the cell's top
+      model_heights: {CAST: 74, DEFEND: 63, DOWN: 27, HURT: 74, KNEEL: 58, READY: 73, READY_GAUGE: 67, VICTORY: 73, VICTORY_B: 76}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 330.0, DEFEND: 168.8, DOWN: 0.1, KNEEL: 190.0, READY: 57.1, READY_GAUGE: 128.7, VICTORY: 89.9, VICTORY_B: 166.8}
+    rods:
+      longgun: {file: user_art/machinist/hw/hw-machinist-a1-rod_longgun.png, sha256: 9713f8e0df3c23b092e9bda4ae334072dfa4a142bef4e4bd010732020289755c}
+    sha256: ba608207e30edc184f42774980ac4d5771ae24cbfc9b905b863a5506f339dec8
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/machinist/hw/hw-machinist-c-bare.png
+      keys: [MV_BONK_K1, MV_BONK_K2, MV_BONK_K3, MV_HIP_FIRE_K1, MV_HIP_FIRE_K2, MV_HIP_FIRE_K3]
+      sha256: d665f86f0e7a1f0e869fd6d73a0167d45f33fd0763ebff15a06699e8aad4c21b
+    copies: []
+    file: user_art/machinist/hw/hw-machinist-c.png
+    job: c
+    key_copies:
+      MV_BONK_K1: []
+      MV_BONK_K2: []
+      MV_BONK_K3: []
+      MV_HIP_FIRE_K1: []
+      MV_HIP_FIRE_K2: []
+      MV_HIP_FIRE_K3: []
+    layout:
+      boxes:
+        MV_BONK_K1: [6, 6, 506, 506]
+        MV_BONK_K2: [518, 6, 1018, 506]
+        MV_BONK_K3: [1030, 6, 1530, 506]
+        MV_HIP_FIRE_K1: [6, 518, 506, 1018]
+        MV_HIP_FIRE_K2: [518, 518, 1018, 1018]
+        MV_HIP_FIRE_K3: [1030, 518, 1530, 1018]
+      canvas: [1536, 1024]
+      grips: {MV_BONK_K1: front, MV_BONK_K2: front, MV_BONK_K3: front, MV_HIP_FIRE_K1: front, MV_HIP_FIRE_K2: front, MV_HIP_FIRE_K3: front}
+      keys: [MV_BONK_K1, MV_BONK_K2, MV_BONK_K3, MV_HIP_FIRE_K1, MV_HIP_FIRE_K2, MV_HIP_FIRE_K3]
+      key_scale: {MV_BONK_K1: 1.03}   # hand-set: the raised fist and the pack's arms leave the cell's top
+      model_heights: {MV_BONK_K1: 74, MV_BONK_K2: 72, MV_BONK_K3: 75}
+      scale: 4.0
+    marker: rod
+    marker_tol: 125.0
+    rod_angles: {MV_BONK_K1: 147.7, MV_BONK_K2: 328.3, MV_BONK_K3: 327.0}
+    sha256: 1a05a0352e7506f859632f7c130fae8475181eba88425eb990a31b7a00201646
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/machinist/hw/hw-machinist-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: aecec73521afdf4562a782064a8720948f2bb14f5667e31c676a4869298b18d4
+    copies: [longgun]
+    file: user_art/machinist/hw/hw-machinist-d.png
+    job: d
+    key_copies:
+      CHANT_B: [longgun]
+      EVADE: [longgun]
+      ITEM: [longgun]
+      OFFHAND: [longgun]
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 70, EVADE: 70, ITEM: 70, OFFHAND: 69}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 89.2, EVADE: 36.4, ITEM: 270.0, OFFHAND: 36.1}
+    rods:
+      longgun: {file: user_art/machinist/hw/hw-machinist-d-rod_longgun.png, sha256: d394c4f7954aa2d42bf21cbed24363e72a97a5d6213b45389e4eb9d54220cf97}
+    sha256: 2ecf350e29a5463f97a44c3fd4c4632dd401a65f8f7882b59f701af7bf24f057
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/machinist/hw/hw-machinist-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 22102b5601b2aa5bcd28f29dfba0d3b72c6414bc9409d86a4913f69573b911da
+    copies: [longgun]
+    file: user_art/machinist/hw/hw-machinist-w.png
+    job: w
+    key_copies:
+      WALK_A: [longgun]
+      WALK_B: [longgun]
+      WALK_C: [longgun]
+      WALK_D: [longgun]
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 70, WALK_B: 71, WALK_C: 70, WALK_D: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 330.6, WALK_B: 330.9, WALK_C: 330.8, WALK_D: 330.6}
+    rods:
+      longgun: {file: user_art/machinist/hw/hw-machinist-w-rod_longgun.png, sha256: 41cb02d866754941c21a5d865aa5bcee0f7300c7ce89497964407273e5b1c871}
+    sha256: cb558d2494ed0123e9b797cd868958ce378038793ef33cb1acb140c806f6b3bc
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]
 master:
   clean:
     kneel: {erase: [[-2, -14, 2, -9]]}
@@ -8154,6 +8326,168 @@ samurai:
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
   sheets: [A, C, D, W]
+shieldmaiden:
+  base: pole
+  fallback_group: sword
+  form: newclass
+  regroup: {axe: sword}   # the card: an axe beside the shield is held one-handed, as a sword
+  grips:   # hand-set (shared-rod import)
+    walk_a: {z: front}   # the walk was read on two layers (READY and WALK_B in front): one layer through the walk (ruling R24); the fist is ahead of the body
+    walk_c: {z: front}
+    walk_d: {z: front}
+    chant_b: {at: [25.85, 58.08], angle: 330.0}   # hand-marked: the rod comes out from behind the shield with its tip below the feet row (the fist is hidden): 12 degrees flatter, the walk's carry, so no weapon goes through the floor (weapon lint)
+  groups: [pole, sword]
+  hand_colours:
+  - [239, 181, 140]
+  - [206, 156, 107]
+  - [181, 132, 82]
+  moves: [shield_strike]
+  palette:
+  - [231, 214, 189]
+  - [206, 156, 107]
+  - [148, 99, 74]
+  - [115, 115, 115]
+  - [181, 132, 82]
+  - [82, 82, 90]
+  - [107, 74, 57]
+  - [156, 148, 156]
+  - [90, 24, 82]
+  - [239, 181, 140]
+  - [165, 132, 107]
+  - [6, 4, 10]
+  - [123, 24, 66]
+  - [74, 57, 49]
+  - [189, 189, 189]
+  - [231, 231, 231]
+  renders:
+  - bare:
+      file: user_art/shieldmaiden/hw/hw-shieldmaiden-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 7363d393a092107ccbb738336b777931db29381f74602d051b52962aeb359a6d
+    copies: []
+    file: user_art/shieldmaiden/hw/hw-shieldmaiden-a1.png
+    recolour: [[1500, 1856, 1650, 1884, [255, 0, 255]]]   # hand-set: DEFEND's loose stub (a short rod in no fist, left of the shield, logged at render) reads as background; the rod in the fist is the one read
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      key_scale: {VICTORY: 1.03}   # hand-set: the raised fist leaves the cell's top
+      model_heights: {CAST: 75, DEFEND: 60, DOWN: 32, HURT: 63, KNEEL: 51, READY: 69, READY_GAUGE: 67, VICTORY: 72, VICTORY_B: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 315.0, DEFEND: 329.3, DOWN: 8.6, KNEEL: 270.1, READY: 44.9, READY_GAUGE: 134.5, VICTORY: 90.0, VICTORY_B: 161.1}
+    sha256: bb8b04c54fbf1eaac7583854a11ccb0a2c35555a48062b87f8a89c6acce994c3
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/shieldmaiden/hw/hw-shieldmaiden-c-bare.png
+      keys: [MV_SHIELD_STRIKE_K1, MV_SHIELD_STRIKE_K2, MV_SHIELD_STRIKE_K3, MV_SHIELD_STRIKE_K4]
+      sha256: 686921549db2f558204621141fc0ba8e1951c0466917d225be1190d129b21e10
+    copies: []
+    file: user_art/shieldmaiden/hw/hw-shieldmaiden-c.png
+    job: c
+    key_copies:
+      MV_SHIELD_STRIKE_K1: []
+      MV_SHIELD_STRIKE_K2: []
+      MV_SHIELD_STRIKE_K3: []
+      MV_SHIELD_STRIKE_K4: []
+    layout:
+      boxes:
+        MV_SHIELD_STRIKE_K1: [6, 6, 506, 506]
+        MV_SHIELD_STRIKE_K2: [518, 6, 1018, 506]
+        MV_SHIELD_STRIKE_K3: [1030, 6, 1530, 506]
+        MV_SHIELD_STRIKE_K4: [6, 518, 506, 1018]
+      canvas: [1536, 1024]
+      grips: {MV_SHIELD_STRIKE_K1: front, MV_SHIELD_STRIKE_K2: front, MV_SHIELD_STRIKE_K3: front, MV_SHIELD_STRIKE_K4: front}
+      keys: [MV_SHIELD_STRIKE_K1, MV_SHIELD_STRIKE_K2, MV_SHIELD_STRIKE_K3, MV_SHIELD_STRIKE_K4]
+      model_heights: {MV_SHIELD_STRIKE_K1: 66, MV_SHIELD_STRIKE_K2: 66, MV_SHIELD_STRIKE_K3: 60, MV_SHIELD_STRIKE_K4: 64}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_SHIELD_STRIKE_K1: 359.9, MV_SHIELD_STRIKE_K2: 359.9, MV_SHIELD_STRIKE_K3: 0.0, MV_SHIELD_STRIKE_K4: 0.0}
+    sha256: dc98ca31f48fed2e89a94f2697db3c3a2334b46382c6c93b1e716e9211c9db1e
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/shieldmaiden/hw/hw-shieldmaiden-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 4c8fb324357e78a4f2f33bba4c95f2ad44626b0d6e9311b4b6c5df440acdbf6d
+    copies: []
+    file: user_art/shieldmaiden/hw/hw-shieldmaiden-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 70, EVADE: 65, ITEM: 69, OFFHAND: 62}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 75.9, EVADE: 25.5, ITEM: 270.1, OFFHAND: 45.5}
+    sha256: 1de991b1df0a5532b73447fe2fc4e48c5b2fa9ca09c102a16101402c3132ad59
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/shieldmaiden/hw/hw-shieldmaiden-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 3ddeb9818411d5cf1575ab9a28d9efa08cc4862442ff62c37d2bf4c57ec9573c
+    copies: []
+    file: user_art/shieldmaiden/hw/hw-shieldmaiden-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 67, WALK_B: 67, WALK_C: 67, WALK_D: 68}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 332.2, WALK_B: 331.8, WALK_C: 332.1, WALK_D: 331.7}
+    sha256: c1aabda80e51eed43bf7ff1b9f7e4794bdd5baa04c093d95010101981683afad
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]
 sky_captain:
   base: sword
   fallback_group: sword
@@ -9048,6 +9382,342 @@ thief:
     sha256: b276283dd6b3e94112dae6d7d8b5c298fffecfb1a5be03776062830dd04cbb3f
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
+tinker:
+  base: knife
+  fallback_group: knife
+  form: newclass
+  types_z: {longgun: {walk_a: back, walk_c: back}}   # hand-set: the long-gun copy's stride keys, with the knife rod's below (one layer through the walk, ruling R24)
+  grips:   # hand-set (shared-rod import): the knife rod's layer hid a nunchaku's short stick behind the figure (weapon lint H9)
+    cast: {z: front}
+    walk_a: {z: back}   # the stride keys read in front, READY and the passing keys behind: one layer through the walk (ruling R24)
+    walk_c: {z: back}
+    mv_bonk_k1: {z: front}   # the wind-up: the fist beside the head
+  types: {longgun: {cast: sword}}   # hand-set (`sword` here names the base rod's drawing): sheet A's long-gun copy is unread on CAST (drawn two-handed across the body): the base rod's grip stands there
+  groups: [knife, heavy, longgun]
+  hand_colours:
+  - [74, 57, 41]
+  - [66, 41, 33]
+  - [99, 74, 57]
+  - [123, 82, 66]
+  moves: [bonk, fire]
+  palette:
+  - [165, 140, 123]
+  - [165, 123, 82]
+  - [140, 99, 66]
+  - [115, 107, 74]
+  - [74, 57, 41]
+  - [99, 74, 57]
+  - [148, 107, 74]
+  - [6, 4, 10]
+  - [189, 181, 181]
+  - [115, 33, 99]
+  - [247, 231, 198]
+  - [66, 41, 33]
+  - [189, 140, 99]
+  - [123, 82, 66]
+  - [239, 189, 148]
+  - [206, 165, 123]
+  renders:
+  - bare:
+      file: user_art/tinker/hw/hw-tinker-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 194f2319b88fc66d893e3b696eaf2645ca391a3160993e8722a47b494ca7e7b7
+    copies: [longgun]
+    file: user_art/tinker/hw/hw-tinker-a1.png
+    job: a1
+    key_copies:
+      CAST: [longgun]
+      DEFEND: [longgun]
+      DOWN: [longgun]
+      HURT: []
+      KNEEL: [longgun]
+      READY: [longgun]
+      READY_GAUGE: [longgun]
+      VICTORY: [longgun]
+      VICTORY_B: [longgun]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      key_scale: {CAST: 1.03}   # hand-set: the raised hand leaves the cell's top
+      model_heights: {CAST: 76, DEFEND: 62, DOWN: 25, HURT: 72, KNEEL: 57, READY: 71, READY_GAUGE: 66, VICTORY: 71, VICTORY_B: 74}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 330.0, DEFEND: 168.8, DOWN: 0.1, KNEEL: 190.0, READY: 57.1, READY_GAUGE: 128.7, VICTORY: 89.9, VICTORY_B: 166.8}
+    rods:
+      longgun: {file: user_art/tinker/hw/hw-tinker-a1-rod_longgun.png, sha256: 4b2973850621cf03f4714689a5a7288ba42efc00d6d96633337608ea9f71c783}
+    sha256: 9106b20296b4292c911abd08571f54ef4891e24b77b5b795949717fac22d6068
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/tinker/hw/hw-tinker-c-bare.png
+      keys: [MV_BONK_K1, MV_BONK_K2, MV_BONK_K3, MV_FIRE_K1, MV_FIRE_K2, MV_FIRE_K3]
+      sha256: 2b4f3b1716975f93466e14318aff92adc251ad03ae83c520fe3888c10d6ad800
+    copies: []
+    file: user_art/tinker/hw/hw-tinker-c.png
+    job: c
+    key_copies:
+      MV_BONK_K1: []
+      MV_BONK_K2: []
+      MV_BONK_K3: []
+      MV_FIRE_K1: []
+      MV_FIRE_K2: []
+      MV_FIRE_K3: []
+    key_groups: {MV_FIRE_K1: longgun, MV_FIRE_K2: longgun, MV_FIRE_K3: longgun}
+    layout:
+      boxes:
+        MV_BONK_K1: [6, 6, 506, 506]
+        MV_BONK_K2: [518, 6, 1018, 506]
+        MV_BONK_K3: [1030, 6, 1530, 506]
+        MV_FIRE_K1: [6, 518, 506, 1018]
+        MV_FIRE_K2: [518, 518, 1018, 1018]
+        MV_FIRE_K3: [1030, 518, 1530, 1018]
+      canvas: [1536, 1024]
+      grips: {MV_BONK_K1: front, MV_BONK_K2: front, MV_BONK_K3: front, MV_FIRE_K1: front, MV_FIRE_K2: front, MV_FIRE_K3: front}
+      keys: [MV_BONK_K1, MV_BONK_K2, MV_BONK_K3, MV_FIRE_K1, MV_FIRE_K2, MV_FIRE_K3]
+      key_scale: {MV_BONK_K1: 1.04}   # hand-set: the wind-up's raised fist leaves the cell's top
+      model_heights: {MV_BONK_K1: 70, MV_BONK_K2: 65, MV_BONK_K3: 61, MV_FIRE_K1: 71, MV_FIRE_K2: 71, MV_FIRE_K3: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_BONK_K1: 147.7, MV_BONK_K2: 328.3, MV_BONK_K3: 327.0}
+    sha256: 79931a070ebbe79fed01c9b558b687dabb969f0ee96c7dc3c079e38ee488fa83
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/tinker/hw/hw-tinker-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: e643742bed5a90521b680ac1b3ab431c986675f8c3e63912ef5b86aa721cd199
+    copies: [longgun]
+    file: user_art/tinker/hw/hw-tinker-d.png
+    job: d
+    key_copies:
+      CHANT_B: [longgun]
+      EVADE: [longgun]
+      ITEM: [longgun]
+      OFFHAND: [longgun]
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 69, EVADE: 67, ITEM: 68, OFFHAND: 67}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 89.2, EVADE: 36.4, ITEM: 270.0, OFFHAND: 36.1}
+    rods:
+      longgun: {file: user_art/tinker/hw/hw-tinker-d-rod_longgun.png, sha256: 44b788dc5441c177fd76433fb98a124fa3cf4d9c75d1d5f7f780a5f8f88deb79}
+    sha256: 0c1b08d7ee475655121aca8c20f24e7e67d135e9a962d68a3d8017001847f26d
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/tinker/hw/hw-tinker-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 43aea5703b1667c6ab8f7cc93fe50bc633d72089d3e0922f880e6e5cac916032
+    copies: [longgun]
+    file: user_art/tinker/hw/hw-tinker-w.png
+    job: w
+    key_copies:
+      WALK_A: [longgun]
+      WALK_B: [longgun]
+      WALK_C: [longgun]
+      WALK_D: [longgun]
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 69, WALK_B: 70, WALK_C: 69, WALK_D: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 330.6, WALK_B: 330.9, WALK_C: 330.8, WALK_D: 330.6}
+    rods:
+      longgun: {file: user_art/tinker/hw/hw-tinker-w-rod_longgun.png, sha256: 066339be81524166090fb086b9f2b54cda9ac730c04237f65715196783a6cf35}
+    sha256: 64da93309062b3ca318d74f0a1001c301789534b3ddaeea98b902227d2147ffc
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]
+valkyrie:
+  base: pole
+  fallback_group: sword
+  form: newclass
+  regroup: {axe: sword}   # the card: an axe beside the shield is held one-handed, as a sword
+  groups: [pole, sword]
+  hand_colours:
+  - [239, 181, 148]
+  - [198, 140, 107]
+  - [156, 107, 74]
+  - [107, 66, 66]
+  moves: [turn_strike]
+  palette:
+  - [74, 82, 107]
+  - [198, 140, 107]
+  - [49, 41, 74]
+  - [107, 66, 66]
+  - [148, 173, 198]
+  - [189, 198, 214]
+  - [239, 181, 148]
+  - [123, 140, 165]
+  - [82, 33, 90]
+  - [222, 231, 239]
+  - [132, 41, 123]
+  - [156, 107, 74]
+  - [247, 247, 247]
+  - [148, 49, 99]
+  - [6, 4, 10]
+  - [99, 107, 132]
+  renders:
+  - bare:
+      file: user_art/valkyrie/hw/hw-valkyrie-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 2493bdda23576cedf0feee6c580e7a9954fdd0e63e6ee5c9db1105576b3564bb
+    copies: []
+    file: user_art/valkyrie/hw/hw-valkyrie-a1.png
+    recolour: [[1500, 1854, 1652, 1886, [255, 0, 255]]]   # hand-set: DEFEND's loose stub (a short rod in no fist, left of the shield, logged at render) reads as background; the rod in the fist is the one read
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      key_scale: {CAST: 1.04, VICTORY: 1.04, VICTORY_B: 1.04}   # hand-set: the raised arm and the helm's wings leave the cell's top
+      model_heights: {CAST: 76, DEFEND: 60, DOWN: 33, HURT: 66, KNEEL: 53, READY: 70, READY_GAUGE: 66, VICTORY: 75, VICTORY_B: 75}
+      scale: 4.0
+    marker: rod
+    marker_tol: 115.0
+    rod_angles: {CAST: 315.0, DEFEND: 329.3, DOWN: 8.6, KNEEL: 270.1, READY: 44.9, READY_GAUGE: 134.5, VICTORY: 90.0, VICTORY_B: 161.1}
+    sha256: 5a6830f4fa1c42b38aa07b6984cc9adb8804cb9f99726ed4734781cf10072137
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/valkyrie/hw/hw-valkyrie-c-bare.png
+      keys: [MV_TURN_STRIKE_K1, MV_TURN_STRIKE_K2, MV_TURN_STRIKE_K3, MV_TURN_STRIKE_K4, MV_TURN_STRIKE_K5]
+      sha256: e01e63a42727dde7151ce8e3fbd831c4b4d6749ac0175aba58c3bc260cf41a8a
+    copies: []
+    file: user_art/valkyrie/hw/hw-valkyrie-c.png
+    job: c
+    key_copies:
+      MV_TURN_STRIKE_K1: []
+      MV_TURN_STRIKE_K2: []
+      MV_TURN_STRIKE_K3: []
+      MV_TURN_STRIKE_K4: []
+      MV_TURN_STRIKE_K5: []
+    layout:
+      boxes:
+        MV_TURN_STRIKE_K1: [6, 6, 506, 506]
+        MV_TURN_STRIKE_K2: [518, 6, 1018, 506]
+        MV_TURN_STRIKE_K3: [1030, 6, 1530, 506]
+        MV_TURN_STRIKE_K4: [6, 518, 506, 1018]
+        MV_TURN_STRIKE_K5: [518, 518, 1018, 1018]
+      canvas: [1536, 1024]
+      grips: {MV_TURN_STRIKE_K1: front, MV_TURN_STRIKE_K2: front, MV_TURN_STRIKE_K3: front, MV_TURN_STRIKE_K4: front, MV_TURN_STRIKE_K5: front}
+      keys: [MV_TURN_STRIKE_K1, MV_TURN_STRIKE_K2, MV_TURN_STRIKE_K3, MV_TURN_STRIKE_K4, MV_TURN_STRIKE_K5]
+      model_heights: {MV_TURN_STRIKE_K1: 61, MV_TURN_STRIKE_K2: 61, MV_TURN_STRIKE_K3: 61, MV_TURN_STRIKE_K4: 59, MV_TURN_STRIKE_K5: 63}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_TURN_STRIKE_K1: 0.1, MV_TURN_STRIKE_K2: 0.1, MV_TURN_STRIKE_K3: 0.1, MV_TURN_STRIKE_K4: 0.0, MV_TURN_STRIKE_K5: 0.1}
+    sha256: 465037b60fcc3f6d4ba8a37576490b2f7160f0c68786e741edaa9432d52af440
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/valkyrie/hw/hw-valkyrie-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 21c8855a2bd8411da8bc14180f383c9e671eecb3af489cb7f0e6a3adb60ad4de
+    copies: []
+    file: user_art/valkyrie/hw/hw-valkyrie-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 71, EVADE: 67, ITEM: 72, OFFHAND: 63}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 75.9, EVADE: 25.5, ITEM: 270.1, OFFHAND: 45.5}
+    sha256: 2a72f6a08ce6ce0449e052fe1a8f8f67f45ef16314906f512e0a4dfc1d2ca62f
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/valkyrie/hw/hw-valkyrie-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 2b79c2ef0f7d97ddcc619f6552691db08423662f2b2d535c86b137631479e8dc
+    copies: []
+    file: user_art/valkyrie/hw/hw-valkyrie-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 68, WALK_B: 70, WALK_C: 68, WALK_D: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 332.2, WALK_B: 331.8, WALK_C: 332.1, WALK_D: 331.7}
+    sha256: 1c51e38c0d8870181c550aa1dfa8991c2d5351bd2fd9e37560ff8e7425472838
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]
 void_walker:
   base: float
   form: newclass

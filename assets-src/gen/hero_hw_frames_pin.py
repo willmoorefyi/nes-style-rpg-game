@@ -86,7 +86,11 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "diver": "f846ab59fea82e5fd5a9eb7a4132c7f206507bf8f7c8c1684b4599cf50244723",
                             "abyssal_knight": "d0fee975516f264aabee1153aa45e11f45ac6d5c76c30b2a0debe3b38727da6e",
                             "landsknecht": "72854b640f134df71a9633e8a614390dbddc187e7c376bba8d3c332b8a64265a",
-                            "dragoon": "d427deb2451c4b3bfc648e46bb141610ef70e5690bb84505dfe4c44f680dcc99",
+                            "dragoon": "61cb6924401b97a01bf075cd75c2f0e04e7b597ee6b1f9e24d93b9a92054c4e2",
+                            "shieldmaiden": "f8411d87bbc8055eebd8c25507079471548ddd5d9fd2571daf973d494f92cfe2",
+                            "valkyrie": "9b746970922b63864367f44eeb2286a5272850eb70f54ec10924f4c02870f7bf",
+                            "tinker": "3bb18a17aad4ab1a0edb730a2e8d8c82568092a1858f72199f5e1d1b8c2513dc",
+                            "machinist": "6e9dba0727c5bca132c7cac2b47d34210b4fcb84d813b27258d077c3ef7b9edf",
                             "gravity_adept": "6ecff8ecd7de74d7927674769091d239842f69a37161c8cae0968ed162dbd356",
                             "void_walker": "3eea60078010fc5066d50d1424b2da309a73f9ef2206b8cb27fe51172a302c94"}
 

@@ -33,6 +33,9 @@ const K = (n: number): string => `mv_cross_k${n}`;
 /** The live classes whose move has six keys and presents on its fourth step (the barbarian pair). */
 const SIX_KEY_CLASSES = ['barbarian', 'berserker'];
 const FIVE_KEY_MOVES = ['blade_dancer.double_spin'];     // RA5: the blade dancer's two cuts, the second on key 4
+/** The shield pair (shared rod, round three): the shield punch hits on step 2, the strike presents the result
+ *  (`resolve`), one hand: [keys, resolve step, present delay]. */
+const SHIELD_MOVES: Record<string, number[]> = { 'shieldmaiden.shield_strike': [4, 3, 6], 'valkyrie.turn_strike': [5, 4, 12] };
 
 beforeAll(async () => { await loadRealRegistries(); setClassCopies(CLASSES); });
 afterEach(() => { setWeaponOverlay(null); vi.restoreAllMocks(); });
@@ -65,7 +68,7 @@ describe('pass RA-F: a move of up to six keys, the pure parts', () => {
     for (const cls of Object.keys(MOTION.attackMoves!)) {
       for (const [id, m] of Object.entries(MOTION.attackMoves![cls].moves)) {
         // the live rows: three keys, presented on the hit, but the barbarian pair's six-key moves (the second swing)
-        expect([moveKeyCount(m), resolveStep(m), presentDelay(m)], `${cls}.${id}`).toEqual(SIX_KEY_CLASSES.includes(cls) ? [6, 4, 12] : FIVE_KEY_MOVES.includes(`${cls}.${id}`) ? [5, 4, 12] : [3, hitStep(m), 0]);
+        expect([moveKeyCount(m), resolveStep(m), presentDelay(m)], `${cls}.${id}`).toEqual(SIX_KEY_CLASSES.includes(cls) ? [6, 4, 12] : FIVE_KEY_MOVES.includes(`${cls}.${id}`) ? [5, 4, 12] : SHIELD_MOVES[`${cls}.${id}`] ?? [3, hitStep(m), 0]);
       }
     }
     const late: AttackMove = { ...cross, resolve: 6 };
@@ -117,7 +120,7 @@ describe('pass RA-F: the validator\'s new rules', () => {
     expect(MOTION.attackMoves!.barbarian).toEqual(SIX.attackMoves!.barbarian);
     for (const [cls, row] of Object.entries(MOTION.attackMoves!)) {
       if (SIX_KEY_CLASSES.includes(cls)) continue;
-      for (const [id, m] of Object.entries(row.moves)) expect([m.resolve, m.effects.some((e) => e.hand)], `${cls}.${id}`).toEqual(FIVE_KEY_MOVES.includes(`${cls}.${id}`) ? [4, true] : [undefined, false]);
+      for (const [id, m] of Object.entries(row.moves)) expect([m.resolve, m.effects.some((e) => e.hand)], `${cls}.${id}`).toEqual(FIVE_KEY_MOVES.includes(`${cls}.${id}`) ? [4, true] : SHIELD_MOVES[`${cls}.${id}`] ? [SHIELD_MOVES[`${cls}.${id}`][1], false] : [undefined, false]);
     }
   });
 

@@ -32,6 +32,8 @@ from PIL import Image
 from gen import monster_sheet_cut as C
 
 REACH = 8       # px either way the whole figure may sit off the rod figure's crop
+WIDE = 48       # a shared-rod class (ruling 2026-12-21): the rod figure's crop holds the erased rod's own reach (a long
+                # gun or a pole out past the body), so a shift found on REACH's bound is searched again this far
 LOCAL = 4       # px either way the fist region is searched round the whole-figure shift
 WIN = 8         # half the fist region's side
 LIMIT = 2.0
@@ -103,10 +105,13 @@ def align(rod: np.ndarray, bare: np.ndarray, at=None, base=(0, 0), reach: int = 
     return best[1]
 
 
-def swap(cls: str, name: str, figs: dict, bare: np.ndarray, grips: dict, hand_cols, log: list[str]) -> dict:
-    """figs[name] becomes the bare figure, grips[name] moves with it; the check row."""
+def swap(cls: str, name: str, figs: dict, bare: np.ndarray, grips: dict, hand_cols, log: list[str],
+         wide: bool = False) -> dict:
+    """figs[name] becomes the bare figure, grips[name] moves with it; the check row. `wide`: see WIDE."""
     rod = figs[name]
     sx, sy = align(rod, bare)
+    if wide and max(abs(sx), abs(sy)) >= REACH:
+        sx, sy = align(rod, bare, reach=WIDE)
     row = {"shift": [sx, sy], "height": [int((rod[..., 3] > 0).any(1).sum()), int((bare[..., 3] > 0).any(1).sum())]}
     g = grips.get(name)
     gg = g.get("drop") if g and "drop" in g else g
