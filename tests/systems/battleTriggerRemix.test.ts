@@ -1,6 +1,6 @@
 /**
- * REMIX_ATB_CORE_PLAN B1b: in Remix a battle opens on the ATB scene (`RemixBattleScene`), except a boss with a form
- * chain (the Chaos fight), which stays on the classic scene until B6; in Classic every battle is the classic scene.
+ * REMIX_ATB_CORE_PLAN B1b: in Remix a battle opens on the ATB scene (`RemixBattleScene`), a boss with a form chain
+ * (the Chaos fight) too since step B6; in Classic every battle is the classic scene.
  */
 import { describe, it, expect, vi, beforeAll, beforeEach, afterAll } from 'vitest';
 import { BattleTrigger } from '../../src/systems/BattleTrigger.js';
@@ -11,7 +11,7 @@ import { createMockGame, testEnemy } from '../helpers/testUtils.js';
 import { installRemix } from '../helpers/remixKits.js';
 
 const made = vi.hoisted(() => [] as string[]);
-const configs = vi.hoisted(() => [] as { opening?: string; formation?: string }[]);
+const configs = vi.hoisted(() => [] as { opening?: string; formation?: string; canRun?: boolean; forms?: { id: string }[] }[]);
 vi.mock('../../src/scenes/BattleScene.js', () => ({ BattleScene: class { constructor() { made.push('classic'); } } }));
 vi.mock('../../src/scenes/battle/remix/RemixBattleScene.js', () => ({ RemixBattleScene: class { constructor(_deps: unknown, config: { opening?: string; formation?: string }) { made.push('remix'); configs.push(config); } } }));
 
@@ -31,11 +31,13 @@ describe('BattleTrigger and the Remix ATB scene', () => {
   afterAll(() => { RemixWorld.apply('classic'); });
   beforeEach(() => { made.length = 0; configs.length = 0; });
 
-  it('Remix: a plain battle opens the ATB scene; a form chain opens the classic scene', async () => {
+  it('Remix: a plain battle opens the ATB scene, and so does a form chain (step B6), with its forms and no Run', async () => {
     const trigger = setup();
     await trigger.triggerBattle(['goblin']);
     await trigger.triggerBattle(['chaos']);
-    expect(made).toEqual(['remix', 'classic']);
+    expect(made).toEqual(['remix', 'remix']);
+    expect(configs[1].forms?.map((f) => f.id)).toEqual(['chaos_orrery']);
+    expect(configs[1].canRun).toBe(false);
   });
 
   it('step B4: a random battle\'s ambush is a Back Attack or Surrounded, drawn after the opening; a set battle has no formation', async () => {

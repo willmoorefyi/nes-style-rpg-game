@@ -19,7 +19,8 @@ import { isProtected } from '../SpellStatus.js';
 import type { DamageEvent, EnemyInstance } from '../types.js';
 import type { AtbClock, NextFill, Speed } from './AtbClock.js';
 import type { AtbRules, RemixBattleRules } from '../../types/remix.js';
-import { STAGGERED, WEAK, executeRemixAttack, executeRemixEnemyAttack, fillAfterFight, remixHits } from './remixFight.js';
+import { STAGGERED, WEAK, executeRemixAttack, executeRemixEnemyAttack, fillAfterFight, remixHits, resolveRemixEnemyAttack } from './remixFight.js';
+import { executeSlam } from '../slamAttack.js';
 import type { BattleRows } from './remixRows.js';
 
 export interface ActionDeps {
@@ -66,6 +67,7 @@ export function resolveCommand(d: ActionDeps, cmd: BattleCommand, isEnemy: boole
   const enemy = isEnemy ? d.enemies.find((e) => e.id === cmd.actorId) : undefined;
   const hero = isEnemy ? undefined : d.partyById.get(cmd.actorId);
   const target = hero && cmd.type === 'fight' ? d.enemies.find((e) => e.id === cmd.targetId) : undefined;
+  const heroRules = d.battle?.heroes;
   const remix = !!d.battle && target?.data.armour !== undefined;   // step B2: a hero on a Remix enemy copy
   const hits = enemy ? enemyHits(enemy) : hero ? (remix && target ? remixHits(hero, target) : partyHits(hero)) : 1;
   if (remix && target && hero) {
@@ -74,6 +76,12 @@ export function resolveCommand(d: ActionDeps, cmd: BattleCommand, isEnemy: boole
     if (key && target.currentHp > 0 && d.stagger(target.id)) d.say(STAGGERED);
   } else if (enemy && cmd.type === 'fight' && cmd.targetId && (d.rows.on || d.battle?.heroes)) {
     executeRemixEnemyAttack(d.hit, enemy.id, cmd.targetId, d.rows.enemyStrike(enemy, cmd.targetId), d.battle?.heroes);
+  } else if (enemy && cmd.type === 'slam' && cmd.targetId && heroRules && enemy.data.attackScale !== undefined) {
+    // step B6: the slam's two strikes take the Remix roll and the rows' factor, as any enemy strike does (B5)
+    executeSlam(d.hit, enemy.id, cmd.targetId, (e, hero, rng, heroId) => {
+      const r = resolveRemixEnemyAttack(e, hero, heroRules, rng);
+      return r.hit ? { ...r, damage: Math.max(1, Math.floor(r.damage * d.rows.enemyStrike(e, heroId))) } : r;
+    });
   } else executeFight(d.hit, cmd, isEnemy);
   if (cmd.type === 'slam') return one('special');
   // the weapon's recovery or reload follows the swing, landed or not

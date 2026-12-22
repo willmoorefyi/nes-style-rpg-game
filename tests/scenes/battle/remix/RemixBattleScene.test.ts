@@ -16,6 +16,7 @@ import { BattleTrigger } from '../../../../src/systems/BattleTrigger.js';
 import type { Game } from '../../../../src/core/Game.js';
 import type { Opening } from '../../../../src/battle/openingRound.js';
 import { Inventory } from '../../../../src/entities/Inventory.js';
+import { formChain } from '../../../../src/battle/bossForms.js';
 import { RemixWorld } from '../../../../src/data/remix/RemixWorld.js';
 import { remixEnemy } from '../../../../src/data/remix/remixBattle.js';
 import { ENEMIES, SPELLS, enemyCopy } from '../../../helpers/balanceData.js';
@@ -28,14 +29,16 @@ beforeAll(installRemix);
 afterAll(() => { RemixWorld.apply('classic'); });
 afterEach(() => { resetSettingsCache(); });   // an Active test must not leave its mode to the next test
 
-interface Opts { typeHints?: string[]; opening?: Opening; canRun?: boolean; enemyHp?: Record<number, number>; before?: (party: ReturnType<typeof remixParty>) => void }
+interface Opts { forms?: boolean; typeHints?: string[]; opening?: Opening; canRun?: boolean; enemyHp?: Record<number, number>; before?: (party: ReturnType<typeof remixParty>) => void }
 function setup(enemies: string[], o: Opts = {}) {
   let pressed: string | null = null;
-  const input = { isPressed: vi.fn(() => false), isJustPressed: vi.fn((a: string) => a === pressed) };
+  const input = { isPressed: vi.fn(() => false), isJustPressed: vi.fn((a: string) => a === pressed), holdOff: vi.fn() };
   const deps = createMockBattleSceneDeps(input as never);
-  const party = remixParty('R', 2);
+  const party = o.forms ? remixParty('S', 8, 40) : remixParty('R', 2);
   o.before?.(party);
-  const scene = new RemixBattleScene(deps, { party, enemies: enemies.map((id) => remixEnemy(enemyCopy(id), RemixWorld.rules)), spells: SPELLS,
+  const foes = enemies.map((id) => remixEnemy(enemyCopy(id), RemixWorld.rules));
+  const scene = new RemixBattleScene(deps, { party, enemies: foes, spells: SPELLS,
+    ...(o.forms ? { forms: formChain(foes, ENEMIES).map((e) => remixEnemy(structuredClone(e), RemixWorld.rules)) } : {}),
     inventory: new Inventory(), opening: o.opening ?? 'first', canRun: o.canRun ?? false, rng: mulberry32(5), atb: atbRules(),
     ...(o.enemyHp ? { enemyHp: o.enemyHp } : {}), ...(o.typeHints ? { typeHints: o.typeHints } : {}) });
   scene.enter();
@@ -228,9 +231,9 @@ describe('which scene the battle trigger opens', () => {
     return game.scenes.register.mock.calls.find((c: unknown[]) => c[0] === 'battle')?.[1];
   }
 
-  it('Remix with the ATB rules loaded: the Remix scene; a fight with a form chain (Chaos) keeps the classic scene', async () => {
+  it('Remix with the ATB rules loaded: the Remix scene, for a fight with a form chain (Chaos) too (step B6)', async () => {
     expect(await opened(['goblin'])).toBeInstanceOf(RemixBattleScene);
-    expect(await opened(['chaos'])).toBeInstanceOf(BattleScene);
+    expect(await opened(['chaos'])).toBeInstanceOf(RemixBattleScene);
   });
 
   it('Classic: the classic scene', async () => {
@@ -317,3 +320,26 @@ describe('step B3b: the enemy types on screen', () => {
     expect(scene.battle.allEnemies[0].data.typeWord).toBe('spectral');
   });
 });
+
+describe('a form chain (step B6)', () => {
+  it('the change waits for its action to end, holds battle time while the interlude plays, and the new form then acts first', () => {
+    const { scene, deps, step } = setup(['chaos'], { forms: true, enemyHp: { 0: 0.701 }, opening: 'normal' });
+    const form = (): string => scene.battle.allEnemies[0].data.id;
+    const changed = (): boolean => (deps.events.emit as ReturnType<typeof vi.fn>).mock.calls.some((c) => c[0] === 'battle:formChange');
+    for (let i = 0; i < 4000 && form() === 'chaos'; i++) step(i % 3 === 0 ? 'confirm' : null);
+    expect(form()).toBe('chaos_orrery');                    // the machine changed it with the action that reached the floor
+    expect(changed()).toBe(false);                          // the view has not: that action is still on stage
+    const during = scene.battle.stage?.action;
+    expect(during?.formChange).toMatchObject({ from: 'chaos', to: 'chaos_orrery' });
+    let held = 0;
+    for (let i = 0; i < 4000 && scene.battle.stage?.action === during; i++) {
+      const t = time(scene);
+      step(i % 3 === 0 ? 'confirm' : null);
+      if (time(scene) === t) held++;
+    }
+    expect(changed()).toBe(true);                           // the swap was shown before the next action
+    expect(held).toBeGreaterThan(0);                        // battle time stood still for it
+    expect(scene.battle.stage?.action).toMatchObject({ actorId: 'enemy_0', isEnemy: true });   // the arrival turn
+  });
+});
+

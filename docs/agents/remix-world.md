@@ -136,9 +136,21 @@ Results and the decisions log: `docs/REMIX_BATTLE_SYSTEM_PLAN.md` (section 13); 
 Plan, results and the decisions log: `docs/REMIX_HEROES_SIDE_PLAN.md` (section 11).
 
 - The numbers are `rules.battle.heroes` in `access.yaml`: `armourScale`, `wardScale`, `landFloor`, the stage tables `enemyAttack` / `enemySpell`, the boss tables `bossAttack` / `bossSpell`, `healPower` (by spell id), `potions` (by item id).
-- `remixBattle.typedEnemy` writes the stage's factors on the copy as `attackScale` and `spellScale`. The ATB path reads those; `damageScale` stays on the copy for the turn-based path (the Chaos fight until B6). Never read the rules in `battle/`.
+- `remixBattle.typedEnemy` writes the stage's factors on the copy as `attackScale` and `spellScale`. The ATB path reads those; `damageScale` stays on the copy for the turn-based path (only when `atb.yaml` fails to load, since B6). Never read the rules in `battle/`.
 - An enemy's strike: `remixFight.resolveRemixEnemyAttack` (called by `executeRemixEnemyAttack`). An enemy's spell on a hero and a hero's heal: the `heroSpellDamage` and `healAmount` hooks of `SpellExecutor`, set by `RemixBattleMachine` (`remixSpellOnHero`, `remixHealOf`). The field heal is `RemixWorld.fieldHeal`, passed to `castFieldSpell`: a heal is the same number in and out of battle.
 - A potion's share is `hpShare` on the Remix copy of the consumable (`remixAccess.remixPotions`), read by `ItemEffects`.
 - A new boss is fitted with its stage's `bossAttack` / `bossSpell`, then its own `tempo` (`TEMPO` in the types tool). Keep an all-party boss spell near 40 % of a hero.
 - After a change: `ATB_REPORT=1 npx vitest run tests/balance/remixHeroes.test.ts tests/balance/remixAtb.test.ts tests/balance/remixReference.test.ts`, then re-baseline. Unit tests: `tests/battle/remix/remixHeroes.test.ts`.
 - Scenario: `remix_heroes_battle`.
+
+## The ATB battle, step B6: Chaos and form chains (2026-12-22)
+
+Results and the decisions log: `docs/REMIX_BATTLE_SYSTEM_PLAN.md` (section 14).
+
+- Every Remix battle opens `RemixBattleScene`, a form chain too. The form rules are the classic ones (`src/battle/bossForms.ts`); the machine calls them after each action (`remixForms.changeForm`) and carries the change on `StagedAction.formChange`. Do not write a second copy of a floor or a chain rule.
+- The scene's `RemixInterludes` (`src/scenes/battle/remix/remixInterludes.ts`) owns the classic `FormChangeView`: `note(action)` when an action takes the stage, `line(message)` for a phase line that names a script, `update(dt, confirm, due)` each frame (true: the battle waits). Interlude scripts and the colossus view are Classic's (`docs/agents/chaos-boss-forms.md`).
+- An enemy's own factors: `hp`, `attack`, `spell` on its row of `remix/enemies.yaml`, written from `OWN` in `assets-src/tools/remix_enemy_types.py` (re-run the tool). They multiply the stage's boss tables. Use them for a boss whose party is not its stage's (Chaos at level 40).
+- An enemy special that strikes (the slam) takes the Remix roll through a parameter (`executeSlam(deps, id, target, resolve)`); a new one does the same in `remixActions.ts`.
+- After a change to Chaos, the boss tables or the clock: `ATB_REPORT=1 npx vitest run tests/balance/remixChaos.test.ts`, then re-baseline `MEASURED`. Unit tests: `tests/battle/remix/remixForms.test.ts`, "a form chain" in `tests/scenes/battle/remix/RemixBattleScene.test.ts`. Harness: `tests/helpers/remixChaos.ts`.
+- Scenarios: `remix_chaos`, `remix_chaos_core`.
+

@@ -141,8 +141,8 @@ export class BattleTrigger {
       ...(forms.length > 0 ? { forms } : {}),
       ...(enemyHp ? { enemyHp } : {}),
     };
-    // Remix: the ATB battle (docs/REMIX_ATB_CORE_PLAN.md 3); a fight with a form chain keeps the classic scene until B6
-    const atb = forms.length === 0 ? RemixWorld.atb : null;
+    // Remix: the ATB battle (docs/REMIX_ATB_CORE_PLAN.md 3); since step B6 a fight with a form chain (Chaos) too
+    const atb = RemixWorld.atb;
     const formation = atb ? formationFor(sceneConfig.opening ?? 'normal', this.openingRng) : undefined;   // step B4
     const remix = atb ? openRemixScene(deps, { ...sceneConfig, atb, formation }) : null;
     const counting = !remix && onEnd ? new RoundCountingBattleScene(deps, sceneConfig) : null;

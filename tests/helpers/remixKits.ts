@@ -80,9 +80,9 @@ function best(c: Character, slot: EquipmentSlot, pool: ItemData[], score: () => 
 
 /** `o.weapon`: this piece whatever the stage sells; `o.families`: the weapon is the best of these families (a line's own
  *  weapons are taken even when bare hands would score higher). */
-export function remixMember(cls: string, stage: Stage, index = 0, o: { weapon?: string; families?: string[] } = {}): Character {
+export function remixMember(cls: string, stage: Stage, index = 0, o: { weapon?: string; families?: string[]; level?: number } = {}): Character {
   const id = stage >= 5 ? PROMOTED[cls] ?? cls : cls;
-  const c = new Character({ name: `${id}${index}`, classData: ClassRegistry.getClass(id)!, level: STAGE_LEVEL[stage] });
+  const c = new Character({ name: `${id}${index}`, classData: ClassRegistry.getClass(id)!, level: o.level ?? STAGE_LEVEL[stage] });
   const pool = available(stage);
   const home = o.families ?? HOME[cls];
   const forced = o.weapon ? ItemRegistry.getItem(o.weapon) : undefined;
@@ -110,8 +110,8 @@ function spellSold(spellId: string, stage: Stage): boolean {
   return read<ShopData[]>('shops.yaml').some((s) => s.type === 'magic' && (townOf(s.id) ?? 99) <= stage && s.inventory.includes(spellId));
 }
 
-export function remixParty(which: 'S' | 'R', stage: Stage): Character[] {
-  return (which === 'S' ? PARTY_S : PARTY_R).map((cls, i) => remixMember(cls, stage, i));
+export function remixParty(which: 'S' | 'R', stage: Stage, level?: number): Character[] {
+  return (which === 'S' ? PARTY_S : PARTY_R).map((cls, i) => remixMember(cls, stage, i, { level }));
 }
 
 /** One line per hero: class, level, the worn ids (for a test's report). */

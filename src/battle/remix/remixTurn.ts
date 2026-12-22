@@ -4,6 +4,7 @@
  * turns (after the confusion roll); a hero's stored command is re-aimed if its target fell; the action resolves;
  * end-of-turn poison applies; the bosses' phases are checked. Pure logic on the battle's objects.
  */
+import type { FormChangeResult } from '../bossForms.js';
 import type { NextFill } from './AtbClock.js';
 import type { Character } from '../../entities/Character.js';
 import type { AtbRules, StageKind } from '../../types/remix.js';
@@ -36,6 +37,8 @@ export interface StagedAction {
   missed: boolean;
   /** The boss phase lines this action brought on (also the last of `messages`): the view shows each with time stopped. */
   phase: BattleMessage[];
+  /** Step B6: the form change this action brought on (the view plays its interlude once the action is shown). */
+  formChange?: FormChangeResult;
   /** Step B2: the fill that follows this action when it is not the actor's usual one (a recovery, a reload). */
   nextFill?: NextFill;
 }

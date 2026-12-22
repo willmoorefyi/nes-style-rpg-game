@@ -33,6 +33,8 @@ import { HINT_FRAMES, RemixLog, logLine } from './remixLog.js';
 import { RemixMenus } from './remixMenus.js';
 import { RemixStage } from './remixStage.js';
 import { RemixRowView } from './remixRowView.js';
+import { RemixInterludes } from './remixInterludes.js';
+import type { BattleMessage } from '../../../battle/ActionResolution.js';
 import type { RemixBattleConfig } from '../../../battle/remix/remixRows.js';
 
 export type RemixPhase = 'intro' | 'battle' | 'escaping' | 'end';
@@ -57,12 +59,13 @@ export class RemixBattleScene implements Scene {
   private messageWindow!: Window;
   private runAway!: RunAwayView;
   private activeHero!: ActiveHeroMarker;
+  private interludes!: RemixInterludes;
   private devClock: BattleDevClock | null = null;
   private phase: RemixPhase = 'intro';
   private timer = 0;
   /** Frames battle time is stopped for (a boss's phase line, a hero's fall); the phase lines waiting; the one up. */
   private hold = 0;
-  private phaseLines: string[] = [];
+  private phaseLines: BattleMessage[] = [];
   private introLines: string[] = [];
   private phaseLine: string | null = null;
   private notice: string | null = null;
@@ -118,6 +121,8 @@ export class RemixBattleScene implements Scene {
     this.menus = new RemixMenus({ machine: battle, config, spells: this.spells, events: deps.events, input: deps.input, commandWindow,
       listWindow: enemyWindow, display: this.display, targeting, activeHero: this.activeHero,
       notice: (text) => { this.notice = text; this.showBanner(); } });
+    this.interludes = new RemixInterludes({ battle, display: this.display, events: deps.events, input: deps.input,
+      setMessage: (text) => { this.phaseLine = text || null; this.showBanner(); }, music: (id) => { void deps.audio?.playMusic(id); } });
     this.gauges = new RemixGauges(this.display.partyPanel);
     this.timeline = new RemixTimeline(battle, this.layers.hud, this.messageWindow.contentX);
 
@@ -168,13 +173,19 @@ export class RemixBattleScene implements Scene {
     const { battle } = this;
     if (this.deps.input.isJustPressed('start')) { battle.paused = !battle.paused; this.showBanner(); }
     if (battle.paused) return;
-    if (this.hold > 0) {
+    // step B6: a form change waits for its action's last frame, a fall's hold and the phase lines; its interlude holds the battle
+    const due = this.interludes.pending && this.hold <= 0 && this.phaseLines.length === 0 && (!battle.stage || battle.stage.left <= dt / 60 || !this.stage.playing);
+    if (due) this.stage.finish();
+    if (this.interludes.update(dt, this.deps.input.isJustPressed('confirm'), due)) { /* the battle waits */ } else if (this.hold > 0) {
       this.hold -= dt;
       if (this.hold <= 0 && this.phaseLine !== null) { this.phaseLine = null; this.showBanner(); }
     } else if (this.phaseLines.length > 0 && this.stage.presented) {   // shown once its action is presented
-      this.phaseLine = this.phaseLines.shift() ?? null;
-      this.hold = holdFrames(BATTLE_MESSAGE_FRAMES);
-      this.showBanner();
+      const line = this.phaseLines.shift();
+      if (line && !this.interludes.line(line)) {   // a line that names a script (the crack) plays it instead
+        this.phaseLine = line.text;
+        this.hold = holdFrames(BATTLE_MESSAGE_FRAMES);
+        this.showBanner();
+      }
     } else {
       this.menus.update(dt);
       battle.listOpen = this.menus.stopsTime && getSettings().battleMode === 'wait';   // Active: no list stops time (13.1)
@@ -183,11 +194,12 @@ export class RemixBattleScene implements Scene {
       if (action) {
         this.actions++;
         this.stage.play(action, diffStatuses(before, statusSets(battle)));
-        this.phaseLines.push(...action.phase.map((m) => m.text).filter((t) => t));
+        this.phaseLines.push(...action.phase.filter((m) => m.text || m.interlude));
+        this.interludes.note(action);
       }
     }
     this.stage.update(dt);
-    if (battle.isOver && !this.stage.playing) this.finish();
+    if (battle.isOver && !this.stage.playing && !this.interludes.playing) this.finish();
   }
 
   /** The banner on screen: Pause, a boss's phase line, a menu's notice; else the log. */
@@ -198,6 +210,7 @@ export class RemixBattleScene implements Scene {
   private finish(): void {
     const { battle, deps } = this;
     this.menus.close();
+    this.display.colossus.clearSky();   // the forms' sky dim ends with the battle
     this.display.updatePartyDisplay();
     this.display.updateEnemySprites(this.effects.dyingEnemies);
     this.display.updatePartySprites();

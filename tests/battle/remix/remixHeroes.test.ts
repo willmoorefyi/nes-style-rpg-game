@@ -36,7 +36,7 @@ describe('the stage tables on the copy', () => {
     expect(one('ogre').data).toMatchObject({ attackScale: h.enemyAttack[3], spellScale: h.enemySpell[3] });
     expect(one('lich').data).toMatchObject({ attackScale: h.bossAttack![4], spellScale: h.bossSpell![4] });
     expect(enemyCopy('ogre').attackScale).toBeUndefined();
-    expect(one('ogre').data.damageScale).toBe(RemixWorld.rules!.enemyDamage);   // kept for the turn-based path (Chaos until B6)
+    expect(one('ogre').data.damageScale).toBe(RemixWorld.rules!.enemyDamage);   // kept for the turn-based path (only when atb.yaml fails to load, since B6)
   });
 });
 

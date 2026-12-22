@@ -45,6 +45,11 @@ def _encounter_ids(encounters: list | None) -> set[str]:
 # reference parties win 15 to 19 % of his fight, at 0.5 45 to 54 %.
 TEMPO = {"lich": 0.55}
 
+# An enemy's own factors on its stage's boss HP, attack and spell factors (step B6, REMIX_BATTLE_SYSTEM_PLAN.md 14):
+# the Chaos forms against the level-40 party (stage 8's boss factors are fitted to the level-34 bosses).
+_CHAOS = "hp: 1.4, attack: 0.7, spell: 0.6"
+OWN = {i: _CHAOS for i in ("chaos", "chaos_orrery", "chaos_horizon", "chaos_horizon_core")}
+
 
 # The battle types (REMIX_BATTLE_PLAN.md 3), by hand; an enemy not listed is plain. Stages 1 and 2 are plain but for
 # the grey alpha and the shark (a first beast each). The Chaos forms stay plain (the Chaos fight is not retuned).
@@ -145,7 +150,7 @@ def render() -> str:
     for s in range(1, 9):
         mine = [i for i, v in rows.items() if v == s]
         lines.append(f"  # G{s} ({len(mine)})")
-        lines += [f"  {i}: {{stage: {s}{', boss: true' if i in bosses else ''}{f', tempo: {TEMPO[i]}' if i in TEMPO else ''}{f', type: {TYPE_OF[i]}' if i in TYPE_OF else ''}{', row: rear' if i in REAR else ''}{', ranged: true' if i in RANGED else ''}}}" for i in mine]
+        lines += [f"  {i}: {{stage: {s}{', boss: true' if i in bosses else ''}{f', tempo: {TEMPO[i]}' if i in TEMPO else ''}{f', type: {TYPE_OF[i]}' if i in TYPE_OF else ''}{', row: rear' if i in REAR else ''}{', ranged: true' if i in RANGED else ''}{f', {OWN[i]}' if i in OWN else ''}}}" for i in mine]
     return "\n".join(lines) + "\n"
 
 

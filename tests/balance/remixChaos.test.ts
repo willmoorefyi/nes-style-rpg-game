@@ -1,0 +1,65 @@
+/**
+ * Step B6 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 14): the Chaos fight on the Remix ATB machine against the mode plan's
+ * Chaos row (REMIX_MODE_PLAN.md 12): party S of the Remix kits at stage 8 and level 40, 400 seeds a policy. Guardrails:
+ * each number is pinned near its measured value (in the name); re-baseline with a note. `ATB_REPORT=1` prints them.
+ */
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { RemixWorld } from '../../src/data/remix/RemixWorld.js';
+import { CHAOS_FORMS, type ChaosPolicy } from '../helpers/chaosBattle.js';
+import { runChaosAtb, type ChaosAtbRun } from '../helpers/remixChaos.js';
+import { installRemix } from '../helpers/remixKits.js';
+
+beforeAll(installRemix);
+afterAll(() => { RemixWorld.apply('classic'); });
+
+const SEEDS = 400;
+const median = (xs: number[]): number => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)] ?? 0;
+const cache = new Map<ChaosPolicy, ChaosAtbRun[]>();
+function runs(policy: ChaosPolicy): ChaosAtbRun[] {
+  let r = cache.get(policy);
+  if (!r) {
+    r = Array.from({ length: SEEDS }, (_, i) => runChaosAtb(i + 1, policy));
+    cache.set(policy, r);
+    if (process.env.ATB_REPORT) {
+      const wins = r.filter((x) => x.win);
+      console.log(policy, 'win %', (100 * wins.length) / SEEDS, 'party turns', median(wins.map((x) => x.partyTurns)), 'seconds', median(wins.map((x) => x.seconds)).toFixed(1),
+        'acts', CHAOS_FORMS.map((f) => median(wins.map((x) => x.acts.get(f) ?? 0))).join('/'),
+        'twice %', (100 * wins.filter((x) => CHAOS_FORMS.every((f) => (x.acts.get(f) ?? 0) >= 2)).length) / Math.max(1, wins.length));
+    }
+  }
+  return r;
+}
+
+/** [policy, win % measured, median party turns of a win, median seconds of a win]. */
+const MEASURED: Array<[ChaosPolicy, number, number, number]> = [
+  ['typical', 90.25, 60, 98],
+  // under the plan's [85, 98] band: the policy heals at 30 % only and carries no items (logged, plan section 14)
+  ['aggressive', 77.75, 57, 94],
+];
+
+describe('the Chaos fight on ATB (step B6)', () => {
+  for (const [policy, win, turns, seconds] of MEASURED) {
+    it(`${policy}: wins ${win} % (within 4 points), median ${turns} party turns (within 4; the plan's 60 within 20 %), ${seconds} s`, () => {
+      const r = runs(policy), wins = r.filter((x) => x.win);
+      expect(Math.abs((100 * wins.length) / SEEDS - win)).toBeLessThanOrEqual(4);
+      expect(Math.abs(median(wins.map((x) => x.partyTurns)) - turns)).toBeLessThanOrEqual(4);
+      expect(median(wins.map((x) => x.partyTurns))).toBeGreaterThanOrEqual(48);
+      expect(median(wins.map((x) => x.partyTurns))).toBeLessThanOrEqual(72);
+      expect(Math.abs(median(wins.map((x) => x.seconds)) - seconds)).toBeLessThanOrEqual(8);
+    });
+
+    it(`${policy}: every form acts at least twice in 98 % of wins`, () => {
+      const wins = runs(policy).filter((x) => x.win);
+      const twice = wins.filter((x) => CHAOS_FORMS.every((f) => (x.acts.get(f) ?? 0) >= 2)).length;
+      expect(twice / wins.length).toBeGreaterThanOrEqual(0.98);
+    });
+
+    it(`${policy}: invariant: the forms come in chain order, each with its arrival turn, and the crack is said before the Core`, () => {
+      for (const x of runs(policy)) {
+        expect(x.formOrder).toEqual(CHAOS_FORMS.slice(0, x.formOrder.length));
+        expect(x.arrivals).toBe(x.formOrder.length - 1);
+        if (x.reachedF4) expect(x.crackBeforeF4).toBe(true);
+      }
+    });
+  }
+});

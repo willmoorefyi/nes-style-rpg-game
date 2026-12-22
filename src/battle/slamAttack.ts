@@ -1,6 +1,8 @@
 import type { Character } from '../entities/Character.js';
 import type { PhysicalHitDeps } from './physicalHit.js';
 import { attackLine, resolveEnemyAttack } from './PhysicalAttack.js';
+import type { PhysicalResult } from './DamageFormula.js';
+import type { EnemyInstance } from './types.js';
 
 /** The slam's default target count (the validator allows only 2). */
 const SLAM_TARGETS = 2;
@@ -11,7 +13,8 @@ const SLAM_TARGETS = 2;
  * is rolled with the normal physical formula, and each hit makes its own damage event, in target order. The action
  * counts as missed only when every target was missed.
  */
-export function executeSlam(deps: PhysicalHitDeps, enemyId: string, targetId: string): void {
+export function executeSlam(deps: PhysicalHitDeps, enemyId: string, targetId: string,
+  resolve: (enemy: EnemyInstance, hero: Character, rng: () => number, heroId: string) => PhysicalResult = resolveEnemyAttack): void {
   const enemy = deps.enemies.find(e => e.id === enemyId);
   const first = deps.partyMember(targetId);
   if (!enemy || !first || enemy.currentHp <= 0 || first.currentHp <= 0) return;
@@ -27,7 +30,7 @@ export function executeSlam(deps: PhysicalHitDeps, enemyId: string, targetId: st
   }
   let landed = 0;
   for (const [id, hero] of targets) {
-    const result = resolveEnemyAttack(enemy, hero, deps.rng);
+    const result = resolve(enemy, hero, deps.rng, id);
     if (!result.hit) {
       deps.say(`${enemy.displayName} missed ${hero.name}!`);
       continue;

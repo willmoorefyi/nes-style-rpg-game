@@ -7074,6 +7074,32 @@
   items: { potion: 5 }
   gold: 100
   enemies: [ogre, ogre_mage, ogre]
+# Step B6 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 14): the Chaos fight on the ATB battle, five heroes in stage-8 gear.
+# remix_chaos plays F1 -> F4; remix_chaos_core starts F3 just above the crack (0.25) and the Core's floor (0.15).
+- id: remix_chaos
+  name: B6 - Remix, Chaos on ATB (the four forms, the interludes and arrival turns), a level-40 party of five
+  mode: battle
+  gameMode: remix
+  party: &remix_chaos_party
+    - { class: knight, name: KNGT, level: 40, equipment: [joyeuse, mythril_shield, crystal_plate, mythril_helm, pro_ring], spells: [] }
+    - { class: berserker, name: BSRK, level: 40, equipment: [labrys, behemoth_hide, mythril_helm, pro_ring], spells: [] }
+    - { class: master, name: MSTR, level: 40, equipment: [kaiser_knuckles], spells: [] }
+    - { class: white_wizard, name: WWIZ, level: 40, equipment: [seraphs_mace, elven_cloak, robe_of_stars, sages_hat, pro_ring], spells: [{ id: cure3, level: 5 }, { id: hel2, level: 5 }, { id: life, level: 5 }, { id: cur4, level: 7 }, { id: hel3, level: 7 }, { id: cure2, level: 3 }] }
+    - { class: black_wizard, name: BWIZ, level: 40, equipment: [assassins_dagger, elven_cloak, robe_of_stars, sages_hat, pro_ring], spells: [{ id: nuke, level: 8 }, { id: ice3, level: 7 }, { id: lit3, level: 6 }, { id: fir3, level: 5 }, { id: fast, level: 4 }] }
+  items: { potion: 9, hi_potion: 9, ether: 5, phoenix_down: 5 }
+  gold: 1000
+  enemies: [chaos]
+  background: assets/backgrounds/rim.webp
+- id: remix_chaos_core
+  name: B6 - Remix, Chaos on ATB from the Last Horizon (the crack, then the Core laid bare)
+  mode: battle
+  gameMode: remix
+  party: *remix_chaos_party
+  items: { potion: 9, hi_potion: 9, ether: 5, phoenix_down: 5 }
+  gold: 1000
+  enemies: [chaos_horizon]
+  enemyHp: { 0: 0.27 }
+  background: assets/backgrounds/rim.webp
 - id: remix_five_field
   name: RE1 - Remix, a party of five on the field (Cornelia weapon shop)
   mode: field

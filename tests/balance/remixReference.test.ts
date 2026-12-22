@@ -9,7 +9,7 @@
  * to them; the first recording had none (the classic balance harness never attached it), so its caster bosses only
  * fought: Astos 99.7 / 92.7 -> 75.7 / 45.3 %, Lich 86.3 / 57 -> 56.7 / 22.3 %, the Ashen Queen 96.7 / 83 -> 99.7 / 93.3 %.
  *
- * Re-baselined 2026-12-22 (step B2): this turn-based path (kept for Chaos until B6) now sees B2's kits (the family
+ * Re-baselined 2026-12-22 (step B2): this turn-based path (the fallback when atb.yaml fails to load, since B6) now sees B2's kits (the family
  * attack stats, the gun retune, the monk's bare hands at 0.6) and the boss HP table (stage 4 x1.75, stage 5 x2.5), but
  * not the Remix armour formula, recovery or reload: Astos 75.7 / 45.3 -> 52.7 / 62.3 %, Lich 56.7 / 22.3 -> 28.3 / 35.7 %,
  * the Ashen Queen 99.7 / 93.3 -> 89 / 96.7 %. It is a reference beside the ATB numbers, no longer a target.

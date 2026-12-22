@@ -5,6 +5,7 @@
  * rewards are the classic functions, called at the turn boundary (remixTurn.ts).
  */
 import type { Character } from '../../entities/Character.js';
+import type { EnemyData } from '../../types/index.js';
 import type { AtbRules, RemixBattleRules } from '../../types/remix.js';
 import { RemixWorld } from '../../data/remix/RemixWorld.js';
 import { scaleReward } from '../../core/Boosts.js';
@@ -20,7 +21,9 @@ import { xpShare } from '../Rewards.js';
 import { SpellExecutor } from '../SpellExecutor.js';
 import { losesTurn, type TickSubject } from '../StatusTick.js';
 import type { BattleView, EnemyInstance, NextActionInfo } from '../types.js';
-import { AtbClock } from './AtbClock.js';
+import { AtbClock, type ClockUnit } from './AtbClock.js';
+import { changeForm } from './remixForms.js';
+import { actionInfo } from './remixInfo.js';
 import { enemyPace, heroPace } from './atbRules.js';
 import { remixHealOf, remixSpellOn, remixSpellOnHero } from './remixFight.js';
 import { applyOpening, endFirstStrike } from './remixOpening.js';
@@ -51,6 +54,9 @@ export class RemixBattleMachine implements BattleView {
   readonly rows: BattleRows;
   /** Enemies staggered since their own last turn (at most once between two of them). */
   private readonly staggered = new Set<string>();
+  /** Step B6: the form records this battle can reach; the clock's units (a new form takes its own pace). */
+  private readonly forms: ReadonlyMap<string, EnemyData>;
+  private readonly units: ClockUnit[];
 
   constructor(private readonly config: RemixBattleConfig, readonly rules: AtbRules, private readonly rng: () => number = Math.random,
     battle: RemixBattleRules | undefined = RemixWorld.rules?.battle) {
@@ -61,10 +67,12 @@ export class RemixBattleMachine implements BattleView {
     applyStartHp(this.enemies, config.enemyHp);
     this.rows = new BattleRows(battle?.rows, this.partyById, this.enemies, config.formation);
     for (const e of this.enemies) if (e.data.ai) e.aiBehavior = dataDrivenAI(e.data.ai, spells) ?? undefined;
-    this.clock = new AtbClock(rules, [
+    this.forms = new Map((config.forms ?? []).map((f) => [f.id, f]));
+    this.units = [
       ...config.party.map((c, i) => ({ id: partyId(i), pace: heroPace(c.stats.agility, rules), active: () => c.currentHp > 0 && !c.statusTracker.has('stone') })),
       ...this.enemies.map((e) => ({ id: e.id, pace: enemyPace(e.data, rules), active: () => e.currentHp > 0 })),
-    ]);
+    ];
+    this.clock = new AtbClock(rules, this.units);
     const say = (text: string): void => { this.log.messages.push({ text }); };
     const damage: TurnHost['actions']['damage'] = (e) => { this.log.damageEvents.push(e); };
     const partyIds = this.party.map((_, i) => partyId(i));
@@ -107,8 +115,8 @@ export class RemixBattleMachine implements BattleView {
   /** A first strike's window is open (the enemies wait; Run cannot fail). */
   get firstStrikeOpen(): boolean { return this.firstStrike.size > 0; }
   getPartyId(index: number): string { return partyId(index); }
-  /** The display manager's question (the colossus view): no Remix battle has one before step B6. */
-  peekNextAction(): NextActionInfo | null { return null; }
+  /** The display manager's question (the colossus view's cast kind): the action on stage. */
+  peekNextAction(): NextActionInfo | null { return this.onStage ? actionInfo(this.onStage.action, this, this.config.spells ?? []) : null; }
   setEnemyAI(index: number, ai: AIBehavior): void { if (this.enemies[index]) this.enemies[index].aiBehavior = ai; }
 
   startBattle(): void {
@@ -212,6 +220,7 @@ export class RemixBattleMachine implements BattleView {
       this.staggered.delete(entry.id);
       this.firstStrike.delete(entry.id);
       this.onStage = { action, left: action.seconds };
+      this.changeForm(action);
       if (!this.pending && this.livingEnemies.length === 0) this.pending = 'victory';
       else if (!this.pending && this.livingParty.every((c) => c.statusTracker.has('stone'))) this.pending = 'defeat';
       this.settle();
@@ -224,8 +233,30 @@ export class RemixBattleMachine implements BattleView {
   private endStage(): void {
     const action = this.onStage?.action;
     this.onStage = null;
-    if (action) { this.clock.reset(action.actorId, action.nextFill); this.waiting.delete(action.actorId); }
+    // an actor that is waiting again (a form's arrival turn, step B6) keeps its full gauge and its place
+    if (action && !this.queue.some((q) => q.id === action.actorId)) { this.clock.reset(action.actorId, action.nextFill); this.waiting.delete(action.actorId); }
     if (this.pending) this.finish(this.pending);
+  }
+
+  /**
+   * Step B6: a form reached by this action changes now (the classic rule). The new form takes its own pace, loses
+   * Haste, Slow and a stagger's mark, and with an arrival turn goes to the head of the queue with a full gauge.
+   */
+  private changeForm(action: StagedAction): void {
+    const say = (text: string): void => { action.messages.push({ text }); };
+    const fc = this.livingParty.length > 0 ? changeForm(this.forms, this.config.spells ?? [], this.party, this.enemies, this.host.turns.get(action.actorId) ?? 1, this.rng, say) : null;
+    if (!fc) return;
+    const id = fc.enemy.id, unit = this.units.find((u) => u.id === id);
+    action.formChange = fc.change;
+    if (unit) unit.pace = enemyPace(fc.enemy.data, this.rules);
+    this.clock.clearSpeed(id);
+    this.staggered.delete(id);
+    if (!fc.arrival) return;
+    const at = this.queue.findIndex((q) => q.id === id);
+    if (at >= 0) this.queue.splice(at, 1);
+    this.clock.set(id, 1);
+    this.waiting.add(id);
+    this.queue.unshift({ id, isEnemy: true });
   }
 
   /**

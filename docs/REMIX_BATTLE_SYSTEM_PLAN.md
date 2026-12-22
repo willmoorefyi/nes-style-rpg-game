@@ -110,7 +110,7 @@ Each step ends on `npm run play`; B1 and B5 get their own plan and review.
 | B3b (done, section 12) | Types switched on; the player's view | The three-view match-up table; the fights |
 | B4 (done, section 13) | Rows and reach on both sides, openings, stagger, the layout's rear band | Sections 4 and 5; layout fit tests |
 | B5 (done: `docs/REMIX_HEROES_SIDE_PLAN.md`, result in its section 11) | The heroes' side and heals | Its bands |
-| B6 | Chaos under ATB: form chains, interludes, arrival, the colossus view | The mode plan's Chaos row |
+| B6 (done: result in section 14) | Chaos under ATB: form chains, interludes, arrival, the colossus view | The mode plan's Chaos row |
 | Then | Abilities with Defend, MP, item cooldowns, stat deltas (the mode plan's RX2 to RX5) | theirs |
 
 - The turn-based Remix battle stays the path for the Chaos fight until B6, and is removed after B6. From B1 every other Remix battle is ATB.
@@ -258,3 +258,39 @@ Stagger, as the share of the enemies' actions it takes (party R with a bow, spar
 **Not built**: the mirrored view of a Back Attack and the two-sided view of Surrounded (the banner line and the rules only); the step between the rows is a snap, not an animation; the Order screen shows the row as a word, with no picture.
 
 Scenario `remix_rows_battle`.
+
+## 14. B6 result (2026-12-22)
+
+Every Remix battle is now an ATB battle: `BattleTrigger` opens the Remix scene for a form chain too (the Chaos fight), with its forms and no Run.
+
+**Built**
+
+- **The machine** (`RemixBattleMachine`, `remixForms.changeForm`): the classic form rules (`bossForms.resolvePendingForms`) run at the turn boundary, right after the action that reached a form's floor. The floor stops that hit (the classic `setEnemyHp`), the change is carried on the staged action (`StagedAction.formChange`), the new form takes its own pace and loses Haste, Slow, its statuses and a stagger's mark. With an arrival turn the new form goes to the head of the queue with a full gauge, and an action it had waiting is dropped (the mode plan's cast-cancel rule: an enemy chooses at its turn, so nothing was cast). One change an action; the chain runs F1 to F4.
+- **The slam** uses the Remix enemy roll (`slamAttack.executeSlam` takes the roll as a parameter; Classic passes none and is unchanged).
+- **The scene** (`remixInterludes.ts`, `RemixBattleScene`): the classic `FormChangeView` plays the interlude once the action that brought the change has played; battle time stands still for it, and the arrival turn follows. A phase line that names a script (the crack) plays that script in place of the line. The colossus view works as in Classic (the routed poses; `peekNextAction` gives the action on stage for the cast kind). The sky dim ends with the battle.
+- **Chaos's own numbers**: `remix/enemies.yaml` rows may carry `hp`, `attack` and `spell`, factors on the stage's boss tables (`OWN` in `assets-src/tools/remix_enemy_types.py`). The four forms: `hp: 1.4, attack: 0.7, spell: 0.6` (a pool of 42,000).
+- Scenarios `remix_chaos` (F1 to F4) and `remix_chaos_core` (F3 from just above the crack).
+
+**Measured** (`tests/balance/remixChaos.test.ts`, 400 seeds a policy; party S of the Remix kits at stage 8 and level 40: knight, berserker, master, white wizard, black wizard; no items)
+
+| Policy | Win | Median party turns | Median seconds | Chaos's actions by form | Every form acts twice |
+|---|---|---|---|---|---|
+| typical | 90.25 % | 60 | 98 | 4 / 4 / 4 / 3 | 100 % of wins |
+| aggressive | 77.75 % | 57 | 94 | 4 / 4 / 4 / 3 | 100 % of wins |
+
+Invariants over the 800 runs: the forms come in chain order, each change is followed by the new form's turn, and the crack is said before the Core.
+
+**Decisions log**
+
+1. The party is party S of the Remix kits at level 40, not the classic `chaos_forms` four plus a black wizard: the classic party wears Classic gear, which a Remix save cannot hold.
+2. With stage 8's boss factors alone (HP 1.5, attack 6.2, spell 2.5) the fight measured 66 % in 43 party turns: the factors are fitted to the level-34 bosses. Chaos takes its own factors instead of a stage of its own.
+3. The typical policy sits in the lower half of the plan's [85, 98] band (the user's ruling: a battle is a challenge). The aggressive policy (heals at 30 % only) measures 77.75 %, under the band; with attack 0.65 it measures 84.75 % and typical 94 %. Kept at 0.7; a guardrail, pinned.
+4. Not measured with a jester (the mode plan's settled item 19): the class has no Showstopper yet (the abilities pass).
+5. The harness's policies carry no items; the scenario's party has potions and phoenix downs, so play is easier than the table.
+6. Browser (headless, `?mute=1`; shots under `$TF_WIP_DIR/review/remix-atb/b6/`): `remix_chaos` to victory through the three interludes and the crack with Fight alone (79.5 battle seconds), `remix_chaos_core` to victory; no console warnings. Seen and left: a command menu that was open stays on screen during an interlude (it takes no input until the interlude ends); a number over the Sovereign's head can cross the timeline row.
+
+**Left for later**
+
+- The turn-based Remix path (the classic scene with Remix records, `damageScale`, `tests/helpers/remixFights.ts`' turn-based reference) now runs only when `atb.yaml` fails to load. Its removal is a cleanup of its own, with the abilities pass.
+- Showstopper against the forms; a new form's pace is tested only through the real records (all four are bosses of one tempo).
+

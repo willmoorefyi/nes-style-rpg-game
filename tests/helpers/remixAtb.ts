@@ -6,6 +6,7 @@
 import type { BattleCommand } from '../../src/battle/BattleCommands.js';
 import { readAtbRules } from '../../src/battle/remix/atbRules.js';
 import { RemixBattleMachine } from '../../src/battle/remix/RemixBattleMachine.js';
+import type { StagedAction } from '../../src/battle/remix/remixTurn.js';
 import type { Opening } from '../../src/battle/openingRound.js';
 import type { Character } from '../../src/entities/Character.js';
 import { Inventory } from '../../src/entities/Inventory.js';
@@ -64,13 +65,19 @@ export interface AtbRun {
   log: string[];
 }
 
-export interface AtbOptions { potions?: number; opening?: Opening; maxSeconds?: number; canRun?: boolean; rules?: AtbRules }
+export interface AtbOptions {
+  potions?: number; opening?: Opening; maxSeconds?: number; canRun?: boolean; rules?: AtbRules;
+  /** Step B6: the form records the battle can reach; a policy of the caller's; each action as it takes the stage. */
+  forms?: EnemyData[];
+  choose?: (m: RemixBattleMachine, id: string) => BattleCommand;
+  onAction?: (a: StagedAction, m: RemixBattleMachine) => void;
+}
 
 export function runAtbBattle(party: Character[], enemies: EnemyData[], spells: SpellData[], policy: AtbPolicy, rng: () => number,
   opts: AtbOptions = {}): AtbRun {
   const inventory = new Inventory();
   if (opts.potions) inventory.add('potion', opts.potions);
-  const m = new RemixBattleMachine({ party, enemies, spells, inventory, canRun: opts.canRun ?? false, opening: opts.opening },
+  const m = new RemixBattleMachine({ party, enemies, spells, inventory, canRun: opts.canRun ?? false, opening: opts.opening, forms: opts.forms },
     opts.rules ?? atbRules(), rng);
   m.startBattle();
   m.begin();
@@ -79,7 +86,7 @@ export function runAtbBattle(party: Character[], enemies: EnemyData[], spells: S
   let staged = 0, waited = 0, started = 0;
   const max = opts.maxSeconds ?? 900;
   while (!m.isOver && m.clock.time < max) {
-    if (m.livingEnemies.length > 0) for (const id of [...m.ready]) m.submit(chooseCommand(m, id, policy, rng));
+    if (m.livingEnemies.length > 0) for (const id of [...m.ready]) m.submit(opts.choose ? opts.choose(m, id) : chooseCommand(m, id, policy, rng));
     for (const id of ids) if (m.clock.isFull(id) && !fullAt.has(id) && m.stage?.action.actorId !== id) fullAt.set(id, m.clock.time);
     const dt = m.untilNext();
     if (!Number.isFinite(dt)) break;
@@ -88,6 +95,7 @@ export function runAtbBattle(party: Character[], enemies: EnemyData[], spells: S
     const a = m.update(dt);
     if (m.clock.time === before) break;   // nothing moves (every gauge held): a defect, reported as a timeout
     if (!a) continue;
+    opts.onAction?.(a, m);
     staged += a.seconds;
     waited += m.clock.time - (fullAt.get(a.actorId) ?? m.clock.time);
     started++;

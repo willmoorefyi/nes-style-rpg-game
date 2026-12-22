@@ -189,11 +189,12 @@ export interface RemixTreasureFile {
 
 /** An enemy's ATB facts (remix/enemies.yaml; docs/REMIX_ATB_CORE_PLAN.md 1.1): its gear stage, whether it is a boss
  *  (met by name), a boss's `tempo` (default 1), and the median agility of its stage's other enemies. */
-export interface EnemyAtb { stage: number; boss?: boolean; tempo?: number; median: number; type?: EnemyType; row?: 'rear'; ranged?: boolean }
+/** `hp`, `attack`, `spell` (step B6): this enemy's own factors on its stage's HP, attack and spell factors (the Chaos forms). */
+export interface EnemyAtb { stage: number; boss?: boolean; tempo?: number; median: number; type?: EnemyType; row?: 'rear'; ranged?: boolean; hp?: number; attack?: number; spell?: number }
 /** remix/enemies.yaml as a file. */
 export interface RemixEnemyFile {
   stages: Record<number, { agility: number }>;
-  enemies: Record<string, { stage: number; boss?: boolean; tempo?: number; type?: EnemyType; row?: 'rear'; ranged?: boolean }>;
+  enemies: Record<string, Omit<EnemyAtb, 'median'>>;
 }
 
 /** The kinds of action the stage plays (remix/atb.yaml `stage`). */

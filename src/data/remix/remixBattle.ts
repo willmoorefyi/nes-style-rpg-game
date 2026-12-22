@@ -30,10 +30,12 @@ export function typedEnemy(e: EnemyData, type: EnemyType, stage: number, boss: b
   const b = rules.battle;
   if (!b) return e;
   const t: EnemyTypeRule = b.types[type];
-  const hp = boss ? b.bossHp[stage] ?? rules.enemyHp : (b.enemyHp[stage] ?? rules.enemyHp) * t.hp;
+  const own = e.atb;   // step B6: an enemy's own factors (the Chaos forms)
+  const hp = (boss ? b.bossHp[stage] ?? rules.enemyHp : (b.enemyHp[stage] ?? rules.enemyHp) * t.hp) * (own?.hp ?? 1);
   const more = t.hitsFrom !== undefined && stage >= t.hitsFrom ? 1 : 0;
   const h = b.heroes;   // step B5: the stage's factors on what the enemy deals (the ATB path; `damageScale` stays for the turn-based one)
-  const scales = h ? { attackScale: (boss ? h.bossAttack?.[stage] : undefined) ?? h.enemyAttack[stage] ?? 1, spellScale: (boss ? h.bossSpell?.[stage] : undefined) ?? h.enemySpell[stage] ?? 1 } : {};
+  const scales = h ? { attackScale: ((boss ? h.bossAttack?.[stage] : undefined) ?? h.enemyAttack[stage] ?? 1) * (own?.attack ?? 1),
+    spellScale: ((boss ? h.bossSpell?.[stage] : undefined) ?? h.enemySpell[stage] ?? 1) * (own?.spell ?? 1) } : {};
   return {
     ...e,
     stats: { ...e.stats, hp: Math.ceil(e.stats.hp * hp), evade: (e.stats.evade ?? 0) + atStage(t.evade, stage), hits: (e.stats.hits ?? 1) + more },
