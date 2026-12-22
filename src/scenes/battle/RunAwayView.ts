@@ -5,7 +5,7 @@
  * BattleScene starts this after a successful Run and ends the battle when `update` says it is done (confirm skips).
  */
 import { Graphics, type Container } from 'pixi.js';
-import type { BattleStateMachine } from '../../battle/BattleStateMachine.js';
+import type { BattleView } from '../../battle/types.js';
 import type { BattleDisplayManager } from './BattleDisplayManager.js';
 import { GAME_WIDTH } from '../../core/LayoutConstants.js';
 import { heroLocalBox } from './heroBody.js';
@@ -32,7 +32,7 @@ export class RunAwayView {
 
   /** `layer`: where the dust is drawn (the scene's fx layer, over the actors). */
   constructor(private readonly display: Pick<BattleDisplayManager, 'partySprites' | 'setActorPose'>,
-    private readonly battle: Pick<BattleStateMachine, 'allParty'>, layer?: Container) {
+    private readonly battle: Pick<BattleView, 'allParty'>, layer?: Container) {
     layer?.addChild(this.dust);
   }
 

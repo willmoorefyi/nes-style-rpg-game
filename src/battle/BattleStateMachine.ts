@@ -14,7 +14,7 @@ import { ItemRegistry } from '../data/ItemRegistry.js';
 import { executeFight, type PhysicalHitDeps } from './physicalHit.js';
 import { resolvePendingForms, type FormChangeResult, type FormContext } from './bossForms.js';
 import { applyStartHp, setEnemyHp } from './enemyHp.js';
-import { losesTurn, type PresentHold, type TickSubject } from './StatusTick.js';
+import { losesTurn, type TickSubject } from './StatusTick.js';
 import { runTurn } from './turnTick.js';
 import { xpShare } from './Rewards.js';
 import { scaleReward, type BattleBoosts } from '../core/Boosts.js';
@@ -60,40 +60,11 @@ export interface BattleResult {
 }
 
 export type { BattleMessage } from './ActionResolution.js';
+export type { ActionResult, BattleView, NextActionInfo } from './types.js';
+import type { ActionResult, BattleView, NextActionInfo } from './types.js';
 
-/** What one executed action did: its lines, its damage events, and whether a physical attack missed. */
-export interface ActionResult {
-  done: boolean;
-  messages: BattleMessage[];
-  damageEvents: DamageEvent[];
-  /** True when the action was a fight that missed its target (the battle view shows a grey "Miss"). */
-  missed: boolean;
-  /** The spell or item the action used (ids; the battle view picks its effect by these, never by message text). */
-  spellId?: string; itemId?: string;
-  /** Re-test A, D: changes the view shows only once their line is up (a wake, end-of-turn poison). */
-  holds?: PresentHold[];
-  /** A boss form change right after this action (CHAOS_FORMS_PLAN 2.2 item 3): the view plays its interlude. */
-  formChange?: FormChangeResult;
-}
 
-export interface NextActionInfo {
-  actorId: string;
-  actorName: string;
-  actionType: string;
-  /** The (resolved, living) target's battle id: the view finds its sprite by this, never by name (B2/B6). */
-  targetId?: string;
-  targetName?: string;
-  /** The spell's display name (FIRE), not its id (B3); `spellId` / `itemId` are the ids. */
-  spellName?: string; spellId?: string; itemId?: string;
-  /** The item's display name (Potion) (B3). */
-  itemName?: string;
-  /** U15: a spell that hits every enemy (the turn list reads `>All`). */
-  allTargets?: boolean;
-  /** A magic action whose caster is silenced: the view announces an attempt, not a cast (the spell fizzles, B8). */
-  silenced?: boolean;
-}
-
-export class BattleStateMachine {
+export class BattleStateMachine implements BattleView {
   private _state: BattleState = 'intro';
   private party: Character[];
   private enemies: EnemyInstance[];

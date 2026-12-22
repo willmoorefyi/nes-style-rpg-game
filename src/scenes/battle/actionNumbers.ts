@@ -3,7 +3,7 @@
  * slash, the hurt flash and the enemy hurt / dying pose.
  */
 import { Sprite, type Container } from 'pixi.js';
-import type { BattleStateMachine, DamageEvent } from '../../battle/BattleStateMachine.js';
+import type { BattleView, DamageEvent } from '../../battle/types.js';
 import type { BattleDisplayManager } from './BattleDisplayManager.js';
 import type { BattleEffects } from './BattleEffects.js';
 import { floatFrames, floatKind, floatLabel, type FloatKind } from './floatingNumbers.js';
@@ -24,7 +24,7 @@ interface NumberBox { x: number; y: number; w: number }
 
 export class ActionNumbers {
   constructor(
-    private readonly battle: BattleStateMachine,
+    private readonly battle: BattleView,
     private readonly display: BattleDisplayManager,
     private readonly effects: BattleEffects,
   ) {}

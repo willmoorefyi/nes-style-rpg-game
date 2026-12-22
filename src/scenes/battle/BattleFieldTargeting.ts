@@ -1,6 +1,6 @@
 import { BitmapText, Container, Graphics, Sprite } from 'pixi.js';
 import type { InputManager } from '../../core/InputManager.js';
-import type { BattleStateMachine } from '../../battle/BattleStateMachine.js';
+import type { BattleView } from '../../battle/types.js';
 import type { BattleDisplayManager } from './BattleDisplayManager.js';
 import type { Character } from '../../entities/Character.js';
 import { mostHurtIndex } from '../../entities/partyTargets.js';
@@ -50,7 +50,7 @@ export class BattleFieldTargeting {
 
   constructor(
     private readonly mainContainer: Container,
-    private readonly battle: BattleStateMachine,
+    private readonly battle: BattleView,
     private readonly display: BattleDisplayManager,
     private readonly input: InputManager,
     /** I3: cursor sounds while choosing a target. */

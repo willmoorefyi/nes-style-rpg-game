@@ -1,5 +1,5 @@
 import { Container, BitmapText } from 'pixi.js';
-import type { BattleStateMachine } from '../../battle/BattleStateMachine.js';
+import type { BattleView } from '../../battle/types.js';
 import type { BattleSceneConfig } from './BattleSceneTypes.js';
 import type { Window } from '../../ui/Window.js';
 import { battleArt } from '../../rendering/BattleArt.js';
@@ -58,7 +58,7 @@ export class BattleDisplayManager {
 
   constructor(
     mainContainer: Container,
-    private readonly battle: BattleStateMachine,
+    private readonly battle: BattleView,
     private readonly config: BattleSceneConfig,
     enemyWindow: Window,
   ) {

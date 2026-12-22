@@ -72,7 +72,8 @@ export class BattleTrigger {
   private battleEnemyIds: string[] = [];
 
   constructor(game: Game, private readonly art: MonsterArtPreload = battleArt,
-              private readonly dropRng: () => number = Math.random) {
+              private readonly dropRng: () => number = Math.random,
+              private readonly openingRng: () => number = Math.random) {
     this.game = game;
   }
 
@@ -117,7 +118,7 @@ export class BattleTrigger {
       enemies,
       inventory: this.game.inventory,
       canRun,
-      opening: openingFor(!!random && !bossConfig && !onEnd, canRun, leader, enemies, Math.random),
+      opening: openingFor(!!random && !bossConfig && !onEnd, canRun, leader, enemies, this.openingRng),
       spells,
       background,
       enemyAi,

@@ -298,6 +298,6 @@ export class SpellExecutor {
         (target as Character).addTempResist(element);
       }
     }
-    this.deps.addMessage(`Party gains ${element} resistance!`);
+    this.deps.addMessage(`${isEnemy ? 'Enemies gain' : 'Party gains'} ${element} resistance!`);
   }
 }

@@ -4,7 +4,7 @@
  * overlays) replace the factory bodies only. With no effect data an action presents on its resolve frame.
  */
 import type { Container } from 'pixi.js';
-import type { ActionResult, BattleStateMachine, NextActionInfo } from '../../../battle/BattleStateMachine.js';
+import type { ActionResult, BattleView, NextActionInfo } from '../../../battle/types.js';
 import type { BattleDisplayManager } from '../BattleDisplayManager.js';
 import type { BattleLayers } from '../BattleLayers.js';
 import type { StatusDiff } from '../presentedState.js';
@@ -60,7 +60,7 @@ export function createActionFx(layers: BattleLayers, _display: BattleDisplayMana
 
 /** The status overlays, icons and tints (fx/statusFx.ts), and the postures the display reads: both from
  *  status-visuals.yaml in the shared source (empty until it loads, during the intro). */
-export function createStatusFx(layers: BattleLayers, display: BattleDisplayManager, _battle: BattleStateMachine,
+export function createStatusFx(layers: BattleLayers, display: BattleDisplayManager, _battle: BattleView,
   source: FxSource = fxSource): StatusFx {
   if (source === fxSource && typeof document !== 'undefined' && !source.isLoaded) void source.load();
   display.statusVisuals = display.partyPanel.statusVisuals = () => source.statusVisuals;
