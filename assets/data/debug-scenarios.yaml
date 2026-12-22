@@ -6441,6 +6441,73 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# The diver pair on the shared rod: DIVR and ABYS loop their moves (the preview spear, then their Classic weapons,
+# then bare hands).
+- id: ra_abyssal_knight
+  name: "RA shared rod - diver and abyssal knight, their attack moves looping (the lunge, the anchor drop with a hammer)"
+  party:
+    - { class: diver, name: DIVR, level: 20, equipment: [long_sword, iron_armor], spells: [] }
+    - { class: abyssal_knight, name: ABYS, level: 30, equipment: [long_sword, iron_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: ABYS lunges with the preview spear, ABYS2 with a knife, ABYS3 drops a hammer two-handed (the anchor
+# drop), ABYS4 holds its long sword (the fallback lunge on the knife group's grips).
+- id: ra_abyssal_knight_fight
+  name: "RA shared rod - four abyssal knights (the preview spear, a knife, a hammer, a long sword) against two goblins"
+  party:
+    - { class: abyssal_knight, name: ABYS, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+    - { class: abyssal_knight, name: ABYS2, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: small_knife }
+    - { class: abyssal_knight, name: ABYS3, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: mythril_hammer }
+    - { class: abyssal_knight, name: ABYS4, level: 30, equipment: [long_sword, iron_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The lance pair on the shared rod (their 80 x 80 sheets with the weapon overlay; `?weapons=0` shows pass CL's
+# oversize lance sheets): LANZ and DRGN loop their moves.
+- id: ra_landsknecht
+  name: "RA shared rod - landsknecht and dragoon, their attack moves looping (the braced thrust, the plunge)"
+  party:
+    - { class: landsknecht, name: LANZ, level: 20, equipment: [long_sword, iron_armor], spells: [] }
+    - { class: dragoon, name: DRGN, level: 30, equipment: [long_sword, iron_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: LANZ thrusts the preview spear, LANZ2 a great sword (the heavy group: the fist a fifth of the way
+# up it), LANZ3 a long sword and LANZ4 a hammer (no move lists them: the fallback thrust on the heavy group's grips).
+- id: ra_landsknecht_fight
+  name: "RA shared rod - four landsknechts (the preview spear, a great sword, a long sword, a hammer) against two goblins"
+  party:
+    - { class: landsknecht, name: LANZ, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+    - { class: landsknecht, name: LANZ2, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: giant_sword }
+    - { class: landsknecht, name: LANZ3, level: 20, equipment: [long_sword, iron_armor], spells: [] }
+    - { class: landsknecht, name: LANZ4, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: mythril_hammer }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The dragoon alone, looping its plunge.
+- id: ra_dragoon
+  name: "RA shared rod - dragoon, its attack move looping (the plunge from a leap)"
+  party:
+    - { class: dragoon, name: DRGN, level: 30, equipment: [long_sword, iron_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: DRGN plunges with the preview spear, DRGN2 with a great sword, DRGN3 with a long sword and DRGN4
+# with a hammer (the fallback plunge on the heavy group's grips).
+- id: ra_dragoon_fight
+  name: "RA shared rod - four dragoons (the preview spear, a great sword, a long sword, a hammer) against two goblins"
+  party:
+    - { class: dragoon, name: DRGN, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+    - { class: dragoon, name: DRGN2, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: giant_sword }
+    - { class: dragoon, name: DRGN3, level: 30, equipment: [long_sword, iron_armor], spells: [] }
+    - { class: dragoon, name: DRGN4, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: mythril_hammer }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:

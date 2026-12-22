@@ -511,3 +511,7 @@ changed):
   under PYTHONHASHSEED 0 / 1 identical; the main battle png byte-equal to class-barbarian's; `characters-ai.png` and
   every `monsters-ai*` file unchanged; `npm run build` OK; `npm run test:fast` 441 files, 10,769 tests passed;
   `npm run quest -- --strict` OK.
+
+## 15. After pass RA (2026-12-21): the 80 x 80 weapon sheets
+
+The landsknecht and the dragoon were imported as shared-rod classes (`docs/agents/heroes.md`, "The shared rod"): 80 x 80 sheets `landsknecht@hw` / `dragoon@hw` with the equipped weapon drawn in the fist. A battle shows those while the weapon overlay is on (the default); the oversize sheets of this pass are unchanged, stay in the atlas under the class ids and are what `?weapons=0` shows. Their approved files are also archived in `assets-src/gen/approved/_retired/landsknecht_v1`, `dragoon_v1`.

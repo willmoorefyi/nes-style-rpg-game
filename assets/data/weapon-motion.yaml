@@ -994,6 +994,62 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+    abyssal_knight:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_lunge: {weaponHand: lead}
+      attack_mv_harpoon_throw: {weaponHand: lead}
+      attack_mv_anchor_drop: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    landsknecht:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_braced_thrust: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    dragoon:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_plunge: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
   # Pass RA (docs/REMIX_ATTACK_PLAN.md 6): a new class's HURT key is drawn with open hands and no rod (the pack's
   # rule), so its weapon is not shown on it.
   hiddenStaff:
@@ -1014,6 +1070,9 @@ weaponHands:
     dancer_hero: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     blade_dancer: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     diver: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    abyssal_knight: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    landsknecht: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    dragoon: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     void_walker:
       hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"
       mv_rift_strike_k2: "the rift strike's key 2 is drawn with the hands flung wide and no rod: the weapon has vanished into the rift"
@@ -1099,6 +1158,9 @@ classFamilies:
   dancer_hero: [fan, knife, whip, chakram]
   blade_dancer: [fan, knife, sword, whip]
   diver: [spear, knife, hammer, harpoon]
+  abyssal_knight: [spear, knife, hammer, harpoon]
+  landsknecht: [spear, polearm, great_sword]
+  dragoon: [spear, polearm, great_sword]
 # Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
 # its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
 # (key 1 to 6 = the sheet's frames mv_<id>_k1 .. k6, each shown `frames` 60 fps frames; a move's keys are 1 to the
@@ -1624,6 +1686,59 @@ attackMoves:
         sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 10, overlay: hidden}]
         projectile: {sprite: weapon, fromStep: 3, returns: true, tether: true}
         effects: [{step: arrival, effect: stab}]
+        place: held
+  # The abyssal knight (shared rod, as the diver): the diver's lunge with a spear or a knife and its harpoon throw; a
+  # hammer is brought down two-handed on a lunge (the anchor drop: its row is drawn with the heavy rod, so the heavy
+  # group has its own grips on those keys). Any other weapon and bare hands play the lunge on the knife group's grips.
+  abyssal_knight:
+    fallback: lunge
+    fallbackGroup: knife
+    rest: shown
+    moves:
+      lunge:
+        families: [spear, knife]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: stab}]
+        place: held
+      harpoon_throw:
+        families: [harpoon]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 10, overlay: hidden}]
+        projectile: {sprite: weapon, fromStep: 3, returns: true, tether: true}
+        effects: [{step: arrival, effect: stab}]
+        place: held
+      anchor_drop:
+        families: [hammer]
+        path: lunge
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: blunt}]
+        place: held
+  # The lance pair on the shared rod (one pole rod; their 80 x 80 `@hw` sheets replace pass CL's oversize lance
+  # sheets while the weapon overlay is on). The landsknecht braces and thrusts two-handed on a lunge with a spear, a
+  # polearm or a great sword; the dragoon plunges from a leap. Any other weapon and bare hands play the same move on
+  # the heavy group's grips. (No item of the polearm family exists yet.)
+  landsknecht:
+    fallback: braced_thrust
+    fallbackGroup: heavy
+    rest: shown
+    moves:
+      braced_thrust:
+        families: [spear, polearm, great_sword]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: stab}]
+        place: held
+  dragoon:
+    fallback: plunge
+    fallbackGroup: heavy
+    rest: shown
+    moves:
+      plunge:
+        families: [spear, polearm, great_sword]
+        path: leap
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: stab}]
         place: held
 
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2): a move's `place`. `held`: in the weapon hand (the rules above).

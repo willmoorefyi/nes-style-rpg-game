@@ -46,7 +46,8 @@ describe('pass HW: the committed @hw sheets', () => {
     // no profile keys); 16 with the hunter and the ranger (RA2); 17 with the barbarian (RA3); 18 with the berserker; 19 with the beastmaster; 21 with the gravity pair; 22 with the summoner; 24 with the arquebusier pair; 26 with the ronin pair; 28 with the fencer pair; 30 with the aeronaut pair (RA5); 32 with the witch hunter pair; 34 with the dancer pair.
     expect(classic).toHaveLength(12);
     // 35 with the diver, the first class on the shared rod (ruling 2026-12-21: one rod, no group copies)
-    expect(HW).toHaveLength(35);
+    // 38 with the abyssal knight and the lance pair (landsknecht, dragoon: their oversize sheets of pass CL stay as the weapons=0 sheets)
+    expect(HW).toHaveLength(38);
   });
   it.each(HW)('%s: frames and fists inside the page, every grip on a frame, the class profiles drawn', (id) => {
     const s = meta.sheets[id] as HwSheetEntry;

@@ -22,7 +22,7 @@ const schemeOf = (cls: string): Scheme | undefined => {
 const SHARED = Object.keys(ATLAS.sheets).filter((k) => k.endsWith('@hw')).map((k) => k.slice(0, -3))
   .filter((c) => schemeOf(c)?.shared);
 /** The classes imported with their own group copies before the ruling: never re-derived. */
-const WITH_COPIES = LIVE_CLASSES.filter((c) => c !== 'diver');
+const WITH_COPIES = LIVE_CLASSES.slice(0, 22);
 const UPRIGHT = 8;
 const LEVEL = 0;
 const withRule = (r: unknown): unknown => ({ ...RAW_MOTION, sharedRod: r });
@@ -51,8 +51,8 @@ describe('the shared rod: the rule (weapon-motion.yaml sharedRod)', () => {
 });
 
 describe('the shared rod: the atlas is the base rod plus the rule', () => {
-  it('the diver is the first shared-rod class; the classes imported with copies carry no rule', () => {
-    expect(SHARED).toEqual(['diver']);
+  it('the diver pair and the lance pair are the shared-rod classes; the classes imported with copies carry no rule', () => {
+    expect(SHARED.sort()).toEqual(['abyssal_knight', 'diver', 'dragoon', 'landsknecht']);
     expect(WITH_COPIES).toHaveLength(22);
     for (const c of WITH_COPIES) expect(schemeOf(c)?.shared, c).toBeUndefined();
   });

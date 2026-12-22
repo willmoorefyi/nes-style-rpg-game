@@ -84,6 +84,9 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "dancer_hero": "727e0f6100a90426194cd23920a7ac4972e39c7ab6ab0e3c434274a025fd6848",
                             "blade_dancer": "403f106b087746908cbddde720c65bde0fc4aadc80ea5d9cb3210115890a88d2",
                             "diver": "f846ab59fea82e5fd5a9eb7a4132c7f206507bf8f7c8c1684b4599cf50244723",
+                            "abyssal_knight": "d0fee975516f264aabee1153aa45e11f45ac6d5c76c30b2a0debe3b38727da6e",
+                            "landsknecht": "72854b640f134df71a9633e8a614390dbddc187e7c376bba8d3c332b8a64265a",
+                            "dragoon": "d427deb2451c4b3bfc648e46bb141610ef70e5690bb84505dfe4c44f680dcc99",
                             "gravity_adept": "6ecff8ecd7de74d7927674769091d239842f69a37161c8cae0968ed162dbd356",
                             "void_walker": "3eea60078010fc5066d50d1424b2da309a73f9ef2206b8cb27fe51172a302c94"}
 
