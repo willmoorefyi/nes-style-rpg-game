@@ -169,10 +169,29 @@ rules:
     itemInt: 40            # the INT of a spell cast from a worn item
     reloadAgility: 0.25    # agility's share in a reload
     finesseAgility: 0.75   # a finesse weapon adds half the better of strength and this share of agility
-    plain: {armour: 15, ward: 15}
+    # Step B3b (docs/REMIX_BATTLE_PLAN.md 3): the enemy types. armour / ward: the percentage numbers (100 halves a hit),
+    # a pair is the value at stage 1 and at stage 8; hp: the factor on a random enemy's HP (a boss keeps 1); evade: added
+    # to its evade; hitsFrom: the stage from which it strikes once more; physical: the share of an unenchanted strike it
+    # takes; word: shown on the target line; hint: said the first time the type is met.
+    types:
+      plain: {armour: 15, ward: 15, hp: 1, word: ""}
+      armoured: {armour: [40, 120], ward: 0, hp: 0.9, word: armoured, hint: "Armoured foes shrug off steel. Guns and spells pass."}
+      beast: {armour: 0, ward: 15, hp: 1.4, word: beast, hint: "Beasts have no armour and a deep well of life. Strike hard."}
+      warded: {armour: 5, ward: [60, 200], hp: 0.9, word: warded, hint: "Warded foes turn spells aside. Any weapon serves."}
+      bulwark: {armour: [25, 80], ward: 0, hp: 1.15, word: bulwark, hint: "A bulwark is armour all through. Spells first, guns second."}
+      swift: {armour: 10, ward: 15, hp: 0.75, evade: [30, 120], word: swift, hint: "Swift foes slip heavy blows. Bows, quick hands and spells find them."}
+      spectral: {armour: 15, ward: 0, hp: 1, physical: 0.25, word: spectral, hint: "Plain steel passes through a spectral foe. Enchanted strikes and spells bite."}
+    # a strike is enchanted when its weapon or ammunition has an element, a battle spell, a family bonus that matches
+    # the target, or is listed here (mythril, silver, every unique); the monk line's bare hands count
+    enchanted: [mythril_bow, mythril_chakram, mythril_crossbow, mythril_flail, mythril_hammer, mythril_knife, mythril_mace,
+      mythril_musket, mythril_rapier, mythril_shot, mythril_spear, mythril_sword, silver_axe, silver_bolts, masamune,
+      gungnir, seraphs_mace, rising_sun, kaiser_knuckles, ragnarok, titans_maul, judgement_staff, orochi, holy_lance,
+      gravity_pistol, palantir, gastraphetes, long_rifle, skullbreaker, joyeuse, assassins_dagger, dragon_whisker, labrys,
+      artemis_bow, soul_scythe]
+    bonusVsType: {bow: swift}      # a bow's aim is +40 hit against a swift foe (the land roll only)
     # enemy HP by stage: fitted so a plain enemy takes 2 to 3 hero actions and a random fight 10 to 20 s
-    enemyHp: {1: 1.3, 2: 2.2, 3: 2.1, 4: 1.9, 5: 1.7, 6: 2.5, 7: 2.5, 8: 3.6}
-    bossHp: {1: 1.5, 2: 1.5, 3: 1.5, 4: 1.75, 5: 2.5, 6: 1.5, 7: 1.5, 8: 1.5}
+    enemyHp: {1: 1.3, 2: 2.2, 3: 2.1, 4: 1.8, 5: 1.55, 6: 2.15, 7: 2.25, 8: 3.1}
+    bossHp: {1: 1.5, 2: 1.5, 3: 1.5, 4: 1.5, 5: 2.5, 6: 1.5, 7: 1.5, 8: 1.5}
     spellPower: {fire: 16, lit: 16, ice: 40, fir2: 22, lit2: 22, ice2: 26, fir3: 42}   # one scale cannot serve both ends: the first spells need more
     # stat: what the attack adds (absent: strength); pierce: the share of armour passed; recovery: the factor on the
     # next fill; reload: the fill after a shot, in fills of a hero of the piece's stage

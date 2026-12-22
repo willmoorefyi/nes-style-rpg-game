@@ -105,3 +105,14 @@ Plan, results and the decisions log: `docs/REMIX_BATTLE_SYSTEM_PLAN.md` (section
 - Recovery and reload are a `NextFill` given to `AtbClock.reset`; it holds until the gauge is next emptied. The first gauge is the usual one.
 - A boss's `tempo` is set in `TEMPO` of `assets-src/tools/remix_enemy_types.py` (then re-run the tool); `enemies.yaml` is its output.
 - Rates are measured against sparring foes (`tests/helpers/remixSpar.ts`): a real random fight is too short. Guardrails: `tests/balance/remixMatchups.test.ts` ("step B2 bands"), `remixAtb.test.ts`; unit tests: `tests/battle/remix/remixDamage.test.ts`, `remixFight.test.ts`.
+
+## The ATB battle, step B3b: enemy types (2026-12-22)
+
+Results and the decisions log: `docs/REMIX_BATTLE_SYSTEM_PLAN.md` (section 12); the types' design: `docs/REMIX_BATTLE_PLAN.md` 3 and 4.
+
+- An enemy's type is a hand call in `TYPES` of `assets-src/tools/remix_enemy_types.py` (re-run the tool; `enemies.yaml` is its output). A new enemy with no call is plain.
+- A type's numbers, word and hint are in `rules.battle.types` (`access.yaml`); a pair is the value at stage 1 and at stage 8. `remixBattle.typedEnemy` writes them on the battle copy (`armour`, `ward`, `remixType`, `physical`, `baseHp`, `typeWord`, `typeHint`). A boss keeps its own HP table.
+- Enchanted: `rules.battle.enchanted` lists the ids; an element, a battle spell or a matching family bonus count without a listing (`remixFight.enchantedStrike`). List a new mythril, silver or unique weapon there.
+- The player's view reads the copy, never the rules: `BattleFieldTargeting` shows `typeWord`; `BattleTrigger` passes `typeHints` (`newTypeHints`, one game flag a type); the bestiary scene maps its enemies through `remixEnemy`.
+- After a change to a type's numbers or a call: `ATB_REPORT=1 npx vitest run tests/balance/remixTypes.test.ts tests/balance/remixMatchups.test.ts tests/balance/remixAtb.test.ts`, then re-baseline. Unit tests: `tests/battle/remix/remixTypes.test.ts`.
+- Scenario: `remix_types_battle`.

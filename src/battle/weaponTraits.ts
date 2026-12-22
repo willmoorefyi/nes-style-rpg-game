@@ -25,7 +25,7 @@ export function applyWeaponTraits(deps: TraitDeps, hero: Character, heroId: stri
   const weapon = hero.getEquipped('weapon');
   if (!weapon || !result.hit) return;
   const protect: readonly string[] = target.data.protect ?? [];
-  if (weapon.slay && target.currentHp > 0 && target.data.stats.hp <= weapon.slay.maxHp && !protect.includes('death')
+  if (weapon.slay && target.currentHp > 0 && (target.data.baseHp ?? target.data.stats.hp) <= weapon.slay.maxHp && !protect.includes('death')
     && deps.rng() * 100 < weapon.slay.chance) {
     setEnemyHp(target, 0);
     deps.say(`${target.displayName} is slain!`);

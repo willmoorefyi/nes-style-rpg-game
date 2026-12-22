@@ -4,6 +4,7 @@
  * (the opening, a boss's phase line, the end line) takes the window while it is up.
  */
 import { BitmapText, Container } from 'pixi.js';
+import { PASSES_THROUGH, RESISTED, WEAK } from '../../../battle/remix/remixFight.js';
 import type { NextActionInfo } from '../../../battle/types.js';
 import { NES_FONT } from '../../../ui/NESFont.js';
 import { BATTLE_MESSAGE_FONT } from '../BattleSceneTypes.js';
@@ -13,11 +14,18 @@ export const LOG_LINES = 3;
 export const LOG_FONT = 28;
 export const LOG_PITCH = 30;
 const OLD_TINT = 0x9aa0b8;
+/** How long a type's hint stays up at the start of a battle (frames; confirm skips it). */
+export const HINT_FRAMES = 150;
+
+/** The battle lines of a type or an element, as the log's short mark after the result. */
+const MARKS: Record<string, string> = { [PASSES_THROUGH]: ' thru', [WEAK]: ' WEAK', [RESISTED]: ' res' };
 
 /** One log line for an action: `ACTOR LABEL>TARGET RESULT`, fitted to `widthPx` (the turn list's rules). */
 export function logLine(info: NextActionInfo, messages: Array<{ text: string }>, widthPx: number): string {
   const label = info.actionType === 'fight' ? '' : actionLabel(info);
-  return fitEntry(info.actorName, label, entryTarget(info), compactResult(messages, info.actorName), widthPx * (24 / LOG_FONT));
+  // step B3b: what the target's type or element did to the action
+  const mark = Object.entries(MARKS).find(([text]) => messages.some((m) => m.text === text))?.[1] ?? '';
+  return fitEntry(info.actorName, label, entryTarget(info), compactResult(messages, info.actorName) + mark, widthPx * (24 / LOG_FONT));
 }
 
 export class RemixLog {

@@ -51,6 +51,9 @@ export interface RemixItemFields {
   finesseAgility?: number;
   recovery?: number;
   reload?: number;
+  /** Step B3b: the strike is enchanted (it bites a spectral foe); the type the piece is strong against. */
+  enchanted?: boolean;
+  bonusVsType?: EnemyType;
 }
 export interface RemixBonus { hp?: number; agility?: number; evade?: number; magicDefense?: number; hit?: number; crit?: number; attack?: number }
 
@@ -96,6 +99,17 @@ export interface RemixRules {
   /** Step B2: the hero-against-enemy formulas' numbers. */
   battle?: RemixBattleRules;
 }
+/** Step B3b: an enemy's battle type (docs/REMIX_BATTLE_PLAN.md 3); absent on a row: plain. */
+export type EnemyType = 'plain' | 'armoured' | 'beast' | 'warded' | 'bulwark' | 'swift' | 'spectral';
+/** A number, or its value at stage 1 and at stage 8 (linear between, rounded). */
+export type ByStage = number | [number, number];
+/** One type's numbers: armour and ward (percentage), the HP factor on a random enemy, the evade it adds, the stage
+ *  from which it strikes once more, the share of an unenchanted strike it takes, and its words for the player. */
+export interface EnemyTypeRule {
+  armour: ByStage; ward: ByStage; hp: number; evade?: ByStage; hitsFrom?: number; physical?: number;
+  /** The word on the target line, and the hint said the first time the type is met. */
+  word: string; hint?: string;
+}
 export interface RemixFamilyRule { stat?: 'finesse' | 'fixed'; pierce?: number; recovery?: number; reload?: number }
 export interface RemixBattleRules {
   /** A gun's shot grows by `strength / (strength + accuracyK)` (S7: Accuracy). */
@@ -107,8 +121,12 @@ export interface RemixBattleRules {
   reloadAgility: number;
   /** A finesse weapon adds half the better of strength and this share of agility. */
   finesseAgility: number;
-  /** Every enemy's armour and ward until the types land (B3b). */
-  plain: { armour: number; ward: number };
+  /** Step B3b: the enemy types' numbers (`plain` among them). */
+  types: Record<EnemyType, EnemyTypeRule>;
+  /** Item ids whose strike is enchanted (beside any piece with an element, a battle spell or a family bonus). */
+  enchanted: string[];
+  /** Weapon family -> the type its pieces are strong against (the FF1 strong bonus). */
+  bonusVsType?: Record<string, EnemyType>;
   /** Enemy HP factor by stage: random enemies, and bosses. */
   enemyHp: Record<number, number>;
   bossHp: Record<number, number>;
@@ -136,11 +154,11 @@ export interface RemixTreasureFile {
 
 /** An enemy's ATB facts (remix/enemies.yaml; docs/REMIX_ATB_CORE_PLAN.md 1.1): its gear stage, whether it is a boss
  *  (met by name), a boss's `tempo` (default 1), and the median agility of its stage's other enemies. */
-export interface EnemyAtb { stage: number; boss?: boolean; tempo?: number; median: number }
+export interface EnemyAtb { stage: number; boss?: boolean; tempo?: number; median: number; type?: EnemyType }
 /** remix/enemies.yaml as a file. */
 export interface RemixEnemyFile {
   stages: Record<number, { agility: number }>;
-  enemies: Record<string, { stage: number; boss?: boolean; tempo?: number }>;
+  enemies: Record<string, { stage: number; boss?: boolean; tempo?: number; type?: EnemyType }>;
 }
 
 /** The kinds of action the stage plays (remix/atb.yaml `stage`). */

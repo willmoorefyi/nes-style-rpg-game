@@ -19,6 +19,8 @@ import { createBattleDevClock, type BattleDevClock } from '../battle/battleDevCl
 import { COMPILED_MANIFEST, resolveMapPath } from '../../systems/MapLoader.js';
 import { BestiaryPreview, CachedArt } from './BestiaryPreview.js';
 import { BestiaryStatsPanel } from './BestiaryStatsPanel.js';
+import { RemixWorld } from '../../data/remix/RemixWorld.js';
+import { remixEnemy } from '../../data/remix/remixBattle.js';
 import { buildEntries, seenFlag, spellIdsOf, statLines, titleCount, type BestiaryEntry } from './bestiaryModel.js';
 import { linkTarget, pageCount, pageEntry, pageLines } from './bestiaryInfo.js';
 import { listedCount, withFormSubEntries } from './bestiaryForms.js';
@@ -94,7 +96,7 @@ export class BestiaryScene implements Scene {
         }
       }
       if (!this.deps.art) await battleArt.load();
-      return { data, enemies, spellNames: new Map(spells.map((s) => [s.id, s.name])), habitats: habitatsOf(maps) };
+      return { data, enemies: enemies.map((e) => remixEnemy(e, RemixWorld.rules)), spellNames: new Map(spells.map((s) => [s.id, s.name])), habitats: habitatsOf(maps) };
     } catch (err) {
       console.error('Bestiary: no bestiary data', err);
       return null;

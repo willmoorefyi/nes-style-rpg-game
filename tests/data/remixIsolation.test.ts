@@ -19,6 +19,7 @@ const ALLOWED: Record<string, string> = {
   'src/systems/DebugScenarioLoader.ts': 'a debug scenario may name its game mode',
   'src/types/quest.ts': 'routes the Remix field types to the shared records (types/index.ts is at its ceiling)',
   'src/rendering/WeaponArt.ts': 'pass RG: a Remix weapon\'s battle shape reads the draft records (RemixGear)',
+  'src/scenes/bestiary/BestiaryScene.ts': 'step B3b: in Remix the bestiary shows the Remix copies (HP, armour, ward, type)',
   'src/scenes/battle/partySpriteView.ts': 'pass RG: the preview loader shows a Remix weapon in battle (RemixGear)',
 };
 

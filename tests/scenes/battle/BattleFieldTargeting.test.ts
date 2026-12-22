@@ -22,7 +22,7 @@ function setup(party: Array<{ currentHp: number; maxHp?: number }> = [{ currentH
     listIndexFor: () => undefined,
     updateEnemyListDeadTints: vi.fn(),
   } as unknown as BattleDisplayManager;
-  const enemies = [{ id: 'enemy_0', displayName: 'Goblin A', currentHp: 5 }, { id: 'enemy_1', displayName: 'Goblin B', currentHp: 5 }];
+  const enemies = [{ id: 'enemy_0', displayName: 'Goblin A', currentHp: 5, data: {} }, { id: 'enemy_1', displayName: 'Goblin B', currentHp: 5, data: {} }];
   const battle = {
     allEnemies: enemies,
     get livingEnemies() { return enemies.filter(e => e.currentHp > 0); },

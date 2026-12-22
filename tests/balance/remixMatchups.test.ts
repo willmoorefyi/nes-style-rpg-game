@@ -5,7 +5,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { RemixWorld } from '../../src/data/remix/RemixWorld.js';
-import { remixEnemy } from '../../src/data/remix/remixBattle.js';
+import { atStage, remixEnemy } from '../../src/data/remix/remixBattle.js';
 import { SPELLS, enemyCopy } from '../helpers/balanceData.js';
 import { mulberry32 } from '../helpers/battlePolicies.js';
 import { runAtbBattle } from '../helpers/remixAtb.js';
@@ -90,7 +90,7 @@ describe('the match-up table against plain enemies (report)', () => {
       const sw = swing(war);
       const row = mage.getLearnedSpells().map((l) => SPELLS.find((x) => x.id === l.spellId)).filter((x) => x?.effect === 'damage').map((x) => {
         const e = battle.spellPower?.[x!.id] ?? x!.power ?? 20;
-        const dmg = 1.5 * e * (1 + mage.stats.intelligence / battle.intScale) * (100 / (100 + battle.plain.ward));
+        const dmg = 1.5 * e * (1 + mage.stats.intelligence / battle.intScale) * (100 / (100 + atStage(battle.types.plain.ward, stage)));
         return `${x!.id}${x!.targeting === 'all' ? '*' : ''} ${Math.round(dmg)} (${r2(dmg / sw)})`;
       });
       console.log(`G${stage} L${mage.level} INT ${mage.stats.intelligence} swing ${Math.round(sw)}: ${row.join(', ')}`);
@@ -103,12 +103,12 @@ function spellShare(stage: Stage, id: string): number {
   const b = RemixWorld.rules!.battle!;
   const [war, , , , mage] = remixParty('R', stage);
   const sp = SPELLS.find((x) => x.id === id)!;
-  return r2(1.5 * (b.spellPower?.[id] ?? sp.power ?? 20) * (1 + mage.stats.intelligence / b.intScale) * (100 / (100 + b.plain.ward)) / swing(war));
+  return r2(1.5 * (b.spellPower?.[id] ?? sp.power ?? 20) * (1 + mage.stats.intelligence / b.intScale) * (100 / (100 + atStage(b.types.plain.ward, stage))) / swing(war));
 }
 
 describe('step B2 bands at stages 2, 5 and 8 (guardrails: re-baseline with a note)', () => {
   /** Measured, party R against four random plain enemies, the sensible policy: [stage, median seconds, hero actions per kill]. */
-  const FIGHTS: Array<[Stage, number, number]> = [[2, 15, 2.7], [5, 21, 3.17], [8, 24, 3.44]];
+  const FIGHTS: Array<[Stage, number, number]> = [[2, 15, 2.8], [5, 23, 3.4], [8, 26, 3.91]];
   for (const [stage, seconds, perKill] of FIGHTS) {
     it(`G${stage}: a random fight lasts ${seconds} s and an enemy falls to ${perKill} hero actions (2 to 4), won 95 % or more`, () => {
       const ids = pool(stage);
@@ -134,10 +134,10 @@ describe('step B2 bands at stages 2, 5 and 8 (guardrails: re-baseline with a not
 
   /** Measured against sparring foes: [family, home line, stage, actions a second over the warrior's]. */
   const RATES: Array<[string, string, Stage, number]> = [
-    ['musket', 'arquebusier', 2, 0.54], ['musket', 'arquebusier', 5, 0.69], ['musket', 'arquebusier', 8, 0.75],
-    ['crossbow', 'hunter', 2, 0.59], ['crossbow', 'hunter', 5, 0.77], ['crossbow', 'hunter', 8, 0.83],
-    ['knife', 'thief', 2, 1.52], ['knife', 'thief', 5, 1.7], ['knife', 'thief', 8, 1.44],
-    ['axe', 'barbarian', 2, 0.86], ['axe', 'barbarian', 5, 0.88], ['axe', 'barbarian', 8, 0.89],
+    ['musket', 'arquebusier', 2, 0.54], ['musket', 'arquebusier', 5, 0.72], ['musket', 'arquebusier', 8, 0.73],
+    ['crossbow', 'hunter', 2, 0.59], ['crossbow', 'hunter', 5, 0.77], ['crossbow', 'hunter', 8, 0.86],
+    ['knife', 'thief', 2, 1.52], ['knife', 'thief', 5, 1.73], ['knife', 'thief', 8, 1.6],
+    ['axe', 'barbarian', 2, 0.86], ['axe', 'barbarian', 5, 0.9], ['axe', 'barbarian', 8, 0.93],
   ];
   for (const [family, home, stage, rate] of RATES) {
     it(`G${stage}: a ${home} with a ${family} acts ${rate} times for the warrior's once`, () => {

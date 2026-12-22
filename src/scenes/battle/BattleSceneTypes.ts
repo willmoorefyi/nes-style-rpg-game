@@ -20,6 +20,8 @@ export interface BattleSceneConfig {
   inventory?: Inventory;
   /** Whether the party can run from this battle (default true) */
   canRun?: boolean;
+  /** Remix (step B3b): hints said after the encounter line, for the enemy types met for the first time. */
+  typeHints?: string[];
   /** Battle stage background path (assets/backgrounds/<id>.webp) */
   background?: string;
   /** Music track for the battle (default `battle`; boss battles use `boss`). */

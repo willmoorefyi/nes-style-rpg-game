@@ -47,6 +47,11 @@ function traitWords(item: ItemData): string[] {
   if (item.onHit) out.push(`${words(item.onHit.status)} touch`);
   if (item.drain) out.push('Drains HP');
   if (item.pierce) out.push('Pierces armour');
+  // steps B2 and B3b: the family's rule and the marks, as the player meets them
+  if (item.piercePct) out.push(`Passes ${Math.round(item.piercePct * 100)}% of armour`);
+  if (item.reload) out.push('Reloads');
+  if (item.bonusVsType) out.push(`Strong vs ${item.bonusVsType}`);
+  if (item.enchanted) out.push('Enchanted');
   if (item.slay) out.push('May slay the weak');
   if (item.resist?.length) out.push(`Resists ${item.resist.join(', ')}`);
   if (item.ammoFor) out.push(`With a ${item.ammoFor.join(' or ')}`);
@@ -76,7 +81,8 @@ export function remixItem(rec: Record<string, unknown>, access: RemixAccess, uni
     stats: {}, ...rec, usableBy: classesOf(row, access), ownClass: true,
     ...(unique ? { unique: true, article: 'the' } : {}),
   });
-  return withFamily(item.description ? item : { ...item, description: describe(item) }, access.rules?.battle);
+  const ruled = withFamily(item, access.rules?.battle);
+  return ruled.description ? ruled : { ...ruled, description: describe(ruled) };
 }
 
 export class RemixWorld {

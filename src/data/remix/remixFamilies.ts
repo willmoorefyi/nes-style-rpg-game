@@ -3,11 +3,23 @@
  * adds, the armour it passes, its recovery and its reload. A piece's own field wins over its family's.
  */
 import type { ItemData } from '../../types/index.js';
-import type { RemixBattleRules } from '../../types/remix.js';
+import type { RemixBattleRules, RemixFamilyRule } from '../../types/remix.js';
 
 export function withFamily(item: ItemData, battle: RemixBattleRules | undefined): ItemData {
-  const rule = item.type === 'weapon' && battle ? battle.families[item.family ?? ''] : undefined;
-  if (!rule || !battle) return item;
+  if (!battle) return item;
+  const marked = withMarks(item, battle);
+  const rule = item.type === 'weapon' ? battle.families[item.family ?? ''] : undefined;
+  return rule ? withRule(marked, rule, battle) : marked;
+}
+
+/** Step B3b: the enchanted mark (a listed id) and the type a family is strong against. */
+function withMarks(item: ItemData, battle: RemixBattleRules): ItemData {
+  const enchanted = item.enchanted ?? (battle.enchanted.includes(item.id) || undefined);
+  const vs = item.bonusVsType ?? (item.type === 'weapon' ? battle.bonusVsType?.[item.family ?? ''] : undefined);
+  return enchanted || vs ? { ...item, ...(enchanted ? { enchanted } : {}), ...(vs ? { bonusVsType: vs } : {}) } : item;
+}
+
+function withRule(item: ItemData, rule: RemixFamilyRule, battle: RemixBattleRules): ItemData {
   const stat = item.attackStat ?? rule.stat;
   const pierce = item.piercePct ?? rule.pierce;
   const recovery = item.recovery ?? rule.recovery;

@@ -30,7 +30,7 @@ import { RunAwayView } from '../RunAwayView.js';
 import { RemixGauges, type GaugeView } from './remixGauges.js';
 import { RemixTimeline } from './remixTimeline.js';
 import { getSettings } from '../../../core/Settings.js';
-import { RemixLog, logLine } from './remixLog.js';
+import { HINT_FRAMES, RemixLog, logLine } from './remixLog.js';
 import { RemixMenus } from './remixMenus.js';
 import { RemixStage } from './remixStage.js';
 
@@ -62,6 +62,7 @@ export class RemixBattleScene implements Scene {
   /** Frames battle time is stopped for (a boss's phase line, a hero's fall); the phase lines waiting; the one up. */
   private hold = 0;
   private phaseLines: string[] = [];
+  private introLines: string[] = [];
   private phaseLine: string | null = null;
   private notice: string | null = null;
   private endPrompt: BitmapText | null = null;
@@ -125,7 +126,8 @@ export class RemixBattleScene implements Scene {
     this.display.capturePresented();
     this.phase = 'intro';
     this.timer = holdFrames(INTRO_FRAMES);
-    this.log.setBanner(battle.currentMessages[0]?.text ?? '');
+    this.introLines = [battle.currentMessages[0]?.text ?? '', ...(config.typeHints ?? [])];
+    this.log.setBanner(this.introLines.shift() ?? '');
   }
 
   update(dt: number): void {
@@ -141,7 +143,11 @@ export class RemixBattleScene implements Scene {
     const input = this.deps.input;
     if (this.phase === 'intro') {
       this.timer -= dt;
-      if (this.timer <= 0 || input.isJustPressed('confirm')) { this.battle.begin(); this.phase = 'battle'; this.showBanner(); }
+      if (this.timer <= 0 || input.isJustPressed('confirm')) {
+        const hint = this.introLines.shift();   // step B3b: a type met for the first time is explained before the gauges start
+        if (hint !== undefined) { this.log.setBanner(hint); this.timer = holdFrames(HINT_FRAMES); }
+        else { this.battle.begin(); this.phase = 'battle'; this.showBanner(); }
+      }
     } else if (this.phase === 'battle') this.updateBattle(dt);
     else if (this.phase === 'escaping') {
       if (this.runAway.update(dt, input.isJustPressed('confirm'))) this.showEnd();

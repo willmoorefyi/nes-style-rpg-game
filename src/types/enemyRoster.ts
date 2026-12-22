@@ -55,6 +55,14 @@ export interface EnemyRosterFields {
   /** Step B2: a Remix enemy copy's percentage armour and ward (absent in Classic: the classic formulas run). */
   armour?: number;
   ward?: number;
+  /** Step B3b (Remix copies): the battle type, the share of an unenchanted strike it takes (spectral), and its HP
+   *  before the Remix factors (a weapon's `slay` reads it). */
+  remixType?: import('./remix.js').EnemyType;
+  physical?: number;
+  baseHp?: number;
+  /** The type's word on the target line ("Black Knight: armoured"); absent for a plain enemy. */
+  typeWord?: string;
+  typeHint?: string;
   /** Pass CG-4: the NES formation surprise rate of the groups it leads (default 4; openingRound.ts, D-CG8). */
   surprise?: number;
   /** The bestiary number and order: FF1's spec number 1-128, or 129 on for a site boss (`baseEnemy`). */

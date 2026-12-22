@@ -105,7 +105,7 @@ Each step ends on `npm run play`; B1 and B5 get their own plan and review.
 | B1 (own plan) | ATB core: machine, clock, Wait mode, gauges, a text timeline (the icons are an art ask), Fight, Magic, Item, Run, statuses, Haste and Slow, openings on gauges, boss tempo, **a per-stage enemy tempo** (enemies act about once per average hero action at every stage), `checkBossPhases` at turn boundaries, five heroes; classic damage; the clock harness | The pinned fill times and round-concept tests of 4.1 to 4.8; RE1's six fights within 15 points of their turn-based win rates; every `bossPhases` fight completes in the harness; a browser battle |
 | B3a (beside B1) | The time-free half of the enemy types: stages, the types script, the calls for stages 6 to 8 and bosses, the per-action match-up table | `--check`; every enemy has a row |
 | B2 (done, section 11) | Formulas, recovery, reload, the retune, enemy HP by actions to kill; every enemy plain | Section 3's bands |
-| B3b | Types switched on; the player's view | The three-view match-up table; the fights |
+| B3b (done, section 12) | Types switched on; the player's view | The three-view match-up table; the fights |
 | B4 | Rows and reach on both sides, openings, stagger, the layout's rear band | Sections 4 and 5; layout fit tests |
 | B5 (own plan) | The heroes' side and heals | Its bands |
 | B6 | Chaos under ATB: form chains, interludes, arrival, the colossus view | The mode plan's Chaos row |
@@ -183,3 +183,40 @@ Reference fights on ATB (wins S / R, median seconds): Garland 100 / 100 (27, 26)
 11. **A gun is loaded at the start**, and a random fight is one or two actions a hero, so in short fights a gunner's opening shot decides his share; the steady rates above are measured against sparring foes (`tests/helpers/remixSpar.ts`).
 12. **Not retuned**: the finesse pieces (rapier 0.66 to 0.82, knife 0.59 at G4, chakram 0.81 to 0.92 per second) and the Classic heavy pieces (the barbarian's known axe gap at G2 to G4); the stage-4 pieces sit low (Arbalest 0.69, War Hammer 0.67) because the stage-4 warrior baseline is strong. The four easy reference fights (Garland, the pirates, the Tusk King, Lord Nocturne) stay at 100 %: the final aim of every boss fight is B5's, with the heroes' side.
 13. **The turn-based path** (kept for Chaos until B6) sees the new attack stats and HP tables but not the armour formula, recovery or reload; `tests/balance/remixReference.test.ts` was re-baselined and is a reference, not a target.
+
+## 12. B3b result (2026-12-22)
+
+Built: the seven enemy types of `REMIX_BATTLE_PLAN.md` 3 on every enemy, the enchanted rule, and the player's view of both.
+
+**Where it lives.** `TYPES` in `assets-src/tools/remix_enemy_types.py` (the tool writes `type` into `remix/enemies.yaml`); `rules.battle.types`, `enchanted` and `bonusVsType` in `access.yaml`; `remixBattle.typedEnemy` puts a type's armour, ward, HP factor, evade, word and hint on the battle copy; `remixFight.ts` has `enchantedStrike`, `typeAim` and the spectral share; `weaponTraits` reads `baseHp` for a slay.
+
+**The roster**: plain 47, beast 35, armoured 21, warded 20, swift 18, bulwark 10, spectral 7. Stages 1 and 2 are plain but for one beast each; every stage from 3 has at least four types among its random enemies.
+
+**The match-up table at G8** (per second, over the warrior's sword against plain; `ATB_REPORT=1 npx vitest run tests/balance/remixTypes.test.ts` prints all three views at G2, G5, G8):
+
+| | plain | armoured | beast | warded | bulwark | swift | spectral |
+|---|---|---|---|---|---|---|---|
+| sword (Estoc) | 1 | 0.5 | 1 | 1 | 0.62 | 0.69 | 0.25 |
+| axe (Labrys) | 1.02 | 0.6 | 1.14 | 1.1 | 0.71 | 0.57 | 1.02 |
+| knife | 1.05 | 0.55 | 1.21 | 1.15 | 0.67 | 0.61 | 1.05 |
+| bow | 1 | 0.52 | 1.15 | 1.09 | 0.64 | 0.81 | 1 |
+| crossbow | 0.91 | 0.58 | 0.99 | 0.96 | 0.67 | 0.65 | 0.91 |
+| musket (Long Rifle) | 0.78 | 0.65 | 0.81 | 0.8 | 0.7 | 0.7 | 0.78 |
+| monk (Kaiser Knuckles) | 1.15 | 0.6 | 1.32 | 1.26 | 0.73 | 1.01 | 1.15 |
+| NUKE, a target | 0.39 | 0.45 | 0.39 | 0.15 | 0.45 | 0.39 | 0.44 |
+
+Per action the musket against armoured is 1.74 of the sword there (1.3 per second); against a beast 0.8 of it per second.
+
+**Fights** (party S / R): random fights 14 to 26 s, 2.3 to 4.1 hero actions per kill, wins 95 to 100 % except party S at G7 (88 %). Reference fights: Astos 54 / 61.5 %, the Vampire 95.5 / 99.5 %, Lich 26.5 / 47.5 %, the Ashen Queen 68 / 71 %; the other four 100 %.
+
+**B3b decisions log.**
+
+1. **Every type is a hand call** (`TYPES`); the plan's statistical proposer was dropped (158 rows, and its dry run needed a call for most).
+2. **Beast**: HP x1.4 (plan 1.6) and no extra hit from stage 5: with both, party S won 73 to 77 % of random fights at G5 and G7. The extra hit belongs with the heroes' side (B5).
+3. **Bulwark**: armour 25 to 80 and HP x1.15 (plan 30 to 90, x1.3): two earth elementals left party S 5.5 % against Lich.
+4. **Swift**: evade +30 to +120 (plan +70): at +70 a level-34 hit% made swift the easiest type. A bow's answer is +40 hit on the land roll only; the FF1 strong bonus (an extra hit and +4 attack) made the Short Bow 3.8 times itself. The bow against swift is 1.17 of the sword there at G8 (the plan asked 1.2; guardrail 1.1).
+5. **Enemy HP by stage** lowered at stages 4 to 8 (1.8, 1.55, 2.15, 2.25, 3.1) to keep an enemy near 3.5 hero actions with the types on; stage-4 bosses x1.5.
+6. **Lich's tempo is 0.4.** Party S (steel, one caster) against his two bulwarks is the type system's first real penalty: 26.5 %. Left for B5, with the heroes' side.
+7. **The player's view**: the type word on the target line; a hint the first time a type is met (one flag a type, `remix_type_met_<type>`), shown after the encounter line and before the gauges start; the log's marks `thru`, `WEAK`, `res`; the bestiary's Armour and Ward as what they take off a hit ("-50%") and the Type in Vitality's place, the hint after the description; item help lines "Passes 80% of armour", "Reloads", "Strong vs swift", "Enchanted". Classic gear worn in Remix keeps its classic help line.
+8. **Slimes**: Green Slime and Black Flan are spectral (steel a quarter, spells whole) instead of Classic's absorb 255, as planned.
+9. Scenario `remix_types_battle` (an armoured, a spectral and a swift enemy; a gunner and a caster).

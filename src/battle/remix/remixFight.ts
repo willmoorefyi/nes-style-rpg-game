@@ -16,6 +16,26 @@ import { applyWeaponTraits, weaponPierce } from '../weaponTraits.js';
 import type { NextFill } from './AtbClock.js';
 import { armourMet, remixPhysical, remixSpellDamage } from './remixDamage.js';
 
+/** Step B3b: the piece's family is good against the target's type (a bow against a swift foe): its aim is raised by
+ *  the strong bonus's hit, for the land roll only (no extra hit and no attack: the FF1 bonus doubled an early bow). */
+export function typeAim(actor: Character, target: EnemyInstance): number {
+  const vs = actor.getEquipped('weapon')?.bonusVsType;
+  return vs && vs === target.data.remixType ? STRONG_HIT : 0;
+}
+
+/**
+ * Step B3b: whether the hero's strike is enchanted (it bites a spectral foe): the weapon or its ammunition has an
+ * element, a battle spell, a family bonus that matches the target or the `enchanted` mark; trained bare hands count.
+ */
+export function enchantedStrike(actor: Character, target: EnemyInstance): boolean {
+  const weapon = actor.getEquipped('weapon');
+  if (!weapon) return !!actor.classData.unarmedMartial;
+  const ammo = actor.getEquipped('shield');
+  const pieces = ammo?.ammoFor ? [weapon, ammo] : [weapon];
+  return pieces.some((p) => !!p.enchanted || !!p.element || !!p.battleSpell
+    || p.bonusVsFamily === 'all' || (!!p.bonusVsFamily && p.bonusVsFamily === target.data.family));
+}
+
 /** The hits a hero's Fight rolls against `target` (a strong strike's raised hit% gives its own count, as in Classic). */
 export function remixHits(actor: Character, target: EnemyInstance): number {
   const weapon = actor.getEquipped('weapon');
@@ -23,17 +43,20 @@ export function remixHits(actor: Character, target: EnemyInstance): number {
   return hitsUnder(1 + Math.floor(Math.max(0, partyHitPercent(actor) + STRONG_HIT) / 32), actor.getBuffAmount(HIT_MULT));
 }
 
-export function resolveRemixAttack(actor: Character, target: EnemyInstance, rng: () => number): PhysicalResult {
+/** The Fight's roll; `through`: the target is spectral and the strike was not enchanted, so only a share landed. */
+export function resolveRemixAttack(actor: Character, target: EnemyInstance, rng: () => number): PhysicalResult & { through: boolean } {
   const strong = strongAgainst(strikeTraits(actor), target);
   const weapon = actor.getEquipped('weapon');
   const armour = (target.data.armour ?? 0) + (target.buffs.get('defense') ?? 0);
-  return remixPhysical(
-    { attack: partyAttack(actor) + (strong ? STRONG_ATTACK : 0), hitPercent: partyHitPercent(actor) + (strong ? STRONG_HIT : 0),
+  const rolled = remixPhysical(
+    { attack: partyAttack(actor) + (strong ? STRONG_ATTACK : 0), hitPercent: partyHitPercent(actor) + (strong ? STRONG_HIT : 0) + typeAim(actor, target),
       hits: remixHits(actor, target), crit: partyCrit(actor), blind: actor.statusTracker.has('blind') },
     { evade: enemyEvade(target), armour: armourMet(armour, weapon?.piercePct, weaponPierce(weapon)), helpless: target.status.isHelpless(),
       blind: target.status.has('blind') },
     rng,
   );
+  const through = rolled.hit && target.data.physical !== undefined && !enchantedStrike(actor, target);
+  return { ...rolled, through, damage: through ? Math.max(1, Math.floor(rolled.damage * (target.data.physical ?? 1))) : rolled.damage };
 }
 
 /** A hero's Fight on an enemy: the classic lines and events, the Remix damage, the weapon's traits. */
@@ -50,17 +73,34 @@ export function executeRemixAttack(deps: PhysicalHitDeps, actorId: string, targe
   setEnemyHp(target, Math.max(0, target.currentHp - result.damage));
   deps.say(attackLine(actor.name, target.displayName, result));
   deps.damage({ targetId, damage: result.damage, isHeal: false, isCrit: result.critical });
+  if (result.through) deps.say(PASSES_THROUGH);
+  else if (strongAgainst(strikeTraits(actor), target) && strikeTraits(actor)?.element) deps.say(WEAK);
   applyWeaponTraits(deps, actor, actorId, target, result);
   if (target.currentHp <= 0) deps.say(`${target.displayName} defeated!`);
 }
 
-/** A hero's damage spell on an enemy; a cast from a worn item uses the rules' `itemInt`. */
+export const PASSES_THROUGH = 'It passes through!';
+export const WEAK = 'Weak!';
+export const RESISTED = 'Resisted.';
+
+/** A hero's damage spell on an enemy; a cast from a worn item uses the rules' `itemInt`. `say` gets "Weak!" or
+ *  "Resisted." when the spell's element met the target's profile (before the damage line). */
 export function remixSpellOn(battle: RemixBattleRules, cmd: BattleCommand, spell: SpellData, caster: Character | undefined,
-  enemy: EnemyInstance, rng: () => number): number | undefined {
+  enemy: EnemyInstance, rng: () => number, say?: (text: string) => void): number | undefined {
   if (enemy.data.ward === undefined || !caster) return undefined;
   const int = cmd.viaItem ? battle.itemInt : caster.stats.intelligence;
+  const met = elementMet(spell.element, enemy);
+  if (met && say) say(met === 'weak' ? WEAK : RESISTED);
   return remixSpellDamage(battle.spellPower?.[spell.id] ?? spell.power ?? 20, spell.element, int, battle.intScale,
     { ward: enemy.data.ward, weakness: enemy.data.weakness, resist: enemy.data.resist, elementalProfile: enemy.data.elementalProfile }, rng);
+}
+
+function elementMet(element: string | undefined, enemy: EnemyInstance): 'weak' | 'resist' | null {
+  if (!element) return null;
+  const p = enemy.data.elementalProfile;
+  const weak: readonly string[] = p?.weaknesses ?? [], res: readonly string[] = [...(p?.resistances ?? []), ...(p?.immunities ?? [])];
+  if (enemy.data.weakness === element || weak.includes(element)) return 'weak';
+  return enemy.data.resist === element || res.includes(element) ? 'resist' : null;
 }
 
 /**

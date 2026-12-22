@@ -67,7 +67,7 @@ function field(partyStage: Stage, enemyStage = partyStage): Field {
 
 /** Measured: [stage, cap, hero per enemy action, median seconds]. Re-baselined at step B2: the thief's knife now recovers in
  *  0.85 of a fill, so the thief-per-warrior ratio is the agility cap (1.35 to 1.65 at B1c) times about 1 / 0.85; band 1.5 to 1.8. */
-const ON_LEVEL: Array<[Stage, number, number, number]> = [[2, 1.59, 1.08, 15.9], [5, 1.75, 0.8, 22.8], [8, 1.57, 0.93, 22.3]];
+const ON_LEVEL: Array<[Stage, number, number, number]> = [[2, 1.6, 1.07, 15.9], [5, 1.71, 0.79, 23.9], [8, 1.59, 0.92, 24.5]];
 
 describe('ATB on-level fights, party R against four random enemies of its stage (guardrails)', () => {
   for (const [stage, cap, ratio, seconds] of ON_LEVEL) {
@@ -94,9 +94,9 @@ describe('ATB on-level fights, party R against four random enemies of its stage 
 /** Measured on ATB: win rate (%) and median seconds of a win, parties S and R, in REFERENCE_FIGHTS' order. Re-baselined at
  *  step B2 (the formulas, boss HP by stage, Lich at tempo 0.5); the turn-based number beside each is a reference, not a target. */
 const ATB_FIGHTS: Array<{ win: [number, number]; seconds: [number, number] }> = [
-  { win: [100, 100], seconds: [27, 26] }, { win: [100, 100], seconds: [19, 17] }, { win: [65.5, 70], seconds: [30, 25] },
-  { win: [91.5, 99.5], seconds: [17, 16] }, { win: [39, 49], seconds: [34, 34] }, { win: [87.5, 87], seconds: [22, 23] },
-  { win: [100, 100], seconds: [36, 36] }, { win: [100, 100], seconds: [36, 37] },
+  { win: [100, 100], seconds: [27, 26] }, { win: [100, 100], seconds: [19, 17] }, { win: [54, 61.5], seconds: [32, 25] },
+  { win: [95.5, 99.5], seconds: [16, 15] }, { win: [26.5, 47.5], seconds: [36, 34] }, { win: [68, 71], seconds: [28, 27] },
+  { win: [100, 100], seconds: [34, 34] }, { win: [100, 100], seconds: [36, 37] },
 ];
 
 describe('the reference fights on ATB, beside the turn-based reference (guardrails)', () => {

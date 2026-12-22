@@ -163,7 +163,7 @@ export class BattleFieldTargeting {
     if (!enemy) return;
     const statuses = this.display.presented?.enemies[target.spriteIndex]?.statuses ?? [];
     const visuals = this.display.statusVisuals?.() ?? {};
-    const label = new BitmapText({ text: targetLine(enemy.displayName ?? enemy.data.name, statuses, visuals),
+    const label = new BitmapText({ text: targetLine(`${enemy.displayName ?? enemy.data.name}${enemy.data.typeWord ? `: ${enemy.data.typeWord}` : ''}`, statuses, visuals),
       style: { fontFamily: NES_FONT, fontSize: PANEL_FONT, fill: TARGET_ARROW } });
     // play-test item 5: with status icons above the head, the label (and its arrow) sit above the icon row
     const iconTop = iconsFor(statuses, visuals).length > 0 ? this.iconRowTop(sprite) : Infinity;

@@ -1,7 +1,7 @@
 import type { Game } from '../core/Game.js';
 import { dropLines, rollDrop } from './remixDrops.js';
 import { RemixWorld } from '../data/remix/RemixWorld.js';
-import { remixEnemy, remixRewards } from '../data/remix/remixBattle.js';
+import { newTypeHints, remixEnemy, remixRewards } from '../data/remix/remixBattle.js';
 import type { EnemyData } from '../types/index.js';
 import { BattleScene, type BattleSceneDeps, type BattleSceneConfig } from '../scenes/BattleScene.js';
 import { GameOverScene } from '../scenes/GameOverScene.js';
@@ -132,6 +132,7 @@ export class BattleTrigger {
       opening: openingFor(!!random && !bossConfig && !onEnd, canRun, leader, enemies, this.openingRng),
       spells,
       background,
+      typeHints: newTypeHints(enemies, RemixWorld.rules, this.game.gameFlags),
       enemyAi,
       enemyStatus,
       music: bossConfig?.isBoss ? 'boss' : undefined,

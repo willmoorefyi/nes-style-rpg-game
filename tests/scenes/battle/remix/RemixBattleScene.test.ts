@@ -28,7 +28,7 @@ beforeAll(installRemix);
 afterAll(() => { RemixWorld.apply('classic'); });
 afterEach(() => { resetSettingsCache(); });   // an Active test must not leave its mode to the next test
 
-interface Opts { opening?: Opening; canRun?: boolean; enemyHp?: Record<number, number>; before?: (party: ReturnType<typeof remixParty>) => void }
+interface Opts { typeHints?: string[]; opening?: Opening; canRun?: boolean; enemyHp?: Record<number, number>; before?: (party: ReturnType<typeof remixParty>) => void }
 function setup(enemies: string[], o: Opts = {}) {
   let pressed: string | null = null;
   const input = { isPressed: vi.fn(() => false), isJustPressed: vi.fn((a: string) => a === pressed) };
@@ -37,7 +37,7 @@ function setup(enemies: string[], o: Opts = {}) {
   o.before?.(party);
   const scene = new RemixBattleScene(deps, { party, enemies: enemies.map((id) => remixEnemy(enemyCopy(id), RemixWorld.rules)), spells: SPELLS,
     inventory: new Inventory(), opening: o.opening ?? 'first', canRun: o.canRun ?? false, rng: mulberry32(5), atb: atbRules(),
-    ...(o.enemyHp ? { enemyHp: o.enemyHp } : {}) });
+    ...(o.enemyHp ? { enemyHp: o.enemyHp } : {}), ...(o.typeHints ? { typeHints: o.typeHints } : {}) });
   scene.enter();
   /** `n` frames; `key` is pressed on the first. */
   const step = (key: string | null = null, n = 1): void => {
@@ -45,7 +45,7 @@ function setup(enemies: string[], o: Opts = {}) {
     pressed = null;
   };
   const ended = () => (deps.events.emit as ReturnType<typeof vi.fn>).mock.calls.find((c) => c[0] === 'battleEnd')?.[1];
-  step('confirm');   // skip the intro
+  if (!o.typeHints) step('confirm');   // skip the intro
   return { scene, deps, party, step, ended };
 }
 const time = (s: RemixBattleScene): number => s.battle.clock.time;
@@ -286,5 +286,23 @@ describe('Active mode (docs/REMIX_ATB_CORE_PLAN.md 13.1)', () => {
     expect([scene.menu.state, scene.menu.heroId]).toEqual(['command', 'party_0']);
     step('confirm');
     expect(scene.menu.state).toBe('command');   // the guard: the press that was meant for the list picks nothing
+  });
+});
+
+describe('step B3b: the enemy types on screen', () => {
+  it('a type met for the first time is explained after the encounter line, before the gauges start', () => {
+    const { scene, step } = setup(['shadow'], { typeHints: ['Plain steel passes through a spectral foe.'] });
+    expect(scene.banner).toMatch(/appeared/i);
+    step('confirm');
+    expect([scene.uiPhase, scene.banner]).toEqual(['intro', 'Plain steel passes through a spectral foe.']);
+    expect(time(scene)).toBe(0);
+    step('confirm');
+    expect(scene.uiPhase).toBe('battle');
+    step(null, 30);
+    expect(time(scene)).toBeGreaterThan(0);
+  });
+  it('the Remix copy carries the word the target line shows', () => {
+    const { scene } = setup(['shadow']);
+    expect(scene.battle.allEnemies[0].data.typeWord).toBe('spectral');
   });
 });

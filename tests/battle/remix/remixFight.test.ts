@@ -54,14 +54,14 @@ describe('the attack stats', () => {
   });
 });
 
-describe('the plain enemy (every enemy until B3)', () => {
+describe('the plain enemy', () => {
   it('armour 15 and ward 15; HP by the enemy\'s stage, a boss by the boss table', () => {
     const b = battle();
     const goblin = remixEnemy(enemyCopy('goblin'), RemixWorld.rules), lich = remixEnemy(enemyCopy('lich'), RemixWorld.rules);
     expect(goblin).toMatchObject({ armour: 15, ward: 15 });
     expect(goblin.stats.hp).toBe(Math.ceil(enemyCopy('goblin').stats.hp * b.enemyHp[goblin.atb!.stage]));
     expect(lich.stats.hp).toBe(Math.ceil(enemyCopy('lich').stats.hp * b.bossHp[4]));
-    expect(lich.atb).toMatchObject({ boss: true, tempo: 0.5 });
+    expect(lich.atb).toMatchObject({ boss: true, tempo: 0.4 });
   });
 });
 
