@@ -6684,6 +6684,52 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# The apothecary pair on the shared rod (one knife rod; the plague doctor keeps a drawn pole copy for the staff on
+# sheets A, W, D and has a second attack sheet for the censer): APTH and PLGD loop their moves (a small knife, then
+# their Classic weapons, then bare hands). There is no flask or flail item yet: the lob and the censer swing are
+# seen in the loops only when such an item exists.
+- id: ra_apothecary
+  name: "RA shared rod - apothecary and plague doctor, their attack moves looping (the flick, the lob, the cane rap, the censer swing)"
+  party:
+    - { class: apothecary, name: APTH, level: 20, equipment: [staff, cloth], spells: [], showWeapon: small_knife }
+    - { class: plague_doctor, name: PLGD, level: 30, equipment: [staff, cloth], spells: [], showWeapon: small_knife }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: APTH flicks a small knife, APTH2 a rapier and APTH3 a long sword (no move lists them: the fallback
+# flick on the knife group's grips), APTH4 its staff (the rule's hold: no drawn copy).
+- id: ra_apothecary_fight
+  name: "RA shared rod - four apothecaries (a small knife, a rapier, a long sword, a staff) against two goblins"
+  party:
+    - { class: apothecary, name: APTH, level: 20, equipment: [staff, cloth], spells: [], showWeapon: small_knife }
+    - { class: apothecary, name: APTH2, level: 20, equipment: [staff, cloth], spells: [], showWeapon: rapier }
+    - { class: apothecary, name: APTH3, level: 20, equipment: [staff, cloth], spells: [], showWeapon: long_sword }
+    - { class: apothecary, name: APTH4, level: 20, equipment: [staff, cloth], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The plague doctor alone, looping its moves.
+- id: ra_plague_doctor
+  name: "RA shared rod - plague doctor, its attack moves looping (the flick, the lob, the cane rap, the censer swing)"
+  party:
+    - { class: plague_doctor, name: PLGD, level: 30, equipment: [staff, cloth], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: PLGD raps with its staff (the cane rap, the kept pole copy's grips off the attack), PLGD2 flicks a
+# small knife, PLGD3 a rapier and PLGD4 a long sword (the fallback flick).
+- id: ra_plague_doctor_fight
+  name: "RA shared rod - four plague doctors (a staff, a small knife, a rapier, a long sword) against two goblins"
+  party:
+    - { class: plague_doctor, name: PLGD, level: 30, equipment: [staff, cloth], spells: [] }
+    - { class: plague_doctor, name: PLGD2, level: 30, equipment: [staff, cloth], spells: [], showWeapon: small_knife }
+    - { class: plague_doctor, name: PLGD3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: rapier }
+    - { class: plague_doctor, name: PLGD4, level: 30, equipment: [staff, cloth], spells: [], showWeapon: long_sword }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:

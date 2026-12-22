@@ -1206,6 +1206,46 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+    apothecary:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_lob: {weaponHand: lead}
+      attack_mv_flick: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    plague_doctor:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_lob: {weaponHand: lead}
+      attack_mv_flick: {weaponHand: lead}
+      attack_mv_cane_rap: {weaponHand: lead}
+      attack_mv_censer_swing: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
   # Pass RA (docs/REMIX_ATTACK_PLAN.md 6): a new class's HURT key is drawn with open hands and no rod (the pack's
   # rule), so its weapon is not shown on it.
   hiddenStaff:
@@ -1237,6 +1277,8 @@ weaponHands:
     paladin: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     clockmaker: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     chronomancer: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    apothecary: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    plague_doctor: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     void_walker:
       hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"
       mv_rift_strike_k2: "the rift strike's key 2 is drawn with the hands flung wide and no rod: the weapon has vanished into the rift"
@@ -1333,6 +1375,8 @@ classFamilies:
   paladin: [mace, hammer, staff, sword, flail]
   clockmaker: [rapier, flail, chakram]
   chronomancer: [rapier, staff, flail, chakram]
+  apothecary: [flask, knife, tool]
+  plague_doctor: [flask, knife, tool, staff, flail]
 # Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
 # its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
 # (key 1 to 6 = the sheet's frames mv_<id>_k1 .. k6, each shown `frames` 60 fps frames; a move's keys are 1 to the
@@ -2073,6 +2117,59 @@ attackMoves:
         sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 8, overlay: hidden}]
         projectile: {sprite: weapon, fromStep: 3}
         effects: [{step: arrival, effect: slash}]
+        place: held
+  # The apothecary pair on the shared rod (one knife rod; the plague doctor keeps a drawn pole copy on sheets A, W, D
+  # for the staff and has a second attack sheet E). The lob in place (a flask: thrown underarm, it leaves on key 3,
+  # drawn with an open hand), the flick on a dash (a knife or a tool). The plague doctor also raps with a cane (a
+  # staff, on a lunge; its row is drawn with the pole rod) and swings a censer (a flail, on a lunge; sheet E, drawn
+  # with the nunchaku rod). Any other weapon and bare hands play the flick on the knife group's grips.
+  apothecary:
+    fallback: flick
+    fallbackGroup: knife
+    rest: shown
+    moves:
+      lob:
+        families: [flask]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 8, overlay: hidden}]
+        projectile: {sprite: weapon, fromStep: 3}
+        effects: [{step: arrival, effect: blunt}]
+        place: held
+      flick:
+        families: [knife, tool]
+        path: dash
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+  plague_doctor:
+    fallback: flick
+    fallbackGroup: knife
+    rest: shown
+    moves:
+      lob:
+        families: [flask]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 8, overlay: hidden}]
+        projectile: {sprite: weapon, fromStep: 3}
+        effects: [{step: arrival, effect: blunt}]
+        place: held
+      flick:
+        families: [knife, tool]
+        path: dash
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+      cane_rap:
+        families: [staff]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: blunt}]
+        place: held
+      censer_swing:
+        families: [flail]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: whip}]
         place: held
 
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2): a move's `place`. `held`: in the weapon hand (the rules above).
