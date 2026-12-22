@@ -4,6 +4,8 @@ Game repo `/Users/wlmmoor/personal/ff-game` (branch `mainline`). Tools repo `~/p
 
 Related documents (game repo): `docs/REMIX_MODE_PLAN.md` (pass RX: abilities section 7, weapon families 8.2, phases 13), `docs/HERO_NEW_CLASS_ART_PLAN.md` and `docs/HERO_NEW_CLASS_ART_HANDOFF.md` (the on-hold render process, decisions N1 to N5), `docs/HERO_WEAPON_PLAN.md` (pass HW), `docs/agents/heroes.md`.
 
+Open issues after the import rounds (art defects per class, engine and importer gaps, missing items, tool follow-ups, items awaiting the user, closed rulings): `docs/REMIX_ATTACK_OPEN_ISSUES.md` and its part 2 `docs/REMIX_ATTACK_OPEN_ISSUES_ART.md`. That list, not the work folder's notes, is what a later agent works from.
+
 Revision 2 answered the first review and revision 3 the second (section 10 lists both).
 
 ## 0. The user's decisions (2026-12-20)
