@@ -195,11 +195,12 @@ describe('the machine', () => {
     expect(worst).toBe(1);
   });
   it('a boss loses 20 points, and a strike that is not a key takes none', () => {
-    const { m } = battle(['moon_sentinel'], { seed: 5, tough: true });
+    const { m, party } = battle(['moon_sentinel'], { seed: 5, tough: true });
     const [boss] = m.allEnemies;
     const drops: number[] = [];
     for (let i = 0; i < 20000 && m.clock.time < 90 && !m.isOver && drops.length < 3; i++) {
       for (const id of [...m.ready]) { if (id === 'party_2' || id === 'party_0') m.submit({ type: 'fight', actorId: id, targetId: boss.id }); else m.defer(id); }
+      for (const c of party) c.currentHp = c.maxHp;   // the fight goes on
       const before = m.clock.gauge(boss.id), acting = m.stage?.action.actorId === boss.id;
       const a = m.update(Math.max(m.untilNext(), 0.01));
       if (a && !a.isEnemy && a.actorId === 'party_0') expect(texts(a)).not.toContain(STAGGERED);

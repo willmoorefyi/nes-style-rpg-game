@@ -7,6 +7,7 @@ import { Menu, type MenuItem } from '../ui/Menu.js';
 import { SpellRegistry } from '../data/SpellRegistry.js';
 import { nesStyle } from '../ui/NESFont.js';
 import { HelpWindow, HELP_RECT } from '../ui/HelpWindow.js';
+import { RemixWorld } from '../data/remix/RemixWorld.js';
 import { castFieldSpell, isFallen, isFieldSpell, isTravelSpell, type FieldTravelEffect } from '../systems/FieldSpellEffects.js';
 import { fieldMapLoader, travelTarget, travelTo } from '../systems/fieldTravel.js';
 import { GAME_WIDTH, SCREEN_MARGIN } from '../core/LayoutConstants.js';
@@ -198,7 +199,7 @@ export class FieldMagicScene implements Scene {
     if (!caster || !this.selected) return;
     const { spell, level } = this.selected;
     if (!caster.hasCharges(level)) { this.showMessage('No charges left.'); return; }
-    const result = castFieldSpell(spell, caster, targets);
+    const result = castFieldSpell(spell, caster, targets, Math.random, RemixWorld.fieldHeal);
     if (result.used && !caster.useCharge(level)) console.error(`FieldMagicScene: ${caster.name} had no charge for ${spell.id}`);
     this.showMessage(result.messages.join('\n'));
     // refresh the HP and charge labels; keep picking targets while charges remain

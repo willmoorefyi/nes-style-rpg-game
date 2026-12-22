@@ -32,10 +32,12 @@ export function typedEnemy(e: EnemyData, type: EnemyType, stage: number, boss: b
   const t: EnemyTypeRule = b.types[type];
   const hp = boss ? b.bossHp[stage] ?? rules.enemyHp : (b.enemyHp[stage] ?? rules.enemyHp) * t.hp;
   const more = t.hitsFrom !== undefined && stage >= t.hitsFrom ? 1 : 0;
+  const h = b.heroes;   // step B5: the stage's factors on what the enemy deals (the ATB path; `damageScale` stays for the turn-based one)
+  const scales = h ? { attackScale: (boss ? h.bossAttack?.[stage] : undefined) ?? h.enemyAttack[stage] ?? 1, spellScale: (boss ? h.bossSpell?.[stage] : undefined) ?? h.enemySpell[stage] ?? 1 } : {};
   return {
     ...e,
     stats: { ...e.stats, hp: Math.ceil(e.stats.hp * hp), evade: (e.stats.evade ?? 0) + atStage(t.evade, stage), hits: (e.stats.hits ?? 1) + more },
-    armour: atStage(t.armour, stage), ward: atStage(t.ward, stage), remixType: type, baseHp: e.stats.hp,
+    armour: atStage(t.armour, stage), ward: atStage(t.ward, stage), remixType: type, baseHp: e.stats.hp, ...scales,
     ...(t.physical !== undefined ? { physical: t.physical } : {}), ...(t.word ? { typeWord: t.word } : {}), ...(t.hint ? { typeHint: t.hint } : {}),
   };
 }

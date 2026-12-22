@@ -138,8 +138,8 @@ function wrapped(label: string, value: string, maxLines: number, warnKey: string
   return out.map((l, i) => ({ left: `${(i === 0 ? clip(label, LABEL_CHARS - 1) : '').padEnd(LABEL_CHARS)}${l}` }));
 }
 
-/** What a percentage armour or ward takes off a hit: 100 is "-50%". */
-export const cutPercent = (n: number): string => `-${Math.round(100 - 10000 / (100 + Math.max(0, n)))}%`;
+import { cutPercent } from '../status/statusLines.js';
+export { cutPercent };
 
 /** At most 17 lines for the stats panel (3.3); every value is "-" for an unseen entry. */
 export function statLines(entry: BestiaryEntry, data: BestiaryData, spellName: (id: string) => string = (id) => id): StatLine[] {

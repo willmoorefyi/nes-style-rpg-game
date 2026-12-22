@@ -7061,6 +7061,19 @@
   items: { potion: 5 }
   gold: 100
   enemies: [ogre, ogre_mage, ogre]
+- id: remix_heroes_battle
+  name: B5 - Remix, the heroes' side (an ogre mage's ICE2 and two ogres on plate, leather and robes; a healer with CURE2 and HEAL; potions heal 30 %)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: warrior, name: WAR, level: 14, equipment: [rapier, chain_mail], spells: [] }
+    - { class: thief, name: THF, level: 14, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: monk, name: MNK, level: 14, equipment: [], spells: [] }
+    - { class: white_mage, name: WHM, level: 14, equipment: [staff, robe], spells: [{ id: cure, level: 1 }, { id: cure2, level: 3 }, { id: heal, level: 3 }] }
+    - { class: black_mage, name: BLM, level: 14, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: ice, level: 2 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre_mage, ogre]
 - id: remix_five_field
   name: RE1 - Remix, a party of five on the field (Cornelia weapon shop)
   mode: field

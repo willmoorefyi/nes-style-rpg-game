@@ -48,6 +48,9 @@ export interface EnemySpecial {
 export interface EnemyRosterFields {
   /** Pass RE1 (Remix only, set on a battle's copies): multiplies the damage its attacks and spells deal to a hero. */
   damageScale?: number;
+  /** Step B5 (Remix copies, the ATB path): the stage's factor on the enemy's attack, and on its spells' power. */
+  attackScale?: number;
+  spellScale?: number;
   /** Remix only (set on a battle's copies): the most a poison tick takes from it (the lesser of 5 % and this). */
   poisonCap?: number;
   /** Remix only (set on a battle's copies; remix/enemies.yaml): what the ATB clock needs to pace it. */

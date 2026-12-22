@@ -22,7 +22,7 @@ import { losesTurn, type TickSubject } from '../StatusTick.js';
 import type { BattleView, EnemyInstance, NextActionInfo } from '../types.js';
 import { AtbClock } from './AtbClock.js';
 import { enemyPace, heroPace } from './atbRules.js';
-import { remixSpellOn } from './remixFight.js';
+import { remixHealOf, remixSpellOn, remixSpellOnHero } from './remixFight.js';
 import { applyOpening, endFirstStrike } from './remixOpening.js';
 import { BattleRows, formationOpening, type RemixBattleConfig } from './remixRows.js';
 import { playTurn, type QueueEntry, type StagedAction, type TurnHost, type TurnLog } from './remixTurn.js';
@@ -71,7 +71,9 @@ export class RemixBattleMachine implements BattleView {
     const isAlive = (id: string): boolean => (this.partyById.get(id)?.currentHp ?? this.enemies.find((e) => e.id === id)?.currentHp ?? 0) > 0;
     const executor = new SpellExecutor({ party: this.party, enemies: this.enemies, rng, addMessage: say, livingParty: () => this.livingParty,
       livingEnemies: () => this.livingEnemies, partyById: this.partyById, addDamageEvent: damage,
-      enemySpellDamage: (cmd, spell, enemy) => (battle ? remixSpellOn(battle, cmd, spell, this.partyById.get(cmd.actorId), enemy, rng, say) : undefined) }, spells);
+      enemySpellDamage: (cmd, spell, enemy) => (battle ? remixSpellOn(battle, cmd, spell, this.partyById.get(cmd.actorId), enemy, rng, say) : undefined),
+      heroSpellDamage: (cmd, spell, hero, resisted) => (battle ? remixSpellOnHero(battle, spell, this.enemies.find((e) => e.id === cmd.actorId), hero, resisted, rng) : undefined),
+      healAmount: (cmd, spell) => (battle ? remixHealOf(battle, spell, cmd.viaItem ? battle.itemInt : this.partyById.get(cmd.actorId)?.stats.intelligence, rng) : undefined) }, spells);
     this.host = {
       rules, rng, party: this.party, enemies: this.enemies, bossPatterns: config.bossPatterns ?? new Map(), log: this.log, turns: new Map(),
       targets: { partyIds, livingEnemyIds: () => this.livingEnemies.map((e) => e.id), isAlive, spells, rng },

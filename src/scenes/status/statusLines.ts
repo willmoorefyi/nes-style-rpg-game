@@ -40,14 +40,19 @@ export function baseLines(c: Character): string[] {
   ];
 }
 
+/** What a percentage armour or ward takes off a hit: 100 is "-50%". */
+export const cutPercent = (n: number): string => `-${Math.round(100 - 10000 / (100 + Math.max(0, n)))}%`;
+
 /** The numbers battles use (CombatStats): attack x hits, hit %, absorb, evade and magic defence (E8). */
-export function battleLines(c: Character): string[] {
+export function battleLines(c: Character, cuts?: { armourScale: number; wardScale: number }): string[] {
+  // Remix (step B5): what the armour and the ward take off a hit, beside the number
+  const cut = (n: number, scale: number | undefined): string => (scale === undefined ? `${n}` : `${n} ${cutPercent(n * scale)}`);
   return [
     row('ATK', `${partyAttack(c)} x${partyHits(c)}`, 7),
     row('Hit %', partyHitPercent(c), 7),
-    row('DEF', partyAbsorb(c), 7),
+    row('DEF', cut(partyAbsorb(c), cuts?.armourScale), 7),
     row('Evade', partyEvade(c), 7),
-    row('M.Def', partyMagicDefense(c), 7),
+    row('M.Def', cut(partyMagicDefense(c), cuts?.wardScale), 7),
   ];
 }
 

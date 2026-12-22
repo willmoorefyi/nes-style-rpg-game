@@ -72,8 +72,8 @@ export function resolveCommand(d: ActionDeps, cmd: BattleCommand, isEnemy: boole
     const ranged = hero.getEquipped('weapon')?.reach === 'ranged';
     const key = executeRemixAttack(d.hit, cmd.actorId, target.id, d.rows.heroStrike(cmd.actorId, target, ranged), d.battle?.stagger?.pierce);
     if (key && target.currentHp > 0 && d.stagger(target.id)) d.say(STAGGERED);
-  } else if (enemy && cmd.type === 'fight' && cmd.targetId && d.rows.on) {
-    executeRemixEnemyAttack(d.hit, enemy.id, cmd.targetId, d.rows.enemyStrike(enemy, cmd.targetId));
+  } else if (enemy && cmd.type === 'fight' && cmd.targetId && (d.rows.on || d.battle?.heroes)) {
+    executeRemixEnemyAttack(d.hit, enemy.id, cmd.targetId, d.rows.enemyStrike(enemy, cmd.targetId), d.battle?.heroes);
   } else executeFight(d.hit, cmd, isEnemy);
   if (cmd.type === 'slam') return one('special');
   // the weapon's recovery or reload follows the swing, landed or not

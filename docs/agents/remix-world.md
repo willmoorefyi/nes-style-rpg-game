@@ -129,3 +129,15 @@ Results and the decisions log: `docs/REMIX_BATTLE_SYSTEM_PLAN.md` (section 13); 
 - Layout: `EnemyBoxInput.rear` (set by `formationCheck.boxInputOf` from the copy's `row`). Fit tests: "the rear band" in `tests/scenes/battle/EnemyLayoutAi.test.ts`.
 - After a change to the rows' or stagger's numbers: `ATB_REPORT=1 npx vitest run tests/balance/remixAtb.test.ts tests/balance/remixRows.test.ts`, then re-baseline. Unit tests: `tests/battle/remix/remixRows.test.ts`, `tests/scenes/battle/remix/remixRowView.test.ts`.
 - Scenario: `remix_rows_battle`.
+
+## The ATB battle, step B5: the heroes' side and heals (2026-12-22)
+
+Plan, results and the decisions log: `docs/REMIX_HEROES_SIDE_PLAN.md` (section 11).
+
+- The numbers are `rules.battle.heroes` in `access.yaml`: `armourScale`, `wardScale`, `landFloor`, the stage tables `enemyAttack` / `enemySpell`, the boss tables `bossAttack` / `bossSpell`, `healPower` (by spell id), `potions` (by item id).
+- `remixBattle.typedEnemy` writes the stage's factors on the copy as `attackScale` and `spellScale`. The ATB path reads those; `damageScale` stays on the copy for the turn-based path (the Chaos fight until B6). Never read the rules in `battle/`.
+- An enemy's strike: `remixFight.resolveRemixEnemyAttack` (called by `executeRemixEnemyAttack`). An enemy's spell on a hero and a hero's heal: the `heroSpellDamage` and `healAmount` hooks of `SpellExecutor`, set by `RemixBattleMachine` (`remixSpellOnHero`, `remixHealOf`). The field heal is `RemixWorld.fieldHeal`, passed to `castFieldSpell`: a heal is the same number in and out of battle.
+- A potion's share is `hpShare` on the Remix copy of the consumable (`remixAccess.remixPotions`), read by `ItemEffects`.
+- A new boss is fitted with its stage's `bossAttack` / `bossSpell`, then its own `tempo` (`TEMPO` in the types tool). Keep an all-party boss spell near 40 % of a hero.
+- After a change: `ATB_REPORT=1 npx vitest run tests/balance/remixHeroes.test.ts tests/balance/remixAtb.test.ts tests/balance/remixReference.test.ts`, then re-baseline. Unit tests: `tests/battle/remix/remixHeroes.test.ts`.
+- Scenario: `remix_heroes_battle`.

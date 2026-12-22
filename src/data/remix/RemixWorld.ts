@@ -10,9 +10,11 @@ import { validateShopData } from '../../core/schemaValidation.js';
 import { ItemRegistry } from '../ItemRegistry.js';
 import { ShopRegistry } from '../ShopRegistry.js';
 import { foundText } from '../../systems/pickupText.js';
-import type { ItemData, MapNPC, ShopData } from '../../types/index.js';
+import type { ItemData, MapNPC, ShopData, SpellData } from '../../types/index.js';
 import { ClassRegistry } from '../ClassRegistry.js';
-import { classesOf, classicGear, lineOf, remixClasses } from './remixAccess.js';
+import { classesOf, classicGear, lineOf, remixClasses, remixPotions } from './remixAccess.js';
+import { remixHealOf } from '../../battle/remix/remixFight.js';
+import type { Character } from '../../entities/Character.js';
 import { withFamily } from './remixFamilies.js';
 import type { AtbRules, EnemyAtb, GameMode, RemixAccess, RemixBonus, RemixDrops, RemixEnemyFile, RemixRules, RemixTreasure, RemixTreasureFile } from '../../types/remix.js';
 
@@ -141,7 +143,7 @@ export class RemixWorld {
     if (mode === 'remix' && !remix) console.error('Remix world: not loaded; the game runs as Classic');
     const access = remix ? this.access : null;
     // pass RP2: the classic gear and classes as Remix holds them (copies; built from the classic records)
-    ItemRegistry.setOverlay(access ? new Map([...classicGear(ItemRegistry.classicItems(), access), ...this.items]) : null);
+    ItemRegistry.setOverlay(access ? new Map([...classicGear(ItemRegistry.classicItems(), access), ...remixPotions(ItemRegistry.classicItems(), access), ...this.items]) : null);
     if (access || this.current === 'remix') ClassRegistry.setOverlay(access ? remixClasses(ClassRegistry.classicClasses(), access) : null);
     ShopRegistry.setOverlay(remix ? this.shops : null);
     this.current = remix ? 'remix' : 'classic';
@@ -163,6 +165,13 @@ export class RemixWorld {
   }
 
   /** The ATB clock's numbers (null in Classic, or when the file is not installed). */
+  /** Step B5: what a heal spell restores in the field in Remix (the battle's rule: it grows with the caster's
+   *  intelligence); undefined in Classic. */
+  static fieldHeal = (spell: SpellData, caster: Character, rng: () => number): number | undefined => {
+    const battle = RemixWorld.rules?.battle;
+    return battle ? remixHealOf(battle, spell, caster.stats.intelligence, rng) : undefined;
+  };
+
   static get atb(): AtbRules | null { return this.current === 'remix' ? this.atbRules : null; }
   /** An enemy's ATB facts (remix/enemies.yaml), or undefined in Classic or for an unknown id. */
   static enemyAtb(id: string): EnemyAtb | undefined {

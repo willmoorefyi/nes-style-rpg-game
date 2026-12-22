@@ -4,9 +4,9 @@
  */
 import type { Character } from '../../entities/Character.js';
 import type { ItemData, SpellData } from '../../types/index.js';
-import type { AtbRules, RemixBattleRules } from '../../types/remix.js';
+import type { AtbRules, RemixBattleRules, RemixHeroRules } from '../../types/remix.js';
 import type { BattleCommand } from '../BattleCommands.js';
-import { enemyEvade, HIT_MULT, hitsUnder, partyAttack, partyCrit, partyHitPercent, partyHits, strikeTraits } from '../CombatStats.js';
+import { enemyAccuracy, enemyAttack, enemyCrit, enemyEvade, enemyHits, HIT_MULT, hitsUnder, partyAbsorb, partyEvade, partyMagicDefense, partyAttack, partyCrit, partyHitPercent, partyHits, strikeTraits } from '../CombatStats.js';
 import type { PhysicalResult } from '../DamageFormula.js';
 import { setEnemyHp } from '../enemyHp.js';
 import { applyAttackStatus } from '../attackStatus.js';
@@ -15,7 +15,7 @@ import type { PhysicalHitDeps } from '../physicalHit.js';
 import type { EnemyInstance } from '../types.js';
 import { applyWeaponTraits, weaponPierce } from '../weaponTraits.js';
 import type { NextFill } from './AtbClock.js';
-import { armourMet, remixPhysical, remixSpellDamage } from './remixDamage.js';
+import { armourMet, remixHeal, remixPhysical, remixSpellDamage } from './remixDamage.js';
 
 /** Step B3b: the piece's family is good against the target's type (a bow against a swift foe): its aim is raised by
  *  the strong bonus's hit, for the land roll only (no extra hit and no attack: the FF1 bonus doubled an early bow). */
@@ -97,12 +97,25 @@ export function executeRemixAttack(deps: PhysicalHitDeps, actorId: string, targe
   return keyStrike(actor, target, pierce);
 }
 
-/** An enemy's Fight on a hero with the rows' factor (step B4); otherwise the classic attack, line for line. */
-export function executeRemixEnemyAttack(deps: PhysicalHitDeps, enemyId: string, targetId: string, factor: number): void {
+/** Step B5 (docs/REMIX_HEROES_SIDE_PLAN.md 2.1): an enemy's strike on a hero. The attack (with its buffs) times the
+ *  stage's factor, under the hero's armour (absorb times the scale), landing at least `landFloor` of the time. */
+export function resolveRemixEnemyAttack(enemy: EnemyInstance, hero: Character, heroes: RemixHeroRules, rng: () => number): PhysicalResult {
+  return remixPhysical(
+    { attack: Math.floor(enemyAttack(enemy) * (enemy.data.attackScale ?? 1)), hitPercent: enemyAccuracy(enemy.data), hits: enemyHits(enemy),
+      crit: enemyCrit(enemy.data), blind: enemy.status.has('blind') },
+    { evade: partyEvade(hero), armour: partyAbsorb(hero) * heroes.armourScale, helpless: hero.statusTracker.isHelpless(),
+      blind: hero.statusTracker.has('blind'), landFloor: heroes.landFloor },
+    rng,
+  );
+}
+
+/** An enemy's Fight on a hero: the Remix roll when the heroes' rules are loaded (step B5), the rows' factor (step B4);
+ *  otherwise the classic attack, line for line. */
+export function executeRemixEnemyAttack(deps: PhysicalHitDeps, enemyId: string, targetId: string, factor: number, heroes?: RemixHeroRules): void {
   const enemy = deps.enemies.find((e) => e.id === enemyId);
   const hero = deps.partyMember(targetId);
   if (!enemy || !hero || enemy.currentHp <= 0 || hero.currentHp <= 0) return;
-  const rolled = resolveEnemyAttack(enemy, hero, deps.rng);
+  const rolled = heroes && enemy.data.attackScale !== undefined ? resolveRemixEnemyAttack(enemy, hero, heroes, deps.rng) : resolveEnemyAttack(enemy, hero, deps.rng);
   if (!rolled.hit) {
     deps.missed();
     deps.say(`${enemy.displayName} missed!`);
@@ -131,6 +144,23 @@ export function remixSpellOn(battle: RemixBattleRules, cmd: BattleCommand, spell
   if (met && say) say(met === 'weak' ? WEAK : RESISTED);
   return remixSpellDamage(battle.spellPower?.[spell.id] ?? spell.power ?? 20, spell.element, int, battle.intScale,
     { ward: enemy.data.ward, weakness: enemy.data.weakness, resist: enemy.data.resist, elementalProfile: enemy.data.elementalProfile }, rng);
+}
+
+/** Step B5 (plan 2.2): an enemy's damage spell on a hero: the spell's power times the stage's factor, under the hero's
+ *  ward (magic defence times the scale); a resistance halves; no connect roll. Undefined: the classic formula. */
+export function remixSpellOnHero(battle: RemixBattleRules, spell: SpellData, caster: EnemyInstance | undefined, hero: Character,
+  resisted: boolean, rng: () => number): number | undefined {
+  const h = battle.heroes;
+  if (!h || caster?.data.spellScale === undefined) return undefined;
+  return remixSpellDamage((spell.power ?? 20) * caster.data.spellScale, spell.element, 0, battle.intScale,
+    { ward: partyMagicDefense(hero) * h.wardScale, resist: resisted ? spell.element : undefined }, rng);
+}
+
+/** Step B5 (plan 2.3): a hero's heal spell grows with the caster's intelligence (a cast from an item: `itemInt`), from
+ *  the Remix power table. Undefined: the classic amount. */
+export function remixHealOf(battle: RemixBattleRules, spell: SpellData, intelligence: number | undefined, rng: () => number): number | undefined {
+  if (!battle.heroes || intelligence === undefined) return undefined;
+  return remixHeal(battle.heroes.healPower?.[spell.id] ?? spell.power ?? 16, intelligence, battle.intScale, rng);
 }
 
 function elementMet(element: string | undefined, enemy: EnemyInstance): 'weak' | 'resist' | null {

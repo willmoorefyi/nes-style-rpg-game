@@ -77,7 +77,7 @@ export class ItemEffects {
           console.error(`ItemEffects: ${itemId} has no stats.hp heal amount in items.yaml`);
           return { success: false, message: 'Cannot use this item' };
         }
-        result = this.heal(target, amount);
+        result = this.heal(target, Math.max(amount, Math.floor((item.hpShare ?? 0) * target.maxHp)));
         break;
       }
       case 'ether':

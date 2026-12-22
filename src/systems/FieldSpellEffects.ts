@@ -51,8 +51,10 @@ export function castFieldSpell(
   _caster: Character,
   targets: readonly Character[],
   rng: () => number = Math.random,
+  /** Remix (step B5): the amount a heal restores for this caster; absent or undefined: the classic amount. */
+  healOf?: (spell: SpellData, caster: Character, rng: () => number) => number | undefined,
 ): FieldSpellResult {
-  if (spell.effect === 'heal') return heal(spell, targets, rng);
+  if (spell.effect === 'heal') return heal(spell, targets, () => healOf?.(spell, _caster, rng) ?? healAmount(spell, rng));
   if (spell.effect === 'heal_full') return healFull(targets);
   if (spell.effect === 'revive') {
     const fallen = targets.filter(isFallen);
@@ -73,14 +75,14 @@ export function castFieldSpell(
   return { used: true, messages: cured.map((t) => `${t.name} ${cure.text}`) };
 }
 
-function heal(spell: SpellData, targets: readonly Character[], rng: () => number): FieldSpellResult {
+function heal(_spell: SpellData, targets: readonly Character[], amount: () => number): FieldSpellResult {
   // the fallen are not healed (that is Phoenix Down's or LIFE's job), and a full-HP ally gains nothing
   const living = targets.filter((t) => !isFallen(t) && t.currentHp < t.maxHp);
   if (living.length === 0) return NO_EFFECT;
   const messages: string[] = [];
   for (const t of living) {
     const before = t.currentHp;
-    t.currentHp = before + healAmount(spell, rng);
+    t.currentHp = before + amount();
     messages.push(`${t.name} recovers ${t.currentHp - before} HP`);
   }
   return { used: true, messages };

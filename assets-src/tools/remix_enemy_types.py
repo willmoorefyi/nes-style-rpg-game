@@ -43,7 +43,7 @@ def _encounter_ids(encounters: list | None) -> set[str]:
 
 # A boss's tempo (docs/REMIX_ATB_CORE_PLAN.md 1; absent: 1). Step B2: Lich casts holds and sleeps; at tempo 1 the
 # reference parties win 15 to 19 % of his fight, at 0.5 45 to 54 %.
-TEMPO = {"lich": 0.4}
+TEMPO = {"lich": 0.55}
 
 
 # The battle types (REMIX_BATTLE_PLAN.md 3), by hand; an enemy not listed is plain. Stages 1 and 2 are plain but for

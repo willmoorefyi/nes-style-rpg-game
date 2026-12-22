@@ -16,6 +16,8 @@ export interface RemixDefender {
   armour: number;
   helpless?: boolean;
   blind?: boolean;
+  /** Step B5: the least chance (0 to 1) the strike lands with (an enemy on a hero). */
+  landFloor?: number;
 }
 
 /** The armour a strike meets: the share the weapon passes comes off first, then its flat pierce. */
@@ -33,8 +35,9 @@ export function armourFactor(armour: number): number {
  * second `rand(A, 2A)` under the same armour. It draws the random numbers the classic attack draws, in its order.
  */
 export function remixPhysical(attacker: PhysicalAttacker, defender: RemixDefender, rng: () => number): PhysicalResult {
-  const chance = HIT_BASE + attacker.hitPercent - defender.evade + (defender.helpless ? HELPLESS_BONUS : 0)
+  const rolled = HIT_BASE + attacker.hitPercent - defender.evade + (defender.helpless ? HELPLESS_BONUS : 0)
     - (attacker.blind ? BLIND_PENALTY : 0) + (defender.blind ? BLIND_PENALTY : 0);
+  const chance = Math.max(rolled, 200 * (defender.landFloor ?? 0));
   const a = Math.max(0, attacker.attack);
   const factor = armourFactor(defender.armour);
   let damage = 0, hitsLanded = 0, critical = false;
@@ -49,6 +52,12 @@ export function remixPhysical(attacker: PhysicalAttacker, defender: RemixDefende
     damage += Math.max(1, Math.floor(raw * factor));
   }
   return { damage, hitsLanded, critical, hit: hitsLanded > 0 };
+}
+
+/** Step B5: a hero's heal: `rand(E, 2E) x (1 + INT / intScale)`, floored. */
+export function remixHeal(power: number, intelligence: number, intScale: number, rng: () => number): number {
+  const e = Math.max(0, power);
+  return Math.floor(randInt(rng, e, 2 * e) * (1 + intelligence / intScale));
 }
 
 export interface RemixSpellTarget {

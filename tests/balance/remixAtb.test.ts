@@ -67,7 +67,7 @@ function field(partyStage: Stage, enemyStage = partyStage): Field {
 
 /** Measured: [stage, cap, hero per enemy action, median seconds]. Re-baselined at step B2: the thief's knife now recovers in
  *  0.85 of a fill, so the thief-per-warrior ratio is the agility cap (1.35 to 1.65 at B1c) times about 1 / 0.85; band 1.5 to 1.8. */
-const ON_LEVEL: Array<[Stage, number, number, number]> = [[2, 1.62, 1.14, 15.9], [5, 1.72, 0.81, 23.5], [8, 1.58, 0.94, 24.8]];
+const ON_LEVEL: Array<[Stage, number, number, number]> = [[2, 1.61, 1.14, 15.9], [5, 1.7, 0.81, 23.7], [8, 1.56, 0.96, 25.6]];
 
 describe('ATB on-level fights, party R against four random enemies of its stage (guardrails)', () => {
   for (const [stage, cap, ratio, seconds] of ON_LEVEL) {
@@ -93,11 +93,12 @@ describe('ATB on-level fights, party R against four random enemies of its stage 
 
 /** Measured on ATB: win rate (%) and median seconds of a win, parties S and R, in REFERENCE_FIGHTS' order. Re-baselined at
  *  step B2 (the formulas, boss HP by stage, Lich at tempo 0.5), at B3b (the types) and at step B4 (rows: the rear heroes take
- *  half of a melee blow, so Lich rose from 26.5 / 47.5 and the Ashen Queen's party R from 71; the heroes' side is B5's); the turn-based number beside each is a reference, not a target. */
+ *  half of a melee blow, so Lich rose from 26.5 / 47.5 and the Ashen Queen's party R from 71) and at step B5 (the heroes' side: percentage armour and ward,
+ *  the boss tables, Lich at tempo 0.55; party S sits at the low edge of each band and party R, with three ranged heroes in the rear, above it); the turn-based number beside each is a reference, not a target. */
 const ATB_FIGHTS: Array<{ win: [number, number]; seconds: [number, number] }> = [
-  { win: [100, 100], seconds: [29, 26] }, { win: [100, 100], seconds: [23, 19] }, { win: [56, 64], seconds: [33, 26] },
-  { win: [95, 100], seconds: [16, 15] }, { win: [35.5, 60.5], seconds: [38, 33] }, { win: [65.5, 92.5], seconds: [28, 26] },
-  { win: [100, 100], seconds: [34, 34] }, { win: [100, 100], seconds: [37, 36] },
+  { win: [100, 100], seconds: [30, 27] }, { win: [100, 100], seconds: [23, 19] }, { win: [62, 83.5], seconds: [33, 25] },
+  { win: [86.5, 95], seconds: [16, 15] }, { win: [48, 63.5], seconds: [40, 35] }, { win: [50.5, 87.5], seconds: [28, 25] },
+  { win: [66, 99], seconds: [38, 39] }, { win: [60, 96], seconds: [41, 43] },
 ];
 
 describe('the reference fights on ATB, beside the turn-based reference (guardrails)', () => {

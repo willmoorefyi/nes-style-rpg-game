@@ -61,7 +61,7 @@ describe('the plain enemy', () => {
     expect(goblin).toMatchObject({ armour: 15, ward: 15 });
     expect(goblin.stats.hp).toBe(Math.ceil(enemyCopy('goblin').stats.hp * b.enemyHp[goblin.atb!.stage]));
     expect(lich.stats.hp).toBe(Math.ceil(enemyCopy('lich').stats.hp * b.bossHp[4]));
-    expect(lich.atb).toMatchObject({ boss: true, tempo: 0.4 });
+    expect(lich.atb).toMatchObject({ boss: true, tempo: 0.55 });
   });
 });
 

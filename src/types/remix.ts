@@ -53,6 +53,8 @@ export interface RemixItemFields {
   reload?: number;
   /** Step B3b: the strike is enchanted (it bites a spectral foe); the type the piece is strong against. */
   enchanted?: boolean;
+  /** Step B5 (a Remix copy of a potion): it restores at least this share of the target's max HP. */
+  hpShare?: number;
   bonusVsType?: EnemyType;
   /** Step B4: a ranged piece strikes from and on the rear at full strength. */
   reach?: 'ranged';
@@ -121,6 +123,22 @@ export interface RemixRowRules { frontWeight: number; rearWeight: number; rear: 
 /** Step B4 (stagger, docs/REMIX_BATTLE_SYSTEM_PLAN.md 5): gauge points a key strike takes (a boss's are fewer), and
  *  the share of armour a strike must pass to be the key of an armoured foe. */
 export interface RemixStaggerRules { points: number; boss: number; pierce: number }
+/** Step B5 (docs/REMIX_HEROES_SIDE_PLAN.md 2): the heroes' side. A hero's armour is its absorb times `armourScale`, its
+ *  ward its magic defence times `wardScale` (both percentages, as an enemy's); an enemy never lands under `landFloor`;
+ *  the stage tables scale an enemy's attack and spell power (a boss: `bossAttack` where given). */
+export interface RemixHeroRules {
+  armourScale: number;
+  wardScale: number;
+  landFloor: number;
+  enemyAttack: Record<number, number>;
+  enemySpell: Record<number, number>;
+  bossAttack?: Record<number, number>;
+  bossSpell?: Record<number, number>;
+  /** A heal spell's Remix power (absent: the spell's own). */
+  healPower?: Record<string, number>;
+  /** Consumable id -> the share of max HP it restores at least. */
+  potions?: Record<string, number>;
+}
 export interface RemixBattleRules {
   /** A gun's shot grows by `strength / (strength + accuracyK)` (S7: Accuracy). */
   accuracyK: number;
@@ -140,6 +158,8 @@ export interface RemixBattleRules {
   /** Step B4: rows and stagger (absent: neither). */
   rows?: RemixRowRules;
   stagger?: RemixStaggerRules;
+  /** Step B5: the heroes' side (absent: the classic rules when an enemy strikes a hero). */
+  heroes?: RemixHeroRules;
   /** Enemy HP factor by stage: random enemies, and bosses. */
   enemyHp: Record<number, number>;
   bossHp: Record<number, number>;

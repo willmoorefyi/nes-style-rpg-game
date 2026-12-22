@@ -24,6 +24,9 @@ export interface SpellExecutorDeps {
   addDamageEvent: (event: DamageEvent) => void;
   /** Step B2: a Remix battle's own damage for a spell on an enemy (absent, or undefined: the classic formula). */
   enemySpellDamage?: (cmd: BattleCommand, spell: SpellData, enemy: EnemyInstance) => number | undefined;
+  /** Step B5: a Remix battle's own damage for an enemy's spell on a hero, and its own amount for a hero's heal. */
+  heroSpellDamage?: (cmd: BattleCommand, spell: SpellData, hero: Character, resisted: boolean) => number | undefined;
+  healAmount?: (cmd: BattleCommand, spell: SpellData) => number | undefined;
 }
 
 // Fallback buff amounts when a spell has no `power`: FOG +8 absorb, INVS +40 evade, TMPR +14 attack,
@@ -142,7 +145,7 @@ export class SpellExecutor {
         : [];
 
     for (const target of targets) {
-      const heal = healAmount(spell, this.deps.rng);
+      const heal = (isEnemy ? undefined : this.deps.healAmount?.(cmd, spell)) ?? healAmount(spell, this.deps.rng);
       if ('currentHp' in target && 'data' in target) {
         // EnemyInstance
         const enemy = target as EnemyInstance;
@@ -202,7 +205,7 @@ export class SpellExecutor {
         const charId = this.getCharId(char);
         const resisted = !!spell.element && char.hasTempResist(spell.element);
         const scale = (isEnemy && this.deps.enemies.find((e) => e.id === cmd.actorId)?.data.damageScale) || 1;   // RE1
-        const damage = Math.floor(scale * magicDamage(info, {
+        const damage = (isEnemy ? this.deps.heroSpellDamage?.(cmd, spell, char, resisted) : undefined) ?? Math.floor(scale * magicDamage(info, {
           magicDefense: partyMagicDefense(char),
           resist: resisted ? spell.element : undefined,
         }, this.deps.rng).damage);

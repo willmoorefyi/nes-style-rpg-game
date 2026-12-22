@@ -108,8 +108,8 @@ Each step ends on `npm run play`; B1 and B5 get their own plan and review.
 | B3a (beside B1) | The time-free half of the enemy types: stages, the types script, the calls for stages 6 to 8 and bosses, the per-action match-up table | `--check`; every enemy has a row |
 | B2 (done, section 11) | Formulas, recovery, reload, the retune, enemy HP by actions to kill; every enemy plain | Section 3's bands |
 | B3b (done, section 12) | Types switched on; the player's view | The three-view match-up table; the fights |
-| B4 | Rows and reach on both sides, openings, stagger, the layout's rear band | Sections 4 and 5; layout fit tests |
-| B5 (own plan) | The heroes' side and heals | Its bands |
+| B4 (done, section 13) | Rows and reach on both sides, openings, stagger, the layout's rear band | Sections 4 and 5; layout fit tests |
+| B5 (done: `docs/REMIX_HEROES_SIDE_PLAN.md`, result in its section 11) | The heroes' side and heals | Its bands |
 | B6 | Chaos under ATB: form chains, interludes, arrival, the colossus view | The mode plan's Chaos row |
 | Then | Abilities with Defend, MP, item cooldowns, stat deltas (the mode plan's RX2 to RX5) | theirs |
 

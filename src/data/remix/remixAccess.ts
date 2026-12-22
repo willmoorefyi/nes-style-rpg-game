@@ -58,6 +58,13 @@ export function classicGear(items: readonly ItemData[], access: RemixAccess): Ma
   return out;
 }
 
+/** Step B5: the consumables `rules.battle.heroes.potions` lists, as copies that restore at least a share of max HP. */
+export function remixPotions(items: readonly ItemData[], access: RemixAccess): Map<string, ItemData> {
+  const shares = access.rules?.battle?.heroes?.potions ?? {};
+  return new Map(items.filter((i) => shares[i.id] !== undefined).map((i) => [i.id, { ...i, hpShare: shares[i.id],
+    description: `Restores ${i.stats.hp} HP, or ${Math.round(shares[i.id] * 100)}% of max HP if that is more.` }]));
+}
+
 /** The class records Remix changes: a class outside the `unarmed` lines loses the monk's unarmed rule (F2), and a
  *  class of a `rules.weapons` row gains its weapon rules (pass RE1). */
 export function remixClasses(classes: readonly CharacterClassData[], access: RemixAccess): Map<string, CharacterClassData> {
