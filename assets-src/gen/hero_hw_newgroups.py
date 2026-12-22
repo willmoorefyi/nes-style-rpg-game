@@ -166,6 +166,30 @@ def selftest() -> list[str]:
                                   scheme={"form": "newclass", "base": "sword", "groups": ["sword", "pole"]})
     if {g["name"]: g for g in old_form["groups"]}["pole"]["frames"]["ready"]["a"] != 4:
         bad.append("sheet_types: a class without `shared` is not touched by the rule")
+    # a kept copy (a drawn long gun on a knife base): three keys that show the fist's place give their median, fewer
+    # (the copy ends in the fist nearly everywhere, its rest hidden) the rule's mid
+    for fracs, want in (((None, None, 0.75), rules["longgun"]["mid"]), ((0.4, 0.5, 0.75), 0.5)):
+        kept = {n: {**g, "types": {"longgun": {"angle": g["angle"], "rel": 0.0, "rod_length": 40.0, "frac": f}}}
+                for (n, g), f in zip(grips.items(), fracs)}
+        hold, _m = HT.sheet_types("t", list(kept), cells, kept, None, [], base="knife",
+                                  scheme={"form": "newclass", "base": "knife", "groups": ["knife", "longgun"], "shared": True, "copied": ["longgun"]})
+        got = {g["name"]: g for g in hold["groups"]}["longgun"].get("mid")
+        if got != want:
+            bad.append(f"sheet_types: a kept copy's mid with keys at {fracs} is {got}, not {want}")
+    # the bare copy's registration: a rod figure whose crop holds a long rod's reach lies 30 px off the bare figure
+    from gen import hero_hw_bare as HB
+    rng = np.random.default_rng(7)
+    body = np.zeros((60, 40, 4), np.uint8)
+    body[..., :3], body[..., 3] = rng.integers(0, 255, (60, 40, 3)), 255
+    rodfig = np.zeros((60, 70, 4), np.uint8)
+    rodfig[:, 30:] = body
+    for wide, want in ((False, None), (True, [-30, 0])):
+        g = {"ready": {"at": [35.0, 20.0], "angle": 0.0}}
+        row = HB.swap("t", "ready", {"ready": rodfig}, body, g, [], [], wide=wide)
+        if (row["shift"] != want) if wide else (max(abs(v) for v in row["shift"]) > HB.REACH or g["ready"]["at"] == [5.0, 20.0]):
+            bad.append(f"hero_hw_bare.swap(wide={wide}): shift {row['shift']}, grip {g['ready']['at']}")
+        if wide and g["ready"]["at"] != [5.0, 20.0]:
+            bad.append(f"hero_hw_bare.swap(wide): the grip moves with the figure ({g['ready']['at']})")
     if not chain_class("ninja") or chain_class("thief") or chain_class("ranger") != chain_class("ninja"):
         bad.append("chain_class: the ninja holds a nunchaku, the thief none; a copy as its original")
     return bad
