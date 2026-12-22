@@ -17,6 +17,7 @@ import { gearBonus, partyAttack, partyCrit, partyEvade, partyHitPercent, partyHi
 import { resolveEnemyAttack, resolvePartyAttack, strongAgainst } from '../../src/battle/PhysicalAttack.js';
 import { applyWeaponTraits } from '../../src/battle/weaponTraits.js';
 import { StatusTracker } from '../../src/battle/StatusEffects.js';
+import { startTurn } from '../../src/battle/StatusTick.js';
 import type { EnemyInstance } from '../../src/battle/BattleStateMachine.js';
 import { PARTY5_FEET_Y, PARTY5_X, PARTY_FEET_Y, PARTY_X, partySpritePosition } from '../../src/scenes/battle/partySprites.js';
 import { creationHeader } from '../../src/scenes/partyCreation/PartyCreationViews.js';
@@ -117,6 +118,7 @@ describe('pass RE1: the multipliers (D-RX46)', () => {
     expect(hard).not.toBe(imp);
     expect(hard.stats.hp).toBe(Math.ceil(imp.stats.hp * 1.5));
     expect(imp.damageScale).toBeUndefined();
+    expect(imp.poisonCap).toBeUndefined();
     expect(remixRewards({ xp: 2, gold: 1, alwaysEscape: false }, rules)).toEqual({ xp: 2.5, gold: 1.25, alwaysEscape: false });
   });
 
@@ -129,6 +131,22 @@ describe('pass RE1: the multipliers (D-RX46)', () => {
       expect(hard.hit).toBe(plain.hit);
       if (plain.hit) expect(hard.damage).toBe(Math.max(1, Math.floor(plain.damage * 1.15)));
     }
+  });
+});
+
+describe('pass RE1 follow-up: enemy poison is capped in Remix', () => {
+  it('a poisoned Remix enemy loses the lesser of 5 % and 25 a turn; a Classic enemy and a hero keep 5 %', () => {
+    RemixWorld.apply('remix');
+    const owed = (data: EnemyData): number => {
+      const f = foe(data);
+      f.status.apply('poison', Infinity);
+      return startTurn({ name: 'x', maxHp: data.stats.hp, tracker: f.status, fallText: '', poisonCap: data.poisonCap,
+        getHp: () => f.currentHp, setHp: () => undefined }, () => 0.5, () => undefined).poison;
+    };
+    const king = enemyCopy('tusk_king'), imp = enemyCopy('goblin');
+    expect(owed(remixEnemy(king, RemixWorld.rules))).toBe(25);
+    expect(owed(king)).toBe(Math.floor(king.stats.hp * 0.05));
+    expect(owed(remixEnemy(imp, RemixWorld.rules))).toBe(Math.floor(Math.ceil(imp.stats.hp * 1.5) * 0.05));
   });
 });
 

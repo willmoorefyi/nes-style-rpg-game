@@ -8,7 +8,8 @@ import type { RemixRules } from '../../types/remix.js';
 
 export function remixEnemy(e: EnemyData, rules: RemixRules | null): EnemyData {
   if (!rules) return e;
-  return { ...e, stats: { ...e.stats, hp: Math.ceil(e.stats.hp * rules.enemyHp) }, damageScale: rules.enemyDamage };
+  return { ...e, stats: { ...e.stats, hp: Math.ceil(e.stats.hp * rules.enemyHp) }, damageScale: rules.enemyDamage,
+    poisonCap: rules.enemyPoisonCap };
 }
 
 export function remixRewards<B extends { xp: number; gold: number }>(boosts: B, rules: RemixRules | null): B {

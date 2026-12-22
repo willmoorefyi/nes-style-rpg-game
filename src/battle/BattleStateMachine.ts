@@ -431,7 +431,7 @@ export class BattleStateMachine {
   private tickSubject(id: string, isEnemy: boolean): TickSubject | null {
     if (isEnemy) {
       const enemy = this.enemies.find(e => e.id === id);
-      return enemy ? { name: enemy.displayName, maxHp: enemy.data.stats.hp, tracker: enemy.status, fallText: 'defeated!',
+      return enemy ? { name: enemy.displayName, maxHp: enemy.data.stats.hp, tracker: enemy.status, fallText: 'defeated!', poisonCap: enemy.data.poisonCap,
         getHp: () => enemy.currentHp, setHp: (hp) => setEnemyHp(enemy, hp) } : null;
     }
     const char = this.getPartyMember(id);

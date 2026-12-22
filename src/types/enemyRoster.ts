@@ -48,6 +48,8 @@ export interface EnemySpecial {
 export interface EnemyRosterFields {
   /** Pass RE1 (Remix only, set on a battle's copies): multiplies the damage its attacks and spells deal to a hero. */
   damageScale?: number;
+  /** Remix only (set on a battle's copies): the most a poison tick takes from it (the lesser of 5 % and this). */
+  poisonCap?: number;
   /** Pass CG-4: the NES formation surprise rate of the groups it leads (default 4; openingRound.ts, D-CG8). */
   surprise?: number;
   /** The bestiary number and order: FF1's spec number 1-128, or 129 on for a site boss (`baseEnemy`). */

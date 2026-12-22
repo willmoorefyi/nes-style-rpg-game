@@ -140,6 +140,7 @@ The after-hit traits (`slay`, `drain`, `onHit`) are in `src/battle/weaponTraits.
 7. **RE1-7.** Saves: a Remix save made before this pass loads with four heroes and stays four (no migration, by the user's ruling of 2026-12-21).
 8. **RE1-8.** The progression verifier still models four heroes and Classic prices (section 2.3).
 9. **RE1-9.** Debug scenarios: `remix_five_battle`, `remix_five_field`. A Remix scenario's gear is checked against the Remix world in `tests/systems/remixEngine.test.ts` (the cross-file test checks Classic scenarios only).
+10. **RE1-10 (follow-up, user 2026-12-21).** A poisoned enemy in Remix loses the lesser of 5 % of its HP and 25 each turn (`rules.enemyPoisonCap`): uncapped, a poison touch took about 590 a turn from the Tusk King. Heroes and Classic keep 5 %.
 
 ### 8.3 Multipliers, measured
 

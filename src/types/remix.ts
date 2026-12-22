@@ -77,6 +77,8 @@ export interface RemixRules {
   gold: number;
   enemyHp: number;
   enemyDamage: number;
+  /** The most HP a poison tick takes from an enemy (the lesser of 5 % of its HP and this). */
+  enemyPoisonCap?: number;
   /** Story wording Remix replaces: [classic words, Remix words]. */
   text?: Array<[string, string]>;
   /** Each row gives its `lines` (both classes) a rule for its `families`. */
