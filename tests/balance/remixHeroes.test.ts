@@ -58,7 +58,7 @@ function fightCost(which: 'S' | 'R', stage: Stage, seeds = 60): { lost: number; 
 }
 
 /** Measured at step B5 by stage: [H1 warrior hit over robe hit, H3 thief share over robe share, H4 worst share on the robe, H5 party S lost, H5 party R lost]. */
-const MEASURED: Record<number, [number, number, number, number, number]> = { 2: [0.57, 0.69, 0.45, 0.18, 0.14], 5: [0.67, 0.54, 0.89, 0.31, 0.2], 8: [0.79, 0.53, 0.45, 0.22, 0.13] };
+const MEASURED: Record<number, [number, number, number, number, number]> = { 2: [0.57, 0.69, 0.45, 0.19, 0.16], 5: [0.67, 0.54, 0.89, 0.31, 0.21], 8: [0.79, 0.53, 0.45, 0.23, 0.13] };
 
 describe('an enemy\'s strike on a hero (guardrails)', () => {
   for (const stage of STAGES) {

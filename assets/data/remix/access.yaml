@@ -195,6 +195,7 @@ rules:
       frontWeight: 2
       rearWeight: 1
       rear: 0.5
+      rearTaken: 0.7   # an enemy's melee strike on a rear hero (the user's ruling, 2026-12-22; was 0.5)
       floor: 0.25
       flank: 1.25
       rearClasses: [white_mage, white_wizard, black_mage, black_wizard, hunter, ranger, arquebusier, rifleman, bard, virtuoso,
@@ -214,7 +215,7 @@ rules:
       enemyAttack: {1: 1.0, 2: 1.5, 3: 1.35, 4: 1.2, 5: 1.5, 6: 2.2, 7: 1.45, 8: 2.3}
       potions: {potion: 0.3, hi_potion: 0.6}
       enemySpell: {1: 1.0, 2: 1.0, 3: 0.6, 4: 0.8, 5: 1.0, 6: 1.75, 7: 2.4, 8: 1.5}
-      bossAttack: {1: 1.6, 2: 1.5, 3: 2.6, 4: 3.6, 5: 2.7, 6: 3.0, 7: 3.4, 8: 6.8}
+      bossAttack: {1: 1.6, 2: 1.5, 3: 2.6, 4: 3.6, 5: 2.5, 6: 3.0, 7: 3.4, 8: 6.2}
       bossSpell: {1: 1.0, 2: 1.0, 3: 1.4, 4: 2.0, 5: 1.5, 6: 2.4, 7: 3.0, 8: 2.5}
       healPower: {cure2: 23, cure3: 40, hel2: 16, hel3: 22}
     bonusVsType: {bow: swift}      # a bow's aim is +40 hit against a swift foe (the land roll only)

@@ -119,7 +119,9 @@ export interface RemixFamilyRule { stat?: 'finesse' | 'fixed'; pierce?: number; 
 export type Row = 'front' | 'rear';
 /** Step B4 (rows, docs/REMIX_MODE_PLAN.md 4.10): the targeting weights, the factor on a melee strike from or on the
  *  rear and its floor, the Flank's factor on what the enemies take, and the classes that start in the rear. */
-export interface RemixRowRules { frontWeight: number; rearWeight: number; rear: number; floor: number; flank: number; rearClasses: string[] }
+/** `rear`: the factor on a melee strike from the rear or on an enemy of the rear; `rearTaken`: on an enemy's melee
+ *  strike on a hero of the rear (the user's ruling, 2026-12-22: 0.7; absent: `rear`). */
+export interface RemixRowRules { frontWeight: number; rearWeight: number; rear: number; rearTaken?: number; floor: number; flank: number; rearClasses: string[] }
 /** Step B4 (stagger, docs/REMIX_BATTLE_SYSTEM_PLAN.md 5): gauge points a key strike takes (a boss's are fewer), and
  *  the share of armour a strike must pass to be the key of an armoured foe. */
 export interface RemixStaggerRules { points: number; boss: number; pierce: number }

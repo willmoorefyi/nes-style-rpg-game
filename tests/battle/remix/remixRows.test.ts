@@ -52,7 +52,7 @@ describe('rows', () => {
     expect(rows.heroStrike('party_4', e[0], false)).toBe(0.5);
     expect(rows.heroStrike('party_4', e[1], false)).toBe(0.25);
     expect(rows.heroStrike('party_2', e[1], true)).toBe(1);
-    expect([rows.enemyStrike(e[0], 'party_0'), rows.enemyStrike(e[0], 'party_1'), rows.enemyStrike(e[1], 'party_0'), rows.enemyStrike(e[1], 'party_1')]).toEqual([1, 0.5, 0.5, 0.25]);
+    expect([rows.enemyStrike(e[0], 'party_0'), rows.enemyStrike(e[0], 'party_1'), rows.enemyStrike(e[1], 'party_0'), rows.enemyStrike(e[1], 'party_1')]).toEqual([1, 0.7, 0.5, 0.35]);
   });
   it('an enemy of the rear is covered only while an enemy of the front stands', () => {
     const { rows, e } = rowsOf(['ogre', 'ogre_mage']);

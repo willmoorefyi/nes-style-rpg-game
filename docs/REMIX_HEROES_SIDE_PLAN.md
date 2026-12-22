@@ -195,3 +195,7 @@ H10: random fights are won 97 to 100 % in 16 to 26 s. H12: the Classic replay ha
 8. **Potions** restore 30 % and 60 % of max HP (never under the classic 30 and 120), also on the turn-based path (the Chaos fight until B6): the turn-based reference moved by 1 to 4 points and was re-baselined.
 9. **A resistance halves an enemy spell** and no longer also stops a doubling: resist gear is worth about half of what it was.
 10. **Not built**: the Equip screen's cut percentage (the Status screen has it); the heal amount on a spell's help line; `buffPower` (FOG was not measured outside its band; not checked for INVS under the floor); H8 on bosses.
+
+## 12. After the result: the rear takes 0.7 (the user's ruling, 2026-12-22)
+
+`rules.battle.rows.rearTaken` is 0.7: an enemy's melee strike on a rear hero is x0.7, not x0.5 (D-RX41 revised; a hero's own strike from the rear and a strike on a rear enemy stay x0.5). `bossAttack` at stages 5 and 8 was eased to 2.5 and 6.2. The fights now (S / R): Garland 98 / 100, the pirates 100 / 100, Astos 61.5 / 78, the Vampire 86 / 93.5, Lich 44.5 / 62, the Ashen Queen 55 / 84, the Tusk King 75.5 / 95, Nocturne 64.5 / 92.5. The gap between the parties is 2 to 29 points (was 15 to 37).

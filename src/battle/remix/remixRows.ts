@@ -1,6 +1,6 @@
 /**
  * Step B4 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 4, docs/REMIX_MODE_PLAN.md 4.10): rows and reach. A hero stands in the
- * front or the rear; a rear hero is targeted half as often and deals and takes half of a melee strike. An enemy
+ * front or the rear; a rear hero is targeted half as often, deals half of a melee strike and takes 0.7 of one. An enemy
  * called to the rear is covered the same way while an enemy of the front still stands. Ranged strikes and spells
  * ignore rows both ways. The battle's formation (Back Attack, Surrounded, Flank) changes how the rows count.
  */
@@ -91,6 +91,6 @@ export class BattleRows {
   enemyStrike(enemy: EnemyInstance, heroId: string): number {
     const r = this.rules;
     if (!r || enemy.data.attack === 'ranged') return 1;
-    return Math.max(r.floor, (this.enemy(enemy) === 'rear' ? r.rear : 1) * (this.hero(heroId) === 'rear' ? r.rear : 1));
+    return Math.max(r.floor, (this.enemy(enemy) === 'rear' ? r.rear : 1) * (this.hero(heroId) === 'rear' ? r.rearTaken ?? r.rear : 1));
   }
 }

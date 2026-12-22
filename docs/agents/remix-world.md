@@ -121,6 +121,7 @@ Results and the decisions log: `docs/REMIX_BATTLE_SYSTEM_PLAN.md` (section 12); 
 
 Results and the decisions log: `docs/REMIX_BATTLE_SYSTEM_PLAN.md` (section 13); the design: its sections 4 and 5 and `docs/REMIX_MODE_PLAN.md` 4.10.
 
+- A rear hero takes x0.7 of an enemy's melee strike (`rows.rearTaken`, the user's ruling of 2026-12-22); the other row factors are `rows.rear` (0.5).
 - Rows are `BattleRows` (`src/battle/remix/remixRows.ts`), owned by the machine (`machine.rows`). Ask it, never the rules: `hero(id)` (the row fought from, after the formation), `enemy(e)`, `weights(ids)`, `heroStrike(heroId, target, ranged)`, `enemyStrike(enemy, heroId)`. A new damage path of a hero or an enemy multiplies by one of the two strike factors, unless it is a spell.
 - A hero's row: `Character.row` when the player chose (the Order screen's left / right, or Row in battle), else the class default in `rules.battle.rows.rearClasses`. Add a new mage, healer, support or ranged class there.
 - Reach is a family rule (`reach: ranged` in `rules.battle.families`), or `reach` on one item. An enemy of the rear is a call in `REAR` of `assets-src/tools/remix_enemy_types.py` (re-run the tool); a ranged enemy is `RANGED` there.
