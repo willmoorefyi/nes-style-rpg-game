@@ -3,7 +3,6 @@
  *
  *   npm run quest -- [--strict] [--mutate] [--stage S11] [--json /tmp/<agent>/quest.json] [--only abc] [--root DIR]
  *     [--maps DIR] [--anchors FILE] [--worst-canoe]   (NW-1: a scratch world compile, its anchors, proof (h)'s worst run)
- *     [--from-reset] [--reset-samples N]   (NW-5: proof (c) again from every stage's save-reset state, docs/NATURAL_WORLD_PLAN.md 5.3)
  *     [--jobs N] [--cache use|refresh|off] [--audit N|all]   (TS: the mutation suite's pool, 1 = in-process, the serial
  *       reference; its cache in the git common dir, docs/TEST_SPEED_PLAN.md 4, 5)
  *
@@ -18,7 +17,6 @@ import { pathToFileURL } from 'node:url';
 import { loadQuestWorld } from '../src/progression/questData.js';
 import { createQuestContext } from '../src/progression/questProofs.js';
 import { attachLate, loadLateData } from '../src/progression/questLateData.js';
-import { proofFromReset } from '../src/progression/questReset.js';
 import {
   buildReport, CORE_PROOFS, formatReport, isLateProofModule, LATE_PROOFS, missingProof, mutateLine, parseArgs,
   runCoreProofs,
@@ -47,7 +45,6 @@ async function main(): Promise<number> {
     if (isLateProofModule(late)) proofs.push(...late.runLateProofs(ctx, new Set(lateWanted)));
     else if (args.only) proofs.push(...lateWanted.map((p) => missingProof(p, 'questProofsLate.ts')));
   }
-  if (args.fromReset) proofs.push(proofFromReset(ctx, args.resetSamples, (line) => console.error(line)).result);
   let mutations: MutationResult[] | undefined;
   let poolLine: string | undefined;
   if (args.mutate) {

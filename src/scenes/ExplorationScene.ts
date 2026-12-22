@@ -225,9 +225,6 @@ export class ExplorationScene implements Scene {
       this.battleTrigger.triggerBattle(retry.enemyIds, retry.bossConfig, retry.background, retry.enemyAi)
         .catch((e) => console.error('Retry battle failed to start:', e));
     }
-    const notice = this.game.pendingNotice;           // NW-5: a pre-NW save's world reset, said once (5.3)
-    this.game.pendingNotice = null;
-    if (notice && this.currentMapData) this.dialogManager.start([notice]);
   }
 
   /** Every arrival in the field (new game, load, retry) fades in from black. */

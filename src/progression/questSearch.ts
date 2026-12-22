@@ -51,8 +51,6 @@ export interface SearchOptions {
   maxStates?: number;
   /** From a state holding this flag, only exits are followed, no events (`--stage`: the stage's marker; INT-W2c). */
   stopAt?: string;
-  /** State keys already proven (a node with one is kept but not expanded: `--from-reset`, questReset.ts). */
-  known?: ReadonlySet<string>;
 }
 
 /** The new game's state: the start place and flags, with the markers and auto events closed. */
@@ -176,8 +174,7 @@ export function exploreStates(model: QuestModel, opts: SearchOptions = {}): Stat
   };
   add(opts.start ?? newGameState(model), -1);
   for (let i = 0; i < graph.nodes.length; i++) {
-    const { state, comp, key } = graph.nodes[i];
-    if (opts.known?.has(key)) continue;
+    const { state, comp } = graph.nodes[i];
     // past the target only the party's moves are followed (the way home still counts for STRANDED), not events
     const stopped = !!opts.stopAt && state.flags.has(opts.stopAt);
     const link = (next: QuestState, via: string): void => {

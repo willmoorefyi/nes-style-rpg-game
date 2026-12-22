@@ -119,7 +119,7 @@ describe('code: the bundle closure', async () => {
 
   it('holds the verifier and the modules it runs', () => {
     for (const p of ['src/progression/questMutate.ts', 'src/progression/questProofs.ts', 'src/progression/questInputs.ts',
-      'src/systems/fieldRules.ts', 'src/systems/worldReset.ts', 'src/systems/worldRevalidate.ts',
+      'src/systems/fieldRules.ts',
       'src/core/schemaValidation.ts', 'src/entities/ExperienceTable.ts',
       // WR (docs/TEST_SPEED_PLAN.md 11): the wrapped world's step and the verifier's wrap
       'src/systems/worldWrap.ts', 'src/progression/questWrap.ts',

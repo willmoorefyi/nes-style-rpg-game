@@ -146,7 +146,7 @@ W0, W1, W2, W3, W4, W5, W6, W7, W8, one at a time.
 | `Menu.onChange` and the polling sites; the `ExplorationScene.step()` split; the lost-turn fields of W6.5; deleting `npm run validate` | Found not safe or not worth it during the waves: the reasons are in section 7 (W5, W6, W7). |
 | ESLint / Prettier | A formatter run conflicts with every live branch. |
 | The 250-line ceiling policy | A project rule; its side effects (25 files at 240-250 lines, packed lines) are reported for the user to rule on. |
-| The save-migration chain (about 530 lines) | Deleting it changes behaviour for existing saves: asked of the user. |
+| The save-migration chain (about 530 lines) | Deleting it changes behaviour for existing saves: asked of the user, who approved it (2026-12-21); done as the follow-up below. |
 | Possible bugs, not fixed: FAST / SLOW write an `'agility'` buff nothing reads; `peekNextAction()` can draw RNG; `executeResistSpell` says "Party gains" for an enemy caster; `BattleTrigger.ts:119` uses `Math.random` beside an injected RNG | Fixing them changes outcomes or text. |
 
 ## 7. Results
@@ -208,3 +208,14 @@ Momus reviewed the plan twice (2026-12-21): the first draft was rejected (an une
 - `npm run verify` on the W8 commit: strict, mutate, reset, grind, detfull, m7, layouts, gensel and mapsel green. The `tests` check failed once on a 120 s hook timeout of `tests/data/hwBatchD.test.ts` (it shells out to a Python art tool; the browser smoke was running beside a 13 GB suite), passed alone in 79 s, and the `tests` check rerun on its own was green: 248 files, 4,797 passed, 2 skipped.
 - Browser smoke on the dev server (bound to 127.0.0.1, `?mute=1`): title, party creation, `basic_battle` through a full round, `knight_field` with the field menu and the Equip screen; no console error and no page error. A first attempt against `vite preview` of `dist/` failed on YAML fetches: the build does not copy `assets/data`, so the preview is not a way to run the game.
 - Not merged: `td` is nine commits on mainline, for the user to merge.
+
+### Follow-up: the save migrations deleted (2026-12-21, the user's ruling)
+
+An approved behaviour change, outside the pass's "no outward change" rule: `SaveManager.load` reads `SAVE_VERSION` 6
+only and refuses any other version with a logged error. Deleted: `worldReset.ts`, `worldSteps.ts`,
+`worldRevalidate.ts`, `retiredMaps.ts`, `renamedFlags.ts`, `scenes/save/loadRevalidate.ts`, the verifier's
+`questReset.ts` / `questResetNw2.ts` and `--from-reset` / `--reset-samples`, `scripts/verify.sh`'s `reset` check,
+`assets/data/pre-s1-sites.yaml`, `Game.pendingNotice`, the search's `known` option, and their nine test files.
+`LoadScene` is synchronous again. The loader's own rules (charge clamp, level recompute, default boosts, saved mode
+and vehicles) stay and are tested at the current version. Comments in the layout scripts that name `retiredMaps.ts` /
+`worldRevalidate.ts` were left (editing a layout script changes the mutation cache's fingerprint for no gain).

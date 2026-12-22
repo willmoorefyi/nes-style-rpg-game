@@ -59,8 +59,6 @@ export class Game {
   /** The party's field mode and the parked vehicles of every map (save v2, the retry snapshot; FieldVehicles). */
   fieldMode: FieldMode = 'walking';
   vehicles: ParkedVehicle[] = [];
-  /** A line the field shows once on its first frame (the world reset of a pre-NW save, worldReset.ts). */
-  pendingNotice: string | null = null;
   /** The playthrough's boosts (src/core/Boosts.ts; save v3): defaults on a new game and for an older save. */
   boosts: Boosts = defaultBoosts();
   /** Pass RP: the playthrough's mode (the Remix world's overlays are in while it is remix; a save keeps it). */

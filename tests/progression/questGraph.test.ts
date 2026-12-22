@@ -184,9 +184,8 @@ describe('questGraph: each proof fails on its RED fixture', () => {
 describe('questGraph: the CLI', () => {
   it('parses its arguments', () => {
     expect(parseArgs(['--strict', '--mutate', '--stage', 'S11', '--json', '/tmp/q.json', '--only', 'ab']))
-      .toEqual({ strict: true, mutate: true, stage: 'S11', json: '/tmp/q.json', only: new Set(['a', 'b']), worstCanoe: false, fromReset: false });
-    expect(parseArgs(['--strict', '--from-reset']).fromReset).toBe(true);
-    expect(() => parseArgs(['--from-reset', '--stage', 'S2'])).toThrow(/no --stage/);
+      .toEqual({ strict: true, mutate: true, stage: 'S11', json: '/tmp/q.json', only: new Set(['a', 'b']), worstCanoe: false });
+    expect(() => parseArgs(['--from-reset'])).toThrow(/unknown argument/);   // removed with the save migrations (pass TD)
     expect(() => parseArgs(['--only', 'z'])).toThrow(/unknown proof z/);
     expect(() => parseArgs(['--stage', 'X1'])).toThrow(/S<n>/);
     expect(() => parseArgs(['--bogus'])).toThrow(/unknown argument/);
@@ -209,11 +208,6 @@ describe('questGraph: the import rule', () => {
   // QUEST 4.5: field semantics come only from fieldRules.ts (plus the data types, validators and ExperienceTable)
   const ALLOWED = [/^\.\/quest\w+\.js$/, /^\.\.\/systems\/fieldRules\.js$/, /^\.\.\/types\/index\.js$/,
     /^\.\.\/entities\/ExperienceTable\.js$/, /^\.\.\/core\/schemaValidation(Quest|Sites)?\.js$/, /^node:/, /^yaml$/,
-    // NW-5 (docs/NATURAL_WORLD_PLAN.md 5.3): `--from-reset` (questReset.ts) runs the game's own pure resetVehicles
-    /^\.\.\/systems\/worldReset\.js$/,
-    // NW2-S (docs/NW2_EDITS_PLAN.md 12): `--from-reset`'s relocated v4 saves (questResetNw2.ts) run the game's own
-    // pure revalidateNw2 (it imports only the types, fieldRules*, and worldReset)
-    /^\.\.\/systems\/worldRevalidate\.js$/,
     // WR (docs/WORLD_WRAP_PLAN.md): the wrapped world's pure step helpers (questExits.ts, questWrap.ts)
     /^\.\.\/systems\/worldWrap\.js$/,
     // S1-0 (docs/STEPS_FF1_PLAN.md 3.2): the FF1 travel measurers (travelMeasure.ts, travelDungeon.ts) are verifier

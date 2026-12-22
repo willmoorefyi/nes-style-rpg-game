@@ -5,12 +5,6 @@ import { Window } from '../ui/Window.js';
 import { Menu } from '../ui/Menu.js';
 import { ConfirmBox } from '../ui/ConfirmBox.js';
 import { SaveManager, type LoadedSave, type SlotSummary } from '../systems/SaveManager.js';
-import { resolveMapPath } from '../systems/MapLoader.js';
-import { isPreviewAi } from '../core/artPreview.js';
-import type { MapData } from '../types/index.js';
-import { revalidateLoaded, type MapSource, type SitesSource } from './save/loadRevalidate.js';
-import { PRE_S1_SITES_PATH, STEPS_NOTICE, type PreS1Sites } from '../systems/worldSteps.js';
-import { RESET_ENTRANCE, RESET_NOTICE } from '../systems/worldReset.js';
 import { SLOT_RECTS, detailWindow, slotLabel, titleWindow } from './save/slotView.js';
 import { MENU_LINE_HEIGHT } from '../core/LayoutConstants.js';
 
@@ -24,12 +18,8 @@ export class LoadScene implements Scene {
   private slots: (SlotSummary | null)[] = [];
   private confirmBox?: ConfirmBox;
   private fromTitle = false;
-  /** A v4 save's NW2 check is loading maps (input waits). */
-  private checking = false;
 
-  /** `maps` reads a map for the NW2 save check (default: the game's data loader, compiled maps as the field). */
-  constructor(private readonly game: Game, private readonly maps: MapSource = (id) => defaultMaps(game, id),
-    private readonly sites: SitesSource = () => game.assets.loadYaml<PreS1Sites>(PRE_S1_SITES_PATH)) {
+  constructor(private readonly game: Game) {
     this.container.addChild(titleWindow(LOAD_TITLE), this.listWindow, this.detail.window);
     this.buildMenu();
   }
@@ -72,7 +62,6 @@ export class LoadScene implements Scene {
   }
 
   update(_dt: number): void {
-    if (this.checking) return;
     if (this.confirmBox) {
       this.confirmBox.update(this.game.input);
       return;
@@ -109,47 +98,21 @@ export class LoadScene implements Scene {
     this.confirmBox = undefined;
   }
 
-  /** Whether a v4 save's NW2 check is still loading maps (tests, the browser check). */
-  get busy(): boolean { return this.checking; }
-
   private load(slotId: number): void {
     const data = SaveManager.load(slotId);
     if (!data) {
       console.error(`Load: slot ${slotId + 1} could not be read`);
       return;
     }
-    if (!data.revalidate && !data.steps) {
-      this.start(data);
-      return;
-    }
-    // NW2 (docs/NW2_EDITS_PLAN.md 12): a v4 save is checked on the NW2 world first (the maps load async)
-    this.checking = true;
-    revalidateLoaded(data, this.maps, this.sites)
-      .catch((e: unknown) => {
-        console.error('Load: the NW2 save check failed; loading the save as it was', e);
-        return data;
-      })
-      .then((checked) => {
-        this.checking = false;
-        this.start(checked);
-      });
+    this.start(data);
   }
 
   private start(data: LoadedSave): void {
     this.game.restoreState(data);
-    // NW-5 (docs/NATURAL_WORLD_PLAN.md 5.3): a pre-NW save moved to Cornelia arrives at its south gate, facing
-    // south, and the field says so once
-    // pass CD: a save from a retired map arrives at its new map's entrance (retiredMaps.ts)
-    this.game.pendingEntrance = data.reset ? RESET_ENTRANCE : data.entrance ?? null;
-    this.game.pendingFacing = data.reset ? 'down' : null;
-    this.game.pendingNotice = data.reset ? RESET_NOTICE : (data as { moved?: boolean }).moved ? STEPS_NOTICE : null;
+    this.game.pendingEntrance = null;
+    this.game.pendingFacing = null;
     this.game.battleRetry = null;
     this.game.pendingBattle = null;
     this.game.scenes.switchTo('exploration');
   }
-}
-
-/** A map as the field reads it: the compiled file for the ids in the manifest (the preview rule), else the legacy one. */
-async function defaultMaps(game: Game, id: string): Promise<MapData> {
-  return game.data.loadMap(await resolveMapPath(game.data, id, isPreviewAi()));
 }

@@ -31,8 +31,6 @@ Part of "The world (pass NW)" (`world.md` holds the geography, the composer and 
   `--mutate` adds the no-skip mutation suite (GT-1 to GT-37 + GT-5b and NW2's GT-40 to GT-43, `questMutateRows.ts`,
   and the generic elements); an uncaught element needs a `nonLoadBearing` entry (GT-43, `ice_neck` opened, is one by
   design).
-  `--from-reset` (NW-5, `questReset.ts`) runs proof (c) again from every stage's save-reset state (the party at
-  `cornelia` on foot, the vehicles of `worldReset.resetVehicles`) and from 50 seeded mid-stage samples per stage.
 - **The curve model** (`questCurve.ts`, `questExplore.ts`): no battles. It walks the witness of (a); each route cell in
   an encounter zone adds its per-step chance (`encounterChance / 256`, the zone's, else the map's; a legacy
   `encounterRate` as 1 / mean steps) times the mode's rate (canoe 1.0 since pass S1) and the stage's `grind` (>= 1.0
@@ -47,7 +45,7 @@ Part of "The world (pass NW)" (`world.md` holds the geography, the composer and 
   use|refresh|off`, `--audit N|all`, and prints `mutate: N jobs on W workers, wall S s, cache <hit|stored|miss>
   <fp12>`; one pool per machine (`/tmp/ff-game-quest-mutate.lock`); `QUEST_MUTATE_JOB_LOG=FILE` writes each job's
   wall time and peak heap; agents may run it when they edit a gate row or `nonLoadBearing`; its test,
-  `tests/progression/questMutateWorld.test.ts`, is the heavy tier), `--from-reset`, `--stage S11` (from the stage's
+  `tests/progression/questMutateWorld.test.ts`, is the heavy tier), `--stage S11` (from the stage's
   `entry`, with its ancestors' grants), `--only abc`, `--json FILE`, `--maps DIR` (a scratch compile's maps first),
   `--anchors FILE`, `--worst-canoe` (rows T0-T4 again with the canoe). The search stops at `MAX_STATES` = 3,000,000
   (`questSearch.ts`; the int-classic playtest-fix batch raised it to 4,000,000 while the Waterfall guardian's local
@@ -55,28 +53,11 @@ Part of "The world (pass NW)" (`world.md` holds the geography, the composer and 
   `WATERFALL_GUARD_DEFEATED` and restored the cap (`--stage S30` 2,295,360); the state key is compact: flag and item
   bitsets): the full NW2 graph is 835,121 states (NW's was 1,348,366; `--stage S30`'s 2,096,640 at NW); `npm run quest -- --strict` takes about 2 min (115 s, 3.0 GB at
   NW2-INT) and runs with an 8 GB heap.
-- **Saves (NW-5, plan 5.3, D-NW8; NW2-S; pass S1).** `SAVE_VERSION` 6 (`STEPS_SAVE_VERSION`, the FF1-scale world of
-  pass S1; `NW2_SAVE_VERSION` 5, `NW_SAVE_VERSION` 4 is the first NW world; `ACCEPTED_VERSIONS` v1-v6, a v6 save loads
-  as saved). A v1-v5 save that is not reset is relocated first by the pure `revalidateSteps`
-  (`src/systems/worldSteps.ts`, data `assets/data/pre-s1-sites.yaml`: the base's entrances, docks and landings; host
-  `loadRevalidate.ts`): on the world map the party goes to the new arrival of the pre-S1 entrance nearest its cell, on
-  foot; inside a map it keeps its cell if reachable with its own flags, else `arrival`; a parked ship goes to the new
-  dock of the nearest pre-S1 dock's id, an airship to the landing nearest its site; the field says "The world has
-  changed." once; then the NW2 rules below run as a safety net (`tests/systems/worldSteps.test.ts`). A v1-v3 save is reset by the pure `resetSave` of
-  `src/systems/worldReset.ts` (`LoadedSave.reset`): on the world map, or owning the ship (`BIKKE_DEFEATED`) or the
-  airship (`AIRSHIP_RAISED`) wherever it is (Q4a), it loads at Cornelia's world entrance on foot (`LoadScene` sets
-  `game.pendingEntrance = 'cornelia'`); its world-map vehicles become `resetVehicles(flags)` (the ship at the
-  `a1_pravoka` dock spot, the airship at `a1_s_airship`); flags, party, items, gold and the rest are kept; the field
-  shows "The world has changed. You stand before Cornelia." once. A save that owns neither and is inside another map
-  keeps its place. Tests: `tests/systems/saveWorldReset.test.ts` (the 8 cases), `worldReset.test.ts`,
-  `tests/progression/resetStates.test.ts`.
-- **NW2 saves (NW2-S, `docs/NW2_EDITS_PLAN.md` 12, D-NW2-11: targeted, not a reset).** A v4 save loads as saved,
-  marked `revalidate`; `LoadScene` (async; `busy` while it loads) reads the world map and, for a save inside a map,
-  its way out (`wayOutSearch`: a BFS over open transitions to a world-map entrance, chains up to 8 maps) and runs the
-  pure `revalidateNw2` (`src/systems/worldRevalidate.ts`, host `src/scenes/save/loadRevalidate.ts`): a ship off open
-  water moves to an open dock in the party's component (foot, plus canoe with the canoe item), else the nearest; a
-  party inside a map whose way out reaches no ship shore, airship or Cornelia gets its ship at that component's dock;
-  an airship on rock or water moves to the nearest landing in the component, else `a1_s_airship`; canoe mode off
-  River / Lake walks; a cell that admits neither mode, or a stranded component, takes the D-NW8 reset. `--from-reset`
-  adds three relocated v4 saves (`questResetNw2.ts`: S10 in `dwarf-hall`, S16 in `ice-cavern-b1`, S6 at the keep).
-  Tests: `tests/systems/worldRevalidate.test.ts`, `tests/scenes/loadRevalidate.test.ts`, `resetStates.test.ts`.
+- **Saves (pass TD, the user's ruling 2026-12-21).** `SAVE_VERSION` 6 (the FF1-scale world of pass S1) is the one
+  version `SaveManager.load` reads: a save of any other version is refused with a logged error (the slot shows, it
+  does not load). There is no migration, relocation or reset code: the NW-5 world reset, the NW2 and S1 relocations,
+  the retired-map and renamed-flag tables and the verifier's `--from-reset` were deleted (their designs are in
+  `docs/NATURAL_WORLD_PLAN.md` 5.3, `docs/NW2_EDITS_PLAN.md` 12 and `docs/STEPS_FF1_PLAN.md` 5.7, as history). No save
+  compatibility work is done until the user says the game is ready; a world change that moves places then bumps
+  `SAVE_VERSION`. Tests: `tests/scenes/SaveLoadSlots.test.ts`, `tests/systems/boostsSave.test.ts`,
+  `SaveCompatT4.test.ts` (the loader's charge clamp and level recompute).

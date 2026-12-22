@@ -1,11 +1,11 @@
 #!/bin/bash
 # `npm run verify` (docs/TEST_SPEED_PLAN_2.md 6, AGENTS.md "Who runs what"): the design-property suite, nightly
 # (the tools repo's terminal-fantasy-tools/nightly/nightly-verify.sh) or on demand. It proves what `npm run play` does
-# not: the quest is completable and cannot be skipped (--strict, --mutate, --from-reset), the balance bounds, the
+# not: the quest is completable and cannot be skipped (--strict, --mutate), the balance bounds, the
 # geography, the site rules, the art's pixels, FF1 fidelity and the determinism of the compilers and generators.
 #
 #   npm run verify [-- --only strict,mutate] [--walk] [--jobs N] [--out DIR]
-#   checks: tests strict mutate reset grind detfull m7 layouts gensel mapsel (+ walk with --walk)
+#   checks: tests strict mutate grind detfull m7 layouts gensel mapsel (+ walk with --walk)
 #
 # Writes <out>/report.md (one row per check: status, wall, peak RSS, the first failure lines) and a log per check;
 # <out> defaults to $TF_WIP_DIR/verify/<yyyy-mm-ddThhmm>-<sha8>. Appends one line to $TF_WIP_DIR/verify/latest.txt and,
@@ -15,7 +15,7 @@
 set -u
 cd "$(dirname "$0")/.." || exit 2
 
-ALL="tests strict mutate reset grind detfull m7 layouts gensel mapsel"
+ALL="tests strict mutate grind detfull m7 layouts gensel mapsel"
 only=""; walk=0; jobs=6; out=""
 while [ $# -gt 0 ]; do
   case $1 in
@@ -50,7 +50,6 @@ run_check() {
     strict) npm run quest -- --strict --json "$out/strict.json" ;;
     mutate) QUEST_MUTATE_JOB_TIMEOUT_S=${QUEST_MUTATE_JOB_TIMEOUT_S:-3600} \
       npm run quest -- --strict --mutate --jobs "$jobs" --json "$out/mutate.json" ;;
-    reset) npm run quest -- --strict --only c --from-reset --json "$out/reset.json" ;;
     grind) npm run grind-fit -- --check docs/steps_ff1_base.json ;;
     detfull) python3 -I assets-src/tools/build_map.py --check-determinism overworld ;;
     m7) python3 -I assets-src/tools/mode7_atlas.py --check-determinism overworld ;;
