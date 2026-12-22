@@ -13,6 +13,7 @@ import { enemyHits, partyHits, partyMagicDefense } from '../CombatStats.js';
 import { castConfusedFire } from '../confusion.js';
 import { DEFAULT_SPELL_ACCURACY, statusHits } from '../DamageFormula.js';
 import { castLine, chargeStops, silenceStops } from '../itemCast.js';
+import { NOT_READY, type ItemCooldowns } from './remixCooldowns.js';
 import { executeFight, type PhysicalHitDeps } from '../physicalHit.js';
 import type { SpellExecutor } from '../SpellExecutor.js';
 import { isProtected } from '../SpellStatus.js';
@@ -39,6 +40,8 @@ export interface ActionDeps {
   rows: BattleRows;
   /** Abilities step A1: the heroes' marks (Defend). */
   marks: BattleMarks;
+  /** Abilities step A3: the items' cooldowns. */
+  cooldowns: ItemCooldowns;
   stagger: (enemyId: string) => boolean;
   hit: PhysicalHitDeps;
   executor: SpellExecutor;
@@ -125,11 +128,13 @@ function magic(d: ActionDeps, cmd: BattleCommand, isEnemy: boolean): Played {
   const spell = d.spells.find((s) => s.id === cmd.spellId);
   const caster = isEnemy ? d.enemies.find((e) => e.id === cmd.actorId) : d.partyById.get(cmd.actorId);
   const speed: Speed | null = spell?.effect === 'buff_speed' ? 'haste' : spell?.effect === 'debuff_speed' ? 'slow' : null;
+  if (!isEnemy && d.cooldowns.blocks(cmd)) { d.say(NOT_READY); return one('lost'); }   // a worn item still cooling
   if (spell && caster && speed) speedSpell(d, cmd, spell, caster, isEnemy, speed);
   else d.executor.execute(cmd, isEnemy);
   // a cast that never went off (silence, no charge, a fallen ally) has no cast line: it plays as a lost turn
   const name = !caster ? '' : 'data' in caster ? caster.displayName : caster.name;
   if (!spell || !caster || !d.lines().includes(castLine(name, spell, cmd))) return one('lost');
+  if (!isEnemy) d.cooldowns.used(cmd);
   // step B4: a single-target spell that met a weakness staggers its target
   const struck = !isEnemy && spell.effect === 'damage' && spell.targeting !== 'all' ? d.enemies.find((e) => e.id === cmd.targetId) : undefined;
   if (struck && struck.currentHp > 0 && d.lines().includes(WEAK) && d.stagger(struck.id)) d.say(STAGGERED);
@@ -175,9 +180,11 @@ function item(d: ActionDeps, cmd: BattleCommand): Played {
   const target = cmd.targetId ? d.partyById.get(cmd.targetId) : undefined;
   if (!cmd.itemId || !target || !d.inventory) { d.say('Cannot use item.'); return one('lost'); }
   if (user?.statusTracker.has('silence')) { d.say(`${user.name} is silenced!`); return one('lost'); }
+  if (d.cooldowns.blocks(cmd)) { d.say(NOT_READY); return one('lost'); }   // queued before the first use resolved
   const wasDown = target.currentHp <= 0;
   const result = ItemEffects.applyItemEffect(cmd.itemId, target, d.inventory);
   d.say(/[.!?]$/.test(result.message) ? result.message : `${result.message}!`);
   if (!result.success) return one('lost');
+  d.cooldowns.used(cmd);
   return one(wasDown && target.currentHp > 0 ? 'revive' : 'single');
 }

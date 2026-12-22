@@ -50,6 +50,8 @@ export interface ListMenuBattle {
   readonly currentCommandActorId: string | null;
   readonly livingEnemies: readonly EnemyInstance[];
   reservedItems(itemId: string): number;
+  /** Remix (abilities step A3): seconds until the party may use the item again; absent in Classic. */
+  itemReadyIn?(itemId: string): number;
 }
 
 /** What the list menus need from the battle scene. */
@@ -150,6 +152,7 @@ export class BattleListMenus {
       eventBus: this.host.events,
       // BA-4: Tent and Cabin are camp items; they are not listed in battle
       isUsable: battleUsable,
+      readyIn: battle.itemReadyIn ? (id) => battle.itemReadyIn!(id) : undefined,
       // B5: what the members before this one queued this round is already spoken for
       quantityOf: (id) => (inventory?.getQuantity(id) ?? 0) - battle.reservedItems(id),
       // the no-target fallback uses the item on the actor (never a name as a target id)

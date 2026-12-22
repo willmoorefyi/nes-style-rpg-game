@@ -172,3 +172,10 @@ Plan, results and the decisions log: `docs/REMIX_ABILITIES_PLAN.md` (section 13)
 - **Items**: the Remix Ether copy carries `mpShare` (`ItemEffects.restorePoints`: "No effect." and not spent on a hero with no pool or a full one); tent 0.5, cabin / house 1. Sold from Elfheim on (`remix/shops.yaml`).
 - **Tests**: `tests/entities/magicPool.test.ts`, `tests/battle/remix/remixMp.test.ts` (Classic unchanged is an invariant there), H9 / H10 in `tests/balance/remixHeroes.test.ts`. Scenario `remix_mp_battle` (a debug member takes `mp:`).
 - The Chaos own factors (`OWN` in `assets-src/tools/remix_enemy_types.py`) were refitted for pools: 1.55 / 0.75 / 0.6.
+
+## The abilities pass, step A3: item cooldowns, the `skilled` policy, boss HP (2026-12-22)
+
+- **Cooldowns** (`docs/REMIX_ABILITIES_PLAN.md` 5, 15): `rules.battle.items {cooldown: {id: seconds}, worn}`; `ItemCooldowns` (`src/battle/remix/remixCooldowns.ts`), party-wide by item id, started by a use that succeeds; a worn item's cast keys on `viaItem`. `machine.submit` refuses a cooling item, a queued second use plays "Not ready.", `machine.itemReadyIn(id)` feeds the list (`ItemSelectionUI.readyIn`, `ListMenuBattle.itemReadyIn`: both absent in Classic; `Menu.setItem` relabels a row).
+- **Harness policies** (`tests/helpers/remixAtb.ts`): `sensible` (level-1 spells; random fights), `skilled` (`remixSkilled.ts`: the strongest heal, LIFE and damage spell the pool pays for; every boss measurement), `guarded` (`skilled` plus Defend under 25 %). A new boss band is measured with `skilled`.
+- **Boss HP** is `bossHp` by stage, fitted under `skilled` (plan 15, decision 1); a Chaos change of `bossHp[8]` needs `OWN`'s `hp` moved against it.
+- Tests: `tests/battle/remix/remixCooldowns.test.ts`, the cooling rows in `tests/ui/ItemSelectionUI.test.ts`, the sustain invariant in `tests/balance/remixAbilities.test.ts`. Scenario `remix_cooldown_battle`.

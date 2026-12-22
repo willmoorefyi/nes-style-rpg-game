@@ -5,6 +5,8 @@ import { ItemRegistry } from '../../src/data/ItemRegistry.js';
 import { ItemEffects } from '../../src/systems/ItemEffects.js';
 import { Inventory } from '../../src/entities/Inventory.js';
 import type { DataLoader } from '../../src/core/DataLoader.js';
+import type { InputManager } from '../../src/core/InputManager.js';
+import { createMockInput } from '../helpers/testUtils.js';
 
 const items = [
   { id: 'potion', name: 'Potion', type: 'consumable' as const, stats: { hp: 30 }, price: 60, usableBy: [] },
@@ -89,5 +91,36 @@ describe('ItemSelectionUI quantityOf (B5)', () => {
     });
     expect(ui.listedItemIds).toEqual([]);
     expect(ui.hasNoItems()).toBe(true);
+  });
+
+  it('abilities step A3: a cooling row reads "Potion x3  7s", cannot be picked, counts down and opens again', () => {
+    const inv = new Inventory();
+    inv.add('potion', 3);
+    let left = 6.2;
+    const onNeedTarget = vi.fn();
+    const ui = new ItemSelectionUI({
+      inventory: inv, partyMembers: [], contentX: 0, contentY: 0, onSelect: vi.fn(), onCancel: vi.fn(), onNeedTarget,
+      readyIn: () => left,
+    });
+    const input = createMockInput();
+    const frame = (press?: 'confirm') => { if (press) input.press(press); ui.update(input as unknown as InputManager); input.clear(); };
+    expect(labels(ui)).toContain('Potion x3  7s');
+    frame('confirm');
+    expect(onNeedTarget).not.toHaveBeenCalled();
+    left = 2.9;
+    frame();
+    expect(labels(ui)).toContain('Potion x3  3s');
+    left = 0;
+    frame();
+    expect(labels(ui)).toContain('Potion x3');
+    frame('confirm');
+    expect(onNeedTarget).toHaveBeenCalledWith('potion');
+  });
+
+  it('without `readyIn` (Classic) the rows are as they were', () => {
+    const inv = new Inventory();
+    inv.add('potion', 3);
+    const ui = new ItemSelectionUI({ inventory: inv, partyMembers: [], contentX: 0, contentY: 0, onSelect: vi.fn(), onCancel: vi.fn() });
+    expect(labels(ui).filter((t) => t.includes('Potion'))).toEqual(['Potion x3']);
   });
 });

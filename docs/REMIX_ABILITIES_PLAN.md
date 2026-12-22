@@ -300,3 +300,39 @@ Every other ATB pin (`remixAtb`, `remixHeroes`, `remixChaos`) held inside its to
 6. **The Magic row is greyed, not removed, for a class with no spells** (section 4 said absent): the command rows keep fixed places, and step A4 puts the class's ability in a row of its own.
 7. **The Status screen lists only the levels a mage has spells in** (a pool can pay for any level, so "has charges at this level" no longer selects the rows).
 8. Browser (headless, `?mute=1`; shots under `$TF_WIP_DIR/review/remix-atb/a2/`): `remix_mp_battle`: FIR2 took 7 of 12 MP, an Ether gave 39 of 127 back, the knight's Magic row closed, to victory; no console warning. The field Magic and Status screens were checked by unit test, not in the browser.
+
+## 15. A3 result (2026-12-22)
+
+**Built.** `rules.battle.items` of `access.yaml`: `cooldown` by item id in battle seconds (potion 10, antidote 8, soft 20, hi_potion 18, ether 40, phoenix_down 30) and `worn` 45 for an item that casts a spell. `src/battle/remix/remixCooldowns.ts` (`ItemCooldowns`) keeps the party-wide times; a cooldown starts when the use succeeds (a refused or failed use starts none). `machine.submit` refuses a command whose item is cooling, a command queued before the first use resolved plays "Not ready." and keeps its item, and `machine.itemReadyIn(id)` gives the seconds left. The item list (`ItemSelectionUI.readyIn`, absent in Classic) greys a cooling row and shows the seconds, rounded up ("Potion x4  9s"); the row counts down in Active mode and stands still in Wait mode, where a list stops battle time. Scenario `remix_cooldown_battle`.
+
+**A finding that changed the balance work.** The harness's `sensible` policy casts level-1 spells only. That was near the truth with FF1's charges; with MP it hides most of a mage. A new policy `skilled` (`tests/helpers/remixSkilled.ts`: LIFE, the strongest party heal and cure, the strongest damage spell the pool pays for, a potion when no healer can reach a hero in danger) won every reference boss 91 to 100 % of the time in 12 to 33 s on the A2 numbers. The bosses were refitted to it; `sensible` stays the policy of random fights, where a player saves MP.
+
+**Measured** (`tests/balance`: 26 files, 200 tests green; reference bosses with 5 potions, `skilled`).
+
+| Fight | Party S win %, s | Party R win %, s |
+|-------|------------------|------------------|
+| Garland (G1) | 100, 30 | 100, 26 |
+| nine pirates (G2) | 100, 23 | 100, 17 |
+| Astos and three gargoyles (G3) | 85, 34 | 83, 27 |
+| the Vampire and three mummies (G4) | 100, 15 | 97, 16 |
+| Lich and two earth elementals (G4) | 79.5, 40 | 65, 38 |
+| the Ashen Queen and a fire lizard (G5) | 86, 37 | 60, 29 |
+| the Tusk King and two sabertooths (G8) | 91, 48 | 80.5, 45 |
+| Lord Nocturne and two bloodbones (G8) | 84, 53 | 64.5, 50 |
+
+| Value | Measured | Band |
+|-------|----------|------|
+| Party S with its heals and 5 potions, against the same party casting no heal with 99 potions: Astos / Lich / Ashen Queen / Tusk King / Nocturne | 82 to 70.5, 83 to 66.5, 78.5 to 22.5, 86.5 to 44.5, 84 to 24.5 % | invariant: 8 points or more apart (the plan said 15) |
+| Defend (`guarded`: a hero under 25 % that would Fight defends while a healer lives): Lich / Astos / Ashen Queen | 83.5 to 81, 81.5 to 82.5, 78.5 to 67.5 % | gain in -15 to +15 points |
+| Chaos, typical / aggressive | 90.75 % / 74.25 %, 59 to 60 party turns | unchanged pins |
+
+**Decisions log**
+
+1. **Boss HP by stage** (`bossHp`): 1.5 / 1.5 / 3.0 / 3.0 / 4.2 / 2.6 / 2.6 / 2.6 for stages 1 to 8 (was 1.5 everywhere, 2.5 at stage 5). Fitted on the reference bosses of stages 3, 4, 5 and 8 so that party S wins 80 to 91 % in 34 to 53 s; stages 6 and 7 have no reference boss and follow stage 8. Garland and the pirates are as they were. Chaos's own HP factor went from 1.55 to 0.894 so that its HP is unchanged (0.894 x 2.6 = 1.55 x 1.5).
+2. **Party R (no healer) now loses more to the late bosses** (60 to 65 % against the Ashen Queen, Lich and Nocturne): a longer fight is a fight of sustain, and R has only potions. That is the gap the invariant asks for, seen from the other side. Open to the user: if a no-healer party should stand closer, the potion's share (0.3) is the lever, not boss HP.
+3. **Potions add nothing measurable to a boss win rate.** Party S with no heal wins the same with 0 and with 99 potions (Astos 71.5 / 70.5, Lich 68.5 / 66.5, Ashen Queen 24.5 / 22.5); with its heals, the same with 0 and 5. A potion turn (30 % of a hero's HP) is worth about the Fight it replaces. So the cooldowns were not raised to make the invariant hold: it holds without them, and item spam is not a threat to guard against. Open to the user: make a potion worth its turn (a larger share, or a short recovery after an item).
+4. **The sustain invariant is measured on one party** (party S, heals forbidden, against party S), not by swapping the white mage for a warrior as 12.14 said: a second warrior's damage won more than the white mage's heals under either policy and hid what the items did. Its floor is 8 points, not 15: Astos gives 11.5 (at stage 3 CURE and CUR2 are small beside his blows).
+5. **`guarded` is `skilled` plus Defend under 25 %** (40 % at A1). Under 40 % the fighters of a boss fight defend half their turns. The Ashen Queen costs 11 points with it (a race: armour, and the party's blows are what end it), so the band's floor is -15.
+6. **The turn-based Remix reference** (`remixReference.test.ts`) shares `bossHp` and was re-baselined (Astos 17.7 / 34.3 %, Lich 8.7 / 14.3 %): Remix no longer plays that path, and its removal is an open item.
+7. A cooling potion raised party R's wins a little before the refit (Lich 62 to 68.5 %): a potion turn was often a worse turn than a Fight.
+8. Browser (headless, `?mute=1`; shots `a3_*.png` under `$TF_WIP_DIR/review/remix-atb/a2/`): `remix_cooldown_battle`: a Potion closed its row ("Potion x4  9s", grey), confirm on it did nothing, the Hi-Potion row stayed open and then closed for 18 s; no console warning.

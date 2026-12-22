@@ -82,6 +82,7 @@ export class RemixMenus {
         get currentCommandActorId() { return menus.hero; },
         get livingEnemies() { return machine.livingEnemies; },
         reservedItems: (id) => (config.inventory?.getQuantity(id) ?? 0) - machine.freeItems(id),
+        itemReadyIn: (id) => machine.itemReadyIn(id),
       },
       config, spells: host.spells, events: host.events, listWindow: host.listWindow,
       showNotice: (text) => this.showNotice(text),

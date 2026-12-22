@@ -100,10 +100,10 @@ describe('ATB on-level fights, party R against four random enemies of its stage 
  *  the boss tables, Lich at tempo 0.55; party S sits at the low edge of each band and party R, with three ranged heroes in the rear, above it; then the rear takes 0.7 of
  *  a strike, the user's ruling of 2026-12-22, and stage 5 and 8 bosses were eased to 2.5 and 6.2); the turn-based number beside each is a reference, not a target. */
 const ATB_FIGHTS: Array<{ win: [number, number]; seconds: [number, number] }> = [
-  // re-baselined at abilities step A2 (MP): no hero turn goes to a knight's spell and the mages cast from a pool
-  { win: [100, 100], seconds: [28, 26] }, { win: [100, 100], seconds: [23, 19] }, { win: [62, 79], seconds: [32, 25] },
-  { win: [86, 93.5], seconds: [16, 14] }, { win: [45, 62], seconds: [41, 36] }, { win: [57, 89.5], seconds: [25, 20] },
-  { win: [81, 100], seconds: [33, 29] }, { win: [72, 97.5], seconds: [36, 32] },
+  // re-baselined at abilities step A3: the `skilled` policy (the mages' strongest spells) and boss HP refitted to it
+  { win: [100, 100], seconds: [30, 26] }, { win: [100, 100], seconds: [23, 17] }, { win: [85, 83], seconds: [34, 27] },
+  { win: [100, 97], seconds: [15, 16] }, { win: [79.5, 65], seconds: [40, 38] }, { win: [86, 60], seconds: [37, 29] },
+  { win: [91, 80.5], seconds: [48, 45] }, { win: [84, 64.5], seconds: [53, 50] },
 ];
 
 describe('the reference fights on ATB, beside the turn-based reference (guardrails)', () => {
@@ -114,7 +114,7 @@ describe('the reference fights on ATB, beside the turn-based reference (guardrai
       const secs: number[] = [];
       let longest = 0;
       for (let s = 1; s <= SEEDS; s++) {
-        const r = runAtbBattle(remixParty(which, f.stage), f.enemies.map(foe), SPELLS, 'sensible', mulberry32(s * 7919 + f.stage * 131), { potions: 5 });
+        const r = runAtbBattle(remixParty(which, f.stage), f.enemies.map(foe), SPELLS, 'skilled', mulberry32(s * 7919 + f.stage * 131), { potions: 5 });
         expect(r.outcome, `seed ${s}`).not.toBe('timeout');
         longest = Math.max(longest, r.seconds);
         if (r.outcome === 'victory') { wins++; secs.push(r.seconds); }
@@ -134,7 +134,7 @@ describe('every phased boss without a form chain completes a fight on ATB', () =
     for (const boss of phased) {
       const stage = FILE.enemies[boss.id].stage as Stage;
       for (let s = 1; s <= 5; s++) {
-        const r = runAtbBattle(remixParty('S', stage), [foe(boss.id)], SPELLS, 'sensible', mulberry32(s * 31 + stage), { potions: 5 });
+        const r = runAtbBattle(remixParty('S', stage), [foe(boss.id)], SPELLS, 'skilled', mulberry32(s * 31 + stage), { potions: 5 });
         expect(['victory', 'defeat'], `${boss.id} seed ${s}`).toContain(r.outcome);
         for (const p of boss.bossPhases ?? []) {
           if (p.message) expect(r.log.filter((l) => l === p.message).length, `${boss.id}: ${p.message}`).toBeLessThanOrEqual(1);

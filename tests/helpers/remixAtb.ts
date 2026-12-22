@@ -12,10 +12,12 @@ import type { Character } from '../../src/entities/Character.js';
 import { Inventory } from '../../src/entities/Inventory.js';
 import { RemixWorld } from '../../src/data/remix/RemixWorld.js';
 import type { EnemyData, SpellData } from '../../src/types/index.js';
+import { chooseSkilled } from './remixSkilled.js';
 import type { AtbRules } from '../../src/types/remix.js';
 
-/** `guarded` (abilities step A1): `sensible`, and a hero under 40 % HP defends while a living ally can still heal it. */
-export type AtbPolicy = 'careless' | 'sensible' | 'guarded';
+/** `skilled` (abilities step A3): a boss fight played with the mages' strongest spells (`remixSkilled.ts`). `guarded`
+ *  (step A1): `skilled`, and a hero under 40 % HP that would Fight defends while a living ally can still heal it. */
+export type AtbPolicy = 'careless' | 'sensible' | 'guarded' | 'skilled';
 const RUSE_MIN_ENEMY_HP = 40;
 const knows = (c: Character, id: string): boolean => c.getLearnedSpells().some((s) => s.spellId === id);
 
@@ -27,6 +29,11 @@ export function chooseCommand(m: RemixBattleMachine, id: string, policy: AtbPoli
   const party = m.allParty, living = m.livingEnemies;
   const actor = party[Number(id.split('_')[1])];
   const waiting = m.waitingActions.map((q) => q.command);
+  if (policy === 'skilled' || policy === 'guarded') {
+    const c = chooseSkilled(m, id), me = m.allParty[Number(id.split('_')[1])];
+    const healer = m.allParty.some((x) => x !== me && x.currentHp > 0 && !!x.classData.mp && x.getLearnedSpells().some((l) => l.spellId.startsWith('cur')) && x.hasCharges(1));
+    return policy === 'guarded' && c.type === 'fight' && m.marks.canDefend && me.currentHp < me.maxHp * 0.25 && healer ? { type: 'defend', actorId: id } : c;
+  }
   if (policy === 'careless') return { type: 'fight', actorId: id, targetId: living[Math.floor(rng() * living.length)].id };
   const focus = [...living].sort((a, b) => a.currentHp - b.currentHp)[0];
   const biggest = [...living].sort((a, b) => b.currentHp - a.currentHp)[0];
@@ -43,13 +50,10 @@ export function chooseCommand(m: RemixBattleMachine, id: string, policy: AtbPoli
   if ((knows(actor, 'lit') || knows(actor, 'fire')) && actor.hasCharges(1) && biggest.currentHp > 12) {
     return { type: 'magic', actorId: id, targetId: biggest.id, spellId: knows(actor, 'lit') ? 'lit' : 'fire' };
   }
-  if (m.freeItems('potion') > 0 && hurt.currentHp < hurt.maxHp * 0.35 && !tended
+  if (m.freeItems('potion') > 0 && m.itemReadyIn('potion') <= 0 && hurt.currentHp < hurt.maxHp * 0.35 && !tended
     && !party.some((c) => c.currentHp > 0 && knows(c, 'cure') && c.hasCharges(1))) {
     return { type: 'item', actorId: id, targetId: hurtId, itemId: 'potion' };
   }
-  // a hurt hero holds on for the heal that a living healer will bring
-  const healer = party.some((c) => c !== actor && c.currentHp > 0 && knows(c, 'cure') && c.hasCharges(1));
-  if (policy === 'guarded' && m.marks.canDefend && actor.currentHp < actor.maxHp * 0.4 && healer) return { type: 'defend', actorId: id };
   return { type: 'fight', actorId: id, targetId: focus.id };
 }
 

@@ -205,6 +205,15 @@ export class Menu extends Container {
     this.renderItems();
   }
 
+  /** Relabel item `index`, with its enabled state, and redraw it if either changed (a row that counts down). */
+  setItem(index: number, label: string, enabled: boolean): void {
+    const item = this.items[index];
+    if (!item || (item.label === label && (item.enabled ?? true) === enabled)) return;
+    item.label = label;
+    item.enabled = enabled;
+    this.renderItems();
+  }
+
   get selectedIndex(): number { return this.cursorIndex; }
   get selectedItem(): MenuItem { return this.items[this.cursorIndex]; }
 

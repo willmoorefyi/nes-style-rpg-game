@@ -13,6 +13,8 @@
  * attack stats, the gun retune, the monk's bare hands at 0.6) and the boss HP table (stage 4 x1.75, stage 5 x2.5), but
  * not the Remix armour formula, recovery or reload: Astos 75.7 / 45.3 -> 52.7 / 62.3 %, Lich 56.7 / 22.3 -> 28.3 / 35.7 %,
  * the Ashen Queen 99.7 / 93.3 -> 89 / 96.7 %. It is a reference beside the ATB numbers, no longer a target.
+ * Re-baselined at abilities step A3: boss HP by stage was refitted to the ATB battle's `skilled` policy (3.0 / 3.0 / 4.2 /
+ * 2.6 at stages 3 / 4 / 5 / 8), so this turn-based path, which Remix no longer plays, is much harder (Lich 8.7 %).
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { installRemix, remixParty } from '../helpers/remixKits.js';

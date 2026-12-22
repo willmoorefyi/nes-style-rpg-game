@@ -148,6 +148,8 @@ export interface RemixHeroRules {
   potions?: Record<string, number>;
 }
 export interface RemixBattleRules {
+  /** Abilities step A3: battle seconds before an item id may be used again, party-wide (`worn`: an item that casts a spell). */
+  items?: { cooldown: Record<string, number>; worn?: number };
   /** A gun's shot grows by `strength / (strength + accuracyK)` (S7: Accuracy). */
   accuracyK: number;
   /** A spell's damage grows by `1 + INT / intScale`; a spell cast from an item uses `itemInt`. */

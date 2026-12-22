@@ -23,6 +23,7 @@ import { losesTurn, type TickSubject } from '../StatusTick.js';
 import type { BattleView, EnemyInstance, NextActionInfo } from '../types.js';
 import { AtbClock, type ClockUnit } from './AtbClock.js';
 import { changeForm } from './remixForms.js';
+import { ItemCooldowns } from './remixCooldowns.js';
 import { BattleMarks } from './remixMarks.js';
 import { Staggers } from './remixStagger.js';
 import { actionInfo } from './remixInfo.js';
@@ -58,6 +59,7 @@ export class RemixBattleMachine implements BattleView {
   private readonly staggers: Staggers;
   /** Abilities step A1: the heroes' marks (Defend). */
   readonly marks: BattleMarks;
+  private readonly cooldowns: ItemCooldowns;
   /** Step B6: the form records this battle can reach; the clock's units (a new form takes its own pace). */
   private readonly forms: ReadonlyMap<string, EnemyData>;
   private readonly units: ClockUnit[];
@@ -70,6 +72,7 @@ export class RemixBattleMachine implements BattleView {
     this.enemies = makeEnemyInstances(config.enemies);
     applyStartHp(this.enemies, config.enemyHp);
     this.marks = new BattleMarks(battle);
+    this.cooldowns = new ItemCooldowns(battle?.items, () => this.clock.time);
     this.rows = new BattleRows(battle?.rows, this.partyById, this.enemies, config.formation);
     for (const e of this.enemies) if (e.data.ai) e.aiBehavior = dataDrivenAI(e.data.ai, spells) ?? undefined;
     this.forms = new Map((config.forms ?? []).map((f) => [f.id, f]));
@@ -93,7 +96,7 @@ export class RemixBattleMachine implements BattleView {
       rules, rng, party: this.party, enemies: this.enemies, bossPatterns: config.bossPatterns ?? new Map(), log: this.log, turns: new Map(),
       targets: { partyIds, livingEnemyIds: () => this.livingEnemies.map((e) => e.id), isAlive, spells, rng },
       actions: {
-        party: this.party, enemies: this.enemies, partyById: this.partyById, spells, inventory: config.inventory, rng, clock: this.clock, rules, battle, executor, rows: this.rows, marks: this.marks,
+        party: this.party, enemies: this.enemies, partyById: this.partyById, spells, inventory: config.inventory, rng, clock: this.clock, rules, battle, executor, rows: this.rows, marks: this.marks, cooldowns: this.cooldowns,
         stagger: (id) => this.stagger(id),
         hit: { rng, enemies: this.enemies, partyMember: (id) => this.partyById.get(id), partyIds, say, damage, missed: () => { this.log.missed = true; } },
         canRun: config.canRun ?? true, runCertain: () => !!config.boosts?.alwaysEscape || this.firstStrike.size > 0 || config.formation === 'flank',
@@ -163,10 +166,13 @@ export class RemixBattleMachine implements BattleView {
   /** The battle second a staggered enemy may join the queue again, or null (the timeline, tests). */
   staggerHeldUntil(id: string): number | null { return this.staggers.heldUntil(id); }
 
-  /** A ready hero's command joins the queue; false when the hero is not ready or the item has no free unit. */
+  /** Battle seconds until the party may use `itemId` again (abilities step A3; 0: ready). */
+  itemReadyIn(itemId: string): number { return this.cooldowns.readyIn(itemId); }
+
+  /** A ready hero's command joins the queue; false when the hero is not ready, the item has no free unit or it is cooling. */
   submit(command: BattleCommand): boolean {
     const at = this.readyList.indexOf(command.actorId);
-    if (this._state !== 'running' || at < 0) return false;
+    if (this._state !== 'running' || at < 0 || this.cooldowns.blocks(command)) return false;
     if (command.type === 'item' && command.itemId) {
       if (this.freeItems(command.itemId) <= 0) return false;
       this.held.set(command.itemId, (this.held.get(command.itemId) ?? 0) + 1);
@@ -303,6 +309,7 @@ export class RemixBattleMachine implements BattleView {
     this.held.clear();
     this.staggers.clear();
     this.marks.clear();
+    this.cooldowns.clear();
     const boosts = this.config.boosts ?? { gold: 1, xp: 1 };
     if (outcome === 'victory') {
       const xp = scaleReward(this.enemies.reduce((s, e) => s + e.data.xpReward, 0), boosts.xp);
