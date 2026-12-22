@@ -975,6 +975,25 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+    diver:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_lunge: {weaponHand: lead}
+      attack_mv_harpoon_throw: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
   # Pass RA (docs/REMIX_ATTACK_PLAN.md 6): a new class's HURT key is drawn with open hands and no rod (the pack's
   # rule), so its weapon is not shown on it.
   hiddenStaff:
@@ -994,6 +1013,7 @@ weaponHands:
     inquisitor: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     dancer_hero: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     blade_dancer: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    diver: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     void_walker:
       hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"
       mv_rift_strike_k2: "the rift strike's key 2 is drawn with the hands flung wide and no rod: the weapon has vanished into the rift"
@@ -1033,6 +1053,22 @@ holdGroups:
   float: []
   mount: []
 
+# The shared rod (the user's ruling, 2026-12-21, on the comparison of drawn group copies against the base rod's hold):
+# a class recorded from then on is rendered with one rod, its base group's, and no group copies; a weapon of every
+# other hold group is placed at that rod's fist, on its layer, at its angle, changed only by the group's row here.
+# `mid`: the fist's place along the weapon from its foot (the art's own grip point without it). `upright` / `level`:
+# the animations (`weaponHands.animations`) whose frames stand the weapon straight up / point it at the enemy.
+# `copy`: the families whose holders still get a drawn copy of the group on the non-attack sheets (A, W, D) when the
+# base group is another: where the pack carries that copy its grips are used, else this row. Sheet C never has
+# copies: a move row's rod serves every family that plays the move. A group with no row sits on the base rod as it
+# is. The importer writes the result into the class's `bladeHold.groups` (assets-src/gen/hero_hw_types.py); the 22
+# classes imported with copies before the ruling keep their recorded grips.
+sharedRod:
+  pole: {mid: 0.45, upright: [idle, walk, walk4], copy: [staff]}
+  heavy: {mid: 0.2}
+  longgun: {mid: 0.3, level: [idle, walk, walk4], copy: [gun, crossbow]}
+  bow: {mid: 0.5, upright: [idle, walk, walk4]}
+
 # Pass RA (plan 4, 5.1): the weapon families each variant class uses in Remix. Until Remix restricts gear (RX5) only
 # the preview reads it: a `heroAnim: moves` scenario loops the preview items (preview-weapons.yaml) of these families
 # beside the class's Classic weapons. Filled pair by pair as each pair's art lands (RA1: the legionnaire pair).
@@ -1062,6 +1098,7 @@ classFamilies:
   inquisitor: [crossbow, pistol, sword, knife, mace, flail]
   dancer_hero: [fan, knife, whip, chakram]
   blade_dancer: [fan, knife, sword, whip]
+  diver: [spear, knife, hammer, harpoon]
 # Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
 # its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
 # (key 1 to 6 = the sheet's frames mv_<id>_k1 .. k6, each shown `frames` 60 fps frames; a move's keys are 1 to the
@@ -1565,6 +1602,28 @@ attackMoves:
         path: lunge
         sequence: [{key: 1, frames: 8, overlay: named, frame: wind}, {key: 2, frames: 6, overlay: named, frame: snap}, {key: 3, frames: 8}]
         effects: [{step: 2, effect: whip}]
+        place: held
+  # The diver (the first class on the shared rod, `sharedRod` above: one pole rod, no group copies). A slow weighted
+  # lunge with a spear, a knife or a hammer; a harpoon is thrown in place on a line (key 3 is drawn with empty hands,
+  # hauling it back: the harpoon itself flies, tethered, and returns). Any other weapon and bare hands play the lunge
+  # with the knife group's grips. (No item of the harpoon family exists yet: the throw waits for one.)
+  diver:
+    fallback: lunge
+    fallbackGroup: knife
+    rest: shown
+    moves:
+      lunge:
+        families: [spear, knife, hammer]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: stab}]
+        place: held
+      harpoon_throw:
+        families: [harpoon]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 10, overlay: hidden}]
+        projectile: {sprite: weapon, fromStep: 3, returns: true, tether: true}
+        effects: [{step: arrival, effect: stab}]
         place: held
 
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2): a move's `place`. `held`: in the weapon hand (the rules above).

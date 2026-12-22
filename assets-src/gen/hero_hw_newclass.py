@@ -22,7 +22,8 @@ C (the attack moves; E a fourth move) and D (actions), each three ways: the ROD 
        `record` again keeps a row's hand-set fields while its render is the same file: hero_hw_newcopy.carry_hand_set)
       (`base: float` / `mount`: a rod no hand holds, layout grip kind `float`, no hand colours: hero_grip_float.py)
 
-  python3 -I assets-src/gen/hero_hw_newclass.py record <class> <pack dir> [--fallback-group G]   # every sheet in out/
+  python3 -I assets-src/gen/hero_hw_newclass.py record <class> <pack dir> [--fallback-group G] [--shared]   # every sheet in out/
+                              # --shared (every class from 2026-12-21): no group copies, the base rod plus `sharedRod`
   python3 -I assets-src/gen/hero_hw_newclass.py lock <class>                # palette + hand colours from sheet A
   python3 -I assets-src/gen/hero_hw_newclass.py status <class>              # imported / missing sheets and copies
   python3 -I assets-src/gen/hero_hw_newclass.py selftest
@@ -50,7 +51,7 @@ import yaml
 from gen import hero_hw_newfit as NF   # noqa: E402
 from gen import hero_hw_newcopy as NCP   # noqa: E402
 from gen import hero_hw_newgroups as NG   # noqa: E402
-from gen.hero_hw_newgroups import chain_class, groups_for   # noqa: E402,F401
+from gen.hero_hw_newgroups import chain_class, groups_for, shared_scheme   # noqa: E402,F401
 from gen.hero_hw_newmoves import MOVE_KEY, move_ids, move_keys, order   # noqa: E402,F401
 from gen.hero_hw_newfit import (FIT_MAX, class_scale, fit_key, hand_mask, layer, line_slide,   # noqa: E402,F401
                                 own_group, sheet_scale)
@@ -91,8 +92,8 @@ def _dump(cls: str, rec: dict) -> None:
     H.RECIPES.write_text("".join(lines[:start] + block + lines[end:]))
 
 
-def record(cls: str, pack: Path, fallback_group: str | None = None) -> list[str]:
-    """Track every sheet of the pack whose rod drawing and bare copy are in out/; returns the report lines."""
+def record(cls: str, pack: Path, fallback_group: str | None = None, shared: bool = False) -> list[str]:
+    """Track every sheet whose rod drawing and bare copy are in out/ (`shared`: hero_hw_newgroups.py); the report."""
     from PIL import Image
     from gen import hero_hw as H
     from gen import monster_sheet_cut as C
@@ -104,10 +105,12 @@ def record(cls: str, pack: Path, fallback_group: str | None = None) -> list[str]
     nc = [lay.get("newclass") or {} for lay in lays.values()]
     figs = [f for n in nc for f in (n.get("figures") or {}).values()]
     base = nc[0].get("base_group", "sword")
-    groups = [base] + sorted({g for f in figs for g in [*(f.get("copies") or []), f.get("rod")] if g} - {base})
+    groups = [base] + sorted(({g for f in figs for g in [*(f.get("copies") or []), f.get("rod")] if g}
+                              | {g for n in nc for m in (n.get("moves") or {}).values() for g in m.get("groups") or []}) - {base})
     moves = [m for n in nc for m in (n.get("moves") or {})]
     rec.update({"form": "newclass", "scheme": "rod", "base": base, "groups": groups, "moves": moves,
-                "sheets": sorted(lays), **({"fallback_group": fallback_group} if fallback_group else {})})
+                "sheets": sorted(lays), **({"fallback_group": fallback_group} if fallback_group else {}),
+                **({"shared_rod": True} if shared else {})})
     dest = HERE / "user_art" / cls / "hw"
     dest.mkdir(parents=True, exist_ok=True)
     out = []
@@ -119,6 +122,9 @@ def record(cls: str, pack: Path, fallback_group: str | None = None) -> list[str]
         job = JOBS[s]
         files = {"": src, "-bare": bare}
         want = sorted({g for f in (lay["newclass"].get("figures") or {}).values() for g in f.get("copies") or []})
+        if shared:      # the rule's kept copies, where the pack has the file
+            want, skip = NG.kept_copies(want, base, s, pack)
+            out += [f"{cls}: sheet {s}: group copies not read ({', '.join(skip)}): placed from the base rod (sharedRod)"] if skip else []
         files.update({f"-rod_{g}": pack / "out" / f"{s}-rod_{g}.png" for g in want
                       if (pack / "out" / f"{s}-rod_{g}.png").exists()})
         put = {}
@@ -136,6 +142,8 @@ def record(cls: str, pack: Path, fallback_group: str | None = None) -> list[str]
                "layout": {**{k: lay[k] for k in LAYOUT_KEYS}, "grips": NCP.layout_grips(lay),
                           "model_heights": NCP.guide_heights(lay)},
                **NCP.row_extras(lay)}
+        if shared:
+            row["key_copies"] = {x: [g for g in v if g in want] for x, v in row["key_copies"].items()}
         base = lay["newclass"].get("base_group", "sword")
         kg = {x: f["rod"] for x, f in (lay["newclass"].get("figures") or {}).items() if f.get("rod") not in (None, base)}
         if kg:      # keys whose rod drawing holds another group's rod than the base (a move of that group)
@@ -221,8 +229,9 @@ def selftest() -> list[str]:
 
 
 def main(argv: list[str]) -> int:
+    shared, argv = "--shared" in argv, [a for a in argv if a != "--shared"]
     if argv[:1] == ["record"] and len(argv) in (3, 5) and (len(argv) == 3 or argv[3] == "--fallback-group"):
-        print("\n".join(record(argv[1], Path(argv[2]).expanduser(), argv[4] if len(argv) == 5 else None)))
+        print("\n".join(record(argv[1], Path(argv[2]).expanduser(), argv[4] if len(argv) == 5 else None, shared)))
     elif argv[:1] == ["lock"] and len(argv) == 2:
         print("\n".join(lock(argv[1]) or [f"{argv[1]}: palette and hand colours are locked already"]))
     elif argv[:1] == ["status"] and len(argv) == 2:

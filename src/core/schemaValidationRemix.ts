@@ -5,6 +5,7 @@
  * the chain weapons' cross-check: a family drawn as handle, chain and head (`twoStick.families`) or coiled
  * (`twoStick.coiled`) is of the `nunchaku` hold group, and in one of the two lists only.
  */
+import { validateSharedRod } from './schemaValidationSharedRod.js';
 import { validateAttackMoves, validateClassFamilies, validateHoldGroups, validateProjectiles } from './schemaValidationAttackMoves.js';
 
 type Need = (ok: boolean, msg: string) => void;
@@ -41,6 +42,10 @@ export function validateRemix(d: Record<string, unknown>, need: Need): void {
   const sprites = validateProjectiles(d.projectiles, need);
   if (d.attackMoves !== undefined) validateAttackMoves(d.attackMoves, overrides, sprites, need);
   if (d.places !== undefined) validatePlaces(d.places, need);
+  if (d.sharedRod !== undefined) {
+    validateSharedRod(d.sharedRod, d.holdGroups as Record<string, string[]> | undefined,
+      (d.weaponHands as { animations?: Record<string, unknown> } | undefined)?.animations, need);
+  }
   const two = d.twoStick as { families?: string[]; coiled?: string[] } | undefined;
   const chain = (d.holdGroups as Record<string, string[]> | undefined)?.nunchaku;
   if (!two || !chain) return;

@@ -392,6 +392,11 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
     mids = []
     from gen import hero_hw_newcopy as NCP
     gmids: dict[str, list[float]] = {}      # pass RA: a new class's groups that carry the fist's place along the rod
+    from gen import hero_hw_newgroups as NG
+    is_shared = bool(new and (scheme or {}).get("shared"))
+    rules = NG.shared_rules() if is_shared else {}
+    ends: list[str] = []
+    shared = {name: {**(rules.get(name) or {}), "frames": NG.rule_frames(rules.get(name) or {})} for name in NG.derived(scheme or {})}
     for n in names:
         g = grips.get(n)
         if not g or "drop" in g:
@@ -405,6 +410,9 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
                 log.append(f"{cls}/{n}: no fist px to draw over the weapon (the hand is hidden)")
         for name, _fams, t in GROUPS_C:
             ty = (g.get("types") or {}).get(t) if t else None
+            rule = shared.get(name)
+            if rule is not None and ty is None:
+                ty = (g.get("types") or {}).get(name)      # a key whose rod drawing holds this group's rod: its own row
             if name == "pole" and base == "pole" and g.get("frac") is not None:
                 ty = {"rel": 0.0, "frac": g["frac"]}
             ang = g["angle"] + (ty["rel"] if ty else 0.0)
@@ -431,11 +439,21 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
                     row["over"] = True
             elif over:
                 row["over"] = True
-            if new and name in NCP.MID_GROUPS and name in ((scheme or {}).get("groups") or ()):
+            if rule is not None and ty is None:
+                # the shared rod (ruling 2026-12-21): the base rod's grip, turned on the rule's frames; the group's
+                # `mid` is the rule's (below)
+                if n in rule["frames"] and not g.get("float"):
+                    row["a"] = rule["frames"][n]
+            elif new and name in NCP.MID_GROUPS and name in ((scheme or {}).get("groups") or ()):
                 if name == "bow":
                     row["mid"] = NCP.BOW_MID          # a bow is held at its middle: the weapon centred on the fist
                 else:
                     fr = (ty or {}).get("frac") if t else g.get("frac")
+                    if is_shared and not t and fr in (0.0, 1.0):
+                        # a shared-rod class: the base rod read as ending in the fist has its other part hidden
+                        # behind the figure, so this key does not say where along it the fist sits: the group's mid
+                        fr = None
+                        ends.append(n)
                     if fr is not None:
                         row["mid"] = round(round(fr / MID_STEP) * MID_STEP, 2)
                         if not g.get("bridged"):
@@ -455,12 +473,24 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
     entry = {"families": [], "frames": {}, "groups": []}
     for name, fams, _t in GROUPS_C:
         grp = {"name": name, "families": list(fams), "frames": rows[name]}
-        if name in gmids:
+        if name in gmids and name not in shared:
             grp["mid"] = float(np.median(gmids[name]))
             log.append(f"{cls}: {name} mid {grp['mid']} (the median of {len(gmids[name])} drawn keys, "
                        f"{min(gmids[name])}-{max(gmids[name])})")
+        elif name in shared:
+            if shared[name].get("mid") is not None:
+                grp["mid"] = float(shared[name]["mid"])
+            log.append(f"{cls}: {name}: no drawn copy: the base rod's grips"
+                       + (f", mid {grp['mid']}" if "mid" in grp else "")
+                       + "".join(f", {k} on {shared[name][k]}" for k in ("upright", "level") if shared[name].get(k))
+                       + " (weapon-motion.yaml sharedRod)")
         elif name == "bow" and new and name in ((scheme or {}).get("groups") or ()):
             grp["mid"] = NCP.BOW_MID
+        if is_shared and name == base and "mid" not in grp and (rules.get(name) or {}).get("mid") is not None:
+            grp["mid"] = float(rules[name]["mid"])       # no drawn key says where the fist sits: the rule's
+            log.append(f"{cls}: {name} mid {grp['mid']} (no key shows the fist's place: weapon-motion.yaml sharedRod)")
+        if is_shared and name == base and ends:
+            log.append(f"{cls}: {name}: the rod ends in the fist on {len(ends)} frames (its other part hidden): the group's mid there")
         if name == "pole" and mids:
             grp["mid"] = float(np.median(mids))     # a pole row with no `mid` of its own (an attack key)
             log.append(f"{cls}: pole mid {grp['mid']} (the median of {len(mids)} drawn keys, {min(mids)}-{max(mids)})")

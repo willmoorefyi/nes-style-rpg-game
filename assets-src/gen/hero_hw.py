@@ -584,7 +584,8 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
         info["rod_scheme"].update({"form": "newclass", "groups": list(rec.get("groups") or []),
                                    **({"fallback_group": rec["fallback_group"]} if rec.get("fallback_group") else {}),
                                    **({"chain": True} if rec.get("fallback_group") and NC.chain_class(cls) else {}),
-                                   **({"regroup": rec["regroup"]} if rec.get("regroup") else {})})
+                                   **({"regroup": rec["regroup"]} if rec.get("regroup") else {}),
+                                   **NC.shared_scheme(rec)})
         info["newclass"] = {"moves": NC.move_ids(names), **({"partial": NC.partial(rec)} if NC.partial(rec) else {})}
     if bare_rep:
         info["bare"] = bare_rep

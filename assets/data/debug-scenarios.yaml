@@ -6417,6 +6417,30 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# The diver, the first class on the shared rod (weapon-motion.yaml `sharedRod`, ruling 2026-12-21): one pole rod, no
+# group copies; its knife, hammer and sword are placed from that rod by the rule. DIVR loops its moves (the preview
+# spear, then its Classic weapons, then bare hands).
+- id: ra_diver
+  name: "RA shared rod - diver, its attack moves looping (the lunge with the preview spear, a knife, a hammer)"
+  party:
+    - { class: diver, name: DIVR, level: 20, equipment: [long_sword, iron_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: DIVR lunges with the preview spear, DIVR2 with a knife, DIVR3 with a hammer (the heavy group: the
+# fist a fifth of the way up the haft), DIVR4 with its long sword (no move lists a sword: the fallback lunge on the
+# knife group's grips). `showWeapon`: the view and the move only; the battle maths stays on the equipped sword.
+- id: ra_diver_fight
+  name: "RA shared rod - four divers (the preview spear, a knife, a hammer, a long sword) against two goblins"
+  party:
+    - { class: diver, name: DIVR, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+    - { class: diver, name: DIVR2, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: small_knife }
+    - { class: diver, name: DIVR3, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: mythril_hammer }
+    - { class: diver, name: DIVR4, level: 20, equipment: [long_sword, iron_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:

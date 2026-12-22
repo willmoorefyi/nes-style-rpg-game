@@ -45,7 +45,8 @@ describe('pass HW: the committed @hw sheets', () => {
     // Pass RA: 14 with the legionnaire and the centurion, the first pair imported in the new-class form (move keys,
     // no profile keys); 16 with the hunter and the ranger (RA2); 17 with the barbarian (RA3); 18 with the berserker; 19 with the beastmaster; 21 with the gravity pair; 22 with the summoner; 24 with the arquebusier pair; 26 with the ronin pair; 28 with the fencer pair; 30 with the aeronaut pair (RA5); 32 with the witch hunter pair; 34 with the dancer pair.
     expect(classic).toHaveLength(12);
-    expect(HW).toHaveLength(34);
+    // 35 with the diver, the first class on the shared rod (ruling 2026-12-21: one rod, no group copies)
+    expect(HW).toHaveLength(35);
   });
   it.each(HW)('%s: frames and fists inside the page, every grip on a frame, the class profiles drawn', (id) => {
     const s = meta.sheets[id] as HwSheetEntry;

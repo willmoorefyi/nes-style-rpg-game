@@ -2582,6 +2582,168 @@ dancer_hero:
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
   sheets: [A, C, D, W]
+diver:
+  base: pole
+  fallback_group: knife
+  form: newclass
+  grips:   # hand-set (shared-rod import): the first kneel bridge turned the rod up over the chest behind the figure, where a knife or a short sword vanished (weapon lint H9); it keeps READY's angle
+    kneel_in1: {angle: 45.3}
+  groups: [pole, heavy, knife]
+  hand_colours:
+  - [198, 148, 90]
+  - [148, 107, 66]
+  - [173, 132, 74]
+  moves: [lunge, harpoon_throw]
+  palette:
+  - [123, 90, 57]
+  - [41, 24, 24]
+  - [74, 49, 33]
+  - [198, 148, 90]
+  - [6, 4, 10]
+  - [222, 222, 181]
+  - [49, 8, 49]
+  - [148, 107, 66]
+  - [173, 132, 74]
+  - [222, 173, 107]
+  - [115, 107, 99]
+  - [239, 206, 140]
+  - [247, 247, 247]
+  - [156, 173, 173]
+  - [165, 165, 156]
+  - [107, 74, 49]
+  renders:
+  - bare:
+      file: user_art/diver/hw/hw-diver-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: c8cf64019030dc59fe58b06a924c516284b31bbcd74a9610404ed7bc2a432805
+    copies: []
+    file: user_art/diver/hw/hw-diver-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 75, DEFEND: 60, DOWN: 32, HURT: 63, KNEEL: 51, READY: 69, READY_GAUGE: 67, VICTORY: 72, VICTORY_B: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 315.0, DEFEND: 329.3, DOWN: 8.6, KNEEL: 270.1, READY: 44.9, READY_GAUGE: 134.5, VICTORY: 90.0, VICTORY_B: 161.1}
+    sha256: a30b9ef728ca5b82fdfa07990a816548843682fb90a5518237594911d93f6778
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/diver/hw/hw-diver-c-bare.png
+      keys: [MV_LUNGE_K1, MV_LUNGE_K2, MV_LUNGE_K3, MV_HARPOON_THROW_K1, MV_HARPOON_THROW_K2, MV_HARPOON_THROW_K3]
+      sha256: 5f9f0784d1b4ba4290177c14cb03d7e8cd5d66a5c01c01c38601a4c914a232aa
+    copies: []
+    file: user_art/diver/hw/hw-diver-c.png
+    job: c
+    key_copies:
+      MV_HARPOON_THROW_K1: []
+      MV_HARPOON_THROW_K2: []
+      MV_HARPOON_THROW_K3: []
+      MV_LUNGE_K1: []
+      MV_LUNGE_K2: []
+      MV_LUNGE_K3: []
+    layout:
+      boxes:
+        MV_HARPOON_THROW_K1: [6, 518, 506, 1018]
+        MV_HARPOON_THROW_K2: [518, 518, 1018, 1018]
+        MV_HARPOON_THROW_K3: [1030, 518, 1530, 1018]
+        MV_LUNGE_K1: [6, 6, 506, 506]
+        MV_LUNGE_K2: [518, 6, 1018, 506]
+        MV_LUNGE_K3: [1030, 6, 1530, 506]
+      canvas: [1536, 1024]
+      grips: {MV_HARPOON_THROW_K1: front, MV_HARPOON_THROW_K2: front, MV_HARPOON_THROW_K3: none, MV_LUNGE_K1: front, MV_LUNGE_K2: front,
+        MV_LUNGE_K3: front}
+      keys: [MV_LUNGE_K1, MV_LUNGE_K2, MV_LUNGE_K3, MV_HARPOON_THROW_K1, MV_HARPOON_THROW_K2, MV_HARPOON_THROW_K3]
+      model_heights: {MV_HARPOON_THROW_K1: 69, MV_HARPOON_THROW_K2: 69, MV_HARPOON_THROW_K3: 69, MV_LUNGE_K1: 66, MV_LUNGE_K2: 60,
+        MV_LUNGE_K3: 64}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_LUNGE_K1: 359.9, MV_LUNGE_K2: 0.0, MV_LUNGE_K3: 0.0}
+    sha256: cdd64996d7ec7add2cad74903d1f3ffa377b5bdbeb6f6b94f8b0a3ba53cb99ee
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/diver/hw/hw-diver-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: cf25ef59dafb782ad8bda523256db68ba091d5d0657d2b08a781934a2c0bfb51
+    copies: []
+    file: user_art/diver/hw/hw-diver-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 70, EVADE: 65, ITEM: 69, OFFHAND: 62}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 75.9, EVADE: 25.5, ITEM: 270.1, OFFHAND: 45.5}
+    sha256: f132017b9004164dd9a8119542a891f7d4df778f95a8f58ae6b98bc590ec4afd
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/diver/hw/hw-diver-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 7d63270c38d8647ce7d334e8dd23607997fa6a1c4ccc1a2840e568208afe7ab7
+    copies: []
+    file: user_art/diver/hw/hw-diver-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 67, WALK_B: 67, WALK_C: 67, WALK_D: 68}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 332.2, WALK_B: 331.8, WALK_C: 332.1, WALK_D: 331.7}
+    sha256: 20cce82c9b3638b8b520d026f313b0ac9a210748128522cab4db228bf40c4bde
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]
 duelist:
   base: fencing
   fallback_group: fencing

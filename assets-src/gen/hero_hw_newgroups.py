@@ -1,6 +1,11 @@
 """Pass RA, E14 (docs/REMIX_ATTACK_PLAN.md 3, 5.1 "Hold group"): the hold groups of a new class's `@hw` sheet (the
 recipe form is hero_hw_newclass.py).
 
+The shared rod (the user's ruling, 2026-12-21; recipe `shared_rod: true`, `record --shared`): a class recorded from
+then on has one rod, its base group's. Every other group is placed from the base rod's grips by its row of
+`weapon-motion.yaml` `sharedRod`; only a copy the rule keeps (`copy`: a staff, a long gun) is recorded, on sheets
+A, W and D, when the pack carries it; every other copy file of a pack is ignored.
+
 A sheet's `bladeHold.groups` carry each group's full family list, so the engine finds a weapon's table by its family.
 The lists are `weapon-motion.yaml` `holdGroups` (pass RA E1), the one table: the engine's validator reads the same rows.
 """
@@ -9,6 +14,8 @@ from __future__ import annotations
 import yaml
 
 
+UPRIGHT, LEVEL = 8, 0      # what `upright` and `level` mean on the 32-angle grid (0: at the enemy, 8: straight up)
+SHARED_SHEETS = ("A", "W", "D")     # the sheets a kept copy is read on; sheet C never has one
 CLASSIC_GROUPS = ("sword", "knife", "fencing", "heavy", "pole")   # every sheet carries these (a Classic weapon's row)
 
 
@@ -18,6 +25,59 @@ def families() -> dict[str, list[str]]:
     if not rows:
         raise SystemExit("weapon-motion.yaml has no holdGroups: the hold-group table is read from it")
     return {g: list(f) for g, f in rows.items()}
+
+
+def shared_rules() -> dict[str, dict]:
+    """`weapon-motion.yaml` `sharedRod` (the user's ruling, 2026-12-21): per hold group, how a weapon of the group is
+    held at the class's one base rod when the group has no drawn copy: {mid?, upright?: [animations], level?:
+    [animations], copy?: [families]}. A group with no row sits on the base rod's grip as it is."""
+    from gen.hero_hw_rows import DATA
+    return dict((yaml.safe_load((DATA / "weapon-motion.yaml").read_text()) or {}).get("sharedRod") or {})
+
+
+def rule_frames(rule: dict) -> dict[str, int]:
+    """{frame: angle index} of a shared-rod rule: the frames of its `upright` animations stand the weapon up (index
+    8 of the 32-angle grid, 90 degrees), those of its `level` animations point it at the enemy (index 0). The
+    animations are `weaponHands.animations` (the one table of which frames an animation plays)."""
+    from gen.hero_hw_rows import DATA
+    anims = ((yaml.safe_load((DATA / "weapon-motion.yaml").read_text()) or {}).get("weaponHands") or {}).get("animations") or {}
+    out: dict[str, int] = {}
+    for key, idx in (("upright", UPRIGHT), ("level", LEVEL)):
+        for a in rule.get(key) or []:
+            if a not in anims:
+                raise SystemExit(f"weapon-motion.yaml sharedRod: `{key}` names no animation `{a}`")
+            out.update({f: idx for f in anims[a]})
+    return out
+
+
+def copy_groups(base: str) -> list[str]:
+    """The groups of a shared-rod class that take a drawn copy on sheets A, W and D when the pack carries one: those
+    whose rule has `copy` (a staff, a long gun), never the base group."""
+    return [g for g, r in shared_rules().items() if r.get("copy") and g != base]
+
+
+def kept_copies(want: list[str], base: str, sheet: str, pack) -> tuple[list[str], list[str]]:
+    """(the copies of `want` a shared-rod class records on `sheet`: the rule's, on A, W, D, whose file the pack has;
+    the ones it does not read)."""
+    keep = copy_groups(base) if sheet in SHARED_SHEETS else []
+    skip = [g for g in want if g not in keep]
+    return [g for g in want if g in keep and (pack / "out" / f"{sheet}-rod_{g}.png").exists()], skip
+
+
+def derived(scheme: dict) -> set[str]:
+    """The groups of a shared-rod class that are placed from the base rod plus the rule: every group but the base,
+    the fist and the ones with a recorded copy (`copied`)."""
+    if not scheme.get("shared"):
+        return set()
+    return {n for n, _f, _t in groups_for(scheme)} - {scheme.get("base", "sword"), "fist", *(scheme.get("copied") or [])}
+
+
+def shared_scheme(rec: dict) -> dict:
+    """The scheme fields of a shared-rod class (recipe `shared_rod: true`, the ruling of 2026-12-21): `shared` and
+    `copied`, the groups one of its sheets has a recorded copy of (the others are the base rod plus the rule)."""
+    if not rec.get("shared_rod"):
+        return {}
+    return {"shared": True, "copied": sorted({g for r in rec["renders"] for g in (r.get("rods") or {})})}
 
 
 def chain_class(cls: str) -> bool:
@@ -46,6 +106,11 @@ def groups_for(scheme: dict) -> tuple:
     names = (list(CLASSIC_GROUPS) + (["nunchaku"] if scheme.get("chain") and "nunchaku" not in own else [])
              + [g for g in own if g not in CLASSIC_GROUPS and g != "fist"] + ["fist"])
     other = fb if fb in own and fb != base else None       # the rod a group the class does not own is held as
+    if scheme.get("shared"):
+        # the ruling of 2026-12-21: no group copies; a group is read from a copy only where one was recorded
+        # (`copied`), every other group is the base rod's grip plus its `sharedRod` rule (hero_hw_types.sheet_types)
+        got = set(scheme.get("copied") or [])
+        return tuple((n, tuple(fam.get(n, [])), n if n in got and n != base else None) for n in names)
     return tuple((n, tuple(fam.get(n, [])), (n if n != base else None) if n in own else other) for n in names)
 
 
@@ -65,6 +130,42 @@ def selftest() -> list[str]:
         bad.append(f"groups_for: a group the class does not own takes the fallback group's rod ({gs})")
     if "nunchaku" in [n for n, _f, _t in groups_for({"base": "bow", "groups": ["bow"], "fallback_group": "knife"})]:
         bad.append("groups_for: only a chain class carries the nunchaku group")
+    sh = {"base": "pole", "groups": ["pole", "knife", "heavy", "longgun"], "shared": True, "copied": ["longgun"],
+          "fallback_group": "knife"}
+    gs = {n: t for n, _f, t in groups_for(sh)}
+    if gs != {"sword": None, "knife": None, "fencing": None, "heavy": None, "pole": None, "longgun": "longgun", "fist": None}:
+        bad.append(f"groups_for: a shared-rod class reads a group from a copy only where one was recorded ({gs})")
+    if derived(sh) != {"sword", "knife", "fencing", "heavy"} or derived({**sh, "shared": False}):
+        bad.append(f"derived: every group but the base, the fist and the copied ones ({derived(sh)})")
+    rules = shared_rules()
+    if "pole" not in copy_groups("sword") or "pole" in copy_groups("pole") or "knife" in copy_groups("sword"):
+        bad.append(f"copy_groups: the rule's `copy` groups, never the base ({copy_groups('sword')})")
+    fr = rule_frames(rules.get("pole") or {})
+    if fr.get("ready") != UPRIGHT or fr.get("walk_c") != UPRIGHT or "cast" in fr or rule_frames(rules.get("longgun") or {}).get("walk_a") != LEVEL:
+        bad.append(f"rule_frames: the pole stands upright on the idle and walk frames, the long gun is level ({fr})")
+    import numpy as np
+    from gen import hero_hw_types as HT
+    grips = {n: {"at": [20.0, 50.0], "angle": a, "z": "back", "frac": fr} for n, a, fr in
+             (("ready", 45.0, 0.0), ("cast", 315.0, 0.3), ("walk_a", 330.0, 0.25))}
+    cells = {n: np.zeros((80, 80, 4), np.uint8) for n in grips}
+    hold, _m = HT.sheet_types("t", list(grips), cells, grips, None, [], base="pole",
+                              scheme={"form": "newclass", "base": "pole", "groups": ["pole", "knife", "heavy"], "shared": True, "copied": []})
+    by = {g["name"]: g for g in hold["groups"]}
+    if by["heavy"].get("mid") != rules["heavy"]["mid"] or "mid" in by["knife"] or by["knife"]["frames"] != by["sword"]["frames"]:
+        bad.append("sheet_types: a shared-rod class's heavy group takes the rule's mid, its knife and sword none")
+    if by["knife"]["frames"]["ready"] != {"x": 20.0, "y": 50.0, "a": 4, "z": "back"} or by["heavy"]["frames"]["cast"]["a"] != 28:
+        bad.append(f"sheet_types: a derived group's row is the base rod's grip ({by['knife']['frames']['ready']})")
+    if "mid" in by["pole"]["frames"]["ready"] or by["pole"]["frames"]["cast"].get("mid") != 0.3 or by["pole"].get("mid") != 0.275:
+        bad.append(f"sheet_types: a base rod that ends in the fist gives no mid; the group's is the drawn keys' median ({by['pole']})")
+    hold, _m = HT.sheet_types("t", list(grips), cells, grips, None, [], base="sword",
+                              scheme={"form": "newclass", "base": "sword", "groups": ["sword", "pole"], "shared": True, "copied": []})
+    by = {g["name"]: g for g in hold["groups"]}
+    if [by["pole"]["frames"][n]["a"] for n in grips] != [UPRIGHT, 28, UPRIGHT] or by["pole"].get("mid") != rules["pole"]["mid"]:
+        bad.append(f"sheet_types: a derived pole stands upright on the idle and walk frames, at the rule's mid ({by['pole']})")
+    old_form, _m = HT.sheet_types("t", list(grips), cells, grips, None, [], base="sword",
+                                  scheme={"form": "newclass", "base": "sword", "groups": ["sword", "pole"]})
+    if {g["name"]: g for g in old_form["groups"]}["pole"]["frames"]["ready"]["a"] != 4:
+        bad.append("sheet_types: a class without `shared` is not touched by the rule")
     if not chain_class("ninja") or chain_class("thief") or chain_class("ranger") != chain_class("ninja"):
         bad.append("chain_class: the ninja holds a nunchaku, the thief none; a copy as its original")
     return bad

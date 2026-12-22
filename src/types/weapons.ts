@@ -75,6 +75,8 @@ export interface WeaponMotionData {
   classes: Record<string, { override?: Partial<Record<WeaponFamily, ProfileList>>; preview?: string }>;
   /** Pass RA (plan 3): each hold group's default families; every family is in exactly one. */
   holdGroups?: Partial<Record<HoldGroup, WeaponFamily[]>>;
+  /** The shared rod (ruling 2026-12-21): per hold group, how its weapons sit on a class's one base rod. */
+  sharedRod?: Partial<Record<HoldGroup, SharedRodRule>>;
   /** Pass RA (plan 4, 5.1): per class, the weapon families it uses in Remix (the preview's items until RX5). */
   classFamilies?: Record<string, WeaponFamily[] | 'any'>;
   /** Pass RA (plan 5.1): per class, its attack moves. A class with a row plays them instead of the profile map. */
@@ -99,6 +101,11 @@ export interface WeaponMotionData {
   /** D-HW48: the walk and run cycles' frame times (src/scenes/battle/weapon/heroCycles.ts). */
   cycles?: CyclesData;
 }
+
+/** One `sharedRod` row: `mid`, the fist's place along the weapon from its foot; `upright` / `level`, the animations
+ *  whose frames stand the weapon up / point it at the enemy; `copy`, the families whose holders keep a drawn copy
+ *  of the group on the non-attack sheets. Baked into `bladeHold.groups` by the importer; the engine reads the atlas. */
+export interface SharedRodRule { mid?: number; upright?: string[]; level?: string[]; copy?: WeaponFamily[] }
 
 /** `weapon-motion.yaml` `cycles` (D-HW48; decision N5, user 2026-12-18): 60 fps frames each key of a cycle shows. */
 export interface CyclesData {

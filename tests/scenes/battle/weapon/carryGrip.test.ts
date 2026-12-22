@@ -17,7 +17,7 @@ import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { Sprite, Texture } from 'pixi.js';
 import { carryGripFor } from '../../../../src/scenes/battle/weapon/carryGrip.js';
-import { bladeHoldFor, holdGrip, placeHold } from '../../../../src/scenes/battle/weapon/bladeHold.js';
+import { bladeHoldFor, holdGrip, holdTableFor, placeHold } from '../../../../src/scenes/battle/weapon/bladeHold.js';
 import { midFrames, midGrip } from '../../../../src/scenes/battle/weapon/midGrip.js';
 import { handGrip } from '../../../../src/scenes/battle/weapon/weaponHands.js';
 import { placeWeapon, type Grip } from '../../../../src/scenes/battle/weapon/gripPlacement.js';
@@ -82,7 +82,9 @@ describe('D-HW39: the hammer carry', () => {
         old.setWeapon(w);
         v.show(f, false, a);
         const fr = weapons.weapons[w.id].frames;           // the art's own grip point: the lower haft (gate G2 `lower`)
-        expect(v.box, `${cls} ${w.id} ${f}@${a}`).toEqual(placeHold(holdGrip(row), {}, fr, 2, foot, m.groundRule)!.box);
+        // a shared-rod class (the diver): the heavy group's `mid` is its sharedRod rule's, so the fist is that far up the haft
+        const mid = holdTableFor(sheet(cls).bladeHold, 'hammer')?.mid;
+        expect(v.box, `${cls} ${w.id} ${f}@${a}`).toEqual(placeHold(holdGrip(row), mid !== undefined ? { mid } : {}, fr, 2, foot, m.groundRule)!.box);
         expect(v.box, `${cls} ${w.id} ${f}@${a}: not the carry's placement`).not.toEqual(old.boxAt(f, a));
       }
     }
