@@ -6595,6 +6595,95 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# The cleric pair on the shared rod (one sword rod, the shield painted on the body; a drawn pole copy for the staff
+# on sheets A, W, D): CLRC and PLDN loop their moves (the preview mace, then their Classic weapons, then bare hands).
+- id: ra_cleric
+  name: "RA shared rod - cleric and paladin, their attack moves looping (the overhead blow, the sky cut, the lash)"
+  party:
+    - { class: cleric, name: CLRC, level: 20, equipment: [staff, cloth], spells: [], showWeapon: preview_mace }
+    - { class: paladin, name: PLDN, level: 30, equipment: [staff, cloth], spells: [], showWeapon: preview_mace }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: CLRC brings the preview mace down overhead, CLRC2 a hammer (the heavy group's rule), CLRC3 its staff
+# (the kept pole copy's grips off the attack), CLRC4 a long sword (no move lists it: the fallback overhead on the
+# sword group's grips). There is no flail item yet: the lash is seen in ra_cleric's loop.
+- id: ra_cleric_fight
+  name: "RA shared rod - four clerics (the preview mace, a hammer, a staff, a long sword) against two goblins"
+  party:
+    - { class: cleric, name: CLRC, level: 20, equipment: [staff, cloth], spells: [], showWeapon: preview_mace }
+    - { class: cleric, name: CLRC2, level: 20, equipment: [staff, cloth], spells: [], showWeapon: mythril_hammer }
+    - { class: cleric, name: CLRC3, level: 20, equipment: [staff, cloth], spells: [] }
+    - { class: cleric, name: CLRC4, level: 20, equipment: [staff, cloth], spells: [], showWeapon: long_sword }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The paladin alone, looping its moves.
+- id: ra_paladin
+  name: "RA shared rod - paladin, its attack moves looping (the sky cut, the lash)"
+  party:
+    - { class: paladin, name: PLDN, level: 30, equipment: [staff, cloth], spells: [], showWeapon: long_sword }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: PLDN cuts down with a long sword, PLDN2 with the preview mace, PLDN3 a hammer, PLDN4 its staff.
+- id: ra_paladin_fight
+  name: "RA shared rod - four paladins (a long sword, the preview mace, a hammer, a staff) against two goblins"
+  party:
+    - { class: paladin, name: PLDN, level: 30, equipment: [staff, cloth], spells: [], showWeapon: long_sword }
+    - { class: paladin, name: PLDN2, level: 30, equipment: [staff, cloth], spells: [], showWeapon: preview_mace }
+    - { class: paladin, name: PLDN3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: mythril_hammer }
+    - { class: paladin, name: PLDN4, level: 30, equipment: [staff, cloth], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The clockmaker pair on the shared rod (one fencing rod; the chronomancer's drawn pole copy on sheets A and W, the
+# rule on sheet D): CLOK and CHRN loop their moves (a rapier, the preview chakram, then their Classic weapons).
+- id: ra_clockmaker
+  name: "RA shared rod - clockmaker and chronomancer, their attack moves looping (the tick thrust, the pendulum, the gear throw)"
+  party:
+    - { class: clockmaker, name: CLOK, level: 20, equipment: [staff, cloth], spells: [], showWeapon: rapier }
+    - { class: chronomancer, name: CHRN, level: 30, equipment: [staff, cloth], spells: [], showWeapon: rapier }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: CLOK thrusts a rapier, CLOK2 throws the preview chakram in place (the gear throw), CLOK3 holds its
+# staff and CLOK4 a hammer (no move lists them: the fallback tick thrust on the fencing group's grips; the staff is
+# the pole group's rule). There is no flail item yet: the pendulum is seen in ra_clockmaker's loop.
+- id: ra_clockmaker_fight
+  name: "RA shared rod - four clockmakers (a rapier, the preview chakram, a staff, a hammer) against two goblins"
+  party:
+    - { class: clockmaker, name: CLOK, level: 20, equipment: [staff, cloth], spells: [], showWeapon: rapier }
+    - { class: clockmaker, name: CLOK2, level: 20, equipment: [staff, cloth], spells: [], showWeapon: preview_chakram }
+    - { class: clockmaker, name: CLOK3, level: 20, equipment: [staff, cloth], spells: [] }
+    - { class: clockmaker, name: CLOK4, level: 20, equipment: [staff, cloth], spells: [], showWeapon: mythril_hammer }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The chronomancer alone, looping its moves.
+- id: ra_chronomancer
+  name: "RA shared rod - chronomancer, its attack moves looping (the tick thrust, the pendulum, the gear throw)"
+  party:
+    - { class: chronomancer, name: CHRN, level: 30, equipment: [staff, cloth], spells: [], showWeapon: rapier }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: CHRN thrusts a rapier, CHRN2 its staff (the tick thrust lists the staff: the drawn pole copy off
+# the attack), CHRN3 throws the preview chakram, CHRN4 holds a hammer (the fallback).
+- id: ra_chronomancer_fight
+  name: "RA shared rod - four chronomancers (a rapier, a staff, the preview chakram, a hammer) against two goblins"
+  party:
+    - { class: chronomancer, name: CHRN, level: 30, equipment: [staff, cloth], spells: [], showWeapon: rapier }
+    - { class: chronomancer, name: CHRN2, level: 30, equipment: [staff, cloth], spells: [] }
+    - { class: chronomancer, name: CHRN3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: preview_chakram }
+    - { class: chronomancer, name: CHRN4, level: 30, equipment: [staff, cloth], spells: [], showWeapon: mythril_hammer }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:

@@ -48,7 +48,8 @@ describe('pass HW: the committed @hw sheets', () => {
     // 35 with the diver, the first class on the shared rod (ruling 2026-12-21: one rod, no group copies)
     // 38 with the abyssal knight and the lance pair (landsknecht, dragoon: their oversize sheets of pass CL stay as the weapons=0 sheets)
     // 42 with the shield pair (shieldmaiden, valkyrie) and the tinker pair (tinker, machinist: a kept long-gun copy)
-    expect(HW).toHaveLength(42);
+    // 46 with the cleric pair (cleric, paladin) and the clockmaker pair (clockmaker, chronomancer): kept pole copies
+    expect(HW).toHaveLength(46);
   });
   it.each(HW)('%s: frames and fists inside the page, every grip on a frame, the class profiles drawn', (id) => {
     const s = meta.sheets[id] as HwSheetEntry;

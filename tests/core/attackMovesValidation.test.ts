@@ -67,7 +67,9 @@ describe('pass RA E1: the 13 new families and the hold groups', () => {
       diver: ['spear', 'knife', 'hammer', 'harpoon'], abyssal_knight: ['spear', 'knife', 'hammer', 'harpoon'],
       landsknecht: ['spear', 'polearm', 'great_sword'], dragoon: ['spear', 'polearm', 'great_sword'],
       shieldmaiden: ['spear', 'sword', 'mace', 'axe'], valkyrie: ['spear', 'sword', 'mace', 'axe'],
-      tinker: ['tool', 'hammer', 'crossbow'], machinist: ['tool', 'hammer', 'crossbow', 'pistol'] });
+      tinker: ['tool', 'hammer', 'crossbow'], machinist: ['tool', 'hammer', 'crossbow', 'pistol'],
+      cleric: ['mace', 'hammer', 'staff', 'flail'], paladin: ['mace', 'hammer', 'staff', 'sword', 'flail'],
+      clockmaker: ['rapier', 'flail', 'chakram'], chronomancer: ['rapier', 'staff', 'flail', 'chakram'] });
     for (const id of Object.keys(MOTION.classFamilies!)) expect(CLASSES.some((c) => c.id === id), id).toBe(true);
     const withFams = (f: unknown): unknown => ({ ...RAW_MOTION, classFamilies: f });
     expect(() => validateWeaponMotion(withFams({ hunter: ['bow', 'sling'] }))).toThrow(/classFamilies\.hunter/);
@@ -79,7 +81,7 @@ describe('pass RA E1: the 13 new families and the hold groups', () => {
 describe('pass RA E2: the attack moves validator', () => {
   it('the live data: the legionnaire pair has its rows and no override; the fencer pair has its moves and no override either (RA4)', () => {
     const live = MOTION.attackMoves!;
-    expect(Object.keys(live).sort()).toEqual(['abyssal_knight', 'aeronaut', 'arquebusier', 'barbarian', 'beastmaster', 'berserker', 'blade_dancer', 'centurion', 'dancer_hero', 'diver', 'dragoon', 'duelist', 'fencer', 'gravity_adept', 'hunter', 'inquisitor', 'landsknecht', 'legionnaire', 'machinist', 'ranger', 'rifleman', 'ronin', 'samurai', 'shieldmaiden', 'sky_captain', 'summoner', 'tinker', 'valkyrie', 'void_walker', 'witch_hunter']);
+    expect(Object.keys(live).sort()).toEqual(['abyssal_knight', 'aeronaut', 'arquebusier', 'barbarian', 'beastmaster', 'berserker', 'blade_dancer', 'centurion', 'chronomancer', 'cleric', 'clockmaker', 'dancer_hero', 'diver', 'dragoon', 'duelist', 'fencer', 'gravity_adept', 'hunter', 'inquisitor', 'landsknecht', 'legionnaire', 'machinist', 'paladin', 'ranger', 'rifleman', 'ronin', 'samurai', 'shieldmaiden', 'sky_captain', 'summoner', 'tinker', 'valkyrie', 'void_walker', 'witch_hunter']);
     // the arquebusier pair: the shot fired in place (a `shot` flies from the firing key), the knife cut a dash
     expect([live.arquebusier.fallback, live.arquebusier.fallbackGroup, Object.keys(live.arquebusier.moves)]).toEqual(['cut', 'knife', ['fire', 'cut']]);
     expect(live.arquebusier.moves.fire).toMatchObject({ path: 'place', families: ['gun', 'crossbow', 'pistol'], projectile: { sprite: 'shot', fromStep: 2 } });

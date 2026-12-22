@@ -30,7 +30,7 @@ const PREVIEW = validatePreviewWeapons(parse(readFileSync('assets/data/preview-w
 
 /** The classes that were live when the table was pinned, then each class as it went live (the berserker and the beastmaster: their rows
  *  were added with their sheets; the earlier classes' rows did not change). */
-export const LIVE_CLASSES = ['legionnaire', 'centurion', 'hunter', 'ranger', 'barbarian', 'berserker', 'beastmaster', 'summoner', 'gravity_adept', 'void_walker', 'arquebusier', 'rifleman', 'ronin', 'samurai', 'fencer', 'duelist', 'aeronaut', 'sky_captain', 'witch_hunter', 'inquisitor', 'dancer_hero', 'blade_dancer', 'diver', 'abyssal_knight', 'landsknecht', 'dragoon', 'shieldmaiden', 'valkyrie', 'tinker', 'machinist'] as const;
+export const LIVE_CLASSES = ['legionnaire', 'centurion', 'hunter', 'ranger', 'barbarian', 'berserker', 'beastmaster', 'summoner', 'gravity_adept', 'void_walker', 'arquebusier', 'rifleman', 'ronin', 'samurai', 'fencer', 'duelist', 'aeronaut', 'sky_captain', 'witch_hunter', 'inquisitor', 'dancer_hero', 'blade_dancer', 'diver', 'abyssal_knight', 'landsknecht', 'dragoon', 'shieldmaiden', 'valkyrie', 'tinker', 'machinist', 'cleric', 'paladin', 'clockmaker', 'chronomancer'] as const;
 /** The classes with a `dual` move: their Fights are pinned with an off-hand axe too. */
 export const DUAL_CLASSES: readonly string[] = ['barbarian', 'berserker'];
 /** One weapon a family (the first of items.yaml, else the preview item), then bare hands. */

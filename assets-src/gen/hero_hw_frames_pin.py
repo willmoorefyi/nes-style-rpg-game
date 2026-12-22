@@ -91,6 +91,10 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "valkyrie": "9b746970922b63864367f44eeb2286a5272850eb70f54ec10924f4c02870f7bf",
                             "tinker": "3bb18a17aad4ab1a0edb730a2e8d8c82568092a1858f72199f5e1d1b8c2513dc",
                             "machinist": "6e9dba0727c5bca132c7cac2b47d34210b4fcb84d813b27258d077c3ef7b9edf",
+                            "cleric": "d65497bb0229e0e3fb85a53c0257520f5ab96301c007a8543ef9e04bdab527f2",
+                            "paladin": "fa5c12d05e2afac174eb942bd002e5a0a14f24006ddaf042856dd2323f49a3bc",
+                            "clockmaker": "e9b94dc046fa7cd6b8b53b3b15688ab2c5747f0e9db9027984f87c11d6cbb5ba",
+                            "chronomancer": "8835d150a48fca427a9a477750184cea1ba8b4d814941d4c2dd43ca8385238d2",
                             "gravity_adept": "6ecff8ecd7de74d7927674769091d239842f69a37161c8cae0968ed162dbd356",
                             "void_walker": "3eea60078010fc5066d50d1424b2da309a73f9ef2206b8cb27fe51172a302c94"}
 
