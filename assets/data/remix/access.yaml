@@ -201,10 +201,10 @@ rules:
       rearClasses: [white_mage, white_wizard, black_mage, black_wizard, hunter, ranger, arquebusier, rifleman, bard, virtuoso,
         shaman, druid, warlock, necromancer, scholar_hero, sage_hero, apothecary, plague_doctor, clockmaker, chronomancer,
         gravity_adept, void_walker, dancer_hero, blade_dancer, tinker, machinist, aeronaut, sky_captain]
-    # Step B4 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 5): a single-target key strike takes `points` off the target's gauge
-    # (a boss: `boss`), once between two of its turns; `pierce`: the share of armour that makes a strike an armoured
-    # foe's key.
-    stagger: {points: 40, boss: 20, pierce: 0.6}
+    # Stagger (docs/REMIX_BATTLE_SYSTEM_PLAN.md 5; abilities step A1b): a single-target key strike puts the target's
+    # next action off by `seconds` of battle time (a boss: `bossSeconds`), once between two of its turns; `pierce`: the
+    # share of armour that makes a strike an armoured foe's key.
+    stagger: {seconds: 3.6, bossSeconds: 0.4, pierce: 0.6}
     # Step B5 (docs/REMIX_HEROES_SIDE_PLAN.md 2): the heroes' side. A hero's armour is absorb x armourScale and its ward
     # magic defence x wardScale (percentages: 100 halves); an enemy lands at least landFloor of the time; the stage
     # tables scale an enemy's attack and its spells' power on the ATB path.
@@ -219,6 +219,8 @@ rules:
       bossSpell: {1: 1.0, 2: 1.0, 3: 1.4, 4: 2.0, 5: 1.5, 6: 2.4, 7: 3.0, 8: 2.5}
       healPower: {cure2: 23, cure3: 40, hel2: 16, hel3: 22}
     bonusVsType: {bow: swift}      # a bow's aim is +40 hit against a swift foe (the land roll only)
+    # abilities step A1: Defend. taken: damage from strikes and spells until the gauge next fills; gauge: that fill's start
+    defend: {taken: 0.5, gauge: 0.25}
     # enemy HP by stage: fitted so a plain enemy takes 2 to 3 hero actions and a random fight 10 to 20 s
     enemyHp: {1: 1.3, 2: 2.2, 3: 2.1, 4: 1.8, 5: 1.55, 6: 2.15, 7: 2.25, 8: 3.1}
     bossHp: {1: 1.5, 2: 1.5, 3: 1.5, 4: 1.5, 5: 2.5, 6: 1.5, 7: 1.5, 8: 1.5}

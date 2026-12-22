@@ -1,6 +1,6 @@
 /** `slam` is an enemy-only multi-target physical attack (CHAOS_FORMS_PLAN 2.2 item 9). */
 /** `row`: Remix only (step B4), the hero changes rows. */
-export type CommandType = 'fight' | 'magic' | 'item' | 'run' | 'slam' | 'row';
+export type CommandType = 'fight' | 'magic' | 'item' | 'run' | 'slam' | 'row' | 'defend';
 
 export interface BattleCommand {
   type: CommandType;

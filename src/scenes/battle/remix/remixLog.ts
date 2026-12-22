@@ -24,6 +24,7 @@ const MARKS: Record<string, string> = { [PASSES_THROUGH]: ' thru', [WEAK]: ' WEA
 export function logLine(info: NextActionInfo, messages: Array<{ text: string }>, widthPx: number): string {
   const row = info.actionType === 'row' ? messages.map((m) => / moves to the (rear|front)\.$/.exec(m.text)?.[1]).find(Boolean) : undefined;
   if (row) return `${info.actorName} ROW ${row}`;   // step B4
+  if (info.actionType === 'defend') return `${info.actorName} DEF`;
   const label = info.actionType === 'fight' ? '' : actionLabel(info);
   // step B3b: what the target's type or element did to the action
   const mark = Object.entries(MARKS).filter(([text]) => messages.some((m) => m.text === text)).map(([, m]) => m).join('');

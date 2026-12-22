@@ -22,6 +22,7 @@ import type { AtbRules, RemixBattleRules } from '../../types/remix.js';
 import { STAGGERED, WEAK, executeRemixAttack, executeRemixEnemyAttack, fillAfterFight, remixHits, resolveRemixEnemyAttack } from './remixFight.js';
 import { executeSlam } from '../slamAttack.js';
 import type { BattleRows } from './remixRows.js';
+import type { BattleMarks } from './remixMarks.js';
 
 export interface ActionDeps {
   party: readonly Character[];
@@ -36,6 +37,8 @@ export interface ActionDeps {
   battle: RemixBattleRules | undefined;
   /** Step B4: the rows, and a stagger on an enemy (true when its gauge was moved). */
   rows: BattleRows;
+  /** Abilities step A1: the heroes' marks (Defend). */
+  marks: BattleMarks;
   stagger: (enemyId: string) => boolean;
   hit: PhysicalHitDeps;
   executor: SpellExecutor;
@@ -58,6 +61,7 @@ const one = (kind: StageKind): Played => ({ kind, hits: 1 });
 export function resolveCommand(d: ActionDeps, cmd: BattleCommand, isEnemy: boolean): Played {
   if (cmd.type === 'run') return run(d, cmd);
   if (cmd.type === 'row') return row(d, cmd);
+  if (cmd.type === 'defend') return defend(d, cmd);
   if (cmd.confused) {
     castConfusedFire({ enemies: d.enemies, spell: d.spells.find((s) => s.id === 'fire'), rng: d.rng, say: d.say, damage: d.damage }, cmd);
     return one('single');
@@ -75,12 +79,12 @@ export function resolveCommand(d: ActionDeps, cmd: BattleCommand, isEnemy: boole
     const key = executeRemixAttack(d.hit, cmd.actorId, target.id, d.rows.heroStrike(cmd.actorId, target, ranged), d.battle?.stagger?.pierce);
     if (key && target.currentHp > 0 && d.stagger(target.id)) d.say(STAGGERED);
   } else if (enemy && cmd.type === 'fight' && cmd.targetId && (d.rows.on || d.battle?.heroes)) {
-    executeRemixEnemyAttack(d.hit, enemy.id, cmd.targetId, d.rows.enemyStrike(enemy, cmd.targetId), d.battle?.heroes);
+    executeRemixEnemyAttack(d.hit, enemy.id, cmd.targetId, d.rows.enemyStrike(enemy, cmd.targetId) * d.marks.taken(cmd.targetId), d.battle?.heroes);
   } else if (enemy && cmd.type === 'slam' && cmd.targetId && heroRules && enemy.data.attackScale !== undefined) {
     // step B6: the slam's two strikes take the Remix roll and the rows' factor, as any enemy strike does (B5)
     executeSlam(d.hit, enemy.id, cmd.targetId, (e, hero, rng, heroId) => {
       const r = resolveRemixEnemyAttack(e, hero, heroRules, rng);
-      return r.hit ? { ...r, damage: Math.max(1, Math.floor(r.damage * d.rows.enemyStrike(e, heroId))) } : r;
+      return r.hit ? { ...r, damage: Math.max(1, Math.floor(r.damage * d.rows.enemyStrike(e, heroId) * d.marks.taken(heroId))) } : r;
     });
   } else executeFight(d.hit, cmd, isEnemy);
   if (cmd.type === 'slam') return one('special');
@@ -94,6 +98,15 @@ function row(d: ActionDeps, cmd: BattleCommand): Played {
   const hero = d.partyById.get(cmd.actorId);
   if (hero) d.say(`${hero.name} moves to the ${d.rows.move(cmd.actorId)}.`);
   return one('lost');
+}
+
+/** Abilities step A1: Defend. Damage taken is cut until the hero's gauge next fills, and that fill starts part-way. */
+function defend(d: ActionDeps, cmd: BattleCommand): Played {
+  const hero = d.partyById.get(cmd.actorId);
+  if (!hero || !d.marks.canDefend) { d.say('Cannot defend.'); return one('lost'); }
+  d.marks.defend(cmd.actorId);
+  d.say(`${hero.name} defends.`);
+  return { ...one('lost'), next: { start: d.marks.defendStart } };
 }
 
 function run(d: ActionDeps, cmd: BattleCommand): Played {

@@ -27,6 +27,8 @@ export interface SpellExecutorDeps {
   /** Step B5: a Remix battle's own damage for an enemy's spell on a hero, and its own amount for a hero's heal. */
   heroSpellDamage?: (cmd: BattleCommand, spell: SpellData, hero: Character, resisted: boolean) => number | undefined;
   healAmount?: (cmd: BattleCommand, spell: SpellData) => number | undefined;
+  /** A Remix battle's factor on a spell's damage to this hero (Defend), whichever formula gave the amount. */
+  heroTaken?: (hero: Character) => number;
 }
 
 // Fallback buff amounts when a spell has no `power`: FOG +8 absorb, INVS +40 evade, TMPR +14 attack,
@@ -205,10 +207,12 @@ export class SpellExecutor {
         const charId = this.getCharId(char);
         const resisted = !!spell.element && char.hasTempResist(spell.element);
         const scale = (isEnemy && this.deps.enemies.find((e) => e.id === cmd.actorId)?.data.damageScale) || 1;   // RE1
-        const damage = (isEnemy ? this.deps.heroSpellDamage?.(cmd, spell, char, resisted) : undefined) ?? Math.floor(scale * magicDamage(info, {
+        const taken = isEnemy ? this.deps.heroTaken?.(char) ?? 1 : 1;
+        const rolled = (isEnemy ? this.deps.heroSpellDamage?.(cmd, spell, char, resisted) : undefined) ?? Math.floor(scale * magicDamage(info, {
           magicDefense: partyMagicDefense(char),
           resist: resisted ? spell.element : undefined,
         }, this.deps.rng).damage);
+        const damage = taken === 1 ? rolled : Math.max(1, Math.floor(rolled * taken));
         char.currentHp = char.currentHp - damage;
         this.deps.addMessage(`${char.name} takes ${damage} damage!`);
         if (charId) this.deps.addDamageEvent({ targetId: charId, damage, isHeal: false, isCrit: false, spellElement: spell.element });

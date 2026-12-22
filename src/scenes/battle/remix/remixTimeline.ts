@@ -25,7 +25,13 @@ const HERO = 0xffffff, ENEMY = 0xffa040, ACTING = 0xffff88, LABEL = 0x9aa0b8;
 export function timelineOrder(machine: RemixBattleMachine, count = TIMELINE_COUNT): string[] {
   const { clock } = machine;
   const ids = [...machine.allParty.map((_c, i) => `party_${i}`), ...machine.allEnemies.map((e) => e.id)];
-  const units = ids.map((id) => ({ id, gauge: clock.gauge(id), fillSeconds: clock.isHeld(id) ? Infinity : clock.fillSeconds(id) }));
+  const units = ids.map((id) => {
+    const fillSeconds = clock.isHeld(id) ? Infinity : clock.fillSeconds(id);
+    // a staggered enemy held out of the queue (abilities step A1b): it is as far from acting as its hold has left
+    const held = machine.staggerHeldUntil(id);
+    const gauge = held === null || !Number.isFinite(fillSeconds) ? clock.gauge(id) : 100 * (1 - Math.max(0, held - clock.time) / fillSeconds);
+    return { id, gauge, fillSeconds };
+  });
   const stage = machine.stage;
   const waiting = [...(stage ? [stage.action.actorId] : []), ...machine.waitingActions.map((q) => q.id), ...machine.ready];
   return predictOrder(units, waiting, machine.rules.meanStage, count, stage?.left);

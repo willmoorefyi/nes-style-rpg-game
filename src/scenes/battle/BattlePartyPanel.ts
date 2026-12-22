@@ -50,6 +50,8 @@ export class BattlePartyPanel {
 
   /** status-visuals.yaml (set by createStatusFx): the tags and their order, the same priority as the icons. */
   statusVisuals: () => StatusVisuals = () => ({});
+  /** A battle's own mark for member i (the Remix battle's Defend), shown after the status tags when there is room. */
+  mark: (i: number) => string | null = () => null;
 
   constructor(
     private readonly party: readonly Character[],
@@ -96,7 +98,8 @@ export class BattlePartyPanel {
       const v = this.statusVisuals();
       const statuses = this.presented()?.[i]?.statuses ?? c.statusTracker.getAll().map(s => s.effect);
       const tags = hp <= 0 ? ['KO'] : byPriority(statuses, v).map(s => v[s]?.tag ?? STATUS_TAGS[s] ?? s.toUpperCase());
-      row.status.text = tags.slice(0, 2).join(' ');
+      const mark = hp > 0 ? this.mark(i) : null;
+      row.status.text = [...tags, ...(mark ? [mark] : [])].slice(0, 2).join(' ');
     });
     this.applyHighlight();
   }

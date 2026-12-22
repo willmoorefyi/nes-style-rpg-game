@@ -154,3 +154,13 @@ Results and the decisions log: `docs/REMIX_BATTLE_SYSTEM_PLAN.md` (section 14).
 - After a change to Chaos, the boss tables or the clock: `ATB_REPORT=1 npx vitest run tests/balance/remixChaos.test.ts`, then re-baseline `MEASURED`. Unit tests: `tests/battle/remix/remixForms.test.ts`, "a form chain" in `tests/scenes/battle/remix/RemixBattleScene.test.ts`. Harness: `tests/helpers/remixChaos.ts`.
 - Scenarios: `remix_chaos`, `remix_chaos_core`.
 
+## The abilities pass, step A1: Defend, the side keys, the stagger as a delay (2026-12-22)
+
+Plan, results and the decisions log: `docs/REMIX_ABILITIES_PLAN.md` (section 13).
+
+- The command menu's rows are Fight, Magic, Item, Run; Row and Defend are the left and right keys (`remixMenus.ts`, state `side`). A new always-available command goes on a side key or replaces nothing: the window holds five rows.
+- A hero's battle marks live in `BattleMarks` (`src/battle/remix/remixMarks.ts`, `machine.marks`). A mark that changes damage taken is asked through `marks.taken(heroId)`, which the Remix enemy strike, the slam and `SpellExecutor`'s `heroTaken` hook all multiply in; add a new mark there, never at a call site. `marks.tag(heroId)` is what the party panel shows.
+- `NextFill.start` starts a gauge part-way (Defend 0.25).
+- Stagger: `Staggers` (`remixStagger.ts`). Numbers: `rules.battle.stagger.seconds` / `bossSeconds`. After a change: `ATB_REPORT=1 npx vitest run tests/balance/remixRows.test.ts`, then re-baseline `MEASURED`.
+- Tests: `tests/battle/remix/remixDefend.test.ts`, the stagger tests in `remixRows.test.ts`, `tests/balance/remixAbilities.test.ts`. Scenario: `remix_defend_battle`.
+

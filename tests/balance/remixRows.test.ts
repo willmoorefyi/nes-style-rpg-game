@@ -37,16 +37,17 @@ function staggerCost(id: string, count: number, stage: Stage): number {
   try { return 1 - on / enemyRate(id, count, stage); } finally { battle.stagger = rule; }
 }
 
-/** Measured at step B4, 12 seeds. */
-const MEASURED: Record<string, number> = { gargoyle: 0.045, scorpion: 0.014, moon_sentinel: 0.072 };
+/** Measured at abilities step A1b (the stagger as a delay: 3.6 s, a boss 0.4 s), 12 seeds. At B4 (gauge points) these
+ *  were 4.5, 1.4 and 7.2 %. */
+const MEASURED: Record<string, number> = { gargoyle: 0.133, scorpion: 0.041, moon_sentinel: 0.054 };
 
 describe('stagger (guardrails)', () => {
-  // the plan's bound on the actions lost: 20 %, a boss 10.7 %. Measured far under it: the stage is busy 94 to 98 % of
-  // the time, so most of a turn is the wait for the stage and not the fill (system plan 13, decision B4-5)
+  // the abilities plan's bands (3.3): 10 to 18 % of a random enemy's actions, 5 to 9 % of a boss's. The scorpions sit
+  // under theirs: only the musket is their key and it reloads between shots (pinned, abilities plan section 13)
   const CASES: Array<[string, string, number, Stage, number, number]> = [
-    ['three gargoyles (swift; the bow and the musket)', 'gargoyle', 3, 3, MEASURED.gargoyle, 0.2],
-    ['three scorpions (armoured; the musket)', 'scorpion', 3, 3, MEASURED.scorpion, 0.2],
-    ['the Moon Sentinel (a swift boss)', 'moon_sentinel', 1, 3, MEASURED.moon_sentinel, 0.107],
+    ['three gargoyles (swift; the bow and the musket)', 'gargoyle', 3, 3, MEASURED.gargoyle, 0.18],
+    ['three scorpions (armoured; the musket)', 'scorpion', 3, 3, MEASURED.scorpion, 0.18],
+    ['the Moon Sentinel (a swift boss)', 'moon_sentinel', 1, 3, MEASURED.moon_sentinel, 0.09],
   ];
   for (const [name, id, count, stage, measured, bound] of CASES) {
     it(`${name}: stagger takes ${Math.round(measured * 1000) / 10} % of their actions (bound ${Math.round(bound * 1000) / 10} %)`, () => {

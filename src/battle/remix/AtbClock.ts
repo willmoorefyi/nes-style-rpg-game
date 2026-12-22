@@ -17,7 +17,7 @@ export interface ClockUnit {
 export type Speed = 'haste' | 'slow';
 /** A fill that is not the unit's usual one (step B2): a factor on its fill (a weapon's recovery), or another pace
  *  altogether (a gun's reload). It holds until the gauge is next emptied. */
-export interface NextFill { factor?: number; pace?: number }
+export interface NextFill { factor?: number; pace?: number; /** The gauge starts at this share of a fill (Defend, 0.25). */ start?: number }
 export const FULL = 100;
 const EPSILON = 1e-6;
 
@@ -69,7 +69,7 @@ export class AtbClock {
   isFull(id: string): boolean { return this.gauge(id) >= FULL; }
   /** Empty the gauge (an action ended, or the combatant fell); `next`: the fill that follows is not the usual one. */
   reset(id: string, next?: NextFill): void {
-    this.gauges.set(id, 0);
+    this.gauges.set(id, FULL * Math.min(1, Math.max(0, next?.start ?? 0)));
     if (next) this.nexts.set(id, next); else this.nexts.delete(id);
   }
   /** Take `points` (of 100) off the gauge (a stagger). The gauge may go under empty: the points are owed, so a stagger

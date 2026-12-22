@@ -70,6 +70,7 @@ export class RemixBattleScene implements Scene {
   private phaseLine: string | null = null;
   private notice: string | null = null;
   private endPrompt: BitmapText | null = null;
+  private marksShown = '';
 
   constructor(private readonly deps: BattleSceneDeps, private readonly config: Config) {
     this.spells = config.spells ?? [];
@@ -103,6 +104,7 @@ export class RemixBattleScene implements Scene {
     this.display.createPartySprites();
     this.display.updatePartyDisplay();
     rowView.sync();
+    this.display.partyPanel.mark = (i) => battle.marks.tag(battle.getPartyId(i));
     this.runAway = new RunAwayView(this.display, battle, this.layers.fx.spell);
     const emit = (event: 'cursorMove' | 'cursorSelect' | 'cursorCancel' | 'battleHit' | 'battleMiss' | 'spellCast'): void => { deps.events.emit(event, {}); };
     const targeting = new BattleFieldTargeting(this.layers.hud, battle, this.display, deps.input, emit);
@@ -199,6 +201,8 @@ export class RemixBattleScene implements Scene {
       }
     }
     this.stage.update(dt);
+    const marks = battle.allParty.map((_, i) => battle.marks.tag(battle.getPartyId(i))).join();
+    if (marks !== this.marksShown) { this.marksShown = marks; this.display.partyPanel.refresh(); }   // a mark that ended with a filled gauge
     if (battle.isOver && !this.stage.playing && !this.interludes.playing) this.finish();
   }
 

@@ -122,9 +122,10 @@ export type Row = 'front' | 'rear';
 /** `rear`: the factor on a melee strike from the rear or on an enemy of the rear; `rearTaken`: on an enemy's melee
  *  strike on a hero of the rear (the user's ruling, 2026-12-22: 0.7; absent: `rear`). */
 export interface RemixRowRules { frontWeight: number; rearWeight: number; rear: number; rearTaken?: number; floor: number; flank: number; rearClasses: string[] }
-/** Step B4 (stagger, docs/REMIX_BATTLE_SYSTEM_PLAN.md 5): gauge points a key strike takes (a boss's are fewer), and
- *  the share of armour a strike must pass to be the key of an armoured foe. */
-export interface RemixStaggerRules { points: number; boss: number; pierce: number }
+/** Stagger (docs/REMIX_BATTLE_SYSTEM_PLAN.md 5; abilities step A1b, docs/REMIX_ABILITIES_PLAN.md 3.3): the battle seconds
+ *  a key strike puts off its target's next action (a boss's are fewer), and the share of armour a strike must pass to be
+ *  the key of an armoured foe. */
+export interface RemixStaggerRules { seconds: number; bossSeconds: number; pierce: number }
 /** Step B5 (docs/REMIX_HEROES_SIDE_PLAN.md 2): the heroes' side. A hero's armour is its absorb times `armourScale`, its
  *  ward its magic defence times `wardScale` (both percentages, as an enemy's); an enemy never lands under `landFloor`;
  *  the stage tables scale an enemy's attack and spell power (a boss: `bossAttack` where given). */
@@ -162,6 +163,8 @@ export interface RemixBattleRules {
   stagger?: RemixStaggerRules;
   /** Step B5: the heroes' side (absent: the classic rules when an enemy strikes a hero). */
   heroes?: RemixHeroRules;
+  /** Abilities step A1: Defend. `taken`: the factor on damage until the hero's gauge next fills; `gauge`: the share its next fill starts at. */
+  defend?: { taken: number; gauge: number };
   /** Enemy HP factor by stage: random enemies, and bosses. */
   enemyHp: Record<number, number>;
   bossHp: Record<number, number>;

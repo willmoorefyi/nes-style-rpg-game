@@ -166,22 +166,53 @@ describe('the stage', () => {
   it('Run in a first strike: the party runs off, then the battle ends as an escape', () => {
     const t = setup(['goblin', 'goblin'], { canRun: true });
     t.step(null, 12);
-    for (const key of ['down', 'down', 'down', 'down', 'confirm']) t.step(key);
+    for (const key of ['down', 'down', 'down', 'confirm']) t.step(key);   // Fight, Magic, Item, Run
     const phases = new Set<string>();
     for (let i = 0; i < 600 && !t.ended(); i++) { t.step(t.scene.uiPhase === 'end' ? 'confirm' : null); phases.add(t.scene.uiPhase); }
     expect(phases.has('escaping')).toBe(true);
     expect(t.ended()).toMatchObject({ victory: false, escaped: true });
   });
 
-  it('step B4, Row: the fourth command moves the hero to the rear, the log says so and the turn is spent', () => {
+  it('step B4, Row (the left key since abilities step A1): the hero moves to the rear, the log says so and the turn is spent', () => {
     const t = setup(['garland']);
     t.step(null, 12);
     expect(t.scene.battle.rows.hero('party_0')).toBe('front');
-    for (const key of ['down', 'down', 'down', 'confirm']) t.step(key);
+    t.step('left');
+    expect([t.scene.menu.state, t.scene.menu.sideCommand, t.scene.menu.commandMenu.visible]).toEqual(['side', 'row', false]);
+    t.step('confirm');
     for (let i = 0; i < 400 && t.scene.battle.rows.hero('party_0') === 'front'; i++) t.step(t.scene.menu.state === 'command' ? 'select' : null);
     expect(t.scene.battle.rows.hero('party_0')).toBe('rear');
     for (let i = 0; i < 200 && !t.scene.logLines.some((l) => l.endsWith(' ROW rear')); i++) t.step(t.scene.menu.state === 'command' ? 'select' : null);
     expect(t.scene.logLines.some((l) => l.endsWith(' ROW rear'))).toBe(true);
+  });
+
+  it('abilities step A1, Defend (the right key): the hero defends, the panel says DEF until its next turn, the log says so', () => {
+    const t = setup(['garland']);
+    t.step(null, 12);
+    t.step('right');
+    expect([t.scene.menu.state, t.scene.menu.sideCommand]).toEqual(['side', 'defend']);
+    t.step('cancel');
+    expect([t.scene.menu.state, t.scene.menu.sideCommand, t.scene.menu.commandMenu.visible]).toEqual(['command', null, true]);
+    t.step('right'); t.step('left');                       // the other direction returns too
+    expect(t.scene.menu.state).toBe('command');
+    t.step('right'); t.step('confirm');
+    const idle = (): string | null => (t.scene.menu.state === 'command' ? 'select' : null);
+    for (let i = 0; i < 400 && !t.scene.battle.marks.isDefending('party_0'); i++) t.step(idle());
+    expect(t.scene.battle.marks.isDefending('party_0')).toBe(true);
+    t.step();
+    expect(t.scene.partyPanel.rows[0].status.text).toBe('DEF');
+    expect(t.scene.logLines.some((l) => l.endsWith(' DEF'))).toBe(true);
+  });
+
+  it('the side keys\' hint sits inside the command window, under the list', () => {
+    const t = setup(['garland']);
+    t.step(null, 12);
+    const hint = t.scene.menu.hintText, menu = t.scene.menu.commandMenu;
+    expect(hint.text).toBe('<Row  Defend>');
+    expect(hint.text.length * glyphWidth(PANEL_FONT)).toBeLessThanOrEqual(340 - 2 * 24);   // the command window's content width
+    expect(hint.visible).toBe(true);
+    expect(hint.y).toBeGreaterThanOrEqual(menu.y + 4 * 36);
+    expect(hint.y + PANEL_FONT).toBeLessThanOrEqual(300 - 24);   // the strip's height less the window's padding
   });
 
   it('a boss\'s phase line shows as a banner with battle time stopped, after the action that brought it on', () => {

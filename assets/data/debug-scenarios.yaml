@@ -7049,7 +7049,7 @@
   gold: 100
   enemies: [scorpion, shadow, gargoyle]
 - id: remix_rows_battle
-  name: B4 - Remix, rows and reach (two ogres in front, an ogre mage in the rear; three heroes in the rear; Row is the fourth command)
+  name: B4 - Remix, rows and reach (two ogres in front, an ogre mage in the rear; three heroes in the rear; Row is the left key)
   mode: battle
   gameMode: remix
   party:
@@ -7061,6 +7061,21 @@
   items: { potion: 5 }
   gold: 100
   enemies: [ogre, ogre_mage, ogre]
+# Abilities step A1 (docs/REMIX_ABILITIES_PLAN.md 3): Defend is the right key and Row the left on the command menu; the
+# hunter's bow staggers a gargoyle (swift): its slot on the timeline moves back.
+- id: remix_defend_battle
+  name: A1 - Remix, Defend (right), Row (left) and the stagger as a delay (three gargoyles; the hunter's bow is their key)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: warrior, name: WAR, level: 10, equipment: [rapier, chain_mail], spells: [] }
+    - { class: arquebusier, name: ARQ, level: 10, equipment: [arquebus, leather_armor], spells: [] }
+    - { class: hunter, name: HNT, level: 10, equipment: [short_bow, leather_armor], spells: [] }
+    - { class: thief, name: THF, level: 10, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: black_mage, name: BLM, level: 10, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [gargoyle, gargoyle, gargoyle]
 - id: remix_heroes_battle
   name: B5 - Remix, the heroes' side (an ogre mage's ICE2 and two ogres on plate, leather and robes; a healer with CURE2 and HEAL; potions heal 30 %)
   mode: battle

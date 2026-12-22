@@ -171,43 +171,63 @@ describe('the machine', () => {
     back.startBattle();
     expect(back.currentMessages[0].text).toMatch(/Back attack!$/);
   });
-  it('a key strike staggers: the bow on a swift foe takes 40 points off its gauge, once between two of its turns', () => {
-    const { m, party } = battle(['gargoyle'], { seed: 3, tough: true });
+  /** One sparring fight where the hunter (party_2, a bow) alone strikes `id`; each stagger with the field around it. */
+  const staggersOf = (id: string, seed: number, also: string[] = []) => {
+    const { m, party } = battle([id], { seed, tough: true });
     const [foe] = m.allEnemies;
-    expect(keyStrike(party[2], foe)).toBe(true);
-    expect(keyStrike(party[0], foe)).toBe(false);
-    let staggers = 0, enemyTurns = 0, between = 0, worst = 0;
+    const seen: Array<{ queued: boolean; drop: number; owed: number; heldFor: number; at: number }> = [];
+    const turns: number[] = [];
+    let between = 0, worst = 0, plain = 0;
     for (let i = 0; i < 20000 && m.clock.time < 90 && !m.isOver; i++) {
-      for (const id of [...m.ready]) { if (id === 'party_2') m.submit({ type: 'fight', actorId: id, targetId: foe.id }); else m.defer(id); }
+      for (const h of [...m.ready]) { if (h === 'party_2' || also.includes(h)) m.submit({ type: 'fight', actorId: h, targetId: foe.id }); else m.defer(h); }
       for (const c of party) c.currentHp = c.maxHp;   // the fight goes on
-      const before = m.clock.gauge(foe.id), acting = m.stage?.action.actorId === foe.id;   // its own turn's end empties the gauge
+      const gauge = m.clock.gauge(foe.id), fill = m.clock.fillSeconds(foe.id), queued = m.waitingActions.some((q) => q.id === foe.id);
+      const acting = m.stage?.action.actorId === foe.id;   // its own turn's end empties the gauge
       const a = m.update(Math.max(m.untilNext(), 0.01));
       if (!a) continue;
-      if (a.isEnemy) { enemyTurns++; between = 0; continue; }
-      if (texts(a).includes(STAGGERED)) {
-        staggers++; between++;
-        worst = Math.max(worst, between);
-        if (!acting) { const d = before - m.clock.gauge(foe.id); expect(d).toBeGreaterThan(38); expect(d).toBeLessThanOrEqual(40 + 1e-6); };
+      if (a.isEnemy) { turns.push(m.clock.time); between = 0; continue; }
+      if (also.includes(a.actorId) && texts(a).includes(STAGGERED)) plain++;
+      if (!texts(a).includes(STAGGERED)) continue;
+      between++; worst = Math.max(worst, between);
+      if (!acting) seen.push({ queued, drop: gauge - m.clock.gauge(foe.id), owed: 100 / fill, heldFor: (m.staggerHeldUntil(foe.id) ?? NaN) - m.clock.time, at: m.clock.time });
+    }
+    return { m, foe, party, seen, turns, worst, plain };
+  };
+  const rule = () => RemixWorld.rules!.battle!.stagger!;
+
+  it('a key strike staggers, once between two of the target\'s turns: a filling enemy loses what it fills in the rule\'s seconds', () => {
+    const { party, foe, seen, turns, worst } = staggersOf('gargoyle', 3);
+    expect(keyStrike(party[2], foe)).toBe(true);
+    expect(keyStrike(party[0], foe)).toBe(false);
+    const filling = seen.filter((x) => !x.queued);
+    expect(filling.length).toBeGreaterThan(0);
+    expect(turns.length).toBeGreaterThan(0);
+    expect(worst).toBe(1);
+    // the gauge also fills during the step that played the strike, so the drop is a little under the points owed
+    for (const x of filling) { expect(x.drop).toBeLessThanOrEqual(x.owed * rule().seconds + 1e-6); expect(x.drop).toBeGreaterThan(x.owed * (rule().seconds - 0.1)); }
+  });
+  it('an enemy waiting for the stage leaves the queue for the rule\'s seconds, then joins its end; its next turn is not before', () => {
+    let found = false;
+    for (const seed of [3, 4, 5, 6, 7, 8]) {
+      const { seen, turns } = staggersOf('gargoyle', seed, ['party_0', 'party_1', 'party_3']);   // a busy stage: the foe waits
+      for (const x of seen.filter((q) => q.queued)) {
+        found = true;
+        expect(x.drop).toBeCloseTo(0, 6);
+        expect(x.heldFor).toBeCloseTo(rule().seconds, 6);
+        const next = turns.find((t) => t > x.at);
+        if (next !== undefined) expect(next).toBeGreaterThanOrEqual(x.at + rule().seconds - 1e-6);
       }
     }
-    expect(staggers).toBeGreaterThan(0);
-    expect(enemyTurns).toBeGreaterThan(0);
-    expect(worst).toBe(1);
+    expect(found).toBe(true);
   });
-  it('a boss loses 20 points, and a strike that is not a key takes none', () => {
-    const { m, party } = battle(['moon_sentinel'], { seed: 5, tough: true });
-    const [boss] = m.allEnemies;
-    const drops: number[] = [];
-    for (let i = 0; i < 20000 && m.clock.time < 90 && !m.isOver && drops.length < 3; i++) {
-      for (const id of [...m.ready]) { if (id === 'party_2' || id === 'party_0') m.submit({ type: 'fight', actorId: id, targetId: boss.id }); else m.defer(id); }
-      for (const c of party) c.currentHp = c.maxHp;   // the fight goes on
-      const before = m.clock.gauge(boss.id), acting = m.stage?.action.actorId === boss.id;
-      const a = m.update(Math.max(m.untilNext(), 0.01));
-      if (a && !a.isEnemy && a.actorId === 'party_0') expect(texts(a)).not.toContain(STAGGERED);
-      if (a && texts(a).includes(STAGGERED) && !acting) drops.push(before - m.clock.gauge(boss.id));
+  it('a boss is put off by its own, shorter time, and a strike that is not a key staggers nothing', () => {
+    const { seen, plain } = staggersOf('moon_sentinel', 5, ['party_0']);
+    expect(seen.length).toBeGreaterThan(0);
+    expect(plain).toBe(0);
+    for (const x of seen) {
+      if (x.queued) expect(x.heldFor).toBeCloseTo(rule().bossSeconds, 6);
+      else expect(x.drop).toBeLessThanOrEqual(x.owed * rule().bossSeconds + 1e-6);
     }
-    expect(drops.length).toBeGreaterThan(0);
-    for (const d of drops) { expect(d).toBeGreaterThan(19); expect(d).toBeLessThanOrEqual(20 + 1e-6); };
   });
   it('enemies pick front heroes about twice as often as rear ones', () => {
     const hit = [0, 0, 0, 0, 0];

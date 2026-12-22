@@ -20,10 +20,14 @@ import { BattleListMenus, canOpenItems, canOpenSpells } from '../BattleListMenus
 import { PANEL_FONT, type BattleSceneConfig } from '../BattleSceneTypes.js';
 import { NOTICE_FRAMES, holdFrames } from '../battleTiming.js';
 
-export type MenuState = 'closed' | 'command' | 'target' | 'spell_ui' | 'item_ui' | 'notice';
+export type MenuState = 'closed' | 'command' | 'side' | 'target' | 'spell_ui' | 'item_ui' | 'notice';
+/** The commands on the root menu's side keys, as in FF6: left offers Row, right offers Defend. */
+export type SideCommand = 'row' | 'defend';
 /** Frames after the menu opens during which confirm is ignored (a press meant for the hero before). */
 export const MENU_CONFIRM_GUARD = 10;
 const TITLE_PITCH = 40;
+const HINT_Y = 196;   // under the four rows, inside the command window
+const DIM = 0x8888aa;
 
 export interface MenuHost {
   machine: RemixBattleMachine;
@@ -47,6 +51,9 @@ export class RemixMenus {
   private noticeTimer = 0;
   private readonly menu: Menu;
   private readonly title: BitmapText;
+  private readonly hint: BitmapText;
+  private readonly sideRow: BitmapText;
+  private side: SideCommand | null = null;
   private readonly lists: BattleListMenus;
 
   constructor(private readonly host: MenuHost) {
@@ -55,13 +62,20 @@ export class RemixMenus {
     this.title.position.set(w.contentX, w.contentY);
     this.menu = new Menu({
       items: [{ label: 'Fight', value: 'fight' }, { label: 'Magic', value: 'magic' }, { label: 'Item', value: 'item' },
-        { label: 'Row', value: 'row', enabled: machine.rows.on && machine.rows.formation !== 'surrounded' },
         { label: 'Run', value: 'run', enabled: config.canRun ?? true }],
       x: w.contentX, y: w.contentY + TITLE_PITCH, eventBus: host.events,
       onSelect: (item) => this.choose(item.value), onCancel: () => this.defer(),
     });
-    w.addChild(this.title, this.menu);
-    this.title.visible = this.menu.visible = false;
+    const text = (fill: number, y: number): BitmapText => {
+      const t = new BitmapText({ text: '', style: { fontFamily: NES_FONT, fontSize: PANEL_FONT, fill } });
+      t.position.set(w.contentX, w.contentY + y);
+      return t;
+    };
+    this.hint = text(DIM, HINT_Y);
+    this.hint.text = [this.sides.row ? '<Row' : '', this.sides.defend ? 'Defend>' : ''].filter(Boolean).join('  ');
+    this.sideRow = text(0xffffff, TITLE_PITCH);
+    w.addChild(this.title, this.menu, this.hint, this.sideRow);
+    this.title.visible = this.menu.visible = this.hint.visible = this.sideRow.visible = false;
     const menus = this;
     this.lists = new BattleListMenus({
       battle: {
@@ -85,6 +99,13 @@ export class RemixMenus {
   /** A list or a target cursor is open: battle time waits. */
   get stopsTime(): boolean { return this.phase === 'target' || this.phase === 'spell_ui' || this.phase === 'item_ui'; }
   get commandMenu(): Menu { return this.menu; }
+  /** The side command on offer (state `side`), the hint line, and which side keys this battle has. */
+  get sideCommand(): SideCommand | null { return this.side; }
+  get hintText(): BitmapText { return this.hint; }
+  get sides(): Record<SideCommand, boolean> {
+    const { rows, marks } = this.host.machine;
+    return { row: rows.on && rows.formation !== 'surrounded', defend: marks.canDefend };
+  }
   get listedItemIds(): readonly string[] { return this.lists.listedItemIds; }
 
   update(dt: number): void {
@@ -98,7 +119,13 @@ export class RemixMenus {
       case 'command':
         if (input.isJustPressed('select')) { this.defer(); break; }
         this.guard -= dt;
+        if (input.isJustPressed('left') && this.sides.row) { this.offer('row'); break; }
+        if (input.isJustPressed('right') && this.sides.defend) { this.offer('defend'); break; }
         if (this.guard <= 0 || !input.isJustPressed('confirm')) this.menu.update(input);
+        break;
+      case 'side':
+        if (input.isJustPressed('confirm') && this.hero && this.side) this.submit({ type: this.side, actorId: this.hero });
+        else if (input.isJustPressed('cancel') || input.isJustPressed(this.side === 'row' ? 'right' : 'left')) this.offer(null);
         break;
       case 'target': this.host.targeting.updateFieldTargeting(); this.host.targeting.updateTargetVisuals(); break;
       case 'spell_ui': this.lists.updateSpells(input); break;
@@ -115,7 +142,8 @@ export class RemixMenus {
     this.lists.closeAll();
     this.host.targeting.clearTargetArrow();
     if (this.phase === 'notice') this.host.notice(null);
-    this.title.visible = this.menu.visible = false;
+    this.title.visible = this.menu.visible = this.hint.visible = this.sideRow.visible = false;
+    this.side = null;
     this.host.activeHero.hide();
     this.host.display.partyPanel.setActive(-1);
     this.host.display.updatePartySprites();
@@ -132,7 +160,7 @@ export class RemixMenus {
     if (sprite) this.host.activeHero.show(sprite);
     display.partyPanel.setActive(index);
     this.title.text = actor.name;
-    this.title.visible = this.menu.visible = true;
+    this.title.visible = this.menu.visible = this.hint.visible = true;
     this.menu.setItemEnabled(1, canOpenSpells(actor));
     this.menu.setItemEnabled(2, canOpenItems(config.inventory, (id) => (config.inventory?.getQuantity(id) ?? 0) - machine.freeItems(id), actor));
     this.menu.setIndex(0);
@@ -149,7 +177,6 @@ export class RemixMenus {
       this.aim(false, false, (targetId) => this.submit({ type: 'fight', actorId: id, targetId }), () => { this.menu.visible = true; this.phase = 'command'; });
     } else if (value === 'magic') this.lists.showSpells(actor);
     else if (value === 'item') this.lists.showItems(actor);
-    else if (value === 'row') this.submit({ type: 'row', actorId: id });   // step B4: the hero changes rows; it costs the turn
     else if (value === 'run') this.submit({ type: 'run', actorId: id });
   }
 
@@ -158,6 +185,16 @@ export class RemixMenus {
     const done = (f: () => void): void => { this.host.activeHero.setArrowVisible(true); f(); };
     this.host.activeHero.setArrowVisible(false);
     if (this.host.targeting.enterFieldTargeting(isParty, revive, (id) => done(() => onConfirm(id)), () => done(onCancel), initialId)) this.phase = 'target';
+  }
+
+  /** Show one side command in place of the list (confirm takes it; cancel or the other direction returns), or the list again. */
+  private offer(side: SideCommand | null): void {
+    this.side = side;
+    this.menu.visible = side === null;
+    this.sideRow.visible = side !== null;
+    this.sideRow.text = side === 'row' ? '\u25b6 Row' : side === 'defend' ? '\u25b6 Defend' : '';
+    this.phase = side ? 'side' : 'command';
+    this.host.events.emit('cursorMove', {});
   }
 
   private submit(command: BattleCommand): void {
