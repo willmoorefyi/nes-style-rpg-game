@@ -2,8 +2,7 @@ import { BitmapText, Container } from 'pixi.js';
 import { Window } from '../../ui/Window.js';
 import { Menu, type MenuInput } from '../../ui/Menu.js';
 import type { EventBus } from '../../core/EventBus.js';
-import { NES_FONT } from '../../ui/NESFont.js';
-import { FONT_SIZE } from '../../core/LayoutConstants.js';
+import { nesStyle } from '../../ui/NESFont.js';
 import { MAX_CUSTOM } from './sandboxModel.js';
 import { describeEnemies } from './sandboxRows.js';
 
@@ -31,7 +30,7 @@ export class CustomEnemyPicker extends Container {
     super();
     const win = new Window({ x, y, width: 560, height: 820 });
     this.addChild(win);
-    this.current = new BitmapText({ text: '', style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffff80 } });
+    this.current = new BitmapText({ text: '', style: nesStyle(0xffff80) });
     this.current.position.set(win.contentX, win.contentY);
     win.addChild(this.current);
     this.menu = new Menu({

@@ -5,8 +5,8 @@ import type { LoadScene } from './LoadScene.js';
 import { Window } from '../ui/Window.js';
 import { Menu } from '../ui/Menu.js';
 import { SaveManager } from '../systems/SaveManager.js';
-import { NES_FONT } from '../ui/NESFont.js';
-import { GAME_WIDTH, GAME_HEIGHT, FONT_SIZE, WINDOW_PADDING } from '../core/LayoutConstants.js';
+import { NES_FONT, nesStyle } from '../ui/NESFont.js';
+import { GAME_WIDTH, GAME_HEIGHT, WINDOW_PADDING } from '../core/LayoutConstants.js';
 import { takeBestiaryDeepLink } from './bestiary/bestiaryLink.js';
 import { takeSandboxDeepLink } from './debugSandbox/sandboxLink.js';
 
@@ -46,7 +46,7 @@ export class TitleScene implements Scene {
     // Subtitle
     const subtitle = new BitmapText({
       text: 'Warriors of Light',
-      style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xaaaaaa },
+      style: nesStyle(0xaaaaaa),
     });
     subtitle.anchor.set(0.5);
     subtitle.position.set(GAME_WIDTH / 2, 400);
@@ -88,7 +88,7 @@ export class TitleScene implements Scene {
       this.starting = false;
     };
     if (value === 'new') {
-      Promise.resolve(this.game.scenes.switchTo('partyCreation')).catch(failed('Failed to open party creation:'));
+      Promise.resolve(this.game.scenes.switchTo('modeSelect')).catch(failed('Failed to open the mode select:'));   // pass RP
     } else if (value === 'continue') {
       // U6: from the title nothing unsaved can be lost, so the Load prompt neither warns nor defaults to No
       Promise.resolve(this.game.scenes.push('loadMenu'))

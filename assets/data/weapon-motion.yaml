@@ -21,26 +21,29 @@ families:
   nunchaku: flail
   claw: punch
   spear: thrust
-  bow: bow
+  bow: [bow, shoot]
   gun: gun
   instrument: bludgeon
   tome: bludgeon
   tool: bludgeon
-  # pass RA (docs/REMIX_ATTACK_PLAN.md 3): the 13 new families. No Classic item has one; a class that uses one in
-  # Remix plays its own move (`attackMoves` below), so these rows are only what a class without moves would play.
-  polearm: thrust
-  crossbow: gun
-  pistol: gun
-  whip: flail
-  flail: flail
+  chakram: throw      # pass RG (docs/REMIX_GEAR_PLAN.md 11): thrown from the hero's place on the slash keys
+  # Pass RG (docs/REMIX_GEAR_PLAN.md 12): the other Remix families, each on keys the sheets already carry. The bow and
+  # the gun families list their own keys first, then `shoot` on the thrust keys; all three fly a shot streak.
+  polearm: [heavy, thrust]
+  scythe: [heavy, bludgeon]
   mace: bludgeon
-  kusarigama: flail
-  scythe: heavy
-  chakram: slash
+  flail: [heavy, bludgeon]
+  kusarigama: slash
+  whip: lash
+  crossbow: [gun, shoot]
+  musket: [gun, shoot]
+  pistol: [gun, shoot]
+  orb: shoot
+  # pass RA (docs/REMIX_ATTACK_PLAN.md 3): its families pass RG does not have. No item has one yet; a class that uses
+  # one in Remix plays its own move (`attackMoves` below), so these rows are only what a class without moves would play.
   fan: slash
   harpoon: thrust
   flask: bludgeon
-  orb: bludgeon
 
 # advance: the hero runs in (melee) or acts in place; frames: per drawn key, 60 fps; effect: the contact hit.
 profiles:
@@ -50,8 +53,11 @@ profiles:
   bludgeon: {advance: true,  frames: [8, 6, 10], effect: blunt}
   flail:    {advance: true,  frames: [8, 12, 8], effect: whip}
   punch:    {advance: true,  frames: [6, 6, 8],  effect: punch}
-  bow:      {advance: false, frames: [10, 12, 8], effect: arrow}
-  gun:      {advance: false, frames: [10, 6, 10], effect: shot}
+  bow:      {advance: false, frames: [10, 12, 8], effect: arrow, projectile: shot}
+  gun:      {advance: false, frames: [10, 6, 10], effect: shot, projectile: shot}
+  throw:    {advance: false, frames: [8, 6, 10], effect: slash, projectile: weapon}   # the weapon flies and returns
+  shoot:    {advance: false, frames: [8, 6, 8],  effect: shot, projectile: shot}       # arm out; a streak flies, one way
+  lash:     {advance: true,  frames: [8, 6, 10], effect: whip}
 
 unarmed: punch
 fallback: [punch, thrust, slash, attack]
@@ -89,6 +95,10 @@ idleHold:
     # D-HW38 ruling 2: planted in the idle and kneel animations only; READY inside the walk is carried like the walk
     # frames (weaponHands below), so the staff does not flicker between planted-in-front and carried-behind
     - families: [staff]
+      frames: [ready, idle_b, kneel_in1, kneel_in2, kneel, kneel_b]
+      animations: [idle, kneel]
+    # Pass RG (docs/REMIX_GEAR_PLAN.md 10, the spear pilot): a spear, a polearm and a scythe stand like the staff, butt on the ground, head up
+    - families: [spear, polearm, scythe]
       frames: [ready, idle_b, kneel_in1, kneel_in2, kneel, kneel_b]
       animations: [idle, kneel]
     # (D-HW36's hafted kneel hold, `families: [axe, hammer]` on kneel_in2 / kneel / kneel_b with minHead 16, was the
@@ -1562,7 +1572,7 @@ holdGroups:
   pole: [staff, spear, polearm, harpoon]
   nunchaku: [nunchaku, flail, whip, kusarigama]
   fist: [claw]
-  longgun: [gun, crossbow]
+  longgun: [gun, crossbow, musket]   # `musket`: pass RG's long gun (merged 2026-12-23), beside pass RA's `gun`
   bow: [bow]
   object: [tome, orb, instrument]
   float: []

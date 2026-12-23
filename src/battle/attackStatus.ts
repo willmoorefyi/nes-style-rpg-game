@@ -8,7 +8,7 @@
  */
 import type { Character } from '../entities/Character.js';
 import type { AttackStatus, ProtectCategory } from '../types/enemyRoster.js';
-import type { EnemyInstance } from './BattleStateMachine.js';
+import type { EnemyInstance } from './types.js';
 import { partyMagicDefense } from './CombatStats.js';
 
 /** The protection category that wards each touch (the same as the spells'). */

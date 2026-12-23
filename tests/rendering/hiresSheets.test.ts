@@ -12,7 +12,7 @@ import { characterAtlas } from '../../src/rendering/CharacterAtlas.js';
 import { applyPageFilter, type PageIo } from '../../src/rendering/MonsterPages.js';
 import { enemyBoxInput, layoutSizeOfArt } from '../../src/rendering/monsterAnchors.js';
 import { AiEnemyView } from '../../src/scenes/battle/AiEnemyView.js';
-import { computeEnemyLayoutAi, formationFits, isTierScale, layoutPass, layoutSizeOf, type EnemyBoxInput } from '../../src/scenes/battle/EnemyLayoutAi.js';
+import { computeEnemyLayoutAi, formationFits, isTierScale, layoutPass, layoutSizeOf, type EnemyBoxInput } from '../../src/rendering/EnemyLayoutAi.js';
 import { TRAVEL_HOP } from '../../src/scenes/battle/enemyReach.js';
 import { PLACEHOLDER } from '../../src/scenes/battle/formationCheck.js';
 import type { EnemyData } from '../../src/types/index.js';

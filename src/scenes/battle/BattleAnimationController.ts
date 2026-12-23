@@ -123,9 +123,9 @@ export class BattleAnimationController {
             this.animActorOrigX = this.animActorSprite.x;
             this.animActorOrigY = this.animActorSprite.y;
             this.attack.reset();
-            // pass RA: a class with attack moves plays the move its weapon resolves to (the display's party view knows it)
+            // pass RA: a class with attack moves plays its weapon's move (the party view knows it); pass RG: `rangedActor`, a weapon used from the hero's place
             if (info.actionType === 'fight') this.attack.begin(this.animActorSprite, this.targetSprite, found!.isEnemy ? null
-              : this.display.party?.moveOf(this.display.partySprites.indexOf(this.animActorSprite)) ?? null);
+              : this.display.party?.moveOf(this.display.partySprites.indexOf(this.animActorSprite)) ?? null, this.display.rangedActor(this.animActorSprite));
             // spells and items gather in place first; every party action then poses frame by frame in step_forward
             if (!found!.isEnemy && info.actionType !== 'fight' && !this.lostTurn) this.display.setActorPose(this.animActorSprite, 'cast_gather');
           }
@@ -268,7 +268,7 @@ export class BattleAnimationController {
   private placeActor(f: AttackFrame, remember = true): void {
     if (!this.animActorSprite) return;
     this.animActorSprite.position.set(this.animActorOrigX + f.dx, clampHeroY(this.animActorSprite, this.animActorOrigY + f.dy));
-    this.display.setActorPose(this.animActorSprite, f.pose);
+    this.display.setActorPose(this.animActorSprite, f.pose); this.display.throwWeapon(this.animActorSprite, f.thrown ?? null);
     if (remember) this.attack.last = f;
   }
   /** Preview pose art: fight lunges in the attack pose, magic plays the cast stance. False when there is nothing to play. */

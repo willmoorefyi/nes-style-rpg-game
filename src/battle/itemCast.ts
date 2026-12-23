@@ -5,7 +5,7 @@
  * ahead (silence and charges; an item cast ignores both but needs the item still worn) and how to announce it.
  */
 import type { Character } from '../entities/Character.js';
-import type { EnemyInstance } from './BattleStateMachine.js';
+import type { EnemyInstance } from './types.js';
 import type { BattleCommand } from './BattleCommands.js';
 import type { EquipmentSlot, ItemData, SpellData } from '../types/index.js';
 import { ItemRegistry } from '../data/ItemRegistry.js';
@@ -50,7 +50,7 @@ export function chargeStops(caster: Character | EnemyInstance, spell: SpellData,
   if (isEnemy || cmd.viaItem) return false;
   const char = caster as Character;
   if (!char.hasCharges(spell.level)) {
-    say(`${char.name} has no charges!`);
+    say(char.classData.mp ? `${char.name} has too little ${char.classData.mp.name ?? 'MP'}!` : `${char.name} has no charges!`);
     return true;
   }
   char.useCharge(spell.level);

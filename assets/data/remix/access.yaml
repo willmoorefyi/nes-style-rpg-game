@@ -1,0 +1,285 @@
+# Who may equip the Remix gear (docs/REMIX_PLACEMENT_PLAN.md 3.1; from docs/REMIX_GEAR_PLAN.md 2 and 6.3). `lines`: a line
+# is its base class id and its promoted class id (classes.yaml). `families` / `armour`: `lines` may use it in both
+# classes, `promoted` only in the promoted class; `all: true` is every class. A weapon's `hit` / `crit` are its own (items.yaml). The barbarian
+# line holds every weapon family (D-RG10); the jester line none. Pass RP2 (docs/REMIX_PLACEMENT_REVIEW.md F1, F2): in Remix
+# the classic gear follows this table too: a classic weapon by its `family`, a classic armour piece by its `classic` row
+# (RG 6.3a; `only`: exactly these classes, `also`: extra lines); a piece no base class holds in Classic is for promoted
+# classes only. `all` with `except`: every line but those. `unarmed`: the lines that keep the monk's unarmed rule.
+lines:
+  warrior: [warrior, knight]
+  thief: [thief, ninja]
+  monk: [monk, master]
+  white_mage: [white_mage, white_wizard]
+  black_mage: [black_mage, black_wizard]
+  red_mage: [red_mage, red_wizard]
+  barbarian: [barbarian, berserker]
+  landsknecht: [landsknecht, dragoon]
+  dark_fighter_hero: [dark_fighter_hero, death_knight_hero]
+  legionnaire: [legionnaire, centurion]
+  hunter: [hunter, ranger]
+  cleric: [cleric, paladin]
+  ronin: [ronin, samurai]
+  shaman: [shaman, druid]
+  beastmaster: [beastmaster, summoner]
+  warlock: [warlock, necromancer]
+  rune_knight: [rune_knight, mystic_warrior]
+  scholar_hero: [scholar_hero, sage_hero]
+  arquebusier: [arquebusier, rifleman]
+  shieldmaiden: [shieldmaiden, valkyrie]
+  bard: [bard, virtuoso]
+  fencer: [fencer, duelist]
+  apothecary: [apothecary, plague_doctor]
+  tinker: [tinker, machinist]
+  clockmaker: [clockmaker, chronomancer]
+  witch_hunter: [witch_hunter, inquisitor]
+  diver: [diver, abyssal_knight]
+  dancer_hero: [dancer_hero, blade_dancer]
+  aeronaut: [aeronaut, sky_captain]
+  gravity_adept: [gravity_adept, void_walker]
+  automaton: [automaton, android]
+  jester: [jester, harlequin]
+families:
+  sword: {lines: [warrior, red_mage, legionnaire, rune_knight, dark_fighter_hero, shieldmaiden, aeronaut, barbarian], promoted: [dancer_hero, cleric]}
+  great_sword: {lines: [dark_fighter_hero, warrior, landsknecht, rune_knight, barbarian], promoted: []}
+  katana: {lines: [ronin, barbarian], promoted: [thief]}
+  rapier: {lines: [fencer, bard, red_mage, warrior, barbarian], promoted: []}
+  knife: {lines: [thief, warlock, black_mage, diver, hunter, arquebusier, fencer, gravity_adept, scholar_hero, bard, apothecary, barbarian], promoted: []}
+  axe: {lines: [shieldmaiden, barbarian], promoted: []}
+  hammer: {lines: [tinker, clockmaker, cleric, automaton, barbarian], promoted: []}
+  staff: {lines: [white_mage, black_mage, shaman, gravity_adept, scholar_hero, apothecary, monk, red_mage, beastmaster, clockmaker, warlock, cleric, barbarian], promoted: []}
+  claw: {lines: [monk, automaton, barbarian], promoted: []}
+  spear: {lines: [shieldmaiden, diver, legionnaire, landsknecht, barbarian], promoted: []}
+  polearm: {lines: [landsknecht, ronin, barbarian], promoted: []}
+  bow: {lines: [hunter, ronin, barbarian], promoted: []}
+  crossbow: {lines: [witch_hunter, hunter, tinker, barbarian], promoted: []}
+  musket: {lines: [arquebusier, barbarian], promoted: []}
+  whip: {lines: [beastmaster, barbarian], promoted: []}
+  mace: {lines: [cleric, warrior, white_mage, witch_hunter, barbarian], promoted: []}
+  chakram: {lines: [dancer_hero, aeronaut, thief, barbarian], promoted: []}
+  flail: {lines: [witch_hunter, cleric, barbarian], promoted: []}
+  kusarigama: {lines: [barbarian], promoted: [thief]}
+  scythe: {lines: [barbarian], promoted: [dark_fighter_hero, shaman, warlock]}
+  pistol: {lines: [barbarian], promoted: [arquebusier, fencer, aeronaut, gravity_adept]}
+  nunchaku: {lines: [monk, barbarian], promoted: []}
+  orb: {lines: [barbarian], promoted: [black_mage, clockmaker, warlock, gravity_adept, scholar_hero]}
+armour:
+  plate: {lines: [warrior, landsknecht, dark_fighter_hero, legionnaire, shieldmaiden, diver, rune_knight, automaton], promoted: [cleric]}
+  mail: {lines: [automaton, cleric, dark_fighter_hero, diver, landsknecht, legionnaire, red_mage, ronin, rune_knight, shieldmaiden, warrior, witch_hunter], promoted: []}
+  leather: {lines: [thief, red_mage, hunter, arquebusier, fencer, aeronaut, beastmaster, tinker, bard], promoted: []}
+  robe: {lines: [white_mage, black_mage, cleric, clockmaker, shaman, warlock, gravity_adept, scholar_hero, apothecary], promoted: []}
+  shield: {lines: [warrior, landsknecht, dark_fighter_hero, legionnaire, shieldmaiden, diver, cleric, rune_knight], promoted: []}
+  helm: {lines: [warrior, barbarian, landsknecht, dark_fighter_hero, legionnaire, shieldmaiden, diver, ronin, cleric, rune_knight, automaton], promoted: []}
+  gauntlet: {lines: [warrior, red_mage, landsknecht, dark_fighter_hero, legionnaire, shieldmaiden, diver, tinker, witch_hunter, cleric, rune_knight, automaton], promoted: []}
+  armlet: {all: true}
+  cap: {all: true}
+  gloves: {all: true, except: [barbarian]}
+  anyone: {all: true}
+  costume: {lines: [dancer_hero, bard, jester], promoted: []}
+  longcoat: {lines: [arquebusier, fencer, aeronaut, tinker, witch_hunter, clockmaker, apothecary], promoted: []}
+  hide: {lines: [barbarian, hunter, beastmaster, shaman], promoted: []}
+  garb: {lines: [monk, ronin], promoted: [thief]}
+  cloak: {lines: [thief, white_mage, black_mage, red_mage, arquebusier, fencer, aeronaut, beastmaster, witch_hunter, shaman, warlock, gravity_adept], promoted: []}
+  instrument: {lines: [bard], promoted: []}
+  tome: {lines: [white_mage, black_mage, red_mage, warlock, gravity_adept, scholar_hero], promoted: []}
+  kit: {lines: [tinker, clockmaker, apothecary], promoted: []}
+  ammunition: {lines: [hunter, ronin, arquebusier, tinker, witch_hunter], promoted: []}
+  fan: {lines: [dancer_hero], promoted: []}
+  hat: {lines: [white_mage, black_mage, red_mage, arquebusier, fencer, aeronaut, tinker, witch_hunter, clockmaker, gravity_adept, scholar_hero, bard, apothecary, jester], promoted: []}
+  hood: {lines: [thief, hunter, beastmaster, witch_hunter, cleric, shaman, warlock, apothecary], promoted: []}
+  circlet: {lines: [monk, white_mage, black_mage, dancer_hero, bard], promoted: []}
+  bracers: {lines: [thief, monk, hunter, ronin, arquebusier, fencer, aeronaut, beastmaster, dancer_hero, shaman], promoted: []}
+  ring: {all: true}
+classic:
+  cloth: {line: anyone}
+  ribbon: {line: anyone}
+  iron_armor: {line: plate}
+  mythril_armor: {line: plate}
+  flame_armor: {line: plate}
+  ice_armor: {line: plate}
+  opal_armor: {line: plate}
+  diamond_armor: {line: plate}
+  dragon_armor: {line: plate}
+  chain_mail: {line: mail}
+  mythril_mail: {line: mail}
+  leather_armor: {line: leather}
+  wooden_armor: {line: leather}
+  robe: {line: robe}
+  white_robe: {line: robe, only: [white_wizard]}
+  black_robe: {line: robe, only: [black_wizard]}
+  copper_bracelet: {line: armlet}
+  silver_armlet: {line: armlet}
+  gold_armlet: {line: armlet}
+  opal_armlet: {line: armlet}
+  diamond_armlet: {line: armlet}
+  wooden_shield: {line: shield}
+  iron_shield: {line: shield}
+  mythril_shield: {line: shield}
+  buckler: {line: shield, also: [red_mage, fencer]}
+  flame_shield: {line: shield}
+  ice_shield: {line: shield}
+  aegis_shield: {line: shield}
+  diamond_shield: {line: shield}
+  procape: {line: cloak}
+  cap: {line: cap}
+  iron_helm: {line: helm}
+  great_helm: {line: helm}
+  mythril_helm: {line: helm}
+  heal_helmet: {line: helm}
+  opal_helm: {line: helm}
+  diamond_helm: {line: helm}
+  gloves: {line: gloves}
+  copper_gauntlet: {line: gauntlet}
+  iron_gauntlet: {line: gauntlet}
+  silver_gauntlet: {line: gauntlet}
+  zeus_gauntlet: {line: gauntlet}
+  power_gauntlet: {line: gauntlet}
+  opal_gauntlet: {line: gauntlet}
+  pro_ring: {line: ring}
+unarmed: [monk, jester]
+retune:
+  giant_sword: {attack: 27}
+  # Pass RP3: the top-end profiles and the armlets.
+  masamune: {attack: 50, hit: 50, crit: 100, description: 'The legendary blade. ATK 50, hit +50.'}
+  katana: {attack: 30, hit: 35, crit: 70}
+  light_axe: {attack: 50, hit: 0, crit: 12}
+  thor_hammer: {attack: 45, hit: 0, crit: 15}
+  silver_armlet: {defense: 12}
+  gold_armlet: {defense: 16}
+  opal_armlet: {defense: 22}
+  diamond_armlet: {defense: 22}
+# Pass RE1 (docs/REMIX_ENGINE_PLAN.md): the mode's numbers (D-RX44, D-RX46) and the per-line weapon rules. `weapons`:
+# each row gives both classes of its `lines` a rule for its `families`: `attack`, `hit`, `crit` multiply the weapon's
+# own numbers; `hitPercent` replaces the class's hit curve while that family is held (the marksman rule).
+rules:
+  partySize: 5
+  xp: 1.25
+  gold: 1.25
+  enemyHp: 1.5
+  enemyDamage: 1.15
+  # a poisoned enemy loses the lesser of 5 % of its HP and this each turn (user, 2026-12-21: small late on)
+  enemyPoisonCap: 25
+  # REMIX_MODE_PLAN 4.11: the two intro lines that count the heroes (there are four orbs and five heroes)
+  text:
+    - ["four Warriors of Light", "Warriors of Light"]
+    - ["four young warriors reach the gates of Cornelia, each holding a darkened orb", "young warriors reach the gates of Cornelia, bearing the darkened orbs"]
+  # Step B2 (docs/REMIX_BATTLE_PLAN.md 2, docs/REMIX_BATTLE_SYSTEM_PLAN.md 2 and 3): what a hero does to an enemy.
+  # Abilities step A2 (docs/REMIX_ABILITIES_PLAN.md 4): Magic Points. Only a class of `base` (or a copy of one) casts:
+  # its pool is base + perLevel x (level - 1) + floor(intelligence / intDiv); a spell of level L costs costs[L - 1].
+  # ether: the share of a pool an Ether restores.
+  mp:
+    perLevel: 5
+    intDiv: 4
+    costs: [2, 4, 7, 10, 14, 19, 25, 32]
+    base: {white_mage: 10, white_wizard: 10, black_mage: 10, black_wizard: 10, red_mage: 6, red_wizard: 6}
+    ether: 0.3
+    # abilities step A5b: the rifleman's Powder (10 + level / 2; pays for Rounds; Ether and a rest refill it)
+    pools: {rifleman: {name: PP, base: 10, perLevel: 0.5}}
+  battle:
+    accuracyK: 150         # a gun's shot grows by strength / (strength + K) ("Accuracy")
+    intScale: 100          # a spell's damage grows by 1 + INT / intScale
+    itemInt: 40            # the INT of a spell cast from a worn item
+    reloadAgility: 0.25    # agility's share in a reload
+    finesseAgility: 0.75   # a finesse weapon adds half the better of strength and this share of agility
+    # Step B3b (docs/REMIX_BATTLE_PLAN.md 3): the enemy types. armour / ward: the percentage numbers (100 halves a hit),
+    # a pair is the value at stage 1 and at stage 8; hp: the factor on a random enemy's HP (a boss keeps 1); evade: added
+    # to its evade; hitsFrom: the stage from which it strikes once more; physical: the share of an unenchanted strike it
+    # takes; word: shown on the target line; hint: said the first time the type is met.
+    types:
+      plain: {armour: 15, ward: 15, hp: 1, word: ""}
+      armoured: {armour: [40, 120], ward: 0, hp: 0.9, word: armoured, hint: "Armoured foes shrug off steel. Guns and spells pass."}
+      beast: {armour: 0, ward: 15, hp: 1.4, word: beast, hint: "Beasts have no armour and a deep well of life. Strike hard."}
+      warded: {armour: 5, ward: [60, 200], hp: 0.9, word: warded, hint: "Warded foes turn spells aside. Any weapon serves."}
+      bulwark: {armour: [25, 80], ward: 0, hp: 1.15, word: bulwark, hint: "A bulwark is armour all through. Spells first, guns second."}
+      swift: {armour: 10, ward: 15, hp: 0.75, evade: [30, 120], word: swift, hint: "Swift foes slip heavy blows. Bows, quick hands and spells find them."}
+      spectral: {armour: 15, ward: 0, hp: 1, physical: 0.25, word: spectral, hint: "Plain steel passes through a spectral foe. Enchanted strikes and spells bite."}
+    # a strike is enchanted when its weapon or ammunition has an element, a battle spell, a family bonus that matches
+    # the target, or is listed here (mythril, silver, every unique); the monk line's bare hands count
+    enchanted: [mythril_bow, mythril_chakram, mythril_crossbow, mythril_flail, mythril_hammer, mythril_knife, mythril_mace,
+      mythril_musket, mythril_rapier, mythril_shot, mythril_spear, mythril_sword, silver_axe, silver_bolts, masamune,
+      gungnir, seraphs_mace, rising_sun, kaiser_knuckles, ragnarok, titans_maul, judgement_staff, orochi, holy_lance,
+      gravity_pistol, palantir, gastraphetes, long_rifle, skullbreaker, joyeuse, assassins_dagger, dragon_whisker, labrys,
+      artemis_bow, soul_scythe]
+    # Step B4 (docs/REMIX_MODE_PLAN.md 4.10): rows. A hero is targeted by its row's weight; a melee strike from the rear
+    # or on the rear is x `rear` (both: never under `floor`); a Flank makes the enemies take x `flank`; rearClasses start
+    # in the rear until the player says otherwise (mages, healers, support and ranged lines).
+    rows:
+      frontWeight: 2
+      rearWeight: 1
+      rear: 0.5
+      rearTaken: 0.7   # an enemy's melee strike on a rear hero (the user's ruling, 2026-12-22; was 0.5)
+      floor: 0.25
+      flank: 1.25
+      rearClasses: [white_mage, white_wizard, black_mage, black_wizard, hunter, ranger, arquebusier, rifleman, bard, virtuoso,
+        shaman, druid, warlock, necromancer, scholar_hero, sage_hero, apothecary, plague_doctor, clockmaker, chronomancer,
+        gravity_adept, void_walker, dancer_hero, blade_dancer, tinker, machinist, aeronaut, sky_captain]
+    # Stagger (docs/REMIX_BATTLE_SYSTEM_PLAN.md 5; abilities step A1b): a single-target key strike puts the target's
+    # next action off by `seconds` of battle time (a boss: `bossSeconds`), once between two of its turns; `pierce`: the
+    # share of armour that makes a strike an armoured foe's key.
+    stagger: {seconds: 3.6, bossSeconds: 0.4, pierce: 0.6}
+    # Step B5 (docs/REMIX_HEROES_SIDE_PLAN.md 2): the heroes' side. A hero's armour is absorb x armourScale and its ward
+    # magic defence x wardScale (percentages: 100 halves); an enemy lands at least landFloor of the time; the stage
+    # tables scale an enemy's attack and its spells' power on the ATB path.
+    heroes:
+      armourScale: 5
+      wardScale: 1
+      landFloor: 0.5
+      enemyAttack: {1: 1.0, 2: 1.5, 3: 1.35, 4: 1.2, 5: 1.5, 6: 2.2, 7: 1.45, 8: 2.3}
+      potions: {potion: 0.3, hi_potion: 0.6}
+      enemySpell: {1: 1.0, 2: 1.0, 3: 0.6, 4: 0.8, 5: 1.0, 6: 1.75, 7: 2.4, 8: 1.5}
+      bossAttack: {1: 1.6, 2: 1.5, 3: 2.6, 4: 3.6, 5: 2.5, 6: 3.0, 7: 3.4, 8: 6.2}
+      bossSpell: {1: 1.0, 2: 1.0, 3: 1.4, 4: 2.0, 5: 1.5, 6: 2.4, 7: 3.0, 8: 2.5}
+      healPower: {cure2: 23, cure3: 40, hel2: 16, hel3: 22}
+    bonusVsType: {bow: swift}      # a bow's aim is +40 hit against a swift foe (the land roll only)
+    # abilities step A1: Defend. taken: damage from strikes and spells until the gauge next fills; gauge: that fill's start
+    defend: {taken: 0.5, gauge: 0.25}
+    # abilities step A4b: the menu row of a class with two or more abilities (it opens their list)
+    abilityVerbs: {knight: Guard, berserker: Fury, master: Chi, ninja: Shadow, ranger: Hunt, rifleman: Arms}
+    # abilities step A5: a hero's level at each stage (an enemy copy of the stage has it: Steal, Assassinate)
+    stageLevel: {1: 3, 2: 6, 3: 10, 4: 14, 5: 18, 6: 23, 7: 29, 8: 34}
+    # Steal: the chance is base + level - the enemy's level %, within [min, max]. A success gives the rare item `rare`
+    # of the time (by the enemy's family, else by its stage), else the common one of its stage. No boss is listed.
+    steal:
+      base: 40
+      min: 10
+      max: 90
+      rare: 0.3
+      common: [[1, potion], [5, hi_potion]]
+      rareFamily: {magical: ether, undead: ether}
+      rareStage: [[7, phoenix_down]]
+    # abilities step A3: battle seconds before the party may use an item id again (from a use that succeeded); worn: an
+    # item that casts a spell
+    items: {cooldown: {potion: 10, antidote: 8, soft: 20, hi_potion: 18, ether: 40, phoenix_down: 30}, worn: 45}
+    # enemy HP by stage: fitted so a plain enemy takes 2 to 3 hero actions and a random fight 10 to 20 s
+    enemyHp: {1: 1.3, 2: 2.2, 3: 2.1, 4: 1.8, 5: 1.55, 6: 2.15, 7: 2.25, 8: 3.1}
+    # boss HP by stage: refitted at abilities step A3 under the `skilled` policy (mages cast their strongest spells from
+    # MP): party S wins a reference boss 75 to 90 % of the time in 35 to 55 s (stages 6 and 7 follow stage 8)
+    # Stages 5 to 8 raised 2026-12-23 (the user's ruling: harder bosses) once parties S and R had their abilities.
+    bossHp: {1: 1.5, 2: 1.5, 3: 3.0, 4: 3.0, 5: 4.8, 6: 3.1, 7: 3.1, 8: 3.1}
+    spellPower: {fire: 16, lit: 16, ice: 40, fir2: 22, lit2: 22, ice2: 26, fir3: 42}   # one scale cannot serve both ends: the first spells need more
+    # stat: what the attack adds (absent: strength); pierce: the share of armour passed; recovery: the factor on the
+    # next fill; reload: the fill after a shot, in fills of a hero of the piece's stage; reach: ranged strikes ignore rows
+    families:
+      knife: {stat: finesse, recovery: 0.85}
+      claw: {stat: finesse, recovery: 0.85}
+      unarmed: {recovery: 0.85}       # bare hands (no weapon record)
+      rapier: {stat: finesse}
+      whip: {stat: finesse}
+      chakram: {stat: finesse, reach: ranged}
+      kusarigama: {stat: finesse}
+      bow: {stat: finesse, reach: ranged}
+      axe: {pierce: 0.25, recovery: 1.2}
+      hammer: {pierce: 0.25, recovery: 1.2}
+      flail: {pierce: 0.25, recovery: 1.2}
+      great_sword: {pierce: 0.25, recovery: 1.2}
+      musket: {stat: fixed, pierce: 0.8, reload: 3.0, reach: ranged}
+      pistol: {stat: fixed, pierce: 0.6, reload: 2.1, reach: ranged}
+      crossbow: {stat: fixed, pierce: 0.4, reload: 2.6, reach: ranged}
+  weapons:
+    # D-RG10: the barbarian line off the axe and hammer
+    - {lines: [barbarian], families: [sword, great_sword, katana, rapier, knife, claw, spear, polearm, whip, mace, chakram, flail, kusarigama, scythe, nunchaku], attack: 0.75, hit: 0, crit: 0.5}
+    - {lines: [barbarian], families: [bow, crossbow, musket, pistol], attack: 0.5, hit: 0, crit: 0}
+    - {lines: [barbarian], families: [staff, orb], attack: 0.5, hit: 0, crit: 0.5}
+    # step B2: percentage armour no longer takes its toll on each of the monk's many blows, so the bare hands give some back
+    - {lines: [monk], families: [unarmed], attack: 0.6}
+    # the marksman: a gun in the arquebusier line's hands uses the fighter's hit curve
+    - {lines: [arquebusier], families: [musket, pistol], hitPercent: {base: 10, growth: 3}}

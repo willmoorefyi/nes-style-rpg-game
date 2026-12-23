@@ -3,7 +3,7 @@ import type { Character } from '../../entities/Character.js';
 import type { EventBus } from '../../core/EventBus.js';
 import type { InputManager } from '../../core/InputManager.js';
 import type { SpellData } from '../../types/index.js';
-import type { BattleStateMachine } from '../../battle/BattleStateMachine.js';
+import type { EnemyInstance } from '../../battle/types.js';
 import type { BattleCommand } from '../../battle/BattleCommands.js';
 import { createItemCommand } from '../../battle/BattleCommands.js';
 import type { BattleSceneConfig } from './BattleSceneTypes.js';
@@ -15,6 +15,7 @@ import { ItemRegistry } from '../../data/ItemRegistry.js';
 import { mostHurtMemberId } from './BattleFieldTargeting.js';
 import { Inventory } from '../../entities/Inventory.js';
 import { wornCastCommand, wornSpellItems } from '../../battle/itemCast.js';
+import { partyId } from '../../battle/battleIds.js';
 
 /** U14: a spell level with charges left and a learned spell. */
 function hasCastableSpell(actor: Character): boolean {
@@ -43,9 +44,19 @@ export function canOpenItems(inventory: Inventory | undefined, reserved: (id: st
   return !!inventory && inventory.getAll().some(e => e.quantity - reserved(e.itemId) > 0 && battleUsable(e.itemId));
 }
 
+/** What the lists read of the battle: whose menu is open, who can be aimed at, and the item units already spoken for
+ *  (the classic machine, or the Remix scene's adapter over its own). */
+export interface ListMenuBattle {
+  readonly currentCommandActorId: string | null;
+  readonly livingEnemies: readonly EnemyInstance[];
+  reservedItems(itemId: string): number;
+  /** Remix (abilities step A3): seconds until the party may use the item again; absent in Classic. */
+  itemReadyIn?(itemId: string): number;
+}
+
 /** What the list menus need from the battle scene. */
 export interface ListMenuHost {
-  readonly battle: BattleStateMachine;
+  readonly battle: ListMenuBattle;
   readonly config: BattleSceneConfig;
   readonly spells: SpellData[];
   readonly events: EventBus;
@@ -93,7 +104,7 @@ export class BattleListMenus {
       actorId,
       spells,
       enemies: battle.livingEnemies.map(e => ({ id: e.id, name: e.displayName })),
-      partyMembers: config.party.map((c, i) => ({ name: c.name, id: `party_${i}`, hp: c.currentHp })),
+      partyMembers: config.party.map((c, i) => ({ name: c.name, id: partyId(i), hp: c.currentHp })),
       contentX: this.host.listWindow.contentX,
       contentY: this.host.listWindow.contentY,
       eventBus: this.host.events,
@@ -135,12 +146,13 @@ export class BattleListMenus {
         this.closeItems();
         this.host.submit(wornCastCommand(actorId, item, this.host.spells.find((s) => s.id === item.battleSpell)));
       },
-      partyMembers: config.party.map((c, i) => ({ name: c.name, id: `party_${i}` })),
+      partyMembers: config.party.map((c, i) => ({ name: c.name, id: partyId(i) })),
       contentX: this.host.listWindow.contentX,
       contentY: this.host.listWindow.contentY,
       eventBus: this.host.events,
       // BA-4: Tent and Cabin are camp items; they are not listed in battle
       isUsable: battleUsable,
+      readyIn: battle.itemReadyIn ? (id) => battle.itemReadyIn!(id) : undefined,
       // B5: what the members before this one queued this round is already spoken for
       quantityOf: (id) => (inventory?.getQuantity(id) ?? 0) - battle.reservedItems(id),
       // the no-target fallback uses the item on the actor (never a name as a target id)

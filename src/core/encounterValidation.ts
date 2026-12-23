@@ -1,14 +1,10 @@
-import { MAX_FORMATION } from '../systems/EncounterTable.js';
-import { ValidationError } from './schemaValidation.js';
+import { MAX_FORMATION } from './limits.js';
+import { ValidationError, isInt } from './validationPrimitives.js';
 
 /** Map encounter data: `encounters` entries and `encounterZones` (docs/FIX_PLAN_PENINSULA.md, T4c). */
 
 function isObject(v: unknown): v is Record<string, unknown> {
   return v !== null && typeof v === 'object' && !Array.isArray(v);
-}
-
-function isInt(v: unknown): v is number {
-  return typeof v === 'number' && Number.isInteger(v);
 }
 
 function fail(path: string, message: string): never {

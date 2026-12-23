@@ -28,6 +28,8 @@ export interface DebugMember {
   spells: { id: string; level: number }[];
   /** Start with this HP instead of full (0: fallen), for item and inn checks. */
   hp?: number;
+  /** Start with this MP instead of a full pool (a Remix mage; abilities step A2). */
+  mp?: number;
   /** Start with these status effects, e.g. `[poison]`, for menu and battle checks. */
   status?: string[];
   /** Pass RA E7 (debug only, no equipment slot yet): the item a `dual` class shows in its off hand in battle (an
@@ -98,6 +100,7 @@ export function buildMember(member: DebugMember, context: string): Character | n
   }
   character.restoreAllCharges();
   character.currentHp = member.hp ?? character.maxHp;
+  if (member.mp !== undefined) character.mp = member.mp;
   for (const status of member.status ?? []) {
     if (isStatus(status)) character.statusTracker.apply(status);
     else console.error(`${context}: unknown status '${status}' for ${member.name}`);

@@ -79,3 +79,90 @@ weapons:
   preview_orb: {shape: orb}
   preview_mace: {shape: mace}
   preview_chakram: {shape: chakram}
+  # Pass RG (docs/REMIX_GEAR_PLAN.md 10): the Remix spears (items of assets/data/remix/items.yaml), sheet w9. No envelope:
+  # the family has no stand-in shape; each is staff-long with the staff's grip point.
+  javelin: {shape: javelin}
+  pilum: {shape: pilum}
+  mythril_spear: {shape: mythril_spear}
+  trident: {shape: trident}
+  gungnir: {shape: gungnir}
+  # the Remix chakrams, sheet w10: rings held at the rim (the grip dot on the right of each)
+  throwing_ring: {shape: throwing_ring}
+  steel_chakram: {shape: steel_chakram}
+  mythril_chakram: {shape: mythril_chakram}
+  moonring: {shape: moonring}
+  rising_sun: {shape: rising_sun}
+  # the other Remix families (docs/REMIX_GEAR_PLAN.md 12), sheets w11..w21; a shape's cut scale is its row in weapon_shapes.yaml
+  pike: {shape: pike}
+  halberd: {shape: halberd}
+  naginata: {shape: naginata}
+  dragon_lance: {shape: dragon_lance}
+  holy_lance: {shape: holy_lance}
+  short_bow: {shape: short_bow}
+  long_bow: {shape: long_bow}
+  mythril_bow: {shape: mythril_bow}
+  killer_bow: {shape: killer_bow}
+  artemis_bow: {shape: artemis_bow}
+  light_crossbow: {shape: light_crossbow}
+  arbalest: {shape: arbalest}
+  mythril_crossbow: {shape: mythril_crossbow}
+  witchbane: {shape: witchbane}
+  gastraphetes: {shape: gastraphetes}
+  matchlock: {shape: matchlock}
+  arquebus: {shape: arquebus}
+  mythril_musket: {shape: mythril_musket}
+  blunderbuss: {shape: blunderbuss}
+  long_rifle: {shape: long_rifle}
+  leather_whip: {shape: leather_whip}
+  chain_whip: {shape: chain_whip}
+  thorn_whip: {shape: thorn_whip}
+  fire_lash: {shape: fire_lash}
+  dragon_whisker: {shape: dragon_whisker}
+  cudgel: {shape: cudgel}
+  iron_mace: {shape: iron_mace}
+  mythril_mace: {shape: mythril_mace}
+  blessed_mace: {shape: blessed_mace}
+  seraphs_mace: {shape: seraphs_mace}
+  threshing_flail: {shape: threshing_flail}
+  morning_star: {shape: morning_star}
+  mythril_flail: {shape: mythril_flail}
+  scorpion_tail: {shape: scorpion_tail}
+  skullbreaker: {shape: skullbreaker}
+  kusarigama: {shape: kusarigama}
+  shadow_chain: {shape: shadow_chain}
+  orochi: {shape: orochi}
+  harvest_sickle: {shape: harvest_sickle}
+  reapers_scythe: {shape: reapers_scythe}
+  soul_scythe: {shape: soul_scythe}
+  flintlock: {shape: flintlock}
+  duelling_pistol: {shape: duelling_pistol}
+  gravity_pistol: {shape: gravity_pistol}
+  crystal_orb: {shape: crystal_orb}
+  chrono_orb: {shape: chrono_orb}
+  palantir: {shape: palantir}
+  # Pass RG (docs/REMIX_GEAR_PLAN.md 13): the new Remix weapons of the families that already had shapes, sheets w22-w25,
+  # each at its family shape's length and grip (a shape row's `scale`), inside its envelope unless the row says why not.
+  bronze_sword: {shape: bronze_sword, envelope: short_sword}
+  claymore: {shape: claymore, envelope: great_sword}
+  zweihander: {shape: zweihander}   # great_sword's length and grip; its guard or head is taller than the envelope allows
+  flamberge: {shape: flamberge}   # great_sword's length and grip; its guard or head is taller than the envelope allows
+  ragnarok: {shape: ragnarok}   # great_sword's length and grip; its guard or head is taller than the envelope allows
+  kodachi: {shape: kodachi}   # a short sword: shorter than the katana on purpose
+  uchigatana: {shape: uchigatana, envelope: katana}
+  ashura: {shape: ashura, envelope: katana}
+  epee: {shape: epee, envelope: rapier}
+  mythril_rapier: {shape: mythril_rapier, envelope: rapier}
+  estoc: {shape: estoc, envelope: rapier}
+  joyeuse: {shape: joyeuse, envelope: rapier}
+  main_gauche: {shape: main_gauche, envelope: dagger}
+  orichalcum: {shape: orichalcum, envelope: dagger}
+  assassins_dagger: {shape: assassins_dagger, envelope: dagger}
+  iron_knuckles: {shape: iron_knuckles, envelope: claw}
+  sabretooth_claw: {shape: sabretooth_claw, envelope: claw}
+  kaiser_knuckles: {shape: kaiser_knuckles, envelope: claw}
+  ogrekiller: {shape: ogrekiller}   # great_axe's length and grip; its guard or head is taller than the envelope allows
+  labrys: {shape: labrys}   # pass RP3: as the Ogrekiller (the guide's reference)
+  titans_maul: {shape: titans_maul, envelope: hammer}
+  war_hammer: {shape: war_hammer, envelope: hammer}
+  rowan_staff: {shape: rowan_staff, envelope: staff, length: staff}
+  judgement_staff: {shape: judgement_staff, length: staff}   # the staff's length and grip; the scales head is taller than the envelope allows

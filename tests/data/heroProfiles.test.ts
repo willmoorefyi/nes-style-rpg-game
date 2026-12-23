@@ -78,6 +78,29 @@ describe('pass HW: weapon families and motion profiles', () => {
       .toEqual({ keys: 'slash', profile: 'bludgeon', fellBack: false });
   });
 
+  it('pass RG, the chakram: thrown from the hero\'s place (no advance) on the slash keys', () => {
+    expect(resolveProfile(motion, 'thief', 'chakram', new Set(['slash', 'thrust'])))
+      .toEqual({ keys: 'slash', profile: 'throw', fellBack: false });
+    expect(motion.profiles.throw.advance).toBe(false);
+  });
+
+  it('pass RG: the other Remix families play keys the sheets carry (no bow or gun keys are drawn: shoot on the thrust keys)', () => {
+    const S = (...p: string[]) => new Set(p) as Set<DrawnProfile>;
+    const r = (cls: string, fam: string, ...p: string[]) => {
+      const x = resolveProfile(motion, cls, fam as typeof WEAPON_FAMILIES[number], S(...p));
+      return `${x.profile}>${x.keys}${x.fellBack ? ' (fallback)' : ''}`;
+    };
+    expect(r('warrior', 'polearm', 'slash', 'heavy', 'thrust')).toBe('heavy>heavy');
+    expect(r('thief', 'polearm', 'slash', 'thrust')).toBe('thrust>thrust');
+    expect(r('white_mage', 'mace', 'slash', 'heavy')).toBe('bludgeon>slash');
+    expect(r('monk', 'flail', 'slash', 'flail')).toBe('bludgeon>slash');
+    expect(r('ninja', 'kusarigama', 'slash', 'thrust')).toBe('slash>slash');
+    expect(r('black_wizard', 'scythe', 'slash', 'thrust')).toBe('bludgeon>slash');
+    expect(r('monk', 'whip', 'slash')).toBe('lash>slash');
+    for (const f of ['bow', 'crossbow', 'musket', 'pistol', 'orb']) expect(r('thief', f, 'slash', 'thrust'), f).toBe('shoot>thrust');
+    expect(motion.profiles.shoot).toMatchObject({ advance: false, projectile: 'shot' });
+  });
+
   it('class overrides (U3): the fencer pair\'s and the legionnaire pair\'s overrides went with their moves (pass RA, RA4)', () => {
     for (const id of ['legionnaire', 'centurion', 'fencer', 'duelist']) {
       expect(motion.classes[id]?.override, id).toBeUndefined();
@@ -90,12 +113,13 @@ describe('pass HW: weapon families and motion profiles', () => {
     expect([...sheetProfiles(['slash_wind', 'slash_strike', 'slash_follow', 'thrust_draw'])]).toEqual(['slash']);
   });
 
-  it('D-HW43: the staff is the one listed family, heavy then bludgeon; a single profile is a list of one', () => {
+  it('D-HW43: the staff is the one listed classic family, heavy then bludgeon; a single profile is a list of one (pass RG: seven Remix families are listed too)', () => {
     expect(motion.families.staff).toEqual(['heavy', 'bludgeon']);
     expect(profileChain(motion, 'warrior', 'staff')).toEqual(['heavy', 'bludgeon']);
     expect(profileChain(motion, 'warrior', 'sword')).toEqual(['slash']);
     expect(profileChain(motion, 'warrior', null)).toEqual([motion.unarmed]);
-    expect(Object.entries(motion.families).filter(([, p]) => Array.isArray(p)).map(([f]) => f)).toEqual(['staff']);
+    expect(Object.entries(motion.families).filter(([, p]) => Array.isArray(p)).map(([f]) => f))
+      .toEqual(['staff', 'bow', 'polearm', 'scythe', 'flail', 'crossbow', 'musket', 'pistol']);
   });
 
   it('D-HW43: only the last step of a list is required of a sheet; the earlier steps are optional', () => {

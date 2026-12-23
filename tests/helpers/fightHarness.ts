@@ -20,7 +20,7 @@ export function fightHarness(rng: () => number, party?: unknown, hit: boolean | 
   const hero = box(1380);
   const display = {
     enemySprites: [box(600)], partySprites: [hero], enemyView: null, ...(party ? { party } : {}),
-    setActorPose: vi.fn(), isRising: () => false, flashHurt: vi.fn(), updatePartyDisplay: vi.fn(), updateEnemySprites: vi.fn(),
+    setActorPose: vi.fn(), isRising: () => false, rangedActor: () => false, throwWeapon: vi.fn(), flashHurt: vi.fn(), updatePartyDisplay: vi.fn(), updateEnemySprites: vi.fn(),
     updatePartySprites: vi.fn(),
   } as unknown as BattleDisplayManager;
   let queued = 1;

@@ -95,10 +95,10 @@ export class OpeningSequence {
   }
 
   /** Play the opening; it ends on a black screen for the field to fade in from. */
-  async play(flags: GameFlags, party: Character[]): Promise<void> {
+  async play(flags: GameFlags, party: Character[], reword: (text: string) => string = (t) => t): Promise<void> {
     await playOpening({
       showDialog: (text) => new Promise<void>((resolve) => {
-        this.dialogManager.start([text]);
+        this.dialogManager.start([reword(text)]);   // pass RE1: Remix rewords the lines that count four heroes
         this.dialogResolve = resolve;
       }),
       fadeOut: (ms) => this.fade.fadeOut(ms),

@@ -34,7 +34,7 @@ describe('pass CB: witch_hunter / inquisitor are a shallow copy of monk / master
   }
 
   it('names, 3-letter abbreviations, the upgrade link and the order (D-CB1, D-CB5)', () => {
-    expect(byId.get('witch_hunter')).toMatchObject({ name: 'Witch Hunter', abbr: 'HUN' });
+    expect(byId.get('witch_hunter')).toMatchObject({ name: 'Witch Hunter', abbr: 'WTH' });
     expect(byId.get('inquisitor')).toMatchObject({ name: 'Inquisitor', abbr: 'INQ', upgradeFrom: 'witch_hunter' });
     expect(byId.get('witch_hunter')!.upgradeFrom).toBeUndefined();
     for (const c of CLASSES) expect(classLabel(c), c.id).toHaveLength(3);

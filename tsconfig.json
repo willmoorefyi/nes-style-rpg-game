@@ -15,5 +15,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "tests", "scripts/quest-verify.ts"]
+  "include": ["src", "tests", "scripts", "vite.config.ts", "vitest.workspace.ts"],
+  "exclude": ["scripts/validate-content.ts", "scripts/hero-profiles.ts"]
 }

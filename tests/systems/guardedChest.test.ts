@@ -53,6 +53,16 @@ describe('guarded chests (monster-in-a-box)', () => {
     expect(h.game.inventory.getQuantity('ribbon')).toBe(1);
   });
 
+  it('clear() stops the wait: a later battle end opens nothing, even with the guard flag set (pass TD W6)', () => {
+    const h = host();
+    h.actions.talk(h.npc);
+    h.actions.clear();   // the field was reset before the fight ended (a load, a debug scenario)
+    h.game.gameFlags.set(FLAG);
+    h.game.events.emit('battleEnd', battleEnd(true));
+    expect(h.game.inventory.has('ribbon')).toBe(false);
+    expect(h.game.gameFlags.has('CHEST_TEST_BOX')).toBe(false);
+  });
+
   it('an escape leaves the chest closed and the fight re-arms', () => {
     const h = host();
     h.actions.talk(h.npc);

@@ -1,9 +1,10 @@
 import type { AIBehavior } from './AIBehavior.js';
-import type { EnemyInstance } from './BattleStateMachine.js';
+import type { EnemyInstance } from './types.js';
 import type { Character } from '../entities/Character.js';
 import type { BattleCommand, CommandType } from './BattleCommands.js';
 import type { SpellData, SpellTargeting } from '../types/index.js';
 import { selectTarget } from './EnemyAI.js';
+import { partyId } from './battleIds.js';
 
 /** A single action in a boss pattern with optional condition gating */
 export interface BossAction {
@@ -64,7 +65,7 @@ export class BossAI implements AIBehavior {
     }
 
     // Pick a living party member as target
-    const targets = party.map((c, i) => ({ id: `party_${i}`, isAlive: c.currentHp > 0 }));
+    const targets = party.map((c, i) => ({ id: partyId(i), isAlive: c.currentHp > 0 }));
     const target = selectTarget(targets, rng);
 
     if (!chosen || chosen.type === 'fight') {

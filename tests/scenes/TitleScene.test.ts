@@ -118,7 +118,7 @@ describe('TitleScene (S3, S6, I3)', () => {
     return { game, press: (on: boolean) => { confirm = on; } };
   }
 
-  it('a double confirm on New Game switches to party creation once', () => {
+  it('a double confirm on New Game switches to the mode select once (pass RP: New Game opens it first)', () => {
     const { game, press } = titleGame();
     const scene = new TitleScene(game as unknown as Game);
     scene.enter();
@@ -126,7 +126,7 @@ describe('TitleScene (S3, S6, I3)', () => {
     scene.update(1);
     scene.update(1);
     expect(game.scenes.switchTo).toHaveBeenCalledTimes(1);
-    expect(game.scenes.switchTo).toHaveBeenCalledWith('partyCreation');
+    expect(game.scenes.switchTo).toHaveBeenCalledWith('modeSelect');
   });
 
   it('after the load menu is closed (onResume) the title takes a choice again', () => {
@@ -167,14 +167,14 @@ describe('TitleScene (S3, S6, I3)', () => {
 });
 
 describe('TitleScene: a second confirm does not leak into party creation (U2)', () => {
-  it('the party-creation scene sees no just-pressed confirm from a press one frame after New Game', async () => {
+  it('the next scene (the mode select, pass RP) sees no just-pressed confirm from a press one frame after New Game', async () => {
     const { Game } = await import('../../src/core/Game.js');
     const game = new Game();
     vi.spyOn(game.audio, 'playMusic').mockResolvedValue(undefined);
     game.input.attach();
     const seen: boolean[] = [];
     game.scenes.register('title', new TitleScene(game));
-    game.scenes.register('partyCreation', {
+    game.scenes.register('modeSelect', {
       container: new Container(),
       enter: () => {},
       exit: () => {},
@@ -188,7 +188,7 @@ describe('TitleScene: a second confirm does not leak into party creation (U2)', 
       key('keydown'); key('keyup');
       frame(); // the title takes New Game
       await new Promise((r) => setTimeout(r, 0)); // the switch settles
-      expect(game.scenes.current).toBe('partyCreation');
+      expect(game.scenes.current).toBe('modeSelect');
       key('keydown'); key('keyup'); // the second tap, one frame later
       frame(); frame(); frame();
       expect(seen).toEqual([false, false, false]);

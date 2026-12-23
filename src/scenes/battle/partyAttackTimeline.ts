@@ -60,10 +60,12 @@ export class PartyAttackTimeline {
   }
 
   /** A Fight starts: choose its path and measure its reach. `move`: what the actor's class and weapon resolve to. */
-  begin(actor: Container, target: Container | null, move: ResolvedMove | null): void {
+  /** `ranged` (pass RG): a class without moves whose weapon's profile does not advance (a thrown chakram, a bow, a
+   *  gun) attacks from its place (rangedChoreography.ts), whatever `?attack=` says. */
+  begin(actor: Container, target: Container | null, move: ResolvedMove | null, ranged = false): void {
     this.move = this.override ? null : move;
     const path = this.move?.move.path;
-    if (!path) this.style = this.override ?? pickAttackStyle(this.rng);
+    if (!path) this.style = ranged && !move ? 'ranged' : this.override ?? pickAttackStyle(this.rng);
     else if (path !== 'place') this.style = path;
     ({ dx: this.reachPx, dy: this.risePx } = measureReach(actor, target));
     this.flight = 0;

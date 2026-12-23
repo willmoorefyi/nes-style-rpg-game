@@ -3,25 +3,16 @@
  * it. Rects on the map; each door on a rect's border or the cell just outside it (4-adjacent), and walkable on foot;
  * rooms disjoint (rects and doors); the compiled `roof` box on the map; `doorArt` names both frames.
  */
-import { ValidationError } from './schemaValidation.js';
+import { ValidationError, object, isInt } from './validationPrimitives.js';
 import { terrainAllows } from '../systems/fieldRules.js';
 import { TerrainType } from '../types/index.js';
 
 const ROOM_KEYS = new Set(['id', 'rects', 'doors', 'roof']);
 const DOOR_KEYS = new Set(['x', 'y', 'doorArt']);
 
-function object(path: string, v: unknown): Record<string, unknown> {
-  if (typeof v !== 'object' || v === null || Array.isArray(v)) throw new ValidationError(`${path}: expected object`);
-  return v as Record<string, unknown>;
-}
-
 function keys(path: string, o: Record<string, unknown>, allowed: Set<string>): void {
   const extra = Object.keys(o).filter((k) => !allowed.has(k));
   if (extra.length) throw new ValidationError(`${path}: unknown key ${extra.join(', ')}`);
-}
-
-function isInt(v: unknown): v is number {
-  return typeof v === 'number' && Number.isInteger(v);
 }
 
 /** An inclusive box [x0, y0, x1, y1] on a width x height map. */

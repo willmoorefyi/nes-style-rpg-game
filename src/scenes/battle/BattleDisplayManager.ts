@@ -1,5 +1,5 @@
 import { Container, BitmapText } from 'pixi.js';
-import type { BattleStateMachine } from '../../battle/BattleStateMachine.js';
+import type { BattleView } from '../../battle/types.js';
 import type { BattleSceneConfig } from './BattleSceneTypes.js';
 import type { Window } from '../../ui/Window.js';
 import { battleArt } from '../../rendering/BattleArt.js';
@@ -58,7 +58,7 @@ export class BattleDisplayManager {
 
   constructor(
     mainContainer: Container,
-    private readonly battle: BattleStateMachine,
+    private readonly battle: BattleView,
     private readonly config: BattleSceneConfig,
     enemyWindow: Window,
   ) {
@@ -135,6 +135,18 @@ export class BattleDisplayManager {
     if (i < 0) return;
     if (pose) this.poseOverride.set(i, pose); else this.poseOverride.delete(i);
     this.refreshPoses();
+  }
+
+  /** Pass RG: a party member whose weapon is used from its place (a thrown chakram, a bow, a gun). */
+  rangedActor(sprite: Container | null): boolean {
+    const i = sprite ? this.partySprites.indexOf(sprite) : -1;
+    return i >= 0 && this.party.ranged(i);
+  }
+
+  /** Pass RG: the member's thrown weapon, `off` px from the hand (null: in the hand). */
+  throwWeapon(sprite: Container | null, off: { dx: number; dy: number; back?: true } | null): void {
+    const i = sprite ? this.partySprites.indexOf(sprite) : -1;
+    if (i >= 0) this.party.throwWeapon(i, off);
   }
 
   /** D-K3: the member's current action rises from an acting kneel (the choreography holds its motion for 6 frames). */

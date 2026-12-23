@@ -24,6 +24,8 @@ import { wireAudioEvents } from './audioEvents.js';
 import { GAME_WIDTH, GAME_HEIGHT } from './LayoutConstants.js';
 import { HALTED_TEXT, TraceLog, traceEnabled, type Overlay } from './diagnostics.js';
 import { defaultBoosts, type Boosts } from './Boosts.js';
+import { RemixWorld } from '../data/remix/RemixWorld.js';
+import { isGameMode, type GameMode } from '../types/remix.js';
 
 export const WIDTH = GAME_WIDTH;
 export const HEIGHT = GAME_HEIGHT;
@@ -57,10 +59,12 @@ export class Game {
   /** The party's field mode and the parked vehicles of every map (save v2, the retry snapshot; FieldVehicles). */
   fieldMode: FieldMode = 'walking';
   vehicles: ParkedVehicle[] = [];
-  /** A line the field shows once on its first frame (the world reset of a pre-NW save, worldReset.ts). */
-  pendingNotice: string | null = null;
   /** The playthrough's boosts (src/core/Boosts.ts; save v3): defaults on a new game and for an older save. */
   boosts: Boosts = defaultBoosts();
+  /** Pass RP: the playthrough's mode (the Remix world's overlays are in while it is remix; a save keeps it). */
+  gameMode: GameMode = 'classic';
+  /** What the next New Game starts as: the mode select sets it, `resetState` consumes it (null: `?gamemode=`, else classic). */
+  nextGameMode: GameMode | null = null;
 
   /** The scene / error trace, on with `?trace=1` (off by default; src/core/diagnostics.ts). */
   readonly trace: TraceLog | null;
@@ -101,6 +105,7 @@ export class Game {
     await SpellRegistry.init(this.data);
     await ShopRegistry.init(this.data);
     await ItemDetailLabels.init(this.data);   // pass ID: the item card's labels
+    await RemixWorld.load(this.assets);   // pass RP: the overlays of Remix mode (a failure leaves Classic only)
     await CutsceneRegistry.init(this.assets);
     
     // Initialize audio (dev ?mute=1 disables it completely, e.g. for automated browser tests)
@@ -174,6 +179,8 @@ export class Game {
     vehicles?: ParkedVehicle[];
     /** Missing keeps the current boosts (a retry: they cannot change in battle). */
     boosts?: Boosts;
+    /** Missing keeps the current mode (a retry); a save without one is classic (SaveManager.load). */
+    gameMode?: GameMode;
   }): void {
     (this as { party: PartyManager }).party = data.party;
     (this as { inventory: Inventory }).inventory = data.inventory;
@@ -184,19 +191,23 @@ export class Game {
     this.fieldMode = data.fieldMode ?? 'walking';
     this.vehicles = data.vehicles ?? [];
     if (data.boosts) this.boosts = { ...data.boosts };
+    if (data.gameMode) this.gameMode = RemixWorld.apply(data.gameMode);
   }
 
   /** A brand-new game: empty party, no gold, items or flags, no map yet, play time 0. */
   resetState(): void {
+    const gameMode = RemixWorld.apply(this.nextGameMode ?? urlGameMode());   // first: the mode sets the party's size
     this.restoreState({
-      party: new PartyManager(),
+      party: new PartyManager(RemixWorld.partySize),
       inventory: new Inventory(),
       flags: new GameFlags(),
       currentMap: '',
       playerPosition: { x: 0, y: 0 },
       playTime: 0,
       boosts: defaultBoosts(),
+      gameMode,
     });
+    this.nextGameMode = null;
     this.pendingEntrance = null;
     this.battleRetry = null;
     this.pendingBattle = null;
@@ -206,4 +217,11 @@ export class Game {
   get canvas(): HTMLCanvasElement {
     return this.app.canvas;
   }
+}
+
+/** `?gamemode=remix` (dev builds): the mode of a game started without the mode select (a debug scenario). */
+function urlGameMode(): GameMode {
+  if (!import.meta.env.DEV || typeof location === 'undefined') return 'classic';
+  const v = new URLSearchParams(location.search).get('gamemode');
+  return isGameMode(v) ? v : 'classic';
 }

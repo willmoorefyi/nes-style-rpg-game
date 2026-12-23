@@ -7,10 +7,14 @@ export type MessageSpeed = 1 | 2 | 3 | 4 | 5;
 /** How the airship flies on the world map: the tilted Mode 7 view or the top-down field (docs/MODE7_PLAN.md 7). */
 export type AirshipView = 'mode7' | 'topdown';
 
+/** How a Remix battle treats an open list or target cursor (docs/REMIX_ATB_CORE_PLAN.md 13.1): `wait` stops battle time, `active` does not. */
+export type BattleMode = 'wait' | 'active';
+
 export interface GameSettings {
   /** Battle text speed, 1 (slowest) to 5 (fastest). */
   messageSpeed: MessageSpeed;
   airshipView: AirshipView;
+  battleMode: BattleMode;
 }
 
 export const SETTINGS_KEY = 'ff.settings';
@@ -18,6 +22,9 @@ export const SETTINGS_KEY = 'ff.settings';
 export const DEFAULT_MESSAGE_SPEED: MessageSpeed = 3;
 /** Mode 7 by default since M7-3 brought the near detail (D-M8); Top-down stays a Config option and `?mode7=0`. */
 export const DEFAULT_AIRSHIP_VIEW: AirshipView = 'mode7';
+
+/** Wait by default (the user's ruling: the FF6 pattern). */
+export const DEFAULT_BATTLE_MODE: BattleMode = 'wait';
 
 let cache: GameSettings | null = null;
 
@@ -36,12 +43,16 @@ function store(): Storage | null {
   }
 }
 
+export function isBattleMode(v: unknown): v is BattleMode {
+  return v === 'wait' || v === 'active';
+}
+
 export function isAirshipView(v: unknown): v is AirshipView {
   return v === 'mode7' || v === 'topdown';
 }
 
 function load(): GameSettings {
-  const settings: GameSettings = { messageSpeed: DEFAULT_MESSAGE_SPEED, airshipView: DEFAULT_AIRSHIP_VIEW };
+  const settings: GameSettings = { messageSpeed: DEFAULT_MESSAGE_SPEED, airshipView: DEFAULT_AIRSHIP_VIEW, battleMode: DEFAULT_BATTLE_MODE };
   const s = store();
   if (!s) return settings;
   try {
@@ -53,7 +64,9 @@ function load(): GameSettings {
     const viewOk = view === undefined || isAirshipView(view);  // older settings have no airshipView: the default
     if (isMessageSpeed(rec.messageSpeed)) settings.messageSpeed = rec.messageSpeed;
     if (isAirshipView(view)) settings.airshipView = view;
-    if (!isMessageSpeed(rec.messageSpeed) || !viewOk) console.warn(`Settings: invalid ${SETTINGS_KEY} value ${raw}; using the defaults`);
+    const mode = rec.battleMode;   // older settings have no battleMode: the default, silently
+    if (isBattleMode(mode)) settings.battleMode = mode;
+    if (!isMessageSpeed(rec.messageSpeed) || !viewOk || !(mode === undefined || isBattleMode(mode))) console.warn(`Settings: invalid ${SETTINGS_KEY} value ${raw}; using the defaults`);
   } catch (err) {
     console.warn(`Settings: cannot read ${SETTINGS_KEY}; using the defaults`, err);
   }
@@ -82,6 +95,15 @@ export function setAirshipView(v: AirshipView): void {
     return;
   }
   write({ ...getSettings(), airshipView: v });
+}
+
+/** Change the Remix battle mode and write it through (a write failure is logged; the new value still applies). */
+export function setBattleMode(v: BattleMode): void {
+  if (!isBattleMode(v)) {
+    console.error(`Settings: battle mode must be 'wait' or 'active', got ${String(v)}`);
+    return;
+  }
+  write({ ...getSettings(), battleMode: v });
 }
 
 function write(next: GameSettings): void {

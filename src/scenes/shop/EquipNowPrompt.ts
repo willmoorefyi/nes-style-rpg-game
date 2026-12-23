@@ -6,10 +6,10 @@ import type { InputManager } from '../../core/InputManager.js';
 import type { EventBus } from '../../core/EventBus.js';
 import { Window } from '../../ui/Window.js';
 import { Menu, type MenuItem } from '../../ui/Menu.js';
-import { NES_FONT } from '../../ui/NESFont.js';
+import { nesStyle } from '../../ui/NESFont.js';
 import { equipFromBag, slotOf } from '../../entities/EquipmentRules.js';
 import { compareEquip } from '../shopComparison.js';
-import { FONT_SIZE, LINE_HEIGHT, MENU_LINE_HEIGHT, WINDOW_PADDING } from '../../core/LayoutConstants.js';
+import { LINE_HEIGHT, MENU_LINE_HEIGHT, WINDOW_PADDING } from '../../core/LayoutConstants.js';
 import { DETAIL_RECT } from './shopLayout.js';
 
 export const EQUIP_NOW_TITLE = 'Equip it now?';
@@ -96,7 +96,7 @@ export class EquipNowPrompt extends Window {
       height: equipPromptHeight(prompt.party.length),
     });
     this.copies = prompt.copies;
-    const title = new BitmapText({ text: prompt.title ?? EQUIP_NOW_TITLE, style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+    const title = new BitmapText({ text: prompt.title ?? EQUIP_NOW_TITLE, style: nesStyle() });
     title.position.set(this.contentX, this.contentY);
     this.addChild(title);
     this.build();

@@ -65,11 +65,12 @@ export class SlotStrip extends Container {
     private readonly names: readonly string[],
     private readonly classes: readonly CharacterClassData[],
     private readonly currentSlot: number,
+    size = 4,
   ) {
     super();
     this.position.set(SCREEN_MARGIN, 72);
-    for (let i = 0; i < 4; i++) {
-      const t = label(slotText(i, names, classes), i * 440, 0, i === currentSlot ? 0xffff00 : 0xffffff);
+    for (let i = 0; i < size; i++) {
+      const t = label(slotText(i, names, classes), i * Math.floor(1760 / size), 0, i === currentSlot ? 0xffff00 : 0xffffff);
       this.labels.push(t);
       this.addChild(t);
     }
@@ -84,8 +85,15 @@ export class SlotStrip extends Container {
   }
 }
 
-export function buildSlotDisplay(names: readonly string[], classes: readonly CharacterClassData[], currentSlot: number): SlotStrip {
-  return new SlotStrip(names, classes, currentSlot);
+export function buildSlotDisplay(names: readonly string[], classes: readonly CharacterClassData[], currentSlot: number, size = 4): SlotStrip {
+  return new SlotStrip(names, classes, currentSlot, size);
+}
+
+/** The header line: the slot being filled of `size` (pass RE1: 5 in Remix, where each class line joins once). */
+export function creationHeader(slot: number, size: number, naming: string | null, onePerLine = false): string {
+  if (slot >= size) return 'Confirm your party';
+  if (naming) return `Name the ${naming} (slot ${slot + 1}/${size})`;
+  return `Choose class for slot ${slot + 1}/${size}${onePerLine ? ' (one hero of each class)' : ''}`;
 }
 
 /** The party summary on the confirm screen: name, class and HP per member. */

@@ -79,9 +79,13 @@ Non-goals for version 1. No change to maps, quest order, story flags, enemy rost
 
 ### 3.1 Mode selection and save
 
+> Superseded in part by pass RP (`docs/REMIX_PLACEMENT_PLAN.md` D-RP8, section 2): the field is `gameMode` (`Game.gameMode`, `SaveData.gameMode`) and the dev URL key `?gamemode=remix`, because `mode` already names the party's field mode; the mode select applies the mode itself.
+
 `TitleScene` (137 lines) pushes a new lazy scene `modeSelect` before `partyCreation` when the player chooses New Game. The scene shows Classic and Remix with a two-line description of each and sets `Game.mode`. `PartyCreationScene` is at exactly 250 lines and stays untouched. It ends with `switchTo('exploration')` (line 241), so the one-time party check is pushed from the Remix `exploration` factory registered in `main.ts` (section 3.4). `Game.resetState` sets the mode from the screen, `restoreState` reads it from the save, and a battle retry keeps it. A save without the field loads as classic. The Debug menu gains `?mode=remix`.
 
 ### 3.2 Data overlays
+
+> Superseded in part by passes RG and RP: `assets/data/remix/items.yaml` holds the Remix gear records, with `access.yaml`, `shops.yaml`, `treasure-rules.yaml`, `treasure.yaml` and `drops.yaml` beside it (`docs/agents/remix-world.md`); the loader is `src/data/remix/RemixWorld.ts`. Section 3.4's list of classic files is amended in `REMIX_PLACEMENT_PLAN.md` 12.
 
 All remix content sits under `assets/data/remix/`, loaded by `src/battle/remix/remixData.ts` only when `Game.mode` is remix.
 
@@ -785,6 +789,8 @@ Stats use the real names `hp`, `strength`, `agility`, `intelligence`, `vitality`
 Exceptions to the sanity rule are intended. The cleric is a hybrid (HP +47 %, STR x2.9, VIT x2, INT -25 %) because its source has almost no fighting stats. The scholar, bard and apothecary drop to 0.52 to 0.53 of their source's strength, and the automaton to 0.53 of its agility and intelligence, because their abilities do not scale from those stats. The dark fighter, beastmaster, tinker, witch hunter and aeronaut gain intelligence from 1 to 5 to a level-40 value near 45, since their abilities scale from it and they cast nothing. Agility on the warrior sources moves only through base deltas because their growth is 1. The ATB rate moves with `agility^0.45`, so the agility changes in the table move the rate by 10 to 25 %.
 
 ### 8.2 Weapon families
+
+**Superseded 2026-12-20 by `docs/REMIX_GEAR_PLAN.md`** (23 families, primary and secondary families per line, the weapon list). The text and table below are kept for the record.
 
 Pass HW (docs/HERO_WEAPON_PLAN.md 2.3, 2026-12-10) put a fine-grained gameplay `family` on every weapon in `items.yaml` itself (sword, katana, great_sword, rapier, knife, axe, hammer, staff, nunchaku, claw; Remix adds spear, bow, gun, instrument, tome, tool), which also drives the battle look and attack motion. The Remix equipment groups below are unions of those families (sword = {sword, katana, great_sword, rapier}; axe and hammer = {axe, hammer}; book and rod = {tome, staff}), and `remix/families.yaml` tags armour only. Originally: each existing weapon and armour item gets a `family` tag in `remix/families.yaml`. `items.yaml` has no bows, guns, instruments or spears, so those families begin empty and the classes fall back to the `copyOf` equipment list in Remix until RX5 adds a short item list. Pass CG-2 added 16 FF1 gear items. They fill existing families: the Katana (usable by the `ninja` class, so only the samurai line reaches it through `copyOf`) joins the sword family and is added to the ronin line by the family tag, the Light Axe (warrior, knight and ninja) joins the axe family and the barbarian line, and the Heal Staff and Mage Staff give the cleric and warlock lines their rods. The two books for the scholar line are still needed. No missing family is filled, so the new-item count stays 22.
 

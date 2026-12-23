@@ -7911,3 +7911,243 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# Pass RP (docs/REMIX_PLACEMENT_PLAN.md): the Remix world. The Cornelia weapon counter (16 weapons in Remix) and a
+# temple chest that holds a Remix item (the Bronze Sword; a Potion in Classic).
+- id: remix_cornelia_weapons
+  name: RP - Remix, Cornelia weapon shop
+  mode: field
+  gameMode: remix
+  map: cornelia-weapon-shop
+  spawn: [2, 6]
+  facing: up
+  party:
+    - { class: tinker, name: TINK, level: 3, equipment: [], spells: [] }
+    - { class: beastmaster, name: BEAS, level: 3, equipment: [], spells: [] }
+    - { class: shieldmaiden, name: SHLD, level: 3, equipment: [], spells: [] }
+  items: { potion: 2 }
+  gold: 500
+  enemies: []
+- id: remix_temple_chest
+  name: RP - Remix, a temple chest with a Remix item
+  mode: field
+  gameMode: remix
+  map: temple-of-fiends
+  spawn: [3, 5]
+  facing: up
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [rapier, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: remix_unique_chest
+  name: RP2 - Remix, a unique in a gold chest (the Windworks)
+  mode: field
+  gameMode: remix
+  map: wnd-windworks-4
+  spawn: [30, 34]
+  facing: right
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [rapier, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: remix_top_end
+  name: RP3 - Remix, the top-end pieces in the bag (Item menu)
+  mode: field
+  gameMode: remix
+  map: wnd-windworks-4
+  spawn: [30, 34]
+  facing: right
+  party:
+    - { class: berserker, name: BSK, level: 34, equipment: [], spells: [] }
+    - { class: ninja, name: NIN, level: 34, equipment: [], spells: [] }
+  items: { labrys: 1, joyeuse: 1, masamune: 1, crystal_plate: 1, robe_of_stars: 1, opal_armlet: 1 }
+  gold: 100
+  enemies: []
+- id: remix_five_battle
+  name: RE1 - Remix, a party of five in battle (ogres)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: knight, name: KNT, level: 20, equipment: [mythril_sword, mythril_armor], spells: [] }
+    - { class: berserker, name: BSK, level: 20, equipment: [masamune], spells: [] }
+    - { class: dragoon, name: DRG, level: 20, equipment: [], spells: [] }
+    - { class: rifleman, name: RIF, level: 20, equipment: [mythril_musket, fine_powder], spells: [] }
+    - { class: white_wizard, name: WHW, level: 20, equipment: [], spells: [{ id: cure, level: 1 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [ogre, ogre, hill_gigas]
+- id: remix_atb_boss
+  name: ATB - Remix, Garland on the ATB battle (spells, items, his phase line)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: warrior, name: WAR, level: 6, equipment: [rapier, chain_mail], spells: [] }
+    - { class: thief, name: THF, level: 6, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: hunter, name: HNT, level: 6, equipment: [short_bow, leather_armor], spells: [] }
+    - { class: white_mage, name: WHM, level: 6, equipment: [staff, robe], spells: [{ id: cure, level: 1 }] }
+    - { class: black_mage, name: BLM, level: 6, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [garland]
+- id: remix_types_battle
+  name: B3b - Remix, enemy types (an armoured scorpion, a spectral shadow, a swift gargoyle; a gunner and a caster)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: warrior, name: WAR, level: 10, equipment: [rapier, chain_mail], spells: [] }
+    - { class: arquebusier, name: ARQ, level: 10, equipment: [arquebus, leather_armor], spells: [] }
+    - { class: hunter, name: HNT, level: 10, equipment: [short_bow, leather_armor], spells: [] }
+    - { class: white_mage, name: WHM, level: 10, equipment: [staff, robe], spells: [{ id: cure, level: 1 }] }
+    - { class: black_mage, name: BLM, level: 10, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: ice, level: 2 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [scorpion, shadow, gargoyle]
+- id: remix_rows_battle
+  name: B4 - Remix, rows and reach (two ogres in front, an ogre mage in the rear; three heroes in the rear; Row is the left key)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: warrior, name: WAR, level: 14, equipment: [rapier, chain_mail], spells: [] }
+    - { class: arquebusier, name: ARQ, level: 14, equipment: [arquebus, leather_armor], spells: [] }
+    - { class: hunter, name: HNT, level: 14, equipment: [short_bow, leather_armor], spells: [] }
+    - { class: thief, name: THF, level: 14, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: black_mage, name: BLM, level: 14, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: ice, level: 2 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre_mage, ogre]
+# Abilities step A1 (docs/REMIX_ABILITIES_PLAN.md 3): Defend is the right key and Row the left on the command menu; the
+# hunter's bow staggers a gargoyle (swift): its slot on the timeline moves back.
+- id: remix_defend_battle
+  name: A1 - Remix, Defend (right), Row (left) and the stagger as a delay (three gargoyles; the hunter's bow is their key)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: warrior, name: WAR, level: 10, equipment: [rapier, chain_mail], spells: [] }
+    - { class: arquebusier, name: ARQ, level: 10, equipment: [arquebus, leather_armor], spells: [] }
+    - { class: hunter, name: HNT, level: 10, equipment: [short_bow, leather_armor], spells: [] }
+    - { class: thief, name: THF, level: 10, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: black_mage, name: BLM, level: 10, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [gargoyle, gargoyle, gargoyle]
+- id: remix_mp_battle
+  name: A2 - Remix, MP (a black mage with 12 MP left and two Ethers; a knight whose Magic row is closed; the white mage at full MP)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: knight, name: KNT, level: 20, equipment: [mythril_sword, mythril_mail], spells: [] }
+    - { class: hunter, name: HNT, level: 20, equipment: [long_bow, leather_armor], spells: [] }
+    - { class: thief, name: THF, level: 20, equipment: [large_dagger, leather_armor], spells: [] }
+    - { class: white_mage, name: WHM, level: 20, equipment: [iron_staff, robe], spells: [{ id: cure, level: 1 }, { id: cure2, level: 3 }, { id: heal, level: 3 }] }
+    - { class: black_mage, name: BLM, level: 20, equipment: [large_dagger, robe], spells: [{ id: fire, level: 1 }, { id: fir2, level: 3 }, { id: ice2, level: 4 }], mp: 12 }
+  items: { potion: 5, ether: 2 }
+  gold: 100
+  enemies: [ogre, ogre_mage, ogre]
+- id: remix_cooldown_battle
+  name: A3 - Remix, item cooldowns (three hurt heroes; a Potion closes the Potion row for 10 s, the Hi-Potion row stays open)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: knight, name: KNT, level: 20, equipment: [mythril_sword, mythril_mail], spells: [], hp: 90 }
+    - { class: hunter, name: HNT, level: 20, equipment: [long_bow, leather_armor], spells: [], hp: 40 }
+    - { class: thief, name: THF, level: 20, equipment: [large_dagger, leather_armor], spells: [], hp: 40 }
+    - { class: white_mage, name: WHM, level: 20, equipment: [iron_staff, robe], spells: [{ id: cure, level: 1 }] }
+    - { class: black_mage, name: BLM, level: 20, equipment: [large_dagger, robe], spells: [{ id: fire, level: 1 }] }
+  items: { potion: 5, hi_potion: 2, ether: 1 }
+  gold: 100
+  enemies: [ogre, ogre]
+- id: remix_abilities_s
+  name: A4a - Remix abilities, Break, Shout and the monk's Focus (the Barrow King in armour and an ogre; the second row of a class with one ability)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: warrior, name: WAR, level: 15, equipment: [sabre, iron_armor], spells: [] }
+    - { class: barbarian, name: BRB, level: 15, equipment: [hand_axe, wolf_pelt], spells: [] }
+    - { class: monk, name: MNK, level: 15, equipment: [iron_nunchaku], spells: [] }
+    - { class: white_mage, name: WHM, level: 15, equipment: [iron_staff, robe], spells: [{ id: cure, level: 1 }, { id: cure2, level: 3 }] }
+    - { class: black_mage, name: BLM, level: 15, equipment: [large_dagger, robe], spells: [{ id: fire, level: 1 }, { id: fir2, level: 3 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [barrow_king, ogre]
+- id: remix_abilities_s2
+  name: A4b - Remix abilities, the promoted lines (the knight's Guard list and Cover, the berserker's Fury list and Rage, the master's Chi list - Focus and Burst)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: knight, name: KNT, level: 22, equipment: [mythril_sword, mythril_mail], spells: [] }
+    - { class: berserker, name: BSK, level: 22, equipment: [hand_axe, wolf_pelt], spells: [] }
+    - { class: master, name: MST, level: 22, equipment: [iron_nunchaku], spells: [] }
+    - { class: white_mage, name: WHM, level: 22, equipment: [iron_staff, robe], spells: [{ id: cure, level: 1 }, { id: cure2, level: 3 }], hp: 40 }
+    - { class: black_mage, name: BLM, level: 22, equipment: [large_dagger, robe], spells: [{ id: fire, level: 1 }, { id: fir2, level: 3 }], hp: 40 }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [barrow_king, ogre, ogre]
+- id: remix_abilities_r
+  name: A5 - Remix abilities, party R's promoted lines (the ninja's Shadow list - Steal and Assassinate, the ranger's Hunt list - Aim and Barrage, the rifleman's Steady)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: knight, name: KNT, level: 22, equipment: [mythril_sword, mythril_mail], spells: [] }
+    - { class: rifleman, name: RFL, level: 22, equipment: [mythril_musket, fine_powder], spells: [] }
+    - { class: ranger, name: RNG, level: 22, equipment: [long_bow, leather_armor], spells: [] }
+    - { class: ninja, name: NIN, level: 22, equipment: [large_dagger, leather_armor], spells: [] }
+    - { class: black_mage, name: BLM, level: 22, equipment: [large_dagger, robe], spells: [{ id: fire, level: 1 }, { id: fir2, level: 3 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [barrow_king, ogre, ogre, ogre]
+- id: remix_heroes_battle
+  name: B5 - Remix, the heroes' side (an ogre mage's ICE2 and two ogres on plate, leather and robes; a healer with CURE2 and HEAL; potions heal 30 %)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: warrior, name: WAR, level: 14, equipment: [rapier, chain_mail], spells: [] }
+    - { class: thief, name: THF, level: 14, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: monk, name: MNK, level: 14, equipment: [], spells: [] }
+    - { class: white_mage, name: WHM, level: 14, equipment: [staff, robe], spells: [{ id: cure, level: 1 }, { id: cure2, level: 3 }, { id: heal, level: 3 }] }
+    - { class: black_mage, name: BLM, level: 14, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: ice, level: 2 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre_mage, ogre]
+# Step B6 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 14): the Chaos fight on the ATB battle, five heroes in stage-8 gear.
+# remix_chaos plays F1 -> F4; remix_chaos_core starts F3 just above the crack (0.25) and the Core's floor (0.15).
+- id: remix_chaos
+  name: B6 - Remix, Chaos on ATB (the four forms, the interludes and arrival turns), a level-40 party of five
+  mode: battle
+  gameMode: remix
+  party: &remix_chaos_party
+    - { class: knight, name: KNGT, level: 40, equipment: [joyeuse, mythril_shield, crystal_plate, mythril_helm, pro_ring], spells: [] }
+    - { class: berserker, name: BSRK, level: 40, equipment: [labrys, behemoth_hide, mythril_helm, pro_ring], spells: [] }
+    - { class: master, name: MSTR, level: 40, equipment: [kaiser_knuckles], spells: [] }
+    - { class: white_wizard, name: WWIZ, level: 40, equipment: [seraphs_mace, elven_cloak, robe_of_stars, sages_hat, pro_ring], spells: [{ id: cure3, level: 5 }, { id: hel2, level: 5 }, { id: life, level: 5 }, { id: cur4, level: 7 }, { id: hel3, level: 7 }, { id: cure2, level: 3 }] }
+    - { class: black_wizard, name: BWIZ, level: 40, equipment: [assassins_dagger, elven_cloak, robe_of_stars, sages_hat, pro_ring], spells: [{ id: nuke, level: 8 }, { id: ice3, level: 7 }, { id: lit3, level: 6 }, { id: fir3, level: 5 }, { id: fast, level: 4 }] }
+  items: { potion: 9, hi_potion: 9, ether: 5, phoenix_down: 5 }
+  gold: 1000
+  enemies: [chaos]
+  background: assets/backgrounds/rim.webp
+- id: remix_chaos_core
+  name: B6 - Remix, Chaos on ATB from the Last Horizon (the crack, then the Core laid bare)
+  mode: battle
+  gameMode: remix
+  party: *remix_chaos_party
+  items: { potion: 9, hi_potion: 9, ether: 5, phoenix_down: 5 }
+  gold: 1000
+  enemies: [chaos_horizon]
+  enemyHp: { 0: 0.27 }
+  background: assets/backgrounds/rim.webp
+- id: remix_five_field
+  name: RE1 - Remix, a party of five on the field (Cornelia weapon shop)
+  mode: field
+  gameMode: remix
+  map: cornelia-weapon-shop
+  spawn: [2, 6]
+  facing: up
+  party:
+    - { class: warrior, name: WAR, level: 3, equipment: [rapier, chain_mail], spells: [] }
+    - { class: barbarian, name: BRB, level: 3, equipment: [], spells: [] }
+    - { class: arquebusier, name: ARQ, level: 3, equipment: [], spells: [] }
+    - { class: hunter, name: HUN, level: 3, equipment: [], spells: [] }
+    - { class: white_mage, name: WHM, level: 3, equipment: [], spells: [] }
+  items: { potion: 2 }
+  gold: 500
+  enemies: []

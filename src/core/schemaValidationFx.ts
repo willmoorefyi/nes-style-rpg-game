@@ -6,7 +6,7 @@
 import {
   EFFECT_KINDS, STATUS_POSTURES, type EffectDef, type SpellEffectsData, type StatusVisual, type StatusVisualsData,
 } from '../types/fxData.js';
-import { ValidationError } from './schemaValidation.js';
+import { ValidationError } from './validationPrimitives.js';
 
 const ATTACKS = ['melee', 'ranged'];
 const ATTACK_ANIMS = ['heavy'];

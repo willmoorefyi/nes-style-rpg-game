@@ -73,7 +73,7 @@ describe('BossAI targets by spell.targeting (FW-D)', () => {
   });
 
   it('in battle: an enemy RUSE (self) and FAST (single_ally) raise the caster, never a hero', () => {
-    for (const [spellId, stat, line] of [['ruse', 'evade', 'evasion'], ['fast', 'agility', 'speed']] as const) {
+    for (const [spellId, stat, line] of [['ruse', 'evade', 'evasion'], ['fast', 'hitMult', 'speed']] as const) {
       const heroes = makeParty(10, 'start', false);
       const bsm = new BattleStateMachine({ party: heroes, enemies: [enemyCopy('goblin')], spells: SPELLS, canRun: false }, mulberry32(4));
       bsm.setEnemyAI(0, new BossAI(only(spellId), SPELLS));

@@ -9,7 +9,7 @@ import type { ClassMoves, PlacesData, ProjectilesData } from './attackMoves.js';
 export const WEAPON_FAMILIES = ['sword', 'katana', 'great_sword', 'rapier', 'knife', 'axe', 'hammer', 'staff',
   'nunchaku', 'claw', 'spear', 'bow', 'gun', 'instrument', 'tome', 'tool',
   'polearm', 'crossbow', 'pistol', 'whip', 'flail', 'mace', 'kusarigama', 'scythe', 'chakram', 'fan', 'harpoon',
-  'flask', 'orb'] as const;
+  'flask', 'orb', 'musket'] as const;   // `musket`: pass RG's long gun (mainline), beside pass RA's `gun`: one name is still to be chosen
 export type WeaponFamily = typeof WEAPON_FAMILIES[number];
 
 /** Pass RA (plan 3): the hold groups, the families one rod render stands for. The first seven are the names a
@@ -18,11 +18,14 @@ export const HOLD_GROUPS = ['knife', 'sword', 'fencing', 'heavy', 'pole', 'nunch
   'float', 'mount'] as const;
 export type HoldGroup = typeof HOLD_GROUPS[number];
 
-export const MOTION_PROFILES = ['slash', 'heavy', 'thrust', 'bludgeon', 'flail', 'punch', 'bow', 'gun'] as const;
+export const MOTION_PROFILES = ['slash', 'heavy', 'thrust', 'bludgeon', 'flail', 'punch', 'bow', 'gun', 'throw',
+  'shoot', 'lash'] as const;
 export type MotionProfile = typeof MOTION_PROFILES[number];
 
 /** The three drawn keys of each profile, in play order; the second is the contact frame. `bludgeon` draws none: it
- *  plays the `slash` keys (`KEYS_FROM`). */
+ *  plays the `slash` keys (`KEYS_FROM`), and so
+ *  does `throw` (pass RG, the chakram: the slash is the throwing arm; the hero stays in place) and `lash` (the whip);
+ *  `shoot` plays the `thrust` keys (the arm held out: a bow, a gun or an orb on a sheet with no bow or gun keys). */
 export const PROFILE_KEYS = {
   slash: ['wind', 'strike', 'follow'],
   heavy: ['raise', 'strike', 'follow'],
@@ -33,7 +36,7 @@ export const PROFILE_KEYS = {
   gun: ['aim', 'fire', 'recover'],
 } as const;
 export type DrawnProfile = keyof typeof PROFILE_KEYS;
-export const KEYS_FROM: Partial<Record<MotionProfile, DrawnProfile>> = { bludgeon: 'slash' };
+export const KEYS_FROM: Partial<Record<MotionProfile, DrawnProfile>> = { bludgeon: 'slash', throw: 'slash', shoot: 'thrust', lash: 'slash' };
 
 /** Pass RA (plan 5.1): the keys of a class's move `<id>`: the frames `mv_<id>_k1` .. `k<n>`, bridges `mv_<id>_b1` .. `b<n>`
  *  (pass RA-F: n is 3 to 6). */
@@ -57,6 +60,9 @@ export interface ProfileMotion {
   frames: [number, number, number];
   /** The hit effect `profileEffects` draws on the contact frame. */
   effect: HitEffectName;
+  /** Pass RG, with `advance: false`: what flies to the target. `weapon`: the weapon itself, and it comes back (the
+   *  chakram). `shot`: a small streak that flies out and does not come back (an arrow, a ball, an orb's bolt). */
+  projectile?: 'weapon' | 'shot';
 }
 
 export const HIT_EFFECTS = ['slash', 'impact', 'stab', 'blunt', 'whip', 'punch', 'claw', 'arrow', 'shot'] as const;

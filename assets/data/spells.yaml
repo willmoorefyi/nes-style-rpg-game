@@ -413,7 +413,7 @@
   learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: debuff_speed
   targeting: single
-  description: Reduce speed of one enemy
+  description: One enemy strikes only once
   power: 0
   element: none
   accuracy: 64
@@ -479,7 +479,7 @@
   learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: buff_speed
   targeting: single_ally
-  description: Double attack speed of one ally
+  description: One ally strikes twice as often
   power: 0
   element: none
 - id: conf
@@ -543,7 +543,7 @@
   learnBy: [red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: debuff_speed
   targeting: all
-  description: Reduce speed of all enemies
+  description: All enemies strike only once
   power: 0
   element: none
   accuracy: 64

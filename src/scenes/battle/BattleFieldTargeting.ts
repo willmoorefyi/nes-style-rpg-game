@@ -1,6 +1,6 @@
 import { BitmapText, Container, Graphics, Sprite } from 'pixi.js';
 import type { InputManager } from '../../core/InputManager.js';
-import type { BattleStateMachine } from '../../battle/BattleStateMachine.js';
+import type { BattleView } from '../../battle/types.js';
 import type { BattleDisplayManager } from './BattleDisplayManager.js';
 import type { Character } from '../../entities/Character.js';
 import { mostHurtIndex } from '../../entities/partyTargets.js';
@@ -12,6 +12,7 @@ import { headOf } from './fx/texturePixels.js';
 import { stoneTextures } from './fx/stoneTextures.js';
 import { heroAnchor, heroRect } from './heroBody.js';
 import { colossusArrowAt, colossusIconRowTop, drawColossusBracket, labelFloor, plateColossusLabel } from './colossus/colossusCursor.js';
+import { partyId } from '../../battle/battleIds.js';
 
 /** B10: the target arrow is yellow, so it never reads as the active hero's white arrow. */
 const TARGET_ARROW = 0xffff00;
@@ -28,11 +29,13 @@ export type TargetingSound = 'cursorMove' | 'cursorSelect' | 'cursorCancel';
 /** B10: where a party-target cursor starts: the most hurt living member (lowest HP / max), by battle id. */
 export function mostHurtMemberId(party: readonly Character[]): string | undefined {
   const i = mostHurtIndex(party);
-  return i >= 0 ? `party_${i}` : undefined;
+  return i >= 0 ? partyId(i) : undefined;
 }
 
 export class BattleFieldTargeting {
   fieldTargetIndex: number = 0;
+  /** The id under the cursor: the cursor stays on it when the target list changes under it (a Remix battle in Active mode). */
+  private fieldTargetId: string | null = null;
   fieldTargetIsParty: boolean = false;
   fieldTargetCallback: ((targetId: string) => void) | null = null;
   fieldTargetCancelCallback: (() => void) | null = null;
@@ -49,7 +52,7 @@ export class BattleFieldTargeting {
 
   constructor(
     private readonly mainContainer: Container,
-    private readonly battle: BattleStateMachine,
+    private readonly battle: BattleView,
     private readonly display: BattleDisplayManager,
     private readonly input: InputManager,
     /** I3: cursor sounds while choosing a target. */
@@ -71,6 +74,7 @@ export class BattleFieldTargeting {
       return false;
     }
     this.fieldTargetIndex = Math.max(0, targets.findIndex(t => t.id === initialId));
+    this.fieldTargetId = targets[this.fieldTargetIndex].id;
 
     this.active = true;
     this.updateTargetArrow([], isParty, this.fieldTargetIndex);
@@ -81,7 +85,7 @@ export class BattleFieldTargeting {
     if (this.fieldTargetIsParty) {
       const party = this.battle.allParty;
       return party
-        .map((c, i) => ({ id: `party_${i}`, hp: c.currentHp, spriteIndex: i }))
+        .map((c, i) => ({ id: partyId(i), hp: c.currentHp, spriteIndex: i }))
         .filter(t => this.fieldTargetRevive ? t.hp <= 0 : t.hp > 0);
     }
     const allEnemies = this.battle.allEnemies;
@@ -99,13 +103,23 @@ export class BattleFieldTargeting {
       this.clearTargetArrow();
       return;
     }
+    // the list changed under the cursor (a target fell, an ally rose): stay on the same one, else on the nearest left
+    const at = targets.findIndex(t => t.id === this.fieldTargetId);
+    const index = at >= 0 ? at : Math.min(this.fieldTargetIndex, targets.length - 1);
+    if (index !== this.fieldTargetIndex || at < 0) {
+      this.fieldTargetIndex = index;
+      this.updateTargetArrow([], this.fieldTargetIsParty, index);
+    }
+    this.fieldTargetId = targets[index].id;
 
     if (this.input.isJustPressed('up')) {
       this.fieldTargetIndex = (this.fieldTargetIndex - 1 + targets.length) % targets.length;
+      this.fieldTargetId = targets[this.fieldTargetIndex].id;
       this.updateTargetArrow([], this.fieldTargetIsParty, this.fieldTargetIndex);
       this.emit('cursorMove');
     } else if (this.input.isJustPressed('down')) {
       this.fieldTargetIndex = (this.fieldTargetIndex + 1) % targets.length;
+      this.fieldTargetId = targets[this.fieldTargetIndex].id;
       this.updateTargetArrow([], this.fieldTargetIsParty, this.fieldTargetIndex);
       this.emit('cursorMove');
     } else if (this.input.isJustPressed('confirm')) {
@@ -149,7 +163,7 @@ export class BattleFieldTargeting {
     if (!enemy) return;
     const statuses = this.display.presented?.enemies[target.spriteIndex]?.statuses ?? [];
     const visuals = this.display.statusVisuals?.() ?? {};
-    const label = new BitmapText({ text: targetLine(enemy.displayName ?? enemy.data.name, statuses, visuals),
+    const label = new BitmapText({ text: targetLine(`${enemy.displayName ?? enemy.data.name}${enemy.data.typeWord ? `: ${enemy.data.typeWord}` : ''}`, statuses, visuals),
       style: { fontFamily: NES_FONT, fontSize: PANEL_FONT, fill: TARGET_ARROW } });
     // play-test item 5: with status icons above the head, the label (and its arrow) sit above the icon row
     const iconTop = iconsFor(statuses, visuals).length > 0 ? this.iconRowTop(sprite) : Infinity;

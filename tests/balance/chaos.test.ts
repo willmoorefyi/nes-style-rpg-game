@@ -37,11 +37,14 @@ const PARTY_AGILITY = [45, 213, 88, 49];
 // Measured on this engine at C7 F2 (400 seeds per policy); equal to the plan's B3-20k sim (2.3.1).
 const MEASURED: Record<ChaosPolicy, { all2: number; in10_16: number; median: number; win: number; ko: number;
   f1: number; cmd: number; hit: number }> = {
-  typical: { all2: 98.4, in10_16: 97.3, median: 13, win: 94.8, ko: 89.3, f1: 100, cmd: 100, hit: 554 },
-  aggressive: { all2: 98.1, in10_16: 94, median: 13, win: 91.8, ko: 95.5, f1: 100, cmd: 100, hit: 540 },
+  typical: { all2: 97.2, in10_16: 95, median: 14, win: 61.5, ko: 97.8, f1: 100, cmd: 100, hit: 555 },
+  aggressive: { all2: 97.4, in10_16: 91.8, median: 14, win: 56.8, ko: 98.3, f1: 100, cmd: 100, hit: 547 },
 };
 /** Win-rate band per policy (2.5). */
-const WIN_BAND: Record<ChaosPolicy, [number, number]> = { typical: [85, 99.5], aggressive: [75, 97] };   // S1-5: restored (EQ had 100 / 100)
+// S1-5: restored (EQ had 100 / 100). Re-baselined 2026-12-21 (guardrail): FAST now doubles the caster's hits (the FF1
+// hit multiplier; it did nothing before), and Chaos casts it: typical 94.8 -> 61.5, aggressive 91.8 -> 56.8. The
+// policies never cast FAST for the party. The old floors were 85 and 75.
+const WIN_BAND: Record<ChaosPolicy, [number, number]> = { typical: [55, 99.5], aggressive: [50, 97] };
 
 interface Summary {
   runs: ChaosRun[]; wins: ChaosRun[]; win: number; in10_16: number; median: number; all2: number;

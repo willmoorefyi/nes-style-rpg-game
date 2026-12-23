@@ -1,7 +1,11 @@
 import { Container } from 'pixi.js';
-import type { Scene } from '../types/index.js';
+import type { Scene, SceneName } from '../types/index.js';
 
-export class SceneManager {
+/**
+ * The scene stack. `N` is the set of names it takes: the game's `SceneName` (a typo fails to compile); a test that
+ * registers throwaway names builds a `SceneManager<string>`.
+ */
+export class SceneManager<N extends string = SceneName> {
   private scenes = new Map<string, Scene>();
   private lazyFactories = new Map<string, () => Promise<Scene>>();
   private sceneStack: Array<{ name: string; scene: Scene }> = [];
@@ -30,15 +34,15 @@ export class SceneManager {
     this.onTrace?.(`scene ${what}${name ? ` ${name}` : ''} (now ${this.currentName ?? 'none'}, stack ${this.sceneStack.length})`);
   }
 
-  register(name: string, scene: Scene): void {
+  register(name: N, scene: Scene): void {
     this.scenes.set(name, scene);
   }
 
-  registerLazy(name: string, factory: () => Promise<Scene>): void {
+  registerLazy(name: N, factory: () => Promise<Scene>): void {
     this.lazyFactories.set(name, factory);
   }
 
-  unregister(name: string): void {
+  unregister(name: N): void {
     this.scenes.delete(name);
   }
 
@@ -83,7 +87,7 @@ export class SceneManager {
     return run;
   }
 
-  switchTo(name: string): Promise<void> {
+  switchTo(name: N): Promise<void> {
     return this.gated(`switch:${name}`, async () => {
       this.trace('switchTo', name);
       const next = await this.resolve(name);
@@ -108,7 +112,7 @@ export class SceneManager {
     });
   }
 
-  push(name: string): Promise<void> {
+  push(name: N): Promise<void> {
     return this.gated(`push:${name}`, async () => {
       this.trace('push', name);
       const next = await this.resolve(name);
@@ -165,7 +169,7 @@ export class SceneManager {
     return this.currentName;
   }
 
-  get<T extends Scene>(name: string): T | undefined {
+  get<T extends Scene>(name: N): T | undefined {
     return this.scenes.get(name) as T | undefined;
   }
 }

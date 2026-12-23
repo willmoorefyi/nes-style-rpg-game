@@ -1,9 +1,8 @@
 import { Container, BitmapText } from 'pixi.js';
 import type { InputManager, TypedKey } from '../core/InputManager.js';
 import type { EventBus } from '../core/EventBus.js';
-import { NES_FONT } from './NESFont.js';
+import { nesStyle } from './NESFont.js';
 import { uiEventBus } from './uiSounds.js';
-import { FONT_SIZE } from '../core/LayoutConstants.js';
 
 export const NAME_MAX_LENGTH = 6;
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.- ';
@@ -183,7 +182,7 @@ export class NameEntryGrid extends Container {
   }
 
   private text(label: string, x: number, y: number): BitmapText {
-    const t = new BitmapText({ text: label, style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+    const t = new BitmapText({ text: label, style: nesStyle() });
     t.position.set(x, y);
     this.addChild(t);
     return t;

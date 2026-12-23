@@ -4,6 +4,8 @@ import type { Game } from '../core/Game.js';
 import { Window } from '../ui/Window.js';
 import { Menu, type MenuItem } from '../ui/Menu.js';
 import { SCREEN_MARGIN } from '../core/LayoutConstants.js';
+import { RemixWorld } from '../data/remix/RemixWorld.js';
+import { defaultRow } from '../battle/remix/remixRows.js';
 
 type Phase = 'selectFirst' | 'selectSecond';
 
@@ -33,8 +35,9 @@ export class FieldOrderScene implements Scene {
   /** `cursor`: the row the rebuilt menu starts on, so the cursor stays where the player picked (E10). */
   private buildMenu(cursor: number): void {
     if (this.menu) this.window.removeChild(this.menu);
+    const rows = RemixWorld.rules?.battle?.rows;   // step B4: in Remix each hero's battle row shows, left / right changes it
     const items: MenuItem[] = this.game.party.all.map((c, i) => ({
-      label: this.firstIdx === i ? `>${c.name}<` : c.name,
+      label: (this.firstIdx === i ? `>${c.name}<` : c.name) + (rows ? `  ${defaultRow(c, rows) === 'rear' ? 'Rear' : 'Front'}` : ''),
       value: String(i),
     }));
     this.menu = new Menu({
@@ -73,7 +76,15 @@ export class FieldOrderScene implements Scene {
   }
 
   update(_dt: number): void {
-    this.menu.update(this.game.input);
+    const { input, party } = this.game;
+    const rows = RemixWorld.rules?.battle?.rows;
+    if (rows && (input.isJustPressed('left') || input.isJustPressed('right'))) {
+      const hero = party.all[this.menu.selectedIndex];
+      hero.row = defaultRow(hero, rows) === 'rear' ? 'front' : 'rear';
+      this.buildMenu(this.menu.selectedIndex);
+      return;
+    }
+    this.menu.update(input);
   }
 
   onPause(): void {}

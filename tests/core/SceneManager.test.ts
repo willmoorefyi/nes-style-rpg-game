@@ -31,11 +31,11 @@ function createMockScene(): MockScene {
 
 describe('SceneManager', () => {
   let stage: Container;
-  let manager: SceneManager;
+  let manager: SceneManager<string>;
 
   beforeEach(() => {
     stage = new Container();
-    manager = new SceneManager(stage);
+    manager = new SceneManager<string>(stage);
   });
 
   it('registers scenes by name', () => {
@@ -332,8 +332,8 @@ function deferred<T = void>(): { promise: Promise<T>; resolve: (v: T) => void; r
 }
 
 describe('S1 / S3: scene changes in flight', () => {
-  let manager: SceneManager;
-  beforeEach(() => { manager = new SceneManager(new Container()); });
+  let manager: SceneManager<string>;
+  beforeEach(() => { manager = new SceneManager<string>(new Container()); });
 
   it('update is not forwarded while enter() is pending', async () => {
     const title = createMockScene();
@@ -424,7 +424,7 @@ describe('S1 / S3: scene changes in flight', () => {
   describe('onSettled (U2)', () => {
     it('is called once after switchTo, push and pop', async () => {
       const onSettled = vi.fn();
-      const m = new SceneManager(new Container(), { onSettled });
+      const m = new SceneManager<string>(new Container(), { onSettled });
       m.register('a', createMockScene());
       m.register('b', createMockScene());
       await m.switchTo('a');
@@ -437,7 +437,7 @@ describe('S1 / S3: scene changes in flight', () => {
 
     it('is not called again for a joined change', async () => {
       const onSettled = vi.fn();
-      const m = new SceneManager(new Container(), { onSettled });
+      const m = new SceneManager<string>(new Container(), { onSettled });
       m.register('a', createMockScene());
       const first = m.switchTo('a');
       const second = m.switchTo('a');
@@ -449,7 +449,7 @@ describe('S1 / S3: scene changes in flight', () => {
       const calls: string[] = [];
       const scene = createMockScene();
       scene.enter = vi.fn(async () => { await Promise.resolve(); calls.push('enter'); });
-      const m = new SceneManager(new Container(), { onSettled: () => calls.push('settled') });
+      const m = new SceneManager<string>(new Container(), { onSettled: () => calls.push('settled') });
       m.register('a', scene);
       await m.switchTo('a');
       expect(calls).toEqual(['enter', 'settled']);
@@ -461,8 +461,8 @@ describe('S1 / S3: scene changes in flight', () => {
     expect(SCENE_ENTRY_HOLDOFF_FRAMES).toBe(8);
     const game = new Game();
     const holdOff = vi.spyOn(game.input, 'holdOff');
-    game.scenes.register('a', createMockScene());
-    await game.scenes.switchTo('a');
+    game.scenes.register('_a', createMockScene());
+    await game.scenes.switchTo('_a');
     expect(holdOff).toHaveBeenCalledTimes(1);
     expect(holdOff).toHaveBeenCalledWith(8);
   });

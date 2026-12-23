@@ -1,0 +1,60 @@
+# Remix abilities (docs/REMIX_ABILITIES_PLAN.md 6, 7; steps A4a and A4b: party S's lines; step A5: party R's). One record per ability:
+#   id, name (the menu row, at most 8 characters), classes (the class ids that have it; a promoted class keeps its
+#   line's verb), effect (one function in src/battle/remix/abilities/), target (enemy, enemies, self, ally, allies),
+#   cooldown (own turns before it can be used again), recovery (a factor on the next fill), and the effect's numbers.
+# A class has at most three abilities.
+
+# Break: a strike at `power`; the target's armour loses `armour` of its own armour points per stack, up to `stacks`,
+# for the battle (every hero's strike on it meets the lower armour).
+- {id: break, name: Break, classes: [warrior, knight], effect: break, target: enemy, cooldown: 2, power: 0.75, armour: 0.3, stacks: 2}
+
+# Shout: every living ally's hit % rises by `hit` and its strikes deal `power` times their damage for `turns` of its own turns; each enemy is shaken `fear` of the time
+# and then rolls fear as the FEAR spell does (its magic defence, its protection). It costs the turn.
+- {id: shout, name: Shout, classes: [barbarian, berserker], effect: shout, target: allies, cooldown: 5, hit: 20, power: 1.3, turns: 3, fear: 0.35}
+
+# Cover (passive, no menu row): an enemy's single-target strike at an ally under `threshold` of its HP is taken by the
+# knight `chance` of the time (the knight alive, able to act and not the target). One roll a strike.
+- {id: cover, name: Cover, classes: [knight], effect: cover, target: self, cooldown: 0, passive: true, threshold: 0.25, chance: 0.5}
+
+# Sentinel: until the knight's next turn every single-target strike on an ally goes to the knight, who takes `taken`
+# of each. It costs the turn.
+- {id: sentinel, name: Sentinel, classes: [knight], effect: sentinel, target: self, cooldown: 5, taken: 0.7}
+
+# Rage: for the battle (it ends on a fall) the berserker's strikes deal `attack`, it takes `taken`, and its turns play
+# by themselves (Fight on a random living enemy; no menu). It costs the turn it starts.
+- {id: rage, name: Rage, classes: [berserker], effect: rage, target: self, cooldown: 0, attack: 1.6, taken: 1.3}
+
+# Focus: banks a stack (most `stacks`); the next Fight deals 1 + `power` a stack and spends them. The gauge after Focus
+# starts at `start`. While a stack is banked the hero takes `taken`, and each enemy hit that takes HP takes a stack.
+# (The stage is busy most of a battle, so a turn given up is nearly a whole strike lost: a stack is worth more than one.)
+- {id: focus, name: Focus, classes: [monk], effect: focus, target: self, cooldown: 0, stacks: 2, power: 1.5, taken: 1.15, start: 0.5}
+- {id: focus_m, name: Focus, classes: [master], effect: focus, target: self, cooldown: 0, stacks: 3, power: 1.5, taken: 1.15, start: 0.5}
+
+# Burst: spends every banked stack (it needs one): a strike at 1 + `power` a stack, then a slow recovery.
+- {id: burst, name: Burst, classes: [master], effect: burst, target: enemy, cooldown: 3, power: 2, recovery: 1.3}
+
+# --- Party R's lines (step A5) ---
+
+# Steal: a strike, then a steal roll (rules.battle.steal in access.yaml: 40 + level - the enemy's level %, 10 to 90).
+# One success an enemy a battle. The ninja's adds `bonus` points.
+- {id: steal, name: Steal, classes: [thief], effect: steal, target: enemy, cooldown: 3, power: 1}
+- {id: steal_n, name: Steal, classes: [ninja], effect: steal, target: enemy, cooldown: 3, power: 1, bonus: 15}
+
+# Assassinate. A non-boss: an instant kill at min(`most`, `chance` + level - the enemy's level) %, halved against a
+# higher level; a failure deals nothing. A boss: one strike, every landed hit a critical, at `power`.
+- {id: assassinate, name: Assassin, classes: [ninja], effect: assassinate, target: enemy, cooldown: 4, chance: 25, most: 40, power: 1.5, recovery: 1.2}
+
+# Aim: a strike that cannot miss and ignores evade and the rows, at `power`; a slow recovery. Bows and crossbows.
+- {id: aim, name: Aim, classes: [hunter, ranger], effect: aim, target: enemy, cooldown: 2, power: 1.3, recovery: 1.5, families: [bow, crossbow]}
+
+# Barrage: `strikes` strikes at `power`, each on a random living enemy; a slower recovery.
+- {id: barrage, name: Barrage, classes: [ranger], effect: barrage, target: enemies, cooldown: 4, strikes: 4, power: 0.6, recovery: 1.6, families: [bow, crossbow]}
+
+# Steady: the next shot of the battle ignores all of the target's armour and deals `power`. It costs the turn; the
+# next gauge starts at `start`. Guns only.
+- {id: steady, name: Steady, classes: [arquebusier, rifleman], effect: steady, target: self, cooldown: 3, power: 2, start: 0.5, families: [gun, musket, pistol]}
+
+# Rounds (step A5b): the player picks one of `choices`; the element rides on the rifleman's shots for the battle or
+# until another is picked. A weakness is x1.3 on the shot (and staggers), a resistance halves it. Picking costs
+# the turn and `cost` of the class's pool (Powder, rules.mp.pools).
+- {id: rounds, name: Rounds, classes: [rifleman], effect: rounds, target: self, cooldown: 0, cost: 4, choices: [fire, ice, lightning, holy], families: [gun, musket, pistol]}

@@ -40036,7 +40036,8 @@
             "name": "longgun",
             "families": [
               "gun",
-              "crossbow"
+              "crossbow",
+              "musket"
             ],
             "frames": {
               "ready": {
@@ -45903,7 +45904,8 @@
             "name": "longgun",
             "families": [
               "gun",
-              "crossbow"
+              "crossbow",
+              "musket"
             ],
             "frames": {
               "ready": {
@@ -86249,7 +86251,8 @@
             "name": "longgun",
             "families": [
               "gun",
-              "crossbow"
+              "crossbow",
+              "musket"
             ],
             "frames": {
               "ready": {
@@ -88853,7 +88856,8 @@
             "name": "longgun",
             "families": [
               "gun",
-              "crossbow"
+              "crossbow",
+              "musket"
             ],
             "frames": {
               "ready": {
@@ -95224,7 +95228,8 @@
             "name": "longgun",
             "families": [
               "gun",
-              "crossbow"
+              "crossbow",
+              "musket"
             ],
             "frames": {
               "ready": {
@@ -107910,7 +107915,8 @@
             "name": "longgun",
             "families": [
               "gun",
-              "crossbow"
+              "crossbow",
+              "musket"
             ],
             "frames": {
               "ready": {
@@ -110537,7 +110543,8 @@
             "name": "longgun",
             "families": [
               "gun",
-              "crossbow"
+              "crossbow",
+              "musket"
             ],
             "frames": {
               "ready": {
@@ -128156,7 +128163,8 @@
             "name": "longgun",
             "families": [
               "gun",
-              "crossbow"
+              "crossbow",
+              "musket"
             ],
             "frames": {
               "ready": {
@@ -133314,7 +133322,8 @@
             "name": "longgun",
             "families": [
               "gun",
-              "crossbow"
+              "crossbow",
+              "musket"
             ],
             "frames": {
               "ready": {
@@ -144498,7 +144507,8 @@
             "name": "longgun",
             "families": [
               "gun",
-              "crossbow"
+              "crossbow",
+              "musket"
             ],
             "frames": {
               "ready": {

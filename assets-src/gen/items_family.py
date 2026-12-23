@@ -12,11 +12,20 @@ ITEMS = DATA / "items.yaml"
 PREVIEW = DATA / "preview-weapons.yaml"
 
 
+REMIX = ITEMS.parent / "remix" / "items.yaml"   # pass RG: draft Remix gear, read by the art tools only
+
+
 def _rows(path: Path) -> list:
     d = yaml.safe_load(path.read_text())
     return d if isinstance(d, list) else d.get("items", d)
 
 
 def families(path: Path = ITEMS, preview: Path | None = PREVIEW) -> dict[str, str]:
-    rows = _rows(path) + (_rows(preview) if preview is not None and preview.exists() else [])
-    return {i["id"]: i["family"] for i in rows if i.get("type") == "weapon" and i.get("family")}
+    """{weapon id: family} of `path`; the default also reads the Remix gear records (pass RG) and the preview-only
+    weapons (pass RA); a classic id wins over both."""
+    out: dict[str, str] = {}
+    extra = [REMIX] if path == ITEMS and REMIX.exists() else []
+    extra += [preview] if preview is not None and preview.exists() else []
+    for p in extra + [path]:
+        out.update({i["id"]: i["family"] for i in _rows(p) if i.get("type") == "weapon" and i.get("family")})
+    return out

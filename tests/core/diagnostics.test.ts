@@ -94,12 +94,12 @@ describe('SceneManager trace', () => {
   const scene = (): Scene => ({ container: new Container(), enter: async () => {}, exit: async () => {}, update: () => {} });
 
   it('is silent without a trace and reports each switch, push, pop and failure with one', async () => {
-    const quiet = new SceneManager(new Container());
+    const quiet = new SceneManager<string>(new Container());
     quiet.register('a', scene());
     await quiet.switchTo('a');
 
     const lines: string[] = [];
-    const sm = new SceneManager(new Container(), { onTrace: (l) => lines.push(l) });
+    const sm = new SceneManager<string>(new Container(), { onTrace: (l) => lines.push(l) });
     sm.register('title', scene());
     sm.register('field', scene());
     await sm.switchTo('title');

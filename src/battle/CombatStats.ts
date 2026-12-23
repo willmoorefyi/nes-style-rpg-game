@@ -1,5 +1,6 @@
 import type { Character } from '../entities/Character.js';
 import type { ClassGrowth, EnemyData, EquipmentSlot, ItemData } from '../types/index.js';
+import type { WeaponRule } from '../types/classic.js';
 import type { EnemyInstance } from './BattleStateMachine.js';
 
 /**
@@ -8,6 +9,7 @@ import type { EnemyInstance } from './BattleStateMachine.js';
  */
 
 const ARMOUR_SLOTS: EquipmentSlot[] = ['armor', 'shield', 'helmet', 'hands'];
+const ALL_SLOTS: EquipmentSlot[] = ['weapon', ...ARMOUR_SLOTS];
 /** FF1 base evade before agility and armour weight. */
 export const BASE_EVADE = 48;
 
@@ -42,23 +44,74 @@ export function isUnarmedMartial(c: MemberView): boolean {
   return isMartial(c) && !c.getEquipped('weapon');
 }
 
-/** Weapon attack + ⌊STR/2⌋ + the TMPR buff; an unarmed Monk/Master gets ⌊STR/2⌋ + 2 × level. */
+type Wearer = Pick<MemberView, 'getEquipped'>;
+type BonusKey = 'hp' | 'agility' | 'evade' | 'magicDefense' | 'hit' | 'crit' | 'attack';
+
+/** The class's rule for the held weapon's family (pass RE1; Remix classes only), and a number under it. */
+function ruleOf(c: MemberView): WeaponRule | undefined {
+  const family = c.getEquipped('weapon')?.family ?? (isUnarmedMartial(c) ? 'unarmed' : undefined);   // step B2: bare hands have a row too
+  return family ? c.classData.weaponRules?.[family] : undefined;
+}
+const under = (n: number, factor: number | undefined): number => (factor === undefined ? n : Math.floor(n * factor));
+
+/** A worn piece that counts: ammunition (`ammoFor`) only with a weapon of its families. */
+function active(c: Wearer, item: ItemData | null): item is ItemData {
+  return !!item && (!item.ammoFor || item.ammoFor.includes(c.getEquipped('weapon')?.family ?? ''));
+}
+
+/** Pass RE1: the sum of a `bonus` over what is worn (0 for classic gear). */
+export function gearBonus(c: Wearer, key: BonusKey): number {
+  let sum = 0;
+  for (const slot of ALL_SLOTS) {
+    const item = c.getEquipped(slot);
+    if (active(c, item)) sum += item.bonus?.[key] ?? 0;
+  }
+  return sum;
+}
+
+/** What the strike is strong against: the weapon's family bonus and element, else its ammunition's. */
+export function strikeTraits(c: Wearer): Pick<ItemData, 'bonusVsFamily' | 'element'> | null {
+  const weapon = c.getEquipped('weapon');
+  const ammo = c.getEquipped('shield');
+  if (!weapon || !ammo?.ammoFor || !active(c, ammo)) return weapon;
+  return { bonusVsFamily: weapon.bonusVsFamily ?? ammo.bonusVsFamily, element: weapon.element ?? ammo.element };
+}
+
+/** Weapon attack + ⌊STR/2⌋ (Remix: by the weapon's `attackStat`) + the TMPR buff; an unarmed Monk/Master gets ⌊STR/2⌋ + 2 × level. */
 export function partyAttack(c: MemberView): number {
   const halfStr = Math.floor(c.baseStats.strength / 2);
   const weapon = c.getEquipped('weapon');
-  const base = isUnarmedMartial(c) ? halfStr + 2 * c.level : halfStr + (weapon?.stats.attack ?? 0);
-  return base + c.getBuffAmount('attack');
+  const own = under(weapon?.stats.attack ?? 0, ruleOf(c)?.attack);
+  // step B2 (Remix records only): a finesse weapon adds the better of strength and agility; a gun's or crossbow's
+  // number is its own, raised a little by the wielder's strength ("Accuracy")
+  const stat = weapon?.attackStat;
+  const armed = stat === 'fixed' ? Math.floor(own * (1 + c.baseStats.strength / (c.baseStats.strength + (weapon?.accuracyK ?? Infinity))))
+    : stat === 'finesse' ? Math.floor(Math.max(c.baseStats.strength, c.baseStats.agility * (weapon?.finesseAgility ?? 1)) / 2) + own : halfStr + own;
+  const base = isUnarmedMartial(c) ? under(halfStr + 2 * c.level, ruleOf(c)?.attack) : armed;
+  return base + c.getBuffAmount('attack') + (weapon ? gearBonus(c, 'attack') : 0);
 }
 
 /** Class base + growth × (level − 1) + the weapon's `hit`. */
 export function partyHitPercent(c: MemberView): number {
-  return grown(c.classData.hitPercent, c.level) + (c.getEquipped('weapon')?.hit ?? 0);
+  const rule = ruleOf(c);
+  return grown(rule?.hitPercent ?? c.classData.hitPercent, c.level) + under(c.getEquipped('weapon')?.hit ?? 0, rule?.hit)
+    + gearBonus(c, 'hit');
 }
 
 /** 1 + ⌊hit% / 32⌋, doubled for an unarmed Monk/Master. */
 export function partyHits(c: MemberView): number {
-  const hits = 1 + Math.floor(Math.max(0, partyHitPercent(c)) / 32);
-  return isUnarmedMartial(c) ? hits * 2 : hits;
+  const weapon = c.getEquipped('weapon');
+  // step B2: a gun's or crossbow's hits come from the piece alone (S7)
+  const hits = 1 + Math.floor(Math.max(0, weapon?.attackStat === 'fixed' ? weapon.hit ?? 0 : partyHitPercent(c)) / 32);
+  return hitsUnder(isUnarmedMartial(c) ? hits * 2 : hits, c.getBuffAmount(HIT_MULT));
+}
+
+/** The battle buff FAST and SLOW write (FF1's hit multiplier, facts "Buffs/debuffs"): +1 per FAST, -1 per SLOW. */
+export const HIT_MULT = 'hitMult';
+
+/** FF1's hit multiplier on a hit count: 1 by default, 2 under FAST (never more), 0 under SLOW; always at least one hit. */
+export function hitsUnder(hits: number, buff: number): number {
+  return Math.max(1, hits * Math.min(2, Math.max(0, 1 + buff)));
 }
 
 function armourSum(c: MemberView, field: 'weight' | 'defense'): number {
@@ -73,7 +126,7 @@ function armourSum(c: MemberView, field: 'weight' | 'defense'): number {
 
 /** 48 + AGI − Σ armour weight + the evade buff (RUSE / INVS). */
 export function partyEvade(c: Character): number {
-  return BASE_EVADE + c.stats.agility - armourSum(c, 'weight') + c.getBuffAmount('evade');
+  return BASE_EVADE + c.stats.agility - armourSum(c, 'weight') + c.getBuffAmount('evade') + gearBonus(c, 'evade');
 }
 
 /** Σ armour defense + FOG; a Monk/Master without body armour gets at least their level. */
@@ -84,12 +137,13 @@ export function partyAbsorb(c: MemberView): number {
 
 /** Class `magicDefense` base + growth × (level − 1). */
 export function partyMagicDefense(c: Character): number {
-  return grown(c.classData.magicDefense, c.level);
+  return grown(c.classData.magicDefense, c.level) + gearBonus(c, 'magicDefense');
 }
 
 /** The weapon's crit (out of 200), or 0 unarmed. */
 export function partyCrit(c: MemberView): number {
-  return c.getEquipped('weapon')?.crit ?? 0;
+  const weapon = c.getEquipped('weapon');
+  return weapon ? under(weapon.crit ?? 0, ruleOf(c)?.crit) + gearBonus(c, 'crit') : 0;
 }
 
 /** Sleep or paralysis: the target loses its turn and is easier to hit. */
@@ -112,7 +166,7 @@ export function enemyAbsorb(e: EnemyInstance): number {
 
 /** The data's hits plus the battle-only `hits` buff (a boss phase, B1). */
 export function enemyHits(e: EnemyInstance): number {
-  return (e.data.stats.hits ?? 1) + (e.buffs.get('hits') ?? 0);
+  return hitsUnder((e.data.stats.hits ?? 1) + (e.buffs.get('hits') ?? 0), e.buffs.get(HIT_MULT) ?? 0);
 }
 
 export function enemyCrit(data: EnemyData): number {

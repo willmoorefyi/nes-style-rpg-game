@@ -31,7 +31,7 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
   `SEA_CLASS`, report-only: a sea cell keeps its zone, Q4 (b)); the compile's `check_seam` (`map_checks_wrap.py`: `wrap`
   needs `sealed_edges`; the seam's 1-px colour step against the interior chunk lines, `seam: x 5.7 (interior max 6.7),
   y 7.3 (7.7)`). The user's ruling (2026-11-22): S21's band is [25, 29] (the wrapped witnesses reach L29.2) and the
-  plan's fallback seam zones (F-WR) are not used. Relocation (`worldRevalidate`, `worldReset`, `MapTransition.safeSpawn`) and
+  plan's fallback seam zones (F-WR) are not used. Relocation (`MapTransition.safeSpawn`; the save relocations were deleted at pass TD) and
   proof (g) stay planar. `build_map.py --preview` reads a wrapped map mod W (`--preview overworld 240 90 272 120 ...`)
   and `--grid` marks the seam in magenta. Seam spots `fir_s_seam_e`, `elf_s_seam_s`, `wat_s_seam_nw` (docks at sea) and
   `wnd_s_seam_landing`; previews `?mute=1&scenario=wr_ship_east | wr_ship_south | wr_air_corner | wr_air_land |
@@ -113,9 +113,8 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
   each end of a mouth and a moored fishing boat where a 3x2 box of open water fits (not by elf_port; Pravoka has the
   brig). A harbour's cells are its dock's region (`owners.claim`; Pravoka's kept rectangle is a1's), its quay edges
   beside the bay exempt (at most 20 per dock), every cell frozen against the jogs; `straits` measures a harbour's
-  lane from just off its mouth (`r["lane"]`). Saves: no `SAVE_VERSION` change (a ship on a paved cell moves to the
-  canonical berth by `worldRevalidate`'s rule 1). Tests: `tests/data/harbours.test.ts`,
-  `tests/systems/fieldRulesBerths.test.ts`, `tests/systems/harbourRevalidate.test.ts` (all six quays). Preview:
+  lane from just off its mouth (`r["lane"]`). Saves: no `SAVE_VERSION` change. Tests: `tests/data/harbours.test.ts`,
+  `tests/systems/fieldRulesBerths.test.ts`. Preview:
   `?mute=1&scenario=pt3_harbour_pravoka` (the brig at a quay berth, `a1_s_pravoka_berth`). Decisions D-W4-1..6.
 - **NW2 geography (`docs/NW2_EDITS_PLAN.md` 4-7; the checks run only over the records the specs declare: `Gorge`,
   `Hike`, `Relation`, the barrier seeds).**
@@ -189,11 +188,10 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
   leads back to its own islet, and the Sea Gate stair to `ord_bahamut` is the map's first transition (NW2's
   `wayOutSearch` takes the first). The doors come from `world_specs/later_doors.py` (`DOORS`, and `RETARGET` re-points
   pass W's frozen Bahamut door; `today_doors_data.py` stays frozen), the landings are the spots
-  `ord_s_{north,east,stack,west}_airship`. `bahamut-cave` and `bahamut-lair` are retired: a save inside one loads at
-  `cardia-deep` `bahamut_gate` / `court` (`src/systems/retiredMaps.ts`, applied first in `SaveManager.load`; a v1-v3
-  save that owns the airship still takes the D-NW8 reset). S19 is unchanged but for `maps` / `walk`. Airship only (S17
+  `ord_s_{north,east,stack,west}_airship`. `bahamut-cave` and `bahamut-lair` are retired (their save
+  relocation was deleted at pass TD). S19 is unchanged but for `maps` / `walk`. Airship only (S17
   on). Previews: `?mute=1&scenario=cd_court | cd_isles | cd_warren` (and `w_ar_lair`, `w_ar_ember`). Tests:
-  `tests/quest/ordeal/ord_o_sites.test.ts`, `ord_o_world.test.ts`, `tests/systems/retiredMaps.test.ts`.
+  `tests/quest/ordeal/ord_o_sites.test.ts`, `ord_o_world.test.ts`.
 - **The Western Keep as a ruin (KEEP, playtest 2026-12-03).** FF1's keep is a ruined castle whose only residents are
   bats and Astos: `elf/keep.py` has no courtiers, guards or mirror king; 1F holds only its two chests, 2F its chests,
   the false king and Astos (one cell, the boss set-up unchanged). Cracked mossy flags (`ar_temple_floor`), fallen

@@ -16,7 +16,7 @@ export function openShopScene(game: Game, shopId: string): void {
     console.info(`Shop ${shopId} is closed`);
     return;
   }
-  const tempName = `_shop_${shopId}`;
+  const tempName = `_shop_${shopId}` as const;
   if (shopData.type === 'inn') {
     game.scenes.register(tempName, new InnScene(game, shopData));
   } else if (shopData.type === 'magic') {

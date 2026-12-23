@@ -14,6 +14,8 @@ export interface TickSubject {
   fallText: string;
   /** A party member: the NES hero recovery rolls (pass CG-1, N4). */
   isParty?: boolean;
+  /** Remix (pass RE1 follow-up): the most a poison tick takes from an enemy. */
+  poisonCap?: number;
 }
 
 /** Pass CG-1 (N4; DIS `Battle_PlayerTryUnstun`): a paralysed hero recovers with 25 % on each of its turns. */
@@ -72,7 +74,7 @@ export function losesTurn(s: Pick<TickSubject, 'tracker' | 'getHp'>): boolean {
 export function startTurn(s: TickSubject, rng: () => number, say: (text: string) => void): TurnStart {
   if (s.getHp() <= 0) return { canAct: false, poison: 0, poisonExpired: false };
   const result = s.tracker.tick(s.maxHp);
-  const owed = { poison: result.damage, poisonExpired: result.expired.includes('poison') };
+  const owed = { poison: Math.min(result.damage, s.poisonCap ?? Infinity), poisonExpired: result.expired.includes('poison') };
   if (result.skipTurn) {
     const helpless = s.tracker.isHelpless();
     say(`${s.name} is ${s.tracker.has('sleep') ? 'asleep' : 'stunned'}!`);

@@ -3,7 +3,7 @@
  * re-exports `validateItemData`). Pass EQ adds the `hands` slot and the FF1 effect fields `bonusVsFamily`, `element`,
  * `battleSpell` and `resist`.
  */
-import { ValidationError } from './schemaValidation.js';
+import { ValidationError } from './validationPrimitives.js';
 import type { ItemData } from '../types/index.js';
 import { WEAPON_FAMILIES } from '../types/weapons.js';
 
@@ -18,6 +18,7 @@ function assertObject(path: string, v: unknown): asserts v is Record<string, unk
 }
 
 const VALID_ITEM_TYPES = ['weapon', 'armor', 'consumable', 'key'];
+const BONUS_KEYS = ['hp', 'agility', 'evade', 'magicDefense', 'hit', 'crit', 'attack'];
 const VALID_SLOTS = ['weapon', 'armor', 'shield', 'helmet', 'hands'];
 
 export function validateItemData(data: unknown): ItemData {
@@ -46,6 +47,26 @@ export function validateItemData(data: unknown): ItemData {
   if (data.resist !== undefined) {
     assertArray('ItemData.resist', data.resist);
     (data.resist as unknown[]).forEach((e, i) => assertString(`ItemData.resist[${i}]`, e));
+  }
+  // pass RE1: the Remix trait fields
+  for (const k of ['drain', 'pierce']) if (data[k] !== undefined) assertNumber(`ItemData.${k}`, data[k]);
+  if (data.bonus !== undefined) {
+    assertObject('ItemData.bonus', data.bonus);
+    for (const [k, v] of Object.entries(data.bonus)) {
+      if (!BONUS_KEYS.includes(k)) throw new ValidationError(`ItemData.bonus: unknown key ${k}`);
+      assertNumber(`ItemData.bonus.${k}`, v);
+    }
+  }
+  if (data.ammoFor !== undefined) assertArray('ItemData.ammoFor', data.ammoFor);
+  if (data.onHit !== undefined) {
+    assertObject('ItemData.onHit', data.onHit);
+    assertString('ItemData.onHit.status', data.onHit.status);
+    assertNumber('ItemData.onHit.chance', data.onHit.chance);
+  }
+  if (data.slay !== undefined) {
+    assertObject('ItemData.slay', data.slay);
+    assertNumber('ItemData.slay.chance', data.slay.chance);
+    assertNumber('ItemData.slay.maxHp', data.slay.maxHp);
   }
   return data as unknown as ItemData;
 }

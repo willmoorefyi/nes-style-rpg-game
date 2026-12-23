@@ -7,6 +7,7 @@ import {
   STATUS_FOOTER, baseLines, battleLines, equipmentLines, headerLine, spellLines,
 } from './status/statusLines.js';
 import { SCREEN_MARGIN } from '../core/LayoutConstants.js';
+import { RemixWorld } from '../data/remix/RemixWorld.js';
 
 export { spellLines } from './status/statusLines.js';
 
@@ -85,7 +86,7 @@ export class StatusScene implements Scene {
     }
     set('header', [headerLine(char, this.memberIndex, this.game.party.size)]);
     set('base', baseLines(char));
-    set('battle', ['Battle', '', ...battleLines(char)]);
+    set('battle', ['Battle', '', ...battleLines(char, RemixWorld.rules?.battle?.heroes)]);
     set('equipment', ['Equipment', '', ...equipmentLines(char)]);
     const spells = spellLines(char);
     set('spells', spells.length > 0 ? spells : ['No magic.']);

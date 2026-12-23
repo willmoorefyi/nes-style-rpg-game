@@ -48,6 +48,9 @@ labels:
   damage: Dmg/hit
   defense: Defense
   magicDefense: Mag.Def
+  armour: Armour             # Remix (step B3b): what the armour and the ward take off a hit, and the battle type
+  ward: Ward
+  type: Type
   strength: Strength
   agility: Agility
   intelligence: Intellect

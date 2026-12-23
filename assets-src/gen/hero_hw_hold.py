@@ -29,9 +29,8 @@ def load() -> tuple[dict, dict[str, str]]:
     review page holds a preview bow by its own family's hold group."""
     hold = yaml.safe_load((DATA / "weapon-motion.yaml").read_text())["idleHold"]
     items = yaml.safe_load((DATA / "items.yaml").read_text())
-    pv = DATA / "preview-weapons.yaml"
-    items = items + ((yaml.safe_load(pv.read_text()) or []) if pv.exists() else [])
-    return hold, {i["id"]: i.get("family") for i in items if i.get("type") == "weapon"}
+    from gen.items_family import families             # pass RG: the Remix gear's families too; pass RA: the preview weapons (classic ids win)
+    return hold, {**families(), **{i["id"]: i.get("family") for i in items if i.get("type") == "weapon"}}
 
 
 def load_rule() -> dict | None:

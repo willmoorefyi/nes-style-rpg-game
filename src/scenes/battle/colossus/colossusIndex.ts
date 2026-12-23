@@ -5,7 +5,6 @@
  * tiles of <= 2048 texture px. Pure (no PixiJS): the types, a reader that refuses a bad entry, and the screen geometry
  * every colossus consumer shares (anchors, the border rules, column span, visible fraction).
  */
-import type { EnemyData } from '../../../types/index.js';
 import { resolveArtEntries } from './colossusEntries.js';
 import { orbitProblems, type ColossusOrbit, type ColossusRing } from './colossusOrbits.js';
 export type { ColossusOrbit, ColossusRing } from './colossusOrbits.js';
@@ -74,18 +73,7 @@ export const NUMBER_Y: XY = [140, 740];
  *  4 px gap) stay below the message window (C6-6: 212 = 124 + 32 + 4 + 44 + 8). */
 export const HEAD_Y: XY = [124 + 32 + 4 + COLOSSUS_ROW_PX + ICON_LIFT, 760];
 
-/** The colossus form a record draws (`colossus:`, plan 3.6), or null for an atlas enemy. */
-export function colossusOf(data: EnemyData | object | null | undefined): string | null {
-  const c = data && 'colossus' in data ? data.colossus : undefined;
-  return typeof c === 'string' && c.length > 0 ? c : null;
-}
-
-/** The record's `colossusVariant` (F4's `{core: open}`), or none. */
-export function variantOf(data: EnemyData | object | null | undefined): Record<string, string> {
-  const v = data && 'colossusVariant' in data ? data.colossusVariant : undefined;
-  if (!v || typeof v !== 'object') return {};
-  return Object.fromEntries(Object.entries(v).filter((e): e is [string, string] => typeof e[1] === 'string'));
-}
+export { colossusOf, variantOf } from './colossusSpec.js';
 
 const isXY = (v: unknown): v is XY => Array.isArray(v) && v.length === 2 && v.every((n) => Number.isInteger(n));
 const isBox = (v: unknown): v is Box => Array.isArray(v) && v.length === 4 && v.every((n) => Number.isInteger(n));

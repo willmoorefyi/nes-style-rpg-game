@@ -5,7 +5,7 @@ import { Window } from '../ui/Window.js';
 import { HelpWindow } from '../ui/HelpWindow.js';
 import { Menu, type MenuItem } from '../ui/Menu.js';
 import { PartyPanel, type PartyRowData } from '../ui/PartyPanel.js';
-import { NES_FONT } from '../ui/NESFont.js';
+import { nesStyle } from '../ui/NESFont.js';
 import type { ExplorationScene } from './ExplorationScene.js';
 import { wrapText } from '../ui/textUtils.js';
 import { boostSummary } from '../core/Boosts.js';
@@ -75,7 +75,7 @@ export class FieldMenuScene implements Scene {
       const height = INFO_HEIGHT + (lines - 1) * LINE_HEIGHT;
       const w = new Window({ x: LEFT_PANE.x, y, width: LEFT_PANE.width, height });
       y += height + INFO_GAP;
-      const t = new BitmapText({ text: '', style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+      const t = new BitmapText({ text: '', style: nesStyle() });
       t.position.set(w.contentX, w.contentY);
       w.addChild(t);
       this.container.addChild(w);

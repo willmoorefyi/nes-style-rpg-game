@@ -1,17 +1,65 @@
 # Pass HW weapon shape sheets (weapon_cut.py record). Generated; edit only `shapes` rows.
 shapes:
+  arbalest:
+    box: ARBALEST
+    scale: 0.626
+    sheet: w13
+  arquebus:
+    box: ARQUEBUS
+    scale: 0.752
+    sheet: w14
+  artemis_bow:
+    box: ARTEMIS BOW
+    sheet: w12c
+  ashura:
+    box: ASHURA
+    sheet: w23
+  assassins_dagger:
+    box: ASSASSINS DAGGER
+    scale: 0.778
+    sheet: w24
   axe:
     box: AXE
     sheet: w1
   bane_sword:
     box: BANE SWORD
     sheet: w6b
+  blessed_mace:
+    box: BLESSED MACE
+    scale: 0.546
+    sheet: w16
+  blunderbuss:
+    box: BLUNDERBUSS
+    scale: 0.833
+    sheet: w14
+  bronze_sword:
+    box: BRONZE SWORD
+    scale: 0.743
+    sheet: w22
+  chain_whip:
+    box: CHAIN WHIP
+    scale: 0.775
+    sheet: w15
+  chrono_orb:
+    box: CHRONO ORB
+    sheet: w21
   claw:
     box: CLAW
     sheet: w1
+  claymore:
+    box: CLAYMORE
+    scale: 0.821
+    sheet: w22
   coral_sword:
     box: CORAL SWORD
     sheet: w5
+  crystal_orb:
+    box: CRYSTAL ORB
+    sheet: w21
+  cudgel:
+    box: CUDGEL
+    scale: 0.526
+    sheet: w16
   curved_sword:
     box: CURVED SWORD
     sheet: w2
@@ -24,58 +72,187 @@ shapes:
   dragon_claw:
     box: DRAGON CLAW
     sheet: w8
+  dragon_lance:
+    box: DRAGON LANCE
+    sheet: w11
   dragon_sword:
     box: DRAGON SWORD
     grip_dx: 2
     sheet: w6b
+  dragon_whisker:
+    box: DRAGON WHISKER
+    scale: 0.813
+    sheet: w15
+  duelling_pistol:
+    box: DUELLING PISTOL
+    scale: 0.327
+    sheet: w20
+  epee:
+    box: EPEE
+    sheet: w23
+  estoc:
+    box: ESTOC
+    sheet: w23
   excalibur:
     box: EXCALIBUR
     sheet: w4
   falchion:
     box: FALCHION
     sheet: w6
+  fire_lash:
+    box: FIRE LASH
+    scale: 0.775
+    sheet: w15
+  flamberge:
+    box: FLAMBERGE
+    scale: 0.78
+    sheet: w22
   flame_sword:
     box: FLAME SWORD
     sheet: w5
+  flintlock:
+    box: FLINTLOCK
+    scale: 0.312
+    sheet: w20
+  gastraphetes:
+    box: GASTRAPHETES
+    scale: 0.567
+    sheet: w13
+  gravity_pistol:
+    box: GRAVITY PISTOL
+    scale: 0.336
+    sheet: w20
   great_axe:
     box: GREAT AXE
     sheet: w2
   great_sword:
     box: GREAT SWORD
     sheet: w1
+  gungnir:
+    box: GUNGNIR
+    sheet: w9
+  halberd:
+    box: HALBERD
+    sheet: w11
   hammer:
     box: HAMMER
     sheet: w1
+  harvest_sickle:
+    box: HARVEST SICKLE
+    scale: 0.893
+    sheet: w19
   heal_staff:
     box: HEAL STAFF
     sheet: w7
+  holy_lance:
+    box: HOLY LANCE
+    sheet: w11
   ice_brand:
     box: ICE BRAND
     sheet: w5
+  iron_knuckles:
+    box: IRON KNUCKLES
+    scale: 0.737
+    sheet: w24
+  iron_mace:
+    box: IRON MACE
+    scale: 0.526
+    sheet: w16
   iron_staff:
     box: IRON STAFF
     sheet: w7
   iron_sword:
     box: IRON SWORD
     sheet: w5
+  javelin:
+    box: JAVELIN
+    sheet: w9
+  joyeuse:
+    box: JOYEUSE
+    sheet: w23
+  judgement_staff:
+    box: JUDGEMENT STAFF
+    sheet: w25
+  kaiser_knuckles:
+    box: KAISER KNUCKLES
+    scale: 0.667
+    sheet: w24
   katana:
     box: KATANA
     sheet: w2
+  killer_bow:
+    box: KILLER BOW
+    sheet: w12c
   knife:
     box: KNIFE
     sheet: w1
+  kodachi:
+    box: KODACHI
+    sheet: w23
+  kusarigama:
+    box: KUSARIGAMA
+    scale: 0.599
+    sheet: w18
+  labrys:
+    box: LABRYS
+    scale: 1.512
+    sheet: w26
+  leather_whip:
+    box: LEATHER WHIP
+    scale: 0.775
+    sheet: w15
   light_axe:
     box: LIGHT AXE
     sheet: w4
+  light_crossbow:
+    box: LIGHT CROSSBOW
+    scale: 0.619
+    sheet: w13
+  long_bow:
+    box: LONG BOW
+    sheet: w12c
+  long_rifle:
+    box: LONG RIFLE
+    scale: 0.746
+    sheet: w14
   long_sword:
     box: LONG SWORD
     sheet: w1
   mage_staff:
     box: MAGE STAFF
     sheet: w7
+  main_gauche:
+    box: MAIN GAUCHE
+    scale: 0.84
+    sheet: w24
   masamune:
     box: MASAMUNE
     sheet: w4
+  matchlock:
+    box: MATCHLOCK
+    scale: 0.73
+    sheet: w14
+  moonring:
+    box: MOONRING
+    sheet: w10
+  morning_star:
+    box: MORNING STAR
+    scale: 0.637
+    sheet: w17
+  mythril_bow:
+    box: MYTHRIL BOW
+    sheet: w12c
+  mythril_chakram:
+    box: MYTHRIL CHAKRAM
+    sheet: w10
+  mythril_crossbow:
+    box: MYTHRIL CROSSBOW
+    scale: 0.643
+    sheet: w13
+  mythril_flail:
+    box: MYTHRIL FLAIL
+    scale: 0.637
+    sheet: w17
   mythril_hammer:
     box: MYTHRIL HAMMER
     scale: 1
@@ -83,9 +260,26 @@ shapes:
   mythril_knife:
     box: MYTHRIL KNIFE
     sheet: w8
+  mythril_mace:
+    box: MYTHRIL MACE
+    scale: 0.526
+    sheet: w16
+  mythril_musket:
+    box: MYTHRIL MUSKET
+    scale: 0.769
+    sheet: w14
+  mythril_rapier:
+    box: MYTHRIL RAPIER
+    sheet: w23
+  mythril_spear:
+    box: MYTHRIL SPEAR
+    sheet: w9
   mythril_sword:
     box: MYTHRIL SWORD
     sheet: w5
+  naginata:
+    box: NAGINATA
+    sheet: w11
   nunchaku_rest:
     box: REST
     sheet: w3
@@ -101,24 +295,77 @@ shapes:
   nunchaku_wind:
     box: WIND
     sheet: w3
+  ogrekiller:
+    box: OGREKILLER
+    scale: 1.512
+    sheet: w25
+  orichalcum:
+    box: ORICHALCUM
+    scale: 0.778
+    sheet: w24
+  orochi:
+    box: OROCHI
+    scale: 0.599
+    sheet: w18
+  palantir:
+    box: PALANTIR
+    sheet: w21
+  pike:
+    box: PIKE
+    sheet: w11
+  pilum:
+    box: PILUM
+    sheet: w9
   power_staff:
     box: POWER STAFF
     sheet: w7
+  ragnarok:
+    box: RAGNAROK
+    scale: 0.767
+    sheet: w22
   rapier:
     box: RAPIER
     sheet: w2
+  reapers_scythe:
+    box: REAPERS SCYTHE
+    sheet: w19
+  rising_sun:
+    box: RISING SUN
+    sheet: w10
   rod:
     box: ROD
     sheet: w2
+  rowan_staff:
+    box: ROWAN STAFF
+    sheet: w25
   rune_knife:
     box: RUNE KNIFE
     sheet: w8
   rune_sword:
     box: RUNE SWORD
     sheet: w6b
+  sabretooth_claw:
+    box: SABRETOOTH CLAW
+    scale: 0.609
+    sheet: w24
   scimitar:
     box: SCIMITAR
     sheet: w6
+  scorpion_tail:
+    box: SCORPION TAIL
+    scale: 0.633
+    sheet: w17
+  seraphs_mace:
+    box: SERAPHS MACE
+    scale: 0.571
+    sheet: w16
+  shadow_chain:
+    box: SHADOW CHAIN
+    scale: 0.599
+    sheet: w18
+  short_bow:
+    box: SHORT BOW
+    sheet: w12c
   short_sword:
     box: SHORT SWORD
     sheet: w1
@@ -126,24 +373,67 @@ shapes:
     box: SILVER AXE
     scale: 1
     sheet: w8
+  skullbreaker:
+    box: SKULLBREAKER
+    scale: 0.671
+    sheet: w17
+  soul_scythe:
+    box: SOUL SCYTHE
+    sheet: w19
   staff:
     box: STAFF
     sheet: w1
+  steel_chakram:
+    box: STEEL CHAKRAM
+    sheet: w10
   sun_blade:
     box: SUN BLADE
     sheet: w4
   thor_hammer:
     box: THOR HAMMER
     sheet: w4
+  thorn_whip:
+    box: THORN WHIP
+    scale: 0.775
+    sheet: w15
+  threshing_flail:
+    box: THRESHING FLAIL
+    scale: 0.633
+    sheet: w17
+  throwing_ring:
+    box: THROWING RING
+    sheet: w10
+  titans_maul:
+    box: TITANS MAUL
+    scale: 1
+    sheet: w25
+  trident:
+    box: TRIDENT
+    sheet: w9
+  uchigatana:
+    box: UCHIGATANA
+    sheet: w23
   vorpal_sword:
     box: VORPAL SWORD
     sheet: w6b
+  war_hammer:
+    box: WAR HAMMER
+    scale: 1
+    sheet: w25
   were_sword:
     box: WERE SWORD
     sheet: w5
+  witchbane:
+    box: WITCHBANE
+    scale: 0.643
+    sheet: w13
   wizard_staff:
     box: WIZARD STAFF
     sheet: w7
+  zweihander:
+    box: ZWEIHANDER
+    scale: 0.767
+    sheet: w22
 sheets:
   w1:
     file: user_art/weapons/w1.png
@@ -213,6 +503,448 @@ sheets:
       sheet: w1
     sha256: edffad22db5f7a4dd36c42c1c48b3a7c9a9eb9fc64633bde8f8ebcdfd1166ad5
     tool: ChatGPT (user Drive pipeline)
+  w10:
+    file: user_art/weapons/w10.png
+    layout:
+      boxes:
+        MOONRING:
+        - 10
+        - 600
+        - 600
+        - 780
+        MYTHRIL CHAKRAM:
+        - 10
+        - 410
+        - 600
+        - 590
+        RISING SUN:
+        - 10
+        - 790
+        - 600
+        - 970
+        STEEL CHAKRAM:
+        - 10
+        - 220
+        - 600
+        - 400
+        THROWING RING:
+        - 10
+        - 30
+        - 600
+        - 210
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - THROWING RING
+        - 14
+      - - STEEL CHAKRAM
+        - 14
+      - - MYTHRIL CHAKRAM
+        - 14
+      - - MOONRING
+        - 14
+      - - RISING SUN
+        - 14
+      sheet: w10
+    sha256: 30b90510a19ce8277eba09ab6d31333ee31d92558ca436bd2c1d978250544b87
+    tool: Gemini (web, pass RG)
+  w11:
+    file: user_art/weapons/w11.png
+    layout:
+      boxes:
+        DRAGON LANCE:
+        - 99
+        - 636
+        - 649
+        - 733
+        HALBERD:
+        - 99
+        - 250
+        - 649
+        - 374
+        HOLY LANCE:
+        - 99
+        - 834
+        - 648
+        - 942
+        NAGINATA:
+        - 99
+        - 456
+        - 648
+        - 535
+        PIKE:
+        - 99
+        - 93
+        - 648
+        - 149
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - PIKE
+        - 67
+      - - HALBERD
+        - 67
+      - - NAGINATA
+        - 67
+      - - DRAGON LANCE
+        - 67
+      - - HOLY LANCE
+        - 67
+      sheet: w11
+    sha256: 4f312603267111041d099ee069c993ca9cabaaafe093c4fe1f98aa549468ab32
+    tool: Gemini (web, pass RG)
+  w12c:
+    file: user_art/weapons/w12c.png
+    layout:
+      boxes:
+        ARTEMIS BOW:
+        - 57
+        - 788
+        - 126
+        - 970
+        KILLER BOW:
+        - 56
+        - 606
+        - 126
+        - 774
+        LONG BOW:
+        - 61
+        - 218
+        - 126
+        - 401
+        MYTHRIL BOW:
+        - 57
+        - 416
+        - 127
+        - 583
+        SHORT BOW:
+        - 61
+        - 53
+        - 116
+        - 187
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - SHORT BOW
+        - 7
+      - - LONG BOW
+        - 8
+      - - MYTHRIL BOW
+        - 8
+      - - KILLER BOW
+        - 8
+      - - ARTEMIS BOW
+        - 8
+      sheet: w12c
+    sha256: fe8a1f5d3512a88aa8762adeab1e984f1f18499e2816bf0bfe905038f333820e
+    tool: Gemini (web, pass RG)
+  w13:
+    file: user_art/weapons/w13.png
+    layout:
+      boxes:
+        ARBALEST:
+        - 58
+        - 221
+        - 461
+        - 403
+        GASTRAPHETES:
+        - 55
+        - 796
+        - 570
+        - 977
+        LIGHT CROSSBOW:
+        - 58
+        - 47
+        - 427
+        - 202
+        MYTHRIL CROSSBOW:
+        - 58
+        - 421
+        - 438
+        - 589
+        WITCHBANE:
+        - 55
+        - 609
+        - 435
+        - 776
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - LIGHT CROSSBOW
+        - 20
+      - - ARBALEST
+        - 24
+      - - MYTHRIL CROSSBOW
+        - 24
+      - - WITCHBANE
+        - 24
+      - - GASTRAPHETES
+        - 28
+      sheet: w13
+    sha256: 62276e18043cf314de78f2083c0292c776aa5c415d34cb590417fbb289d351ad
+    tool: Gemini (web, pass RG)
+  w14:
+    file: user_art/weapons/w14.png
+    layout:
+      boxes:
+        ARQUEBUS:
+        - 58
+        - 258
+        - 490
+        - 388
+        BLUNDERBUSS:
+        - 57
+        - 642
+        - 352
+        - 767
+        LONG RIFLE:
+        - 58
+        - 831
+        - 603
+        - 966
+        MATCHLOCK:
+        - 57
+        - 73
+        - 459
+        - 193
+        MYTHRIL MUSKET:
+        - 58
+        - 452
+        - 521
+        - 577
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - MATCHLOCK
+        - 36
+      - - ARQUEBUS
+        - 40
+      - - MYTHRIL MUSKET
+        - 44
+      - - BLUNDERBUSS
+        - 30
+      - - LONG RIFLE
+        - 52
+      sheet: w14
+    sha256: 5f1955a4543171b7ce0755f7f0f1cf77191df0bfa587d07ad42e2070492c44eb
+    tool: Gemini (web, pass RG)
+  w15:
+    file: user_art/weapons/w15.png
+    layout:
+      boxes:
+        CHAIN WHIP:
+        - 99
+        - 285
+        - 561
+        - 362
+        DRAGON WHISKER:
+        - 100
+        - 854
+        - 561
+        - 931
+        FIRE LASH:
+        - 99
+        - 662
+        - 561
+        - 739
+        LEATHER WHIP:
+        - 99
+        - 93
+        - 561
+        - 170
+        THORN WHIP:
+        - 99
+        - 470
+        - 561
+        - 554
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - LEATHER WHIP
+        - 44
+      - - CHAIN WHIP
+        - 44
+      - - THORN WHIP
+        - 44
+      - - FIRE LASH
+        - 44
+      - - DRAGON WHISKER
+        - 44
+      sheet: w15
+    sha256: 7f0f68b705021372f1b1b7547f16103834c107c103f5cef732d42050e67cf463
+    tool: Gemini (web, pass RG)
+  w16:
+    file: user_art/weapons/w16.png
+    layout:
+      boxes:
+        BLESSED MACE:
+        - 99
+        - 623
+        - 561
+        - 765
+        CUDGEL:
+        - 99
+        - 73
+        - 561
+        - 176
+        IRON MACE:
+        - 99
+        - 239
+        - 561
+        - 381
+        MYTHRIL MACE:
+        - 99
+        - 432
+        - 561
+        - 573
+        SERAPHS MACE:
+        - 105
+        - 816
+        - 561
+        - 957
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - CUDGEL
+        - 31
+      - - IRON MACE
+        - 31
+      - - MYTHRIL MACE
+        - 31
+      - - BLESSED MACE
+        - 31
+      - - SERAPHS MACE
+        - 31
+      sheet: w16
+    sha256: 66a5f9a7fd7d57045ad13a2d36ef582f55599f89adc781278cbfc0bf52048bda
+    tool: Gemini (web, pass RG)
+  w17:
+    file: user_art/weapons/w17.png
+    layout:
+      boxes:
+        MORNING STAR:
+        - 99
+        - 257
+        - 559
+        - 364
+        MYTHRIL FLAIL:
+        - 98
+        - 448
+        - 558
+        - 554
+        SCORPION TAIL:
+        - 98
+        - 652
+        - 559
+        - 741
+        SKULLBREAKER:
+        - 100
+        - 803
+        - 559
+        - 965
+        THRESHING FLAIL:
+        - 98
+        - 102
+        - 559
+        - 155
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - THRESHING FLAIL
+        - 34
+      - - MORNING STAR
+        - 34
+      - - MYTHRIL FLAIL
+        - 34
+      - - SCORPION TAIL
+        - 34
+      - - SKULLBREAKER
+        - 34
+      sheet: w17
+    sha256: 66a384853749b1fc4d8ad415fa2cb95495a8cdaf5ba0f45ddb7429103c148bef
+    tool: Gemini (web, pass RG)
+  w18:
+    file: user_art/weapons/w18.png
+    layout:
+      boxes:
+        KUSARIGAMA:
+        - 99
+        - 86
+        - 561
+        - 324
+        OROCHI:
+        - 99
+        - 707
+        - 561
+        - 925
+        SHADOW CHAIN:
+        - 99
+        - 387
+        - 561
+        - 630
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - KUSARIGAMA
+        - 34
+      - - SHADOW CHAIN
+        - 34
+      - - OROCHI
+        - 34
+      sheet: w18
+    sha256: 462ac68b1223d23295a651b1574354333a9051bd6b19327c97393724706f8fdc
+    tool: Gemini (web, pass RG)
+  w19:
+    file: user_art/weapons/w19.png
+    layout:
+      boxes:
+        HARVEST SICKLE:
+        - 99
+        - 73
+        - 375
+        - 209
+        REAPERS SCYTHE:
+        - 99
+        - 266
+        - 561
+        - 459
+        SOUL SCYTHE:
+        - 99
+        - 464
+        - 560
+        - 651
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - HARVEST SICKLE
+        - 31
+      - - REAPERS SCYTHE
+        - 56
+      - - SOUL SCYTHE
+        - 56
+      sheet: w19
+    sha256: 35806070b6cc3a9a6315843ca441835b7fd0a664871b684e0e4eafb50424ffe5
+    tool: Gemini (web, pass RG)
   w2:
     file: user_art/weapons/w2.png
     layout:
@@ -266,6 +998,300 @@ sheets:
         - 30
       sheet: w2
     sha256: b9eb15ca86566b5f17c475a0bf98db6a9293db232cdc7744d11dc1973687d881
+    tool: ChatGPT (user Drive pipeline)
+  w20:
+    file: user_art/weapons/w20.png
+    layout:
+      boxes:
+        DUELLING PISTOL:
+        - 60
+        - 419
+        - 605
+        - 631
+        FLINTLOCK:
+        - 99
+        - 93
+        - 567
+        - 311
+        GRAVITY PISTOL:
+        - 111
+        - 733
+        - 547
+        - 964
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - FLINTLOCK
+        - 14
+      - - DUELLING PISTOL
+        - 18
+      - - GRAVITY PISTOL
+        - 14
+      sheet: w20
+    sha256: 52e49063dac681e82382bc9d5fc03335617aa41c393a67b0fca6c0e613be15c7
+    tool: Gemini (web, pass RG)
+  w21:
+    file: user_art/weapons/w21.png
+    layout:
+      boxes:
+        CHRONO ORB:
+        - 58
+        - 263
+        - 152
+        - 363
+        CRYSTAL ORB:
+        - 58
+        - 73
+        - 152
+        - 173
+        PALANTIR:
+        - 58
+        - 453
+        - 152
+        - 553
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - CRYSTAL ORB
+        - 11
+      - - CHRONO ORB
+        - 11
+      - - PALANTIR
+        - 11
+      sheet: w21
+    sha256: f7d8bb0a628b84a0611fb4405bb2c4f80c0508999deb7501f1892f781c1c8fc1
+    tool: Gemini (web, pass RG)
+  w22:
+    file: user_art/weapons/w22.png
+    layout:
+      boxes:
+        BRONZE SWORD:
+        - 102
+        - 79
+        - 387
+        - 165
+        CLAYMORE:
+        - 102
+        - 235
+        - 554
+        - 388
+        FLAMBERGE:
+        - 103
+        - 615
+        - 583
+        - 768
+        RAGNAROK:
+        - 103
+        - 817
+        - 585
+        - 945
+        ZWEIHANDER:
+        - 102
+        - 425
+        - 584
+        - 578
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - BRONZE SWORD
+        - 26
+      - - CLAYMORE
+        - 46
+      - - ZWEIHANDER
+        - 46
+      - - FLAMBERGE
+        - 46
+      - - RAGNAROK
+        - 46
+      sheet: w22
+    sha256: 96cc979f9a4c1dc5d7dc9e65baeae8303ea2116ab0f935f3f17788fee8dca035
+    tool: Gemini (web, pass RG)
+  w23:
+    file: user_art/weapons/w23.png
+    layout:
+      boxes:
+        ASHURA:
+        - 100
+        - 328
+        - 400
+        - 400
+        EPEE:
+        - 101
+        - 462
+        - 400
+        - 547
+        ESTOC:
+        - 100
+        - 730
+        - 400
+        - 825
+        JOYEUSE:
+        - 100
+        - 868
+        - 400
+        - 963
+        KODACHI:
+        - 94
+        - 69
+        - 332
+        - 119
+        MYTHRIL RAPIER:
+        - 101
+        - 593
+        - 400
+        - 688
+        UCHIGATANA:
+        - 100
+        - 202
+        - 400
+        - 261
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - KODACHI
+        - 29
+      - - UCHIGATANA
+        - 36
+      - - ASHURA
+        - 36
+      - - EPEE
+        - 36
+      - - MYTHRIL RAPIER
+        - 36
+      - - ESTOC
+        - 36
+      - - JOYEUSE
+        - 36
+      sheet: w23
+    sha256: 29e95801235c995ff50f490806847766646777b61e19c265b19feaa37c9c69ae
+    tool: Gemini (web, pass RG)
+  w24:
+    file: user_art/weapons/w24.png
+    layout:
+      boxes:
+        ASSASSINS DAGGER:
+        - 98
+        - 385
+        - 321
+        - 466
+        IRON KNUCKLES:
+        - 100
+        - 533
+        - 245
+        - 642
+        KAISER KNUCKLES:
+        - 99
+        - 860
+        - 272
+        - 956
+        MAIN GAUCHE:
+        - 98
+        - 46
+        - 309
+        - 167
+        ORICHALCUM:
+        - 99
+        - 223
+        - 310
+        - 312
+        SABRETOOTH CLAW:
+        - 99
+        - 699
+        - 272
+        - 795
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - MAIN GAUCHE
+        - 20
+      - - ORICHALCUM
+        - 16
+      - - ASSASSINS DAGGER
+        - 20
+      - - IRON KNUCKLES
+        - 14
+      - - SABRETOOTH CLAW
+        - 14
+      - - KAISER KNUCKLES
+        - 14
+      sheet: w24
+    sha256: 4061cfbff2910aeed963d4feddc63d17970d8235550304b5541228e1b411d099
+    tool: Gemini (web, pass RG)
+  w25:
+    file: user_art/weapons/w25.png
+    layout:
+      boxes:
+        JUDGEMENT STAFF:
+        - 104
+        - 803
+        - 559
+        - 957
+        OGREKILLER:
+        - 104
+        - 47
+        - 434
+        - 194
+        ROWAN STAFF:
+        - 104
+        - 653
+        - 559
+        - 724
+        TITANS MAUL:
+        - 130
+        - 236
+        - 494
+        - 384
+        WAR HAMMER:
+        - 137
+        - 426
+        - 494
+        - 573
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - OGREKILLER
+        - 40
+      - - TITANS MAUL
+        - 45
+      - - WAR HAMMER
+        - 45
+      - - ROWAN STAFF
+        - 56
+      - - JUDGEMENT STAFF
+        - 56
+      sheet: w25
+    sha256: 0f94202111dcc14d1eb2b627456e3abaa96f25ff05bf1d2b2ee151786f29b7f7
+    tool: Gemini (web, pass RG)
+  w26:
+    file: user_art/weapons/w26.png
+    layout:
+      boxes:
+        LABRYS:
+        - 40
+        - 30
+        - 600
+        - 210
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - LABRYS
+        - 40
+      sheet: w26
+    sha256: 8cad5835f76c4d8d364979422dadab04b0d22e0c8192edaf1649ac537d68be46
     tool: ChatGPT (user Drive pipeline)
   w3:
     file: user_art/weapons/w3.png
@@ -636,3 +1662,50 @@ sheets:
       sheet: w8b
     sha256: f5ff25f62be34d95c7b7789050f0f7d434fe6cc48c2833e157bbd9e87f5f7d8a
     tool: ChatGPT (user Drive pipeline)
+  w9:
+    file: user_art/weapons/w9.png
+    layout:
+      boxes:
+        GUNGNIR:
+        - 40
+        - 790
+        - 600
+        - 970
+        JAVELIN:
+        - 40
+        - 30
+        - 600
+        - 210
+        MYTHRIL SPEAR:
+        - 40
+        - 410
+        - 600
+        - 590
+        PILUM:
+        - 40
+        - 220
+        - 600
+        - 400
+        TRIDENT:
+        - 40
+        - 600
+        - 600
+        - 780
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - JAVELIN
+        - 56
+      - - PILUM
+        - 56
+      - - MYTHRIL SPEAR
+        - 56
+      - - TRIDENT
+        - 56
+      - - GUNGNIR
+        - 56
+      sheet: w9
+    sha256: feb16e6e95ffe0aac85f0a033242982e0749b8ccd636233086010dac96d08f24
+    tool: Gemini (web, pass RG)

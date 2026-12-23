@@ -6,7 +6,8 @@
  * draws its own entry when the index has one sharing the record's art (`colossus:`), else its art's entry. Pure.
  */
 import type { EnemyData } from '../../../types/index.js';
-import { colossusOf, type ColossusFormSpec, type ColossusIndex } from './colossusIndex.js';
+import type { ColossusFormSpec, ColossusIndex } from './colossusIndex.js';
+import { colossusOf } from './colossusSpec.js';
 
 /** The form whose art (layers, tiles, textures) an entry draws: its `art`, else its own id. */
 export const artIdOf = (id: string, f: Pick<ColossusFormSpec, 'art'>): string => f.art ?? id;

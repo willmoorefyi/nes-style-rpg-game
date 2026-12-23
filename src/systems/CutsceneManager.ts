@@ -1,7 +1,7 @@
 import type { GameFlags } from '../core/GameFlags.js';
 import type { Character } from '../entities/Character.js';
 import type { Inventory } from '../entities/Inventory.js';
-import type { ParkedVehicle, VehicleType } from '../types/index.js';
+import { VEHICLE_TYPES, type ParkedVehicle, type VehicleType } from '../types/index.js';
 import { cantCarryText, receivedText } from './pickupText.js';
 import { STAGE_STEP_TYPES, playStageStep, type StageDeps, type StageStepFields, type StageStepType } from './cutsceneStage.js';
 
@@ -63,7 +63,7 @@ export function cutsceneWarp(step: CutsceneStep): CutsceneWarp | null {
   return warp;
 }
 
-const VEHICLES: readonly VehicleType[] = ['canoe', 'ship', 'airship'];
+const VEHICLES: readonly VehicleType[] = VEHICLE_TYPES;
 
 /** The vehicle a `set_vehicle` step places, or null when it lacks a known vehicle, a map, or a place: a spot `at`
  *  of the map (NW-1; the host resolves it when that map is loaded) or an x/y pair. */

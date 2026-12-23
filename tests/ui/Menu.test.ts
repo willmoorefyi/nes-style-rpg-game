@@ -217,3 +217,20 @@ describe('I3: menus without their own bus use the shared UI bus', () => {
     }
   });
 });
+
+describe('Menu rows (pass TD W5)', () => {
+  const items = [{ label: 'One', value: '1' }, { label: 'Two', value: '2' }, { label: 'Three', value: '3' }];
+  const rows = (menu: Menu) => menu.children.filter((c) => 'text' in c && items.some((i) => i.label === c.text));
+
+  it('destroys the rows it replaces on a move and keeps as many rows as items', () => {
+    const menu = new Menu({ items });
+    const before = rows(menu);
+    expect(before).toHaveLength(3);
+    menu.update(mockInput({ down: true }));
+    expect(before.every((row) => row.destroyed)).toBe(true);
+    const after = rows(menu);
+    expect(after).toHaveLength(3);
+    expect(after.some((row) => row.destroyed)).toBe(false);
+    expect(menu.children).toHaveLength(4);   // the cursor and three rows: nothing left behind
+  });
+});

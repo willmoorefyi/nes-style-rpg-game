@@ -1,6 +1,6 @@
 import { Container, Graphics, BitmapText } from 'pixi.js';
-import { NES_FONT } from './NESFont.js';
-import { GAME_WIDTH, GAME_HEIGHT, FONT_SIZE } from '../core/LayoutConstants.js';
+import { nesStyle } from './NESFont.js';
+import { GAME_WIDTH, GAME_HEIGHT } from '../core/LayoutConstants.js';
 
 const STORAGE_KEY = 'ff1_controlsSeen';
 const AUTO_DISMISS_MS = 5000;
@@ -32,7 +32,7 @@ export class ControlsHint {
     lines.forEach((line, i) => {
       const text = new BitmapText({
         text: line,
-        style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff },
+        style: nesStyle(),
       });
       text.anchor.set(0.5, 0);
       text.position.set(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 60 + i * 48);

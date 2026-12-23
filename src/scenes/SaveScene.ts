@@ -6,9 +6,9 @@ import { Window } from '../ui/Window.js';
 import { Menu } from '../ui/Menu.js';
 import { ConfirmBox } from '../ui/ConfirmBox.js';
 import { SaveManager, type SlotSummary } from '../systems/SaveManager.js';
-import { NES_FONT } from '../ui/NESFont.js';
+import { nesStyle } from '../ui/NESFont.js';
 import { SLOT_RECTS, detailWindow, slotLabel, titleWindow } from './save/slotView.js';
-import { GAME_WIDTH, FONT_SIZE, MENU_LINE_HEIGHT } from '../core/LayoutConstants.js';
+import { GAME_WIDTH, MENU_LINE_HEIGHT } from '../core/LayoutConstants.js';
 
 export const SAVE_TITLE = 'Save: choose a slot';
 
@@ -116,7 +116,7 @@ export class SaveScene implements Scene {
       this.game.playerPosition,
       this.game.playTime,
       location,
-      { mode: this.game.fieldMode, vehicles: this.game.vehicles, boosts: this.game.boosts }, // save v2 (W1-A), v3
+      { mode: this.game.fieldMode, vehicles: this.game.vehicles, boosts: this.game.boosts, gameMode: this.game.gameMode }, // save v2 (W1-A), v3, RP
     );
     if (!ok) console.error(`Save to slot ${slotId + 1} failed`);
     // the list behind the message shows the new save (S4)
@@ -126,7 +126,7 @@ export class SaveScene implements Scene {
 
   private showResult(message: string): void {
     this.resultWindow = new Window({ x: (GAME_WIDTH - 500) / 2, y: 400, width: 500, height: 140 });
-    const label = new BitmapText({ text: message, style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+    const label = new BitmapText({ text: message, style: nesStyle() });
     label.position.set(this.resultWindow.contentX, this.resultWindow.contentY);
     this.resultWindow.addChild(label);
     this.container.addChild(this.resultWindow);

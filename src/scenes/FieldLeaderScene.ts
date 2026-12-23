@@ -41,6 +41,7 @@ export class FieldLeaderScene implements Scene {
     if (this.menu) this.window.removeChild(this.menu);
     const lead = fieldLeadMember(this.game.party);
     const members = this.game.party.all;
+    this.window.resize(720, FONT_SIZE + 12 + Math.max(4, members.length) * MENU_LINE_HEIGHT + 2 * WINDOW_PADDING);   // pass RE1: five rows
     const items: MenuItem[] = members.map((c, i) => ({ label: leaderRowLabel(c, c === lead), value: String(i) }));
     this.menu = new Menu({
       items,

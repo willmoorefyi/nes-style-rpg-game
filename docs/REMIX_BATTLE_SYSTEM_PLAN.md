@@ -1,0 +1,296 @@
+# The Remix battle system: one plan for time, formulas, enemy types and position
+
+Draft, 2026-12-21, revised after the Momus review (section 10). The user's ruling of the same day: a gun's slow reload under ATB is a main balance factor, so the formulas of `docs/REMIX_BATTLE_PLAN.md` (pass RE2) should not be tuned on the turn-based battle and then again on ATB. This document puts the battle's parts in one frame and one order. It does not restate what is written elsewhere:
+
+| Part | Where it is specified | What this plan changes |
+|---|---|---|
+| ATB: gauge, Wait and Active, cast time, timeline, round concepts, bosses' tempo | `docs/REMIX_MODE_PLAN.md` 4.1 to 4.9 | Adds weapon recovery (section 2) and stagger (section 5); five heroes (4.11, built in RE1) |
+| Damage formulas, weapon families, enemy types, the player's view | `docs/REMIX_BATTLE_PLAN.md` 2 to 5 | The unit of measure becomes damage per second (section 3); the carriers change (section 6) |
+| Rows and openings | `REMIX_MODE_PLAN.md` 4.10 | Enemy rows and `reach` (section 4) |
+| Abilities, repertoires, MP, items' cooldowns, the 62 classes | `REMIX_MODE_PLAN.md` 5 to 10 | Nothing; they come after this plan (section 8) |
+| Five heroes, multipliers, weapon rules, traits, the poison cap | built (RE1) | Carried into the Remix machine |
+
+Classic must not change. Saves need not stay loadable. Balance numbers are guardrails.
+
+## 1. The trade-offs the system is built on
+
+Each axis is a choice the player makes when building a party of five and when picking an action; each has a visible cue.
+
+| Axis | One side | The other | Seen as |
+|---|---|---|---|
+| Armour | pierce (guns, crossbows, crushing weapons), spells | plain steel | Armour % in the bestiary, the type word |
+| Ward | weapons | spells | Ward % |
+| HP pool | sustained damage per second (fast weapons, strength melee) | slow, heavy single actions (guns) | the type word "beast", the HP |
+| Evasion | accurate, many-hit, sure-hit spells, bows | heavy, low-hit weapons | "swift" |
+| Body | enchanted strikes, spells | plain steel | "spectral" |
+| Time | fast recovery (knife, claw, bow) | large hits with a long recovery (musket, crossbow, heavy) | the gauge, the timeline |
+| Position | ranged weapons and spells reach the rear; the rear is safer | melee is halved from or into the rear | rows on screen |
+| Tempo | hitting a weakness or a type's key staggers | off-type actions give the enemy its full pace | "Staggered!", the timeline |
+| Charges | spells are strong and limited (MP in the abilities pass) | weapons are free | charges |
+
+## 2. Time: recovery and reload
+
+Fill times (`REMIX_MODE_PLAN.md` 4.1, `T0 = 11.5 / agility^0.45`): at level 34 a warrior 2.24 s, the thief-copy lines (thief, hunter, arquebusier) 1.22 s, a monk 1.66 s, a black mage 2.16 s; at level 5 a warrior 4.28 s, the thief lines 2.45 s. So a level-34 thief-line hero acts 1.84 times as often as a warrior before any weapon rule. Every band below is stated per second with each line's own rate; the per-action number falls out.
+
+- **Recovery (a factor).** After Fight, the next fill takes `T0 x recovery` of the weapon's family: knife, claw, unarmed 0.85; axe, hammer, flail, great sword 1.2; every other hand weapon and the bow 1.0.
+- **Reload (seconds, on the piece).** A musket, pistol or crossbow carries `reload: seconds`. After a shot the hero's next fill takes the piece's reload time, whatever the hero's agility: the reload is the gun's, not the hands'. Start values are 1.7 x the warrior's fill time at the piece's stage level for a musket (Matchlock about 7 s, Long Rifle about 3.8 s), 1.4 x for a crossbow, 1.1 x for a pistol. A better gun reloads faster as well as hitting harder.
+- **Loaded at the start:** a gun user's first gauge is the normal one.
+- **Rules for the edge cases.** Haste and Slow multiply the rate of a recovery or reload fill as of any fill. Stagger (section 5) takes gauge points, so it costs a reloading hero the same share of the fill. A turn lost to sleep or stun, an Item use, a cancelled cast and a revive start a normal fill (`T0`). A spell's cast time is the bar before it lands (4.5); after it the fill is normal. The timeline assumes a hero repeats its last kind of action.
+- **Hit count of a gun.** The marksman rule of RE1 made a gun's hit count grow with level (1 hit at level 5, 4 at level 34), which contradicts "the damage is the gun's". Proposed: a gun's hits come from the piece's `hit` alone (open question 8); the marksman rule is then withdrawn.
+- Enemy actions keep a normal fill in this plan.
+- Defend is not in this plan: the command does not exist today and D-RX25 gives it its own gauge rule with the abilities.
+
+## 3. Formulas: fitted per second and by actions to kill
+
+The formulas, family table, pierce, spell rule and enemy types are those of `REMIX_BATTLE_PLAN.md` 2 and 3 with these changes:
+
+- **Fit per second**, against a plain enemy at the stage's level, in the home line's hands, relative to the stage sword in a warrior's hands:
+
+  | Piece (home line) | Per second | Per action, as it falls out at level 34 |
+  |---|---|---|
+  | musket (arquebusier) | 0.75 to 0.85 | about 1.35 (cycle 3.8 s against 2.24 s) |
+  | crossbow | 0.8 to 0.9 | about 1.2 |
+  | pistol | 0.8 to 0.9 | about 0.95 |
+  | heavy, in a warrior-speed line's hands | 0.95 to 1.05 | about 1.2 |
+  | bow (hunter) | 0.85 to 0.95 | about 0.5 |
+  | knife (thief) | 0.9 to 1.1 | about 0.5 |
+  | finesse pieces in a monk-speed line's hands | 0.9 to 1.05 | about 0.7 |
+
+  A fast line's single action is small by design: it acts nearly twice as often. No hero's damage per second against plain is over 1.25 of the stage warrior's at stages 2, 5, 8.
+- **Actions to kill.** Late non-boss enemies have at most 900 HP in Remix against a level-34 swing over 1,000, so a random fight is one action per enemy and no trade-off shows. The Remix enemy file's HP is fitted so that a plain enemy of a stage takes 2 to 3 average hero actions of that stage's party (beasts 4 to 5), and a random formation 10 to 20 seconds of clock. `rules.enemyHp` (1.5) becomes the stage table that does this. This is the largest balance change of the plan and is reported fight by fight.
+- **The match-up table** carries three views: per action, per second, and seconds to kill one enemy of the type. Asserts (stage 8 unless said): musket against armoured at least 1.3 per action and at least 1.0 per second of the sword; musket against a beast at most 0.85 per second, and the beast takes the gunner at least 1.5 times as long as it takes the monk; the earlier asserts of `REMIX_BATTLE_PLAN.md` 5.2 per second.
+- **Spells** are fitted per target and per cast against charges in B2; MP (the abilities pass) re-fits their cost, not their damage.
+- **Heals and the heroes' side** (B5) are fitted in the same frame: enemy damage per second against healing per second and HP.
+
+## 4. Position: rows and reach
+
+`REMIX_MODE_PLAN.md` 4.10 for the heroes (front weight 2, rear weight 1; rear deals and takes half physical; Row command; openings). Added:
+
+- **Enemy rows by call.** The Remix enemy file gives a `row: rear` to named enemies (archers, casters that do not brawl); every other enemy, and every boss, is front. No rule derives it: a rule on `spells` would put golems, the Death Knight and Astos behind. A formation whose members are all rear has no rear.
+- **Reach.** Items carry `reach: ranged` (every bow, crossbow, musket, pistol and chakram; named thrown pieces; not a family by default). Enemies use the field that exists (`attack: ranged`, today only the dragon), extended by calls. Ranged strikes and spells ignore rows both ways.
+- A melee strike from the rear on a rear enemy multiplies (x0.25), which is the stacking floor of 4.10.
+- **Layout.** `EnemyLayoutAi` packs columns by size with the largest furthest from the party, and has no notion of a line. B4 adds a rear band behind the front columns; formations of nine and the huge sizes get their own fit test, and a formation that cannot show two lines is all front.
+- The five-slot weights of RE1 are replaced by the row weights when rows land.
+
+## 5. Tempo: stagger
+
+A **single-target** action that meets the target's elemental weakness, or is the key of its type (a pierce of 0.6 or more on armoured, an enchanted strike on spectral, a strong-against strike on swift), staggers: the target's gauge falls by 25 points (bosses 12), never below 0, at most once between two of the target's own turns. All-target spells never stagger (33 enemies are weak to fire; FIR2 would stagger whole formations each cast). Not during the first-strike freeze. It does not stack with an ability's delay on the same turn (D-RX21's rule). A held gauge during an enemy cast is not moved.
+
+Bound by construction: a non-boss enemy's actions fall by at most 20 %, a boss's by at most 10.7 %. Measured in B4: 10 to 18 % against a single type with its key in the party. Five heroes cannot lock an enemy.
+
+**As built (B4, section 13):** 40 points (bosses 20), and the gauge may go under empty (the points are owed). Measured: 1.4 to 7.2 % of the enemies' actions, not 10 to 18 %.
+
+## 6. Engine and carriers
+
+- **Machine.** The Remix battle runs on its own machine under `src/battle/remix/` (D-RX3). It calls the classic resolution functions for what does not change (statuses, items, targeting, rewards) and its own for what does.
+- **What is shared as it is:** `StatusTracker`, `StatusTick`, `turnTick`, `enemyHp`, `Rewards`, `EnemyAI.selectTarget`, `checkBossPhases`. **What needs an adapter** (round-shaped today): `openingRound` (`skipsEnemyTurns`, `runAlwaysSucceeds` are keyed to round 1), `bossForms` (queue, turn, arrival), `BossAI` (`turnNumber`), item reservation, `BattleAnimationController` (`round_end`), `TurnList`.
+- **Scene.** A `BattleView` interface (the read-only surface the 16 view modules of `src/scenes/battle/` use: the party, the enemies, the living lists, the next action) is extracted first, as type-only edits; a thin `RemixBattleScene` then reuses the display modules, menus and one action's animation sequence. `BattleScene.ts` (553 of 594) is not grown.
+- **Formulas.** In B1 the Remix machine uses the classic `PhysicalAttack` and `SpellExecutor` with RE1's field reads as they are. In B2 the hero-against-enemy formulas move to `src/battle/remix/remixDamage.ts`, called by the Remix machine. One classic file gains a field read: `CombatStats.partyAttack` (`attackStat`), because `Character.stats` and the shop read it. The classic machine's Remix field reads (`damageScale`, the weapon traits) are removed when the turn-based Remix path is removed.
+- **Isolation.** `tests/data/remixIsolation.test.ts` lists `src/battle/remix/` and `src/scenes/battle/remix/` as Remix modules.
+
+## 7. Found by the tech-debt pass (2026-12-21), verified
+
+| Finding | What the code does | Handling |
+|---|---|---|
+| FAST and SLOW write an `agility` buff that nothing reads | Confirmed: in Classic the two spells have no effect (FF1's FAST doubles the hit multiplier) | Remix: Haste and Slow on the gauge (4.2). Classic: a fix changes Classic battles, so only on the user's word (open question 5) |
+| `peekNextAction()` can draw from the RNG | Only when the queued target is dead, and the draw is the one the action would make; the hazard is the view calling it during display updates | The Remix prediction is pure, with a test. Classic left |
+| `executeResistSpell` says "Party gains" for an enemy caster | Confirmed (one caster, `vampire_lord`; the spell also does nothing for enemies); no test pins the line | Text fixed in B0; the missing effect is noted for the Classic fidelity list |
+| `BattleTrigger` passes `Math.random` to `openingFor` | True, and nothing else there is injected either; `Game` has no RNG source and the harness does not use the trigger | B0: an optional `rng` parameter defaulting to `Math.random` (as `dropRng`), outcome-neutral for Classic; the Remix scene passes one seed source to opening, machine and drops |
+
+## 8. Order
+
+Each step ends on `npm run play`; B1 and B5 get their own plan and review.
+
+| Step | Content | Acceptance |
+|---|---|---|
+| B0 | The text fix and the `rng` parameter; Remix kits by stage (parties S and R); the harness's Remix mode on the turn-based fight; the Classic replay hash; the `BattleView` interface | Seeded turn-based Remix fights replay; Classic hash recorded; no behaviour change |
+| B1 (own plan) | ATB core: machine, clock, Wait mode, gauges, a text timeline (the icons are an art ask), Fight, Magic, Item, Run, statuses, Haste and Slow, openings on gauges, boss tempo, **a per-stage enemy tempo** (enemies act about once per average hero action at every stage), `checkBossPhases` at turn boundaries, five heroes; classic damage; the clock harness | The pinned fill times and round-concept tests of 4.1 to 4.8; RE1's six fights within 15 points of their turn-based win rates; every `bossPhases` fight completes in the harness; a browser battle |
+| B3a (beside B1) | The time-free half of the enemy types: stages, the types script, the calls for stages 6 to 8 and bosses, the per-action match-up table | `--check`; every enemy has a row |
+| B2 (done, section 11) | Formulas, recovery, reload, the retune, enemy HP by actions to kill; every enemy plain | Section 3's bands |
+| B3b (done, section 12) | Types switched on; the player's view | The three-view match-up table; the fights |
+| B4 (done, section 13) | Rows and reach on both sides, openings, stagger, the layout's rear band | Sections 4 and 5; layout fit tests |
+| B5 (done: `docs/REMIX_HEROES_SIDE_PLAN.md`, result in its section 11) | The heroes' side and heals | Its bands |
+| B6 (done: result in section 14) | Chaos under ATB: form chains, interludes, arrival, the colossus view | The mode plan's Chaos row |
+| Then | Abilities with Defend, MP, item cooldowns, stat deltas (the mode plan's RX2 to RX5). **Built 2026-12-22** as `REMIX_ABILITIES_PLAN.md` steps A1 to A5 (Defend, MP, item cooldowns, the abilities of parties S and R); with the rifleman's Rounds and Powder (A5b); not built: stat deltas, the other lines (that plan's section 1) | theirs |
+
+- The turn-based Remix battle stays the path for the Chaos fight until B6, and is removed after B6. From B1 every other Remix battle is ATB.
+- RE1's measurements (its section 8.3) and the `remix_five_battle` scenario are re-made in B1.
+- Playable: after B1 (ATB, today's numbers), after B3b (the trade-offs), after B4 (position and tempo).
+
+## 9. Decisions (user, 2026-12-21)
+
+| # | Decision |
+|---|---|
+| S1 | ATB core first, then the formulas (the order of section 8). |
+| S2 | A separate Remix machine, and a thin Remix scene over a shared view interface. |
+| S3 | **The clock runs as in FF6.** Gauges fill while an action animates; actions queue and play one at a time; a full gauge waits for its place. This caps what a fast hero gains when the queue is busy. Active and Wait are a Config setting as in FF6: Active never stops the gauges; Wait stops them only while a list or a target cursor is open (the spell list, the item list, targeting), not on the command menu. This replaces D-RX11 and the clock table of `REMIX_MODE_PLAN.md` 4.4. |
+| S4 | The heroes' side gets percentage armour and ward too (B5). |
+| S5 | Classic FAST and SLOW are fixed (done: the FF1 hit multiplier; guide note in `docs/agents/gameplay-rules.md`). Chaos stays as it now measures (typical 61.5 %, aggressive 56.8 %): no retune. |
+| S6 | Remix has no turn-based option once ATB is complete. |
+| S7 | **Guns** (replaces "hits from the gun alone" and the marksman rule of RE1). The gun sets the damage of a shot, the number of hits (from the piece's `hit` only; extra hits are too valuable to give by level) and the reload time. The wielder adds two small things: **Accuracy**, the gun lines' name for the strength stat on their screens, raises a shot's damage by `accuracy / (accuracy + K)` (start K = 150: +11 % at level 5, +34 % at level 34 for the arquebusier line), and agility shortens the reload by `100 / (100 + agility x 0.25)` (8 % at level 5, 27 % at level 34; a hand weapon's fill time halves over the same levels). So a rifleman or a sky captain grows with level, but far less than the gun matters. The same rule serves crossbows. Numbers are fitted in B2. |
+| S8 | Enemy HP is raised so that fights last (section 3, actions to kill). **Battles should be a challenge:** the fits aim at the lower half of each win band, and a Remix five must be measurably harder than a Classic four at the same level (RE1 measured them about level). |
+| S9 | Run is a menu row in B1. |
+| S10 | Enemy slots show on the timeline. |
+
+**What S3 changes in the plan.** Animation time becomes a balance input. With five heroes at 0.45 to 0.82 actions a second each and up to nine enemies, and an action on screen for about a second, the stage would be full all the time and neither agility nor a reload would matter. So B1 fits the gauge constant (11.5 in `T0`) against the measured lengths of the action animations so that the stage is busy 50 to 70 % of the time in a five-against-four fight at stages 2, 5 and 8, the headless clock models each action's time on stage, and the battle-speed setting scales animations and gauges together. The boss tempo arithmetic of 4.8 is re-derived under the queue.
+
+## 10. What the review changed (Momus, 2026-12-21)
+
+1. The per-second bands ignored agility (a thief-line hero acts 1.84 times as often as a warrior) and could not be met; they are restated per second with each line's rate, and the gun's cycle is a reload time in seconds on the piece.
+2. Late random enemies die to one action, so per-second numbers decided nothing: enemy HP is fitted by actions to kill.
+3. Enemy tempo moved into B1 (its acceptance needs it); the clock harness is B1's, not B0's; Defend left to the abilities; the timeline starts as text; the time-free half of the types runs beside B1.
+4. The turn-based path is kept for Chaos until B6 instead of being removed at B1.
+5. "Shared, not forked" is now a list of what is shared and what needs an adapter; the scene is a thin one over an extracted view interface; the claim that the classic machine loses its Remix reads at B1 is withdrawn (they go with the turn-based path), and `CombatStats.partyAttack` is named as the one classic file B2 touches.
+6. Stagger: single-target only, a reachable band (10 to 18 %), no bulwark key, the freeze and stacking rules.
+7. Rows: by call and the existing `attack: ranged`, not by a rule; rear on rear and the layout are stated.
+8. The tech-debt findings are corrected to what the code does.
+
+## 11. B2 result (2026-12-22)
+
+Built: the Remix formulas for a hero's Fight and damage spell on an enemy, weapon recovery, reload, the family table, the gun and heavy retune, enemy HP by stage, the plain enemy. Enemy attacks and spells on heroes, heals and statuses are unchanged (B5). Classic is unchanged (its replay hash test passes).
+
+**Where it lives.** `rules.battle` in `assets/data/remix/access.yaml` (the constants, `plain`, `enemyHp`, `bossHp`, `spellPower`, `families`); `src/data/remix/remixFamilies.ts` writes a family's rule onto the Remix item record; `src/battle/remix/remixDamage.ts` (pure formulas), `remixFight.ts` (the Fight, the spell, the fill after a Fight); `AtbClock.reset(id, next)` carries the one-off fill; `CombatStats.partyAttack / partyHits` read `attackStat`; `SpellExecutor` has an optional `enemySpellDamage` hook that only the Remix machine sets.
+
+**Measured** (party R unless said; `ATB_REPORT=1 npx vitest run tests/balance/remixMatchups.test.ts tests/balance/remixAtb.test.ts`, `ATB_FIT=1 npx vitest run tests/balance/remixFit.test.ts`):
+
+| | G2 | G5 | G8 |
+|---|---|---|---|
+| Random fight, median seconds | 15 | 21 | 24 |
+| Hero actions per enemy killed | 2.7 | 3.17 | 3.44 |
+| Wins | 100 % | 100 % | 100 % |
+| Musket: actions per warrior action (steady) | 0.54 | 0.69 | 0.75 |
+| Crossbow | 0.59 | 0.77 | 0.83 |
+| Knife (thief) | 1.52 | 1.7 | 1.44 |
+| Axe (barbarian) | 0.86 | 0.88 | 0.89 |
+| Thief per warrior action in real fights | 1.59 | 1.75 | 1.57 |
+
+Per second against the stage sword, steady state: musket 0.79 to 0.84 at every stage (band 0.75 to 0.85), pistol 0.78 to 0.81, crossbow 0.85 to 0.9 at G1, G5, G8 (0.69 at G4, 0.77 at G7), bow 0.85 to 1.01, whip 0.86 to 1.01, the top heavy pieces 1.0, claws 0.97 to 1.22. No hero is over 1.25.
+
+Spells, the black mage's damage to one target over the warrior's swing: FIRE 1.06 at G1, ICE 0.87 at G2; the newest all-enemy spell 0.32 to 0.37 a target at G3 and G4, 0.3 to 0.36 at G5 to G8.
+
+Reference fights on ATB (wins S / R, median seconds): Garland 100 / 100 (27, 26); nine pirates 100 / 100 (19, 17); Astos 65.5 / 70 (30, 25); the Vampire 91.5 / 99.5 (17, 16); Lich 39 / 49 (34, 34); the Ashen Queen 87.5 / 87 (22, 23); the Tusk King 100 / 100 (36, 36); Lord Nocturne 100 / 100 (36, 37).
+
+**B2 decisions log.**
+
+1. **Reload is a factor, not seconds.** The clock is relative to the battle on the field (decision of B1), so a reload in seconds would be a different share of a fight at each stage. A piece's reload is `reload` fills of a hero of its stage's reference agility (musket 3.0, crossbow 2.6, pistol 2.1), shortened by the wielder's agility by `(100 + 0.25 x AGI) / (100 + 0.25 x ref)`. The reference party's mean agility includes its fast lines, so 3.0 fills is about 1.3 to 1.85 warrior fills.
+2. **A gun's hits are the piece's** (`1 + floor(hit / 32)`): Matchlock 1, Arquebus 2, the Long Rifle 3. The marksman rule stays for the land roll only.
+3. **"Accuracy"**: a fixed piece's attack is `weapon x (1 + STR / (STR + 150))`, as ruled.
+4. **Finesse** counts agility at 0.75 (`finesseAgility`): at 1.0 the thief lines' pieces fitted to negative attack numbers.
+5. **Bare hands** of the monk and jester lines are 0.6 of the Classic number (a `rules.weapons` row on the `unarmed` family) and recover in 0.85: at 1.0 a monk dealt 1.5 to 2.75 times the warrior per second.
+6. **Enemy HP by stage** (`enemyHp` 1.3, 2.2, 2.1, 1.9, 1.7, 2.5, 2.5, 3.6 for stages 1 to 8). An enemy takes about 3 hero actions and a random fight 15 to 25 s. The plan's "2 to 3 actions" and "10 to 20 s" do not both hold under the queue's pace; the actions were kept and the seconds given up (guardrail bands 2 to 4 actions).
+7. **Boss HP** x1.5, stage 4 x1.75, stage 5 x2.5 (the Ashen Queen was won 99 % of the time at 1.5).
+8. **Lich's tempo is 0.5** (`TEMPO` in `assets-src/tools/remix_enemy_types.py`): his holds and sleeps at tempo 1 left the reference parties 15 to 19 %; his HP hardly moves that number.
+9. **Spell power overrides** (`spellPower`): one `intScale` (100) cannot serve the first spells and the late ones, so FIRE and LIT are 16, ICE 40, FIR2 and LIT2 22, ICE2 26, FIR3 42. After G2 the first single-target spells fall to 0.05 to 0.35 of a swing: single-target damage magic for the late game is the abilities pass's.
+10. **The cap guardrail was re-baselined**: thief per warrior action is now the agility cap times the knife's recovery (band 1.5 to 1.8, was 1.35 to 1.65). `busy` stays 2.5; the mean wait is 1.5 to 2.1 s.
+11. **A gun is loaded at the start**, and a random fight is one or two actions a hero, so in short fights a gunner's opening shot decides his share; the steady rates above are measured against sparring foes (`tests/helpers/remixSpar.ts`).
+12. **Not retuned**: the finesse pieces (rapier 0.66 to 0.82, knife 0.59 at G4, chakram 0.81 to 0.92 per second) and the Classic heavy pieces (the barbarian's known axe gap at G2 to G4); the stage-4 pieces sit low (Arbalest 0.69, War Hammer 0.67) because the stage-4 warrior baseline is strong. The four easy reference fights (Garland, the pirates, the Tusk King, Lord Nocturne) stay at 100 %: the final aim of every boss fight is B5's, with the heroes' side.
+13. **The turn-based path** (kept for Chaos until B6) sees the new attack stats and HP tables but not the armour formula, recovery or reload; `tests/balance/remixReference.test.ts` was re-baselined and is a reference, not a target.
+
+## 12. B3b result (2026-12-22)
+
+Built: the seven enemy types of `REMIX_BATTLE_PLAN.md` 3 on every enemy, the enchanted rule, and the player's view of both.
+
+**Where it lives.** `TYPES` in `assets-src/tools/remix_enemy_types.py` (the tool writes `type` into `remix/enemies.yaml`); `rules.battle.types`, `enchanted` and `bonusVsType` in `access.yaml`; `remixBattle.typedEnemy` puts a type's armour, ward, HP factor, evade, word and hint on the battle copy; `remixFight.ts` has `enchantedStrike`, `typeAim` and the spectral share; `weaponTraits` reads `baseHp` for a slay.
+
+**The roster**: plain 47, beast 35, armoured 21, warded 20, swift 18, bulwark 10, spectral 7. Stages 1 and 2 are plain but for one beast each; every stage from 3 has at least four types among its random enemies.
+
+**The match-up table at G8** (per second, over the warrior's sword against plain; `ATB_REPORT=1 npx vitest run tests/balance/remixTypes.test.ts` prints all three views at G2, G5, G8):
+
+| | plain | armoured | beast | warded | bulwark | swift | spectral |
+|---|---|---|---|---|---|---|---|
+| sword (Estoc) | 1 | 0.5 | 1 | 1 | 0.62 | 0.69 | 0.25 |
+| axe (Labrys) | 1.02 | 0.6 | 1.14 | 1.1 | 0.71 | 0.57 | 1.02 |
+| knife | 1.05 | 0.55 | 1.21 | 1.15 | 0.67 | 0.61 | 1.05 |
+| bow | 1 | 0.52 | 1.15 | 1.09 | 0.64 | 0.81 | 1 |
+| crossbow | 0.91 | 0.58 | 0.99 | 0.96 | 0.67 | 0.65 | 0.91 |
+| musket (Long Rifle) | 0.78 | 0.65 | 0.81 | 0.8 | 0.7 | 0.7 | 0.78 |
+| monk (Kaiser Knuckles) | 1.15 | 0.6 | 1.32 | 1.26 | 0.73 | 1.01 | 1.15 |
+| NUKE, a target | 0.39 | 0.45 | 0.39 | 0.15 | 0.45 | 0.39 | 0.44 |
+
+Per action the musket against armoured is 1.74 of the sword there (1.3 per second); against a beast 0.8 of it per second.
+
+**Fights** (party S / R): random fights 14 to 26 s, 2.3 to 4.1 hero actions per kill, wins 95 to 100 % except party S at G7 (88 %). Reference fights: Astos 54 / 61.5 %, the Vampire 95.5 / 99.5 %, Lich 26.5 / 47.5 %, the Ashen Queen 68 / 71 %; the other four 100 %.
+
+**B3b decisions log.**
+
+1. **Every type is a hand call** (`TYPES`); the plan's statistical proposer was dropped (158 rows, and its dry run needed a call for most).
+2. **Beast**: HP x1.4 (plan 1.6) and no extra hit from stage 5: with both, party S won 73 to 77 % of random fights at G5 and G7. The extra hit belongs with the heroes' side (B5).
+3. **Bulwark**: armour 25 to 80 and HP x1.15 (plan 30 to 90, x1.3): two earth elementals left party S 5.5 % against Lich.
+4. **Swift**: evade +30 to +120 (plan +70): at +70 a level-34 hit% made swift the easiest type. A bow's answer is +40 hit on the land roll only; the FF1 strong bonus (an extra hit and +4 attack) made the Short Bow 3.8 times itself. The bow against swift is 1.17 of the sword there at G8 (the plan asked 1.2; guardrail 1.1).
+5. **Enemy HP by stage** lowered at stages 4 to 8 (1.8, 1.55, 2.15, 2.25, 3.1) to keep an enemy near 3.5 hero actions with the types on; stage-4 bosses x1.5.
+6. **Lich's tempo is 0.4.** Party S (steel, one caster) against his two bulwarks is the type system's first real penalty: 26.5 %. Left for B5, with the heroes' side.
+7. **The player's view**: the type word on the target line; a hint the first time a type is met (one flag a type, `remix_type_met_<type>`), shown after the encounter line and before the gauges start; the log's marks `thru`, `WEAK`, `res`; the bestiary's Armour and Ward as what they take off a hit ("-50%") and the Type in Vitality's place, the hint after the description; item help lines "Passes 80% of armour", "Reloads", "Strong vs swift", "Enchanted". Classic gear worn in Remix keeps its classic help line.
+8. **Slimes**: Green Slime and Black Flan are spectral (steel a quarter, spells whole) instead of Classic's absorb 255, as planned.
+9. Scenario `remix_types_battle` (an armoured, a spectral and a swift enemy; a gunner and a caster).
+
+## 13. B4 result (2026-12-22)
+
+Built: rows and reach on both sides, the Row command, the three formations, stagger, and the enemy layout's rear band.
+
+**Where it lives.** `src/battle/remix/remixRows.ts` (`BattleRows`: the heroes' rows, the enemies' cover, the targeting weights, the factor on a strike; `defaultRow`, `formationFor`, `formationOpening`); `rules.battle.rows` and `rules.battle.stagger` in `access.yaml`; `reach: ranged` on the bow, chakram, musket, pistol and crossbow family rules; `REAR` in `assets-src/tools/remix_enemy_types.py` (writes `row: rear`); `Character.row` (saved); `RemixBattleMachine.stagger` and `AtbClock.take`; `remixFight.keyStrike`; `EnemyLayoutAi` (`rear` on a box); `remixRowView.ts` (a rear hero stands 96 px further from the enemies); `FieldOrderScene` (left / right changes the row in Remix); `BattleTrigger` rolls the formation.
+
+**Measured** (`ATB_REPORT=1 npx vitest run tests/balance/remixAtb.test.ts tests/balance/remixRows.test.ts`):
+
+| Fight | Party S before / after | Party R before / after |
+|---|---|---|
+| Astos and three gargoyles, G3 | 54 / 56 | 61.5 / 64 |
+| Vampire, G4 | 95.5 / 95 | 99.5 / 100 |
+| Lich and two earth elementals, G4 | 26.5 / 35.5 | 47.5 / 60.5 |
+| The Ashen Queen and a fire lizard, G5 | 68 / 65.5 | 71 / 92.5 |
+
+Random fights: 15 to 27 s, wins 97 to 100 %; the on-level cap 1.62 / 1.72 / 1.58. Garland, the pirates, the Tusk King and Nocturne stay at 100 %.
+
+Stagger, as the share of the enemies' actions it takes (party R with a bow, sparring foes, 12 seeds): three gargoyles 4.5 %, three scorpions 1.4 %, the Moon Sentinel 7.2 %.
+
+**Decisions log**
+
+1. **The rows live in the machine** (`BattleRows`); the player's choice is `Character.row`, and a class's default applies until one is made (`rules.battle.rows.rearClasses`). A Row command in battle is kept after the battle.
+2. **An enemy of the rear is covered only while an enemy of the front lives**, read at each strike.
+3. **An AI's single hero target is drawn again by the row weights** (one more draw): a boss pattern that names "a hero" follows the rows.
+4. **Rear calls**: Ogre Mage, Dark Wizard, Medusa, Earth Medusa, Rakshasa, Spirit Naga, Water Naga, Pyrolisk. No enemy is called ranged yet (`RANGED` is empty; the dragon keeps its field).
+5. **Stagger is 40 points (bosses 20) and may leave the gauge under empty.** With the plan's 25 / 12 and a floor at empty it took 0.6 to 2.6 % of the enemies' actions: a stagger that landed just after the target's turn cost nothing and used up the turn's one stagger, and the stage is busy 94 to 98 % of the time in a five-hero fight, so most of an enemy's turn is the wait for the stage, not the fill. Owing the points and raising them gives 1.4 to 7.2 %, still under the plan's 10 to 18 %. Raising it further is a tuning call for the abilities pass (a delay in stage places, not gauge points, is what would bite).
+6. **A queued enemy that is staggered loses its place** in the queue (the timeline shows it).
+7. **Flank** uses the first strike's gauges and freeze, x1.25 on every hero strike, and a certain Run. **Surrounded** halves the Run chance. One draw decides the formation, after the classic roll, in random battles only.
+8. **Rows make the heroes safer**: party R's three rear heroes are all ranged, so the rear costs them nothing (the Ashen Queen 71 to 92.5 %, Lich 47.5 to 60.5 %). Re-baselined; the challenge on the heroes' side is B5's.
+9. **Layout**: rear columns first (furthest from the party). A formation that needs a worse pass for two lines, or cannot fit them, is laid out as one line; a formation with no rear enemy is laid out exactly as before (the golden layouts are unchanged).
+10. The log writes a Row action as `NAME ROW rear`; a stagger adds ` STG`.
+
+**Not built**: the mirrored view of a Back Attack and the two-sided view of Surrounded (the banner line and the rules only); the step between the rows is a snap, not an animation; the Order screen shows the row as a word, with no picture.
+
+Scenario `remix_rows_battle`.
+
+## 14. B6 result (2026-12-22)
+
+Every Remix battle is now an ATB battle: `BattleTrigger` opens the Remix scene for a form chain too (the Chaos fight), with its forms and no Run.
+
+**Built**
+
+- **The machine** (`RemixBattleMachine`, `remixForms.changeForm`): the classic form rules (`bossForms.resolvePendingForms`) run at the turn boundary, right after the action that reached a form's floor. The floor stops that hit (the classic `setEnemyHp`), the change is carried on the staged action (`StagedAction.formChange`), the new form takes its own pace and loses Haste, Slow, its statuses and a stagger's mark. With an arrival turn the new form goes to the head of the queue with a full gauge, and an action it had waiting is dropped (the mode plan's cast-cancel rule: an enemy chooses at its turn, so nothing was cast). One change an action; the chain runs F1 to F4.
+- **The slam** uses the Remix enemy roll (`slamAttack.executeSlam` takes the roll as a parameter; Classic passes none and is unchanged).
+- **The scene** (`remixInterludes.ts`, `RemixBattleScene`): the classic `FormChangeView` plays the interlude once the action that brought the change has played; battle time stands still for it, and the arrival turn follows. A phase line that names a script (the crack) plays that script in place of the line. The colossus view works as in Classic (the routed poses; `peekNextAction` gives the action on stage for the cast kind). The sky dim ends with the battle.
+- **Chaos's own numbers**: `remix/enemies.yaml` rows may carry `hp`, `attack` and `spell`, factors on the stage's boss tables (`OWN` in `assets-src/tools/remix_enemy_types.py`). The four forms: `hp: 1.4, attack: 0.7, spell: 0.6` (a pool of 42,000).
+- Scenarios `remix_chaos` (F1 to F4) and `remix_chaos_core` (F3 from just above the crack).
+
+**Measured** (`tests/balance/remixChaos.test.ts`, 400 seeds a policy; party S of the Remix kits at stage 8 and level 40: knight, berserker, master, white wizard, black wizard; no items)
+
+| Policy | Win | Median party turns | Median seconds | Chaos's actions by form | Every form acts twice |
+|---|---|---|---|---|---|
+| typical | 90.25 % | 60 | 98 | 4 / 4 / 4 / 3 | 100 % of wins |
+| aggressive | 77.75 % | 57 | 94 | 4 / 4 / 4 / 3 | 100 % of wins |
+
+Invariants over the 800 runs: the forms come in chain order, each change is followed by the new form's turn, and the crack is said before the Core.
+
+**Decisions log**
+
+1. The party is party S of the Remix kits at level 40, not the classic `chaos_forms` four plus a black wizard: the classic party wears Classic gear, which a Remix save cannot hold.
+2. With stage 8's boss factors alone (HP 1.5, attack 6.2, spell 2.5) the fight measured 66 % in 43 party turns: the factors are fitted to the level-34 bosses. Chaos takes its own factors instead of a stage of its own.
+3. The typical policy sits in the lower half of the plan's [85, 98] band (the user's ruling: a battle is a challenge). The aggressive policy (heals at 30 % only) measures 77.75 %, under the band; with attack 0.65 it measures 84.75 % and typical 94 %. Kept at 0.7; a guardrail, pinned.
+4. Not measured with a jester (the mode plan's settled item 19): the class has no Showstopper yet (the abilities pass).
+5. The harness's policies carry no items; the scenario's party has potions and phoenix downs, so play is easier than the table.
+6. Browser (headless, `?mute=1`; shots under `$TF_WIP_DIR/review/remix-atb/b6/`): `remix_chaos` to victory through the three interludes and the crack with Fight alone (79.5 battle seconds), `remix_chaos_core` to victory; no console warnings. Seen and left: a command menu that was open stays on screen during an interlude (it takes no input until the interlude ends); a number over the Sovereign's head can cross the timeline row.
+
+**Left for later**
+
+- The turn-based Remix path (the classic scene with Remix records, `damageScale`, `tests/helpers/remixFights.ts`' turn-based reference) now runs only when `atb.yaml` fails to load. Its removal is a cleanup of its own, with the abilities pass.
+- Showstopper against the forms; a new form's pace is tested only through the real records (all four are bosses of one tempo).
+

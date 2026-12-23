@@ -8,7 +8,7 @@ export type BestiaryStep = (typeof BESTIARY_STEPS)[number];
 export type BestiaryAnimLabel = 'attack' | 'heavy' | 'ranged' | 'hurt' | 'cast' | 'special' | 'charge' | 'daze';
 export type BestiaryAttackKind = 'melee' | 'heavy' | 'ranged';
 
-export const BESTIARY_LABEL_KEYS = ['title', 'boss', 'hp', 'attack', 'hits', 'damage', 'defense', 'magicDefense',
+export const BESTIARY_LABEL_KEYS = ['title', 'boss', 'hp', 'attack', 'hits', 'damage', 'defense', 'magicDefense', 'armour', 'ward', 'type',
   'strength', 'agility', 'intelligence', 'vitality', 'luck', 'accuracy', 'evade', 'family', 'size', 'attacks', 'xp', 'gold',
   'weak', 'resist', 'immune', 'absorb', 'statusHit', 'actions', 'spells', 'habitat', 'none', 'unknown', 'blank', 'paused',
   'noArt', 'noData', 'info', 'specials', 'onHit', 'noDescription'] as const;

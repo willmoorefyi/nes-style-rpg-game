@@ -13,7 +13,7 @@ import { validateStatusVisuals } from '../../src/core/schemaValidationFx.js';
 import { Character } from '../../src/entities/Character.js';
 import { enemyStatusOf, type DebugScenario } from '../../src/systems/DebugScenarioLoader.js';
 import { isStatus } from '../../src/systems/debugParty.js';
-import { formationFits } from '../../src/scenes/battle/EnemyLayoutAi.js';
+import { formationFits } from '../../src/rendering/EnemyLayoutAi.js';
 import { hasKneel } from '../../src/scenes/bestiary/BestiaryPreview.js';
 import { isWeak } from '../../src/scenes/battle/kneelChoreography.js';
 import { layoutInput } from '../helpers/atlasFrames.js';

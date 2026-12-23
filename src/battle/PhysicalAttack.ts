@@ -4,8 +4,9 @@ import type { EnemyInstance } from './BattleStateMachine.js';
 import { physicalAttack, type PhysicalResult } from './DamageFormula.js';
 import {
   enemyAbsorb, enemyAccuracy, enemyAttack, enemyCrit, enemyEvade, enemyHits,
-  partyAbsorb, partyAttack, partyCrit, partyEvade, partyHitPercent, partyHits,
+  partyAbsorb, partyAttack, partyCrit, partyEvade, partyHitPercent, partyHits, strikeTraits, hitsUnder, HIT_MULT,
 } from './CombatStats.js';
+import { weaponPierce } from './weaponTraits.js';
 
 /** FF1's "strong against" bonus (pass EQ 7.1): attack +4 and hit% +40 before the roll. */
 export const STRONG_ATTACK = 4;
@@ -15,7 +16,7 @@ export const STRONG_HIT = 40;
  * Whether a weapon is strong against an enemy (FF1): it names the enemy's family (or `all`, Excalibur), or the enemy is
  * weak to the weapon's element. Unarmed attacks are never strong.
  */
-export function strongAgainst(weapon: ItemData | null, target: EnemyInstance): boolean {
+export function strongAgainst(weapon: Pick<ItemData, 'bonusVsFamily' | 'element'> | null, target: EnemyInstance): boolean {
   if (!weapon) return false;
   const fam = weapon.bonusVsFamily;
   if (fam === 'all' || (!!fam && fam === target.data.family)) return true;
@@ -27,14 +28,14 @@ export function strongAgainst(weapon: ItemData | null, target: EnemyInstance): b
 
 /** A party member's Fight against an enemy (FF1 formulas through `CombatStats`, plus the FF1 strong bonus). */
 export function resolvePartyAttack(actor: Character, target: EnemyInstance, rng: () => number): PhysicalResult {
-  const strong = strongAgainst(actor.getEquipped('weapon'), target);
+  const strong = strongAgainst(strikeTraits(actor), target);   // pass RE1: the weapon's, else its ammunition's
   // hits come from the raised hit% (FF1: 1 + floor(hit% / 32)); a strong attack always has a weapon, so no martial x2
   const hitPercent = partyHitPercent(actor) + (strong ? STRONG_HIT : 0);
   return physicalAttack(
     { attack: partyAttack(actor) + (strong ? STRONG_ATTACK : 0), hitPercent,
-      hits: strong ? 1 + Math.floor(Math.max(0, hitPercent) / 32) : partyHits(actor), crit: partyCrit(actor),
+      hits: strong ? hitsUnder(1 + Math.floor(Math.max(0, hitPercent) / 32), actor.getBuffAmount(HIT_MULT)) : partyHits(actor), crit: partyCrit(actor),
       blind: actor.statusTracker.has('blind') },
-    { evade: enemyEvade(target), absorb: enemyAbsorb(target), helpless: target.status.isHelpless(),
+    { evade: enemyEvade(target), absorb: Math.max(0, enemyAbsorb(target) - weaponPierce(actor.getEquipped('weapon'))), helpless: target.status.isHelpless(),
       blind: target.status.has('blind') },
     rng,
   );
@@ -42,7 +43,7 @@ export function resolvePartyAttack(actor: Character, target: EnemyInstance, rng:
 
 /** An enemy's Fight against a party member. */
 export function resolveEnemyAttack(enemy: EnemyInstance, target: Character, rng: () => number): PhysicalResult {
-  return physicalAttack(
+  const result = physicalAttack(
     {
       attack: enemyAttack(enemy),
       hitPercent: enemyAccuracy(enemy.data),
@@ -54,6 +55,9 @@ export function resolveEnemyAttack(enemy: EnemyInstance, target: Character, rng:
       blind: target.statusTracker.has('blind') },
     rng,
   );
+  // pass RE1: a Remix enemy's damage scale (a landed hit never falls under 1)
+  const scale = enemy.data.damageScale ?? 1;
+  return scale === 1 || !result.hit ? result : { ...result, damage: Math.max(1, Math.floor(result.damage * scale)) };
 }
 
 /** "A hits B for 18!", plus " (2 hits)" when more than one hit landed and " Critical!" on a crit. */

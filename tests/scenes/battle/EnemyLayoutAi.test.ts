@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { computeEnemyLayoutAi, formationFits, layoutSizeOf, ENEMY_AREA, TITAN_AREA, type EnemyBoxInput, type EnemyBox, type EnemySizeClass } from '../../../src/scenes/battle/EnemyLayoutAi.js';
+import { computeEnemyLayoutAi, formationFits, layoutPass, layoutSizeOf, ENEMY_AREA, TITAN_AREA, type EnemyBoxInput, type EnemyBox, type EnemySizeClass } from '../../../src/rendering/EnemyLayoutAi.js';
 import { seededRng } from '../../../src/scenes/battle/fx/emitterCore.js';
 import { TRAVEL_CLEAR_Y } from '../../../src/scenes/battle/enemyReach.js';
 import { monsterSpriteKey } from '../../../src/rendering/BattleArt.js';
@@ -353,5 +353,44 @@ describe('integer screen scales, tier H and the titan (TS-2)', () => {
     expect(golden.cases.every((c) => c.inputs.every((i) => (i.scale ?? 2) !== 3))).toBe(true);
     const again = { ...golden, cases: golden.cases.map((c) => ({ ...c, out: computeEnemyLayoutAi(c.inputs) })) };
     expect(`${JSON.stringify(again, null, 1)}\n`).toBe(text);
+  });
+});
+
+// Step B4 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 4): the rear band. Enemies called to the rear stand furthest from the party
+describe('the rear band', () => {
+  const rear = (b: EnemyBoxInput): EnemyBoxInput => ({ ...b, rear: true });
+  const strip = (input: EnemyBoxInput[]): EnemyBoxInput[] => input.map(({ rear: _r, ...b }) => b);
+  it('every mix up to 9 with any class in the rear fits without overlaps, in no worse a pass than without rows; the rear stands behind the front, or the layout is the one-line layout', () => {
+    let cases = 0, twoLines = 0;
+    for (let bosses = 0; bosses <= 1; bosses++) for (let large = 0; large <= 9 - bosses; large++) for (let small = 0; small <= 9 - bosses - large; small++) {
+      if (bosses + large + small < 2) continue;
+      for (const mask of [1, 2, 4, 3, 5, 6]) {   // which classes are called to the rear: boss, large, small
+        const input = [
+          ...Array.from({ length: bosses }, () => (mask & 1 ? rear(box('boss')) : box('boss'))),
+          ...Array.from({ length: large }, () => (mask & 2 ? rear(box('large')) : box('large'))),
+          ...Array.from({ length: small }, () => (mask & 4 ? rear(box('small')) : box('small'))),
+        ];
+        if (!input.some((b) => b.rear) || input.every((b) => b.rear)) continue;
+        const out = check(input);
+        expect(layoutPass(input)).toBeLessThanOrEqual(layoutPass(strip(input)));
+        const back = Math.max(...out.filter((_, i) => input[i].rear).map((b) => b.x));
+        const front = Math.min(...out.filter((_, i) => !input[i].rear).map((b) => b.x));
+        if (back < front) twoLines++; else expect(out).toEqual(computeEnemyLayoutAi(strip(input)));
+        cases++;
+      }
+    }
+    expect(cases).toBeGreaterThan(300);
+    expect(twoLines / cases).toBeGreaterThan(0.8);
+  });
+  it('a huge front with a rear caster, and nine with three in the rear, show two lines', () => {
+    for (const input of [[box('huge'), rear(box('medium'))], [...Array.from({ length: 6 }, () => box('small')), ...Array.from({ length: 3 }, () => rear(box('medium')))]]) {
+      const out = check(input);
+      const back = Math.max(...out.filter((_, i) => input[i].rear).map((b) => b.x));
+      expect(back).toBeLessThan(Math.min(...out.filter((_, i) => !input[i].rear).map((b) => b.x)));
+    }
+  });
+  it('a formation with no enemy of the rear, or with every enemy in it, is laid out as ever', () => {
+    const input = [box('large'), box('small'), box('small'), box('medium')];
+    expect(computeEnemyLayoutAi(input.map(rear)).map((b) => [b.x, b.feetY])).toEqual(computeEnemyLayoutAi(input).map((b) => [b.x, b.feetY]));
   });
 });

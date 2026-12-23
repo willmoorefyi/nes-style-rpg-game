@@ -15,7 +15,7 @@ export const DEFAULT_BESTIARY: BestiaryData = {
   anim: { order: [...BESTIARY_STEPS], firstBreak: 30, idleBreak: 60, dazeHold: 144 },
   labels: {
     title: 'BESTIARY', boss: 'Boss', hp: 'HP', attack: 'Attack', hits: 'Hits', damage: 'Dmg/hit', defense: 'Defense',
-    magicDefense: 'Mag.Def', strength: 'Strength', agility: 'Agility', intelligence: 'Intellect', vitality: 'Vitality',
+    magicDefense: 'Mag.Def', armour: 'Armour', ward: 'Ward', type: 'Type', strength: 'Strength', agility: 'Agility', intelligence: 'Intellect', vitality: 'Vitality',
     luck: 'Luck', accuracy: 'Accuracy', evade: 'Evade', family: 'Family', size: 'Size', attacks: 'Attacks', xp: 'XP',
     gold: 'Gold', weak: 'Weak', resist: 'Resist', immune: 'Immune', absorb: 'Absorb', statusHit: 'Status hit',
     actions: 'Actions', spells: 'Spells', habitat: 'Habitat', none: 'None', unknown: '???', blank: '-', paused: 'Paused',

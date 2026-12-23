@@ -1,0 +1,26 @@
+# The Remix ATB clock (docs/REMIX_ATB_CORE_PLAN.md 1). Read by src/battle/remix/atbRules.ts.
+#
+# A combatant's pace is agility ^ paceExp. The battle's scale is busy / (meanStage x the living combatants' paces), so
+# the stage would be busy `busy` of the time if nobody waited; a gauge fills in 1 / (pace x scale) seconds, clamped.
+busy: 2.5
+meanStage: 1.2       # seconds: the mean stage time of an action
+paceExp: 0.45
+fill: {min: 0.8, max: 30}
+# An enemy keeps pace with the heroes of its own stage: ref ^ paceExp x clamp(agility / its stage's median) ^ paceExp.
+personal: {min: 0.7, max: 1.4}
+# The reference party's (party R, tests/helpers/remixKits.ts) mean agility at each stage's level; pinned by
+# tests/battle/remix/atbRules.test.ts.
+ref: {1: 17.2, 2: 25.6, 3: 36.8, 4: 48, 5: 71.8, 6: 90.8, 7: 109.2, 8: 128.2}
+haste: {rate: 1.5, seconds: 40}
+slow: {rate: 0.67, seconds: 30}
+openingMax: 0.4      # a normal opening: each gauge starts at a random 0 to 40 % of a fill
+# Stage time by action kind, in frames at 60 a second (1.4). The presenter plays to these and the clock advances by them.
+stage:
+  heroFight: {frames: 54, perHit: 6, max: 78}
+  enemyFight: {frames: 54, perHit: 6}
+  single: {frames: 66}          # a single-target spell or item
+  revive: {frames: 72}
+  all: {frames: 84}             # an all-target spell
+  special: {frames: 84}
+  lost: {frames: 30}            # a lost turn, a miss, a fizzle
+  run: {frames: 60}

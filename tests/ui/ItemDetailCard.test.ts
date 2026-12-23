@@ -55,8 +55,11 @@ describe('pass ID: the item card', () => {
   });
 
   it('pass IA result (2026-12-19): the committed pictures in the shop area (648 x 190, raised from 150 on 2026-12-19): measured scale 0.870 (heal_staff) to 2, 15 below 1', () => {
-    const scales = Object.entries(portraitMeta().frames).map(([id, f]) => ({ id, s: portraitScale(f, AREA.width, AREA.imageHeight) }));
+    // the classic items only: the 143 Remix gear pictures (passes RG and RP3) are not in the classic registry
+    const scales = Object.entries(portraitMeta().frames).filter(([id]) => ItemRegistry.getItem(id))
+      .map(([id, f]) => ({ id, s: portraitScale(f, AREA.width, AREA.imageHeight) }));
     expect(scales).toHaveLength(114);
+    expect(Object.keys(portraitMeta().frames)).toHaveLength(114 + 143);
     const low = scales.reduce((a, b) => (b.s < a.s ? b : a));
     expect(low.id).toBe('heal_staff');
     expect(low.s).toBeCloseTo(0.87, 3);
@@ -126,6 +129,7 @@ describe('pass ID: the item card', () => {
         expect(f.w * s <= w + 1e-6 && f.h * s <= h + 1e-6, `${id} fits ${w} x ${h}`).toBe(true);
         expect(s, id).toBeLessThanOrEqual(2);
       }
+      if (!ItemRegistry.getItem(id)) continue;          // a Remix gear picture (pass RG): no item record is loaded yet
       card.show(item(id));
       expect(card.imageScale, id).toBe(portraitScale(f, AREA.width, AREA.imageHeight));
     }

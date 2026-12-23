@@ -161,7 +161,7 @@ export class ExplorationScene implements Scene {
       world: this.worldContainer, fade: this.fadeOverlay, walkingMode: this.walkingMode, encounters: this.encounterSystem,
       player: () => this.player, mapData: () => this.currentMapData, loadMap: (id) => this.loadMap(id),
       setPaused: (p) => { this.paused = p; }, redraw: () => this.redraw(),
-      viewReady: () => (this.tilemap as { ready?(): Promise<void> } | null)?.ready?.() ?? Promise.resolve(), whiteout: this.whiteout, warp: this.warp,
+      viewReady: () => this.tilemap?.ready?.() ?? Promise.resolve(), whiteout: this.whiteout, warp: this.warp,
     });
     this.encounterSystem.setOnEncounter((enemies) => this.battleTrigger.triggerBattle(enemies, undefined, this.battleBackground(),
       undefined, undefined, { random: true }));   // pass CG-4: a random battle may open with an ambush
@@ -225,9 +225,6 @@ export class ExplorationScene implements Scene {
       this.battleTrigger.triggerBattle(retry.enemyIds, retry.bossConfig, retry.background, retry.enemyAi)
         .catch((e) => console.error('Retry battle failed to start:', e));
     }
-    const notice = this.game.pendingNotice;           // NW-5: a pre-NW save's world reset, said once (5.3)
-    this.game.pendingNotice = null;
-    if (notice && this.currentMapData) this.dialogManager.start([notice]);
   }
 
   /** Every arrival in the field (new game, load, retry) fades in from black. */
@@ -536,6 +533,8 @@ export class ExplorationScene implements Scene {
     this.rooms.clear(); this.sites.clear(); this.actors.clear();
     this.flight.clear();
     this.worldContainer.removeChildren();
+    // pass TD: what the next enter resets anyway, done when the scene is left (a guard fight's listener, the wrap hook)
+    this.dialogManager.clear(); this.npcActions.clear(); setVehicleWrapOffset(null);
   }
 
   onPause(): void {

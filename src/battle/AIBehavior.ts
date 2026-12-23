@@ -1,4 +1,4 @@
-import type { EnemyInstance } from './BattleStateMachine.js';
+import type { EnemyInstance } from './types.js';
 import type { Character } from '../entities/Character.js';
 import type { BattleCommand } from './BattleCommands.js';
 

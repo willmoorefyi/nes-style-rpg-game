@@ -22,16 +22,23 @@ export interface SpellExecutorDeps {
   /** Maps unique party IDs (party_0, party_1, ...) to their Character */
   partyById: Map<string, Character>;
   addDamageEvent: (event: DamageEvent) => void;
+  /** Step B2: a Remix battle's own damage for a spell on an enemy (absent, or undefined: the classic formula). */
+  enemySpellDamage?: (cmd: BattleCommand, spell: SpellData, enemy: EnemyInstance) => number | undefined;
+  /** Step B5: a Remix battle's own damage for an enemy's spell on a hero, and its own amount for a hero's heal. */
+  heroSpellDamage?: (cmd: BattleCommand, spell: SpellData, hero: Character, resisted: boolean) => number | undefined;
+  healAmount?: (cmd: BattleCommand, spell: SpellData) => number | undefined;
+  /** A Remix battle's factor on a spell's damage to this hero (Defend), whichever formula gave the amount. */
+  heroTaken?: (hero: Character) => number;
 }
 
 // Fallback buff amounts when a spell has no `power`: FOG +8 absorb, INVS +40 evade, TMPR +14 attack,
-// FAST +10 agility. A spell's `power` above 0 is the amount (RUSE is +80 evade, self).
+// FAST the hit multiplier (FF1: twice the hits). A spell's `power` above 0 is the amount (RUSE is +80 evade, self).
 // All buffs last the entire battle (no turn countdown), matching FF1 behavior
 export const BUFF_VALUES: Record<string, { stat: string; amount: number; label: string }> = {
   buff_defense: { stat: 'defense', amount: 8, label: 'defense' },
   buff_evade:   { stat: 'evade', amount: 40, label: 'evasion' },
   buff_attack:  { stat: 'attack', amount: 14, label: 'attack' },
-  buff_speed:   { stat: 'agility', amount: 10, label: 'speed' },
+  buff_speed:   { stat: 'hitMult', amount: 1, label: 'speed' },
 };
 
 export class SpellExecutor {
@@ -140,7 +147,7 @@ export class SpellExecutor {
         : [];
 
     for (const target of targets) {
-      const heal = healAmount(spell, this.deps.rng);
+      const heal = (isEnemy ? undefined : this.deps.healAmount?.(cmd, spell)) ?? healAmount(spell, this.deps.rng);
       if ('currentHp' in target && 'data' in target) {
         // EnemyInstance
         const enemy = target as EnemyInstance;
@@ -187,12 +194,10 @@ export class SpellExecutor {
     for (const target of targets) {
       if ('data' in target) {
         const enemy = target;
-        const { damage } = magicDamage(info, {
-          magicDefense: enemy.data.stats.magicDefense,
-          weakness: enemy.data.weakness,
-          resist: enemy.data.resist,
+        const damage = (isEnemy ? undefined : this.deps.enemySpellDamage?.(cmd, spell, enemy)) ?? magicDamage(info, {
+          magicDefense: enemy.data.stats.magicDefense, weakness: enemy.data.weakness, resist: enemy.data.resist,
           elementalProfile: enemy.data.elementalProfile,
-        }, this.deps.rng);
+        }, this.deps.rng).damage;
         setEnemyHp(enemy, Math.max(0, enemy.currentHp - damage));
         this.deps.addMessage(`${enemy.displayName} takes ${damage} damage!`);
         this.deps.addDamageEvent({ targetId: enemy.id, damage, isHeal: false, isCrit: false, spellElement: spell.element });
@@ -201,10 +206,13 @@ export class SpellExecutor {
         const char = target;
         const charId = this.getCharId(char);
         const resisted = !!spell.element && char.hasTempResist(spell.element);
-        const { damage } = magicDamage(info, {
+        const scale = (isEnemy && this.deps.enemies.find((e) => e.id === cmd.actorId)?.data.damageScale) || 1;   // RE1
+        const taken = isEnemy ? this.deps.heroTaken?.(char) ?? 1 : 1;
+        const rolled = (isEnemy ? this.deps.heroSpellDamage?.(cmd, spell, char, resisted) : undefined) ?? Math.floor(scale * magicDamage(info, {
           magicDefense: partyMagicDefense(char),
           resist: resisted ? spell.element : undefined,
-        }, this.deps.rng);
+        }, this.deps.rng).damage);
+        const damage = taken === 1 ? rolled : Math.max(1, Math.floor(rolled * taken));
         char.currentHp = char.currentHp - damage;
         this.deps.addMessage(`${char.name} takes ${damage} damage!`);
         if (charId) this.deps.addDamageEvent({ targetId: charId, damage, isHeal: false, isCrit: false, spellElement: spell.element });
@@ -297,6 +305,6 @@ export class SpellExecutor {
         (target as Character).addTempResist(element);
       }
     }
-    this.deps.addMessage(`Party gains ${element} resistance!`);
+    this.deps.addMessage(`${isEnemy ? 'Enemies gain' : 'Party gains'} ${element} resistance!`);
   }
 }

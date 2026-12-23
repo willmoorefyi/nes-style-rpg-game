@@ -3,7 +3,7 @@ import type { SpellData } from '../../types/index.js';
 import type { Character } from '../../entities/Character.js';
 import type { MenuItem } from '../../ui/Menu.js';
 import { Window } from '../../ui/Window.js';
-import { NES_FONT } from '../../ui/NESFont.js';
+import { nesStyle } from '../../ui/NESFont.js';
 import { FONT_SIZE } from '../../core/LayoutConstants.js';
 import { spellPrice } from '../../systems/SpellPurchase.js';
 import { canLearn, learnersLine } from './spellLearners.js';
@@ -85,7 +85,7 @@ export class SpellLearnPanel {
   get memberY(): number { return this.window.contentY + LINE_STEP + 8; }
 
   private text(y: number): BitmapText {
-    const t = new BitmapText({ text: '', style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+    const t = new BitmapText({ text: '', style: nesStyle() });
     t.position.set(this.window.contentX, y);
     return t;
   }

@@ -27,6 +27,7 @@ const ALLOW: Record<string, [number, string]> = {
   'src/scenes/battle/glintPoint.ts': [1, 'enemy only (the heavy attack glint)'],
   'src/scenes/battle/partySpriteView.ts': [2, 'pass RA weaponRect: the weapon overlay box (the sprite\'s local px) in the parent space, off the whole sprite\'s position'],
   'src/scenes/battle/partySprites.ts': [1, 'places the whole sprite (by the body box, 7.1)'],
+  'src/scenes/battle/remix/remixStage.ts': [2, 'moves the whole sprite (the Remix presenter: the advance and the return home)'],
   'src/scenes/battle/slashEffect.ts': [4, 'a box given by the caller (actionNumbers passes heroRect)'],
   'src/scenes/battle/weapon/hitEffects.ts': [4, 'pass RA: a box given by the caller (moveStage passes an enemy\'s heroRect or a colossus slash box)'],
   'src/scenes/battle/weapon/moveStage.ts': [4, 'pass RA: how far the whole hero sprite has moved since its projectile left (the hand follows it); boxes come from heroRect'],

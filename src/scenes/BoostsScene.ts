@@ -4,9 +4,9 @@ import type { Game } from '../core/Game.js';
 import { Window } from '../ui/Window.js';
 import { HelpWindow } from '../ui/HelpWindow.js';
 import { Menu } from '../ui/Menu.js';
-import { NES_FONT } from '../ui/NESFont.js';
+import { nesStyle } from '../ui/NESFont.js';
 import { uiEventBus } from '../ui/uiSounds.js';
-import { FONT_SIZE, MENU_LINE_HEIGHT, SCREEN_MARGIN, WINDOW_PADDING } from '../core/LayoutConstants.js';
+import { MENU_LINE_HEIGHT, SCREEN_MARGIN, WINDOW_PADDING } from '../core/LayoutConstants.js';
 import { BOOST_ROWS, DEFAULT_BOOSTS, isDefaultBoosts, stepBoost, type BoostRow, type Boosts } from '../core/Boosts.js';
 
 /** The Boosts window: left of the screen, the six rows below a title line. */
@@ -41,7 +41,7 @@ export class BoostsScene implements Scene {
 
   constructor(private readonly game: Game) {
     const text = (parent: Container, x: number, y: number, s = ''): BitmapText => {
-      const t = new BitmapText({ text: s, style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: WHITE } });
+      const t = new BitmapText({ text: s, style: nesStyle(WHITE) });
       t.position.set(x, y);
       parent.addChild(t);
       return t;

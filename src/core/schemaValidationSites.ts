@@ -4,7 +4,7 @@
  * carry the fields at all (D-CS18) is a repository rule, checked by `siteFieldErrors` against sites.yaml
  * (`tests/data/sites.test.ts`).
  */
-import { ValidationError } from './schemaValidation.js';
+import { ValidationError, object, isInt } from './validationPrimitives.js';
 import { validateRailFields, waterPatches } from './schemaValidationRails.js';
 import { validateWindFields } from './schemaValidationWind.js';
 import { validateTideFields } from './schemaValidationTide.js';
@@ -14,17 +14,11 @@ import type { SiteBand, SiteData, SiteDoor, SiteMap, SitesData } from '../types/
 
 type Rec = Record<string, unknown>;
 
-function object(path: string, v: unknown): Rec {
-  if (typeof v !== 'object' || v === null || Array.isArray(v)) throw new ValidationError(`${path}: expected object`);
-  return v as Rec;
-}
-
 function strings(path: string, v: unknown): string[] {
   if (!Array.isArray(v) || !v.every((s) => typeof s === 'string')) throw new ValidationError(`${path}: expected string[]`);
   return v as string[];
 }
 
-const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
 
 function cell(path: string, v: unknown, width: number, height: number): void {
   if (!Array.isArray(v) || v.length !== 2 || !v.every(isInt)) throw new ValidationError(`${path}: expected [x, y]`);

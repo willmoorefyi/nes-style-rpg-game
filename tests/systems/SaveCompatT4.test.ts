@@ -20,11 +20,12 @@ const member = (name: string, classId: string, level: number, xp: number, spellC
   ({ name, classId, level, xp, currentHp: 20, equipment: noGear, spellCharges, learnedSpells, statusEffects: [] });
 
 /**
- * A save written before T4: the old `25·lvl^2.6` XP curve and one charge table for every class
- * (Lv5 gave [4,2,1] to everyone, Warriors included).
+ * A save whose members carry more charges than their class table gives and levels behind their XP (the shape of a
+ * save written before T4). Pass TD: saves of an earlier version no longer load, so it is written at the current
+ * version; the clamping and the level recompute are the loader's rules for any save.
  */
 const PRE_T4_SAVE: SaveData = {
-  version: 1,
+  version: SAVE_VERSION,
   party: {
     gold: 321,
     members: [
@@ -43,13 +44,13 @@ const PRE_T4_SAVE: SaveData = {
   slotId: 0,
 };
 
-describe('T4 save compatibility (revision 16): a pre-T4 save', () => {
+describe('T4 save rules (revision 16): a save with charges over the class table', () => {
   beforeEach(() => {
     for (const k of Object.keys(store)) delete store[k];
     store.ff1_save_0 = JSON.stringify(PRE_T4_SAVE);
   });
 
-  it('R0 (S5): an old save without a location summarises as Cornelia, with its members and gold', () => {
+  it('R0 (S5): a save without a location summarises as Cornelia, with its members and gold', () => {
     const slot = SaveManager.getSaveSlots()[0]!;
     expect(slot.location).toBe('Cornelia');
     expect(slot.gold).toBe(321);
@@ -57,7 +58,7 @@ describe('T4 save compatibility (revision 16): a pre-T4 save', () => {
     expect(slot.members[0]).toEqual({ name: 'FGHTR', classId: 'warrior', level: 5, currentHp: 20 });
   });
 
-  it('loads without a version warning, on foot with no vehicles, and saves back as the current version (v5 since pass NW2)', () => {
+  it('loads without a version warning, on foot with no vehicles, and saves back as the current version', () => {
     const warn = vi.spyOn(console, 'warn');
     const loaded = SaveManager.load(0)!;
     expect(loaded).not.toBeNull();

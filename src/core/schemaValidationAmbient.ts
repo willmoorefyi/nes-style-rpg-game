@@ -1,5 +1,5 @@
 /** Validator of a map's `ambient` list (LM-INT; types/ambient.ts). `validateMapData` calls it. */
-import { ValidationError } from './schemaValidation.js';
+import { ValidationError, object } from './validationPrimitives.js';
 import { AMBIENT_CELL_PX, AMBIENT_KINDS, FLAME_STYLES } from '../types/ambient.js';
 
 const KEYS: Record<string, Set<string>> = {
@@ -12,11 +12,6 @@ function int(path: string, v: unknown, lo: number, hi: number): void {
   if (typeof v !== 'number' || !Number.isInteger(v) || v < lo || v >= hi) {
     throw new ValidationError(`${path}: expected an integer in [${lo}, ${hi}), got ${String(v)}`);
   }
-}
-
-function object(path: string, v: unknown): Record<string, unknown> {
-  if (typeof v !== 'object' || v === null || Array.isArray(v)) throw new ValidationError(`${path}: expected object`);
-  return v as Record<string, unknown>;
 }
 
 /** AR-P2: a compiled flame's mask (ambient_flame.py): equal rows of '.' and '1'-'4', at least one lit pixel. */

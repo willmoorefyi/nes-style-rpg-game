@@ -2,7 +2,7 @@ import type { Character } from '../entities/Character.js';
 import type { SpellData } from '../types/index.js';
 import type { ProtectCategory } from '../types/enemyRoster.js';
 import type { BattleCommand } from './BattleCommands.js';
-import type { EnemyInstance } from './BattleStateMachine.js';
+import type { EnemyInstance } from './types.js';
 import type { SpellExecutorDeps } from './SpellExecutor.js';
 import type { StatusEffect } from './StatusEffects.js';
 import { DEFAULT_SPELL_ACCURACY, statusHits } from './DamageFormula.js';

@@ -5,7 +5,6 @@ import type { EnemyData, SpellData } from '../types/index.js';
 import type { Inventory } from '../entities/Inventory.js';
 import type { AIBehavior } from './AIBehavior.js';
 import type { BossPattern } from './BossAI.js';
-import type { StatusTracker } from './StatusEffects.js';
 import { makeEnemyInstances } from './enemyInstances.js';
 import { sortByAgility, type Combatant } from './TurnOrder.js';
 import { selectTarget } from './EnemyAI.js';
@@ -13,34 +12,24 @@ import { calculateRunChance, type BattleCommand } from './BattleCommands.js';
 import { checkBossPhases, reservedItems, resolveActionTarget, type BattleMessage, type TargetContext } from './ActionResolution.js';
 import { ItemRegistry } from '../data/ItemRegistry.js';
 import { executeFight, type PhysicalHitDeps } from './physicalHit.js';
-import { resolvePendingForms, type FormChangeResult, type FormContext, type FormState } from './bossForms.js';
+import { resolvePendingForms, type FormChangeResult, type FormContext } from './bossForms.js';
 import { applyStartHp, setEnemyHp } from './enemyHp.js';
-import { losesTurn, type PresentHold, type TickSubject } from './StatusTick.js';
+import { losesTurn, type TickSubject } from './StatusTick.js';
 import { runTurn } from './turnTick.js';
 import { xpShare } from './Rewards.js';
 import { scaleReward, type BattleBoosts } from '../core/Boosts.js';
 import { ItemEffects } from '../systems/ItemEffects.js';
 import { SpellExecutor } from './SpellExecutor.js';
 
+import type { DamageEvent, EnemyInstance, QueuedAction } from './types.js';
+import { partyId } from './battleIds.js';
+
+export type { DamageEvent, EnemyInstance, QueuedAction } from './types.js';
+
 export type BattleState = 'intro' | 'command_select' | 'execution' | 'resolution' | 'victory' | 'defeat' | 'escaped';
 
 /** How a battle ended; decided only in `BattleStateMachine.finish`. */
 export type BattleOutcome = 'victory' | 'defeat' | 'escaped';
-
-export interface EnemyInstance extends FormState {
-  id: string;
-  data: EnemyData;
-  currentHp: number;
-  status: StatusTracker;
-  /** Battle-only buff/debuff tracking (e.g., evade: -20 from LOCK) */
-  buffs: Map<string, number>;
-  /** Display name with suffix for duplicates (e.g., "Goblin A") — use for messages */
-  displayName: string;
-  /** Optional AI behavior — if set, used instead of default random targeting */
-  aiBehavior?: AIBehavior;
-  /** Tracks which boss phase thresholds have been crossed (one-way) */
-  crossedPhases?: Set<number>;
-}
 
 export interface BattleConfig {
   party: Character[];
@@ -71,54 +60,11 @@ export interface BattleResult {
 }
 
 export type { BattleMessage } from './ActionResolution.js';
+export type { ActionResult, BattleView, NextActionInfo } from './types.js';
+import type { ActionResult, BattleView, NextActionInfo } from './types.js';
 
-export interface DamageEvent {
-  targetId: string;
-  damage: number;
-  isHeal: boolean;
-  isCrit: boolean;
-  spellElement?: string;
-}
 
-/** What one executed action did: its lines, its damage events, and whether a physical attack missed. */
-export interface ActionResult {
-  done: boolean;
-  messages: BattleMessage[];
-  damageEvents: DamageEvent[];
-  /** True when the action was a fight that missed its target (the battle view shows a grey "Miss"). */
-  missed: boolean;
-  /** The spell or item the action used (ids; the battle view picks its effect by these, never by message text). */
-  spellId?: string; itemId?: string;
-  /** Re-test A, D: changes the view shows only once their line is up (a wake, end-of-turn poison). */
-  holds?: PresentHold[];
-  /** A boss form change right after this action (CHAOS_FORMS_PLAN 2.2 item 3): the view plays its interlude. */
-  formChange?: FormChangeResult;
-}
-
-export interface NextActionInfo {
-  actorId: string;
-  actorName: string;
-  actionType: string;
-  /** The (resolved, living) target's battle id: the view finds its sprite by this, never by name (B2/B6). */
-  targetId?: string;
-  targetName?: string;
-  /** The spell's display name (FIRE), not its id (B3); `spellId` / `itemId` are the ids. */
-  spellName?: string; spellId?: string; itemId?: string;
-  /** The item's display name (Potion) (B3). */
-  itemName?: string;
-  /** U15: a spell that hits every enemy (the turn list reads `>All`). */
-  allTargets?: boolean;
-  /** A magic action whose caster is silenced: the view announces an attempt, not a cast (the spell fizzles, B8). */
-  silenced?: boolean;
-}
-
-export interface QueuedAction {
-  combatantId: string;
-  command: BattleCommand;
-  isEnemy: boolean;
-}
-
-export class BattleStateMachine {
+export class BattleStateMachine implements BattleView {
   private _state: BattleState = 'intro';
   private party: Character[];
   private enemies: EnemyInstance[];
@@ -148,7 +94,7 @@ export class BattleStateMachine {
 
   constructor(config: BattleConfig, rng: () => number = Math.random) {
     this.party = config.party;
-    this.partyById = new Map(config.party.map((c, i) => [`party_${i}`, c]));
+    this.partyById = new Map(config.party.map((c, i) => [partyId(i), c]));
     this.enemies = makeEnemyInstances(config.enemies);
     applyStartHp(this.enemies, config.enemyHp);
     this.inventory = config.inventory;
@@ -185,7 +131,7 @@ export class BattleStateMachine {
 
   /** Get the unique battle ID for a party member by index */
   getPartyId(index: number): string {
-    return `party_${index}`;
+    return partyId(index);
   }
 
   get state(): BattleState { return this._state; }
@@ -204,8 +150,6 @@ export class BattleStateMachine {
   }
 
   get damageEvents(): DamageEvent[] { return this._damageEvents; }
-
-  clearDamageEvents(): void { this._damageEvents = []; }
 
   /** Get the unique battle ID for the current command actor */
   get currentCommandActorId(): string | null {
@@ -307,7 +251,7 @@ export class BattleStateMachine {
         this.commands.push(cmd);
       } else {
         const target = selectTarget(
-          this.party.map((c, i) => ({ id: `party_${i}`, isAlive: c.currentHp > 0 })),
+          this.party.map((c, i) => ({ id: partyId(i), isAlive: c.currentHp > 0 })),
           this.rng
         );
         if (target) {
@@ -458,7 +402,7 @@ export class BattleStateMachine {
   private tickSubject(id: string, isEnemy: boolean): TickSubject | null {
     if (isEnemy) {
       const enemy = this.enemies.find(e => e.id === id);
-      return enemy ? { name: enemy.displayName, maxHp: enemy.data.stats.hp, tracker: enemy.status, fallText: 'defeated!',
+      return enemy ? { name: enemy.displayName, maxHp: enemy.data.stats.hp, tracker: enemy.status, fallText: 'defeated!', poisonCap: enemy.data.poisonCap,
         getHp: () => enemy.currentHp, setHp: (hp) => setEnemyHp(enemy, hp) } : null;
     }
     const char = this.getPartyMember(id);
@@ -534,11 +478,6 @@ export class BattleStateMachine {
     if (this.enemies[enemyIndex]) {
       this.enemies[enemyIndex].aiBehavior = ai;
     }
-  }
-
-  /** Whether the party can run from this battle */
-  getCanRun(): boolean {
-    return this.canRun;
   }
 
   skipRemainingActions(): void {

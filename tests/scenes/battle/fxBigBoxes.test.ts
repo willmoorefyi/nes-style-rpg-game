@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
-import { computeEnemyLayoutAi, type EnemyBox, type EnemyBoxInput } from '../../../src/scenes/battle/EnemyLayoutAi.js';
+import { computeEnemyLayoutAi, type EnemyBox, type EnemyBoxInput } from '../../../src/rendering/EnemyLayoutAi.js';
 import { anchor, createEmitter, seededRng, type FxBox } from '../../../src/scenes/battle/fx/emitters.js';
 import { toFxData } from '../../../src/scenes/battle/fx/fxDefs.js';
 import { validateSpellEffects } from '../../../src/core/schemaValidationFx.js';

@@ -1,4 +1,4 @@
-import type { EnemyInstance } from './BattleStateMachine.js';
+import type { EnemyInstance } from './types.js';
 import { formFloor } from './bossForms.js';
 
 /**

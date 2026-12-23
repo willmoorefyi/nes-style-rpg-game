@@ -18,10 +18,10 @@ const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 const moved = (change: (m: typeof FIXTURE_MOVES) => void): unknown => { const m = clone(FIXTURE_MOVES); change(m); return rawWithMoves(m); };
 
 describe('pass RA E1: the 13 new families and the hold groups', () => {
-  it('29 families: the 16 before pass RA, then the 13 of plan section 3', () => {
+  it('30 families: the 16 before pass RA, the 13 of plan section 3, then pass RG\'s musket (the merge of 2026-12-23)', () => {
     expect(WEAPON_FAMILIES.slice(16)).toEqual(['polearm', 'crossbow', 'pistol', 'whip', 'flail', 'mace', 'kusarigama', 'scythe',
-      'chakram', 'fan', 'harpoon', 'flask', 'orb']);
-    expect(WEAPON_FAMILIES).toHaveLength(29);
+      'chakram', 'fan', 'harpoon', 'flask', 'orb', 'musket']);
+    expect(WEAPON_FAMILIES).toHaveLength(30);
     for (const f of WEAPON_FAMILIES) expect(MOTION.families[f], f).toBeDefined();
   });
 
@@ -35,7 +35,7 @@ describe('pass RA E1: the 13 new families and the hold groups', () => {
     expect(MOTION.holdGroups).toEqual({
       knife: ['knife', 'pistol', 'fan', 'chakram', 'tool', 'flask'], sword: ['sword', 'katana', 'mace'], fencing: ['rapier'],
       heavy: ['great_sword', 'hammer', 'axe', 'scythe'], pole: ['staff', 'spear', 'polearm', 'harpoon'],
-      nunchaku: ['nunchaku', 'flail', 'whip', 'kusarigama'], fist: ['claw'], longgun: ['gun', 'crossbow'], bow: ['bow'],
+      nunchaku: ['nunchaku', 'flail', 'whip', 'kusarigama'], fist: ['claw'], longgun: ['gun', 'crossbow', 'musket'], bow: ['bow'],
       object: ['tome', 'orb', 'instrument'], float: [], mount: [],
     });
     for (const f of WEAPON_FAMILIES) expect(holdGroupOf(MOTION, f), f).toBeDefined();

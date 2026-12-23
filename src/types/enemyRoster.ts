@@ -46,6 +46,32 @@ export interface EnemySpecial {
 
 /** The roster fields of an enemy entry (all optional; the act-1 data predates them). */
 export interface EnemyRosterFields {
+  /** Pass RE1 (Remix only, set on a battle's copies): multiplies the damage its attacks and spells deal to a hero. */
+  damageScale?: number;
+  /** Step B5 (Remix copies, the ATB path): the stage's factor on the enemy's attack, and on its spells' power. */
+  attackScale?: number;
+  spellScale?: number;
+  /** Remix only (set on a battle's copies): the most a poison tick takes from it (the lesser of 5 % and this). */
+  poisonCap?: number;
+  /** Remix only (set on a battle's copies; remix/enemies.yaml): what the ATB clock needs to pace it. */
+  atb?: import('./remix.js').EnemyAtb;
+  /** Step B2: a Remix enemy copy's percentage armour and ward (absent in Classic: the classic formulas run). */
+  armour?: number;
+  ward?: number;
+  /** Step B3b (Remix copies): the battle type, the share of an unenchanted strike it takes (spectral), and its HP
+   *  before the Remix factors (a weapon's `slay` reads it). */
+  remixType?: import('./remix.js').EnemyType;
+  physical?: number;
+  baseHp?: number;
+  /** The type's word on the target line ("Black Knight: armoured"); absent for a plain enemy. */
+  typeWord?: string;
+  typeHint?: string;
+  /** Abilities step A5 (Remix copies): its stage, the level of a hero of that stage, and whether it is a boss. */
+  remixStage?: number;
+  level?: number;
+  remixBoss?: boolean;
+  /** Step B4 (Remix copies): called to the rear line (covered while an enemy of the front stands). */
+  row?: 'rear';
   /** Pass CG-4: the NES formation surprise rate of the groups it leads (default 4; openingRound.ts, D-CG8). */
   surprise?: number;
   /** The bestiary number and order: FF1's spec number 1-128, or 129 on for a site boss (`baseEnemy`). */

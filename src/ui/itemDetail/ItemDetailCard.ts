@@ -8,7 +8,7 @@
 import { BitmapText, Container, Sprite } from 'pixi.js';
 import type { ItemData } from '../../types/index.js';
 import type { PortraitFrame, PortraitSource } from '../../rendering/ItemPortraits.js';
-import { NES_FONT } from '../NESFont.js';
+import { nesStyle } from '../NESFont.js';
 import { FONT_SIZE } from '../../core/LayoutConstants.js';
 import { detailText, gameLookups, itemDetailLines, type DetailLookups } from './itemDetailLines.js';
 import { portraitScale } from './portraitScale.js';
@@ -72,7 +72,7 @@ export class ItemDetailCard extends Container {
     let y = pictured ? this.options.imageHeight + IMAGE_GAP : 0;
     const detail = itemDetailLines(item, (this.options.lookups ?? gameLookups)(), this.options.chars);
     for (const text of detailText(detail)) {
-      const bt = new BitmapText({ text, style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+      const bt = new BitmapText({ text, style: nesStyle() });
       bt.position.set(0, y);
       this.texts.push(this.addChild(bt));
       y += CARD_LINE_STEP;

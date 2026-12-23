@@ -1,6 +1,7 @@
 import type { EnemyData } from '../types/index.js';
-import type { EnemyInstance } from './BattleStateMachine.js';
+import type { EnemyInstance } from './types.js';
 import { StatusTracker } from './StatusEffects.js';
+import { enemyId } from './battleIds.js';
 
 /** The battle's enemy instances (enemy_0, enemy_1, ...); a name that appears more than once gets A, B, C... */
 export function makeEnemyInstances(enemies: EnemyData[]): EnemyInstance[] {
@@ -12,7 +13,7 @@ export function makeEnemyInstances(enemies: EnemyData[]): EnemyInstance[] {
     nameIndex.set(e.name, idx + 1);
     const suffix = (nameCounts.get(e.name) ?? 1) > 1 ? ` ${String.fromCharCode(65 + idx)}` : '';
     return {
-      id: `enemy_${i}`, data: e, currentHp: e.stats.hp, status: new StatusTracker(), buffs: new Map(),
+      id: enemyId(i), data: e, currentHp: e.stats.hp, status: new StatusTracker(), buffs: new Map(),
       displayName: `${e.name}${suffix}`, crossedPhases: new Set<number>(),
     };
   });

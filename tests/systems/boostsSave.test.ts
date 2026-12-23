@@ -1,5 +1,6 @@
 /**
- * Pass CHT: the boosts belong to the playthrough. Save v3 stores them; a v1 / v2 save loads with the defaults; a new
+ * Pass CHT: the boosts belong to the playthrough. The save stores them; a save without them loads with the defaults
+ * (pass TD: a v1 / v2 save is refused, like every earlier version); a new
  * game starts from the defaults; a battle retry keeps them (they cannot change in battle).
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
@@ -22,11 +23,10 @@ Object.defineProperty(globalThis, 'localStorage', {
 
 const BOOSTED: Boosts = { gold: 4, xp: 0.5, encounters: 0, battleSpeed: 4, walkSpeed: 2, alwaysEscape: true };
 
-function oldSave(version: 1 | 2): string {
+function bareSave(version: number): string {
   return JSON.stringify({
     version, party: new PartyManager().toJSON(), inventory: new Inventory().toJSON(), flags: new GameFlags().toJSON(),
     currentMap: 'cornelia', playerPosition: { x: 3, y: 4 }, playTime: 5, saveDate: '2026-01-01T00:00:00.000Z', slotId: 0,
-    ...(version === 2 ? { mode: 'walking', vehicles: [] } : {}),
   });
 }
 
@@ -48,22 +48,27 @@ describe('save v3: the boosts', () => {
     expect(JSON.parse(store.ff1_save_1).boosts).toEqual(DEFAULT_BOOSTS);
   });
 
+  it('a current-version save without boosts loads with the default boosts and no error', () => {
+    const err = vi.spyOn(console, 'error');
+    store.ff1_save_2 = bareSave(SAVE_VERSION);
+    const loaded = SaveManager.load(2)!;
+    expect(loaded.boosts).toEqual(DEFAULT_BOOSTS);
+    expect(loaded.playerPosition).toEqual({ x: 3, y: 4 });
+    expect(err).not.toHaveBeenCalled();
+  });
+
   for (const version of [1, 2] as const) {
-    it(`a version-${version} save loads with the default boosts and no version warning`, () => {
-      const warn = vi.spyOn(console, 'warn');
-      const err = vi.spyOn(console, 'error');
-      store.ff1_save_2 = oldSave(version);
-      const loaded = SaveManager.load(2)!;
-      expect(loaded.boosts).toEqual(DEFAULT_BOOSTS);
-      expect(loaded.playerPosition).toEqual({ x: 3, y: 4 });
-      expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('version'));
-      expect(err).not.toHaveBeenCalled();
+    it(`pass TD: a version-${version} save is refused and logged`, () => {
+      const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+      store.ff1_save_2 = bareSave(version);
+      expect(SaveManager.load(2)).toBeNull();
+      expect(err).toHaveBeenCalledWith(expect.stringContaining(`version ${version}`));
     });
   }
 
   it('a malformed saved value is logged and loads as its default', () => {
     const err = vi.spyOn(console, 'error').mockImplementation(() => {});
-    store.ff1_save_0 = JSON.stringify({ ...JSON.parse(oldSave(2)), version: 3, boosts: { ...BOOSTED, gold: 9 } });
+    store.ff1_save_0 = JSON.stringify({ ...JSON.parse(bareSave(SAVE_VERSION)), boosts: { ...BOOSTED, gold: 9 } });
     expect(SaveManager.load(0)!.boosts).toEqual({ ...BOOSTED, gold: 1 });
     expect(err).toHaveBeenCalledTimes(1);
   });

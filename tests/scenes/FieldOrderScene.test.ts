@@ -5,6 +5,8 @@ import { Character } from '../../src/entities/Character.js';
 import { PartyManager } from '../../src/entities/PartyManager.js';
 import { ClassRegistry } from '../../src/data/ClassRegistry.js';
 import { loadRealRegistries, tapInput } from '../helpers/realData.js';
+import { RemixWorld } from '../../src/data/remix/RemixWorld.js';
+import { installRemix } from '../helpers/remixKits.js';
 
 beforeAll(loadRealRegistries);
 
@@ -41,5 +43,27 @@ describe('E10: the Order cursor stays where the player picked', () => {
     tap('up');
     tap('cancel');
     expect(scene.cursorIndex).toBe(2);
+  });
+});
+
+describe('step B4: battle rows on the Order screen', () => {
+  it('Classic: left and right do nothing, and no hero has a row', () => {
+    const { tap, party } = open();
+    tap('right');
+    tap('left');
+    expect(party.all.map((c) => c.row)).toEqual([undefined, undefined, undefined, undefined]);
+  });
+  it('Remix: left or right moves the hero under the cursor to the other row and keeps the cursor', async () => {
+    await installRemix();
+    try {
+      const { scene, tap, party } = open();
+      tap('right');                       // the warrior: front by its class, now the rear
+      tap('down'); tap('down');
+      tap('left');                        // the white mage: rear by its class, now the front
+      expect(party.all.map((c) => c.row)).toEqual(['rear', undefined, 'front', undefined]);
+      expect(scene.cursorIndex).toBe(2);
+      tap('left');
+      expect(party.all[2].row).toBe('rear');
+    } finally { RemixWorld.apply('classic'); }
   });
 });

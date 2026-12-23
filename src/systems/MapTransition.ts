@@ -94,8 +94,7 @@ export interface RestoredField {
 
 /**
  * Where the party stands on entering `map` after a load, a retry or a scenario: `safeSpawn` checks the position in
- * the saved mode with the parked vehicles (GAP-11). A position moved elsewhere is on foot. (A pre-NW save on the
- * world map is reset to Cornelia before it gets here: `worldReset.ts`, docs/NATURAL_WORLD_PLAN.md 5.3.)
+ * the saved mode with the parked vehicles (GAP-11). A position moved elsewhere is on foot.
  */
 export function restoredSpawn(map: MapData, game: RestoredField): { x: number; y: number } {
   const pos = safeSpawn(map, game.playerPosition, game.fieldMode, resolveParked(game.vehicles ?? [], map).filter(hasCell));

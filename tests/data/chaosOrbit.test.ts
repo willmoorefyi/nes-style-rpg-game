@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { layoutSizeOfArt } from '../../src/rendering/monsterAnchors.js';
 import { ORBIT_MAX } from '../../src/scenes/battle/enemyChoreography.js';
-import type { EnemySizeClass } from '../../src/scenes/battle/EnemyLayoutAi.js';
+import type { EnemySizeClass } from '../../src/rendering/EnemyLayoutAi.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 type Sheet = { cell: [number, number]; scale?: number; travelTop?: number; idleBox?: [number, number, number, number];

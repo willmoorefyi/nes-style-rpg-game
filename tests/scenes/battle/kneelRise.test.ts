@@ -4,12 +4,12 @@
  * frame from E on is identical, and the contact frame index is unchanged.
  */
 import { describe, it, expect } from 'vitest';
-import { ATTACK_STYLES, CAST_FRAMES, CAST_STEP_FRAMES, advanceAt, advanceFrames, castAt, type AttackStyle } from '../../../src/scenes/battle/attackChoreography.js';
+import { ATTACK_STYLES, CAST_FRAMES, CAST_STEP_FRAMES, advanceAt, advanceFrames, castAt, type MeleeStyle } from '../../../src/scenes/battle/attackChoreography.js';
 import { attackTable, travelAttackAt, type AttackKind } from '../../../src/scenes/battle/enemyAttackTables.js';
 import { ATTACK_RISE_END, attackAt, castAt as enemyCastAt } from '../../../src/scenes/battle/enemyChoreography.js';
 import { EnemyPoseController } from '../../../src/scenes/battle/EnemyPoseController.js';
 
-const HERO_E: Record<AttackStyle, number> = { lunge: 18, dash: 15, leap: 22, classic: 15 };
+const HERO_E: Record<MeleeStyle, number> = { lunge: 18, dash: 15, leap: 22, classic: 15 };
 const REACH = { dx: 420, dy: -60 };
 
 describe('D-K3: the hero advance and cast with `rise`', () => {

@@ -5,7 +5,8 @@ import { Window } from '../ui/Window.js';
 import { Menu } from '../ui/Menu.js';
 import type { NameEntryGrid } from '../ui/NameEntryGrid.js';
 import { ConfirmBox } from '../ui/ConfirmBox.js';
-import { buildSlotDisplay, CLASS_ROWS, type SlotStrip } from './partyCreation/PartyCreationViews.js';
+import { buildSlotDisplay, CLASS_ROWS, creationHeader, type SlotStrip } from './partyCreation/PartyCreationViews.js';
+import { RemixWorld } from '../data/remix/RemixWorld.js';   // pass RE1: the party's size and the one-per-line rule
 import { armedClassPreview } from './partyCreation/previewWeapon.js';   // pass HW: with the preview weapon
 import { buildConfirmStep, buildNameStep } from './partyCreation/PartyCreationSteps.js';
 import { OpeningSequence } from './partyCreation/OpeningSequence.js';
@@ -78,15 +79,13 @@ export class PartyCreationScene implements Scene {
     this.container.addChild(bg);
 
     const header = new BitmapText({
-      text: this.currentSlot >= 4 ? 'Confirm your party'
-        : this.phase === 'name' ? `Name the ${this.selectedClasses[this.currentSlot].name} (slot ${this.currentSlot + 1}/4)`
-        : `Choose class for slot ${this.currentSlot + 1}/4`,
+      text: creationHeader(this.currentSlot, RemixWorld.partySize, this.phase === 'name' ? this.selectedClasses[this.currentSlot].name : null, RemixWorld.mode === 'remix'),
       style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff },
     });
     header.position.set(SCREEN_MARGIN, SCREEN_MARGIN);
     this.container.addChild(header);
     // the slots along the top: names and classes so far (N1)
-    this.slotStrip = buildSlotDisplay(this.names, this.selectedClasses, this.currentSlot);
+    this.slotStrip = buildSlotDisplay(this.names, this.selectedClasses, this.currentSlot, RemixWorld.partySize);
     this.container.addChild(this.slotStrip);
 
     const eventBus = this.game.events;
@@ -123,7 +122,7 @@ export class PartyCreationScene implements Scene {
   private buildClassSelect(): void {
     const menuWindow = new Window({ x: SCREEN_MARGIN, y: 120, width: 600, height: 800 });
     this.classMenu = new Menu({
-      items: this.baseClasses.map((c) => ({ label: c.name, value: c.id })),
+      items: this.baseClasses.map((c) => ({ label: c.name, value: c.id, enabled: !RemixWorld.lineTaken(c.id, this.selectedClasses.map((s) => s.id)) })),
       x: menuWindow.contentX,
       y: menuWindow.contentY,
       lineHeight: MENU_LINE_HEIGHT, maxVisible: CLASS_ROWS,
@@ -145,7 +144,7 @@ export class PartyCreationScene implements Scene {
     this.names.push(name);
     this.currentSlot++;
     this.classCursor = 0;
-    this.phase = this.currentSlot >= 4 ? 'confirm' : 'select';
+    this.phase = this.currentSlot >= RemixWorld.partySize ? 'confirm' : 'select';
     this.buildUI();
   }
 
@@ -235,7 +234,7 @@ export class PartyCreationScene implements Scene {
     this.game.party.addGold(STARTING_GOLD);
     // the opening plays from data (N2), then the party starts at the town's south gate
     this.phase = 'cutscene';
-    await this.opening.play(this.game.gameFlags, [...this.game.party.all]);
+    await this.opening.play(this.game.gameFlags, [...this.game.party.all], RemixWorld.reword);
     this.game.currentMapId = 'cornelia';
     this.game.pendingEntrance = 'south_gate';
     this.game.scenes.switchTo('exploration');

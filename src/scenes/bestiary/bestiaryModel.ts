@@ -138,6 +138,9 @@ function wrapped(label: string, value: string, maxLines: number, warnKey: string
   return out.map((l, i) => ({ left: `${(i === 0 ? clip(label, LABEL_CHARS - 1) : '').padEnd(LABEL_CHARS)}${l}` }));
 }
 
+import { cutPercent } from '../status/statusLines.js';
+export { cutPercent };
+
 /** At most 17 lines for the stats panel (3.3); every value is "-" for an unseen entry. */
 export function statLines(entry: BestiaryEntry, data: BestiaryData, spellName: (id: string) => string = (id) => id): StatLine[] {
   const L = data.labels;
@@ -154,9 +157,12 @@ export function statLines(entry: BestiaryEntry, data: BestiaryData, spellName: (
   const lines: StatLine[] = [
     pair(L.hp, s.hp, L.attack, s.attack),
     pair(L.hits, fill(data, 'hits', { hits }), L.damage, fill(data, 'damage', { min: s.attack, max: 2 * s.attack })),
-    pair(L.defense, s.defense, L.magicDefense, s.magicDefense),
+    // step B3b: a Remix copy shows what its armour and ward take off a hit, and its battle type in Vitality's place
+    e.armour === undefined ? pair(L.defense, s.defense, L.magicDefense, s.magicDefense)
+      : pair(L.armour, cutPercent(e.armour), L.ward, cutPercent(e.ward ?? 0)),
     pair(L.strength, s.strength, L.agility, s.agility),
-    pair(L.intelligence, s.intelligence, L.vitality, s.vitality),
+    e.armour === undefined ? pair(L.intelligence, s.intelligence, L.vitality, s.vitality)
+      : pair(L.intelligence, s.intelligence, L.type, e.typeWord ?? L.none),
     pair(L.luck, s.luck, L.accuracy, s.accuracy ?? 0),
     pair(L.evade, s.evade ?? 0, L.family, family),
     pair(L.size, L.sizes[e.size ?? 'small'], L.attacks, L.attackKinds[kind]),

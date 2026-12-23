@@ -1,9 +1,10 @@
 import type { Character } from '../entities/Character.js';
 import type { BossPhase, EnemyData, SpellData } from '../types/index.js';
 import type { BattleCommand } from './BattleCommands.js';
-import type { EnemyInstance, QueuedAction } from './BattleStateMachine.js';
+import type { EnemyInstance, QueuedAction } from './types.js';
 import { dataDrivenAI } from './enemyAiPattern.js';
 import { selectTarget } from './EnemyAI.js';
+import { partyId } from './battleIds.js';
 
 /**
  * Boss forms (docs/CHAOS_FORMS_PLAN.md 2.1-2.2; docs/CHAOS_FIX_PLAN.md 2.4 M1-M6): one HP pool shared by form records,
@@ -124,7 +125,7 @@ export function applyFormChange(enemy: EnemyInstance, enemyIndex: number, phaseI
 function rechoose(enemy: EnemyInstance, ctx: FormContext): BattleCommand {
   const living = ctx.enemies.filter((e) => e.currentHp > 0);
   if (enemy.aiBehavior) return enemy.aiBehavior.selectAction(enemy, [...ctx.party], living, ctx.turn(), ctx.rng);
-  const target = selectTarget(ctx.party.map((c, i) => ({ id: `party_${i}`, isAlive: c.currentHp > 0 })), ctx.rng);
+  const target = selectTarget(ctx.party.map((c, i) => ({ id: partyId(i), isAlive: c.currentHp > 0 })), ctx.rng);
   return { type: 'fight', actorId: enemy.id, targetId: target?.id };
 }
 

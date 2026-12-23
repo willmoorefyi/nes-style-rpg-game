@@ -9,13 +9,14 @@ const lines = (path: string): number => readFileSync(path, 'utf-8').split('\n').
 
 const CEILINGS: [string, number][] = [
   ['src/scenes/BattleScene.ts', 594],
-  ['src/battle/BattleStateMachine.ts', 592],
+  ['src/battle/BattleStateMachine.ts', 560],
   ['src/scenes/battle/BattleAnimationController.ts', 308],
   ['src/scenes/battle/BattleDisplayManager.ts', 249],
   ['src/scenes/battle/EnemyPoseController.ts', 249],
   // pass W (docs/WORLD_PLAN.md 5.1 W1-0a): the contract's growth, and ExplorationScene after the extraction of
   // FieldVehicles.ts and FieldNpcActions.ts (W1-A and W1-B never edit it)
-  ['src/types/index.ts', 442],
+  // pass TD W4: index.ts only re-exports; its declarations are in the domain files of NEW_FILES
+  ['src/types/index.ts', 40],
   ['src/scenes/ExplorationScene.ts', 590],
   // PT3-B0: the castle layout script (its barracks and treasury dressing moved to layouts/castle_rooms.py)
   ['assets-src/tools/layouts/castle.py', 360],
@@ -75,6 +76,10 @@ const NEW_FILES = [
   // pass IA (docs/ITEM_ART_PLAN.md 3.5): the card pictures' tools, the loader and the Item menu's picture
   'assets-src/gen/portrait_cut.py', 'assets-src/gen/item_portrait.py', 'assets-src/gen/item_portrait_selftest.py',
   'src/rendering/ItemPortraits.ts', 'src/scenes/itemMenu/ItemMenuPicture.ts',
+  // pass TD (docs/TECH_DEBT_PLAN.md): the validators' and limits' leaves, the battle leaves, the domain type files
+  'src/core/validationPrimitives.ts', 'src/core/limits.ts', 'src/battle/types.ts', 'src/battle/battleIds.ts',
+  'src/scenes/battle/colossus/colossusSpec.ts', 'src/types/scene.ts', 'src/types/content.ts', 'src/types/combat.ts',
+  'src/types/npc.ts', 'src/types/map.ts', 'src/types/save.ts',
 ];
 
 describe('file-size ceilings', () => {

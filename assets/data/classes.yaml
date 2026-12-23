@@ -841,7 +841,7 @@
 # A shallow copy of the monk (user request); every number is the monk's (tests pin the copy).
 - id: witch_hunter
   name: Witch Hunter
-  abbr: HUN
+  abbr: WTH
   copyOf: monk   # an exact copy: the pick screen says "Plays as" its name (plan 17)
   baseStats:
     hp: 33

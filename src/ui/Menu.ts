@@ -1,7 +1,7 @@
 import { Container, BitmapText } from 'pixi.js';
 import type { InputManager } from '../core/InputManager.js';
 import type { EventBus } from '../core/EventBus.js';
-import { NES_FONT } from './NESFont.js';
+import { NES_FONT, nesStyle } from './NESFont.js';
 import { uiEventBus } from './uiSounds.js';
 import { MENU_LINE_HEIGHT, FONT_SIZE } from '../core/LayoutConstants.js';
 
@@ -61,17 +61,17 @@ export class Menu extends Container {
     this.eventBus = config.eventBus;
     this.position.set(config.x ?? 0, config.y ?? 0);
 
-    this.cursorText = new BitmapText({ text: this.cursorChar, style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+    this.cursorText = new BitmapText({ text: this.cursorChar, style: nesStyle() });
     this.cursorText.position.set(0, 0);
     this.addChild(this.cursorText);
 
     if (this.items.length > this.maxVisible) {
-      this.upIndicator = new BitmapText({ text: '▲', style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+      this.upIndicator = new BitmapText({ text: '▲', style: nesStyle() });
       this.upIndicator.position.set(MENU_LINE_HEIGHT + 40, -this.lineHeight);
       this.upIndicator.visible = false;
       this.addChild(this.upIndicator);
 
-      this.downIndicator = new BitmapText({ text: '▼', style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+      this.downIndicator = new BitmapText({ text: '▼', style: nesStyle() });
       this.downIndicator.position.set(MENU_LINE_HEIGHT + 40, this.maxVisible * this.lineHeight);
       this.downIndicator.visible = false;
       this.addChild(this.downIndicator);
@@ -85,7 +85,8 @@ export class Menu extends Container {
   }
 
   private renderItems(): void {
-    for (const t of this.texts) this.removeChild(t);
+    // the rows are this menu's own and are replaced on every move: destroy them, or the renderer keeps their batches
+    for (const t of this.texts) { this.removeChild(t); t.destroy(); }
     this.texts = [];
 
     const visibleCount = Math.min(this.maxVisible, this.items.length);
@@ -200,6 +201,15 @@ export class Menu extends Container {
   setItemEnabled(index: number, enabled: boolean): void {
     const item = this.items[index];
     if (!item) return;
+    item.enabled = enabled;
+    this.renderItems();
+  }
+
+  /** Relabel item `index`, with its enabled state, and redraw it if either changed (a row that counts down). */
+  setItem(index: number, label: string, enabled: boolean): void {
+    const item = this.items[index];
+    if (!item || (item.label === label && (item.enabled ?? true) === enabled)) return;
+    item.label = label;
     item.enabled = enabled;
     this.renderItems();
   }

@@ -20,6 +20,8 @@ export interface BattleSceneConfig {
   inventory?: Inventory;
   /** Whether the party can run from this battle (default true) */
   canRun?: boolean;
+  /** Remix (step B3b): hints said after the encounter line, for the enemy types met for the first time. */
+  typeHints?: string[];
   /** Battle stage background path (assets/backgrounds/<id>.webp) */
   background?: string;
   /** Music track for the battle (default `battle`; boss battles use `boss`). */
@@ -65,4 +67,4 @@ export const ENEMY_WINDOW = { x: 0, width: 560 } as const;
 export const COMMAND_WINDOW = { x: 560, width: 340 } as const;
 export const PARTY_PANEL = { x: 900, width: 1020 } as const;
 
-export type UIState ='intro' | 'command' | 'target' | 'executing' | 'message' | 'escaping' | 'end' | 'spell_ui' | 'item_ui' | 'animating' | 'notice';
+export type UIState ='intro' | 'command' | 'target' | 'executing' | 'message' | 'escaping' | 'end' | 'spell_ui' | 'item_ui' | 'notice';

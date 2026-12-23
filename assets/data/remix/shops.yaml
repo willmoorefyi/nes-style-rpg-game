@@ -1,0 +1,128 @@
+# Remix shop stock (docs/REMIX_PLACEMENT_PLAN.md 5, pass RP). In Remix mode a record here replaces the classic shop of
+# the same id (ShopRegistry's overlay); a shop with no record is the classic one. Each list is the classic stock first,
+# in its order, then the Remix stock of the town's gear stage. `greeting`: what the keeper says in Remix (the four
+# shops Classic leaves closed open here). Unique treasures (treasure-rules.yaml) are sold nowhere; nor is a `pending`
+# piece (items.yaml). Pass RP2: the G6 and G7 pieces of the special families (kusarigama, scythe, pistol, orb) are sold
+# at Onrac (G6) and Gaia (G6, G7); only their G8 pieces are unique.
+
+# Cornelia: gear stage G1
+- id: cornelia_weapon
+  type: weapon
+  name: Cornelia Weapons
+  inventory: [wooden_nunchaku, small_knife, staff, rapier, hammer, javelin, pike, short_bow, light_crossbow, matchlock, leather_whip, cudgel, throwing_ring, bronze_sword, claymore, kodachi]
+
+- id: cornelia_armor
+  type: armor
+  name: Cornelia Armor
+  inventory: [cloth, robe, leather_armor, chain_mail, motley, wolf_pelt, oilskin_coat, training_gi, pointed_hat, headband, leather_bracers, paper_fan]
+
+- id: cornelia_item
+  type: item
+  name: Cornelia Items
+  inventory: [potion, antidote, tent]
+
+# Pravoka: gear stage G2
+- id: pravoka_weapon
+  type: weapon
+  name: Pravoka Weapons
+  inventory: [hammer, short_sword, hand_axe, scimitar, threshing_flail, iron_knuckles]
+
+- id: pravoka_armor
+  type: armor
+  name: Pravoka Armor
+  inventory: [leather_armor, chain_mail, iron_armor, wooden_shield, gloves, travellers_cloak, leather_cowl]
+
+- id: pravoka_item
+  type: item
+  name: Pravoka Items
+  inventory: [potion, antidote, tent, cabin]
+
+# Elfheim: gear stage G3
+- id: elfheim_weapon
+  type: weapon
+  name: Elfheim Weapons
+  inventory: [iron_nunchaku, large_dagger, iron_staff, sabre, mythril_sword, pilum, long_bow, arquebus, chain_whip, iron_mace, steel_chakram, uchigatana, epee]
+
+- id: elfheim_armor
+  type: armor
+  name: Elfheim Armor
+  inventory: [iron_armor, copper_bracelet, iron_shield, cap, iron_helm, silk_raiment, bear_hide, duster, elven_cloak, barbed_arrows, fine_powder]
+
+- id: elfheim_item
+  type: item
+  name: Elfheim Items
+  inventory: [potion, antidote, soft, cabin, house, ether]
+
+# Melmond: gear stage G4
+- id: melmond_weapon
+  type: weapon
+  name: Melmond Weapons
+  inventory: [iron_staff, sabre, long_sword, falchion, halberd, arbalest, morning_star, zweihander, main_gauche, war_hammer]
+
+- id: melmond_armor
+  type: armor
+  name: Melmond Armor
+  inventory: [mythril_armor, silver_armlet, great_helm, copper_gauntlet, iron_gauntlet, buff_coat, studded_leather, shinobi_garb, tricorne, archers_bracers, silk_fan, silver_bolts]
+
+- id: melmond_item
+  type: item
+  name: Melmond Items
+  inventory: [potion, antidote, tent, ether]
+  greeting: ["The carts are through again. Potions and tents for the road."]
+
+# Crescent Lake: gear stage G5
+- id: crescent_weapon
+  type: weapon
+  name: Crescent Weapons
+  inventory: [mythril_knife, mythril_sword, mythril_hammer, silver_axe, mythril_spear, naginata, mythril_bow, mythril_crossbow, mythril_musket, thorn_whip, mythril_mace, mythril_chakram, mythril_flail, ashura, mythril_rapier, rowan_staff, sabretooth_claw]
+
+- id: crescent_armor
+  type: armor
+  name: Crescent Armor
+  inventory: [mythril_mail, mythril_shield, buckler, mythril_helm, silver_gauntlet, troubadours_doublet, gigas_hide, mythril_greatcoat, mystic_robe, plague_mask, silver_tiara, mythril_bracers, ember_ring, rime_ring, flame_arrows]
+
+- id: crescent_item
+  type: item
+  name: Crescent Items
+  inventory: [potion, antidote, cabin, house, ether]
+
+# Onrac: gear stages G6, G7
+- id: onrac_weapon
+  type: weapon
+  name: Onrac Weapons
+  inventory: [ogrekiller, trident, dragon_lance, killer_bow, witchbane, blunderbuss, fire_lash, blessed_mace, moonring, scorpion_tail, flamberge, estoc, orichalcum, kusarigama, harvest_sickle, flintlock, crystal_orb]
+  greeting: ["Steel from the deep trade, friend. Have a look."]
+
+- id: onrac_armor
+  type: armor
+  name: Onrac Armor
+  inventory: [mirage_veil, dragonhide, admirals_coat, wyvern_leather, masters_gi, war_fan, sages_hat, shinobi_mask, diadem, storm_ring, mythril_shot, witchfire_bolts]
+  greeting: ["The racks are full this season. Try something on."]
+
+- id: onrac_item
+  type: item
+  name: Onrac Items
+  inventory: [potion, antidote, soft, cabin, house, ether]
+
+# Gaia: gear stages G6, G7
+- id: gaia_weapon
+  type: weapon
+  name: Gaia Weapons
+  inventory: [cat_claw, ogrekiller, trident, dragon_lance, killer_bow, witchbane, blunderbuss, fire_lash, blessed_mace, moonring, scorpion_tail, flamberge, estoc, orichalcum, kusarigama, harvest_sickle, flintlock, crystal_orb, shadow_chain, reapers_scythe, duelling_pistol, chrono_orb]
+
+- id: gaia_armor
+  type: armor
+  name: Gaia Armor
+  inventory: [gold_armlet, pro_ring, mirage_veil, dragonhide, admirals_coat, wyvern_leather, masters_gi, war_fan, sages_hat, shinobi_mask, diadem, storm_ring, mythril_shot, witchfire_bolts]
+
+- id: gaia_item
+  type: item
+  name: Gaia Items
+  inventory: [potion, antidote, cabin, house, ether]
+
+# The dwarf hall's keeper: a forge. It opens with the ship (quest S2), so it holds G1 to G3 pieces only (pass RP2)
+- id: dwarf_item
+  type: weapon
+  name: Dwarf Forge
+  inventory: [light_crossbow, matchlock, threshing_flail, iron_knuckles, arquebus, iron_mace]
+  greeting: ["The forge is lit! Flails, knuckles, maces, guns and crossbows."]

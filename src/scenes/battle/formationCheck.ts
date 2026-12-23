@@ -8,7 +8,7 @@
 import type { EnemyData } from '../../types/index.js';
 import { monsterSpriteKey, type MonsterFrames } from '../../rendering/BattleArt.js';
 import { enemyBoxInput, layoutSizeOfArt } from '../../rendering/monsterAnchors.js';
-import { formationFits, type EnemyBox, type EnemyBoxInput, type EnemySizeClass } from './EnemyLayoutAi.js';
+import { formationFits, type EnemyBox, type EnemyBoxInput, type EnemySizeClass } from '../../rendering/EnemyLayoutAi.js';
 import { colossusOf } from './colossus/colossusIndex.js';
 
 export { colossusOf };
@@ -19,7 +19,8 @@ export const PLACEHOLDER: Record<EnemySizeClass, number> = { small: 160, medium:
 /** The layout input of one enemy: its frames' cell, scale and home extent, else its placeholder box. */
 export function boxInputOf(e: EnemyData, f: MonsterFrames | null | undefined): EnemyBoxInput {
   const size = layoutSizeOfArt(e.size, f);
-  return f ? enemyBoxInput(size, f, e.size ?? 'small') : { size, w: PLACEHOLDER[size], h: PLACEHOLDER[size] };
+  const box = f ? enemyBoxInput(size, f, e.size ?? 'small') : { size, w: PLACEHOLDER[size], h: PLACEHOLDER[size] };
+  return e.row === 'rear' ? { ...box, rear: true } : box;   // Remix (step B4): the rear line
 }
 
 /** True when the formation fits (formationFits over the boxes AiEnemyView would lay out). */

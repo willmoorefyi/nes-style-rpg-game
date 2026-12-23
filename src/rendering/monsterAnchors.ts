@@ -11,7 +11,7 @@
  * - `idleBox`: the idle frame's opaque box [left, top, right, bottom] (FW-A2, docs/REDESIGN_PLAN.md 1); the bestiary
  *   centres it in the preview panel. Missing: measured from the atlas image in a browser, else no centring.
  */
-import { isTierScale, layoutSizeOf, type EnemyBoxInput, type EnemySizeClass } from '../scenes/battle/EnemyLayoutAi.js';
+import { isTierScale, layoutSizeOf, type EnemyBoxInput, type EnemySizeClass } from './EnemyLayoutAi.js';
 
 /** The anchor fields of an atlas sheet entry (monster_atlas.py) and of MonsterFrames (optional, so hand-built test
  *  frames may leave them out). */

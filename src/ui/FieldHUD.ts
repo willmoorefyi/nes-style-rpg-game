@@ -26,6 +26,7 @@ export class FieldHUD {
   private hpTexts: BitmapText[] = [];
   /** The gold text last laid out (null before the first), so an unchanged amount costs no redraw. */
   private shownGold: string | null = null;
+  private readonly newText: () => BitmapText;
 
   constructor(party: PartyManager) {
     const style = { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff };
@@ -47,13 +48,8 @@ export class FieldHUD {
 
     const hpWidth = GAME_WIDTH - 2 * SCREEN_MARGIN;
     this.hpPanel = new Window({ x: SCREEN_MARGIN, y: GAME_HEIGHT - SCREEN_MARGIN - HUD_PANEL_HEIGHT, width: hpWidth, height: HUD_PANEL_HEIGHT });
-    const column = (hpWidth - 2 * INSET) / PARTY_COLUMNS;
-    for (let i = 0; i < PARTY_COLUMNS; i++) {
-      const t = text();
-      t.x = INSET + i * column;
-      this.hpTexts.push(t);
-      this.hpPanel.addChild(t);
-    }
+    this.newText = text;
+    this.layoutColumns(PARTY_COLUMNS);
 
     this.container.addChild(this.mapPanel);
     this.container.addChild(this.goldPanel);
@@ -82,9 +78,19 @@ export class FieldHUD {
     this.goldText.x = width - INSET - text.length * CHAR_WIDTH;
   }
 
+  /** One HP text per column, `columns` across the strip (four; five for a Remix party, pass RE1). */
+  private layoutColumns(columns: number): void {
+    if (columns === this.hpTexts.length) return;
+    for (const t of this.hpTexts.splice(columns)) t.destroy();
+    while (this.hpTexts.length < columns) this.hpTexts.push(this.hpPanel.addChild(this.newText()));
+    const column = (GAME_WIDTH - 2 * SCREEN_MARGIN - 2 * INSET) / columns;
+    this.hpTexts.forEach((t, i) => { t.x = INSET + i * column; });
+  }
+
   update(party: PartyManager): void {
     this.setGold(party.gold);
     const members = party.all;
+    this.layoutColumns(Math.max(PARTY_COLUMNS, members.length));
     this.hpTexts.forEach((t, i) => {
       const m = members[i];
       t.text = m ? `${m.name.slice(0, NAME_MAX_LENGTH).padEnd(NAME_MAX_LENGTH)} ${m.currentHp}/${m.maxHp}` : '';

@@ -19,4 +19,8 @@ export interface ClassicSpellFields {
 export interface ClassicClassFields {
   /** CG-8: the most charges per spell level (NES FF1: 4 for the Knight and Ninja; default 9). */
   maxCharges?: number;
+  /** Pass RE1 (Remix only, set by the class overlay): how this class handles a weapon family. `attack`, `hit`, `crit`
+   *  multiply the weapon's own numbers (rounded down); `hitPercent` replaces the class's hit curve with that family. */
+  weaponRules?: Record<string, WeaponRule>;
 }
+export interface WeaponRule { attack?: number; hit?: number; crit?: number; hitPercent?: { base: number; growth: number } }

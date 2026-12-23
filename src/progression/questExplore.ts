@@ -98,20 +98,6 @@ export function stepFights(enc: { rate: EncounterRate; chance?: number }, mult: 
   return enc.chance !== undefined ? mult * enc.chance / 256 : mult / ((enc.rate.min + enc.rate.max) / 2);
 }
 
-/** One exploration of a map: a pass over every walkable cell with a walking encounter table (see the header). */
-export function explorationRewards(data: LateData, map: MapData): { fights: number; xp: number; gold: number } {
-  let fights = 0;
-  let xp = 0;
-  let gold = 0;
-  for (const [table, n] of explorationTables(map)) {
-    const r = tableRewards(data, table);
-    fights += n;
-    xp += n * r.xp;
-    gold += n * r.gold;
-  }
-  return { fights, xp, gold };
-}
-
 /** The fights one exploration of a map expects, per encounter table (questCurve.test.ts rolls them). */
 export function explorationTables(map: MapData): Map<readonly EncounterEntry[], number> {
   const out = new Map<readonly EncounterEntry[], number>();

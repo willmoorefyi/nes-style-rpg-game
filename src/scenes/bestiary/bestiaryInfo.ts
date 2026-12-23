@@ -63,7 +63,7 @@ export function infoLines(entry: BestiaryEntry, data: BestiaryData): StatLine[] 
   const e = entry.enemy;
   const lines: StatLine[] = [{ left: L.info }, { left: '' }];
   if (!entry.seen) return [...lines, { left: L.blank }];
-  lines.push(...wrapText(e.description ?? L.noDescription, FULL_CHARS).map((l) => ({ left: l })));
+  lines.push(...wrapText([e.description ?? L.noDescription, ...(e.typeHint ? [e.typeHint] : [])].join(' '), FULL_CHARS).map((l) => ({ left: l })));
   const specials = (e.specials ?? []).map((s) =>
     fill(data, 'special', { name: data.specialNames[s.id] ?? capitalised(s.id), pct: Math.round(s.rate * 100) }));
   const onHit = labelList(e.attackStatus ?? [], data.statuses, 'status');

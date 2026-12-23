@@ -6,7 +6,7 @@
  * end check runs after every action as usual.
  */
 import type { BattleCommand } from './BattleCommands.js';
-import type { DamageEvent, EnemyInstance } from './BattleStateMachine.js';
+import type { DamageEvent, EnemyInstance } from './types.js';
 import type { SpellData } from '../types/index.js';
 import { magicDamage } from './DamageFormula.js';
 import { setEnemyHp } from './enemyHp.js';

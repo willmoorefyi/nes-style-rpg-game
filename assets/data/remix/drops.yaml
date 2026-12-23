@@ -1,0 +1,117 @@
+# Remix monster drops (docs/REMIX_PLACEMENT_PLAN.md 6; pass RP2, docs/REMIX_PLACEMENT_REVIEW.md F7). In Remix mode a won
+# battle rolls once for each monster kind of the formation that is listed here, 1 in `chance`, in formation order; the
+# first success gives the item (one drop a battle at most; with a full stack it is left behind, and the line says so).
+# A monster drops a sold weapon or armour piece of its own gear stage or the stage below. A monster's stage: the lowest
+# stage of a dungeon group (treasure-rules.yaml) that lists it, or of the overworld zone it is met in: Cornelia's land
+# 1, the Aldi and north seas 2, elf_ 3, ert_ 4, fir_ 5, ord_ 6, wat_ and wnd_ 7. G8 monsters carry G7 weapons (a second
+# source). Bosses, unique treasures and `pending` pieces are never here.
+chance: 40
+drops:
+  # G1 monsters
+  buccaneer: matchlock                  # G1 Matchlock
+  crazy_horse: leather_whip             # G1 Leather Whip
+  ghoul: kodachi                        # G1 Kodachi
+  gigas_worm: cudgel                    # G1 Cudgel
+  goblin: short_bow                     # G1 Short Bow
+  gr_imp: light_crossbow                # G1 Light Crossbow
+  gr_wolf: throwing_ring                # G1 Throwing Ring
+  sahagin: javelin                      # G1 Javelin
+  skeleton: pike                        # G1 Pike
+  werewolf: claymore                    # G1 Claymore
+  zombie: bronze_sword                  # G1 Bronze Sword
+  bigeyes: pointed_hat                  # G1 Pointed Hat
+  black_widow: leather_bracers          # G1 Leather Bracers
+  wolf: wolf_pelt                       # G1 Wolf Pelt
+  # G2 monsters
+  sahagin_chief: threshing_flail        # G2 Threshing Flail
+  shark: headband                       # G1 Headband
+  # G3 monsters
+  ogre_chief: iron_knuckles             # G2 Iron Knuckles
+  bloodbones: uchigatana                # G3 Uchigatana
+  crawler: chain_whip                   # G3 Chain Whip
+  gargoyle: long_bow                    # G3 Long Bow
+  ghast: iron_mace                      # G3 Iron Mace
+  lizard: pilum                         # G3 Pilum
+  scorpion: steel_chakram               # G3 Steel Chakram
+  cobra: leather_cowl                   # G2 Leather Cowl
+  tarantula: travellers_cloak           # G2 Traveller's Cloak
+  gray_ooze: silk_raiment               # G3 Silk Raiment
+  green_slime: duster                   # G3 Duster
+  ogre: bear_hide                       # G3 Bear Hide
+  shadow: elven_cloak                   # G3 Elven Cloak
+  # G4 monsters
+  lesser_tiger: barbed_arrows           # G3 Barbed Arrows
+  mummy: fine_powder                    # G3 Fine Powder
+  hyenadon: arquebus                    # G3 Arquebus
+  wraith: epee                          # G3 Epee
+  basilisk: studded_leather              # G4 Studded Leather
+  cockatrice: main_gauche               # G4 Main Gauche
+  hill_gigas: morning_star              # G4 Morning Star
+  minotaur: halberd                     # G4 Halberd
+  ogre_mage: zweihander                 # G4 Zweihander
+  troll: war_hammer                     # G4 War Hammer
+  wight: arbalest                       # G4 Arbalest
+  anaconda: tricorne                    # G4 Tricorne
+  earth_elemental: archers_bracers      # G4 Archer's Bracers
+  ochre_jelly: shinobi_garb             # G4 Shinobi Garb
+  sphinx: buff_coat                     # G4 Buff Coat
+  # G5 monsters
+  ankheg: silk_fan                      # G4 Silk Fan
+  desert_baretta: silver_bolts          # G4 Silver Bolts
+  fire_elemental: flame_arrows          # G5 Flame Arrows
+  manticore: mystic_robe                # G5 Mystic Robe
+  dark_wizard: rowan_staff              # G5 Rowan Staff
+  fire_gigas: naginata                  # G5 Naginata
+  fire_hydra: mythril_mace              # G5 Mythril Mace
+  fire_lizard: ashura                   # G5 Ashura
+  horned_devil: mythril_spear           # G5 Mythril Spear
+  ice_gigas: mythril_flail              # G5 Mythril Flail
+  lava_worm: mythril_musket             # G5 Mythril Musket
+  mindflayer: mythril_rapier            # G5 Mythril Rapier
+  ochu: thorn_whip                      # G5 Thorn Whip
+  pyrolisk: mythril_bow                 # G5 Mythril Bow
+  sabertooth: sabretooth_claw           # G5 Sabretooth Claw
+  specter: mythril_crossbow             # G5 Mythril Crossbow
+  winter_wolf: mythril_chakram          # G5 Mythril Chakram
+  allosaurus: troubadours_doublet       # G5 Troubadour's Doublet
+  baretta: gigas_hide                   # G5 Gigas Hide
+  crocodile: plague_mask                # G5 Plague Mask
+  neochu: mythril_greatcoat             # G5 Mythril-thread Greatcoat
+  piranha: mythril_bracers              # G5 Mythril Bracers
+  remorazz: ember_ring                  # G5 Ember Ring
+  sand_worm: silver_tiara               # G5 Silver Tiara
+  wyrm: rime_ring                       # G5 Rime Ring
+  # G6 monsters
+  king_mummy: mythril_shot              # G6 Mythril Shot
+  deepeyes: harvest_sickle              # G6 Harvest Sickle
+  minotaur_zombie: kusarigama           # G6 Kusarigama
+  nightmare: flintlock                  # G6 Flintlock
+  rakshasa: crystal_orb                 # G6 Crystal Orb
+  clay_golem: masters_gi                # G6 Master's Gi
+  medusa: shinobi_mask                  # G6 Shinobi Mask
+  sahagin_prince: storm_ring            # G6 Storm Ring
+  # G7 monsters
+  black_knight: flamberge               # G7 Flamberge
+  blue_dragon: blessed_mace             # G7 Blessed Mace
+  chimera: fire_lash                    # G7 Fire Lash
+  ghost: chrono_orb                     # G7 Chrono Orb
+  green_dragon: killer_bow              # G7 Killer Bow
+  guardian: estoc                       # G7 Estoc
+  sea_scorpion: scorpion_tail           # G7 Scorpion Tail
+  sea_troll: blunderbuss                # G7 Blunderbuss
+  stone_golem: dragon_lance             # G7 Dragon Lance
+  tyrannosaur: moonring                 # G7 Moonring
+  water_elemental: duelling_pistol      # G7 Duelling Pistol
+  water_naga: orichalcum                # G7 Orichalcum
+  # G8 monsters
+  black_flan: trident                   # G7 Trident
+  death_knight: witchbane               # G7 Witchbane
+  purple_worm: shadow_chain             # G7 Shadow Chain
+  spirit_naga: reapers_scythe           # G7 Reaper's Scythe
+  vampire_lord: wyvern_leather          # G7 Wyvern Leather
+  air_elemental: war_fan                # G7 War Fan
+  dark_fighter: dragonhide              # G7 Dragonhide
+  earth_medusa: admirals_coat           # G7 Admiral's Coat
+  iron_golem: mirage_veil               # G7 Mirage Veil
+  rhyos: sages_hat                      # G7 Sage's Hat
+  soldier: diadem                       # G7 Diadem

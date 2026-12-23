@@ -1,7 +1,11 @@
 import type { Game } from '../core/Game.js';
+import { dropLines, rollDrop } from './remixDrops.js';
+import { RemixWorld } from '../data/remix/RemixWorld.js';
+import { newTypeHints, remixEnemy, remixRewards } from '../data/remix/remixBattle.js';
 import type { EnemyData } from '../types/index.js';
 import { BattleScene, type BattleSceneDeps, type BattleSceneConfig } from '../scenes/BattleScene.js';
 import { GameOverScene } from '../scenes/GameOverScene.js';
+import { RemixBattleScene } from '../scenes/battle/remix/RemixBattleScene.js';
 import type { EnemyAiPatterns } from '../scenes/battle/BattleSceneTypes.js';
 import type { StatusEffect } from '../battle/StatusEffects.js';
 import { captureBattleSnapshot, type BossBattleConfig } from './BattleRetry.js';
@@ -11,6 +15,7 @@ import { formChain } from '../battle/bossForms.js';
 import type { BattleConfig } from '../battle/BattleStateMachine.js';
 import { battleBoosts } from '../core/Boosts.js';
 import { openingFor } from '../battle/openingRound.js';
+import { formationFor } from '../battle/remix/remixRows.js';
 
 /** Loads the monster atlas pages a formation needs (BattleArt; tests inject their own). Never rejects. */
 export interface MonsterArtPreload {
@@ -56,6 +61,16 @@ class RoundCountingBattleScene extends BattleScene {
   }
 }
 
+/** The Remix scene, or null (and the classic scene opens) when the ATB rules file is broken: a battle always opens. */
+function openRemixScene(...args: ConstructorParameters<typeof RemixBattleScene>): RemixBattleScene | null {
+  try {
+    return new RemixBattleScene(...args);
+  } catch (err) {
+    console.error('Remix battle: the ATB battle could not be built; this battle runs on the classic scene', err);
+    return null;
+  }
+}
+
 export class BattleTrigger {
   private game: Game;
   private enemyDataCache: Map<string, EnemyData> = new Map();
@@ -65,7 +80,12 @@ export class BattleTrigger {
   /** Plays a post-victory cutscene in the field (provided by the exploration scene). */
   private cutscenePlayer: ((id: string) => Promise<void>) | null = null;
 
-  constructor(game: Game, private readonly art: MonsterArtPreload = battleArt) {
+  /** Pass RP: the monster kinds of the battle in progress (a Remix drop is rolled for them on a victory). */
+  private battleEnemyIds: string[] = [];
+
+  constructor(game: Game, private readonly art: MonsterArtPreload = battleArt,
+              private readonly dropRng: () => number = Math.random,
+              private readonly openingRng: () => number = Math.random) {
     this.game = game;
   }
 
@@ -80,14 +100,14 @@ export class BattleTrigger {
   async triggerBattle(enemyIds: string[], bossConfig?: BossBattleConfig, background?: string,
                       enemyAi?: EnemyAiPatterns, enemyStatus?: Record<number, StatusEffect[]>,
                       options: TriggerOptions = {}): Promise<void> {
-    const enemies = await this.loadEnemyData(enemyIds);
+    const enemies = (await this.loadEnemyData(enemyIds)).map((e) => remixEnemy(e, RemixWorld.rules));   // RE1: copies
     if (enemies.length === 0) return;
 
     const party = [...this.game.party.all];
     if (party.length === 0) return;
     for (const e of enemies) this.game.gameFlags.set(seenFlag(e.id));   // the bestiary's seen marks (BS-2)
     // CHAOS_FORMS_PLAN 2.2: the form records load with the battle (Retry restarts from the root, D-U8)
-    const forms = formChain(enemies, [...this.enemyDataCache.values()]);
+    const forms = formChain(enemies, [...this.enemyDataCache.values()]).map((e) => remixEnemy(e, RemixWorld.rules));
     this.watchForms();
 
     const { onEnd, enemyHp, random } = options;
@@ -95,6 +115,7 @@ export class BattleTrigger {
     this.game.battleRetry = onEnd ? null : captureBattleSnapshot(this.game, { enemyIds, bossConfig, background, enemyAi });
     this.onBattleTriggered?.();
     this.currentBossConfig = bossConfig ?? null;
+    this.battleEnemyIds = enemies.map((e) => e.id);
 
     const spells = await this.game.data.loadSpells('assets/data/spells.yaml');
     // FW-8: the formation's atlas pages load before the battle opens, so its art draws at once (a failed or slow page
@@ -109,24 +130,30 @@ export class BattleTrigger {
       enemies,
       inventory: this.game.inventory,
       canRun,
-      opening: openingFor(!!random && !bossConfig && !onEnd, canRun, leader, enemies, Math.random),
+      opening: openingFor(!!random && !bossConfig && !onEnd, canRun, leader, enemies, this.openingRng),
       spells,
       background,
+      typeHints: newTypeHints(enemies, RemixWorld.rules, this.game.gameFlags),
       enemyAi,
       enemyStatus,
       music: bossConfig?.isBoss ? 'boss' : undefined,
-      boosts: battleBoosts(this.game.boosts),
+      boosts: remixRewards(battleBoosts(this.game.boosts), RemixWorld.rules),
       ...(forms.length > 0 ? { forms } : {}),
       ...(enemyHp ? { enemyHp } : {}),
     };
-    const counting = onEnd ? new RoundCountingBattleScene(deps, sceneConfig) : null;
-    const battleScene = counting ?? new BattleScene(deps, sceneConfig);
+    // Remix: the ATB battle (docs/REMIX_ATB_CORE_PLAN.md 3); since step B6 a fight with a form chain (Chaos) too
+    const atb = RemixWorld.atb;
+    const formation = atb ? formationFor(sceneConfig.opening ?? 'normal', this.openingRng) : undefined;   // step B4
+    const remix = atb ? openRemixScene(deps, { ...sceneConfig, atb, formation }) : null;
+    const counting = !remix && onEnd ? new RoundCountingBattleScene(deps, sceneConfig) : null;
+    const battleScene = remix ?? counting ?? new BattleScene(deps, sceneConfig);
     // Drop old scene references before creating new ones to prevent leaks
     this.game.scenes.unregister('battle');
     this.game.scenes.unregister('gameover');
     this.game.scenes.register('battle', battleScene);
     this.game.scenes.register('gameover', new GameOverScene(this.game));
-    const stop = counting && onEnd ? this.endWith(counting, onEnd) : () => {};
+    // a caller-ended battle reports its rounds; an ATB battle has none and reports its actions
+    const stop = onEnd ? this.endWith(() => remix?.actions ?? counting?.rounds ?? 0, onEnd) : () => {};
     try {
       await this.game.scenes.push('battle');
     } catch (e) {
@@ -151,13 +178,13 @@ export class BattleTrigger {
   }
 
   /** Listen for this battle's end once and hand it to `onEnd`; returns the unsubscribe. */
-  private endWith(scene: RoundCountingBattleScene, onEnd: (data: BattleOutcomeData) => void): () => void {
+  private endWith(rounds: () => number, onEnd: (data: BattleOutcomeData) => void): () => void {
     const events = this.game.events;
     const handler = (data: BattleEndData): void => {
       events.off('battleEnd', handler);
       this.currentBossConfig = null;
       this.game.battleRetry = null;
-      onEnd({ ...data, rounds: scene.rounds });
+      onEnd({ ...data, rounds: rounds() });
     };
     events.on('battleEnd', handler);
     return () => events.off('battleEnd', handler);
@@ -192,6 +219,15 @@ export class BattleTrigger {
         this.game.events.emit('showDialog', { text: `${member.name} reached Level ${member.level}!`, onComplete: () => {} });
       }
     });
+    // pass RP: a Remix drop (never in Classic: no table); RP2: the line names the monster, a full stack leaves it
+    const drop = rollDrop(this.battleEnemyIds, RemixWorld.drops, this.dropRng);
+    if (drop) {
+      const carried = this.game.inventory.canAdd(drop.item);
+      if (carried) this.game.inventory.add(drop.item);
+      for (const text of dropLines(this.enemyDataCache.get(drop.enemyId)?.name ?? drop.enemyId, drop.item, carried)) {
+        this.game.events.emit('showDialog', { text, onComplete: () => {} });
+      }
+    }
     const cutsceneId = this.currentBossConfig?.postVictoryCutscene;
     this.currentBossConfig = null;
     this.game.scenes.pop();

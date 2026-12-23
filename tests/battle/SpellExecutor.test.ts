@@ -103,10 +103,10 @@ describe('SpellExecutor — WP2 new spell effects', () => {
   });
 
   describe('buff_speed (FAST)', () => {
-    it('increases target agility by 10', () => {
+    it('raises the target\'s hit multiplier (FF1: twice the hits)', () => {
       const mage = createMage('Mage', 4);
       const battle = castSpell([mage], [goblin], fastSpell, 'party_0', 'party_0', [fastSpell]);
-      expect(mage.getBuffAmount('agility')).toBe(10);
+      expect(mage.getBuffAmount('hitMult')).toBe(1);
       expect(battle.currentMessages.some(m => m.text.includes("Mage's speed increased!"))).toBe(true);
     });
   });

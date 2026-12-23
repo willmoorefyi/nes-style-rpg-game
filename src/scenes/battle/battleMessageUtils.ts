@@ -1,5 +1,5 @@
 import { BitmapText } from 'pixi.js';
-import { NES_FONT } from '../../ui/NESFont.js';
+import { nesStyle } from '../../ui/NESFont.js';
 import { CHAR_WIDTH, FONT_SIZE } from '../../core/LayoutConstants.js';
 import type { Window } from '../../ui/Window.js';
 import type { NextActionInfo } from '../../battle/BattleStateMachine.js';
@@ -166,7 +166,7 @@ function escRe(s: string): string {
 export function createPromptIndicator(messageWindow: Window): BitmapText {
   const indicator = new BitmapText({
     text: '\u25bc',
-    style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff },
+    style: nesStyle(),
   });
   indicator.position.set(messageWindow.contentWidth - FONT_SIZE, messageWindow.contentHeight - FONT_SIZE);
   messageWindow.addChild(indicator);

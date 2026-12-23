@@ -1,3 +1,4 @@
+import { poolLine } from '../entities/magicPool.js';
 import { Container, BitmapText, Graphics } from 'pixi.js';
 import { NES_FONT } from './NESFont.js';
 import { Window } from './Window.js';
@@ -38,8 +39,9 @@ export function partyRowData(member: Character, leader = false): PartyRowData {
   const fallen = member.currentHp <= 0;
   const statuses = member.statusTracker.getAll().map((s) => s.effect.toUpperCase());
   if (fallen && statuses.length === 0) statuses.push('FALLEN');
-  const charges: string[] = [];
-  for (let lv = 1; lv <= SPELL_LEVELS; lv++) {
+  const pool = poolLine(member);   // a Remix mage: one "MP cur/max" in place of the levels
+  const charges: string[] = pool ? [pool] : [];
+  for (let lv = 1; !pool && lv <= SPELL_LEVELS; lv++) {
     const max = member.getMaxCharges(lv);
     if (max > 0) charges.push(`L${lv} ${member.getSpellCharges(lv)}/${max}`);
   }
@@ -98,7 +100,9 @@ export class PartyPanel extends Window {
   refresh(members: readonly Character[], lead: Character | null = null): void {
     for (const child of this.rowsContainer.removeChildren()) child.destroy();
     this.data = members.map((m) => partyRowData(m, m === lead));
-    this.data.forEach((row, i) => this.rowsContainer.addChild(this.drawRow(row, i * this.rowHeight)));
+    // pass RE1: a party of five shares the four rows' height (134 px rows; a row's three lines use 104)
+    const pitch = members.length > 4 ? Math.floor((4 * this.rowHeight) / members.length) : this.rowHeight;
+    this.data.forEach((row, i) => this.rowsContainer.addChild(this.drawRow(row, i * pitch)));
   }
 
   private drawRow(row: PartyRowData, y: number): Container {

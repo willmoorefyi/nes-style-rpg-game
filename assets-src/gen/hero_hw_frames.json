@@ -2447,7 +2447,7 @@
    "id": "ra-sr-abyssal_knight"
   },
   "aeronaut": {
-   "doc": "the aeronaut imported in the new-class form (sheets A, W, C, D with the h2 fixes of CAST, CHANT_B + ITEM and the swoop's key 1; base sword, knife and long-gun copies; moves swoop_cut and fire)",
+   "doc": "docs/REMIX_GEAR_PLAN.md",
    "entry": "acfe93820a6e40e2f9636ba5c4e654b96d7f9c4d",
    "frames": {
     "atk_follow": "cfd84933.6be9605e.54c79d92",
@@ -2492,8 +2492,8 @@
     "walk_c": "c29c815e.711da1fc.2490d31d",
     "walk_d": "09cbbdd4.711da1fc.ac62cc56"
    },
-   "hold": "f05b974b229bee089dc179434f397459ba701c91",
-   "id": "ra5-aeronaut"
+   "hold": "00eab48d78ac8bd45332a7704857f6275e9d3acf",
+   "id": "ra-rg-merge-aeronaut"
   },
   "android": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
@@ -2588,7 +2588,7 @@
    "id": "ra-sr-apothecary"
   },
   "arquebusier": {
-   "doc": "the redo knife copies of sheets C and D (r2): the knife in the front fist on the firing keys, knife-length on sheet D",
+   "doc": "docs/REMIX_GEAR_PLAN.md",
    "entry": "6db0a6b3a494db7aea555afd4660143f203d7055",
    "frames": {
     "atk_follow": "7620c5bf.1148a23c.8296b7e1",
@@ -2633,8 +2633,8 @@
     "walk_c": "9efc3940.f9b48b87.e8aa2298",
     "walk_d": "901edc49.747687ca.30b1bb1a"
    },
-   "hold": "55f4c5766ce305122b4a7f9cefcbf01f57bb8aea",
-   "id": "ra4-arquebusier-r2"
+   "hold": "3b322ace6454a4d2e6d47d13e6a9f71d29f64355",
+   "id": "ra-rg-merge-arquebusier"
   },
   "automaton": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
@@ -3610,7 +3610,7 @@
    "id": "ra-f2-gravity_adept-d2"
   },
   "hunter": {
-   "doc": "h1 hand fixes: CAST, CHANT_B, ITEM and the cut's wind-up keep the weapon in READY's hand",
+   "doc": "docs/REMIX_GEAR_PLAN.md",
    "entry": "a586b91c8a38793f85be7f30078223e8cd454c96",
    "frames": {
     "atk_follow": "bf05cafb.711da1fc.66df1428",
@@ -3655,11 +3655,11 @@
     "walk_c": "0a3b12d4.711da1fc.2a2da39d",
     "walk_d": "87c616b6.711da1fc.1b6ea463"
    },
-   "hold": "aeef7b90eb076e6150a33c3f0e59846bcebdc6f9",
-   "id": "ra-h1-hunter"
+   "hold": "7c4e032e0364fa7f9d6ee40da44cce3d449e4a6e",
+   "id": "ra-rg-merge-hunter"
   },
   "inquisitor": {
-   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
+   "doc": "docs/REMIX_GEAR_PLAN.md",
    "entry": "72656b3ee56fd580db2cf62f5bf0904cf5e07898",
    "frames": {
     "atk_follow": "dc179db0.a146746a.5b7d1faa",
@@ -3710,8 +3710,8 @@
     "walk_c": "f4bb9fea.0d2b37b6.d5226039",
     "walk_d": "d9fd0e1b.7f96af4e.2a0ee445"
    },
-   "hold": "e983d35b5bc12f2c09d531ae1df10d16073e449f",
-   "id": "ra-rul-inquisitor"
+   "hold": "6d41b00a01911f265ad67651fece797471067058",
+   "id": "ra-rg-merge-inquisitor"
   },
   "knight": {
    "doc": "D-HW44 item 4: the staff is in front of the body on ready_gauge (pole group), the fist over",
@@ -3865,7 +3865,7 @@
    "id": "ra-f2-legionnaire-fix"
   },
   "machinist": {
-   "doc": "shared-rod import (ruling 2026-12-21)",
+   "doc": "docs/REMIX_GEAR_PLAN.md",
    "entry": "430bce1f7959d357d9e918451c3ed2b05901919b",
    "frames": {
     "atk_follow": "ddd5925d.711da1fc.4615f4b9",
@@ -3910,8 +3910,8 @@
     "walk_c": "a50a370a.711da1fc.ec489920",
     "walk_d": "24712ca3.711da1fc.49964f80"
    },
-   "hold": "84c05c2ee4a3615f8cbeafa6f6d2b4607c4ee8f1",
-   "id": "ra-sr-machinist"
+   "hold": "9ee1bd2fc70ae00c592ed299b130296eb946438d",
+   "id": "ra-rg-merge-machinist"
   },
   "master": {
    "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (third review, bare copies batch 3)",
@@ -4317,7 +4317,7 @@
    "id": "ra-sr-plague_doctor"
   },
   "ranger": {
-   "doc": "h1 hand fix of CAST: its long-gun copy (redo r3), the long rod upright in the one fist",
+   "doc": "docs/REMIX_GEAR_PLAN.md",
    "entry": "f7ff804860cb49daf0efe50c280ecace546a46e4",
    "frames": {
     "atk_follow": "04bafe4a.711da1fc.a8c5d6c7",
@@ -4368,8 +4368,8 @@
     "walk_c": "7ef9384f.711da1fc.8d417e46",
     "walk_d": "4dbad652.711da1fc.1c87e755"
    },
-   "hold": "4eea6316b99acddda8eeb098c4f367c165cff4dd",
-   "id": "ra-h1-ranger-r3"
+   "hold": "90902db94868a74f1765dc6a0f008f2cfe4abeda",
+   "id": "ra-rg-merge-ranger"
   },
   "red_mage": {
    "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (third review, bare copies batch 3)",
@@ -4502,7 +4502,7 @@
    "id": "hw44-bare-itemcast-red_wizard"
   },
   "rifleman": {
-   "doc": "the redo knife copies of sheets C and D (r2): the knife in the front fist on the firing keys, knife-length on sheet D",
+   "doc": "docs/REMIX_GEAR_PLAN.md",
    "entry": "da4bac5d9ddf0eeea76fb86c095c617dc7c8711d",
    "frames": {
     "atk_follow": "f35e1562.3af8a75a.a8ff73d5",
@@ -4547,8 +4547,8 @@
     "walk_c": "37b17d53.5e984e54.30062d4c",
     "walk_d": "5fa79816.5f627a29.7d28ab0d"
    },
-   "hold": "3eec35c066438fa598b1064a49476a095d78898d",
-   "id": "ra4-rifleman-r2"
+   "hold": "b49de5e89752b343af60fe7e58b82518e67ca717",
+   "id": "ra-rg-merge-rifleman"
   },
   "ronin": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
@@ -4878,7 +4878,7 @@
    "id": "ra-sr-shieldmaiden"
   },
   "sky_captain": {
-   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
+   "doc": "docs/REMIX_GEAR_PLAN.md",
    "entry": "48f5c50c80b4a145a247f4e37c4c2a21b7327979",
    "frames": {
     "atk_follow": "16d54d2b.711da1fc.81b61a0f",
@@ -4929,8 +4929,8 @@
     "walk_c": "cec3d77e.711da1fc.3f237753",
     "walk_d": "03a7f1a9.711da1fc.bd1f90aa"
    },
-   "hold": "e620accc89afb37b3a22d823e07ddac450270c6c",
-   "id": "ra-sr-sky_captain-r14"
+   "hold": "1fa7195dff69f36de3a692a104b062ad0dca90ff",
+   "id": "ra-rg-merge-sky_captain"
   },
   "summoner": {
    "doc": "h1 hand fixes: CAST and the lash's wind-up keep the weapon in READY's hand",
@@ -5053,7 +5053,7 @@
    "id": "hw44-bare-thief"
   },
   "tinker": {
-   "doc": "shared-rod import (ruling 2026-12-21)",
+   "doc": "docs/REMIX_GEAR_PLAN.md",
    "entry": "88a62071014f9c9f1a9c43b5f6419614e0a0f748",
    "frames": {
     "atk_follow": "50f6f795.711da1fc.1540c395",
@@ -5098,8 +5098,8 @@
     "walk_c": "2f593ebc.711da1fc.52e3dd21",
     "walk_d": "391cdfb1.711da1fc.3b2fffb1"
    },
-   "hold": "753eddad49d2160b1ac7737cdbf71ceac1536690",
-   "id": "ra-sr-tinker"
+   "hold": "c4181e26344c6b0c755efad6f5d9ea74629f94fb",
+   "id": "ra-rg-merge-tinker"
   },
   "valkyrie": {
    "doc": "shared-rod import (ruling 2026-12-21)",
@@ -5479,7 +5479,7 @@
    "id": "hw44-bare-itemcast-white_wizard"
   },
   "witch_hunter": {
-   "doc": "the witch hunter imported in the new-class form (sheets A, W, C, D; base long gun, knife and sword copies; moves fire and backhand)",
+   "doc": "docs/REMIX_GEAR_PLAN.md",
    "entry": "35502a311ef7f9306b6dc61ac91dc440ee8d1ad7",
    "frames": {
     "atk_follow": "1ecd989f.f8b1696c.449b4579",
@@ -5524,15 +5524,15 @@
     "walk_c": "9b9ca9a3.4c2f1d7a.a109a321",
     "walk_d": "fc27d024.3f4f1841.e38d3ab6"
    },
-   "hold": "b4ac5f5d3d2f21327504c5ae2d92c5df6df33b1c",
-   "id": "ra5-witch_hunter"
+   "hold": "71cbcd10df158663d98baa77a6960da5c97f7f06",
+   "id": "ra-rg-merge-witch_hunter"
   }
  },
  "weapons": {
   "files": {
-   "weapons-ai.json": "c5a1a395dfe0cab4dcdd42172305ab3fc7511503",
-   "weapons-ai.png": "174ee969ad55d8feac4ce8a4bdad9b8b4510551a"
+   "weapons-ai.json": "72bf6ab2a166f7d1079635569e3aef0ff77e8191",
+   "weapons-ai.png": "532e97b776201465b54dba1c436e3dfe5a8f5752"
   },
-  "why": "D-HW35 (user ruling 2026-12-12): heal_staff, mage_staff and wizard_staff are full-length staves (gen/weapons.yaml length: staff; gen/weapon_lengthen.py), 32 -> 57 px in every frame. No hero frame or grip changes; the baseline keeps the pre-batch-D weapon sha1s. D-HW45 (user ruling 2026-12-18): the nunchaku's 32 angle slots hold one stick (cut from its `wind` frame) instead of `rest`, a chain link is added (`twoStick`), and the iron nunchaku is metal throughout (gen/weapons.yaml metal: true); every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. D-HW46 (user ruling 2026-12-18, the w5 pilot): iron_sword, mythril_sword, coral_sword, flame_sword, ice_brand and were_sword are drawn on their own shapes (sheet w5) inside the long sword's envelope (gen/weapon_envelope.py) instead of recolours of it; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. D-HW46, sheets w6, w6b, w7, w8, w8b (2026-12-18): dragon_sword, rune_sword, vorpal_sword, bane_sword, falchion, scimitar, the five staves beside the plain staff (all five lengthened to the staff's exact length, `length: staff`), mythril_knife, rune_knife, dragon_claw, silver_axe and mythril_hammer (the last two cut at scale 1) are drawn on their own shapes inside their family's envelope. No hero frame or grip changes. Pass RA E1 (docs/REMIX_ATTACK_PLAN.md, 2026-12-20): the preview-only weapons of assets/data/preview-weapons.yaml are added as family stand-ins (`standIn: true`): preview_spear and preview_bow cut from the staff, preview_crossbow and preview_orb from the rod, preview_mace from the hammer, preview_chakram from the knife; preview_whip is the nunchaku's own art (its named frames, stick and link; not marked a stand-in); every other weapon's frames are px-identical (re-packed). No hero frame or grip changes."
+  "why": "D-HW35 (user ruling 2026-12-12): heal_staff, mage_staff and wizard_staff are full-length staves (gen/weapons.yaml length: staff; gen/weapon_lengthen.py), 32 -> 57 px in every frame. No hero frame or grip changes; the baseline keeps the pre-batch-D weapon sha1s. D-HW45 (user ruling 2026-12-18): the nunchaku's 32 angle slots hold one stick (cut from its `wind` frame) instead of `rest`, a chain link is added (`twoStick`), and the iron nunchaku is metal throughout (gen/weapons.yaml metal: true); every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. D-HW46 (user ruling 2026-12-18, the w5 pilot): iron_sword, mythril_sword, coral_sword, flame_sword, ice_brand and were_sword are drawn on their own shapes (sheet w5) inside the long sword's envelope (gen/weapon_envelope.py) instead of recolours of it; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. D-HW46, sheets w6, w6b, w7, w8, w8b (2026-12-18): dragon_sword, rune_sword, vorpal_sword, bane_sword, falchion, scimitar, the five staves beside the plain staff (all five lengthened to the staff's exact length, `length: staff`), mythril_knife, rune_knife, dragon_claw, silver_axe and mythril_hammer (the last two cut at scale 1) are drawn on their own shapes inside their family's envelope. No hero frame or grip changes. Pass RG (2026-12-20, docs/REMIX_GEAR_PLAN.md 10): the five Remix spears (javelin, pilum, mythril_spear, trident, gungnir; sheet w9) are added; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. Pass RG, the chakram pilot (2026-12-20, docs/REMIX_GEAR_PLAN.md 11): the five Remix chakrams (throwing_ring, steel_chakram, mythril_chakram, moonring, rising_sun; sheet w10) are added; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. Pass RG, the remaining Remix families (2026-12-20, docs/REMIX_GEAR_PLAN.md 12): the 47 weapons of the polearm, bow, crossbow, musket, whip, mace, flail, kusarigama, scythe, pistol and orb families (sheets w11, w12c, w13 to w21) are added; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. Pass RG (2026-12-20, docs/REMIX_GEAR_PLAN.md 13): the 23 new Remix weapons of the sword, great sword, katana, rapier, knife, claw, axe, hammer and staff families (sheets w22 to w25) are added; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. Pass RA E1 (docs/REMIX_ATTACK_PLAN.md, 2026-12-20): the preview-only weapons of assets/data/preview-weapons.yaml are added as family stand-ins (`standIn: true`): preview_spear and preview_bow cut from the staff, preview_crossbow and preview_orb from the rod, preview_mace from the hammer, preview_chakram from the knife; preview_whip is the nunchaku's own art (its named frames, stick and link; not marked a stand-in); every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. The merge of pass RG into pass RA (2026-12-23): the atlas is rebuilt from both passes' sources (the Remix weapons and the preview stand-ins together); every weapon's frames are px-identical to its pass's own build (re-packed)."
  }
 }
