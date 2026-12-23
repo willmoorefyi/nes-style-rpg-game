@@ -14,7 +14,6 @@ import { Container, Sprite, Texture } from 'pixi.js';
 import { classFamiliesOf } from '../../../../src/data/attackMoves.js';
 import { WEAPON_FAMILIES, type WeaponMotionData } from '../../../../src/types/weapons.js';
 import { setClassCopies } from '../../../../src/data/classRows.js';
-import { validatePreviewWeapons } from '../../../../src/core/schemaValidationPreviewWeapons.js';
 import { validateWeaponMotion } from '../../../../src/core/schemaValidationWeaponMotion.js';
 import { dualClassesOf } from '../../../../src/core/schemaValidationRemix.js';
 import { RETURN_FRAMES } from '../../../../src/scenes/battle/attackChoreography.js';
@@ -39,7 +38,7 @@ import { CLASSES, ITEMS, MOTION, RAW_MOTION } from '../../../helpers/raIsolation
 import { FIXTURE_MOVES, motionWithMoves, rawWithMoves } from '../../../helpers/raFixtures.js';
 
 const item = (id: string): ItemData => ITEMS.find((i) => i.id === id)!;
-const PREVIEW = validatePreviewWeapons(parse(readFileSync('assets/data/preview-weapons.yaml', 'utf-8')));
+import { PREVIEW } from '../../../helpers/raPreview.js';
 const preview = (id: string): ItemData => PREVIEW.find((w) => w.id === id)!;
 const META = JSON.parse(readFileSync('assets/sprites/weapons-ai.json', 'utf8')) as WeaponAtlasMeta;
 const k = (key: 1 | 2 | 3, frames: number, more: Record<string, unknown> = {}) => ({ key, frames, ...more });
@@ -172,12 +171,12 @@ describe('pass RA3: place float and mount', () => {
   it('the party view: a float class bobs at rest and not on a move\'s steps; a mount class and a class without moves never', () => {
     const fl = movesOf('gravity_adept', { hurl: { families: ['orb'], path: 'place', place: 'float', sequence: three,
       effects: [{ step: 'arrival', effect: 'impact' }], projectile: { sprite: 'weapon', fromStep: 2, returns: true } } });
-    const view = partyOf('gravity_adept', preview('preview_orb'), fl);
+    const view = partyOf('gravity_adept', preview('crystal_orb'), fl);
     expect(view.styleOf(0)).toEqual({ overlay: 'shown', place: 'float', named: undefined, bob: MOTION.places!.float.bob });
     view.overlayOverride.set(0, 'shown');
     expect(view.styleOf(0).bob).toBeUndefined();
     const mt = movesOf('automaton', { arm: { families: ['gun'], path: 'place', place: 'mount', sequence: three, effects: [{ step: 2, effect: 'shot' }] } });
-    expect(partyOf('automaton', { ...preview('preview_orb'), family: 'gun' }, mt).styleOf(0)).toEqual({ overlay: 'shown', place: 'mount', named: undefined, bob: undefined });
+    expect(partyOf('automaton', { ...preview('crystal_orb'), family: 'gun' }, mt).styleOf(0)).toEqual({ overlay: 'shown', place: 'mount', named: undefined, bob: undefined });
     expect(partyOf('warrior', item('long_sword'), fl).styleOf(0)).toEqual({ overlay: 'shown', place: 'held', named: undefined, bob: undefined });
   });
 
@@ -185,7 +184,7 @@ describe('pass RA3: place float and mount', () => {
   function hurl(projectile: Record<string, unknown>) {
     const m = movesOf('gravity_adept', { hurl: { families: ['orb'], path: 'place', place: 'float', sequence: three,
       effects: [{ step: 'arrival', effect: 'impact' }], projectile: { sprite: 'weapon', fromStep: 2, ...projectile } } });
-    const view = partyOf('gravity_adept', preview('preview_orb'), m);
+    const view = partyOf('gravity_adept', preview('crystal_orb'), m);
     const h = fightHarness(() => 0.5, view, true);
     const rows: { hidden: boolean; x: number | null; phase: string; hit: boolean }[] = [];
     play(h, () => rows.push({ hidden: view.overlayOf(0) === 'hidden', x: h.ctrl.attack.stage!.projectile?.x ?? null, phase: h.ctrl.animPhase,
@@ -226,7 +225,7 @@ describe('pass RA3: place float and mount', () => {
     expect(() => validateWeaponMotion(arm({ sprite: 'weapon', fromStep: 3 }))).toThrow(/a mounted weapon never leaves the body/);
     expect(() => validateWeaponMotion(arm({ sprite: 'shot', fromStep: 3 }))).not.toThrow();
     const m = validateWeaponMotion(arm({ sprite: 'shot', fromStep: 3 }));
-    const view = partyOf('hunter', preview('preview_bow'), m);
+    const view = partyOf('hunter', preview('short_bow'), m);
     const h = fightHarness(() => 0.5, view, true);
     play(h, () => expect(view.overlayOf(0)).not.toBe('hidden'));              // the weapon is on the body on every frame
   });
@@ -300,7 +299,7 @@ describe('pass RA E7: place dual', () => {
     expect(view.offhandOf(0)).toBeNull();
     const scenarios = parse(readFileSync('assets/data/debug-scenarios.yaml', 'utf-8')) as { id: string; heroAnim?: string; party: { class: string; offhand?: string }[] }[];
     const of = (id: string) => scenarios.find((s) => s.id === id)!;
-    expect(of('ra_barbarian').party.map((m) => [m.class, m.offhand])).toEqual([['barbarian', 'hand_axe'], ['berserker', 'preview_mace']]);
+    expect(of('ra_barbarian').party.map((m) => [m.class, m.offhand])).toEqual([['barbarian', 'hand_axe'], ['berserker', 'cudgel']]);
     expect(of('ra_gravity').party.map((m) => m.class)).toEqual(['gravity_adept', 'void_walker']);
     expect(of('ra_beastmaster').party.map((m) => m.class)).toEqual(['beastmaster', 'summoner']);
     for (const id of ['ra_barbarian', 'ra_gravity', 'ra_beastmaster']) expect(of(id).heroAnim, id).toBe('moves');
@@ -449,12 +448,14 @@ describe('pass RA E8: chain weapons', () => {
 });
 
 describe('pass RA3: the preview items and class families', () => {
-  it('the four new preview items; the whip carries the nunchaku\'s named frames, stick and link in the atlas', () => {
-    expect(PREVIEW.map((w) => [w.id, w.family])).toEqual([['preview_spear', 'spear'], ['preview_bow', 'bow'], ['preview_crossbow', 'crossbow'],
-      ['preview_whip', 'whip'], ['preview_orb', 'orb'], ['preview_mace', 'mace'], ['preview_chakram', 'chakram']]);
+  it('the preview list: the whip stand-in, then the first Remix weapon of each family with no Classic item; the whip carries the nunchaku\'s named frames, stick and link in the atlas', () => {
+    expect(PREVIEW.map((w) => [w.id, w.family])).toEqual([['preview_whip', 'whip'], ['javelin', 'spear'], ['pike', 'polearm'], ['short_bow', 'bow'],
+      ['light_crossbow', 'crossbow'], ['matchlock', 'musket'], ['cudgel', 'mace'], ['throwing_ring', 'chakram'], ['threshing_flail', 'flail'],
+      ['kusarigama', 'kusarigama'], ['harvest_sickle', 'scythe'], ['flintlock', 'pistol'], ['crystal_orb', 'orb']]);
     expect(Object.keys(META.weapons.preview_whip.named!).sort()).toEqual(['rest', 'snap', 'whirl_a', 'whirl_b', 'wind']);
     expect(META.weapons.preview_whip.twoStick).toBeDefined();
-    expect(['preview_orb', 'preview_mace', 'preview_chakram'].map((id) => [META.weapons[id].shape, META.weapons[id].standIn])).toEqual([['rod', true], ['hammer', true], ['knife', true]]);
+    // drawn art, no stand-in shape (pass RG)
+    expect(['crystal_orb', 'cudgel', 'throwing_ring'].map((id) => [META.weapons[id].shape, META.weapons[id].standIn])).toEqual([['crystal_orb', undefined], ['cudgel', undefined], ['throwing_ring', undefined]]);
   });
 
   it('classFamilies: `any` is every family (the barbarian line); the gravity and beastmaster lines list theirs', () => {
@@ -470,6 +471,6 @@ describe('pass RA3: the preview items and class families', () => {
     const ids = (id: string) => playlist('moves', cls(id), ItemRegistry.getAllByType('weapon'), MOTION, [], PREVIEW).map((p) => p.weapon?.id);
     expect(ids('barbarian').slice(0, PREVIEW.length).sort()).toEqual(PREVIEW.map((w) => w.id).sort());   // every preview item
     expect(ids('beastmaster')[0]).toBe('preview_whip');
-    expect(ids('gravity_adept').slice(0, 3)).toEqual(['preview_orb', 'preview_mace', 'preview_chakram']);
+    expect(ids('gravity_adept').slice(0, 3)).toEqual(['crystal_orb', 'cudgel', 'throwing_ring']);
   });
 });

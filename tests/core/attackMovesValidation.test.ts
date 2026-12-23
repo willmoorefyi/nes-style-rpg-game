@@ -296,9 +296,9 @@ describe('pass RA E1: the preview weapons', () => {
   const raw = parse(readFileSync('assets/data/preview-weapons.yaml', 'utf-8')) as ItemData[];
   const spear = raw[0];
 
-  it('seven items (spear, bow, crossbow, whip, orb, mace, chakram), each a weapon of its family nobody equips', () => {
+  it('one item since the merge with pass RG (the whip: the others\' families have drawn Remix items), a weapon of its family nobody equips', () => {
     const items = validatePreviewWeapons(raw);
-    expect(items.map((i) => [i.id, i.type, i.family, i.usableBy])).toEqual(['spear', 'bow', 'crossbow', 'whip', 'orb', 'mace', 'chakram']
+    expect(items.map((i) => [i.id, i.type, i.family, i.usableBy])).toEqual(['whip']
       .map((f) => [`preview_${f}`, 'weapon', f, []]));
   });
 

@@ -14,7 +14,6 @@ import { MOVE_FRAME } from '../../../../src/types/attackMoves.js';
 import { classProfiles } from '../../../../src/data/heroProfiles.js';
 import { setClassCopies } from '../../../../src/data/classRows.js';
 import { PreviewWeapons } from '../../../../src/data/PreviewWeapons.js';
-import { validatePreviewWeapons } from '../../../../src/core/schemaValidationPreviewWeapons.js';
 import { advanceAt, advanceFrames, RETURN_FRAMES } from '../../../../src/scenes/battle/attackChoreography.js';
 import { BATTLE_POSES, characterAtlas } from '../../../../src/rendering/CharacterAtlas.js';
 import { PartySpriteView } from '../../../../src/scenes/battle/partySpriteView.js';
@@ -40,8 +39,8 @@ import { FIXTURE_MOVES, motionWithMoves, moveFramesOf } from '../../../helpers/r
 
 const M = motionWithMoves();
 const item = (id: string): ItemData => ITEMS.find((i) => i.id === id)!;
-const PREVIEW = validatePreviewWeapons(parse(readFileSync('assets/data/preview-weapons.yaml', 'utf-8')));
-const SPEAR = PREVIEW[0];
+import { PREVIEW, REMIX_WEAPONS } from '../../../helpers/raPreview.js';
+const SPEAR = PREVIEW.find((w) => w.family === 'spear')!;     // the javelin, since the merge with pass RG
 /** A redrawn sheet's frames (the warrior's), and the same with the keys and bridges of the moves `ids`. */
 const SHEET = sheetPoses('warrior');
 const withMoves = (...ids: string[]): string[] => [...SHEET, ...ids.flatMap(moveFramesOf)];
@@ -298,7 +297,7 @@ describe('pass RA E3: a Fight of a class with moves plays its move', () => {
         expect(h.ctrl.attackStyle).toBe('dash');
       }
     }
-    const bow = PREVIEW.find((w) => w.id === 'preview_bow')!;
+    const bow = PREVIEW.find((w) => w.id === 'short_bow')!;
     const h = fightHarness(() => 0.5, partyOf('hunter', bow));
     const xs: number[] = [];
     const poses: string[] = [];
@@ -357,8 +356,8 @@ describe('pass RA E3: a Fight of a class with moves plays its move', () => {
     expect(fight()).toBe('bare: shield_stab');
     try {
       setDebugShownWeapons([SPEAR]);
-      expect(debugShownWeapon(0)?.id).toBe('preview_spear');
-      expect(fight()).toBe('preview_spear: overhand');
+      expect(debugShownWeapon(0)?.id).toBe('javelin');
+      expect(fight()).toBe('javelin: overhand');
       expect(fight(item('long_sword'))).toBe('long_sword: shield_stab');     // a preview's override still wins
     } finally {
       setDebugShownWeapons([]);
@@ -367,8 +366,8 @@ describe('pass RA E3: a Fight of a class with moves plays its move', () => {
     const scenarios = parse(readFileSync('assets/data/debug-scenarios.yaml', 'utf-8')) as { id: string; heroAnim?: string; enemies: string[]; party: { class: string; equipment: string[]; showWeapon?: string }[] }[];
     const s = scenarios.find((x) => x.id === 'ra_legionnaire_fight')!;
     expect([s.heroAnim, s.enemies]).toEqual([undefined, ['goblin', 'goblin']]);
-    expect(s.party.map((m) => [m.class, m.equipment[0], m.showWeapon])).toEqual([['legionnaire', 'long_sword', undefined], ['centurion', 'long_sword', 'preview_spear']]);
-    for (const x of scenarios) for (const m of x.party) if (m.showWeapon) expect(PREVIEW.some((w) => w.id === m.showWeapon) || !!item(m.showWeapon), `${x.id}: ${m.showWeapon}`).toBe(true);
+    expect(s.party.map((m) => [m.class, m.equipment[0], m.showWeapon])).toEqual([['legionnaire', 'long_sword', undefined], ['centurion', 'long_sword', 'javelin']]);
+    for (const x of scenarios) for (const m of x.party) if (m.showWeapon) expect(PREVIEW.some((w) => w.id === m.showWeapon) || REMIX_WEAPONS.some((w) => w.id === m.showWeapon) || !!item(m.showWeapon), `${x.id}: ${m.showWeapon}`).toBe(true);
   });
 });
 
@@ -416,26 +415,26 @@ describe('pass RA E9: the preview loop of a class\'s moves', () => {
   const cls = (id: string) => CLASSES.find((c) => c.id === id)!;
 
   it('the preview spear is never in the item registry', () => {
-    expect(ItemRegistry.getItem('preview_spear')).toBeUndefined();
+    expect(ItemRegistry.getItem('javelin')).toBeUndefined();
     expect(weapons().some((w) => w.id.startsWith('preview_'))).toBe(false);
     PreviewWeapons.set(PREVIEW);
-    expect(PreviewWeapons.ofFamilies(['sword', 'spear']).map((w) => w.id)).toEqual(['preview_spear']);
+    expect(PreviewWeapons.ofFamilies(['sword', 'spear']).map((w) => w.id)).toEqual(['javelin']);
     PreviewWeapons.set([]);
   });
 
   it('moves: the preview weapons of the class families, then every weapon it can equip, then bare hands', () => {
     const list = playlist('moves', cls('legionnaire'), weapons(), MOTION, [], PREVIEW);
     const usable = weapons().filter((w) => w.usableBy.includes('warrior')).map((w) => w.id);
-    expect(list.map((p) => p.weapon?.id ?? null)).toEqual(['preview_spear', ...usable, null]);
+    expect(list.map((p) => p.weapon?.id ?? null)).toEqual(['javelin', ...usable, null]);
     // the hunter: the preview bow and crossbow, then its knives; the ranger the preview spear too
-    expect(playlist('moves', cls('hunter'), weapons(), MOTION, [], PREVIEW).slice(0, 2).map((p) => p.weapon?.id)).toEqual(['preview_bow', 'preview_crossbow']);
-    expect(playlist('moves', cls('ranger'), weapons(), MOTION, [], PREVIEW).slice(0, 3).map((p) => p.weapon?.id)).toEqual(['preview_bow', 'preview_crossbow', 'preview_spear']);
+    expect(playlist('moves', cls('hunter'), weapons(), MOTION, [], PREVIEW).slice(0, 2).map((p) => p.weapon?.id)).toEqual(['short_bow', 'light_crossbow']);
+    expect(playlist('moves', cls('ranger'), weapons(), MOTION, [], PREVIEW).slice(0, 3).map((p) => p.weapon?.id)).toEqual(['short_bow', 'light_crossbow', 'javelin']);
   });
 
   it('the live pair on its built sheets: every item loops a move of the class on the move\'s own frames and timing', () => {
     const frames = (id: string): string[] => ['ready', `mv_${id}_b1`, `mv_${id}_k1`, `mv_${id}_k2`, `mv_${id}_b2`, `mv_${id}_k3`, `mv_${id}_b3`];
     const leg = playlist('moves', cls('legionnaire'), weapons(), MOTION, sheetPoses('legionnaire'), PREVIEW);
-    expect(leg[0].weapon?.id).toBe('preview_spear');
+    expect(leg[0].weapon?.id).toBe('javelin');
     expect(leg[0].seq).toEqual([
       { frame: 'ready', frames: 12 }, { frame: 'mv_stab_b1', frames: 4 }, { frame: 'mv_stab_k1', frames: 8, overlay: 'shown' },
       { frame: 'mv_stab_k2', frames: 6, contact: true, overlay: 'shown' }, { frame: 'mv_stab_b2', frames: 4 },
@@ -503,7 +502,7 @@ describe('pass RA E9: the preview loop of a class\'s moves', () => {
         heroMotionPreview.tick(view, classes, 1);
         const f = view.frameOverride.get(0)!;
         if (seen[seen.length - 1] !== f) seen.push(f);
-        expect(view.weaponOverride.get(0)?.id).toBe('preview_spear');
+        expect(view.weaponOverride.get(0)?.id).toBe('javelin');
         expect(view.animOverride.get(0)).toBe('attack_core');
       }
       expect(seen).toEqual(['ready', 'atk_wind1', 'atk_wind2', 'attack', 'atk_follow']);

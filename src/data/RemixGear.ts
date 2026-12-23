@@ -41,6 +41,9 @@ export class RemixGear {
 
   static get(id: string): ItemData | undefined { return this.items.get(id); }
 
+  /** Every loaded record, in the file's order (pass RA: the preview's first weapon of a family). */
+  static all(): ItemData[] { return [...this.items.values()]; }
+
   static reset(): void {
     this.items.clear();
     this.loading = null;

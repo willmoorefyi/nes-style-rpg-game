@@ -6002,12 +6002,12 @@
   enemies: [goblin]
   heroAnim: weapons
 # pass RA (docs/REMIX_ATTACK_PLAN.md RA1, E9): the legionnaire pair's attack moves, looping in place. heroAnim: moves
-# plays, per hero, the preview weapons of its class families (weapon-motion.yaml `classFamilies`: the preview spear of
+# plays, per hero, the preview weapons of its class families (weapon-motion.yaml `classFamilies`: the javelin of
 # preview-weapons.yaml), then every weapon it can equip, then bare hands, each on the move it resolves to. The pair
 # is live: the legionnaire stabs with everything; the centurion plays the overhand with the spear and the shield stab
 # with a sword, and with an axe (outside its lists: the fallback move, held by the sword group) and bare hands.
 - id: ra_legionnaire
-  name: "RA1 - legionnaire and centurion, their attack moves looping (the preview spear, swords, an axe on the fallback, bare hands)"
+  name: "RA1 - legionnaire and centurion, their attack moves looping (the javelin, swords, an axe on the fallback, bare hands)"
   party:
     - { class: legionnaire, name: LEGN, level: 20, equipment: [long_sword, iron_armor], spells: [] }
     - { class: centurion, name: CENT, level: 30, equipment: [long_sword, iron_armor], spells: [] }
@@ -6016,21 +6016,21 @@
   enemies: [goblin]
   heroAnim: moves
 # A normal battle, so a real Fight can be watched: the legionnaire's stab with a long sword, the centurion's overhand
-# with the preview spear. `showWeapon` (debug only) is the weapon a hero shows in place of its equipped one: a preview
+# with the javelin. `showWeapon` (debug only) is the weapon a hero shows in place of its equipped one: a preview
 # item is in no inventory, so the centurion's battle maths stays on its long sword.
 - id: ra_legionnaire_fight
-  name: "RA1 - legionnaire (long sword) and centurion (the preview spear) against two goblins, a normal battle"
+  name: "RA1 - legionnaire (long sword) and centurion (the javelin) against two goblins, a normal battle"
   party:
     - { class: legionnaire, name: LEGN, level: 20, equipment: [long_sword, iron_armor], spells: [] }
-    - { class: centurion, name: CENT, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+    - { class: centurion, name: CENT, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: javelin }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
-# pass RA (RA2, E9): the hunter pair, as ra_legionnaire: the preview bow and crossbow (and, for the ranger, the
-# preview spear) of preview-weapons.yaml, then their own weapons, then bare hands: the hunter's `shoot` and `cut`,
+# pass RA (RA2, E9): the hunter pair, as ra_legionnaire: the long bow and crossbow (and, for the ranger, the
+# javelin) of preview-weapons.yaml, then their own weapons, then bare hands: the hunter's `shoot` and `cut`,
 # the ranger's `kneel_shot`, `cut` and `throw` (weapon-motion.yaml `attackMoves`), on their `@hw` sheets.
 - id: ra_hunter
-  name: "RA2 - hunter and ranger, their attack moves looping (the preview bow and crossbow, knives, bare hands)"
+  name: "RA2 - hunter and ranger, their attack moves looping (the long bow and crossbow, knives, bare hands)"
   party:
     - { class: hunter, name: HUNT, level: 20, equipment: [small_knife, leather_armor], spells: [] }
     - { class: ranger, name: RNGR, level: 30, equipment: [small_knife, leather_armor], spells: [] }
@@ -6038,25 +6038,25 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle, as ra_legionnaire_fight: the hunter shoots the preview bow, the ranger throws the preview spear
+# A normal battle, as ra_legionnaire_fight: the hunter shoots the long bow, the ranger throws the javelin
 # (`showWeapon`: the view and the move only; the battle maths stays on the equipped knife).
 - id: ra_hunter_fight
-  name: "RA2 - hunter (the preview bow) and ranger (the preview spear) against two goblins, a normal battle"
+  name: "RA2 - hunter (the long bow) and ranger (the javelin) against two goblins, a normal battle"
   party:
-    - { class: hunter, name: HUNT, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_bow }
-    - { class: ranger, name: RNGR, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_spear }
+    - { class: hunter, name: HUNT, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: long_bow }
+    - { class: ranger, name: RNGR, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: javelin }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
 # Pass RA, first feedback round (the KNEEL fix renders): the hunter and the ranger kneel from battle start with the
-# preview bow shown (poison kneels a hero; it rises to act and kneels again), HUNT2 asleep with the preview crossbow.
+# long bow shown (poison kneels a hero; it rises to act and kneels again), HUNT2 asleep with the light crossbow.
 # Capture: ?mute=1&scenario=ra_hunter_kneel (&kneel=loop toggles every actor through in / hold / out).
 - id: ra_hunter_kneel
-  name: "RA-F - hunter and ranger kneeling (poisoned) with the preview bow, a sleeping hunter with the preview crossbow"
+  name: "RA-F - hunter and ranger kneeling (poisoned) with the long bow, a sleeping hunter with the light crossbow"
   party:
-    - { class: hunter, name: HUNT, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_bow, status: [poison] }
-    - { class: ranger, name: RNGR, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_bow, status: [poison] }
-    - { class: hunter, name: HUNT2, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_crossbow, status: [sleep] }
+    - { class: hunter, name: HUNT, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: long_bow, status: [poison] }
+    - { class: ranger, name: RNGR, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: long_bow, status: [poison] }
+    - { class: hunter, name: HUNT2, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: light_crossbow, status: [sleep] }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
@@ -6066,7 +6066,7 @@
   name: "RA3 - barbarian and berserker, their attack moves looping (every family; an off-hand item each)"
   party:
     - { class: barbarian, name: BARB, level: 20, equipment: [hand_axe, leather_armor], spells: [], offhand: hand_axe }
-    - { class: berserker, name: BERS, level: 30, equipment: [long_sword, leather_armor], spells: [], offhand: preview_mace }
+    - { class: berserker, name: BERS, level: 30, equipment: [long_sword, leather_armor], spells: [], offhand: cudgel }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin]
@@ -6102,7 +6102,7 @@
   enemies: [goblin]
   heroAnim: moves
 - id: ra_gravity
-  name: "RA3 - gravity adept and void walker on their own sheets, their attack moves looping (the preview orb, mace and chakram, then their other families)"
+  name: "RA3 - gravity adept and void walker on their own sheets, their attack moves looping (the crystal orb, mace and chakram, then their other families)"
   party:
     - { class: gravity_adept, name: GRAV, level: 20, equipment: [staff], spells: [] }
     - { class: void_walker, name: VOID, level: 30, equipment: [staff], spells: [] }
@@ -6110,14 +6110,14 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle, as ra_legionnaire_fight: GRAV's staff hovers, flies out, strikes and returns; VOID's preview orb
+# A normal battle, as ra_legionnaire_fight: GRAV's staff hovers, flies out, strikes and returns; VOID's crystal orb
 # (`showWeapon`: the view and the move only) vanishes and strikes from beside the enemy; GRAV2's Classic knife is
 # outside the list: the same move in place with no flight (the fallback).
 - id: ra_gravity_fight
-  name: "RA3 - gravity adept (a staff), void walker (the preview orb), gravity adept (a Classic knife) against two goblins, a normal battle"
+  name: "RA3 - gravity adept (a staff), void walker (the crystal orb), gravity adept (a Classic knife) against two goblins, a normal battle"
   party:
     - { class: gravity_adept, name: GRAV, level: 20, equipment: [staff, cloth], spells: [] }
-    - { class: void_walker, name: VOID, level: 30, equipment: [staff, cloth], spells: [], showWeapon: preview_orb }
+    - { class: void_walker, name: VOID, level: 30, equipment: [staff, cloth], spells: [], showWeapon: crystal_orb }
     - { class: gravity_adept, name: GRAV2, level: 20, equipment: [small_knife, cloth], spells: [] }
   items: { potion: 5 }
   gold: 100
@@ -6159,10 +6159,10 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
-# RA4, the arquebusier pair's loop: each attack move in turn with the preview crossbow (fire; the rifleman from one
+# RA4, the arquebusier pair's loop: each attack move in turn with the light crossbow (fire; the rifleman from one
 # knee), then their Classic gear (knives on the cut, any other weapon on the fallback cut), then bare hands.
 - id: ra_arquebusier
-  name: "RA4 - arquebusier and rifleman, their attack moves looping (the preview crossbow, knives, bare hands)"
+  name: "RA4 - arquebusier and rifleman, their attack moves looping (the light crossbow, knives, bare hands)"
   party:
     - { class: arquebusier, name: ARQB, level: 20, equipment: [small_knife, leather_armor], spells: [] }
     - { class: rifleman, name: RIFL, level: 30, equipment: [small_knife, leather_armor], spells: [] }
@@ -6170,31 +6170,31 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle, as ra_hunter_fight: ARQB fires the preview crossbow standing, ARQB2 cuts with a knife on a dash
+# A normal battle, as ra_hunter_fight: ARQB fires the light crossbow standing, ARQB2 cuts with a knife on a dash
 # (`showWeapon`: the view and the move only; the battle maths stays on the equipped knife).
 - id: ra_arquebusier_fight
-  name: "RA4 - two arquebusiers (the preview crossbow, a knife) against two goblins, a normal battle"
+  name: "RA4 - two arquebusiers (the light crossbow, a knife) against two goblins, a normal battle"
   party:
-    - { class: arquebusier, name: ARQB, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: arquebusier, name: ARQB, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: light_crossbow }
     - { class: arquebusier, name: ARQB2, level: 20, equipment: [small_knife, leather_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
 # The rifleman alone, looping its moves (the kneeling shot, the cut).
 - id: ra_rifleman
-  name: "RA4 - rifleman, its attack moves looping (the preview crossbow from one knee, knives, bare hands)"
+  name: "RA4 - rifleman, its attack moves looping (the light crossbow from one knee, knives, bare hands)"
   party:
     - { class: rifleman, name: RIFL, level: 30, equipment: [small_knife, leather_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: RIFL fires the preview crossbow from one knee, RIFL2 cuts with a knife, RIFL3 holds a nunchaku
+# A normal battle: RIFL fires the light crossbow from one knee, RIFL2 cuts with a knife, RIFL3 holds a nunchaku
 # (the ninja's gear: the fallback cut on the knife group's grips, the second stick tucked at READY).
 - id: ra_rifleman_fight
-  name: "RA4 - three riflemen (the preview crossbow, a knife, a nunchaku) against two goblins, a normal battle"
+  name: "RA4 - three riflemen (the light crossbow, a knife, a nunchaku) against two goblins, a normal battle"
   party:
-    - { class: rifleman, name: RIFL, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: rifleman, name: RIFL, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: light_crossbow }
     - { class: rifleman, name: RIFL2, level: 30, equipment: [small_knife, leather_armor], spells: [] }
     - { class: rifleman, name: RIFL3, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
   items: { potion: 5 }
@@ -6223,21 +6223,21 @@
   enemies: [goblin, goblin]
 # The samurai alone, looping its moves (the held draw cut, the bow drawn overhead, the spear thrust).
 - id: ra_samurai
-  name: "RA4 - samurai, its attack moves looping (the draw cut, the preview bow, the preview spear)"
+  name: "RA4 - samurai, its attack moves looping (the draw cut, the long bow, the javelin)"
   party:
     - { class: samurai, name: SAMR, level: 30, equipment: [small_knife, leather_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: SAMR draws a katana, SAMR2 looses the preview bow in place, SAMR3 thrusts the preview spear, SAMR4
+# A normal battle: SAMR draws a katana, SAMR2 looses the long bow in place, SAMR3 thrusts the javelin, SAMR4
 # holds a nunchaku (the ninja's gear: the fallback draw cut on the sword group's grips).
 - id: ra_samurai_fight
-  name: "RA4 - four samurai (a katana, the preview bow, the preview spear, a nunchaku) against two goblins, a normal battle"
+  name: "RA4 - four samurai (a katana, the long bow, the javelin, a nunchaku) against two goblins, a normal battle"
   party:
     - { class: samurai, name: SAMR, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: katana }
-    - { class: samurai, name: SAMR2, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_bow }
-    - { class: samurai, name: SAMR3, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_spear }
+    - { class: samurai, name: SAMR2, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: long_bow }
+    - { class: samurai, name: SAMR3, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: javelin }
     - { class: samurai, name: SAMR4, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
@@ -6296,14 +6296,14 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: AERO swoops with a sabre, AERO2 with a knife, AERO3 fires the preview crossbow in place
+# A normal battle: AERO swoops with a sabre, AERO2 with a knife, AERO3 fires the light crossbow in place
 # (`showWeapon`: the view and the move only; the battle maths stays on the equipped knife).
 - id: ra_aeronaut_fight
-  name: "RA5 - three aeronauts (a sabre, a knife, the preview crossbow) against two goblins, a normal battle"
+  name: "RA5 - three aeronauts (a sabre, a knife, the light crossbow) against two goblins, a normal battle"
   party:
     - { class: aeronaut, name: AERO, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: long_sword }
     - { class: aeronaut, name: AERO2, level: 20, equipment: [small_knife, leather_armor], spells: [] }
-    - { class: aeronaut, name: AERO3, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: aeronaut, name: AERO3, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: light_crossbow }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
@@ -6317,14 +6317,14 @@
   enemies: [goblin]
   heroAnim: moves
 # A normal battle: SKYC points its sabre and fires from the off hand (the knife stands in for the pistol), SKYC2
-# swoops with a knife, SKYC3 spins and fires the preview crossbow in both hands, SKYC4 holds a nunchaku (the ninja's
+# swoops with a knife, SKYC3 spins and fires the light crossbow in both hands, SKYC4 holds a nunchaku (the ninja's
 # gear: the fallback swoop on the sword group's grips, the second stick tucked at rest).
 - id: ra_sky_captain_fight
-  name: "RA5 - four sky captains (sabre + off hand, a knife, the preview crossbow, a nunchaku) against two goblins"
+  name: "RA5 - four sky captains (sabre + off hand, a knife, the light crossbow, a nunchaku) against two goblins"
   party:
     - { class: sky_captain, name: SKYC, level: 30, equipment: [long_sword, leather_armor], spells: [], offhand: small_knife }
     - { class: sky_captain, name: SKYC2, level: 30, equipment: [small_knife, leather_armor], spells: [], offhand: small_knife }
-    - { class: sky_captain, name: SKYC3, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: sky_captain, name: SKYC3, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: light_crossbow }
     - { class: sky_captain, name: SKYC4, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
@@ -6334,19 +6334,19 @@
 - id: ra_witch_hunter
   name: "RA5 - witch hunter and inquisitor, their attack moves looping (the shot in place, the backhand, the overhead)"
   party:
-    - { class: witch_hunter, name: WTCH, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
-    - { class: inquisitor, name: INQS, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: witch_hunter, name: WTCH, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: light_crossbow }
+    - { class: inquisitor, name: INQS, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: light_crossbow }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: WTCH fires the preview crossbow, WTCH2 cuts backhand with a sword, WTCH3 with a knife, WTCH4 holds
+# A normal battle: WTCH fires the light crossbow, WTCH2 cuts backhand with a sword, WTCH3 with a knife, WTCH4 holds
 # a nunchaku (the monk's gear: the fallback backhand on the sword group's grips, the second stick tucked at rest).
 # `showWeapon`: the view and the move only; the battle maths stays on the equipped nunchaku.
 - id: ra_witch_hunter_fight
-  name: "RA5 - four witch hunters (the preview crossbow, a sword, a knife, a nunchaku) against two goblins"
+  name: "RA5 - four witch hunters (the light crossbow, a sword, a knife, a nunchaku) against two goblins"
   party:
-    - { class: witch_hunter, name: WTCH, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: witch_hunter, name: WTCH, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: light_crossbow }
     - { class: witch_hunter, name: WTCH2, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: long_sword }
     - { class: witch_hunter, name: WTCH3, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife }
     - { class: witch_hunter, name: WTCH4, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [] }
@@ -6362,15 +6362,15 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: INQS fires the preview crossbow, INQS2 brings a sword down overhead, INQS3 the preview mace, INQS4
+# A normal battle: INQS fires the light crossbow, INQS2 brings a sword down overhead, INQS3 the cudgel, INQS4
 # holds a nunchaku (the master's gear: the fallback overhead on the sword group's grips). There is no flail item yet:
 # the lash is seen in ra_inquisitor's loop.
 - id: ra_inquisitor_fight
-  name: "RA5 - four inquisitors (the preview crossbow, a sword, the preview mace, a nunchaku) against two goblins"
+  name: "RA5 - four inquisitors (the light crossbow, a sword, the cudgel, a nunchaku) against two goblins"
   party:
-    - { class: inquisitor, name: INQS, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: inquisitor, name: INQS, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: light_crossbow }
     - { class: inquisitor, name: INQS2, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: long_sword }
-    - { class: inquisitor, name: INQS3, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_mace }
+    - { class: inquisitor, name: INQS3, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: cudgel }
     - { class: inquisitor, name: INQS4, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
@@ -6386,15 +6386,15 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: DNCR turns and cuts with a knife, DNCR2 lashes the preview whip, DNCR3 throws the preview chakram,
+# A normal battle: DNCR turns and cuts with a knife, DNCR2 lashes the preview whip, DNCR3 throws the throwing ring,
 # DNCR4 holds a nunchaku (the monk's gear: the fallback pirouette on the knife group's grips, the second stick tucked
 # at rest). `showWeapon`: the view and the move only; the battle maths stays on the equipped nunchaku.
 - id: ra_dancer_hero_fight
-  name: "RA5 - four dancers (a knife, the preview whip, the preview chakram, a nunchaku) against two goblins"
+  name: "RA5 - four dancers (a knife, the preview whip, the throwing ring, a nunchaku) against two goblins"
   party:
     - { class: dancer_hero, name: DNCR, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife }
     - { class: dancer_hero, name: DNCR2, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_whip }
-    - { class: dancer_hero, name: DNCR3, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_chakram }
+    - { class: dancer_hero, name: DNCR3, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: throwing_ring }
     - { class: dancer_hero, name: DNCR4, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
@@ -6424,27 +6424,27 @@
 # group copies; its knife, hammer and sword are placed from that rod by the rule. DIVR loops its moves (the preview
 # spear, then its Classic weapons, then bare hands).
 - id: ra_diver
-  name: "RA shared rod - diver, its attack moves looping (the lunge with the preview spear, a knife, a hammer)"
+  name: "RA shared rod - diver, its attack moves looping (the lunge with the javelin, a knife, a hammer)"
   party:
     - { class: diver, name: DIVR, level: 20, equipment: [long_sword, iron_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: DIVR lunges with the preview spear, DIVR2 with a knife, DIVR3 with a hammer (the heavy group: the
+# A normal battle: DIVR lunges with the javelin, DIVR2 with a knife, DIVR3 with a hammer (the heavy group: the
 # fist a fifth of the way up the haft), DIVR4 with its long sword (no move lists a sword: the fallback lunge on the
 # knife group's grips). `showWeapon`: the view and the move only; the battle maths stays on the equipped sword.
 - id: ra_diver_fight
-  name: "RA shared rod - four divers (the preview spear, a knife, a hammer, a long sword) against two goblins"
+  name: "RA shared rod - four divers (the javelin, a knife, a hammer, a long sword) against two goblins"
   party:
-    - { class: diver, name: DIVR, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+    - { class: diver, name: DIVR, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: javelin }
     - { class: diver, name: DIVR2, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: small_knife }
     - { class: diver, name: DIVR3, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: mythril_hammer }
     - { class: diver, name: DIVR4, level: 20, equipment: [long_sword, iron_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
-# The diver pair on the shared rod: DIVR and ABYS loop their moves (the preview spear, then their Classic weapons,
+# The diver pair on the shared rod: DIVR and ABYS loop their moves (the javelin, then their Classic weapons,
 # then bare hands).
 - id: ra_abyssal_knight
   name: "RA shared rod - diver and abyssal knight, their attack moves looping (the lunge, the anchor drop with a hammer)"
@@ -6455,12 +6455,12 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: ABYS lunges with the preview spear, ABYS2 with a knife, ABYS3 drops a hammer two-handed (the anchor
+# A normal battle: ABYS lunges with the javelin, ABYS2 with a knife, ABYS3 drops a hammer two-handed (the anchor
 # drop), ABYS4 holds its long sword (the fallback lunge on the knife group's grips).
 - id: ra_abyssal_knight_fight
-  name: "RA shared rod - four abyssal knights (the preview spear, a knife, a hammer, a long sword) against two goblins"
+  name: "RA shared rod - four abyssal knights (the javelin, a knife, a hammer, a long sword) against two goblins"
   party:
-    - { class: abyssal_knight, name: ABYS, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+    - { class: abyssal_knight, name: ABYS, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: javelin }
     - { class: abyssal_knight, name: ABYS2, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: small_knife }
     - { class: abyssal_knight, name: ABYS3, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: mythril_hammer }
     - { class: abyssal_knight, name: ABYS4, level: 30, equipment: [long_sword, iron_armor], spells: [] }
@@ -6478,12 +6478,12 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: LANZ thrusts the preview spear, LANZ2 a great sword (the heavy group: the fist a fifth of the way
+# A normal battle: LANZ thrusts the javelin, LANZ2 a great sword (the heavy group: the fist a fifth of the way
 # up it), LANZ3 a long sword and LANZ4 a hammer (no move lists them: the fallback thrust on the heavy group's grips).
 - id: ra_landsknecht_fight
-  name: "RA shared rod - four landsknechts (the preview spear, a great sword, a long sword, a hammer) against two goblins"
+  name: "RA shared rod - four landsknechts (the javelin, a great sword, a long sword, a hammer) against two goblins"
   party:
-    - { class: landsknecht, name: LANZ, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+    - { class: landsknecht, name: LANZ, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: javelin }
     - { class: landsknecht, name: LANZ2, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: giant_sword }
     - { class: landsknecht, name: LANZ3, level: 20, equipment: [long_sword, iron_armor], spells: [] }
     - { class: landsknecht, name: LANZ4, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: mythril_hammer }
@@ -6499,12 +6499,12 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: DRGN plunges with the preview spear, DRGN2 with a great sword, DRGN3 with a long sword and DRGN4
+# A normal battle: DRGN plunges with the javelin, DRGN2 with a great sword, DRGN3 with a long sword and DRGN4
 # with a hammer (the fallback plunge on the heavy group's grips).
 - id: ra_dragoon_fight
-  name: "RA shared rod - four dragoons (the preview spear, a great sword, a long sword, a hammer) against two goblins"
+  name: "RA shared rod - four dragoons (the javelin, a great sword, a long sword, a hammer) against two goblins"
   party:
-    - { class: dragoon, name: DRGN, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+    - { class: dragoon, name: DRGN, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: javelin }
     - { class: dragoon, name: DRGN2, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: giant_sword }
     - { class: dragoon, name: DRGN3, level: 30, equipment: [long_sword, iron_armor], spells: [] }
     - { class: dragoon, name: DRGN4, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: mythril_hammer }
@@ -6512,24 +6512,24 @@
   gold: 100
   enemies: [goblin, goblin]
 # The shield pair on the shared rod (one pole rod; the round shield is painted on the body): SHLD and VALK loop
-# their moves (the preview spear, then their Classic weapons, then bare hands).
+# their moves (the javelin, then their Classic weapons, then bare hands).
 - id: ra_shieldmaiden
   name: "RA shared rod - shieldmaiden and valkyrie, their attack moves looping (the shield strike, the turn strike)"
   party:
-    - { class: shieldmaiden, name: SHLD, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
-    - { class: valkyrie, name: VALK, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+    - { class: shieldmaiden, name: SHLD, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: javelin }
+    - { class: valkyrie, name: VALK, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: javelin }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: SHLD strikes with the preview spear, SHLD2 with its long sword, SHLD3 with the preview mace, SHLD4
+# A normal battle: SHLD strikes with the javelin, SHLD2 with its long sword, SHLD3 with the cudgel, SHLD4
 # with an axe (one-handed beside the shield, on the sword group's grips).
 - id: ra_shieldmaiden_fight
-  name: "RA shared rod - four shieldmaidens (the preview spear, a long sword, the preview mace, an axe) against two goblins"
+  name: "RA shared rod - four shieldmaidens (the javelin, a long sword, the cudgel, an axe) against two goblins"
   party:
-    - { class: shieldmaiden, name: SHLD, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+    - { class: shieldmaiden, name: SHLD, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: javelin }
     - { class: shieldmaiden, name: SHLD2, level: 20, equipment: [long_sword, iron_armor], spells: [] }
-    - { class: shieldmaiden, name: SHLD3, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_mace }
+    - { class: shieldmaiden, name: SHLD3, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: cudgel }
     - { class: shieldmaiden, name: SHLD4, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: hand_axe }
   items: { potion: 5 }
   gold: 100
@@ -6538,39 +6538,39 @@
 - id: ra_valkyrie
   name: "RA shared rod - valkyrie, its attack move looping (the turn strike: the shield punch, the turn, the strike)"
   party:
-    - { class: valkyrie, name: VALK, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+    - { class: valkyrie, name: VALK, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: javelin }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin]
   heroAnim: moves
 - id: ra_valkyrie_fight
-  name: "RA shared rod - four valkyries (the preview spear, a long sword, the preview mace, an axe) against two goblins"
+  name: "RA shared rod - four valkyries (the javelin, a long sword, the cudgel, an axe) against two goblins"
   party:
-    - { class: valkyrie, name: VALK, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+    - { class: valkyrie, name: VALK, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: javelin }
     - { class: valkyrie, name: VALK2, level: 30, equipment: [long_sword, iron_armor], spells: [] }
-    - { class: valkyrie, name: VALK3, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_mace }
+    - { class: valkyrie, name: VALK3, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: cudgel }
     - { class: valkyrie, name: VALK4, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: hand_axe }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
 # The tinker pair on the shared rod (one knife rod; a drawn long-gun copy kept on sheets A, W, D): TINK and MACH loop
-# their moves (the preview crossbow, then their Classic weapons, then bare hands).
+# their moves (the light crossbow, then their Classic weapons, then bare hands).
 - id: ra_tinker
   name: "RA shared rod - tinker and machinist, their attack moves looping (the bonk, the shot in place, the hip fire)"
   party:
-    - { class: tinker, name: TINK, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
-    - { class: machinist, name: MACH, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: tinker, name: TINK, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: light_crossbow }
+    - { class: machinist, name: MACH, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: light_crossbow }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: TINK fires the preview crossbow, TINK2 bonks with a hammer (the heavy group's rule: the fist a
+# A normal battle: TINK fires the light crossbow, TINK2 bonks with a hammer (the heavy group's rule: the fist a
 # fifth of the way up it), TINK3 with a knife, TINK4 holds a nunchaku (the monk's gear: the fallback bonk on the
 # knife group's grips, the second stick tucked at rest). There is no tool item yet.
 - id: ra_tinker_fight
-  name: "RA shared rod - four tinkers (the preview crossbow, a hammer, a knife, a nunchaku) against two goblins"
+  name: "RA shared rod - four tinkers (the light crossbow, a hammer, a knife, a nunchaku) against two goblins"
   party:
-    - { class: tinker, name: TINK, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: tinker, name: TINK, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: light_crossbow }
     - { class: tinker, name: TINK2, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: mythril_hammer }
     - { class: tinker, name: TINK3, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife }
     - { class: tinker, name: TINK4, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [] }
@@ -6581,17 +6581,17 @@
 - id: ra_machinist
   name: "RA shared rod - machinist, its attack moves looping (the bonk, the hip fire)"
   party:
-    - { class: machinist, name: MACH, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: machinist, name: MACH, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: light_crossbow }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: MACH fires the preview crossbow from the hip, MACH2 bonks with a hammer, MACH3 with a knife, MACH4
+# A normal battle: MACH fires the light crossbow from the hip, MACH2 bonks with a hammer, MACH3 with a knife, MACH4
 # holds a nunchaku (the master's gear: the fallback bonk on the knife group's grips). There is no pistol item yet.
 - id: ra_machinist_fight
-  name: "RA shared rod - four machinists (the preview crossbow, a hammer, a knife, a nunchaku) against two goblins"
+  name: "RA shared rod - four machinists (the light crossbow, a hammer, a knife, a nunchaku) against two goblins"
   party:
-    - { class: machinist, name: MACH, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: machinist, name: MACH, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: light_crossbow }
     - { class: machinist, name: MACH2, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: mythril_hammer }
     - { class: machinist, name: MACH3, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife }
     - { class: machinist, name: MACH4, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
@@ -6599,23 +6599,23 @@
   gold: 100
   enemies: [goblin, goblin]
 # The cleric pair on the shared rod (one sword rod, the shield painted on the body; a drawn pole copy for the staff
-# on sheets A, W, D): CLRC and PLDN loop their moves (the preview mace, then their Classic weapons, then bare hands).
+# on sheets A, W, D): CLRC and PLDN loop their moves (the cudgel, then their Classic weapons, then bare hands).
 - id: ra_cleric
   name: "RA shared rod - cleric and paladin, their attack moves looping (the overhead blow, the sky cut, the lash)"
   party:
-    - { class: cleric, name: CLRC, level: 20, equipment: [staff, cloth], spells: [], showWeapon: preview_mace }
-    - { class: paladin, name: PLDN, level: 30, equipment: [staff, cloth], spells: [], showWeapon: preview_mace }
+    - { class: cleric, name: CLRC, level: 20, equipment: [staff, cloth], spells: [], showWeapon: cudgel }
+    - { class: paladin, name: PLDN, level: 30, equipment: [staff, cloth], spells: [], showWeapon: cudgel }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: CLRC brings the preview mace down overhead, CLRC2 a hammer (the heavy group's rule), CLRC3 its staff
+# A normal battle: CLRC brings the cudgel down overhead, CLRC2 a hammer (the heavy group's rule), CLRC3 its staff
 # (the kept pole copy's grips off the attack), CLRC4 a long sword (no move lists it: the fallback overhead on the
 # sword group's grips). There is no flail item yet: the lash is seen in ra_cleric's loop.
 - id: ra_cleric_fight
-  name: "RA shared rod - four clerics (the preview mace, a hammer, a staff, a long sword) against two goblins"
+  name: "RA shared rod - four clerics (the cudgel, a hammer, a staff, a long sword) against two goblins"
   party:
-    - { class: cleric, name: CLRC, level: 20, equipment: [staff, cloth], spells: [], showWeapon: preview_mace }
+    - { class: cleric, name: CLRC, level: 20, equipment: [staff, cloth], spells: [], showWeapon: cudgel }
     - { class: cleric, name: CLRC2, level: 20, equipment: [staff, cloth], spells: [], showWeapon: mythril_hammer }
     - { class: cleric, name: CLRC3, level: 20, equipment: [staff, cloth], spells: [] }
     - { class: cleric, name: CLRC4, level: 20, equipment: [staff, cloth], spells: [], showWeapon: long_sword }
@@ -6631,19 +6631,19 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: PLDN cuts down with a long sword, PLDN2 with the preview mace, PLDN3 a hammer, PLDN4 its staff.
+# A normal battle: PLDN cuts down with a long sword, PLDN2 with the cudgel, PLDN3 a hammer, PLDN4 its staff.
 - id: ra_paladin_fight
-  name: "RA shared rod - four paladins (a long sword, the preview mace, a hammer, a staff) against two goblins"
+  name: "RA shared rod - four paladins (a long sword, the cudgel, a hammer, a staff) against two goblins"
   party:
     - { class: paladin, name: PLDN, level: 30, equipment: [staff, cloth], spells: [], showWeapon: long_sword }
-    - { class: paladin, name: PLDN2, level: 30, equipment: [staff, cloth], spells: [], showWeapon: preview_mace }
+    - { class: paladin, name: PLDN2, level: 30, equipment: [staff, cloth], spells: [], showWeapon: cudgel }
     - { class: paladin, name: PLDN3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: mythril_hammer }
     - { class: paladin, name: PLDN4, level: 30, equipment: [staff, cloth], spells: [] }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
 # The clockmaker pair on the shared rod (one fencing rod; the chronomancer's drawn pole copy on sheets A and W, the
-# rule on sheet D): CLOK and CHRN loop their moves (a rapier, the preview chakram, then their Classic weapons).
+# rule on sheet D): CLOK and CHRN loop their moves (a rapier, the throwing ring, then their Classic weapons).
 - id: ra_clockmaker
   name: "RA shared rod - clockmaker and chronomancer, their attack moves looping (the tick thrust, the pendulum, the gear throw)"
   party:
@@ -6653,14 +6653,14 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: CLOK thrusts a rapier, CLOK2 throws the preview chakram in place (the gear throw), CLOK3 holds its
+# A normal battle: CLOK thrusts a rapier, CLOK2 throws the throwing ring in place (the gear throw), CLOK3 holds its
 # staff and CLOK4 a hammer (no move lists them: the fallback tick thrust on the fencing group's grips; the staff is
 # the pole group's rule). There is no flail item yet: the pendulum is seen in ra_clockmaker's loop.
 - id: ra_clockmaker_fight
-  name: "RA shared rod - four clockmakers (a rapier, the preview chakram, a staff, a hammer) against two goblins"
+  name: "RA shared rod - four clockmakers (a rapier, the throwing ring, a staff, a hammer) against two goblins"
   party:
     - { class: clockmaker, name: CLOK, level: 20, equipment: [staff, cloth], spells: [], showWeapon: rapier }
-    - { class: clockmaker, name: CLOK2, level: 20, equipment: [staff, cloth], spells: [], showWeapon: preview_chakram }
+    - { class: clockmaker, name: CLOK2, level: 20, equipment: [staff, cloth], spells: [], showWeapon: throwing_ring }
     - { class: clockmaker, name: CLOK3, level: 20, equipment: [staff, cloth], spells: [] }
     - { class: clockmaker, name: CLOK4, level: 20, equipment: [staff, cloth], spells: [], showWeapon: mythril_hammer }
   items: { potion: 5 }
@@ -6676,13 +6676,13 @@
   enemies: [goblin]
   heroAnim: moves
 # A normal battle: CHRN thrusts a rapier, CHRN2 its staff (the tick thrust lists the staff: the drawn pole copy off
-# the attack), CHRN3 throws the preview chakram, CHRN4 holds a hammer (the fallback).
+# the attack), CHRN3 throws the throwing ring, CHRN4 holds a hammer (the fallback).
 - id: ra_chronomancer_fight
-  name: "RA shared rod - four chronomancers (a rapier, a staff, the preview chakram, a hammer) against two goblins"
+  name: "RA shared rod - four chronomancers (a rapier, a staff, the throwing ring, a hammer) against two goblins"
   party:
     - { class: chronomancer, name: CHRN, level: 30, equipment: [staff, cloth], spells: [], showWeapon: rapier }
     - { class: chronomancer, name: CHRN2, level: 30, equipment: [staff, cloth], spells: [] }
-    - { class: chronomancer, name: CHRN3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: preview_chakram }
+    - { class: chronomancer, name: CHRN3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: throwing_ring }
     - { class: chronomancer, name: CHRN4, level: 30, equipment: [staff, cloth], spells: [], showWeapon: mythril_hammer }
   items: { potion: 5 }
   gold: 100
@@ -6733,8 +6733,8 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
-# The shaman pair on the shared rod (one pole rod, no copies): SHMN and DRUD loop their moves (the preview mace, the
-# preview spear and whip, then their Classic weapons, then bare hands).
+# The shaman pair on the shared rod (one pole rod, no copies): SHMN and DRUD loop their moves (the cudgel, the
+# javelin and whip, then their Classic weapons, then bare hands).
 - id: ra_shaman
   name: "RA shared rod - shaman and druid, their attack moves looping (the stamp sweep, the thump, the hook pull, the vine lash)"
   party:
@@ -6744,14 +6744,14 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: SHMN stamps and sweeps with its staff, SHMN2 the preview mace (the sword group's place on the pole
-# rod), SHMN3 the preview spear, SHMN4 a small knife.
+# A normal battle: SHMN stamps and sweeps with its staff, SHMN2 the cudgel (the sword group's place on the pole
+# rod), SHMN3 the javelin, SHMN4 a small knife.
 - id: ra_shaman_fight
-  name: "RA shared rod - four shamans (a staff, the preview mace, the preview spear, a small knife) against two goblins"
+  name: "RA shared rod - four shamans (a staff, the cudgel, the javelin, a small knife) against two goblins"
   party:
     - { class: shaman, name: SHMN, level: 20, equipment: [staff, cloth], spells: [] }
-    - { class: shaman, name: SHMN2, level: 20, equipment: [staff, cloth], spells: [], showWeapon: preview_mace }
-    - { class: shaman, name: SHMN3, level: 20, equipment: [staff, cloth], spells: [], showWeapon: preview_spear }
+    - { class: shaman, name: SHMN2, level: 20, equipment: [staff, cloth], spells: [], showWeapon: cudgel }
+    - { class: shaman, name: SHMN3, level: 20, equipment: [staff, cloth], spells: [], showWeapon: javelin }
     - { class: shaman, name: SHMN4, level: 20, equipment: [staff, cloth], spells: [], showWeapon: small_knife }
   items: { potion: 5 }
   gold: 100
@@ -6766,14 +6766,14 @@
   enemies: [goblin]
   heroAnim: moves
 # A normal battle: DRUD thumps with its staff, DRUD2 hooks and pulls with a small knife, DRUD3 lashes the preview
-# whip (the vine lash, the whip's wind and snap frames), DRUD4 thumps with the preview mace.
+# whip (the vine lash, the whip's wind and snap frames), DRUD4 thumps with the cudgel.
 - id: ra_druid_fight
-  name: "RA shared rod - four druids (a staff, a small knife, the preview whip, the preview mace) against two goblins"
+  name: "RA shared rod - four druids (a staff, a small knife, the preview whip, the cudgel) against two goblins"
   party:
     - { class: druid, name: DRUD, level: 30, equipment: [staff, cloth], spells: [] }
     - { class: druid, name: DRUD2, level: 30, equipment: [staff, cloth], spells: [], showWeapon: small_knife }
     - { class: druid, name: DRUD3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: preview_whip }
-    - { class: druid, name: DRUD4, level: 30, equipment: [staff, cloth], spells: [], showWeapon: preview_mace }
+    - { class: druid, name: DRUD4, level: 30, equipment: [staff, cloth], spells: [], showWeapon: cudgel }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
@@ -6822,7 +6822,7 @@
   gold: 100
   enemies: [goblin, goblin]
 # The rune knight pair on the shared rod (one sword rod, the shield painted on the body, no copies): RUNE and MYSTC
-# loop their one move each (the preview mace and spear, then their Classic weapons, then bare hands).
+# loop their one move each (the cudgel and spear, then their Classic weapons, then bare hands).
 - id: ra_rune_knight
   name: "RA shared rod - rune knight and mystic warrior, their attack moves looping (the rune cut, the salute sweep)"
   party:
@@ -6833,14 +6833,14 @@
   enemies: [goblin]
   heroAnim: moves
 # A normal battle: RUNE cuts with a long sword, RUNE2 a giant sword (the heavy group's place on the sword rod), RUNE3
-# a katana, RUNE4 the preview spear (the pole group's place).
+# a katana, RUNE4 the javelin (the pole group's place).
 - id: ra_rune_knight_fight
-  name: "RA shared rod - four rune knights (a long sword, a giant sword, a katana, the preview spear) against two goblins"
+  name: "RA shared rod - four rune knights (a long sword, a giant sword, a katana, the javelin) against two goblins"
   party:
     - { class: rune_knight, name: RUNE, level: 20, equipment: [rapier, leather_armor, buckler, cap], spells: [], showWeapon: long_sword }
     - { class: rune_knight, name: RUNE2, level: 20, equipment: [rapier, leather_armor, buckler, cap], spells: [], showWeapon: giant_sword }
     - { class: rune_knight, name: RUNE3, level: 20, equipment: [rapier, leather_armor, buckler, cap], spells: [], showWeapon: katana }
-    - { class: rune_knight, name: RUNE4, level: 20, equipment: [rapier, leather_armor, buckler, cap], spells: [], showWeapon: preview_spear }
+    - { class: rune_knight, name: RUNE4, level: 20, equipment: [rapier, leather_armor, buckler, cap], spells: [], showWeapon: javelin }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
@@ -6853,21 +6853,21 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: MYSTC sweeps with a mythril sword, MYST2 a giant sword, MYST3 the preview mace, MYST4 the preview
+# A normal battle: MYSTC sweeps with a mythril sword, MYST2 a giant sword, MYST3 the cudgel, MYST4 the preview
 # spear.
 - id: ra_mystic_warrior_fight
-  name: "RA shared rod - four mystic warriors (a mythril sword, a giant sword, the preview mace, the preview spear) against two goblins"
+  name: "RA shared rod - four mystic warriors (a mythril sword, a giant sword, the cudgel, the javelin) against two goblins"
   party:
     - { class: mystic_warrior, name: MYSTC, level: 30, equipment: [mythril_sword, mythril_mail, buckler, cap], spells: [] }
     - { class: mystic_warrior, name: MYST2, level: 30, equipment: [mythril_sword, mythril_mail, buckler, cap], spells: [], showWeapon: giant_sword }
-    - { class: mystic_warrior, name: MYST3, level: 30, equipment: [mythril_sword, mythril_mail, buckler, cap], spells: [], showWeapon: preview_mace }
-    - { class: mystic_warrior, name: MYST4, level: 30, equipment: [mythril_sword, mythril_mail, buckler, cap], spells: [], showWeapon: preview_spear }
+    - { class: mystic_warrior, name: MYST3, level: 30, equipment: [mythril_sword, mythril_mail, buckler, cap], spells: [], showWeapon: cudgel }
+    - { class: mystic_warrior, name: MYST4, level: 30, equipment: [mythril_sword, mythril_mail, buckler, cap], spells: [], showWeapon: javelin }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
 # The warlock pair on the shared rod (one knife rod; the warlock's staff placed by the rule, the necromancer's on its
 # drawn pole copies): WRLK and NECRO loop their moves (the dagger stab, the staff strike, the invocation with the
-# preview orb, then bare hands; there is no scythe or tome to show).
+# crystal orb, then bare hands; there is no scythe or tome to show).
 - id: ra_warlock
   name: "RA shared rod - warlock and necromancer, their attack moves looping (the dagger stab, the staff strike, the invocation)"
   party:
@@ -6878,13 +6878,13 @@
   enemies: [goblin]
   heroAnim: moves
 # A normal battle: WRLK stabs with its small knife, WRLK2 strikes with a staff (placed by the rule: no pole copy was
-# drawn), WRLK3 invokes with the preview orb, WRLK4 a long sword (the fallback: the dagger stab).
+# drawn), WRLK3 invokes with the crystal orb, WRLK4 a long sword (the fallback: the dagger stab).
 - id: ra_warlock_fight
-  name: "RA shared rod - four warlocks (a small knife, a staff, the preview orb, a long sword) against two goblins"
+  name: "RA shared rod - four warlocks (a small knife, a staff, the crystal orb, a long sword) against two goblins"
   party:
     - { class: warlock, name: WRLK, level: 20, equipment: [small_knife, cloth], spells: [] }
     - { class: warlock, name: WRLK2, level: 20, equipment: [small_knife, cloth], spells: [], showWeapon: staff }
-    - { class: warlock, name: WRLK3, level: 20, equipment: [small_knife, cloth], spells: [], showWeapon: preview_orb }
+    - { class: warlock, name: WRLK3, level: 20, equipment: [small_knife, cloth], spells: [], showWeapon: crystal_orb }
     - { class: warlock, name: WRLK4, level: 20, equipment: [small_knife, cloth], spells: [], showWeapon: long_sword }
   items: { potion: 5 }
   gold: 100
@@ -6899,19 +6899,19 @@
   enemies: [goblin]
   heroAnim: moves
 # A normal battle: NECRO stabs with its rune knife, NECR2 strikes with a staff (the drawn pole copy), NECR3 invokes
-# with the preview orb, NECR4 a giant sword (the heavy group: no scythe exists, so it plays the fallback).
+# with the crystal orb, NECR4 a giant sword (the heavy group: no scythe exists, so it plays the fallback).
 - id: ra_necromancer_fight
-  name: "RA shared rod - four necromancers (a rune knife, a staff, the preview orb, a giant sword) against two goblins"
+  name: "RA shared rod - four necromancers (a rune knife, a staff, the crystal orb, a giant sword) against two goblins"
   party:
     - { class: necromancer, name: NECRO, level: 30, equipment: [rune_knife, black_robe, cap], spells: [] }
     - { class: necromancer, name: NECR2, level: 30, equipment: [rune_knife, black_robe, cap], spells: [], showWeapon: staff }
-    - { class: necromancer, name: NECR3, level: 30, equipment: [rune_knife, black_robe, cap], spells: [], showWeapon: preview_orb }
+    - { class: necromancer, name: NECR3, level: 30, equipment: [rune_knife, black_robe, cap], spells: [], showWeapon: crystal_orb }
     - { class: necromancer, name: NECR4, level: 30, equipment: [rune_knife, black_robe, cap], spells: [], showWeapon: giant_sword }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
 # The scholar pair on the shared rod (one object rod; a drawn pole copy on sheets A, W, D): SCHOL and SAGE loop their
-# moves (the preview orb in place, then their Classic weapons: a staff prods, a blade plays the prod, then bare hands).
+# moves (the crystal orb in place, then their Classic weapons: a staff prods, a blade plays the prod, then bare hands).
 - id: ra_scholar
   name: "RA shared rod - scholar and sage, their attack moves looping (the gesture, the raised tome, the prod)"
   party:
@@ -6921,15 +6921,15 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
-# A normal battle: SCHOL gestures with the preview orb in place, SCHOL2 prods with a staff, SCHOL3 a long sword (the
+# A normal battle: SCHOL gestures with the crystal orb in place, SCHOL2 prods with a staff, SCHOL3 a long sword (the
 # fallback: the prod on the pole group's grips; at rest the fencer's guard), SAGE raises the orb.
 - id: ra_scholar_fight
-  name: "RA shared rod - three scholars (the preview orb, a staff, a long sword) and a sage (the orb) against two goblins"
+  name: "RA shared rod - three scholars (the crystal orb, a staff, a long sword) and a sage (the orb) against two goblins"
   party:
-    - { class: scholar_hero, name: SCHOL, level: 20, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: preview_orb }
+    - { class: scholar_hero, name: SCHOL, level: 20, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: crystal_orb }
     - { class: scholar_hero, name: SCHOL2, level: 20, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: staff }
     - { class: scholar_hero, name: SCHOL3, level: 20, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: long_sword }
-    - { class: sage_hero, name: SAGE, level: 30, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: preview_orb }
+    - { class: sage_hero, name: SAGE, level: 30, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: crystal_orb }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]

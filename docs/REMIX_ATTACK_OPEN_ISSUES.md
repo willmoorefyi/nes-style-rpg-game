@@ -37,32 +37,84 @@ Rulings of 2026-12-22 (the user's review of `12-22-review.html`): written into t
 | RA-I-115 | Copy registration | A kept copy whose rod reaches far past the figure on both sides is compared with the base at a small search bound and fails (plague_doctor sheet W's pole copy, IoU 0.50 to 0.56). The wide search exists for the body-only copy only. | plague_doctor | The wide search for kept copies too | open |
 | RA-I-114 | Whip frames | The inquisitor's lash is plain (no named whip wind / snap frames), and a flail has none either. | inquisitor; flail classes | With the flail art (RA-I-203) | deferred |
 | RA-I-116 | Unplayed keys | The `cut` keys of the beastmaster and the summoner (`mv_cut_k1..3` and bridges) stay on their sheets and in the atlas after the ruling of 2026-12-22 took the move away; nothing plays them. With the rake as the fallback, a weapon outside the class's families (a Classic knife or sword) is held at rest and not drawn during the move (the rake's keys hold no rod; the beastmaster's rake frames are listed in `weaponHands.hiddenStaff`). In play that is the monk line's staves on the beastmaster and the masamune on both. | beastmaster, summoner | Drop the row at the class's next re-record; none before | deferred |
+| RA-I-117 | Remix battles do not play the moves | The Remix stage (`remixStage.ts`, pass RG and the abilities) picks the classic attack styles and the ranged motion; a new class in a Remix battle does not play its attack moves. | every RA class in Remix mode | Teach the Remix stage `moveOf` (as `BattleAnimationController` does) | open |
 
 ## 3. Missing items and weapon art
 
-A move is wired for each family below, but no item of `assets/data/items.yaml` has that family, so no party can equip one in play. "Preview" means a shape exists in `assets/sprites/weapons-ai.json` (`preview_<family>`) for review pages and debug scenarios only.
+A move is wired for each family below. Classic (`assets/data/items.yaml`) has no item of these families by design; since the merge with pass RG (2026-12-23) the Remix items (`assets/data/remix/items.yaml`) cover most of them with drawn art, and the debug scenarios, the move loops and the review pages show those items (`src/data/PreviewWeapons.ts`: a family's first Remix item). Still without any item: harpoon, fan, flask, tool, tome, instrument and the plain gun. `preview-weapons.yaml` keeps one stand-in, the whip.
 
 | Id | Family | Art | Classes and moves it blocks | Proposed fix | Status |
 |----|--------|-----|-----------------------------|--------------|--------|
-| RA-I-201 | gun | none (the preview crossbow stands in and is short for a long gun) | arquebusier fire, rifleman kneel_fire, aeronaut fire, sky_captain flourish_fire | Items and overlay art (plan question Q5: how many items a family) | open |
-| RA-I-202 | pistol | none (scenarios use a knife or the crossbow; the shot flies with no pistol sprite) | arquebusier fire, rifleman kneel_fire, duelist side_shot, aeronaut fire, sky_captain point_fire, witch_hunter fire, inquisitor fire, machinist hip_fire, automaton piston, android unfold_cut | As RA-I-201 | open |
-| RA-I-203 | flail | none (pages use a stand-in weapon) | inquisitor lash, cleric lash, paladin lash, clockmaker pendulum, chronomancer pendulum, plague_doctor censer_swing | As RA-I-201, with whip-style frames | open |
-| RA-I-204 | harpoon | none (the preview spear stands in) | diver harpoon_throw, abyssal_knight harpoon_throw | As RA-I-201 | open |
-| RA-I-205 | polearm | none | landsknecht braced_thrust, dragoon plunge | As RA-I-201 | open |
+| RA-I-201 | gun | none: pass RG's long guns are the `musket` family (matchlock to long_rifle, drawn), which no RA class or move lists; RA's `gun` has no item. Scenarios show the light crossbow | arquebusier fire, rifleman kneel_fire, aeronaut fire, sky_captain flourish_fire | Rename RA's `gun` to `musket` in `classFamilies`, the moves and the `longgun` copies (RA-I-220; the coordinator's call) | open |
+| RA-I-202 | pistol | drawn Remix items (flintlock, duelling_pistol, gravity_pistol and more); the move loops show the flintlock, the fight scenarios still a knife or a crossbow | arquebusier fire, rifleman kneel_fire, duelist side_shot, aeronaut fire, sky_captain point_fire, witch_hunter fire, inquisitor fire, machinist hip_fire, automaton piston, android unfold_cut | Pass RG (merged 2026-12-23): covered | closed |
+| RA-I-203 | flail | drawn Remix items (threshing_flail to the last); no named wind / snap frames (RA-I-114) | inquisitor lash, cleric lash, paladin lash, clockmaker pendulum, chronomancer pendulum, plague_doctor censer_swing | Pass RG (merged 2026-12-23): covered | closed |
+| RA-I-204 | harpoon | none: not a pass RG family (the javelin stands in) | diver harpoon_throw, abyssal_knight harpoon_throw | As RA-I-201 | open |
+| RA-I-205 | polearm | drawn Remix items (pike, halberd, naginata, dragon_lance, holy_lance) | landsknecht braced_thrust, dragoon plunge | Pass RG (merged 2026-12-23): covered | closed |
 | RA-I-206 | tool | none | tinker bonk, machinist bonk, apothecary flick, plague_doctor flick (a knife plays the same move), automaton piston, android unfold_cut | As RA-I-201 | open |
-| RA-I-207 | fan | none (the throw flies the preview chakram) | dancer_hero pirouette, blade_dancer double_spin | As RA-I-201 | open |
-| RA-I-216 | flask | none | apothecary lob, plague_doctor lob | As RA-I-201 | open |
+| RA-I-207 | fan | none: not a pass RG family (the throw flies the throwing ring) | dancer_hero pirouette, blade_dancer double_spin | As RA-I-201 | open |
+| RA-I-216 | flask | none: not a pass RG family | apothecary lob, plague_doctor lob | As RA-I-201 | open |
 | RA-I-217 | instrument | none (pages show a rapier or a staff on the instrument's grips) | bard strum, virtuoso windmill_strum | As RA-I-201 | open |
-| RA-I-218 | scythe | none | druid hook_pull (a knife plays the same move), necromancer reap (nothing plays it: pages show a great sword on its grips) | As RA-I-201 | open |
-| RA-I-219 | tome | none | warlock invoke, necromancer invoke, scholar_hero gesture, sage_hero raise_tome (the preview orb plays the same move) | As RA-I-201 | open |
-| RA-I-208 | chakram | preview | gravity_adept hover_strike, void_walker rift_strike, dancer_hero throw, clockmaker gear_throw, chronomancer gear_throw | Items; final art | open |
-| RA-I-209 | whip | preview (the nunchaku's art, wind / snap frames) | beastmaster lash, summoner lash, fencer lash, duelist lash, dancer_hero ribbon_lash, blade_dancer ribbon_lash, druid vine_lash | Items; final art | open |
-| RA-I-210 | crossbow | preview (a rod shape) | hunter shoot, ranger kneel_shot, arquebusier fire, rifleman kneel_fire, witch_hunter fire, inquisitor fire, tinker fire, machinist hip_fire | Items; final art | open |
-| RA-I-211 | bow | preview (a staff shape held at its middle) | hunter shoot, ranger kneel_shot, samurai overhead_draw | Items; final art | open |
-| RA-I-212 | spear | preview (a staff shape) | legionnaire stab, centurion overhand, ranger throw, samurai thrust, diver lunge, abyssal_knight lunge, landsknecht braced_thrust, dragoon plunge, shieldmaiden shield_strike, valkyrie turn_strike, shaman stamp_sweep, druid thump, rune_knight rune_cut, mystic_warrior salute_sweep | Items; final art | open |
-| RA-I-213 | mace | preview | gravity_adept hover_strike, void_walker rift_strike, inquisitor overhead, shieldmaiden shield_strike, valkyrie turn_strike, cleric overhead, paladin sky_cut, shaman stamp_sweep, druid thump, rune_knight rune_cut, mystic_warrior salute_sweep | Items; final art | open |
-| RA-I-214 | orb | preview | gravity_adept hover_strike, void_walker rift_strike, warlock invoke, necromancer invoke, scholar_hero gesture, sage_hero raise_tome | Items; final art | open |
+| RA-I-218 | scythe | drawn Remix items (harvest_sickle, reapers_scythe, soul_scythe); the necromancer's reap now has a weapon to play it | druid hook_pull (a knife plays the same move), necromancer reap (nothing plays it: pages show a great sword on its grips) | Pass RG (merged 2026-12-23): covered | closed |
+| RA-I-219 | tome | none (the crystal orb plays the same move) | warlock invoke, necromancer invoke, scholar_hero gesture, sage_hero raise_tome | As RA-I-201 | open |
+| RA-I-208 | chakram | drawn Remix items (throwing_ring to rising_sun); scenarios show the throwing ring | gravity_adept hover_strike, void_walker rift_strike, dancer_hero throw, clockmaker gear_throw, chronomancer gear_throw | Pass RG (merged 2026-12-23): covered | closed |
+| RA-I-209 | whip | drawn Remix items (leather_whip and more), but without the lash's named frames (coiled, wind, snap): `preview_whip` (the nunchaku's art) is kept, the one stand-in left in `preview-weapons.yaml` | beastmaster lash, summoner lash, fencer lash, duelist lash, dancer_hero ribbon_lash, blade_dancer ribbon_lash, druid vine_lash | Named frames for the drawn whips, then drop the stand-in | open |
+| RA-I-210 | crossbow | drawn Remix items (light_crossbow to gastraphetes); scenarios show the light crossbow | hunter shoot, ranger kneel_shot, arquebusier fire, rifleman kneel_fire, witch_hunter fire, inquisitor fire, tinker fire, machinist hip_fire | Pass RG (merged 2026-12-23): covered | closed |
+| RA-I-211 | bow | drawn Remix items (short_bow to artemis_bow), but drawn 16 to 24 px long with the grip at the middle, against the staff-length bow RA's sheets were drawn for: on the hunter, the ranger and the samurai the short bow is hidden behind the fist and the others show as a small piece lying across it. Scenarios and pages show the long bow (24 px). The arrow lands one frame sooner than with the stand-in (pins of the hunter and the samurai) | hunter shoot, ranger kneel_shot, samurai overhead_draw | Bow art at the hold's length (about 50 px, upright), or a cut scale for the bow shapes in `weapon_shapes.yaml` (the gear session's call) | open |
+| RA-I-212 | spear | drawn Remix items (javelin to gungnir); scenarios show the javelin | legionnaire stab, centurion overhand, ranger throw, samurai thrust, diver lunge, abyssal_knight lunge, landsknecht braced_thrust, dragoon plunge, shieldmaiden shield_strike, valkyrie turn_strike, shaman stamp_sweep, druid thump, rune_knight rune_cut, mystic_warrior salute_sweep | Pass RG (merged 2026-12-23): covered | closed |
+| RA-I-213 | mace | drawn Remix items (cudgel, iron_mace and more); scenarios show the cudgel | gravity_adept hover_strike, void_walker rift_strike, inquisitor overhead, shieldmaiden shield_strike, valkyrie turn_strike, cleric overhead, paladin sky_cut, shaman stamp_sweep, druid thump, rune_knight rune_cut, mystic_warrior salute_sweep | Pass RG (merged 2026-12-23): covered | closed |
+| RA-I-214 | orb | drawn Remix items (crystal_orb, chrono_orb, palantir); scenarios show the crystal orb | gravity_adept hover_strike, void_walker rift_strike, warlock invoke, necromancer invoke, scholar_hero gesture, sage_hero raise_tome | Pass RG (merged 2026-12-23): covered | closed |
 | RA-I-215 | off-hand items | none beyond the barbarian line's slot | sky_captain, blade_dancer are two-rod classes with no off-hand slot (plan question Q4) | The user's decision | needs user |
+| RA-I-220 | family names (RA against pass RG) | see 3.1 | every class of 3.1 | The coordinator decides the renames; nothing is renamed yet | needs user |
+
+### 3.1 Family mismatches between pass RA and pass RG (listed 2026-12-23, nothing renamed)
+
+- `WEAPON_FAMILIES` is now RA's 29 plus pass RG's `musket` (30). Pass RG has no `fan`, `harpoon` or `flask`; RA has no class or move for `musket` (5 items) or `kusarigama` (3 items).
+- RA's `gun` (arquebusier, rifleman, aeronaut, sky_captain: `classFamilies`, their fire moves, `sharedRod.longgun.copy`) is pass RG's `musket`. The `longgun` hold group lists both, so a musket is held as a long gun, but it plays the class's fallback, not its fire move.
+- Pass RG's family rows of `weapon-motion.yaml` `families` replaced RA's for whip, chakram, crossbow, pistol, orb, polearm, scythe, flail, mace and kusarigama (they drive a class WITHOUT moves; an RA class's moves are untouched).
+- The Remix stage (`src/scenes/battle/remix/remixStage.ts`) plays the classic choreography and pass RG's ranged motion, not RA's moves (RA-I-117).
+- `classFamilies` (the families a class has a move for) against `assets/data/remix/access.yaml` (the families its line may equip in Remix). "RA only": a move no Remix item reaches; "Remix only": a weapon the class may equip that plays its fallback. The classic twelve, dark_fighter_hero and death_knight_hero have no `classFamilies` row; the barbarian line holds `any`.
+
+| Class | RA only | Remix only |
+|-------|---------|------------|
+| abyssal_knight | claw, hammer, harpoon | - |
+| aeronaut | gun, knife, pistol | chakram |
+| android | pistol, sword, tool | - |
+| apothecary | flask, tool | staff |
+| arquebusier | crossbow, gun, pistol | musket |
+| automaton | pistol, sword, tool | - |
+| bard | instrument | - |
+| beastmaster | claw | staff |
+| blade_dancer | fan, knife, whip | chakram |
+| chronomancer | chakram, flail, rapier | hammer, orb |
+| clockmaker | chakram, flail, rapier | hammer, staff |
+| dancer_hero | fan, knife, whip | - |
+| diver | hammer, harpoon | - |
+| druid | knife, mace, spear, whip | - |
+| duelist | whip | - |
+| fencer | whip | - |
+| gravity_adept | chakram, great_sword, hammer, mace, orb, sword | knife |
+| inquisitor | knife, pistol, sword | - |
+| machinist | pistol, tool | - |
+| mystic_warrior | katana, mace, spear | - |
+| necromancer | tome | - |
+| plague_doctor | flail, flask, tool | - |
+| ranger | spear, sword | - |
+| rifleman | crossbow, gun | musket |
+| ronin | great_sword | bow, polearm |
+| rune_knight | katana, mace, spear | - |
+| sage_hero | tome | knife |
+| samurai | great_sword, spear | polearm |
+| scholar_hero | orb, tome | knife |
+| shaman | knife, mace, spear | - |
+| shieldmaiden | mace | - |
+| sky_captain | gun, knife | chakram |
+| summoner | claw | - |
+| tinker | tool | - |
+| valkyrie | mace | - |
+| virtuoso | instrument | - |
+| void_walker | chakram, great_sword, hammer, mace, sword | knife, pistol |
+| warlock | orb, tome | - |
+| witch_hunter | knife, pistol, sword | flail, mace |
 
 ## 4. Tool and prompt follow-ups (tools repo, `hw/webui/newclass/`)
 

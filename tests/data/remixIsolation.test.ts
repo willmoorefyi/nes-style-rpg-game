@@ -18,6 +18,7 @@ const ALLOWED: Record<string, string> = {
   'src/scenes/PartyCreationScene.ts': 'pass RE1: the party\'s size and the one-hero-per-line rule come from the mode',
   'src/systems/DebugScenarioLoader.ts': 'a debug scenario may name its game mode',
   'src/types/quest.ts': 'routes the Remix field types to the shared records (types/index.ts is at its ceiling)',
+  'src/data/PreviewWeapons.ts': 'pass RA after the merge with pass RG: a family\'s preview weapon is its first Remix item (RemixGear; debug previews only)',
   'src/rendering/WeaponArt.ts': 'pass RG: a Remix weapon\'s battle shape reads the draft records (RemixGear)',
   'src/scenes/bestiary/BestiaryScene.ts': 'step B3b: in Remix the bestiary shows the Remix copies (HP, armour, ward, type)',
   'src/scenes/FieldMagicScene.ts': 'step B5: in Remix a field heal is the battle\'s amount (it grows with the caster\'s intelligence)',

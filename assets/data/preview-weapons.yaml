@@ -1,71 +1,17 @@
-# Pass RA (docs/REMIX_ATTACK_PLAN.md E1, E9): preview-only weapons, one per weapon family that has no Classic item yet.
-# Read ONLY by the hero motion preview (a debug scenario's `heroAnim: moves`; src/data/PreviewWeapons.ts), which loops
-# a class's attack moves with the items of its `classFamilies` (weapon-motion.yaml). They are never registered in the
-# item registry: no shop, chest, save or Equip screen can hold one, and `usableBy` stays empty. The real items of
-# each family are Remix data (RX5). An item is shaped as an items.yaml weapon; its id starts with `preview_` and its
-# overlay sprite is its row of assets-src/gen/weapons.yaml.
-- id: preview_spear
-  name: Spear
-  description: "Preview only: the spear family's stand-in."
-  type: weapon
-  family: spear
-  stats:
-    attack: 1
-  price: 0
-  usableBy: []
-# RA2 (the hunter pair): the bow and the crossbow, both stand-ins until their shapes are drawn.
-- id: preview_bow
-  name: Bow
-  description: "Preview only: the bow family's stand-in."
-  type: weapon
-  family: bow
-  stats:
-    attack: 1
-  price: 0
-  usableBy: []
-- id: preview_crossbow
-  name: Crossbow
-  description: "Preview only: the crossbow family's stand-in."
-  type: weapon
-  family: crossbow
-  stats:
-    attack: 1
-  price: 0
-  usableBy: []
-# RA3 (the gravity, beastmaster and barbarian lines): stand-ins until each family's shape is drawn. The whip uses
-# the nunchaku's art (its named frames: coiled at rest, the lash on a move's `named` steps).
+# Pass RA (docs/REMIX_ATTACK_PLAN.md E1, E9): preview-only weapons, for a weapon family whose real art cannot play
+# the family's moves yet. Read ONLY by the hero motion preview and the debug scenarios (src/data/PreviewWeapons.ts).
+# They are never registered in the item registry: no shop, chest, save or Equip screen can hold one, and `usableBy`
+# stays empty. An item is shaped as an items.yaml weapon; its id starts with `preview_` and its overlay sprite is its
+# row of assets-src/gen/weapons.yaml.
+# Since the merge with pass RG (2026-12-23) the other families' preview weapons are their first Remix items
+# (assets/data/remix/items.yaml: javelin, short_bow, light_crossbow, cudgel, crystal_orb, throwing_ring, ...), which
+# PreviewWeapons adds by itself. The whip stays: the lash moves show the nunchaku art's named frames (coiled at rest,
+# wind, snap), which the drawn Remix whips do not have yet (docs/REMIX_ATTACK_OPEN_ISSUES.md RA-I-209).
 - id: preview_whip
   name: Whip
   description: "Preview only: the whip family's stand-in."
   type: weapon
   family: whip
-  stats:
-    attack: 1
-  price: 0
-  usableBy: []
-- id: preview_orb
-  name: Orb
-  description: "Preview only: the orb family's stand-in."
-  type: weapon
-  family: orb
-  stats:
-    attack: 1
-  price: 0
-  usableBy: []
-- id: preview_mace
-  name: Mace
-  description: "Preview only: the mace family's stand-in."
-  type: weapon
-  family: mace
-  stats:
-    attack: 1
-  price: 0
-  usableBy: []
-- id: preview_chakram
-  name: Chakram
-  description: "Preview only: the chakram family's stand-in."
-  type: weapon
-  family: chakram
   stats:
     attack: 1
   price: 0

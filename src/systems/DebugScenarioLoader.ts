@@ -10,6 +10,7 @@ import { fieldMapLoader } from './fieldTravel.js';
 import { parseBoosts, type Boosts } from '../core/Boosts.js';
 import { heroMotionPreview, setHeroAnim, type HeroAnimMode } from '../scenes/battle/weapon/heroMotionPreview.js';
 import { PreviewWeapons } from '../data/PreviewWeapons.js';
+import { RemixGear } from '../data/RemixGear.js';
 import { weaponArt } from '../rendering/WeaponArt.js';
 import { ItemRegistry } from '../data/ItemRegistry.js';
 import { setDebugOffhands, setDebugShownWeapons } from '../scenes/battle/weapon/offhand.js';
@@ -159,7 +160,7 @@ export class DebugScenarioLoader {
     // pass RA E7: the off-hand items and the shown weapons of the scenario's party (an unknown id is logged and the
     // hand stays empty / the hero shows its own weapon)
     const named = (id: string | undefined, field: string): ItemData | null => {
-      const item = id ? ItemRegistry.getItem(id) ?? PreviewWeapons.all().find((w) => w.id === id) ?? null : null;
+      const item = id ? ItemRegistry.getItem(id) ?? PreviewWeapons.all().find((w) => w.id === id) ?? RemixGear.get(id) ?? null : null;
       if (id && !item) console.error(`Debug scenario ${scenario.id}: unknown ${field} item '${id}'`);
       return item;
     };

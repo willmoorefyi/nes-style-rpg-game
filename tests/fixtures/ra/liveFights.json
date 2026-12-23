@@ -93,7 +93,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_stab_b1|3,-1|back|-||",
@@ -140,7 +140,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_stab_b1|3,-1|back|-||",
@@ -372,7 +372,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_stab_b1|3,-1|back|-||",
@@ -419,7 +419,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_stab_b1|3,-1|back|-||",
@@ -749,7 +749,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_overhand_b1|3,-1|back|-||",
@@ -796,7 +796,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_overhand_b1|3,-1|back|-||",
@@ -1034,7 +1034,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_shield_stab_b1|3,-1|back|-||",
@@ -1083,7 +1083,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_shield_stab_b1|3,-1|back|-||",
@@ -1399,7 +1399,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_cut_b1|-6,-3|back|-||",
@@ -1437,7 +1437,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_cut_b1|-6,-3|back|-||",
@@ -1624,24 +1624,24 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "7x step_forward|mv_shoot_k1|0,0|back|-||",
    "10x step_forward|mv_shoot_k2|0,0|back|-||",
-   "19x step_forward|mv_shoot_k3|0,0|back|-||",
+   "18x step_forward|mv_shoot_k3|0,0|back|-||",
    "12x result|mv_shoot_k3|0,0|back|-|hit.arrow|5",
    "48x result|mv_shoot_k3|0,0|back|-||5",
    "5x step_back|mv_shoot_k3|0,0|back|-||5",
    "11x step_back|ready|0,0|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "7x step_forward|mv_shoot_k1|0,0|back|-||",
    "10x step_forward|mv_shoot_k2|0,0|back|-||",
-   "19x step_forward|mv_shoot_k3|0,0|back|-||",
+   "18x step_forward|mv_shoot_k3|0,0|back|-||",
    "60x result|mv_shoot_k3|0,0|back|-||Miss",
    "5x step_back|mv_shoot_k3|0,0|back|-||Miss",
    "11x step_back|ready|0,0|back|-||Miss",
@@ -1874,7 +1874,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "9x step_forward|mv_throw_k1|0,0|back|-||",
@@ -1886,7 +1886,7 @@
    "11x step_back|ready|0,0|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "9x step_forward|mv_throw_k1|0,0|back|-||",
@@ -2047,7 +2047,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "7x step_forward|mv_kneel_shot_k1|0,0|back|-||",
@@ -2059,7 +2059,7 @@
    "11x step_back|ready|0,0|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "7x step_forward|mv_kneel_shot_k1|0,0|back|-||",
@@ -2419,7 +2419,7 @@
    "1x step_back|ready|-3,-2|back|back||Miss",
    "1x round_end|ready|0,0|back|back||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_cross_b1|3,-1|back|-||",
@@ -2468,7 +2468,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_cross_b1|3,-1|back|-||",
@@ -2517,7 +2517,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear+hand_axe/hit": [
+  "javelin+hand_axe/hit": [
    "44x announce|ready|0,0|back|back||",
    "1x step_forward|ready|0,0|back|back||",
    "1x step_forward|mv_cross_b1|3,-1|back|back||",
@@ -2567,7 +2567,7 @@
    "1x step_back|ready|-3,-2|back|back||5",
    "1x round_end|ready|0,0|back|back||5"
   ],
-  "preview_spear+hand_axe/miss": [
+  "javelin+hand_axe/miss": [
    "44x announce|ready|0,0|back|back||",
    "1x step_forward|ready|0,0|back|back||",
    "1x step_forward|mv_cross_b1|3,-1|back|back||",
@@ -3010,7 +3010,7 @@
    "1x step_back|ready|-3,-2|back|back||Miss",
    "1x round_end|ready|0,0|back|back||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_cross_b1|3,-1|back|-||",
@@ -3059,7 +3059,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_cross_b1|3,-1|back|-||",
@@ -3108,7 +3108,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow+hand_axe/hit": [
+  "short_bow+hand_axe/hit": [
    "44x announce|ready|0,0|back|back||",
    "1x step_forward|ready|0,0|back|back||",
    "1x step_forward|mv_cross_b1|3,-1|back|back||",
@@ -3158,7 +3158,7 @@
    "1x step_back|ready|-3,-2|back|back||5",
    "1x round_end|ready|0,0|back|back||5"
   ],
-  "preview_bow+hand_axe/miss": [
+  "short_bow+hand_axe/miss": [
    "44x announce|ready|0,0|back|back||",
    "1x step_forward|ready|0,0|back|back||",
    "1x step_forward|mv_cross_b1|3,-1|back|back||",
@@ -3816,7 +3816,7 @@
    "1x step_back|ready|-3,-2|back|back||Miss",
    "1x round_end|ready|0,0|back|back||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_leap_cross_b1|1,2|back|-||",
@@ -3869,7 +3869,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_leap_cross_b1|1,2|back|-||",
@@ -3922,7 +3922,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear+hand_axe/hit": [
+  "javelin+hand_axe/hit": [
    "44x announce|ready|0,0|back|back||",
    "1x step_forward|ready|0,0|back|back||",
    "1x step_forward|mv_leap_cross_b1|1,2|back|back||",
@@ -3976,7 +3976,7 @@
    "1x step_back|ready|-3,-2|back|back||5",
    "1x round_end|ready|0,0|back|back||5"
   ],
-  "preview_spear+hand_axe/miss": [
+  "javelin+hand_axe/miss": [
    "44x announce|ready|0,0|back|back||",
    "1x step_forward|ready|0,0|back|back||",
    "1x step_forward|mv_leap_cross_b1|1,2|back|back||",
@@ -4455,7 +4455,7 @@
    "1x step_back|ready|-3,-2|back|back||Miss",
    "1x round_end|ready|0,0|back|back||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_leap_cross_b1|1,2|back|-||",
@@ -4508,7 +4508,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_leap_cross_b1|1,2|back|-||",
@@ -4561,7 +4561,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow+hand_axe/hit": [
+  "short_bow+hand_axe/hit": [
    "44x announce|ready|0,0|back|back||",
    "1x step_forward|ready|0,0|back|back||",
    "1x step_forward|mv_leap_cross_b1|1,2|back|back||",
@@ -4615,7 +4615,7 @@
    "1x step_back|ready|-3,-2|back|back||5",
    "1x round_end|ready|0,0|back|back||5"
   ],
-  "preview_bow+hand_axe/miss": [
+  "short_bow+hand_axe/miss": [
    "44x announce|ready|0,0|back|back||",
    "1x step_forward|ready|0,0|back|back||",
    "1x step_forward|mv_leap_cross_b1|1,2|back|back||",
@@ -5189,7 +5189,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_rake_b1|3,-1|back|-||",
@@ -5236,7 +5236,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_rake_b1|3,-1|back|-||",
@@ -5468,7 +5468,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_rake_b1|3,-1|back|-||",
@@ -5515,7 +5515,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_rake_b1|3,-1|back|-||",
@@ -5842,7 +5842,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_rake_b1|3,-1|back|-||",
@@ -5889,7 +5889,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_rake_b1|3,-1|back|-||",
@@ -6121,7 +6121,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_rake_b1|3,-1|back|-||",
@@ -6168,7 +6168,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_rake_b1|3,-1|back|-||",
@@ -6355,7 +6355,7 @@
    "11x step_back|ready|0,0|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "7x step_forward|mv_hover_strike_k1|0,0|front|-||",
@@ -6366,7 +6366,7 @@
    "11x step_back|ready|0,0|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "7x step_forward|mv_hover_strike_k1|0,0|front|-||",
@@ -6418,7 +6418,7 @@
    "11x step_back|ready|0,0|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "7x step_forward|mv_hover_strike_k1|0,0|front|-||",
@@ -6429,7 +6429,7 @@
    "11x step_back|ready|0,0|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "7x step_forward|mv_hover_strike_k1|0,0|front|-||",
@@ -6510,7 +6510,7 @@
    "11x step_back|ready|0,0|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "7x step_forward|mv_rift_strike_k1|0,0|front|-||",
@@ -6521,7 +6521,7 @@
    "11x step_back|ready|0,0|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "7x step_forward|mv_rift_strike_k1|0,0|front|-||",
@@ -6573,7 +6573,7 @@
    "11x step_back|ready|0,0|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "7x step_forward|mv_rift_strike_k1|0,0|front|-||",
@@ -6584,7 +6584,7 @@
    "11x step_back|ready|0,0|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "7x step_forward|mv_rift_strike_k1|0,0|front|-||",
@@ -6715,7 +6715,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_cut_b1|-6,-3|front|-||",
@@ -6753,7 +6753,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_cut_b1|-6,-3|front|-||",
@@ -6940,7 +6940,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_cut_b1|-6,-3|front|-||",
@@ -6978,7 +6978,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_cut_b1|-6,-3|front|-||",
@@ -7242,7 +7242,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_cut_b1|-6,-3|front|-||",
@@ -7280,7 +7280,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_cut_b1|-6,-3|front|-||",
@@ -7467,7 +7467,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_cut_b1|-6,-3|front|-||",
@@ -7505,7 +7505,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_cut_b1|-6,-3|front|-||",
@@ -7769,7 +7769,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_draw_cut_b1|-6,-3|front|-||",
@@ -7807,7 +7807,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_draw_cut_b1|-6,-3|front|-||",
@@ -7994,7 +7994,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_draw_cut_b1|-6,-3|front|-||",
@@ -8032,7 +8032,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_draw_cut_b1|-6,-3|front|-||",
@@ -8298,7 +8298,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_thrust_b1|3,-1|front|-||",
@@ -8345,7 +8345,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_thrust_b1|3,-1|front|-||",
@@ -8545,24 +8545,24 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "9x step_forward|mv_overhead_draw_k1|0,0|back|-||",
    "10x step_forward|mv_overhead_draw_k2|0,0|back|-||",
-   "19x step_forward|mv_overhead_draw_k3|0,0|back|-||",
+   "18x step_forward|mv_overhead_draw_k3|0,0|back|-||",
    "12x result|mv_overhead_draw_k3|0,0|back|-|hit.arrow|5",
    "48x result|mv_overhead_draw_k3|0,0|back|-||5",
    "5x step_back|mv_overhead_draw_k3|0,0|back|-||5",
    "11x step_back|ready|0,0|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "9x step_forward|mv_overhead_draw_k1|0,0|back|-||",
    "10x step_forward|mv_overhead_draw_k2|0,0|back|-||",
-   "19x step_forward|mv_overhead_draw_k3|0,0|back|-||",
+   "18x step_forward|mv_overhead_draw_k3|0,0|back|-||",
    "60x result|mv_overhead_draw_k3|0,0|back|-||Miss",
    "5x step_back|mv_overhead_draw_k3|0,0|back|-||Miss",
    "11x step_back|ready|0,0|front|-||Miss",
@@ -8817,7 +8817,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_lunge_b1|3,-1|back|-||",
@@ -8864,7 +8864,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_lunge_b1|3,-1|back|-||",
@@ -9096,7 +9096,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_lunge_b1|3,-1|back|-||",
@@ -9143,7 +9143,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_lunge_b1|3,-1|back|-||",
@@ -9470,7 +9470,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_feint_lunge_b1|3,-1|back|-||",
@@ -9517,7 +9517,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_feint_lunge_b1|3,-1|back|-||",
@@ -9749,7 +9749,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_feint_lunge_b1|3,-1|back|-||",
@@ -9796,7 +9796,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_feint_lunge_b1|3,-1|back|-||",
@@ -10131,7 +10131,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_swoop_cut_b1|1,2|back|-||",
@@ -10182,7 +10182,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_swoop_cut_b1|1,2|back|-||",
@@ -10434,7 +10434,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_swoop_cut_b1|1,2|back|-||",
@@ -10485,7 +10485,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_swoop_cut_b1|1,2|back|-||",
@@ -10762,7 +10762,7 @@
    "11x step_back|ready|0,0|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_swoop_cut_b1|1,2|back|-||",
@@ -10813,7 +10813,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_swoop_cut_b1|1,2|back|-||",
@@ -11065,7 +11065,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_swoop_cut_b1|1,2|back|-||",
@@ -11116,7 +11116,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_swoop_cut_b1|1,2|back|-||",
@@ -11445,7 +11445,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_backhand_b1|-6,-3|front|-||",
@@ -11483,7 +11483,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_backhand_b1|-6,-3|front|-||",
@@ -11670,7 +11670,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_backhand_b1|-6,-3|front|-||",
@@ -11708,7 +11708,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_backhand_b1|-6,-3|front|-||",
@@ -11990,7 +11990,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_overhead_b1|3,-1|front|-||",
@@ -12037,7 +12037,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_overhead_b1|3,-1|front|-||",
@@ -12269,7 +12269,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_overhead_b1|3,-1|front|-||",
@@ -12316,7 +12316,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_overhead_b1|3,-1|front|-||",
@@ -12625,7 +12625,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_pirouette_b1|-6,-3|back|-||",
@@ -12663,7 +12663,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_pirouette_b1|-6,-3|back|-||",
@@ -12850,7 +12850,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_pirouette_b1|-6,-3|back|-||",
@@ -12888,7 +12888,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_pirouette_b1|-6,-3|back|-||",
@@ -13155,7 +13155,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_double_spin_b1|-6,-3|back|-||",
@@ -13194,7 +13194,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_double_spin_b1|-6,-3|back|-||",
@@ -13389,7 +13389,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_double_spin_b1|-6,-3|back|-||",
@@ -13428,7 +13428,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_double_spin_b1|-6,-3|back|-||",
@@ -13718,7 +13718,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_lunge_b1|3,-1|back|-||",
@@ -13765,7 +13765,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_lunge_b1|3,-1|back|-||",
@@ -13997,7 +13997,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_lunge_b1|3,-1|back|-||",
@@ -14044,7 +14044,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_lunge_b1|3,-1|back|-||",
@@ -14371,7 +14371,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_lunge_b1|3,-1|back|-||",
@@ -14418,7 +14418,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_lunge_b1|3,-1|back|-||",
@@ -14650,7 +14650,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_lunge_b1|3,-1|back|-||",
@@ -14697,7 +14697,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_lunge_b1|3,-1|back|-||",
@@ -15024,7 +15024,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_braced_thrust_b1|3,-1|back|-||",
@@ -15071,7 +15071,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_braced_thrust_b1|3,-1|back|-||",
@@ -15303,7 +15303,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_braced_thrust_b1|3,-1|back|-||",
@@ -15350,7 +15350,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_braced_thrust_b1|3,-1|back|-||",
@@ -15685,7 +15685,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_plunge_b1|1,2|back|-||",
@@ -15736,7 +15736,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_plunge_b1|1,2|back|-||",
@@ -15988,7 +15988,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_plunge_b1|1,2|back|-||",
@@ -16039,7 +16039,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_plunge_b1|1,2|back|-||",
@@ -16388,7 +16388,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_shield_strike_b1|3,-1|front|-||",
@@ -16436,7 +16436,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_shield_strike_b1|3,-1|front|-||",
@@ -16673,7 +16673,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_shield_strike_b1|3,-1|front|-||",
@@ -16721,7 +16721,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_shield_strike_b1|3,-1|front|-||",
@@ -17057,7 +17057,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_turn_strike_b1|3,-1|front|-||",
@@ -17106,7 +17106,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_turn_strike_b1|3,-1|front|-||",
@@ -17348,7 +17348,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_turn_strike_b1|3,-1|front|-||",
@@ -17397,7 +17397,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_turn_strike_b1|3,-1|front|-||",
@@ -17734,7 +17734,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_bonk_b1|3,-1|back|-||",
@@ -17781,7 +17781,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_bonk_b1|3,-1|back|-||",
@@ -18013,7 +18013,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_bonk_b1|3,-1|back|-||",
@@ -18060,7 +18060,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_bonk_b1|3,-1|back|-||",
@@ -18387,7 +18387,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_bonk_b1|3,-1|back|-||",
@@ -18434,7 +18434,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_bonk_b1|3,-1|back|-||",
@@ -18666,7 +18666,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_bonk_b1|3,-1|back|-||",
@@ -18713,7 +18713,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_bonk_b1|3,-1|back|-||",
@@ -19040,7 +19040,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_overhead_b1|3,-1|back|-||",
@@ -19087,7 +19087,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_overhead_b1|3,-1|back|-||",
@@ -19319,7 +19319,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_overhead_b1|3,-1|back|-||",
@@ -19366,7 +19366,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_overhead_b1|3,-1|back|-||",
@@ -19693,7 +19693,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_sky_cut_b1|3,-1|back|-||",
@@ -19740,7 +19740,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_sky_cut_b1|3,-1|back|-||",
@@ -19972,7 +19972,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_sky_cut_b1|3,-1|back|-||",
@@ -20019,7 +20019,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_sky_cut_b1|3,-1|back|-||",
@@ -20346,7 +20346,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_tick_thrust_b1|3,-1|back|-||",
@@ -20393,7 +20393,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_tick_thrust_b1|3,-1|back|-||",
@@ -20625,7 +20625,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_tick_thrust_b1|3,-1|back|-||",
@@ -20672,7 +20672,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_tick_thrust_b1|3,-1|back|-||",
@@ -20999,7 +20999,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_tick_thrust_b1|3,-1|back|-||",
@@ -21046,7 +21046,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_tick_thrust_b1|3,-1|back|-||",
@@ -21278,7 +21278,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_tick_thrust_b1|3,-1|back|-||",
@@ -21325,7 +21325,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_tick_thrust_b1|3,-1|back|-||",
@@ -21634,7 +21634,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_flick_b1|-6,-3|front|-||",
@@ -21672,7 +21672,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_flick_b1|-6,-3|front|-||",
@@ -21859,7 +21859,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_flick_b1|-6,-3|front|-||",
@@ -21897,7 +21897,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_flick_b1|-6,-3|front|-||",
@@ -22161,7 +22161,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_flick_b1|-6,-3|front|-||",
@@ -22199,7 +22199,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_flick_b1|-6,-3|front|-||",
@@ -22386,7 +22386,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_flick_b1|-6,-3|front|-||",
@@ -22424,7 +22424,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_flick_b1|-6,-3|front|-||",
@@ -22724,7 +22724,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_stamp_sweep_b1|3,-1|back|-||",
@@ -22771,7 +22771,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_stamp_sweep_b1|3,-1|back|-||",
@@ -23003,7 +23003,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_stamp_sweep_b1|3,-1|back|-||",
@@ -23050,7 +23050,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_stamp_sweep_b1|3,-1|back|-||",
@@ -23377,7 +23377,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_thump_b1|3,-1|back|-||",
@@ -23424,7 +23424,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_thump_b1|3,-1|back|-||",
@@ -23656,7 +23656,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_thump_b1|3,-1|back|-||",
@@ -23703,7 +23703,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_thump_b1|3,-1|back|-||",
@@ -24012,7 +24012,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_flourish_cut_b1|-6,-3|front|-||",
@@ -24050,7 +24050,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_flourish_cut_b1|-6,-3|front|-||",
@@ -24237,7 +24237,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_flourish_cut_b1|-6,-3|front|-||",
@@ -24275,7 +24275,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_flourish_cut_b1|-6,-3|front|-||",
@@ -24539,7 +24539,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_flourish_cut_b1|-6,-3|front|-||",
@@ -24577,7 +24577,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_flourish_cut_b1|-6,-3|front|-||",
@@ -24764,7 +24764,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_flourish_cut_b1|-6,-3|front|-||",
@@ -24802,7 +24802,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_flourish_cut_b1|-6,-3|front|-||",
@@ -25084,7 +25084,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_rune_cut_b1|3,-1|back|-||",
@@ -25131,7 +25131,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_rune_cut_b1|3,-1|back|-||",
@@ -25363,7 +25363,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_rune_cut_b1|3,-1|back|-||",
@@ -25410,7 +25410,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_rune_cut_b1|3,-1|back|-||",
@@ -25737,7 +25737,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_salute_sweep_b1|3,-1|back|-||",
@@ -25784,7 +25784,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_salute_sweep_b1|3,-1|back|-||",
@@ -26016,7 +26016,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_salute_sweep_b1|3,-1|back|-||",
@@ -26063,7 +26063,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_salute_sweep_b1|3,-1|back|-||",
@@ -26390,7 +26390,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_dagger_stab_b1|3,-1|back|-||",
@@ -26437,7 +26437,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_dagger_stab_b1|3,-1|back|-||",
@@ -26669,7 +26669,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_dagger_stab_b1|3,-1|back|-||",
@@ -26716,7 +26716,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_dagger_stab_b1|3,-1|back|-||",
@@ -27043,7 +27043,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_dagger_stab_b1|3,-1|back|-||",
@@ -27090,7 +27090,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_dagger_stab_b1|3,-1|back|-||",
@@ -27322,7 +27322,7 @@
    "1x step_back|ready|-3,-2|back|-||Miss",
    "1x round_end|ready|0,0|back|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_dagger_stab_b1|3,-1|back|-||",
@@ -27369,7 +27369,7 @@
    "1x step_back|ready|-3,-2|back|-||5",
    "1x round_end|ready|0,0|back|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|back|-||",
    "1x step_forward|ready|0,0|back|-||",
    "1x step_forward|mv_dagger_stab_b1|3,-1|back|-||",
@@ -27696,7 +27696,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_prod_b1|3,-1|front|-||",
@@ -27743,7 +27743,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_prod_b1|3,-1|front|-||",
@@ -27975,7 +27975,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_prod_b1|3,-1|front|-||",
@@ -28022,7 +28022,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_prod_b1|3,-1|front|-||",
@@ -28349,7 +28349,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_prod_b1|3,-1|front|-||",
@@ -28396,7 +28396,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_prod_b1|3,-1|front|-||",
@@ -28628,7 +28628,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_prod_b1|3,-1|front|-||",
@@ -28675,7 +28675,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_prod_b1|3,-1|front|-||",
@@ -29002,7 +29002,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_piston_b1|3,-1|front|-||",
@@ -29049,7 +29049,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_piston_b1|3,-1|front|-||",
@@ -29281,7 +29281,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_piston_b1|3,-1|front|-||",
@@ -29328,7 +29328,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_piston_b1|3,-1|front|-||",
@@ -29637,7 +29637,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_spear/hit": [
+  "javelin/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_unfold_cut_b1|-6,-3|front|-||",
@@ -29675,7 +29675,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_spear/miss": [
+  "javelin/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_unfold_cut_b1|-6,-3|front|-||",
@@ -29862,7 +29862,7 @@
    "1x step_back|ready|-3,-2|front|-||Miss",
    "1x round_end|ready|0,0|front|-||Miss"
   ],
-  "preview_bow/hit": [
+  "short_bow/hit": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_unfold_cut_b1|-6,-3|front|-||",
@@ -29900,7 +29900,7 @@
    "1x step_back|ready|-3,-2|front|-||5",
    "1x round_end|ready|0,0|front|-||5"
   ],
-  "preview_bow/miss": [
+  "short_bow/miss": [
    "44x announce|ready|0,0|front|-||",
    "1x step_forward|ready|0,0|front|-||",
    "1x step_forward|mv_unfold_cut_b1|-6,-3|front|-||",

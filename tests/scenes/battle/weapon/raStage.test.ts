@@ -6,13 +6,10 @@
  * A class without moves is untouched: raIsolation.test.ts pins it, and the last block here its one slash.
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { parse } from 'yaml';
 import { Container, Sprite, Texture } from 'pixi.js';
 import { hitStep, isRanged, resolvesOnArrival } from '../../../../src/data/attackMoves.js';
 import { HIT_EFFECTS, type WeaponMotionData } from '../../../../src/types/weapons.js';
 import { setClassCopies } from '../../../../src/data/classRows.js';
-import { validatePreviewWeapons } from '../../../../src/core/schemaValidationPreviewWeapons.js';
 import { validateWeaponMotion } from '../../../../src/core/schemaValidationWeaponMotion.js';
 import { PartySpriteView } from '../../../../src/scenes/battle/partySpriteView.js';
 import { advanceFrames } from '../../../../src/scenes/battle/attackChoreography.js';
@@ -33,8 +30,8 @@ import { CLASSES, ITEMS, MOTION, RAW_MOTION } from '../../../helpers/raIsolation
 import { FIXTURE_MOVES, motionWithMoves, rawWithMoves } from '../../../helpers/raFixtures.js';
 
 const item = (id: string): ItemData => ITEMS.find((i) => i.id === id)!;
-const PREVIEW = validatePreviewWeapons(parse(readFileSync('assets/data/preview-weapons.yaml', 'utf-8')));
-const BOW = PREVIEW.find((w) => w.id === 'preview_bow')!;
+import { PREVIEW } from '../../../helpers/raPreview.js';
+const BOW = PREVIEW.find((w) => w.id === 'short_bow')!;
 const k = (key: 1 | 2 | 3, frames: number, overlay?: 'shown' | 'hidden' | 'drawn') => ({ key, frames, ...(overlay ? { overlay } : {}) });
 
 /** The hunter with, beside its fixture bow move: a knife thrown from its place (`returns` / `tether` as asked), and
@@ -309,7 +306,7 @@ describe('pass RA E5: each effect of a move on its own step', () => {
 describe('pass RA E6: the overlay states', () => {
   const hero = hwSheet();
   const drawnSet = WEAPON_META.weapons.staff.frames;
-  const meta: WeaponAtlasMeta = { ...WEAPON_META, weapons: { ...WEAPON_META.weapons, preview_bow: { ...WEAPON_META.weapons.long_sword, drawn: drawnSet } } };
+  const meta: WeaponAtlasMeta = { ...WEAPON_META, weapons: { ...WEAPON_META.weapons, short_bow: { ...WEAPON_META.weapons.long_sword, drawn: drawnSet } } };
   const art = new WeaponArt();
   art.setData(meta, blankPage(1280, 64), MOTION);
   const shown = (w: ItemData, overlay?: 'shown' | 'hidden' | 'drawn') => {
@@ -348,7 +345,7 @@ describe('pass RA E6: the overlay states', () => {
   it('the preview loop carries each step\'s state: the bow drawn on its second key, the rest state on READY and the bridges', () => {
     const cls = CLASSES.find((c) => c.id === 'hunter')!;
     const list = playlist('moves', cls, ItemRegistry.getAllByType('weapon'), motionWithMoves(), [], PREVIEW);
-    expect(list[0].weapon?.id).toBe('preview_bow');
+    expect(list[0].weapon?.id).toBe('short_bow');
     expect(list[0].seq.map((s) => [s.frame, s.overlay])).toEqual([['ready', undefined], ['atk_wind1', undefined], ['atk_wind2', 'shown'],
       ['attack', 'drawn'], ['atk_follow', 'shown']]);
     // a class without a row names no state on any frame

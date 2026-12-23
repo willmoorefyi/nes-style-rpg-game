@@ -6,7 +6,6 @@
  * One row a frame, run-length joined: `phase|frame|dx,dy|main weapon layer|off weapon layer|hit effects|numbers`.
  */
 import { readFileSync } from 'node:fs';
-import { parse } from 'yaml';
 import { vi } from 'vitest';
 import { Container, Sprite } from 'pixi.js';
 import { BATTLE_POSES, characterAtlas, type BattleFrames, type BattlePose } from '../../src/rendering/CharacterAtlas.js';
@@ -14,7 +13,6 @@ import type { PagedBattleMeta } from '../../src/rendering/battleAtlasPages.js';
 import { sliceHeroSheet, type HeroSheetFrames, type HwSheetEntry } from '../../src/rendering/heroSheet.js';
 import { WeaponArt, type WeaponAtlasMeta } from '../../src/rendering/WeaponArt.js';
 import { setWeaponOverlay } from '../../src/core/weaponOverlay.js';
-import { validatePreviewWeapons } from '../../src/core/schemaValidationPreviewWeapons.js';
 import { PartySpriteView } from '../../src/scenes/battle/partySpriteView.js';
 import { ClassRegistry } from '../../src/data/ClassRegistry.js';
 import { Character } from '../../src/entities/Character.js';
@@ -26,7 +24,7 @@ import { ITEMS, MOTION } from './raIsolation.js';
 
 const ATLAS = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf-8')) as PagedBattleMeta;
 const WEAPONS = JSON.parse(readFileSync('assets/sprites/weapons-ai.json', 'utf8')) as WeaponAtlasMeta;
-const PREVIEW = validatePreviewWeapons(parse(readFileSync('assets/data/preview-weapons.yaml', 'utf-8')));
+import { PREVIEW } from './raPreview.js';
 
 /** The classes that were live when the table was pinned, then each class as it went live (the berserker and the beastmaster: their rows
  *  were added with their sheets; the earlier classes' rows did not change). */
