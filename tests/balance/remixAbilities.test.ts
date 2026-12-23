@@ -48,7 +48,7 @@ function wins(boss: string, policy: AtbPolicy, potions: number, heals = true): n
 const DEFEND: Array<[string, number, number, number]> = [
   ['lich', 2, 76, 72.5],
   ['astos', 2, 81, 81],
-  ['ashen_queen', 2, 88.5, 77.5],
+  ['ashen_queen', 2, 83.5, 71],
 ];
 
 describe('Defend is neither a trap nor the best plan (abilities step A1)', () => {
@@ -71,9 +71,9 @@ describe('Defend is neither a trap nor the best plan (abilities step A1)', () =>
 const SUSTAIN: Array<[string, number, number]> = [
   ['astos', 81.5, 70.5],
   ['lich', 76.5, 52.5],
-  ['ashen_queen', 88.5, 40],
-  ['tusk_king', 93.5, 62],
-  ['lord_nocturne', 92, 48.5],
+  ['ashen_queen', 83.5, 34.5],
+  ['tusk_king', 87, 41],
+  ['lord_nocturne', 86.5, 27],
 ];
 
 describe('items alone do not replace a healer (abilities step A3, the mode plan RX2)', () => {
@@ -92,9 +92,9 @@ describe('items alone do not replace a healer (abilities step A3, the mode plan 
 /** [boss, the abilities the policy uses there (promoted from G5: Sentinel, Cover, Rage, Focus to three, Burst), win % off, win % on, seconds off, seconds on]. */
 const ABILITIES: Array<[string, string, number, number, number, number]> = [
   ['lich', 'Break, Shout, Focus', 79.5, 75, 40.2, 38.5],
-  ['ashen_queen', 'its promoted lines', 85.5, 89.5, 36.4, 32.1],
-  ['tusk_king', 'its promoted lines', 91, 94, 48, 40.5],
-  ['lord_nocturne', 'its promoted lines', 83, 91, 52.7, 43],
+  ['ashen_queen', 'its promoted lines', 78.5, 84, 40.8, 35.4],
+  ['tusk_king', 'its promoted lines', 84, 90, 56.1, 47.3],
+  ['lord_nocturne', 'its promoted lines', 78, 81, 61.7, 50.1],
 ];
 
 describe('party S\'s abilities pay for their turn (abilities steps A4a, A4b; bands AB1 to AB3 as the result sections restate them)', () => {
@@ -116,11 +116,11 @@ describe('party S\'s abilities pay for their turn (abilities steps A4a, A4b; ban
 
 /** [the effects added to Break and Shout, win % at the Tusk King, at Lord Nocturne]; the first row is Break and Shout alone. */
 const ALONE: Array<[AbilityEffect[], number, number]> = [
-  [[], 89, 86],
-  [['sentinel'], 89.5, 87],
-  [['rage'], 91.5, 88],
-  [['focus'], 93, 89],
-  [['focus', 'burst'], 93.5, 89],
+  [[], 79, 77],
+  [['sentinel'], 80.5, 77.5],
+  [['rage'], 84, 75],
+  [['focus'], 83.5, 78.5],
+  [['focus', 'burst'], 85, 80.5],
 ];
 
 describe('no line of party S is a trap or the whole plan (abilities step A4b; band AB3 a line at a time)', () => {

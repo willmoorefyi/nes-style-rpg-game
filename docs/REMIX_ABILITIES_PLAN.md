@@ -432,3 +432,15 @@ A line at a time, on top of Break and Shout (Tusk King / Lord Nocturne, win %): 
 7. **AB6 and the boss refit**: with every line in use party S wins the late bosses 89.5 to 94 % and party R 74 to 86.5 %. The lower half of the win band was the aim at A3; `bossHp` is not refitted in this step, so that the user can see the abilities' effect first. A refit of stages 5 to 8 by about +10 % HP would bring party S back to the mid-80s. AB6 (the monk swapped for a second warrior) is not measured.
 8. **The policy** adds: Assassinate the largest non-boss of its level or under that has more than two swings of life, else the boss; Aim at an enemy with evade 40 or more or in the rear row; Barrage at three or more enemies; Steady when the weakest enemy has armour 30 or more and would outlive a plain shot.
 9. Browser (headless, `?mute=1`; shots `a5_*.png` under `$TF_WIP_DIR/review/remix-atb/a5/`): `remix_abilities_r`: the ranger's Hunt list (Aim, Barrage) and the ninja's Shadow list (Steal, Assassin), the rifleman's Steady row; `RNG Aim>Barrow King x2 119`, `RFL Steady` with `STDY` on the panel, the steadied shot for 702 and a stagger, `NIN Assassin>Barrow King x2 273!`, `RNG Barrage x2 87`; rows grey with `3T`, `2T`, `4T`; no console warning.
+
+## 19. The boss refit after the abilities (2026-12-23)
+
+The user's ruling: harder bosses. `bossHp` of stage 5 is 4.8 (was 4.2) and of stages 6 to 8 3.1 (was 2.6); stages 1 to 4 are as they were (Astos 84.5 %, Lich 75 %). The Chaos forms' own HP factor is 0.75 (was 0.894), so their HP is unchanged and so is the Chaos fight (typical 86.75 %, aggressive 71 %).
+
+| Boss | Party S win %, seconds | Party R win %, seconds |
+|---|---|---|
+| the Ashen Queen and a fire lizard | 84 (was 89.5), 35 s | 65 (was 78.5), 27 s |
+| the Tusk King and two sabertooths | 90 (was 94), 47 s | 67.5 (was 86.5), 48 s |
+| Lord Nocturne and two bloodbones | 81 (was 91), 50 s | 49.5 (was 74), 55 s |
+
+The sweep also tried 5.4 and 3.6: party S 80.5 / 84 / 72 %, party R 54.5 / 48.5 / 24.5 %. Party R has no healer and falls off steeply with fight length, so the smaller step was taken. The pins of `remixAtb.test.ts` and `remixAbilities.test.ts` and the turn-based reference of the Ashen Queen (36.3 / 77.3 %) are re-baselined.

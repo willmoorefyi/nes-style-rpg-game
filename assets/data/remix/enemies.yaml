@@ -170,10 +170,10 @@ enemies:
   ashen_queen_2: {stage: 8, boss: true, type: armoured}
   drowned_sovereign_2: {stage: 8, boss: true, type: armoured}
   hollow_seraph_2: {stage: 8, boss: true, type: armoured}
-  chaos: {stage: 8, boss: true, hp: 0.894, attack: 0.75, spell: 0.6}
-  chaos_orrery: {stage: 8, boss: true, hp: 0.894, attack: 0.75, spell: 0.6}
-  chaos_horizon: {stage: 8, boss: true, hp: 0.894, attack: 0.75, spell: 0.6}
-  chaos_horizon_core: {stage: 8, boss: true, hp: 0.894, attack: 0.75, spell: 0.6}
+  chaos: {stage: 8, boss: true, hp: 0.75, attack: 0.75, spell: 0.6}
+  chaos_orrery: {stage: 8, boss: true, hp: 0.75, attack: 0.75, spell: 0.6}
+  chaos_horizon: {stage: 8, boss: true, hp: 0.75, attack: 0.75, spell: 0.6}
+  chaos_horizon_core: {stage: 8, boss: true, hp: 0.75, attack: 0.75, spell: 0.6}
   barrow_thane: {stage: 8, boss: true, type: armoured}
   gear_colossus: {stage: 8, boss: true, type: bulwark}
   starseer: {stage: 8, boss: true, type: warded}

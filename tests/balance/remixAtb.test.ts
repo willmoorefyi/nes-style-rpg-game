@@ -105,8 +105,8 @@ const ATB_FIGHTS: Array<{ win: [number, number]; seconds: [number, number] }> = 
   // re-baselined at abilities step A3 (the `skilled` policy; boss HP refitted to it), A4a (Break and Shout in the policy)
   // A4b (Rage, Focus, Burst, Sentinel, Cover) and A5 (party R: Steal, Assassinate, Aim, Barrage, Steady)
   { win: [99.5, 100], seconds: [29, 26] }, { win: [100, 100], seconds: [23, 17] }, { win: [84.5, 84.5], seconds: [33, 26] },
-  { win: [100, 98.5], seconds: [15, 16] }, { win: [75, 65.5], seconds: [38, 38] }, { win: [89.5, 78.5], seconds: [32, 24] },
-  { win: [94, 86.5], seconds: [41, 41] }, { win: [91, 74], seconds: [43, 46] },
+  { win: [100, 98.5], seconds: [15, 16] }, { win: [75, 65.5], seconds: [38, 38] }, { win: [84, 65], seconds: [35, 27] },
+  { win: [90, 67.5], seconds: [47, 48] }, { win: [81, 49.5], seconds: [50, 55] },   // boss HP of stages 5 to 8 raised 2026-12-23
 ];
 
 describe('the reference fights on ATB, beside the turn-based reference (guardrails)', () => {
