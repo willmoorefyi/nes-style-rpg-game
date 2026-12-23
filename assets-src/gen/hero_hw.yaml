@@ -3371,7 +3371,7 @@ chronomancer:
   - bare:
       file: user_art/chronomancer/hw/hw-chronomancer-w-bare.png
       keys: [WALK_A, WALK_B, WALK_C, WALK_D]
-      sha256: 63b86df05c14026cffddcc16363cfe646e82dc84ca737d07ffbe052467f9a5ba
+      sha256: 9f463c66801266273019c4807f7ad6c096955c32fb2eb8db9c49b3f9124cd042
     copies: [pole]
     file: user_art/chronomancer/hw/hw-chronomancer-w.png
     job: w
@@ -3395,8 +3395,8 @@ chronomancer:
     marker: rod
     rod_angles: {WALK_A: 90.0, WALK_B: 90.0, WALK_C: 90.0, WALK_D: 90.0}
     rods:
-      pole: {file: user_art/chronomancer/hw/hw-chronomancer-w-rod_pole.png, sha256: 9e711114a325ad496a41fbdaf08b1d3135d946c81902d099669ebc356e69f71a}
-    sha256: 48ef59723839b11250992e9260e4b92ad418f9f00eabfa82993ad22c1b6b2629
+      pole: {file: user_art/chronomancer/hw/hw-chronomancer-w-rod_pole.png, sha256: 033e673213b1d564c6fd3d30ead363ecce143e63c7fd085dcf5ad7497e000610}
+    sha256: ffdc6a1af0a07708b6b538b2c082e144d90c5073d0668206a9bbc0178397a09f
     sheet: W
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
@@ -7468,6 +7468,9 @@ necromancer:
   form: newclass
   grips:   # hand-set: CHANT_B's fist is before the chest and its rod was read behind the figure, where a knife disappears (lint H9): in front
     chant_b: {z: front}
+    # hand-set (sheet C2): the dagger stab's keys 2 and 3 hold the fist before the coat and the rod was read behind the figure, where a knife disappears (lint H9): in front
+    mv_dagger_stab_k2: {z: front}
+    mv_dagger_stab_k3: {z: front}
   groups: [knife, heavy, object, pole]
   hand_colours:
   - [165, 156, 132]
@@ -7539,7 +7542,7 @@ necromancer:
       file: user_art/necromancer/hw/hw-necromancer-c-bare.png
       keys: [MV_DAGGER_STAB_K1, MV_DAGGER_STAB_K2, MV_DAGGER_STAB_K3, MV_STAFF_STRIKE_K1, MV_STAFF_STRIKE_K2, MV_STAFF_STRIKE_K3,
         MV_INVOKE_K1, MV_INVOKE_K2, MV_INVOKE_K3]
-      sha256: e0d00844d044cd8f82b681e37bebd431fb6f1fa3824f6534326e567bd5e74b79
+      sha256: 1a3ab07480878a6631b37e0be4702182a4a48dcea5c14063f4db913ff22b7502
     copies: []
     file: user_art/necromancer/hw/hw-necromancer-c.png
     job: c
@@ -7566,6 +7569,7 @@ necromancer:
         MV_STAFF_STRIKE_K1: [6, 518, 506, 1018]
         MV_STAFF_STRIKE_K2: [518, 518, 1018, 1018]
         MV_STAFF_STRIKE_K3: [1030, 518, 1530, 1018]
+      key_scale: {MV_DAGGER_STAB_K1: 1.04, MV_DAGGER_STAB_K2: 1.04, MV_DAGGER_STAB_K3: 1.04}   # hand-set (sheet C2): key 1's raised arm left the cell's top (the three keys, so the stab does not pop)
       canvas: [1536, 1536]
       grips: {MV_DAGGER_STAB_K1: front, MV_DAGGER_STAB_K2: front, MV_DAGGER_STAB_K3: front, MV_INVOKE_K1: front, MV_INVOKE_K2: front,
         MV_INVOKE_K3: front, MV_STAFF_STRIKE_K1: front, MV_STAFF_STRIKE_K2: front, MV_STAFF_STRIKE_K3: front}
@@ -7576,7 +7580,7 @@ necromancer:
       scale: 4.0
     marker: rod
     rod_angles: {MV_DAGGER_STAB_K1: 121.0, MV_DAGGER_STAB_K2: 334.7, MV_DAGGER_STAB_K3: 193.8}
-    sha256: cde9a2c75a0c2ef46a85a9e7aaae49f5d43734af89b03418875852560f1319e2
+    sha256: ae7b150a9b7c5d447e93e0a3e162dafde3c21ca28d508c4cfd2eea54bf9d2d08
     sheet: C
     tool: ChatGPT (user Drive pipeline)
   - bare:
@@ -12948,14 +12952,14 @@ warlock:
       file: user_art/warlock/hw/hw-warlock-d-bare.png
       keys: [OFFHAND, CHANT_B, ITEM, EVADE]
       sha256: 197e6d4d6a1a38e15f38b2f1773ac03097a4c7fdcc70748060db3cfe4f0efdd6
-    copies: []
+    copies: [pole]
     file: user_art/warlock/hw/hw-warlock-d.png
     job: d
     key_copies:
-      CHANT_B: []
-      EVADE: []
-      ITEM: []
-      OFFHAND: []
+      CHANT_B: [pole]
+      EVADE: [pole]
+      ITEM: [pole]
+      OFFHAND: [pole]
     layout:
       boxes:
         CHANT_B: [518, 6, 1018, 506]
@@ -12969,6 +12973,8 @@ warlock:
       scale: 4.0
     marker: rod
     rod_angles: {CHANT_B: 90.0, EVADE: 67.8, ITEM: 90.0, OFFHAND: 104.4}
+    rods:
+      pole: {file: user_art/warlock/hw/hw-warlock-d-rod_pole.png, sha256: c7d1610ddcc055557b00ca65a535bb62766396a00c21866a5e57ab1b7cd0af2f}
     sha256: 92c109e05c285d3db959a1bba40b8430cccf92da761f6d457f9d577c39e85277
     sheet: D
     tool: ChatGPT (user Drive pipeline)

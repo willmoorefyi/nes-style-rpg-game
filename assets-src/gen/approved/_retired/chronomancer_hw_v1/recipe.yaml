@@ -1,0 +1,178 @@
+chronomancer:
+  base: fencing
+  fallback_group: fencing
+  form: newclass
+  groups: [fencing, knife, nunchaku, pole]
+  hand_colours:
+  - [231, 189, 156]
+  - [189, 140, 107]
+  - [156, 115, 82]
+  - [107, 74, 57]
+  moves: [tick_thrust, pendulum, gear_throw]
+  palette:
+  - [189, 140, 107]
+  - [66, 49, 66]
+  - [156, 49, 99]
+  - [49, 33, 41]
+  - [107, 74, 57]
+  - [6, 4, 10]
+  - [132, 90, 66]
+  - [74, 66, 90]
+  - [231, 189, 156]
+  - [198, 132, 148]
+  - [156, 115, 82]
+  - [90, 57, 49]
+  - [41, 8, 49]
+  - [66, 49, 41]
+  - [173, 156, 156]
+  - [132, 115, 132]
+  renders:
+  - bare:
+      file: user_art/chronomancer/hw/hw-chronomancer-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 387f0f1ad4fe8c0be8b2cb962f33b9b0cd33a165abb733d667f79400dfc96a15
+    copies: [pole]
+    file: user_art/chronomancer/hw/hw-chronomancer-a1.png
+    oversize: [DOWN]   # hand-set: DOWN lies 1.14x longer than the cell holds: sized to fit
+    job: a1
+    key_copies:
+      CAST: [pole]
+      DEFEND: [pole]
+      DOWN: [pole]
+      HURT: []
+      KNEEL: [pole]
+      READY: [pole]
+      READY_GAUGE: [pole]
+      VICTORY: [pole]
+      VICTORY_B: [pole]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      key_scale: {CAST: 1.03, READY_GAUGE: 1.03, VICTORY_B: 1.03}   # hand-set: the sheet is drawn tall (the clockmaker's heights fill the cell): the raised arms leave the cell's top
+      model_heights: {DEFEND: 63, DOWN: 28, HURT: 72, KNEEL: 54, READY: 71, READY_GAUGE: 75, VICTORY: 75, VICTORY_B: 75}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 90.1, DEFEND: 0.0, DOWN: 357.0, KNEEL: 190.0, READY: 90.1, READY_GAUGE: 32.1, VICTORY: 129.2, VICTORY_B: 156.7}
+    rods:
+      pole: {file: user_art/chronomancer/hw/hw-chronomancer-a1-rod_pole.png, sha256: 63559e9cf462f255800344025e7d72408e59eda3f5f3e7a5422885eb8a9481c8}
+    sha256: 18add905eceda3b879591ddacccd54533ff6c0ad9cd3934fb4790da2d1c5fdbc
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/chronomancer/hw/hw-chronomancer-c-bare.png
+      keys: [MV_TICK_THRUST_K1, MV_TICK_THRUST_K2, MV_TICK_THRUST_K3, MV_PENDULUM_K1, MV_PENDULUM_K2, MV_PENDULUM_K3, MV_GEAR_THROW_K1,
+        MV_GEAR_THROW_K2, MV_GEAR_THROW_K3]
+      sha256: 35352b6c48fa504643f69c884aa4dde8662e1d786ec893f94bfaa7cdb38b6cf9
+    copies: []
+    file: user_art/chronomancer/hw/hw-chronomancer-c.png
+    job: c
+    key_copies:
+      MV_GEAR_THROW_K1: []
+      MV_GEAR_THROW_K2: []
+      MV_GEAR_THROW_K3: []
+      MV_PENDULUM_K1: []
+      MV_PENDULUM_K2: []
+      MV_PENDULUM_K3: []
+      MV_TICK_THRUST_K1: []
+      MV_TICK_THRUST_K2: []
+      MV_TICK_THRUST_K3: []
+    key_groups: {MV_GEAR_THROW_K1: knife, MV_GEAR_THROW_K2: knife, MV_PENDULUM_K1: nunchaku, MV_PENDULUM_K2: nunchaku, MV_PENDULUM_K3: nunchaku}
+    layout:
+      boxes:
+        MV_GEAR_THROW_K1: [6, 1030, 506, 1530]
+        MV_GEAR_THROW_K2: [518, 1030, 1018, 1530]
+        MV_GEAR_THROW_K3: [1030, 1030, 1530, 1530]
+        MV_PENDULUM_K1: [6, 518, 506, 1018]
+        MV_PENDULUM_K2: [518, 518, 1018, 1018]
+        MV_PENDULUM_K3: [1030, 518, 1530, 1018]
+        MV_TICK_THRUST_K1: [6, 6, 506, 506]
+        MV_TICK_THRUST_K2: [518, 6, 1018, 506]
+        MV_TICK_THRUST_K3: [1030, 6, 1530, 506]
+      canvas: [1536, 1536]
+      grips: {MV_GEAR_THROW_K1: front, MV_GEAR_THROW_K2: front, MV_GEAR_THROW_K3: none, MV_PENDULUM_K1: front, MV_PENDULUM_K2: front,
+        MV_PENDULUM_K3: front, MV_TICK_THRUST_K1: front, MV_TICK_THRUST_K2: front, MV_TICK_THRUST_K3: front}
+      keys: [MV_TICK_THRUST_K1, MV_TICK_THRUST_K2, MV_TICK_THRUST_K3, MV_PENDULUM_K1, MV_PENDULUM_K2, MV_PENDULUM_K3, MV_GEAR_THROW_K1,
+        MV_GEAR_THROW_K2, MV_GEAR_THROW_K3]
+      key_scale: {MV_TICK_THRUST_K1: 1.04, MV_TICK_THRUST_K2: 1.04, MV_TICK_THRUST_K3: 1.04, MV_PENDULUM_K1: 1.04, MV_PENDULUM_K2: 1.04, MV_PENDULUM_K3: 1.04, MV_GEAR_THROW_K1: 1.03, MV_GEAR_THROW_K2: 1.03, MV_GEAR_THROW_K3: 1.03}   # hand-set: the rows reach the cell's top (each move whole, so no key pops)
+      model_heights: {MV_GEAR_THROW_K1: 76, MV_GEAR_THROW_K2: 74, MV_GEAR_THROW_K3: 71, MV_PENDULUM_K1: 75, MV_PENDULUM_K2: 73,
+        MV_PENDULUM_K3: 75, MV_TICK_THRUST_K1: 74, MV_TICK_THRUST_K2: 74, MV_TICK_THRUST_K3: 74}
+      scale: 4.0
+    marker: rod
+    sha256: 828bbef2901b9456f672d7e08b379c3397e900cf4628bc2d3415484c199d38b0
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/chronomancer/hw/hw-chronomancer-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 9ce9021776dbcf213eba79a70158616673c77b34aa0c9788d72d4b597735925a
+    copies: []
+    file: user_art/chronomancer/hw/hw-chronomancer-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      key_scale: {ITEM: 1.03}   # hand-set: the raised bottle leaves the cell's top
+      model_heights: {EVADE: 71, OFFHAND: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 90.1, EVADE: 68.0, ITEM: 90.1, OFFHAND: 102.3}
+    sha256: fbf3c38afaceceb8299d820ebbde880f2a86c1d4a281c2ee6ce567c96348792d
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/chronomancer/hw/hw-chronomancer-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 63b86df05c14026cffddcc16363cfe646e82dc84ca737d07ffbe052467f9a5ba
+    copies: [pole]
+    file: user_art/chronomancer/hw/hw-chronomancer-w.png
+    job: w
+    key_copies:
+      WALK_A: [pole]
+      WALK_B: [pole]
+      WALK_C: [pole]
+      WALK_D: [pole]
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      key_scale: {WALK_A: 1.03, WALK_B: 1.03, WALK_C: 1.03, WALK_D: 1.03}   # hand-set: the passing keys reach the cell's top (all four, so the walk does not pop)
+      model_heights: {WALK_A: 74, WALK_B: 76, WALK_C: 75, WALK_D: 76}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 90.0, WALK_B: 90.0, WALK_C: 90.0, WALK_D: 90.0}
+    rods:
+      pole: {file: user_art/chronomancer/hw/hw-chronomancer-w-rod_pole.png, sha256: 9e711114a325ad496a41fbdaf08b1d3135d946c81902d099669ebc356e69f71a}
+    sha256: 48ef59723839b11250992e9260e4b92ad418f9f00eabfa82993ad22c1b6b2629
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]

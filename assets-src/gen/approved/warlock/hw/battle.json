@@ -1961,6 +1961,15 @@
    "rod": true,
    "rod_length": 26.1,
    "frac": 0.289,
+   "types": {
+    "pole": {
+     "angle": 109.02,
+     "rod_length": 45.5,
+     "frac": 0.26,
+     "rel": 0.27,
+     "z": "back"
+    }
+   },
    "fit": {
     "ok": false,
     "why": "hand patch of 6 px"
@@ -1979,6 +1988,15 @@
    "rod": true,
    "rod_length": 26.7,
    "frac": 0.29,
+   "types": {
+    "pole": {
+     "angle": 90.01,
+     "rod_length": 52.6,
+     "frac": 0.287,
+     "rel": -0.02,
+     "z": "back"
+    }
+   },
    "fit": {
     "ok": true,
     "forearm": 69.68,
@@ -2005,6 +2023,15 @@
    "rod": true,
    "rod_length": 23.7,
    "frac": 0.325,
+   "types": {
+    "pole": {
+     "angle": 90.01,
+     "rod_length": 49.8,
+     "frac": 0.305,
+     "rel": -0.15,
+     "z": "back"
+    }
+   },
    "fit": {
     "ok": true,
     "forearm": 62.3,
@@ -2031,6 +2058,15 @@
    "rod": true,
    "rod_length": 22.7,
    "frac": 0.315,
+   "types": {
+    "pole": {
+     "angle": 68.61,
+     "rod_length": 46.7,
+     "frac": 0.253,
+     "rel": 0.14,
+     "z": "back"
+    }
+   },
    "fit": {
     "ok": true,
     "forearm": 125.72,
@@ -2761,7 +2797,9 @@
   ],
   "fallback_group": "knife",
   "shared": true,
-  "copied": []
+  "copied": [
+   "pole"
+  ]
  },
  "moves": [
   "dagger_stab",

@@ -1399,66 +1399,66 @@
   },
   "walk_a": {
    "at": [
-    16.81,
-    37.78
+    15.94,
+    35.56
    ],
-   "angle": 89.98,
+   "angle": 89.88,
    "hand": "n",
    "z": "back",
-   "residual": 0.708,
+   "residual": 0.538,
    "rod": true,
-   "rod_length": 34.4,
-   "frac": 0.217,
+   "rod_length": 35.0,
+   "frac": 0.221,
    "types": {
     "pole": {
-     "angle": 89.96,
-     "rod_length": 61.4,
-     "frac": 0.425,
-     "rel": -0.02,
+     "angle": 89.94,
+     "rod_length": 81.3,
+     "frac": 0.407,
+     "rel": 0.06,
      "z": "back"
     }
    },
    "fit": {
     "ok": true,
-    "forearm": 14.32,
+    "forearm": 14.72,
     "prox": [
-     22.2,
-     39.2
+     20.86,
+     37.5
     ],
     "offset": 0.0,
     "align": "rod",
-    "n": 48,
-    "slide": 0.5
+    "n": 53,
+    "slide": 0.0
    },
    "fist": []
   },
   "walk_b": {
    "at": [
-    16.8,
-    36.81
+    18.07,
+    34.6
    ],
-   "angle": 89.98,
+   "angle": 89.92,
    "hand": "n",
    "z": "back",
-   "residual": 0.691,
+   "residual": 0.491,
    "rod": true,
-   "rod_length": 33.6,
-   "frac": 0.217,
+   "rod_length": 34.8,
+   "frac": 0.219,
    "types": {
     "pole": {
-     "angle": 90.01,
-     "rod_length": 66.1,
-     "frac": 0.456,
-     "rel": 0.03,
+     "angle": 89.99,
+     "rod_length": 84.2,
+     "frac": 0.388,
+     "rel": 0.07,
      "z": "back"
     }
    },
    "fit": {
     "ok": true,
-    "forearm": 8.33,
+    "forearm": 20.33,
     "prox": [
-     22.4,
-     38.5
+     22.8,
+     37.4
     ],
     "offset": 0.0,
     "align": "rod",
@@ -1469,71 +1469,71 @@
   },
   "walk_c": {
    "at": [
-    15.83,
-    38.71
+    15.0,
+    35.52
    ],
-   "angle": 89.95,
+   "angle": 89.87,
    "hand": "n",
    "z": "back",
-   "residual": 0.709,
+   "residual": 0.564,
    "rod": true,
-   "rod_length": 37.2,
-   "frac": 0.2,
+   "rod_length": 35.0,
+   "frac": 0.221,
    "types": {
     "pole": {
      "angle": 90.0,
-     "rod_length": 64.0,
-     "frac": 0.421,
-     "rel": 0.05,
+     "rod_length": 81.1,
+     "frac": 0.407,
+     "rel": 0.13,
      "z": "back"
     }
    },
    "fit": {
     "ok": true,
-    "forearm": 7.01,
+    "forearm": 14.58,
     "prox": [
-     21.4,
-     39.9
+     19.86,
+     37.5
     ],
     "offset": 0.0,
     "align": "rod",
-    "n": 49,
+    "n": 44,
     "slide": 0.0
    },
    "fist": []
   },
   "walk_d": {
    "at": [
-    16.8,
-    37.93
+    18.05,
+    34.54
    ],
-   "angle": 89.97,
+   "angle": 89.95,
    "hand": "n",
    "z": "back",
-   "residual": 0.69,
+   "residual": 0.489,
    "rod": true,
-   "rod_length": 36.9,
-   "frac": 0.213,
+   "rod_length": 34.5,
+   "frac": 0.221,
    "types": {
     "pole": {
-     "angle": 90.02,
-     "rod_length": 68.1,
-     "frac": 0.458,
-     "rel": 0.05,
+     "angle": 90.01,
+     "rod_length": 80.1,
+     "frac": 0.406,
+     "rel": 0.06,
      "z": "back"
     }
    },
    "fit": {
     "ok": true,
-    "forearm": 1.63,
+    "forearm": 24.98,
     "prox": [
-     22.17,
-     38.83
+     23.2,
+     37.9
     ],
     "offset": 0.0,
     "align": "rod",
-    "n": 54,
-    "slide": -0.5
+    "n": 53,
+    "slide": 0.5
    },
    "fist": []
   }
@@ -1687,15 +1687,15 @@
    "specks": 1
   },
   "w": {
-   "k": 11.8652,
-   "why": "the sheet's own size: its keys are x1.409 sheet A's against the model",
+   "k": 7.3444,
+   "why": "the sheet's own size: its keys are x0.872 sheet A's against the model",
    "pieces": {
     "WALK_A": 1,
     "WALK_B": 1,
     "WALK_C": 1,
     "WALK_D": 1
    },
-   "specks": 0
+   "specks": 1
   }
  },
  "old_ready_height": 77,
@@ -1724,7 +1724,7 @@
   "evade": 72,
   "walk_a": 73,
   "walk_b": 75,
-  "walk_c": 72,
+  "walk_c": 74,
   "walk_d": 75
  },
  "bare": {
@@ -2074,14 +2074,14 @@
     0
    ],
    "height": [
-    71,
+    74,
     73
    ],
    "drift": 0.0,
-   "gap": 0.86,
+   "gap": 1.09,
    "at": [
-    4.81,
-    35.28
+    4.94,
+    32.56
    ]
   },
   "walk_b": {
@@ -2090,14 +2090,14 @@
     0
    ],
    "height": [
-    73,
+    75,
     75
    ],
    "drift": 0.0,
-   "gap": 0.37,
+   "gap": 0.94,
    "at": [
-    4.8,
-    35.31
+    5.07,
+    33.1
    ]
   },
   "walk_c": {
@@ -2106,14 +2106,14 @@
     0
    ],
    "height": [
-    71,
-    72
+    74,
+    74
    ],
    "drift": 0.0,
-   "gap": 0.34,
+   "gap": 0.48,
    "at": [
-    4.83,
-    34.71
+    5.0,
+    32.52
    ]
   },
   "walk_d": {
@@ -2122,14 +2122,14 @@
     0
    ],
    "height": [
-    74,
+    75,
     75
    ],
    "drift": 0.0,
-   "gap": 0.47,
+   "gap": 0.95,
    "at": [
-    4.8,
-    35.43
+    5.05,
+    33.04
    ]
   }
  },
