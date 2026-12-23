@@ -8190,3 +8190,25 @@
   items: { potion: 2 }
   gold: 500
   enemies: []
+# The dark fighter on the shared rod (one sword rod, no copies; the death knight waits for its sheet C): DARK loops
+# its one move (the drag cut: its Classic weapon, then the preview weapons, then bare hands).
+- id: ra_dark_fighter
+  name: "RA shared rod - dark fighter, its attack move looping (the drag cut)"
+  party:
+    - { class: dark_fighter_hero, name: DARK, level: 10, equipment: [rapier, leather_armor, wooden_shield], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: DARK cuts with a long sword, DRK2 a giant sword (the heavy group's place on the sword rod), DRK3 a
+# hand axe, DRK4 the harvest sickle (a scythe).
+- id: ra_dark_fighter_fight
+  name: "RA shared rod - four dark fighters (a long sword, a giant sword, a hand axe, the harvest sickle) against two goblins"
+  party:
+    - { class: dark_fighter_hero, name: DARK, level: 10, equipment: [rapier, leather_armor, wooden_shield], spells: [], showWeapon: long_sword }
+    - { class: dark_fighter_hero, name: DRK2, level: 10, equipment: [rapier, leather_armor, wooden_shield], spells: [], showWeapon: giant_sword }
+    - { class: dark_fighter_hero, name: DRK3, level: 10, equipment: [rapier, leather_armor, wooden_shield], spells: [], showWeapon: hand_axe }
+    - { class: dark_fighter_hero, name: DRK4, level: 10, equipment: [rapier, leather_armor, wooden_shield], spells: [], showWeapon: harvest_sickle }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]

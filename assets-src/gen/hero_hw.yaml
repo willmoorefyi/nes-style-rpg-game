@@ -3920,6 +3920,164 @@ dancer_hero:
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
   sheets: [A, C, D, W]
+dark_fighter_hero:
+  base: sword
+  form: newclass
+  grips:   # hand-set (weapon lint H9)
+    kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest; it keeps READY's angle
+    walk_b: {z: back}            # the walk read the rod behind on WALK_A and WALK_C and in front on WALK_B and WALK_D: one layer through the walk, READY's (weaponHandsWalk, ruling R24)
+    walk_d: {z: back}
+    mv_drag_cut_b1: {z: front}   # the bridge from READY (behind) to the drag cut's key 1 (in front) turned the blade up behind the body: it takes key 1's layer
+  groups: [sword, heavy]
+  hand_colours:
+  - [33, 33, 49]
+  - [57, 57, 82]
+  - [33, 41, 57]
+  - [41, 49, 66]
+  moves: [drag_cut]
+  palette:
+  - [33, 33, 49]
+  - [6, 4, 10]
+  - [16, 16, 24]
+  - [41, 49, 66]
+  - [66, 74, 99]
+  - [33, 0, 41]
+  - [16, 16, 33]
+  - [24, 24, 41]
+  - [49, 49, 74]
+  - [57, 57, 82]
+  - [24, 16, 33]
+  - [115, 115, 156]
+  - [33, 41, 57]
+  - [99, 99, 132]
+  - [74, 82, 115]
+  - [99, 74, 107]
+  renders:
+  - bare:
+      file: user_art/dark_fighter_hero/hw/hw-dark_fighter_hero-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: e5dd85d0de4bbf57e55752c88a58159eb61c164ff649bb5376638ac1ed383cbe
+    copies: []
+    file: user_art/dark_fighter_hero/hw/hw-dark_fighter_hero-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 75, DEFEND: 60, DOWN: 32, HURT: 63, KNEEL: 51, READY: 69, READY_GAUGE: 67, VICTORY: 72, VICTORY_B: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 315.0, DEFEND: 329.3, DOWN: 8.6, KNEEL: 190.0, READY: 44.9, READY_GAUGE: 134.5, VICTORY: 90.0, VICTORY_B: 161.1}
+    sha256: c3fd195c4a0b7bb2fb039e69befeaffe63a848319feede5b7b4cc3f7178312b7
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/dark_fighter_hero/hw/hw-dark_fighter_hero-c-bare.png
+      keys: [MV_DRAG_CUT_K1, MV_DRAG_CUT_K2, MV_DRAG_CUT_K3]
+      sha256: 44a16b2a60e1dffda6d0c6c5b775c826086df0009f63e3e6543ce1bb494fed05
+    copies: []
+    file: user_art/dark_fighter_hero/hw/hw-dark_fighter_hero-c.png
+    job: c
+    key_copies:
+      MV_DRAG_CUT_K1: []
+      MV_DRAG_CUT_K2: []
+      MV_DRAG_CUT_K3: []
+    layout:
+      boxes:
+        MV_DRAG_CUT_K1: [6, 134, 506, 634]
+        MV_DRAG_CUT_K2: [518, 134, 1018, 634]
+        MV_DRAG_CUT_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_DRAG_CUT_K1: front, MV_DRAG_CUT_K2: front, MV_DRAG_CUT_K3: front}
+      keys: [MV_DRAG_CUT_K1, MV_DRAG_CUT_K2, MV_DRAG_CUT_K3]
+      key_scale: {MV_DRAG_CUT_K1: 0.84, MV_DRAG_CUT_K2: 0.84, MV_DRAG_CUT_K3: 0.9}   # hand-set (a factor under 1 sizes up): sheet C drew the three figures a sixth smaller than sheet A's (the upright figure 60 px beside VICTORY's 72): sized to the class's size; key 3 a little less, its raised fist at the cell's top
+      model_heights: {MV_DRAG_CUT_K1: 68, MV_DRAG_CUT_K2: 61, MV_DRAG_CUT_K3: 59}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_DRAG_CUT_K1: 137.9, MV_DRAG_CUT_K2: 338.7, MV_DRAG_CUT_K3: 100.0}   # hand-set, key 3: the card's own angle (the rod up from the raised fist) in place of the guide's 195.7; the rod has no cyan tip there and the reader took the butt for the tip (281, the blade down through the head)
+    sha256: 1e0b379720c32cb1bd023d5979bd232738132164721ceae4ca79d2d318631fa3
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/dark_fighter_hero/hw/hw-dark_fighter_hero-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 89d821411bbce46629fdf71eef7a5f487a140e6deea711a2686b894b012a6012
+    copies: []
+    file: user_art/dark_fighter_hero/hw/hw-dark_fighter_hero-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 70, EVADE: 65, ITEM: 69, OFFHAND: 62}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 75.9, EVADE: 25.5, ITEM: 270.1, OFFHAND: 45.5}
+    sha256: 1bfbcf44ac352b1e3dc41ab4efc2316086441831651ddbbc9d6ea9b3bcd274b6
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/dark_fighter_hero/hw/hw-dark_fighter_hero-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 3dba0612a37674365c90e6d0204cf93d9732d6330a04d8dd30c86b3900418be8
+    copies: []
+    file: user_art/dark_fighter_hero/hw/hw-dark_fighter_hero-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 67, WALK_B: 67, WALK_C: 67, WALK_D: 68}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 332.2, WALK_B: 331.8, WALK_C: 332.1, WALK_D: 331.7}
+    sha256: 0f0f7e53733c18896e4dc718f1ce8ce193dcd876e73e62f6727f324fa8da4621
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]
 diver:
   base: pole
   fallback_group: knife

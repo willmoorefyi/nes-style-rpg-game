@@ -19,9 +19,11 @@ import { motion } from '../helpers/hwFixtures.js';
 
 const m = motion();
 const copyOf = (id: string): string | undefined => CLASS_DATA.find((c) => c.id === id)?.copyOf;
-/** A new class copying `of` (classes.yaml) that has no weapon hands row of its own (pass RA: a class with its own
- *  sheet, the barbarian, has one). */
-const aCopyOf = (of: string): string => CLASS_DATA.find((c) => c.copyOf === of && !m.weaponHands?.classes[c.id])!.id;
+/** A new class copying `of` (classes.yaml), one with no weapon hands row of its own when there is one (pass RA: a
+ *  class with its own sheet has a row; since the dark fighter's import every warrior copy has one, so the weapon
+ *  hands test below reads the table without the copy's row). */
+const aCopyOf = (of: string): string =>
+  (CLASS_DATA.find((c) => c.copyOf === of && !m.weaponHands?.classes[c.id]) ?? CLASS_DATA.find((c) => c.copyOf === of))!.id;
 const WARRIOR_COPY = aCopyOf('warrior');
 const MONK_COPY = aCopyOf('monk');
 const G: Grip = { x: 30, y: 40, angle: 0, a: 0, z: 'front' };
@@ -63,8 +65,9 @@ describe('D-HW48: the resolver', () => {
 
 describe('D-HW48: every reader of a per-class row', () => {
   it('weapon hands: a copy without a row takes its original\'s hand and layer; its own row wins', () => {
-    const hands = m.weaponHands!;
-    expect(hands.classes[WARRIOR_COPY]).toBeUndefined();            // no row invented for a new class
+    const { [WARRIOR_COPY]: _own, ...rest } = m.weaponHands!.classes;   // the copy's own row (its sheet's), set aside
+    const hands: WeaponHandsData = { ...m.weaponHands!, classes: rest };
+    expect(_own === undefined || Object.keys(_own).length > 0).toBe(true);
     const orig = handGrip(hands, 'warrior', 'ready', 'idle', G);
     expect(handGrip(hands, WARRIOR_COPY, 'ready', 'idle', G)).toEqual(orig);
     expect(orig.grip?.z).toBe('back');                              // the warrior's lead hand: behind the body
