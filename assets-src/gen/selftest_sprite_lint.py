@@ -1,11 +1,14 @@
 """sprite_lint self-tests on synthetic figures: a clean attack sequence stays silent; a snapped pose (motion), a prop
 that changes sides (side), extra limbs (limbs, info), a stray band (strip) and a speck each fire their check; the
-approved-sheet reader slices a grid; two runs give the same flags.
+approved-sheet reader slices a grid; two runs give the same flags; two HW sheet directories in one run keep distinct
+ids in the table, the JSON and the strip files.
 
     python3 -I assets-src/gen/selftest_sprite_lint.py
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import sys
 import tempfile
@@ -18,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE.parent) not in sys.path:
     sys.path.insert(0, str(HERE.parent))
 from gen.sprite_lint_atlas import sequences_of  # noqa: E402
+from gen.sprite_lint import main as lint_main  # noqa: E402
 from gen.sprite_lint_checks import Sheet, lint  # noqa: E402
 from gen.sprite_lint_strips import read_sheet_dir, write_strip  # noqa: E402
 
@@ -102,6 +106,24 @@ def main() -> int:
         expect("sheet dir: side on attack", ("attack", "side") in checks(res), res)
         p = write_strip(Path(t) / "strip.png", sid, frames, s.sequences, res)
         expect("strip written", p is not None and Image.open(p).size[0] >= 3 * W, p)
+        dirs = []
+        for cls in ("alpha", "beta"):          # two HW directories with no `character`: one id each, not `hw` twice
+            hw = Path(t) / "approved" / cls / "hw"
+            hw.mkdir(parents=True)
+            Image.fromarray(row).save(hw / "battle.png")
+            (hw / "battle.json").write_text(json.dumps({"pass": "HW", "grid": [W, H], "layout": [3, 1],
+                                                        "poses": ["ready", "slash_strike", "hurt"]}))
+            dirs += ["--sheet", str(hw)]
+        dirs += ["--sheet", str(Path(t) / "approved" / "beta" / "hw")]      # the same directory again: `@2`
+        out, js, strips = io.StringIO(), Path(t) / "lint.json", Path(t) / "strips"
+        with contextlib.redirect_stdout(out):
+            lint_main(dirs + ["--json", str(js), "--strips", str(strips)])
+        want = ["alpha/hw", "beta/hw", "beta/hw@2"]
+        expect("two HW dirs: distinct JSON keys", sorted(json.loads(js.read_text())) == want, js.read_text()[:200])
+        rows = {ln.split()[1] for ln in out.getvalue().splitlines() if ln.startswith(("ERROR", "warn", "info"))}
+        expect("two HW dirs: both in the table", rows == set(want) and "3 sheets, 3 flagged" in out.getvalue(), rows)
+        got = sorted(p.name for p in strips.glob("*.png"))
+        expect("two HW dirs: a strip each", got == ["alpha_hw.png", "beta_hw.png", "beta_hw@2.png"], got)
     print(f"selftest_sprite_lint: {'FAIL ' + ', '.join(fails) if fails else 'all ok'}")
     return 1 if fails else 0
 

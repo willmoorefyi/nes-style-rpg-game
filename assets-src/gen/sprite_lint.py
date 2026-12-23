@@ -10,7 +10,8 @@ more than the same pair does on other sheets), `side` (a colour, i.e. a prop or 
 idle and an attack frame: a weapon or shield changing hands), `limbs` (extremities / pieces off from the idle and every
 other key) and `strip` (a thin band or specks the idle lacks). Severity `error`, `warn` or `info` (a weak signal, not
 counted); a sorted table on stdout, `--json` writes {sheet: {frame: [{check, severity, reason, value}]}}, `--strips`
-a review PNG per flagged sheet.
+a review PNG per flagged sheet. A sheet directory's id is its `character`, else its path under `approved/`
+(`warrior/hw`; strip file `warrior_hw.png`), so several HW directories in one run keep their own results.
 Exit 0 always (a lint, not a gate): wire it into an import as a gate by reading the JSON.
 """
 from __future__ import annotations
@@ -26,7 +27,7 @@ if str(HERE.parent) not in sys.path:                      # run as a script: mak
     sys.path.insert(0, str(HERE.parent))
 from gen.sprite_lint_atlas import ATLAS, Atlas, sequences_of  # noqa: E402
 from gen.sprite_lint_checks import Sheet, lint  # noqa: E402
-from gen.sprite_lint_strips import read_sheet_dir, write_strip  # noqa: E402
+from gen.sprite_lint_strips import read_sheet_dir, strip_path, unique_id, write_strip  # noqa: E402
 
 SKIP = ("idle_", "daze")            # breathing / orbit / daze frames: not part of a checked sequence
 
@@ -87,6 +88,7 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("name sheet ids, --all or --sheet DIR")
     results: dict[str, dict[str, list[dict]]] = {}
     for s in sheets:
+        s.sid = unique_id(s.sid, results)   # two sheets of one run never share a row, a JSON key or a strip file
         res = lint(s)
         if s in dir_sheets:   # drawn keys only, no in-betweens: a key-to-key jump is expected, the atlas judges motion
             for fl in res.values():
@@ -97,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
         if a.strips and any(f["severity"] != "info" for fl in res.values() for f in fl):
             shown = {f: [x for x in fl if x["severity"] != "info"] for f, fl in res.items()}
             shown = {f: v for f, v in shown.items() if v}
-            write_strip(Path(a.strips) / f"{s.sid}.png", s.sid, s.frames, s.sequences, shown)
+            write_strip(strip_path(Path(a.strips), s.sid), s.sid, s.frames, s.sequences, shown)
     print("\n".join(table(results)))
     flagged = [s for s, r in results.items() if any(f["severity"] != "info" for fl in r.values() for f in fl)]
     errors = [s for s, r in results.items() if any(f["severity"] == "error" for fl in r.values() for f in fl)]
