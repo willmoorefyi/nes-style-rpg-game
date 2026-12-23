@@ -37,7 +37,7 @@ describe('the shared rod: the rule (weapon-motion.yaml sharedRod)', () => {
       sword: { guard },
       knife: { guard },
       fencing: { guard },
-      longgun: { mid: 0.3, level: ['idle', 'walk', 'walk4'], copy: ['gun', 'crossbow'] },
+      longgun: { mid: 0.3, level: ['idle', 'walk', 'walk4'], copy: ['musket', 'crossbow'] },
       bow: { mid: 0.5, upright: ['idle', 'walk', 'walk4'] },
     });
     for (const g of ['nunchaku', 'object']) expect(RULES[g], g).toBeUndefined();

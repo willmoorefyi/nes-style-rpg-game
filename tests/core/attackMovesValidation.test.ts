@@ -58,10 +58,10 @@ describe('pass RA E1: the 13 new families and the hold groups', () => {
       hunter: ['bow', 'crossbow', 'knife'], ranger: ['bow', 'crossbow', 'knife', 'sword', 'spear'],
       barbarian: 'any', berserker: 'any', gravity_adept: gravity, void_walker: gravity,
       beastmaster: ['whip', 'claw'], summoner: ['whip', 'claw', 'staff'],   // ruling 2026-12-22: no knife, no axe
-      arquebusier: ['gun', 'crossbow', 'pistol', 'knife'], rifleman: ['gun', 'crossbow', 'pistol', 'knife'],
+      arquebusier: ['musket', 'crossbow', 'pistol', 'knife'], rifleman: ['musket', 'crossbow', 'pistol', 'knife'],
       ronin: ['katana', 'great_sword'], samurai: ['katana', 'great_sword', 'bow', 'spear'],
       fencer: ['rapier', 'knife', 'whip'], duelist: ['rapier', 'knife', 'whip', 'pistol'],
-      aeronaut: ['sword', 'knife', 'pistol', 'gun'], sky_captain: ['sword', 'knife', 'pistol', 'gun'],
+      aeronaut: ['sword', 'knife', 'pistol', 'musket'], sky_captain: ['sword', 'knife', 'pistol', 'musket'],
       witch_hunter: ['crossbow', 'pistol', 'sword', 'knife'], inquisitor: ['crossbow', 'pistol', 'sword', 'knife', 'mace', 'flail'],
       dancer_hero: ['fan', 'knife', 'whip', 'chakram'], blade_dancer: ['fan', 'knife', 'sword', 'whip'],
       diver: ['spear', 'knife', 'hammer', 'harpoon'], abyssal_knight: ['spear', 'knife', 'hammer', 'harpoon', 'claw'],
@@ -91,8 +91,18 @@ describe('pass RA E2: the attack moves validator', () => {
     expect(Object.keys(live).sort()).toEqual(['abyssal_knight', 'aeronaut', 'android', 'apothecary', 'arquebusier', 'automaton', 'barbarian', 'bard', 'beastmaster', 'berserker', 'blade_dancer', 'centurion', 'chronomancer', 'cleric', 'clockmaker', 'dancer_hero', 'diver', 'dragoon', 'druid', 'duelist', 'fencer', 'gravity_adept', 'hunter', 'inquisitor', 'landsknecht', 'legionnaire', 'machinist', 'mystic_warrior', 'necromancer', 'paladin', 'plague_doctor', 'ranger', 'rifleman', 'ronin', 'rune_knight', 'sage_hero', 'samurai', 'scholar_hero', 'shaman', 'shieldmaiden', 'sky_captain', 'summoner', 'tinker', 'valkyrie', 'virtuoso', 'void_walker', 'warlock', 'witch_hunter']);
     // the arquebusier pair: the shot fired in place (a `shot` flies from the firing key), the knife cut a dash
     expect([live.arquebusier.fallback, live.arquebusier.fallbackGroup, Object.keys(live.arquebusier.moves)]).toEqual(['cut', 'knife', ['fire', 'cut']]);
-    expect(live.arquebusier.moves.fire).toMatchObject({ path: 'place', families: ['gun', 'crossbow', 'pistol'], projectile: { sprite: 'shot', fromStep: 2 } });
+    expect(live.arquebusier.moves.fire).toMatchObject({ path: 'place', families: ['musket', 'crossbow', 'pistol'], projectile: { sprite: 'shot', fromStep: 2 } });
     expect(Object.keys(live.rifleman.moves)).toEqual(['kneel_fire', 'cut']);
+    // 2026-12-23: pass RG's `musket` is the long gun of every fire move (pass RA's `gun` has no item and is in no class or move)
+    const musket = (parse(readFileSync('assets/data/remix/items.yaml', 'utf8')) as ItemData[]).find((i) => i.family === 'musket')!;
+    for (const [cls, id] of [['arquebusier', 'fire'], ['rifleman', 'kneel_fire'], ['aeronaut', 'fire'], ['sky_captain', 'flourish_fire']] as const) {
+      expect(resolveMove(MOTION, cls, musket.family!), `${cls} ${musket.id}`).toMatchObject({ id, fallback: false, groupOnly: false, projectile: { sprite: 'shot', fromStep: 2 } });
+      expect(live[cls].moves[id].path).toBe('place');
+      expect(holdGroupOf(MOTION, musket.family!)).toBe('longgun');
+      expect(live[cls].moves[id].effects).toEqual([{ step: 'arrival', effect: 'shot' }]);
+      expect(MOTION.classFamilies![cls]).toContain('musket');
+    }
+    expect(JSON.stringify([MOTION.classFamilies, Object.values(live).map((r) => Object.values(r.moves).map((m) => m.families))])).not.toMatch(/"gun"/);
     // the ronin pair: the weapon shown at rest and on every key of the draw (ruling 2026-12-22; it was hidden at rest and on key 1), any weapon plays the draw cut
     expect([live.ronin.fallback, live.ronin.fallbackGroup, live.ronin.rest, live.samurai.rest]).toEqual(['draw_cut', 'sword', 'shown', 'shown']);
     expect(live.ronin.moves.draw_cut.sequence.map((s) => s.overlay ?? 'shown')).toEqual(['shown', 'shown', 'shown']);
