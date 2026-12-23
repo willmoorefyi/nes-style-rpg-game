@@ -8108,6 +8108,33 @@
   items: { potion: 5 }
   gold: 100
   enemies: [barrow_king, ogre, ogre, ogre]
+# Pass RW (docs/REMIX_GEAR_PLAN.md 14): every weapon family has its own art. Two parties holding the new renders.
+- id: remix_weapons_rw_a
+  name: RW - Remix weapon renders A (a diver's harpoon, an apothecary's flask, a bard's mandolin beside an axe, a beastmaster's whip, a cleric's flail)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: diver, name: DIV, level: 22, equipment: [whalers_harpoon], spells: [] }
+    - { class: apothecary, name: APO, level: 22, equipment: [fire_flask, robe], spells: [] }
+    - { class: bard, name: BRD, level: 22, equipment: [mandolin], spells: [] }
+    - { class: beastmaster, name: BST, level: 22, equipment: [leather_whip, leather_armor], spells: [] }
+    - { class: cleric, name: CLR, level: 22, equipment: [morning_star, robe], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre, ogre, ogre]
+- id: remix_weapons_rw_b
+  name: RW - Remix weapon renders B (a scholar's tome, a blade dancer's fans, a tinker's tools, a ranger's long bow, a hunter's short bow)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: scholar_hero, name: SCH, level: 22, equipment: [grimoire, robe], spells: [] }
+    - { class: blade_dancer, name: BLD, level: 22, equipment: [silk_fan], spells: [] }
+    - { class: tinker, name: TNK, level: 22, equipment: [mythril_tools, leather_armor], spells: [] }
+    - { class: ranger, name: RNG, level: 22, equipment: [long_bow, leather_armor], spells: [] }
+    - { class: hunter, name: HNT, level: 22, equipment: [short_bow, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre, ogre, ogre]
 - id: remix_heroes_battle
   name: B5 - Remix, the heroes' side (an ogre mage's ICE2 and two ogres on plate, leather and robes; a healer with CURE2 and HEAL; potions heal 30 %)
   mode: battle

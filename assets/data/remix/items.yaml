@@ -7,6 +7,12 @@
 - {id: mythril_spear, name: Mythril Spear, type: weapon, family: spear, stage: 5, stats: {attack: 23}, price: 4600, hit: 20, crit: 17}
 - {id: trident, name: Trident, type: weapon, family: spear, stage: 7, stats: {attack: 22}, trait: Bonus against aquatic enemies, price: 14000, hit: 50, crit: 18, bonusVsFamily: aquatic}
 - {id: gungnir, name: Gungnir, type: weapon, family: spear, stage: 8, stats: {attack: 30}, price: 38000, hit: 60, crit: 25}
+- {id: fishing_harpoon, name: Fishing Harpoon, type: weapon, family: harpoon, stage: 2, stats: {attack: 12}, price: 180, hit: 15, crit: 8}
+- {id: whalers_harpoon, name: Whaler's Harpoon, type: weapon, family: harpoon, stage: 5, stats: {attack: 23}, price: 4600, hit: 20, crit: 17}
+- {id: leviathan_spine, name: Leviathan Spine, type: weapon, family: harpoon, stage: 8, stats: {attack: 30}, trait: Bonus against aquatic enemies, price: 38000, hit: 60, crit: 25, bonusVsFamily: aquatic}
+- {id: acid_flask, name: Acid Flask, type: weapon, family: flask, stage: 2, stats: {attack: 9}, price: 150, hit: 15, crit: 5}
+- {id: fire_flask, name: Fire Flask, type: weapon, family: flask, stage: 5, stats: {attack: 20}, trait: Fire, price: 4200, hit: 20, crit: 15, element: fire}
+- {id: philosophers_flask, name: Philosopher's Flask, type: weapon, family: flask, stage: 8, stats: {attack: 30}, price: 34000, hit: 45, crit: 25}
 - {id: pike, name: Pike, type: weapon, family: polearm, stage: 1, stats: {attack: 12}, price: 30, hit: 10, crit: 7}
 - {id: halberd, name: Halberd, type: weapon, family: polearm, stage: 4, stats: {attack: 22}, price: 1500, hit: 10, crit: 16}
 - {id: naginata, name: Naginata, type: weapon, family: polearm, stage: 5, stats: {attack: 27}, price: 5400, hit: 15, crit: 19}
@@ -110,24 +116,24 @@
 - {id: robe_of_stars, name: Robe of Stars, type: armor, slot: armor, line: robe, stage: 8, stats: {defense: 28}, trait: 'Resists fire, ice and lightning', resist: [fire, ice, lightning], price: 42000, weight: 2}
 - {id: starsteel_hauberk, name: Starsteel Hauberk, type: armor, slot: armor, line: mail, stage: 8, stats: {defense: 36}, price: 54000, weight: 8}
 - {id: crystal_plate, name: Crystal Plate, type: armor, slot: armor, line: plate, stage: 8, stats: {defense: 46}, trait: 'Resists fire, ice and lightning', resist: [fire, ice, lightning], price: 69000, weight: 10}
-- {id: mandolin, name: Mandolin, type: armor, slot: shield, line: instrument, stage: 1, trait: Songs stronger, price: 50, pending: trait}
-- {id: silver_harp, name: Silver Harp, type: armor, slot: shield, line: instrument, stage: 5, trait: 'Songs stronger, magic defence up', price: 3000, pending: trait}
-- {id: sirens_lyre, name: Siren's Lyre, type: armor, slot: shield, line: instrument, stage: 7, trait: Songs stronger and last longer, price: 10000, pending: trait}
-- {id: primer, name: Primer, type: armor, slot: shield, line: tome, stage: 2, trait: Potency up, price: 150, pending: trait}
-- {id: grimoire, name: Grimoire, type: armor, slot: shield, line: tome, stage: 5, trait: Potency up, price: 3000, pending: trait}
-- {id: lufenian_codex, name: Lufenian Codex, type: armor, slot: shield, line: tome, stage: 7, trait: 'Potency up, resists status', price: 10000, pending: trait}
-- {id: tool_roll, name: Tool Roll, type: armor, slot: shield, line: kit, stage: 2, trait: Devices and remedies stronger, price: 150, pending: trait}
-- {id: mythril_tools, name: Mythril Tools, type: armor, slot: shield, line: kit, stage: 5, trait: Devices and remedies stronger, price: 3000, pending: trait, plural: Mythril Tools, article: ''}
-- {id: masters_kit, name: Master's Kit, type: armor, slot: shield, line: kit, stage: 7, trait: 'Stronger, and shorter cooldowns', price: 10000, pending: trait}
+- {id: mandolin, name: Mandolin, type: armor, slot: shield, line: instrument, family: instrument, stage: 1, trait: Songs stronger, price: 50, pending: trait}
+- {id: silver_harp, name: Silver Harp, type: armor, slot: shield, line: instrument, family: instrument, stage: 5, trait: 'Songs stronger, magic defence up', price: 3000, pending: trait}
+- {id: sirens_lyre, name: Siren's Lyre, type: armor, slot: shield, line: instrument, family: instrument, stage: 7, trait: Songs stronger and last longer, price: 10000, pending: trait}
+- {id: primer, name: Primer, type: armor, slot: shield, line: tome, family: tome, stage: 2, trait: Potency up, price: 150, pending: trait}
+- {id: grimoire, name: Grimoire, type: armor, slot: shield, line: tome, family: tome, stage: 5, trait: Potency up, price: 3000, pending: trait}
+- {id: lufenian_codex, name: Lufenian Codex, type: armor, slot: shield, line: tome, family: tome, stage: 7, trait: 'Potency up, resists status', price: 10000, pending: trait}
+- {id: tool_roll, name: Tool Roll, type: armor, slot: shield, line: kit, family: tool, stage: 2, trait: Devices and remedies stronger, price: 150, pending: trait}
+- {id: mythril_tools, name: Mythril Tools, type: armor, slot: shield, line: kit, family: tool, stage: 5, trait: Devices and remedies stronger, price: 3000, pending: trait, plural: Mythril Tools, article: ''}
+- {id: masters_kit, name: Master's Kit, type: armor, slot: shield, line: kit, family: tool, stage: 7, trait: 'Stronger, and shorter cooldowns', price: 10000, pending: trait}
 - {id: barbed_arrows, name: Barbed Arrows, type: armor, slot: shield, line: ammunition, stage: 3, trait: Crit up, price: 400, plural: Barbed Arrows, article: '', ammoFor: [bow], bonus: {crit: 10}}
 - {id: flame_arrows, name: Flame Arrows, type: armor, slot: shield, line: ammunition, stage: 5, trait: Fire, price: 3000, plural: Flame Arrows, article: '', ammoFor: [bow], element: fire}
 - {id: silver_bolts, name: Silver Bolts, type: armor, slot: shield, line: ammunition, stage: 4, trait: Bonus against the undead, price: 1000, plural: Silver Bolts, article: '', ammoFor: [crossbow], bonusVsFamily: undead}
 - {id: witchfire_bolts, name: Witchfire Bolts, type: armor, slot: shield, line: ammunition, stage: 7, trait: Bonus against magical enemies, price: 10000, plural: Witchfire Bolts, article: '', ammoFor: [crossbow], bonusVsFamily: magical}
 - {id: fine_powder, name: Fine Powder, type: armor, slot: shield, line: ammunition, stage: 3, trait: Hit up, price: 400, plural: Fine Powder, article: '', ammoFor: [musket, pistol], bonus: {hit: 10}}
 - {id: mythril_shot, name: Mythril Shot, type: armor, slot: shield, line: ammunition, stage: 6, trait: Attack up, price: 6000, plural: Mythril Shot, article: '', ammoFor: [musket, pistol], bonus: {attack: 4}}
-- {id: paper_fan, name: Paper Fan, type: armor, slot: shield, line: fan, stage: 1, trait: Evasion up, price: 50, bonus: {evade: 6}}
-- {id: silk_fan, name: Silk Fan, type: armor, slot: shield, line: fan, stage: 4, trait: Evasion up, price: 1000, bonus: {evade: 10}}
-- {id: war_fan, name: War Fan, type: armor, slot: shield, line: fan, stage: 7, stats: {defense: 4}, trait: Evasion up, price: 3200, bonus: {evade: 16}}
+- {id: paper_fan, name: Paper Fan, type: armor, slot: shield, line: fan, family: fan, stage: 1, trait: Evasion up, price: 50, bonus: {evade: 6}}
+- {id: silk_fan, name: Silk Fan, type: armor, slot: shield, line: fan, family: fan, stage: 4, trait: Evasion up, price: 1000, bonus: {evade: 10}}
+- {id: war_fan, name: War Fan, type: armor, slot: shield, line: fan, family: fan, stage: 7, stats: {defense: 4}, trait: Evasion up, price: 3200, bonus: {evade: 16}}
 - {id: travellers_cloak, name: Traveller's Cloak, type: armor, slot: shield, line: cloak, stage: 2, stats: {defense: 2}, price: 80}
 - {id: elven_cloak, name: Elven Cloak, type: armor, slot: shield, line: cloak, stage: 3, stats: {defense: 4}, trait: Evasion up, price: 240, bonus: {evade: 8}}
 - {id: pointed_hat, name: Pointed Hat, type: armor, slot: helmet, line: hat, stage: 1, stats: {defense: 1}, trait: Magic defence up, price: 15, bonus: {magicDefense: 5}}

@@ -69,12 +69,24 @@ NAMES = {"KNIFE": "knife", "SHORT SWORD": "short_sword", "LONG SWORD": "long_swo
          "MOONRING": "moonring", "RISING SUN": "rising_sun"}
 
 
+# Pass RW (docs/REMIX_GEAR_PLAN.md 14): a second shape of a weapon is labelled with its name and one of these words
+# (SHORT BOW DRAWN -> short_bow_drawn): a bow at full draw, a whip's named frames, a chain weapon's head.
+LABEL_SUFFIXES = ("DRAWN", "REST", "WIND", "SNAP", "HEAD")
+
+
 def _remix_names() -> dict[str, str]:
-    """Pass RG: the sheet label of every Remix weapon (its name in capitals, no apostrophe) -> its id."""
+    """Pass RG: the sheet label of every Remix piece (its name in capitals, no apostrophe) -> its id; pass RW: the
+    off-hand pieces a move shows as a weapon too, and each label with a suffix of LABEL_SUFFIXES."""
     from gen.items_family import REMIX
     if not REMIX.exists():
         return {}
-    return {i["name"].upper().replace("'", ""): i["id"] for i in yaml.safe_load(REMIX.read_text()) if i.get("type") == "weapon"}
+    out = {}
+    for i in yaml.safe_load(REMIX.read_text()):
+        if i.get("type") == "weapon" or i.get("slot") == "shield":
+            label = i["name"].upper().replace("'", "")
+            out[label] = i["id"]
+            out.update({f"{label} {x}": f"{i['id']}_{x.lower()}" for x in LABEL_SUFFIXES})
+    return out
 
 
 NAMES.update({k: v for k, v in _remix_names().items() if k not in NAMES})
@@ -339,6 +351,43 @@ def build_frames() -> tuple[dict, list[str]]:
         frames = [turn(img, grip, i * 360.0 / ANGLES) for i in range(ANGLES)]
         st = [turn(stone(img), grip, i * 360.0 / ANGLES) for i in range(ANGLES)]
         out[wid] = {"shape": shape, "standIn": stand, "frames": frames, "stone": st}
+        if w.get("named") and not stand:         # pass RW: a whip's own frames at the grip (coiled, wound back); the
+            nm = {}                              # snap is the whip itself, level; no whirl is drawn: the wind stands in
+            for f in NUNCHAKU:
+                src = w["named"].get(f) or w["named"].get({"whirl_a": "wind", "whirl_b": "wind"}.get(f, ""))
+                if src and src not in sh:
+                    raise SystemExit(f"weapon_cut: {wid}: named {f}: {src} is not drawn")
+                nm[f] = (recolour(sh[src][0], ramp), sh[src][1]) if src else (img, grip)
+            out[wid]["named"] = nm
+            out[wid]["namedStone"] = {f: (stone(a), g) for f, (a, g) in nm.items()}
+        if w.get("chain") and not stand:         # pass RW: a flail as handle, chain and head (twoStick with a head): the
+            (h0, h1), (c0, c1) = w["chain"]["handle"], w["chain"]["head"]   # shape's native columns; the whole flail
+            whole = out[wid]                     # stays as the `drawn` set (the chain taut on a strike)
+            handle, hgrip = img[:, h0:h1].copy(), (grip[0] - h0, grip[1])
+            head, pivot = img[:, c0:c1][:, ::-1].copy(), (0.5, grip[1])     # mirrored: its chain end points left
+            mid = img[:, c1:h0]
+            cols = mid[mid[..., 3] > 0][:, :3] if (mid[..., 3] > 0).any() else img[img[..., 3] > 0][:, :3]
+            uniq, n = np.unique(cols, axis=0, return_counts=True)
+            lum = uniq @ np.array([0.3, 0.59, 0.11])
+            link = np.zeros((3, 3, 4), np.uint8)
+            link[..., :3], link[..., 3] = uniq[int(lum.argmin())], 255
+            link[1, 1, :3] = uniq[int(lum.argmax())]
+            for k in ((0, 0), (0, 2), (2, 0), (2, 2)):
+                link[k] = 0
+            def turned(a, g):
+                return [turn(a, g, i * 360.0 / ANGLES) for i in range(ANGLES)]
+            out[wid] = {"shape": shape, "standIn": False, "frames": turned(handle, hgrip), "stone": turned(stone(handle), hgrip),
+                        "drawn": whole["frames"], "drawnStone": whole["stone"],
+                        "link": (link, (1.5, 1.5)), "linkStone": (stone(link), (1.5, 1.5)),
+                        "head": turned(head, pivot), "headStone": turned(stone(head), pivot),
+                        "chain": {"reach": round(float(hgrip[0]) - 1, 1), "length": float(h1 - h0), "headLength": float(c1 - c0)}}
+        if w.get("drawn") and not stand:         # pass RW: the second sprite (a bow at full draw), about its own grip
+            if w["drawn"] not in sh:
+                raise SystemExit(f"weapon_cut: {wid}: drawn: {w['drawn']} names a shape that is not drawn")
+            dimg, dgrip = sh[w["drawn"]]
+            dimg = recolour(dimg, ramp)
+            out[wid]["drawn"] = [turn(dimg, dgrip, i * 360.0 / ANGLES) for i in range(ANGLES)]
+            out[wid]["drawnStone"] = [turn(stone(dimg), dgrip, i * 360.0 / ANGLES) for i in range(ANGLES)]
     return out, log
 
 
@@ -380,12 +429,19 @@ def build(out_dir: Path) -> list[str]:
             for j, f in enumerate(NUNCHAKU):
                 items.append((wid, 2 * ANGLES + j, w["named"][f][0]))
                 items.append((wid, 3 * ANGLES + j, w["namedStone"][f][0]))
+        if "link" in w:
             items.append((wid, 4 * ANGLES, w["link"][0]))
             items.append((wid, 4 * ANGLES + 1, w["linkStone"][0]))
+        for k, key in enumerate(("head", "headStone")):       # pass RW: slots 7 x and 8 x ANGLES
+            for i, (img, _) in enumerate(w.get(key, [])):
+                items.append((wid, (7 + k) * ANGLES + i, img))
         for i, (img, _) in enumerate(w["frames"]):
             items.append((wid, i, img))
         for i, (img, _) in enumerate(w["stone"]):
             items.append((wid, ANGLES + i, img))
+        for k, key in enumerate(("drawn", "drawnStone")):     # pass RW: slots 5 x and 6 x ANGLES
+            for i, (img, _) in enumerate(w.get(key, [])):
+                items.append((wid, (5 + k) * ANGLES + i, img))
     page, pos = pack(items)
     weapons = {}
     for wid, w in ws.items():
@@ -400,8 +456,16 @@ def build(out_dir: Path) -> list[str]:
         if "named" in w:
             e["named"] = {f: row(2 * ANGLES + j, *w["named"][f]) for j, f in enumerate(NUNCHAKU)}
             e["namedStone"] = {f: row(3 * ANGLES + j, *w["namedStone"][f]) for j, f in enumerate(NUNCHAKU)}
+        if "link" in w and "head" not in w:      # the nunchaku: the far piece is the stick's own frames
             e["twoStick"] = {"link": row(4 * ANGLES, *w["link"]), "linkStone": row(4 * ANGLES + 1, *w["linkStone"]),
                              "reach": STICK_REACH, "length": STICK_LENGTH}
+        if "head" in w:                          # pass RW: a flail's head at the 32 angles, its chain end at its grip point
+            c = w["chain"]
+            e["twoStick"] = {"link": row(4 * ANGLES, *w["link"]), "linkStone": row(4 * ANGLES + 1, *w["linkStone"]),
+                             "reach": c["reach"], "length": c["length"], "head": rows(w["head"], 7 * ANGLES),
+                             "headStone": rows(w["headStone"], 8 * ANGLES), "headReach": 0, "headLength": c["headLength"]}
+        if "drawn" in w:
+            e["drawn"], e["drawnStone"] = rows(w["drawn"], 5 * ANGLES), rows(w["drawnStone"], 6 * ANGLES)
         weapons[wid] = e
     out_dir.mkdir(parents=True, exist_ok=True)
     Image.fromarray(page, "RGBA").save(out_dir / "weapons-ai.png", optimize=False)
@@ -423,6 +487,8 @@ def review(out: Path, s: int = 4) -> Path:
         dr = ImageDraw.Draw(sheet)
         dr.text((4, 2), f"{wid} ({w['shape']}{', stand-in' if w['standIn'] else ''})", fill=(240, 240, 240))
         fr = list(w["named"].values()) if "named" in w else w["frames"]
+        if "drawn" in w:                         # pass RW: the drawn set in place of the lower half turn
+            fr = fr[:16] + w["drawn"][:16]
         for i, (img, g) in enumerate(fr):
             c, r = i % 16, i // 16
             big = Image.fromarray(img, "RGBA").resize((img.shape[1] * s, img.shape[0] * s), Image.Resampling.NEAREST)

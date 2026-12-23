@@ -19,7 +19,7 @@ import type { ItemData } from '../../../types/index.js';
 import type { HeroSheetFrames } from '../../../rendering/heroSheet.js';
 import { WEAPON_SCALE, type WeaponArt } from '../../../rendering/WeaponArt.js';
 import { stoneTextures } from '../fx/stoneTextures.js';
-import { namedFrame, namedStepFrame, placeNamed, placeWeapon, placeholderBar, unionBox, WHIRL_STEP, type Box, type Grip, type Placement } from './gripPlacement.js';
+import { namedFrame, namedStepFrame, profileStrikeFrame, strikeFrame, placeNamed, placeWeapon, placeholderBar, unionBox, WHIRL_STEP, type Box, type Grip, type Placement } from './gripPlacement.js';
 import type { WeaponFrames } from '../../../rendering/WeaponArt.js';
 import { classOfSheet } from './weaponProfiles.js';
 import { holdOf, type HoldPlace, type HoldVia } from './bladeHold.js';
@@ -76,9 +76,17 @@ export class HeroWeaponView {
   /** The weapon drawn now: none while the overlay is hidden. */
   private get drawnItem(): ItemData | null { return this.style.overlay === 'hidden' ? null : this.item; }
   private get where(): WeaponPlace { return this.style.place ?? 'held'; }
-  private framesOf(item: ItemData): WeaponFrames | null {
+  /** Pass RW: a chain weapon with a head (a flail) is the whole weapon, its chain taut, on a strike frame (its
+   *  `drawn` set), and handle, chain and hanging head on every other. */
+  private framesOf(item: ItemData, name = ''): WeaponFrames | null {
     const wf = this.art.frames(item);
-    return this.style.overlay === 'drawn' ? wf?.drawn ?? wf : wf;
+    const taut = !!wf?.twoStick?.head && strikeFrame(name);
+    return this.style.overlay === 'drawn' || taut ? wf?.drawn ?? wf : wf;
+  }
+  /** Pass RW: a weapon with named frames and no chain (a whip) shows them at rest and on a move's named steps; on a
+   *  weapon profile's attack it is its own turned sprite. The nunchaku (a chain weapon) is always its named frames. */
+  private usesNamed(wf: WeaponFrames, name: string): boolean {
+    return !!wf.named && (!!this.style.named || !!wf.twoStick || !profileStrikeFrame(name));
   }
 
   /** Show frame `name` (a column of the sheet): the weapon at its grip, the fist patch, or nothing.
@@ -92,7 +100,7 @@ export class HeroWeaponView {
     this.anim = hg.anim;
     this.hold = holdOf(hg);
     const item = this.drawnItem;
-    const wf = item && g ? this.framesOf(item) : null;
+    const wf = item && g ? this.framesOf(item, name) : null;
     const named = this.style.named;
     this.whirl = wf?.named && g && (named ? named === 'whirl' : name === 'flail_whirl') ? { name, g, wf, stone, tick: 0 } : null;
     const two = this.art.motion?.twoStick;
@@ -130,11 +138,11 @@ export class HeroWeaponView {
   /** Place (and texture) the weapon at frame `name`: a named frame for a drawn-frame weapon, else its angle. */
   private placeAt(name: string, g: Grip, wf: WeaponFrames, stone: boolean, tick: number): Placement | null {
     const lay = this.sticks.layout;
-    if (wf.named && !lay) {
+    if (!lay && this.usesNamed(wf, name)) {
       const k = this.style.named ? namedStepFrame(this.style.named, tick) : namedFrame(name, tick);
-      const f = wf.named.frames[k];
+      const f = wf.named!.frames[k];
       if (!f) return null;
-      this.weapon.texture = (stone ? wf.named.stone : wf.named.textures)[k];
+      this.weapon.texture = (stone ? wf.named!.stone : wf.named!.textures)[k];
       return placeNamed(g, f, WEAPON_SCALE);
     }
     // RA3: a floating, mounted or off-hand weapon sits at its grip point and angle alone (no hold); the off hand's
@@ -150,10 +158,10 @@ export class HeroWeaponView {
     const hg = placedGrip(this.held, name, anim, this.where);
     const g = hg.grip;
     const item = this.drawnItem;
-    const wf = item && g ? this.framesOf(item) : null;
+    const wf = item && g ? this.framesOf(item, name) : null;
     if (!wf || !g) return null;
-    if (wf.named) {
-      const f = wf.named.frames[this.style.named ? namedStepFrame(this.style.named) : namedFrame(name)];
+    if (this.usesNamed(wf, name)) {
+      const f = wf.named!.frames[this.style.named ? namedStepFrame(this.style.named) : namedFrame(name)];
       return f ? placeNamed(g, f, WEAPON_SCALE).box : null;
     }
     if (this.where !== 'held') return placeApart(this.held, name, g, wf.frames, this.where)?.box ?? null;

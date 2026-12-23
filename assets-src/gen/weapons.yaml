@@ -92,11 +92,11 @@ weapons:
   naginata: {shape: naginata}
   dragon_lance: {shape: dragon_lance}
   holy_lance: {shape: holy_lance}
-  short_bow: {shape: short_bow}
-  long_bow: {shape: long_bow}
-  mythril_bow: {shape: mythril_bow}
-  killer_bow: {shape: killer_bow}
-  artemis_bow: {shape: artemis_bow}
+  short_bow: {shape: short_bow, drawn: short_bow_drawn}   # pass RW (sheets w27, w27b); was: the upright short_bow_w12c
+  long_bow: {shape: long_bow, drawn: long_bow_drawn}   # pass RW (sheets w27, w27b); was: the upright long_bow_w12c
+  mythril_bow: {shape: mythril_bow, drawn: mythril_bow_drawn}   # pass RW (sheets w27, w27b); was: the upright mythril_bow_w12c
+  killer_bow: {shape: killer_bow, drawn: killer_bow_drawn}   # pass RW (sheets w27, w27b); was: the upright killer_bow_w12c
+  artemis_bow: {shape: artemis_bow, drawn: artemis_bow_drawn}   # pass RW (sheets w27, w27b); was: the upright artemis_bow_w12c
   light_crossbow: {shape: light_crossbow}
   arbalest: {shape: arbalest}
   mythril_crossbow: {shape: mythril_crossbow}
@@ -107,21 +107,21 @@ weapons:
   mythril_musket: {shape: mythril_musket}
   blunderbuss: {shape: blunderbuss}
   long_rifle: {shape: long_rifle}
-  leather_whip: {shape: leather_whip}
-  chain_whip: {shape: chain_whip}
-  thorn_whip: {shape: thorn_whip}
-  fire_lash: {shape: fire_lash}
-  dragon_whisker: {shape: dragon_whisker}
+  leather_whip: {shape: leather_whip, named: {rest: leather_whip_rest, wind: leather_whip_wind}}   # pass RW (sheets w31, w32)
+  chain_whip: {shape: chain_whip, named: {rest: chain_whip_rest, wind: chain_whip_wind}}   # pass RW (sheets w31, w32)
+  thorn_whip: {shape: thorn_whip, named: {rest: thorn_whip_rest, wind: thorn_whip_wind}}   # pass RW (sheets w31, w32)
+  fire_lash: {shape: fire_lash, named: {rest: fire_lash_rest, wind: fire_lash_wind}}   # pass RW (sheets w31, w32)
+  dragon_whisker: {shape: dragon_whisker, named: {rest: dragon_whisker_rest, wind: dragon_whisker_wind}}   # pass RW (sheets w31, w32)
   cudgel: {shape: cudgel}
   iron_mace: {shape: iron_mace}
   mythril_mace: {shape: mythril_mace}
   blessed_mace: {shape: blessed_mace}
   seraphs_mace: {shape: seraphs_mace}
-  threshing_flail: {shape: threshing_flail}
-  morning_star: {shape: morning_star}
-  mythril_flail: {shape: mythril_flail}
-  scorpion_tail: {shape: scorpion_tail}
-  skullbreaker: {shape: skullbreaker}
+  threshing_flail: {shape: threshing_flail, chain: {handle: [17, 38], head: [0, 16]}}   # pass RW: handle, chain and head; the whole flail on a strike
+  morning_star: {shape: morning_star, chain: {handle: [16, 38], head: [0, 9]}}   # pass RW: handle, chain and head; the whole flail on a strike
+  mythril_flail: {shape: mythril_flail, chain: {handle: [19, 39], head: [0, 8]}}   # pass RW: handle, chain and head; the whole flail on a strike
+  scorpion_tail: {shape: scorpion_tail, chain: {handle: [18, 38], head: [0, 8]}}   # pass RW: handle, chain and head; the whole flail on a strike
+  skullbreaker: {shape: skullbreaker, chain: {handle: [18, 40], head: [0, 8]}}   # pass RW: handle, chain and head; the whole flail on a strike
   kusarigama: {shape: kusarigama}
   shadow_chain: {shape: shadow_chain}
   orochi: {shape: orochi}
@@ -160,3 +160,23 @@ weapons:
   war_hammer: {shape: war_hammer, envelope: hammer}
   rowan_staff: {shape: rowan_staff, envelope: staff, length: staff}
   judgement_staff: {shape: judgement_staff, length: staff}   # the staff's length and grip; the scales head is taller than the envelope allows
+  # pass RW (docs/REMIX_GEAR_PLAN.md 14): the harpoons and flasks (sheet w30) and the off-hand pieces a move shows as
+  # a weapon: instruments and tomes (w28), tools (w29), fans (w29b)
+  fishing_harpoon: {shape: fishing_harpoon}
+  whalers_harpoon: {shape: whalers_harpoon}
+  leviathan_spine: {shape: leviathan_spine}
+  acid_flask: {shape: acid_flask}
+  fire_flask: {shape: fire_flask}
+  philosophers_flask: {shape: philosophers_flask}
+  mandolin: {shape: mandolin}
+  silver_harp: {shape: silver_harp}
+  sirens_lyre: {shape: sirens_lyre}
+  primer: {shape: primer}
+  grimoire: {shape: grimoire}
+  lufenian_codex: {shape: lufenian_codex}
+  tool_roll: {shape: tool_roll}
+  mythril_tools: {shape: mythril_tools}
+  masters_kit: {shape: masters_kit}
+  paper_fan: {shape: paper_fan}
+  silk_fan: {shape: silk_fan}
+  war_fan: {shape: war_fan}

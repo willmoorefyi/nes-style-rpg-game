@@ -24,7 +24,7 @@ import type { ProfileMotion } from '../../types/weapons.js';
 import { frameIndex } from './weapon/heroFrames.js';
 import { isAttackPose, profileFrame } from './weapon/profileChoreography.js';
 import { classOfSheet, heroKeys, heroWeapon } from './weapon/weaponProfiles.js';
-import { isMoveKeys, resolveMove, type ResolvedMove } from '../../data/attackMoves.js';
+import { isMoveKeys, resolveMove, shownPiece, type ResolvedMove } from '../../data/attackMoves.js';
 import { setHeroWeaponBoxes, type HeroBox } from './heroBody.js';
 
 export class PartySpriteView {
@@ -94,7 +94,13 @@ export class PartySpriteView {
     const id = forcedWeapon();
     const forced = id ? ItemRegistry.getItem(id) ?? RemixGear.get(id) ?? null : null;   // a Remix draft: previews only
     const opts = this.weaponOverride.has(i) ? { override: this.weaponOverride.get(i) ?? null, forced } : { forced };
-    return heroWeapon(debugShownWeapon(i) ?? this.party[i]?.getEquipped('weapon') ?? null, opts);
+    return heroWeapon(debugShownWeapon(i) ?? this.ownPiece(i), opts);
+  }
+
+  /** Pass RW: member i's own weapon, or the off-hand piece its class's move is drawn for (attackMoves.ts `shownPiece`). */
+  private ownPiece(i: number): ItemData | null {
+    const c = this.party[i];
+    return c ? shownPiece(this.art.motion, this.classOf(i), c.getEquipped('weapon'), c.getEquipped('shield')) : null;
   }
 
   /** The class member i's weapon-motion rows are read for: its redrawn sheet's, else its own id. */
@@ -174,7 +180,10 @@ export class PartySpriteView {
   /** Pass RA E7: the item in member i's off hand when its move is `dual` (null: an empty fist, nothing drawn). */
   offhandOf(i: number): ItemData | null {
     if (this.moveOf(i)?.move.place !== 'dual') return null;
-    return this.offhandOverride.has(i) ? this.offhandOverride.get(i) ?? null : debugOffhand(i);
+    if (this.offhandOverride.has(i)) return this.offhandOverride.get(i) ?? null;
+    // pass RW: a dual class showing its off-hand piece (the blade dancer's fan) holds the same piece in both hands
+    const shown = this.weaponOf(i);
+    return debugOffhand(i) ?? (shown && shown.id === this.party[i]?.getEquipped('shield')?.id ? shown : null);
   }
 
   /** Member i's off-hand weapon view (tests, previews); null until it has held one. */

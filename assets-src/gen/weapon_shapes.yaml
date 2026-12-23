@@ -1,5 +1,9 @@
 # Pass HW weapon shape sheets (weapon_cut.py record). Generated; edit only `shapes` rows.
 shapes:
+  acid_flask:
+    box: ACID FLASK
+    scale: 0.756
+    sheet: w30
   arbalest:
     box: ARBALEST
     scale: 0.626
@@ -9,6 +13,12 @@ shapes:
     scale: 0.752
     sheet: w14
   artemis_bow:
+    box: ARTEMIS BOW
+    sheet: w27
+  artemis_bow_drawn:
+    box: ARTEMIS BOW DRAWN
+    sheet: w27b
+  artemis_bow_w12c:
     box: ARTEMIS BOW
     sheet: w12c
   ashura:
@@ -40,6 +50,14 @@ shapes:
     box: CHAIN WHIP
     scale: 0.775
     sheet: w15
+  chain_whip_rest:
+    box: CHAIN WHIP REST
+    scale: 0.775
+    sheet: w31
+  chain_whip_wind:
+    box: CHAIN WHIP WIND
+    scale: 0.6
+    sheet: w32
   chrono_orb:
     box: CHRONO ORB
     sheet: w21
@@ -83,6 +101,14 @@ shapes:
     box: DRAGON WHISKER
     scale: 0.813
     sheet: w15
+  dragon_whisker_rest:
+    box: DRAGON WHISKER REST
+    scale: 0.775
+    sheet: w31
+  dragon_whisker_wind:
+    box: DRAGON WHISKER WIND
+    scale: 0.6
+    sheet: w32
   duelling_pistol:
     box: DUELLING PISTOL
     scale: 0.327
@@ -99,10 +125,26 @@ shapes:
   falchion:
     box: FALCHION
     sheet: w6
+  fire_flask:
+    box: FIRE FLASK
+    scale: 0.73
+    sheet: w30
   fire_lash:
     box: FIRE LASH
     scale: 0.775
     sheet: w15
+  fire_lash_rest:
+    box: FIRE LASH REST
+    scale: 0.775
+    sheet: w31
+  fire_lash_wind:
+    box: FIRE LASH WIND
+    scale: 0.6
+    sheet: w32
+  fishing_harpoon:
+    box: FISHING HARPOON
+    scale: 0.8
+    sheet: w30
   flamberge:
     box: FLAMBERGE
     scale: 0.78
@@ -128,6 +170,9 @@ shapes:
   great_sword:
     box: GREAT SWORD
     sheet: w1
+  grimoire:
+    box: GRIMOIRE
+    sheet: w28
   gungnir:
     box: GUNGNIR
     sheet: w9
@@ -182,6 +227,12 @@ shapes:
     sheet: w2
   killer_bow:
     box: KILLER BOW
+    sheet: w27
+  killer_bow_drawn:
+    box: KILLER BOW DRAWN
+    sheet: w27b
+  killer_bow_w12c:
+    box: KILLER BOW
     sheet: w12c
   knife:
     box: KNIFE
@@ -201,6 +252,18 @@ shapes:
     box: LEATHER WHIP
     scale: 0.775
     sheet: w15
+  leather_whip_rest:
+    box: LEATHER WHIP REST
+    scale: 0.775
+    sheet: w31
+  leather_whip_wind:
+    box: LEATHER WHIP WIND
+    scale: 0.6
+    sheet: w32
+  leviathan_spine:
+    box: LEVIATHAN SPINE
+    scale: 0.806
+    sheet: w30
   light_axe:
     box: LIGHT AXE
     sheet: w4
@@ -210,6 +273,12 @@ shapes:
     sheet: w13
   long_bow:
     box: LONG BOW
+    sheet: w27
+  long_bow_drawn:
+    box: LONG BOW DRAWN
+    sheet: w27b
+  long_bow_w12c:
+    box: LONG BOW
     sheet: w12c
   long_rifle:
     box: LONG RIFLE
@@ -218,6 +287,9 @@ shapes:
   long_sword:
     box: LONG SWORD
     sheet: w1
+  lufenian_codex:
+    box: LUFENIAN CODEX
+    sheet: w28
   mage_staff:
     box: MAGE STAFF
     sheet: w7
@@ -225,9 +297,16 @@ shapes:
     box: MAIN GAUCHE
     scale: 0.84
     sheet: w24
+  mandolin:
+    box: MANDOLIN
+    sheet: w28
   masamune:
     box: MASAMUNE
     sheet: w4
+  masters_kit:
+    box: MASTERS KIT
+    scale: 0.354
+    sheet: w29
   matchlock:
     box: MATCHLOCK
     scale: 0.73
@@ -240,6 +319,12 @@ shapes:
     scale: 0.637
     sheet: w17
   mythril_bow:
+    box: MYTHRIL BOW
+    sheet: w27
+  mythril_bow_drawn:
+    box: MYTHRIL BOW DRAWN
+    sheet: w27b
+  mythril_bow_w12c:
     box: MYTHRIL BOW
     sheet: w12c
   mythril_chakram:
@@ -277,6 +362,10 @@ shapes:
   mythril_sword:
     box: MYTHRIL SWORD
     sheet: w5
+  mythril_tools:
+    box: MYTHRIL TOOLS
+    scale: 0.354
+    sheet: w29
   naginata:
     box: NAGINATA
     sheet: w11
@@ -310,6 +399,14 @@ shapes:
   palantir:
     box: PALANTIR
     sheet: w21
+  paper_fan:
+    box: PAPER FAN
+    scale: 0.69
+    sheet: w29b
+  philosophers_flask:
+    box: PHILOSOPHERS FLASK
+    scale: 0.733
+    sheet: w30
   pike:
     box: PIKE
     sheet: w11
@@ -319,6 +416,9 @@ shapes:
   power_staff:
     box: POWER STAFF
     sheet: w7
+  primer:
+    box: PRIMER
+    sheet: w28
   ragnarok:
     box: RAGNAROK
     scale: 0.767
@@ -365,14 +465,30 @@ shapes:
     sheet: w18
   short_bow:
     box: SHORT BOW
+    sheet: w27
+  short_bow_drawn:
+    box: SHORT BOW DRAWN
+    sheet: w27b
+  short_bow_w12c:
+    box: SHORT BOW
     sheet: w12c
   short_sword:
     box: SHORT SWORD
     sheet: w1
+  silk_fan:
+    box: SILK FAN
+    scale: 0.69
+    sheet: w29b
   silver_axe:
     box: SILVER AXE
     scale: 1
     sheet: w8
+  silver_harp:
+    box: SILVER HARP
+    sheet: w28
+  sirens_lyre:
+    box: SIRENS LYRE
+    sheet: w28
   skullbreaker:
     box: SKULLBREAKER
     scale: 0.671
@@ -396,6 +512,14 @@ shapes:
     box: THORN WHIP
     scale: 0.775
     sheet: w15
+  thorn_whip_rest:
+    box: THORN WHIP REST
+    scale: 0.775
+    sheet: w31
+  thorn_whip_wind:
+    box: THORN WHIP WIND
+    scale: 0.6
+    sheet: w32
   threshing_flail:
     box: THRESHING FLAIL
     scale: 0.633
@@ -407,6 +531,10 @@ shapes:
     box: TITANS MAUL
     scale: 1
     sheet: w25
+  tool_roll:
+    box: TOOL ROLL
+    scale: 0.326
+    sheet: w29
   trident:
     box: TRIDENT
     sheet: w9
@@ -416,6 +544,10 @@ shapes:
   vorpal_sword:
     box: VORPAL SWORD
     sheet: w6b
+  war_fan:
+    box: WAR FAN
+    scale: 0.64
+    sheet: w29b
   war_hammer:
     box: WAR HAMMER
     scale: 1
@@ -423,6 +555,10 @@ shapes:
   were_sword:
     box: WERE SWORD
     sheet: w5
+  whalers_harpoon:
+    box: WHALERS HARPOON
+    scale: 0.777
+    sheet: w30
   witchbane:
     box: WITCHBANE
     scale: 0.643
@@ -1293,6 +1429,220 @@ sheets:
       sheet: w26
     sha256: 8cad5835f76c4d8d364979422dadab04b0d22e0c8192edaf1649ac537d68be46
     tool: ChatGPT (user Drive pipeline)
+  w27:
+    file: user_art/weapons/w27.png
+    layout:
+      boxes:
+        ARTEMIS BOW:
+        - 55
+        - 833
+        - 418
+        - 943
+        KILLER BOW:
+        - 55
+        - 648
+        - 400
+        - 747
+        LONG BOW:
+        - 54
+        - 267
+        - 417
+        - 362
+        MYTHRIL BOW:
+        - 55
+        - 457
+        - 400
+        - 554
+        SHORT BOW:
+        - 54
+        - 81
+        - 353
+        - 165
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - SHORT BOW
+        - 36
+      - - LONG BOW
+        - 44
+      - - MYTHRIL BOW
+        - 42
+      - - KILLER BOW
+        - 42
+      - - ARTEMIS BOW
+        - 44
+      sheet: w27
+    sha256: dfb01bb54d21e86ca7a0cea84bb035c3bc847c3e3d7c1eb22bbbad492dd9418c
+    tool: Gemini (web, pass RW)
+  w27b:
+    file: user_art/weapons/w27b.png
+    layout:
+      boxes:
+        ARTEMIS BOW DRAWN:
+        - 54
+        - 798
+        - 418
+        - 968
+        KILLER BOW DRAWN:
+        - 55
+        - 613
+        - 400
+        - 775
+        LONG BOW DRAWN:
+        - 54
+        - 235
+        - 418
+        - 396
+        MYTHRIL BOW DRAWN:
+        - 54
+        - 424
+        - 400
+        - 584
+        SHORT BOW DRAWN:
+        - 54
+        - 44
+        - 353
+        - 207
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - SHORT BOW DRAWN
+        - 36
+      - - LONG BOW DRAWN
+        - 44
+      - - MYTHRIL BOW DRAWN
+        - 42
+      - - KILLER BOW DRAWN
+        - 42
+      - - ARTEMIS BOW DRAWN
+        - 44
+      sheet: w27b
+    sha256: 1d95870380c834a482d905e5abcee28c6e8f0abb1f8d8607f6dafd6c48202795
+    tool: Gemini (web, pass RW)
+  w28:
+    file: user_art/weapons/w28.png
+    layout:
+      boxes:
+        GRIMOIRE:
+        - 54
+        - 695
+        - 186
+        - 800
+        LUFENIAN CODEX:
+        - 54
+        - 851
+        - 194
+        - 960
+        MANDOLIN:
+        - 54
+        - 52
+        - 290
+        - 160
+        PRIMER:
+        - 54
+        - 539
+        - 177
+        - 632
+        SILVER HARP:
+        - 54
+        - 203
+        - 274
+        - 327
+        SIRENS LYRE:
+        - 54
+        - 363
+        - 288
+        - 487
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - MANDOLIN
+        - 28
+      - - SILVER HARP
+        - 26
+      - - SIRENS LYRE
+        - 28
+      - - PRIMER
+        - 14
+      - - GRIMOIRE
+        - 15
+      - - LUFENIAN CODEX
+        - 16
+      sheet: w28
+    sha256: aab7fd4a99be32116148178f6759a48f0ecf724b0517b36a6ae379fd2bbeb334
+    tool: Gemini (web, pass RW)
+  w29:
+    file: user_art/weapons/w29.png
+    layout:
+      boxes:
+        MASTERS KIT:
+        - 54
+        - 838
+        - 562
+        - 980
+        MYTHRIL TOOLS:
+        - 54
+        - 684
+        - 562
+        - 811
+        TOOL ROLL:
+        - 60
+        - 531
+        - 562
+        - 646
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - TOOL ROLL
+        - 20
+      - - MYTHRIL TOOLS
+        - 22
+      - - MASTERS KIT
+        - 22
+      sheet: w29
+    sha256: 46e8598d0e9e8a57be34f9bcd415f279dac3cc0c6a31ca41e1fc51f48eaf9e3c
+    tool: Gemini (web, pass RW)
+  w29b:
+    file: user_art/weapons/w29b.png
+    layout:
+      boxes:
+        PAPER FAN:
+        - 65
+        - 45
+        - 261
+        - 334
+        SILK FAN:
+        - 65
+        - 368
+        - 262
+        - 656
+        WAR FAN:
+        - 45
+        - 675
+        - 262
+        - 999
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - PAPER FAN
+        - 14
+      - - SILK FAN
+        - 15
+      - - WAR FAN
+        - 16
+      sheet: w29b
+    sha256: f5304e5831b1173b98c3108a7a4a8637c3c0cd404a4232e53af2028a95502d85
+    tool: Gemini (web, pass RW)
   w3:
     file: user_art/weapons/w3.png
     layout:
@@ -1347,6 +1697,154 @@ sheets:
       sheet: w3
     sha256: f844e06d60fae2c04dbb162385609244241720c78b6f3e04bc19777bf9066105
     tool: ChatGPT (user Drive pipeline)
+  w30:
+    file: user_art/weapons/w30.png
+    layout:
+      boxes:
+        ACID FLASK:
+        - 54
+        - 538
+        - 202
+        - 635
+        FIRE FLASK:
+        - 54
+        - 698
+        - 218
+        - 796
+        FISHING HARPOON:
+        - 54
+        - 76
+        - 524
+        - 138
+        LEVIATHAN SPINE:
+        - 55
+        - 382
+        - 562
+        - 471
+        PHILOSOPHERS FLASK:
+        - 54
+        - 855
+        - 218
+        - 955
+        WHALERS HARPOON:
+        - 54
+        - 229
+        - 560
+        - 311
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - FISHING HARPOON
+        - 46
+      - - WHALERS HARPOON
+        - 48
+      - - LEVIATHAN SPINE
+        - 50
+      - - ACID FLASK
+        - 13
+      - - FIRE FLASK
+        - 14
+      - - PHILOSOPHERS FLASK
+        - 14
+      sheet: w30
+    sha256: 31c166b1b4abf6aaade0e7c86a329b5466d6b36f12967317ca9be38747c7dd79
+    tool: Gemini (web, pass RW)
+  w31:
+    file: user_art/weapons/w31.png
+    layout:
+      boxes:
+        CHAIN WHIP REST:
+        - 56
+        - 228
+        - 162
+        - 405
+        DRAGON WHISKER REST:
+        - 55
+        - 798
+        - 152
+        - 976
+        FIRE LASH REST:
+        - 55
+        - 608
+        - 152
+        - 786
+        LEATHER WHIP REST:
+        - 55
+        - 38
+        - 156
+        - 216
+        THORN WHIP REST:
+        - 48
+        - 419
+        - 159
+        - 596
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - LEATHER WHIP REST
+        - 11
+      - - CHAIN WHIP REST
+        - 11
+      - - THORN WHIP REST
+        - 11
+      - - FIRE LASH REST
+        - 11
+      - - DRAGON WHISKER REST
+        - 11
+      sheet: w31
+    sha256: 4ec878540c003f0387147667b1ab5ba95a4ef00ebc798e0b79bb23984c9ab6ce
+    tool: Gemini (web, pass RW)
+  w32:
+    file: user_art/weapons/w32.png
+    layout:
+      boxes:
+        CHAIN WHIP WIND:
+        - 55
+        - 224
+        - 569
+        - 396
+        DRAGON WHISKER WIND:
+        - 55
+        - 798
+        - 559
+        - 969
+        FIRE LASH WIND:
+        - 56
+        - 608
+        - 559
+        - 779
+        LEATHER WHIP WIND:
+        - 56
+        - 35
+        - 559
+        - 206
+        THORN WHIP WIND:
+        - 55
+        - 409
+        - 559
+        - 595
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - LEATHER WHIP WIND
+        - 26
+      - - CHAIN WHIP WIND
+        - 26
+      - - THORN WHIP WIND
+        - 26
+      - - FIRE LASH WIND
+        - 26
+      - - DRAGON WHISKER WIND
+        - 26
+      sheet: w32
+    sha256: ee295dad25a4e425f5761e14f900774c3917319870948ffe41cab65cda01ad55
+    tool: Gemini (web, pass RW)
   w4:
     file: user_art/weapons/w4.png
     layout:

@@ -67,6 +67,15 @@ export function namedFrame(name: string, tick = 0): NamedFrame {
   }
 }
 
+/** Pass RW: a hero frame of a weapon profile's attack (its keys and bridges, the core attack keys). */
+export function profileStrikeFrame(name: string): boolean {
+  return /^(slash|heavy|thrust|punch|bow|gun|atk)_|^attack$/.test(name);
+}
+/** Pass RW: any attack frame: a profile's, or a move's own key or bridge (`mv_<id>_k1`). */
+export function strikeFrame(name: string): boolean {
+  return profileStrikeFrame(name) || name.startsWith('mv_');
+}
+
 /** Pass RA E8: the named weapon frame a move's `overlay: named` step shows (`whirl` alternates as the flail key does). */
 export function namedStepFrame(frame: 'rest' | 'wind' | 'whirl' | 'snap', tick = 0): NamedFrame {
   return frame === 'whirl' ? (Math.floor(tick / WHIRL_STEP) % 2 ? 'whirl_b' : 'whirl_a') : frame;

@@ -50,6 +50,8 @@ families:
   claw: {lines: [monk, automaton, barbarian], promoted: []}
   spear: {lines: [shieldmaiden, diver, legionnaire, landsknecht, barbarian], promoted: []}
   polearm: {lines: [landsknecht, ronin, barbarian], promoted: []}
+  harpoon: {lines: [diver, barbarian], promoted: []}             # pass RW (docs/REMIX_GEAR_PLAN.md 14.2)
+  flask: {lines: [apothecary, barbarian], promoted: []}          # pass RW
   bow: {lines: [hunter, ronin, barbarian], promoted: []}
   crossbow: {lines: [witch_hunter, hunter, tinker, barbarian], promoted: []}
   musket: {lines: [arquebusier, barbarian], promoted: []}
@@ -267,6 +269,7 @@ rules:
       chakram: {stat: finesse, reach: ranged}
       kusarigama: {stat: finesse}
       bow: {stat: finesse, reach: ranged}
+      flask: {stat: finesse, reach: ranged}     # pass RW: thrown from the hero's place
       axe: {pierce: 0.25, recovery: 1.2}
       hammer: {pierce: 0.25, recovery: 1.2}
       flail: {pierce: 0.25, recovery: 1.2}
@@ -276,7 +279,7 @@ rules:
       crossbow: {stat: fixed, pierce: 0.4, reload: 2.6, reach: ranged}
   weapons:
     # D-RG10: the barbarian line off the axe and hammer
-    - {lines: [barbarian], families: [sword, great_sword, katana, rapier, knife, claw, spear, polearm, whip, mace, chakram, flail, kusarigama, scythe, nunchaku], attack: 0.75, hit: 0, crit: 0.5}
+    - {lines: [barbarian], families: [sword, great_sword, katana, rapier, knife, claw, spear, polearm, harpoon, flask, whip, mace, chakram, flail, kusarigama, scythe, nunchaku], attack: 0.75, hit: 0, crit: 0.5}
     - {lines: [barbarian], families: [bow, crossbow, musket, pistol], attack: 0.5, hit: 0, crit: 0}
     - {lines: [barbarian], families: [staff, orb], attack: 0.5, hit: 0, crit: 0.5}
     # step B2: percentage armour no longer takes its toll on each of the monk's many blows, so the bare hands give some back

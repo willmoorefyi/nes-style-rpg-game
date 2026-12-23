@@ -178,6 +178,10 @@ sheets:
     file: user_art/items/ri7.png
     sha256: b8e795d4e9a18bd6887fc74db04cba07e3e084bbeb458905d967526ab95f420b
     boxes: {studded_leather: [36, 64, 476, 325], wyvern_leather: [548, 64, 988, 325], drakescale_jerkin: [1060, 64, 1500, 325], mystic_robe: [36, 405, 476, 666], robe_of_stars: [548, 405, 988, 666], behemoth_hide: [1060, 405, 1500, 666], skyfarers_greatcoat: [36, 746, 476, 1007], starsteel_hauberk: [548, 746, 988, 1007], crystal_plate: [1060, 746, 1500, 1007]}
+  rw21:
+    file: user_art/items/rw21.png
+    sha256: 2a678d0cb1f3e71b212366290f5dd52d481b392e2e284f7511fdd5aa81be4ef8
+    boxes: {fishing_harpoon: [65, 49, 1300, 270], whalers_harpoon: [65, 309, 1300, 530], leviathan_spine: [65, 569, 1300, 790], acid_flask: [65, 829, 1300, 1050], fire_flask: [65, 1089, 1300, 1310], philosophers_flask: [65, 1349, 1300, 1570]}
 items:
   small_knife: {sheet: pw1, brief: "short plain steel blade with a single edge, simple brown wooden grip, no guard; the smallest and plainest blade"}
   large_dagger: {sheet: pw1, brief: "long double-edged steel dagger, short brass cross-guard, dark leather grip; twice the knife's blade length"}
@@ -436,4 +440,10 @@ items:
   skyfarers_greatcoat: {sheet: ri7, brief: "long sky-blue airship captain's greatcoat with brass buttons, a fur collar and goggles hung at the lapel"}
   starsteel_hauberk: {sheet: ri7, brief: "knee-length shirt of fine blue-silver chain mail that glitters like stars, a plain steel collar"}
   crystal_plate: {sheet: ri7, brief: "full breastplate and pauldrons of faceted clear blue crystal edged in white gold"}
+  fishing_harpoon: {sheet: rw21, brief: "plain fisherman's harpoon, pale wooden shaft, small iron head with one backward barb on each side, an iron ring at the butt"}
+  whalers_harpoon: {sheet: rw21, brief: "heavy whaler's harpoon, dark wooden shaft bound with tarred cord, long steel head with two pairs of barbs, a steel ring at the butt"}
+  leviathan_spine: {sheet: rw21, brief: "legendary harpoon of pale blue-green sea-monster bone with knuckled shaft, broad serrated fin-like head with large curved barbs, a pearl at the socket"}
+  acid_flask: {sheet: rw21, brief: "small round-bottomed glass flask of bright yellow-green acid with a brown cork"}
+  fire_flask: {sheet: rw21, brief: "small conical glass flask of glowing orange-red liquid, wax-sealed cork with a short rag wick"}
+  philosophers_flask: {sheet: rw21, brief: "ornate round flask of gold-banded glass holding swirling violet and gold liquid, a golden stopper"}
 pending: []

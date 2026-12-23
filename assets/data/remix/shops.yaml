@@ -25,7 +25,7 @@
 - id: pravoka_weapon
   type: weapon
   name: Pravoka Weapons
-  inventory: [hammer, short_sword, hand_axe, scimitar, threshing_flail, iron_knuckles]
+  inventory: [hammer, short_sword, hand_axe, scimitar, threshing_flail, iron_knuckles, fishing_harpoon, acid_flask]
 
 - id: pravoka_armor
   type: armor
@@ -74,7 +74,7 @@
 - id: crescent_weapon
   type: weapon
   name: Crescent Weapons
-  inventory: [mythril_knife, mythril_sword, mythril_hammer, silver_axe, mythril_spear, naginata, mythril_bow, mythril_crossbow, mythril_musket, thorn_whip, mythril_mace, mythril_chakram, mythril_flail, ashura, mythril_rapier, rowan_staff, sabretooth_claw]
+  inventory: [mythril_knife, mythril_sword, mythril_hammer, silver_axe, mythril_spear, naginata, mythril_bow, mythril_crossbow, mythril_musket, thorn_whip, mythril_mace, mythril_chakram, mythril_flail, ashura, mythril_rapier, rowan_staff, sabretooth_claw, whalers_harpoon, fire_flask]
 
 - id: crescent_armor
   type: armor

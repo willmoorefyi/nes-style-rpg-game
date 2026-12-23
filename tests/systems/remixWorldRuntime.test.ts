@@ -71,7 +71,7 @@ describe('pass RP: Classic is untouched and the overlays swap in and out', () =>
     const beast = ClassRegistry.getClass('beastmaster');
     expect(RemixWorld.apply('remix')).toBe('remix');
     expect(item('bronze_sword').price).toBe(18);
-    expect(ItemRegistry.getAllByType('weapon')).toHaveLength(124);
+    expect(ItemRegistry.getAllByType('weapon')).toHaveLength(130);   // pass RW: six more (harpoons, flasks)
     expect(item('rapier')).not.toBe(rapier);   // RP2 F1: Remix holds its own copy of a classic piece
     expect(item('rapier').ownClass).toBe(true);
     expect(rapier.ownClass).toBeUndefined();   // and the classic record is not touched

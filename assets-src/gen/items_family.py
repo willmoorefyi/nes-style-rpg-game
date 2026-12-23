@@ -27,5 +27,7 @@ def families(path: Path = ITEMS, preview: Path | None = PREVIEW) -> dict[str, st
     extra = [REMIX] if path == ITEMS and REMIX.exists() else []
     extra += [preview] if preview is not None and preview.exists() else []
     for p in extra + [path]:
-        out.update({i["id"]: i["family"] for i in _rows(p) if i.get("type") == "weapon" and i.get("family")})
+        # pass RW: a Remix off-hand piece with a `family` (an instrument, a tome, a fan, a tool) is drawn as a weapon too
+        out.update({i["id"]: i["family"] for i in _rows(p)
+                    if i.get("family") and (i.get("type") == "weapon" or (p == REMIX and i.get("slot") == "shield"))})
     return out

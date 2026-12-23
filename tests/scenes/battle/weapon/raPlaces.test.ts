@@ -449,7 +449,7 @@ describe('pass RA E8: chain weapons', () => {
 
 describe('pass RA3: the preview items and class families', () => {
   it('the preview list: the whip stand-in, then the first Remix weapon of each family with no Classic item; the whip carries the nunchaku\'s named frames, stick and link in the atlas', () => {
-    expect(PREVIEW.map((w) => [w.id, w.family])).toEqual([['preview_whip', 'whip'], ['javelin', 'spear'], ['pike', 'polearm'], ['short_bow', 'bow'],
+    expect(PREVIEW.map((w) => [w.id, w.family])).toEqual([['preview_whip', 'whip'], ['javelin', 'spear'], ['fishing_harpoon', 'harpoon'], ['acid_flask', 'flask'], ['pike', 'polearm'], ['short_bow', 'bow'],
       ['light_crossbow', 'crossbow'], ['matchlock', 'musket'], ['cudgel', 'mace'], ['throwing_ring', 'chakram'], ['threshing_flail', 'flail'],
       ['kusarigama', 'kusarigama'], ['harvest_sickle', 'scythe'], ['flintlock', 'pistol'], ['crystal_orb', 'orb']]);
     expect(Object.keys(META.weapons.preview_whip.named!).sort()).toEqual(['rest', 'snap', 'whirl_a', 'whirl_b', 'wind']);

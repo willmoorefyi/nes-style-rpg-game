@@ -613,3 +613,43 @@ The 23 Remix weapons whose family already had shapes, on four Gemini sheets draw
 | `w26` | Labrys (pass RP3) | great axe (the Ogrekiller's length, grip and scale) |
 
 They take their family's motion, hold and grip, so nothing else changes. Gemini drew most of them larger than the reference: a shape row's `scale` brings each to its family's length, and each row of `gen/weapons.yaml` names its family envelope (`weapon_cut.py check`), except five whose guard or head is taller than the envelope allows by design (Flamberge, Zweihander, Ragnarok, Ogrekiller, Judgement Staff; length and grip still match) and the Kodachi (shorter on purpose). The Orichalcum is cut dagger-long, not knife-long: at the knife's 16 px its leaf blade does not read.
+
+## 14. Pass RW: every weapon family drawn for the attack moves (plan, 2026-12-23)
+
+The user's ruling (2026-12-23): fix the bow renders and the attack moves in Remix battles; every weapon has a render. Branch `rw-weapons`, cut from `ra` (pass RA's hero sheets and moves); the numbers per family are the RA session's brief (`$TF_WIP_DIR/review/ra/WEAPON_ART_BRIEF.md`, read from `weapon-motion.yaml` and the recorded rods). Rows of `docs/REMIX_ATTACK_OPEN_ISSUES.md` it closes: RA-I-117, 211, 204, 206, 207, 216, 217, 219, 209, 114.
+
+### 14.1 Steps
+
+| Step | What | Art | Code and data | Done when |
+|------|------|-----|---------------|-----------|
+| W0 | A hero's move plays in a Remix battle (RA-I-117) | none | `remix/remixMovePlayer.ts`, `remixStage.ts` | built: the move's keys, overlay states and projectile show inside the action's stage time; tests; `npm run play` |
+| W1 | Bows (RA-I-211): the five bows redrawn stave-horizontal at the hold's length, each with a drawn-string frame | sheet `w27`: 10 shapes (short 36 px, long 44, mythril 42, killer 42, artemis 44; depth 6 to 9; the drawn frame: string back 12 to 14 px behind the grip, an arrow nocked; same length within 2 px, same grip) | `weapons.yaml` `drawn: <shape>`; `weapon_cut.py` writes `drawn` / `drawnStone`; the `w12c` shapes are retired (rows renamed `*_w12c`, the sheet stays tracked) | the hunter, the ranger and the samurai show a bow of the rod's length upright at READY and the bent bow on key 2, in a Remix battle and on the pose pages; `weapon_cut.py check` |
+| W2 | The off-hand pieces the moves treat as weapons: instrument, tome, fan, tool (RA-I-217, 219, 207, 206) | sheets `w28`, `w29`: the 12 existing Remix pieces (Mandolin, Silver Harp, Siren's Lyre; Primer, Grimoire, Lufenian Codex; Paper Fan, Silk Fan, War Fan; Tool Roll as a spanner, Mythril Tools as a wrench, Master's Kit as a mallet), sizes of the brief (instrument 26 to 30, tome 14 to 16, fan 18 to 22 open, tool 18 to 24) | `weapons.yaml` rows; a `family` for a non-weapon row (`items_family`): `kit` reads `tool`; the party view shows the off-hand piece when the hero holds no weapon and its class has a move for the piece's family (to agree with the RA session: its file) | each piece shows in its class's move in a battle; no item, price or rule changes |
+| W3 | Harpoon and flask (RA-I-204, 216): no Remix item exists | sheet `w30`: 6 shapes (harpoon 44 to 50, barbed head left; flask 12 to 14, body left, neck right) | six new weapons (14.2), their access rows, family rules (harpoon as the spear; flask: `stat: finesse`, `reach: ranged`), shop rows by the placement rules (RP), item-card pictures by the IA route | the diver's `harpoon_throw` and the apothecary's `lob` fly the item's own sprite; the placement and cross-file tests pass with re-pinned counts |
+| W4 | Whip named frames (RA-I-209) | sheets `w31`, `w32`: 5 whips x `rest` (10 x 16), `wind` (20 to 30 x 25 to 32), `snap` (40 to 48 x 6 to 8) | `weapon_cut.py`: named frames for any shape row with `named:`; `whirl_a` / `whirl_b` repeat `wind`; `preview_whip` deleted | a lash shows coiled, wound and snapped frames on the beastmaster; `preview-weapons.yaml` has no whip row |
+| W5 | Flail and kusarigama as handle, chain and head (RA-I-114) | sheets `w33`, `w34`: 8 handles (12 to 18 px) and 8 heads (flail 6 to 9, sickle 12 to 16) | `weapon_cut.py`: `twoStick` with `head` from a `head: <shape>` row | the cleric's `lash` swings a hanging head; the rigid sprites are retired |
+
+Order: W0, W1, W3, W2, W4, W5 (the user's words first: moves, bows, families with nothing; then the weakest existing art). Each step is one commit with its own checks; a step whose renders are out of quota waits and the next code step goes on.
+
+### 14.2 The six new weapons (my call, for the user's eye; starting values, as every Remix record)
+
+| Family | Who | Item | Stage | Attack | Hit | Crit | Price | Note |
+|--------|-----|------|-------|--------|-----|------|-------|------|
+| harpoon | diver | Fishing Harpoon | 2 | 12 | 15 | 8 | 180 | the spear's rule and numbers between Javelin and Pilum |
+| | | Whaler's Harpoon | 5 | 23 | 20 | 17 | 4600 | as the Mythril Spear |
+| | | Leviathan Spine | 8 | 30 | 60 | 25 | 38000 | as Gungnir; bonus against aquatic enemies |
+| flask | apothecary | Acid Flask | 2 | 9 | 15 | 5 | 150 | thrown: ranged, finesse |
+| | | Fire Flask | 5 | 20 | 20 | 15 | 4200 | element fire |
+| | | Philosopher's Flask | 8 | 30 | 45 | 25 | 34000 | |
+
+### 14.3 Renders
+
+Gemini in the shared Chrome (the RA session is told when the tab is taken and freed, and the quota left), ChatGPT by the Drive route after its reset (2026-12-27) for anything Gemini refuses twice. The route of sections 12 and 13: `wlayout.py` guide and layout (tools repo `hw/`), a prompt per sheet with the style reference, `weapon_cut.py record`, a shape row's `scale` to the target length. One bow is cut and looked at upright on the hunter's READY (which side the string lands) before the other nine are judged.
+
+### 14.4 Checks (every art step)
+
+`weapon_cut.py check` and its selftest; `hero_weapon_lint.py`, `hero_weapon_visible.py`; the pins of `hero_hw_frames.json`; `tests/data/heroProfiles.test.ts` and the RA move tests; each new shape at 3 to 4x on magenta (`weapon_cut.py review`) for a broken outline, a lost string, a grip dot off the grip; a capture of one class per family in a Remix battle (`$TF_WIP_DIR/review/rw-weapons/`); `npm run play` under `timeout`.
+
+### 14.5 Not in this pass
+
+The musket lengths (the brief suggests 46 to 52 px on the arquebusier line), projectile art (arrow, shot), a muzzle flash, the `gun` to `musket` rename in `weapon-motion.yaml` (the RA session's), abilities or traits for the new weapons, any balance of them.

@@ -46,6 +46,19 @@ export function resolveMove(motion: Moves | null, classId: string, family: Weapo
   return { ...base, id: row.fallback, move: row.moves[row.fallback], fallback: true, groupOnly: true, projectile: null };
 }
 
+/** Pass RW (docs/REMIX_GEAR_PLAN.md 14): the piece a hero shows in its weapon hand. Remix off-hand pieces with a
+ *  `family` (an instrument, a tome, a fan, a tool) are what some moves are drawn for: the weapon when the class has a
+ *  move for its family; else the off-hand piece when the class has a move for the piece's family; else the weapon
+ *  (on the fallback move); with no weapon, the piece. A piece without a family (a shield) is never shown. */
+export function shownPiece<T extends { type: string; family?: WeaponFamily }>(motion: Moves | null, classId: string,
+  weapon: T | null, off: T | null): T | null {
+  const piece = off && off.type !== 'weapon' && off.family ? off : null;
+  if (!piece) return weapon;
+  const listed = (family: WeaponFamily | undefined): boolean => !!family && resolveMove(motion, classId, family)?.fallback === false;
+  if (weapon && (listed(weapon.family) || !listed(piece.family))) return weapon;
+  return { ...piece, type: 'weapon' };
+}
+
 /** The keys of move `id`: its frames are `mv_<id>_k1` .. `k<n>`, its bridges `mv_<id>_b1` .. `b<n>` (n: `moveKeyCount`). */
 export function moveKeys(id: string): MoveKeys {
   return `mv_${id}`;
