@@ -164,8 +164,10 @@ export class DebugScenarioLoader {
       if (id && !item) console.error(`Debug scenario ${scenario.id}: unknown ${field} item '${id}'`);
       return item;
     };
-    setDebugOffhands(scenario.party.map((m) => named(m.offhand, 'offhand')));
-    setDebugShownWeapons(scenario.party.map((m) => named(m.showWeapon, 'showWeapon')));
+    // a Remix off-hand piece with a family (an instrument, a tome, a fan, a tool) is shown as the weapon
+    const held = (i: ItemData | null): ItemData | null => (i && i.type !== 'weapon' && i.family ? { ...i, type: 'weapon' } : i);
+    setDebugOffhands(scenario.party.map((m) => held(named(m.offhand, 'offhand'))));
+    setDebugShownWeapons(scenario.party.map((m) => held(named(m.showWeapon, 'showWeapon'))));
     const trigger = new BattleTrigger(this.game);
     // no field scene listens over the title: end this battle here, once (victory / escape: pop back to the title;
     // defeat: Game Over, which offers Load and Title only as there is no map to retry on) (S6)

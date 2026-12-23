@@ -3,16 +3,7 @@
 # They are never registered in the item registry: no shop, chest, save or Equip screen can hold one, and `usableBy`
 # stays empty. An item is shaped as an items.yaml weapon; its id starts with `preview_` and its overlay sprite is its
 # row of assets-src/gen/weapons.yaml.
-# Since the merge with pass RG (2026-12-23) the other families' preview weapons are their first Remix items
-# (assets/data/remix/items.yaml: javelin, short_bow, light_crossbow, cudgel, crystal_orb, throwing_ring, ...), which
-# PreviewWeapons adds by itself. The whip stays: the lash moves show the nunchaku art's named frames (coiled at rest,
-# wind, snap), which the drawn Remix whips do not have yet (docs/REMIX_ATTACK_OPEN_ISSUES.md RA-I-209).
-- id: preview_whip
-  name: Whip
-  description: "Preview only: the whip family's stand-in."
-  type: weapon
-  family: whip
-  stats:
-    attack: 1
-  price: 0
-  usableBy: []
+# Empty since pass RW (2026-12-23): every family's preview weapon is its first Remix item or off-hand piece
+# (assets/data/remix/items.yaml), which PreviewWeapons adds by itself; `preview_whip` left when the drawn whips got
+# their named frames (coiled at rest, wind, snap). The file stays a list for the next family without art.
+[]

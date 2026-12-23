@@ -304,12 +304,12 @@ describe('pass RA E2: a move\'s animation in the weapon hands table', () => {
 
 describe('pass RA E1: the preview weapons', () => {
   const raw = parse(readFileSync('assets/data/preview-weapons.yaml', 'utf-8')) as ItemData[];
-  const spear = raw[0];
+  // the file is an empty list since pass RW (2026-12-23); a sample row for the validator's refusals
+  const spear = { id: 'preview_whip', name: 'Whip', description: 'Preview only.', type: 'weapon', family: 'whip', stats: { attack: 1 }, price: 0, usableBy: [] } as unknown as ItemData;
 
-  it('one item since the merge with pass RG (the whip: the others\' families have drawn Remix items), a weapon of its family nobody equips', () => {
-    const items = validatePreviewWeapons(raw);
-    expect(items.map((i) => [i.id, i.type, i.family, i.usableBy])).toEqual(['whip']
-      .map((f) => [`preview_${f}`, 'weapon', f, []]));
+  it('no item since pass RW (every family has drawn Remix items or pieces); a sample row is a weapon of its family nobody equips', () => {
+    expect(validatePreviewWeapons(raw)).toEqual([]);
+    expect(validatePreviewWeapons([spear]).map((i) => [i.id, i.type, i.family, i.usableBy])).toEqual([['preview_whip', 'weapon', 'whip', []]]);
   });
 
   it('never a Classic item: no id of items.yaml, every family is one a class family names', () => {

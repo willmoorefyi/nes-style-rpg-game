@@ -347,7 +347,7 @@ describe('pass RA E7: place dual', () => {
 });
 
 describe('pass RA E8: chain weapons', () => {
-  const WHIP = preview('preview_whip');
+  const WHIP = preview('leather_whip');
   const cfg = MOTION.twoStick!;
   const nun = META.weapons.wooden_nunchaku;
   /** The real atlas with a flail and a kusarigama on the nunchaku's art (the second with a head of its own: the staff). */
@@ -448,12 +448,16 @@ describe('pass RA E8: chain weapons', () => {
 });
 
 describe('pass RA3: the preview items and class families', () => {
-  it('the preview list: the whip stand-in, then the first Remix weapon of each family with no Classic item; the whip carries the nunchaku\'s named frames, stick and link in the atlas', () => {
-    expect(PREVIEW.map((w) => [w.id, w.family])).toEqual([['preview_whip', 'whip'], ['javelin', 'spear'], ['fishing_harpoon', 'harpoon'], ['acid_flask', 'flask'], ['pike', 'polearm'], ['short_bow', 'bow'],
-      ['light_crossbow', 'crossbow'], ['matchlock', 'musket'], ['cudgel', 'mace'], ['throwing_ring', 'chakram'], ['threshing_flail', 'flail'],
-      ['kusarigama', 'kusarigama'], ['harvest_sickle', 'scythe'], ['flintlock', 'pistol'], ['crystal_orb', 'orb']]);
-    expect(Object.keys(META.weapons.preview_whip.named!).sort()).toEqual(['rest', 'snap', 'whirl_a', 'whirl_b', 'wind']);
-    expect(META.weapons.preview_whip.twoStick).toBeDefined();
+  it('the preview list: no stand-in is left (pass RW): the first Remix weapon, or off-hand piece with a family, of each family with no Classic item; the whip carries its own named frames', () => {
+    expect(PREVIEW.map((w) => [w.id, w.family])).toEqual([['javelin', 'spear'], ['fishing_harpoon', 'harpoon'], ['acid_flask', 'flask'], ['pike', 'polearm'], ['short_bow', 'bow'],
+      ['light_crossbow', 'crossbow'], ['matchlock', 'musket'], ['leather_whip', 'whip'], ['cudgel', 'mace'], ['throwing_ring', 'chakram'], ['threshing_flail', 'flail'],
+      ['kusarigama', 'kusarigama'], ['harvest_sickle', 'scythe'], ['flintlock', 'pistol'], ['crystal_orb', 'orb'],
+      ['mandolin', 'instrument'], ['primer', 'tome'], ['tool_roll', 'tool'], ['paper_fan', 'fan']]);
+    expect(PREVIEW.every((w) => w.type === 'weapon')).toBe(true);   // the four pieces are shown as weapons
+    expect(Object.keys(META.weapons.leather_whip.named!).sort()).toEqual(['rest', 'snap', 'whirl_a', 'whirl_b', 'wind']);
+    expect(META.weapons.leather_whip.twoStick).toBeUndefined();
+    expect(META.weapons.preview_whip).toBeUndefined();
+    expect(parse(readFileSync('assets/data/preview-weapons.yaml', 'utf-8'))).toEqual([]);
     // drawn art, no stand-in shape (pass RG)
     expect(['crystal_orb', 'cudgel', 'throwing_ring'].map((id) => [META.weapons[id].shape, META.weapons[id].standIn])).toEqual([['crystal_orb', undefined], ['cudgel', undefined], ['throwing_ring', undefined]]);
   });
@@ -470,7 +474,7 @@ describe('pass RA3: the preview items and class families', () => {
     const cls = (id: string) => CLASSES.find((c) => c.id === id)!;
     const ids = (id: string) => playlist('moves', cls(id), ItemRegistry.getAllByType('weapon'), MOTION, [], PREVIEW).map((p) => p.weapon?.id);
     expect(ids('barbarian').slice(0, PREVIEW.length).sort()).toEqual(PREVIEW.map((w) => w.id).sort());   // every preview item
-    expect(ids('beastmaster')[0]).toBe('preview_whip');
+    expect(ids('beastmaster')[0]).toBe('leather_whip');
     expect(ids('gravity_adept').slice(0, 3)).toEqual(['crystal_orb', 'cudgel', 'throwing_ring']);
   });
 });

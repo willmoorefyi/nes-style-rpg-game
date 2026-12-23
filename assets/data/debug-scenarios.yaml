@@ -6138,9 +6138,9 @@
 # only), BEAS2 cracks its Classic nunchaku the same way (the lash; ruling 2026-12-22: no axe, no knife, no cut),
 # BEAS3 rakes bare-handed on a lunge.
 - id: ra_beastmaster_fight
-  name: "RA3 - three beastmasters (the preview whip, a nunchaku, bare hands) against two goblins, a normal battle"
+  name: "RA3 - three beastmasters (the leather whip, a nunchaku, bare hands) against two goblins, a normal battle"
   party:
-    - { class: beastmaster, name: BEAS, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_whip }
+    - { class: beastmaster, name: BEAS, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: leather_whip }
     - { class: beastmaster, name: BEAS2, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [] }
     - { class: beastmaster, name: BEAS3, level: 20, equipment: [leather_armor], spells: [] }
   items: { potion: 5 }
@@ -6150,9 +6150,9 @@
 # grips; the claw lands on the enemy), SUMM3 rakes with a cat claw on a lunge (ruling 2026-12-22: no knife, no axe),
 # SUMM4 rakes bare-handed.
 - id: ra_summoner_fight
-  name: "RA3 - four summoners (the preview whip, a staff, a cat claw, bare hands) against two goblins, a normal battle"
+  name: "RA3 - four summoners (the leather whip, a staff, a cat claw, bare hands) against two goblins, a normal battle"
   party:
-    - { class: summoner, name: SUMM, level: 30, equipment: [iron_nunchaku, leather_armor], spells: [], showWeapon: preview_whip }
+    - { class: summoner, name: SUMM, level: 30, equipment: [iron_nunchaku, leather_armor], spells: [], showWeapon: leather_whip }
     - { class: summoner, name: SUMM2, level: 30, equipment: [iron_nunchaku, leather_armor], spells: [], showWeapon: staff }
     - { class: summoner, name: SUMM3, level: 30, equipment: [iron_nunchaku, leather_armor], spells: [], showWeapon: cat_claw }
     - { class: summoner, name: SUMM4, level: 30, equipment: [leather_armor], spells: [] }
@@ -6173,9 +6173,9 @@
 # A normal battle, as ra_hunter_fight: ARQB fires the light crossbow standing, ARQB2 cuts with a knife on a dash
 # (`showWeapon`: the view and the move only; the battle maths stays on the equipped knife).
 - id: ra_arquebusier_fight
-  name: "RA4 - two arquebusiers (the light crossbow, a knife) against two goblins, a normal battle"
+  name: "RA4 - two arquebusiers (the matchlock, a knife) against two goblins, a normal battle"
   party:
-    - { class: arquebusier, name: ARQB, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: light_crossbow }
+    - { class: arquebusier, name: ARQB, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: matchlock }
     - { class: arquebusier, name: ARQB2, level: 20, equipment: [small_knife, leather_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
@@ -6192,9 +6192,9 @@
 # A normal battle: RIFL fires the light crossbow from one knee, RIFL2 cuts with a knife, RIFL3 holds a nunchaku
 # (the ninja's gear: the fallback cut on the knife group's grips, the second stick tucked at READY).
 - id: ra_rifleman_fight
-  name: "RA4 - three riflemen (the light crossbow, a knife, a nunchaku) against two goblins, a normal battle"
+  name: "RA4 - three riflemen (the matchlock, a knife, a nunchaku) against two goblins, a normal battle"
   party:
-    - { class: rifleman, name: RIFL, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: light_crossbow }
+    - { class: rifleman, name: RIFL, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: matchlock }
     - { class: rifleman, name: RIFL2, level: 30, equipment: [small_knife, leather_armor], spells: [] }
     - { class: rifleman, name: RIFL3, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
   items: { potion: 5 }
@@ -6256,11 +6256,11 @@
 # A normal battle: FENC lunges with a rapier, FENC2 with a knife, FENC3 lashes the preview whip (`showWeapon`: the view
 # and the move only; the battle maths stays on the equipped knife).
 - id: ra_fencer_fight
-  name: "RA4 - three fencers (a rapier, a knife, the preview whip) against two goblins, a normal battle"
+  name: "RA4 - three fencers (a rapier, a knife, the leather whip) against two goblins, a normal battle"
   party:
     - { class: fencer, name: FENC, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: rapier }
     - { class: fencer, name: FENC2, level: 20, equipment: [small_knife, leather_armor], spells: [] }
-    - { class: fencer, name: FENC3, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_whip }
+    - { class: fencer, name: FENC3, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: leather_whip }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
@@ -6276,11 +6276,11 @@
 # A normal battle: DUEL feints and lunges with a rapier, DUEL2 with a knife, DUEL3 lashes the preview whip, DUEL4
 # holds a nunchaku (the ninja's gear: the fallback lunge on the fencing group's grips, the second stick tucked).
 - id: ra_duelist_fight
-  name: "RA4 - four duelists (a rapier, a knife, the preview whip, a nunchaku) against two goblins, a normal battle"
+  name: "RA4 - four duelists (a rapier, a knife, the leather whip, a nunchaku) against two goblins, a normal battle"
   party:
     - { class: duelist, name: DUEL, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: rapier }
     - { class: duelist, name: DUEL2, level: 30, equipment: [small_knife, leather_armor], spells: [] }
-    - { class: duelist, name: DUEL3, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_whip }
+    - { class: duelist, name: DUEL3, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: leather_whip }
     - { class: duelist, name: DUEL4, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
@@ -6299,11 +6299,11 @@
 # A normal battle: AERO swoops with a sabre, AERO2 with a knife, AERO3 fires the light crossbow in place
 # (`showWeapon`: the view and the move only; the battle maths stays on the equipped knife).
 - id: ra_aeronaut_fight
-  name: "RA5 - three aeronauts (a sabre, a knife, the light crossbow) against two goblins, a normal battle"
+  name: "RA5 - three aeronauts (a sabre, a knife, the matchlock) against two goblins, a normal battle"
   party:
     - { class: aeronaut, name: AERO, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: long_sword }
     - { class: aeronaut, name: AERO2, level: 20, equipment: [small_knife, leather_armor], spells: [] }
-    - { class: aeronaut, name: AERO3, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: light_crossbow }
+    - { class: aeronaut, name: AERO3, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: matchlock }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
@@ -6320,11 +6320,11 @@
 # swoops with a knife, SKYC3 spins and fires the light crossbow in both hands, SKYC4 holds a nunchaku (the ninja's
 # gear: the fallback swoop on the sword group's grips, the second stick tucked at rest).
 - id: ra_sky_captain_fight
-  name: "RA5 - four sky captains (sabre + off hand, a knife, the light crossbow, a nunchaku) against two goblins"
+  name: "RA5 - four sky captains (sabre + off hand, a knife, the matchlock, a nunchaku) against two goblins"
   party:
     - { class: sky_captain, name: SKYC, level: 30, equipment: [long_sword, leather_armor], spells: [], offhand: small_knife }
     - { class: sky_captain, name: SKYC2, level: 30, equipment: [small_knife, leather_armor], spells: [], offhand: small_knife }
-    - { class: sky_captain, name: SKYC3, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: light_crossbow }
+    - { class: sky_captain, name: SKYC3, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: matchlock }
     - { class: sky_captain, name: SKYC4, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
@@ -6380,7 +6380,7 @@
 - id: ra_dancer_hero
   name: "RA5 - dancer and blade dancer, their attack moves looping (the pirouette, the double spin)"
   party:
-    - { class: dancer_hero, name: DNCR, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife }
+    - { class: dancer_hero, name: DNCR, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: paper_fan }
     - { class: blade_dancer, name: BLDN, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife, offhand: small_knife }
   items: { potion: 5 }
   gold: 100
@@ -6390,10 +6390,10 @@
 # DNCR4 holds a nunchaku (the monk's gear: the fallback pirouette on the knife group's grips, the second stick tucked
 # at rest). `showWeapon`: the view and the move only; the battle maths stays on the equipped nunchaku.
 - id: ra_dancer_hero_fight
-  name: "RA5 - four dancers (a knife, the preview whip, the throwing ring, a nunchaku) against two goblins"
+  name: "RA5 - four dancers (the paper fan, the leather whip, the throwing ring, a nunchaku) against two goblins"
   party:
-    - { class: dancer_hero, name: DNCR, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife }
-    - { class: dancer_hero, name: DNCR2, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_whip }
+    - { class: dancer_hero, name: DNCR, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: paper_fan }
+    - { class: dancer_hero, name: DNCR2, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: leather_whip }
     - { class: dancer_hero, name: DNCR3, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: throwing_ring }
     - { class: dancer_hero, name: DNCR4, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [] }
   items: { potion: 5 }
@@ -6411,11 +6411,11 @@
 # A normal battle: BLDN spins with a sword and an off-hand knife, BLDN2 with two knives, BLDN3 lashes the preview
 # whip, BLDN4 holds a nunchaku (the master's gear: the fallback double spin on the knife group's grips).
 - id: ra_blade_dancer_fight
-  name: "RA5 - four blade dancers (sword + knife, two knives, the preview whip, a nunchaku) against two goblins"
+  name: "RA5 - four blade dancers (sword + knife, two paper fans, the leather whip, a nunchaku) against two goblins"
   party:
     - { class: blade_dancer, name: BLDN, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: long_sword, offhand: small_knife }
-    - { class: blade_dancer, name: BLDN2, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife, offhand: small_knife }
-    - { class: blade_dancer, name: BLDN3, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_whip }
+    - { class: blade_dancer, name: BLDN2, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: paper_fan, offhand: paper_fan }
+    - { class: blade_dancer, name: BLDN3, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: leather_whip }
     - { class: blade_dancer, name: BLDN4, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
@@ -6435,10 +6435,10 @@
 # fist a fifth of the way up the haft), DIVR4 with its long sword (no move lists a sword: the fallback lunge on the
 # knife group's grips). `showWeapon`: the view and the move only; the battle maths stays on the equipped sword.
 - id: ra_diver_fight
-  name: "RA shared rod - four divers (the javelin, a knife, a hammer, a long sword) against two goblins"
+  name: "RA shared rod - four divers (the javelin, the fishing harpoon, a hammer, a long sword) against two goblins"
   party:
     - { class: diver, name: DIVR, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: javelin }
-    - { class: diver, name: DIVR2, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: small_knife }
+    - { class: diver, name: DIVR2, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: fishing_harpoon }
     - { class: diver, name: DIVR3, level: 20, equipment: [long_sword, iron_armor], spells: [], showWeapon: mythril_hammer }
     - { class: diver, name: DIVR4, level: 20, equipment: [long_sword, iron_armor], spells: [] }
   items: { potion: 5 }
@@ -6459,10 +6459,10 @@
 # drop), ABYS4 holds a cat claw: the drill punch (sheet E; the gauntlet is a drill on the contact frame, no weapon is
 # drawn during the move). ra_abyssal_knight_punch has the bare-handed punch and the fallback.
 - id: ra_abyssal_knight_fight
-  name: "RA shared rod - four abyssal knights (the javelin, a knife, a hammer, a cat claw: the drill punch) against two goblins"
+  name: "RA shared rod - four abyssal knights (the javelin, the whaler's harpoon, a hammer, a cat claw: the drill punch) against two goblins"
   party:
     - { class: abyssal_knight, name: ABYS, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: javelin }
-    - { class: abyssal_knight, name: ABYS2, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: small_knife }
+    - { class: abyssal_knight, name: ABYS2, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: whalers_harpoon }
     - { class: abyssal_knight, name: ABYS3, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: mythril_hammer }
     - { class: abyssal_knight, name: ABYS4, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: cat_claw }
   items: { potion: 5 }
@@ -6580,11 +6580,11 @@
 # fifth of the way up it), TINK3 with a knife, TINK4 holds a nunchaku (the monk's gear: the fallback bonk on the
 # knife group's grips, the second stick tucked at rest). There is no tool item yet.
 - id: ra_tinker_fight
-  name: "RA shared rod - four tinkers (the light crossbow, a hammer, a knife, a nunchaku) against two goblins"
+  name: "RA shared rod - four tinkers (the light crossbow, a hammer, the tool roll, a nunchaku) against two goblins"
   party:
     - { class: tinker, name: TINK, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: light_crossbow }
     - { class: tinker, name: TINK2, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: mythril_hammer }
-    - { class: tinker, name: TINK3, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife }
+    - { class: tinker, name: TINK3, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: tool_roll }
     - { class: tinker, name: TINK4, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
@@ -6601,11 +6601,11 @@
 # A normal battle: MACH fires the light crossbow from the hip, MACH2 bonks with a hammer, MACH3 with a knife, MACH4
 # holds a nunchaku (the master's gear: the fallback bonk on the knife group's grips). There is no pistol item yet.
 - id: ra_machinist_fight
-  name: "RA shared rod - four machinists (the light crossbow, a hammer, a knife, a nunchaku) against two goblins"
+  name: "RA shared rod - four machinists (the light crossbow, a hammer, the mythril tools, a nunchaku) against two goblins"
   party:
     - { class: machinist, name: MACH, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: light_crossbow }
     - { class: machinist, name: MACH2, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: mythril_hammer }
-    - { class: machinist, name: MACH3, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife }
+    - { class: machinist, name: MACH3, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: mythril_tools }
     - { class: machinist, name: MACH4, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
@@ -6625,12 +6625,12 @@
 # (the kept pole copy's grips off the attack), CLRC4 a long sword (no move lists it: the fallback overhead on the
 # sword group's grips). There is no flail item yet: the lash is seen in ra_cleric's loop.
 - id: ra_cleric_fight
-  name: "RA shared rod - four clerics (the cudgel, a hammer, a staff, a long sword) against two goblins"
+  name: "RA shared rod - four clerics (the cudgel, a hammer, a staff, the threshing flail) against two goblins"
   party:
     - { class: cleric, name: CLRC, level: 20, equipment: [staff, cloth], spells: [], showWeapon: cudgel }
     - { class: cleric, name: CLRC2, level: 20, equipment: [staff, cloth], spells: [], showWeapon: mythril_hammer }
     - { class: cleric, name: CLRC3, level: 20, equipment: [staff, cloth], spells: [] }
-    - { class: cleric, name: CLRC4, level: 20, equipment: [staff, cloth], spells: [], showWeapon: long_sword }
+    - { class: cleric, name: CLRC4, level: 20, equipment: [staff, cloth], spells: [], showWeapon: threshing_flail }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
@@ -6645,11 +6645,11 @@
   heroAnim: moves
 # A normal battle: PLDN cuts down with a long sword, PLDN2 with the cudgel, PLDN3 a hammer, PLDN4 its staff.
 - id: ra_paladin_fight
-  name: "RA shared rod - four paladins (a long sword, the cudgel, a hammer, a staff) against two goblins"
+  name: "RA shared rod - four paladins (a long sword, the cudgel, the morning star, a staff) against two goblins"
   party:
     - { class: paladin, name: PLDN, level: 30, equipment: [staff, cloth], spells: [], showWeapon: long_sword }
     - { class: paladin, name: PLDN2, level: 30, equipment: [staff, cloth], spells: [], showWeapon: cudgel }
-    - { class: paladin, name: PLDN3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: mythril_hammer }
+    - { class: paladin, name: PLDN3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: morning_star }
     - { class: paladin, name: PLDN4, level: 30, equipment: [staff, cloth], spells: [] }
   items: { potion: 5 }
   gold: 100
@@ -6669,12 +6669,12 @@
 # staff and CLOK4 a hammer (no move lists them: the fallback tick thrust on the fencing group's grips; the staff is
 # the pole group's rule). There is no flail item yet: the pendulum is seen in ra_clockmaker's loop.
 - id: ra_clockmaker_fight
-  name: "RA shared rod - four clockmakers (a rapier, the throwing ring, a staff, a hammer) against two goblins"
+  name: "RA shared rod - four clockmakers (a rapier, the throwing ring, a staff, the threshing flail) against two goblins"
   party:
     - { class: clockmaker, name: CLOK, level: 20, equipment: [staff, cloth], spells: [], showWeapon: rapier }
     - { class: clockmaker, name: CLOK2, level: 20, equipment: [staff, cloth], spells: [], showWeapon: throwing_ring }
     - { class: clockmaker, name: CLOK3, level: 20, equipment: [staff, cloth], spells: [] }
-    - { class: clockmaker, name: CLOK4, level: 20, equipment: [staff, cloth], spells: [], showWeapon: mythril_hammer }
+    - { class: clockmaker, name: CLOK4, level: 20, equipment: [staff, cloth], spells: [], showWeapon: threshing_flail }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
@@ -6690,12 +6690,12 @@
 # A normal battle: CHRN thrusts a rapier, CHRN2 its staff (the tick thrust lists the staff: the drawn pole copy off
 # the attack), CHRN3 throws the throwing ring, CHRN4 holds a hammer (the fallback).
 - id: ra_chronomancer_fight
-  name: "RA shared rod - four chronomancers (a rapier, a staff, the throwing ring, a hammer) against two goblins"
+  name: "RA shared rod - four chronomancers (a rapier, a staff, the throwing ring, the morning star) against two goblins"
   party:
     - { class: chronomancer, name: CHRN, level: 30, equipment: [staff, cloth], spells: [], showWeapon: rapier }
     - { class: chronomancer, name: CHRN2, level: 30, equipment: [staff, cloth], spells: [] }
     - { class: chronomancer, name: CHRN3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: throwing_ring }
-    - { class: chronomancer, name: CHRN4, level: 30, equipment: [staff, cloth], spells: [], showWeapon: mythril_hammer }
+    - { class: chronomancer, name: CHRN4, level: 30, equipment: [staff, cloth], spells: [], showWeapon: morning_star }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
@@ -6715,10 +6715,10 @@
 # A normal battle: APTH flicks a small knife, APTH2 a rapier and APTH3 a long sword (no move lists them: the fallback
 # flick on the knife group's grips), APTH4 its staff (the rule's hold: no drawn copy).
 - id: ra_apothecary_fight
-  name: "RA shared rod - four apothecaries (a small knife, a rapier, a long sword, a staff) against two goblins"
+  name: "RA shared rod - four apothecaries (a small knife, the acid flask, a long sword, a staff) against two goblins"
   party:
     - { class: apothecary, name: APTH, level: 20, equipment: [staff, cloth], spells: [], showWeapon: small_knife }
-    - { class: apothecary, name: APTH2, level: 20, equipment: [staff, cloth], spells: [], showWeapon: rapier }
+    - { class: apothecary, name: APTH2, level: 20, equipment: [staff, cloth], spells: [], showWeapon: acid_flask }
     - { class: apothecary, name: APTH3, level: 20, equipment: [staff, cloth], spells: [], showWeapon: long_sword }
     - { class: apothecary, name: APTH4, level: 20, equipment: [staff, cloth], spells: [] }
   items: { potion: 5 }
@@ -6736,12 +6736,12 @@
 # A normal battle: PLGD raps with its staff (the cane rap, the kept pole copy's grips off the attack), PLGD2 flicks a
 # small knife, PLGD3 a rapier and PLGD4 a long sword (the fallback flick).
 - id: ra_plague_doctor_fight
-  name: "RA shared rod - four plague doctors (a staff, a small knife, a rapier, a long sword) against two goblins"
+  name: "RA shared rod - four plague doctors (a staff, a small knife, the fire flask, the threshing flail) against two goblins"
   party:
     - { class: plague_doctor, name: PLGD, level: 30, equipment: [staff, cloth], spells: [] }
     - { class: plague_doctor, name: PLGD2, level: 30, equipment: [staff, cloth], spells: [], showWeapon: small_knife }
-    - { class: plague_doctor, name: PLGD3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: rapier }
-    - { class: plague_doctor, name: PLGD4, level: 30, equipment: [staff, cloth], spells: [], showWeapon: long_sword }
+    - { class: plague_doctor, name: PLGD3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: fire_flask }
+    - { class: plague_doctor, name: PLGD4, level: 30, equipment: [staff, cloth], spells: [], showWeapon: threshing_flail }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
@@ -6780,11 +6780,11 @@
 # A normal battle: DRUD thumps with its staff, DRUD2 hooks and pulls with a small knife, DRUD3 lashes the preview
 # whip (the vine lash, the whip's wind and snap frames), DRUD4 thumps with the cudgel.
 - id: ra_druid_fight
-  name: "RA shared rod - four druids (a staff, a small knife, the preview whip, the cudgel) against two goblins"
+  name: "RA shared rod - four druids (a staff, a small knife, the leather whip, the cudgel) against two goblins"
   party:
     - { class: druid, name: DRUD, level: 30, equipment: [staff, cloth], spells: [] }
     - { class: druid, name: DRUD2, level: 30, equipment: [staff, cloth], spells: [], showWeapon: small_knife }
-    - { class: druid, name: DRUD3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: preview_whip }
+    - { class: druid, name: DRUD3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: leather_whip }
     - { class: druid, name: DRUD4, level: 30, equipment: [staff, cloth], spells: [], showWeapon: cudgel }
   items: { potion: 5 }
   gold: 100
@@ -6795,8 +6795,8 @@
 - id: ra_bard
   name: "RA shared rod - bard and virtuoso, their attack moves looping (the flourish cut, the strum, the windmill strum)"
   party:
-    - { class: bard, name: BARD, level: 20, equipment: [staff, cloth], spells: [], showWeapon: rapier }
-    - { class: virtuoso, name: VIRT, level: 30, equipment: [staff, cloth], spells: [], showWeapon: rapier }
+    - { class: bard, name: BARD, level: 20, equipment: [staff, cloth], spells: [], showWeapon: mandolin }
+    - { class: virtuoso, name: VIRT, level: 30, equipment: [staff, cloth], spells: [], showWeapon: silver_harp }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin]
@@ -6804,11 +6804,11 @@
 # A normal battle: BARD cuts with a rapier, BARD2 a small knife, BARD3 a long sword (no move lists it: the fallback
 # flourish cut on the fencing group's grips), BARD4 its staff (the rule's hold).
 - id: ra_bard_fight
-  name: "RA shared rod - four bards (a rapier, a small knife, a long sword, a staff) against two goblins"
+  name: "RA shared rod - four bards (a rapier, a small knife, the mandolin, a staff) against two goblins"
   party:
     - { class: bard, name: BARD, level: 20, equipment: [staff, cloth], spells: [], showWeapon: rapier }
     - { class: bard, name: BARD2, level: 20, equipment: [staff, cloth], spells: [], showWeapon: small_knife }
-    - { class: bard, name: BARD3, level: 20, equipment: [staff, cloth], spells: [], showWeapon: long_sword }
+    - { class: bard, name: BARD3, level: 20, equipment: [staff, cloth], spells: [], showWeapon: mandolin }
     - { class: bard, name: BARD4, level: 20, equipment: [staff, cloth], spells: [] }
   items: { potion: 5 }
   gold: 100
@@ -6817,18 +6817,18 @@
 - id: ra_virtuoso
   name: "RA shared rod - virtuoso, its attack moves looping (the flourish cut, the windmill strum)"
   party:
-    - { class: virtuoso, name: VIRT, level: 30, equipment: [staff, cloth], spells: [], showWeapon: rapier }
+    - { class: virtuoso, name: VIRT, level: 30, equipment: [staff, cloth], spells: [], showWeapon: silver_harp }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin]
   heroAnim: moves
 # A normal battle: VIRT cuts with a rapier, VIRT2 a small knife, VIRT3 a long sword, VIRT4 its staff.
 - id: ra_virtuoso_fight
-  name: "RA shared rod - four virtuosos (a rapier, a small knife, a long sword, a staff) against two goblins"
+  name: "RA shared rod - four virtuosos (a rapier, a small knife, the silver harp, a staff) against two goblins"
   party:
     - { class: virtuoso, name: VIRT, level: 30, equipment: [staff, cloth], spells: [], showWeapon: rapier }
     - { class: virtuoso, name: VIRT2, level: 30, equipment: [staff, cloth], spells: [], showWeapon: small_knife }
-    - { class: virtuoso, name: VIRT3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: long_sword }
+    - { class: virtuoso, name: VIRT3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: silver_harp }
     - { class: virtuoso, name: VIRT4, level: 30, equipment: [staff, cloth], spells: [] }
   items: { potion: 5 }
   gold: 100
@@ -6892,12 +6892,12 @@
 # A normal battle: WRLK stabs with its small knife, WRLK2 strikes with a staff (placed by the rule: no pole copy was
 # drawn), WRLK3 invokes with the crystal orb, WRLK4 a long sword (the fallback: the dagger stab).
 - id: ra_warlock_fight
-  name: "RA shared rod - four warlocks (a small knife, a staff, the crystal orb, a long sword) against two goblins"
+  name: "RA shared rod - four warlocks (a small knife, a staff, the crystal orb, the primer) against two goblins"
   party:
     - { class: warlock, name: WRLK, level: 20, equipment: [small_knife, cloth], spells: [] }
     - { class: warlock, name: WRLK2, level: 20, equipment: [small_knife, cloth], spells: [], showWeapon: staff }
     - { class: warlock, name: WRLK3, level: 20, equipment: [small_knife, cloth], spells: [], showWeapon: crystal_orb }
-    - { class: warlock, name: WRLK4, level: 20, equipment: [small_knife, cloth], spells: [], showWeapon: long_sword }
+    - { class: warlock, name: WRLK4, level: 20, equipment: [small_knife, cloth], spells: [], showWeapon: primer }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
@@ -6913,12 +6913,12 @@
 # A normal battle: NECRO stabs with its rune knife, NECR2 strikes with a staff (the drawn pole copy), NECR3 invokes
 # with the crystal orb, NECR4 a giant sword (the heavy group: no scythe exists, so it plays the fallback).
 - id: ra_necromancer_fight
-  name: "RA shared rod - four necromancers (a rune knife, a staff, the crystal orb, a giant sword) against two goblins"
+  name: "RA shared rod - four necromancers (a rune knife, a staff, the grimoire, the harvest sickle) against two goblins"
   party:
     - { class: necromancer, name: NECRO, level: 30, equipment: [rune_knife, black_robe, cap], spells: [] }
     - { class: necromancer, name: NECR2, level: 30, equipment: [rune_knife, black_robe, cap], spells: [], showWeapon: staff }
-    - { class: necromancer, name: NECR3, level: 30, equipment: [rune_knife, black_robe, cap], spells: [], showWeapon: crystal_orb }
-    - { class: necromancer, name: NECR4, level: 30, equipment: [rune_knife, black_robe, cap], spells: [], showWeapon: giant_sword }
+    - { class: necromancer, name: NECR3, level: 30, equipment: [rune_knife, black_robe, cap], spells: [], showWeapon: grimoire }
+    - { class: necromancer, name: NECR4, level: 30, equipment: [rune_knife, black_robe, cap], spells: [], showWeapon: harvest_sickle }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
@@ -6936,12 +6936,12 @@
 # A normal battle: SCHOL gestures with the crystal orb in place, SCHOL2 prods with a staff, SCHOL3 a long sword (the
 # fallback: the prod on the pole group's grips; at rest the fencer's guard), SAGE raises the orb.
 - id: ra_scholar_fight
-  name: "RA shared rod - three scholars (the crystal orb, a staff, a long sword) and a sage (the orb) against two goblins"
+  name: "RA shared rod - three scholars (the crystal orb, a staff, the primer) and a sage (the grimoire) against two goblins"
   party:
     - { class: scholar_hero, name: SCHOL, level: 20, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: crystal_orb }
     - { class: scholar_hero, name: SCHOL2, level: 20, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: staff }
-    - { class: scholar_hero, name: SCHOL3, level: 20, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: long_sword }
-    - { class: sage_hero, name: SAGE, level: 30, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: crystal_orb }
+    - { class: scholar_hero, name: SCHOL3, level: 20, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: primer }
+    - { class: sage_hero, name: SAGE, level: 30, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: grimoire }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]

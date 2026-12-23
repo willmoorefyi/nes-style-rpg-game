@@ -4,7 +4,7 @@
  * it has no item for. Loaded when a debug scenario asks for `heroAnim: moves`, a shown weapon or an off hand.
  * Since the merge with pass RG (2026-12-23) a family's preview weapon is its first Remix item
  * (`assets/data/remix/items.yaml`, drawn art); `assets/data/preview-weapons.yaml` keeps a stand-in only where the
- * real art cannot play the family's moves yet (the whip: its lash frames are the stand-in's).
+ * real art cannot play the family's moves yet (none since pass RW, 2026-12-23: the file is an empty list).
  */
 import type { DataLoader } from '../core/DataLoader.js';
 import type { ItemData } from '../types/index.js';
@@ -16,14 +16,15 @@ export const PREVIEW_WEAPONS_PATH = 'assets/data/preview-weapons.yaml';
 
 let items: readonly ItemData[] = [];
 
-/** The file's stand-ins, then the first Remix weapon of every family that has neither a stand-in nor a Classic item. */
+/** The file's stand-ins, then the first Remix weapon (or off-hand piece with a family: an instrument, a tome, a fan, a
+ *  tool, shown as the weapon) of every family that has neither a stand-in nor a Classic item. */
 export function previewList(file: readonly ItemData[], remix: readonly ItemData[], classic: readonly ItemData[]): ItemData[] {
   const have = new Set([...file, ...classic].map((i) => i.family));
   const out = [...file];
   for (const w of remix) {
-    if (w.type !== 'weapon' || !w.family || have.has(w.family)) continue;
+    if (!w.family || have.has(w.family)) continue;
     have.add(w.family);
-    out.push(w);
+    out.push(w.type === 'weapon' ? w : { ...w, type: 'weapon' });   // an off-hand piece a move is drawn for (pass RW `shownPiece`)
   }
   return out;
 }
