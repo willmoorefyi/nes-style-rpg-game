@@ -8212,3 +8212,24 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# The death knight on the shared rod (one sword rod, no copies): DKNT loops its one move (the level sweep).
+- id: ra_death_knight
+  name: "RA shared rod - death knight, its attack move looping (the level sweep)"
+  party:
+    - { class: death_knight_hero, name: DKNT, level: 30, equipment: [sun_blade, opal_armor, aegis_shield, opal_helm], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: DKNT sweeps with the sun blade, DKN2 a giant sword (the heavy group's place on the sword rod), DKN3 a
+# hand axe, DKN4 the harvest sickle (a scythe).
+- id: ra_death_knight_fight
+  name: "RA shared rod - four death knights (the sun blade, a giant sword, a hand axe, the harvest sickle) against two goblins"
+  party:
+    - { class: death_knight_hero, name: DKNT, level: 30, equipment: [sun_blade, opal_armor, aegis_shield, opal_helm], spells: [] }
+    - { class: death_knight_hero, name: DKN2, level: 30, equipment: [sun_blade, opal_armor, aegis_shield, opal_helm], spells: [], showWeapon: giant_sword }
+    - { class: death_knight_hero, name: DKN3, level: 30, equipment: [sun_blade, opal_armor, aegis_shield, opal_helm], spells: [], showWeapon: hand_axe }
+    - { class: death_knight_hero, name: DKN4, level: 30, equipment: [sun_blade, opal_armor, aegis_shield, opal_helm], spells: [], showWeapon: harvest_sickle }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]

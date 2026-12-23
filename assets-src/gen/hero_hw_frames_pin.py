@@ -110,6 +110,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "automaton": "60eb9d359fd30009bf265ec36d7c67167cc2b169d4245bb0caba44cff3f0649b",
                             "android": "2616077697dd7fd45383d5af49cb7a9d4e722112b0cd9aab01516adbf4718f42",
                             "dark_fighter_hero": "fcb903bf0860cf840838bf36278ce2174a64c2ab91ba3cd9202cd0c32e895d15",
+                            "death_knight_hero": "7cca0dc0b9f10345bd4462c742bee82be861bd1b38afee4612e4b77d25c275ec",
                             "gravity_adept": "6ecff8ecd7de74d7927674769091d239842f69a37161c8cae0968ed162dbd356",
                             "void_walker": "3eea60078010fc5066d50d1424b2da309a73f9ef2206b8cb27fe51172a302c94"}
 

@@ -53,8 +53,8 @@ describe('pass HW: the committed @hw sheets', () => {
     // 52 with the shaman pair and the bard pair (no kept copies)
     // 56 with the rune knight pair (no copies) and the warlock pair (the necromancer's kept pole copies)
     // 60 with the scholar pair (kept pole copies) and the automaton pair (the mount group, no hand holds the weapon)
-    // 61 with the dark fighter (no copies; the death knight waits for its sheet C)
-    expect(HW).toHaveLength(61);
+    // 62 with the dark fighter pair (no copies)
+    expect(HW).toHaveLength(62);
   });
   it.each(HW)('%s: frames and fists inside the page, every grip on a frame, the class profiles drawn', (id) => {
     const s = meta.sheets[id] as HwSheetEntry;

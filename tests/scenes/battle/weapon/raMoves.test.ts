@@ -137,7 +137,7 @@ describe('pass RA E2: move resolution', () => {
       { id: 'cut', families: ['knife'], path: 'dash', place: 'held', keys: ['mv_cut_k1', 'mv_cut_k2', 'mv_cut_k3'], frames: [6, 6, 8], fallback: true, drawn: true },
     ]);
     expect(m.warrior.moves).toBeUndefined();
-    const live = classProfiles(ITEMS, CLASSES, MOTION, Object.fromEntries(['legionnaire', 'centurion', 'hunter', 'ranger', 'barbarian', 'berserker', 'beastmaster', 'summoner', 'gravity_adept', 'void_walker', 'arquebusier', 'rifleman', 'ronin', 'samurai', 'fencer', 'duelist', 'aeronaut', 'sky_captain', 'witch_hunter', 'inquisitor', 'dancer_hero', 'blade_dancer', 'diver', 'abyssal_knight', 'landsknecht', 'dragoon', 'shieldmaiden', 'valkyrie', 'tinker', 'machinist', 'cleric', 'paladin', 'clockmaker', 'chronomancer', 'apothecary', 'plague_doctor', 'shaman', 'druid', 'bard', 'virtuoso', 'rune_knight', 'mystic_warrior', 'warlock', 'necromancer', 'scholar_hero', 'sage_hero', 'automaton', 'android', 'dark_fighter_hero'].map((c) => [c, sheetPoses(c)])));
+    const live = classProfiles(ITEMS, CLASSES, MOTION, Object.fromEntries(['legionnaire', 'centurion', 'hunter', 'ranger', 'barbarian', 'berserker', 'beastmaster', 'summoner', 'gravity_adept', 'void_walker', 'arquebusier', 'rifleman', 'ronin', 'samurai', 'fencer', 'duelist', 'aeronaut', 'sky_captain', 'witch_hunter', 'inquisitor', 'dancer_hero', 'blade_dancer', 'diver', 'abyssal_knight', 'landsknecht', 'dragoon', 'shieldmaiden', 'valkyrie', 'tinker', 'machinist', 'cleric', 'paladin', 'clockmaker', 'chronomancer', 'apothecary', 'plague_doctor', 'shaman', 'druid', 'bard', 'virtuoso', 'rune_knight', 'mystic_warrior', 'warlock', 'necromancer', 'scholar_hero', 'sage_hero', 'automaton', 'android', 'dark_fighter_hero', 'death_knight_hero'].map((c) => [c, sheetPoses(c)])));
     // the live data: the legionnaire pair, the hunter pair (RA2) and the barbarian (RA3), whose sheets draw their moves
     expect(Object.fromEntries(Object.entries(live).filter(([, c]) => c.moves).map(([id, c]) => [id, c.moves!.map((v) => [v.id, v.drawn])])))
       .toEqual({ legionnaire: [['stab', true]], centurion: [['shield_stab', true], ['overhand', true]],
@@ -162,7 +162,7 @@ describe('pass RA E2: move resolution', () => {
         rune_knight: [['rune_cut', true]], mystic_warrior: [['salute_sweep', true]],
         warlock: [['dagger_stab', true], ['staff_strike', true], ['invoke', true]], necromancer: [['dagger_stab', true], ['staff_strike', true], ['invoke', true], ['reap', true]],
         scholar_hero: [['gesture', true], ['prod', true]], sage_hero: [['raise_tome', true], ['prod', true]],
-        automaton: [['piston', true]], android: [['unfold_cut', true]], dark_fighter_hero: [['drag_cut', true]] });
+        automaton: [['piston', true]], android: [['unfold_cut', true]], dark_fighter_hero: [['drag_cut', true]], death_knight_hero: [['level_sweep', true]] });
     // RA3: a move of `families: any` lists every family
     expect(live.barbarian.moves![0].families).toEqual([...WEAPON_FAMILIES]);
     expect(live.legionnaire.classFamilies).toEqual(['sword', 'spear']);

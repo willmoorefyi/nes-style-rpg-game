@@ -4078,6 +4078,161 @@ dark_fighter_hero:
   scheme: rod
   shared_rod: true
   sheets: [A, C, D, W]
+death_knight_hero:
+  base: sword
+  grips:   # hand-set (weapon lint H9)
+    kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest, where a short blade vanished; it keeps READY's angle
+  form: newclass
+  groups: [sword, heavy]
+  hand_colours:   # hand-set (the last three rows): the gauntlets are the plate's own tones; the lock read only the darkest, so the grips of five frames stood off the drawn fist (the weapon lint refused the sheet)
+  - [24, 24, 41]
+  - [33, 33, 57]
+  - [41, 41, 66]
+  - [49, 49, 74]
+  moves: [level_sweep]
+  palette:
+  - [24, 24, 41]
+  - [57, 66, 99]
+  - [90, 90, 132]
+  - [33, 33, 57]
+  - [33, 0, 41]
+  - [49, 49, 74]
+  - [49, 24, 74]
+  - [57, 57, 90]
+  - [33, 24, 49]
+  - [41, 41, 66]
+  - [181, 99, 222]
+  - [6, 4, 10]
+  - [206, 181, 222]
+  - [231, 148, 247]
+  - [74, 74, 115]
+  - [115, 115, 165]
+  renders:
+  - bare:
+      file: user_art/death_knight_hero/hw/hw-death_knight_hero-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 62bf6e82085b54913b20e327b4719f6b43fd6ee4de4264c28b21d6bf58fe98c9
+    copies: []
+    file: user_art/death_knight_hero/hw/hw-death_knight_hero-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 73, DEFEND: 60, DOWN: 22, HURT: 64, KNEEL: 53, READY: 70, READY_GAUGE: 67, VICTORY: 75, VICTORY_B: 72}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 315.0, DEFEND: 329.3, DOWN: 8.6, KNEEL: 190.0, READY: 44.9, READY_GAUGE: 134.5, VICTORY: 90.0, VICTORY_B: 161.1}
+    sha256: 8055991841de2e8b816cb8ee78ea9fb1958c48e76229bc02ca1f70bf1c2e9a0f
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/death_knight_hero/hw/hw-death_knight_hero-c-bare.png
+      keys: [MV_LEVEL_SWEEP_K1, MV_LEVEL_SWEEP_K2, MV_LEVEL_SWEEP_K3]
+      sha256: a0607db210b6ce1bccc4833cf47844fb3138016852034e74948e267afb8f5f3f
+    copies: []
+    file: user_art/death_knight_hero/hw/hw-death_knight_hero-c.png
+    job: c
+    key_copies:
+      MV_LEVEL_SWEEP_K1: []
+      MV_LEVEL_SWEEP_K2: []
+      MV_LEVEL_SWEEP_K3: []
+    layout:
+      boxes:
+        MV_LEVEL_SWEEP_K1: [6, 134, 506, 634]
+        MV_LEVEL_SWEEP_K2: [518, 134, 1018, 634]
+        MV_LEVEL_SWEEP_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_LEVEL_SWEEP_K1: front, MV_LEVEL_SWEEP_K2: front, MV_LEVEL_SWEEP_K3: front}
+      keys: [MV_LEVEL_SWEEP_K1, MV_LEVEL_SWEEP_K2, MV_LEVEL_SWEEP_K3]
+      key_scale: {MV_LEVEL_SWEEP_K1: 0.88, MV_LEVEL_SWEEP_K2: 0.88, MV_LEVEL_SWEEP_K3: 0.88}   # hand-set (a factor under 1 sizes up): sheet C came back at 2688 x 1512 with figures about twice the planned size; fitted to the planned heights its upright figures stood 61 px beside the walk's 70: sized to the class's size
+      model_heights: {MV_LEVEL_SWEEP_K1: 65, MV_LEVEL_SWEEP_K2: 60, MV_LEVEL_SWEEP_K3: 59}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_LEVEL_SWEEP_K1: 136.4, MV_LEVEL_SWEEP_K2: 337.4, MV_LEVEL_SWEEP_K3: 197.0}
+    sha256: c5444ecc09f73fd4945d2295e9f72a42c33828edac37b8cd8b736890ca8c4688
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/death_knight_hero/hw/hw-death_knight_hero-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: c9a3e041a9c09f953e2406f087e1d63293c7456be36d99f3f118365ea66ec694
+    copies: []
+    file: user_art/death_knight_hero/hw/hw-death_knight_hero-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 71, EVADE: 64, ITEM: 71, OFFHAND: 63}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 76.2, EVADE: 24.8, ITEM: 270.0, OFFHAND: 45.1}
+    sha256: 5ef273d4f9e83fbe1ca2c404adddec1884df2d27cd6f6df46a62e4cc46fc6cdf
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/death_knight_hero/hw/hw-death_knight_hero-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: adbf40c852e89e51c10a3b5900d02ebfb63d91a78fe8fcb49e78581a8a490007
+    copies: []
+    file: user_art/death_knight_hero/hw/hw-death_knight_hero-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 70, WALK_B: 70, WALK_C: 71, WALK_D: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 332.4, WALK_B: 332.2, WALK_C: 332.3, WALK_D: 332.1}
+    sha256: 815e30590bb42b66129b66ecc63df8a1a87b063665cd6651051bf56d5bc3895f
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]
 diver:
   base: pole
   fallback_group: knife
