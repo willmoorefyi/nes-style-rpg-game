@@ -9,7 +9,8 @@ sheet and frame it reports flags of four checks (sprite_lint_checks.py): `motion
 more than the same pair does on other sheets), `side` (a colour, i.e. a prop or arm, that crosses the torso between the
 idle and an attack frame: a weapon or shield changing hands), `limbs` (extremities / pieces off from the idle and every
 other key) and `strip` (a thin band or specks the idle lacks). Severity `error`, `warn` or `info` (a weak signal, not
-counted); a sorted table on stdout, `--json` writes {sheet: {frame: [{check, severity, reason, value}]}}, `--strips`
+counted), or `note`: a known false error or warning of the per-sheet allow list (sprite_lint_allow.py), printed with
+its reason and not counted; a sorted table on stdout, `--json` writes {sheet: {frame: [{check, severity, reason, value}]}}, `--strips`
 a review PNG per flagged sheet.
 Exit 0 always (a lint, not a gate): wire it into an import as a gate by reading the JSON.
 """
@@ -24,10 +25,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 if str(HERE.parent) not in sys.path:                      # run as a script: make the `gen` package importable
     sys.path.insert(0, str(HERE.parent))
+from gen.sprite_lint_allow import allow_key, apply_allow  # noqa: E402
 from gen.sprite_lint_atlas import ATLAS, Atlas, sequences_of  # noqa: E402
 from gen.sprite_lint_checks import Sheet, lint  # noqa: E402
 from gen.sprite_lint_strips import read_sheet_dir, write_strip  # noqa: E402
 
+QUIET = ("info", "note")           # not counted as a flag: a weak signal, an allowed false error
 SKIP = ("idle_", "daze")            # breathing / orbit / daze frames: not part of a checked sequence
 
 
@@ -55,12 +58,13 @@ def table(results: dict[str, dict[str, list[dict]]]) -> list[str]:
     for sid, frames in results.items():
         for frame, fl in frames.items():
             for f in fl:
-                sev = {"error": 0, "warn": 1}.get(f["severity"], 2)
-                rows.append((sev, sid, frame, f["check"], f["value"], f["reason"]))
+                sev = {"error": 0, "warn": 1, "note": 2}.get(f["severity"], 3)
+                reason = f["reason"] + (f" [allowed {f['was']}: {f['allowed']}]" if "allowed" in f else "")
+                rows.append((sev, sid, frame, f["check"], f["value"], reason))
     rows.sort(key=lambda r: (r[0], r[1], r[3], r[2]))
     out = [f"{'sev':5} {'sheet':18} {'frame':12} {'check':7} {'value':>7}  reason"]
     for sev, sid, frame, check, value, reason in rows:
-        out.append(f"{('ERROR', 'warn', 'info')[sev]:5} {sid:18} {frame:12} {check:7} {value:7.3f}  {reason}")
+        out.append(f"{('ERROR', 'warn', 'note', 'info')[sev]:5} {sid:18} {frame:12} {check:7} {value:7.3f}  {reason}")
     return out
 
 
@@ -76,6 +80,7 @@ def main(argv: list[str] | None = None) -> int:
     t0 = time.time()
     sheets: list[Sheet] = [dir_sheet(Path(d)) for d in a.sheet]
     dir_sheets = list(sheets)
+    keys = {id(s): allow_key(Path(d)) for s, d in zip(sheets, a.sheet)}   # the allow list's key: <class>/hw
     if a.ids or a.all:
         atlas = Atlas(a.atlas)
         ids = sorted(atlas.sheets) if a.all else a.ids
@@ -86,6 +91,7 @@ def main(argv: list[str] | None = None) -> int:
     if not sheets:
         ap.error("name sheet ids, --all or --sheet DIR")
     results: dict[str, dict[str, list[dict]]] = {}
+    unused: list[tuple[str, str, str, str]] = []
     for s in sheets:
         res = lint(s)
         if s in dir_sheets:   # drawn keys only, no in-betweens: a key-to-key jump is expected, the atlas judges motion
@@ -93,16 +99,20 @@ def main(argv: list[str] | None = None) -> int:
                 for f in fl:
                     if f["check"] == "motion" and f["severity"] == "error":
                         f["severity"] = "warn"
+        unused += apply_allow(keys.get(id(s), s.sid), res)
         results[s.sid] = res
-        if a.strips and any(f["severity"] != "info" for fl in res.values() for f in fl):
-            shown = {f: [x for x in fl if x["severity"] != "info"] for f, fl in res.items()}
+        if a.strips and any(f["severity"] not in QUIET for fl in res.values() for f in fl):
+            shown = {f: [x for x in fl if x["severity"] not in QUIET] for f, fl in res.items()}
             shown = {f: v for f, v in shown.items() if v}
             write_strip(Path(a.strips) / f"{s.sid}.png", s.sid, s.frames, s.sequences, shown)
     print("\n".join(table(results)))
-    flagged = [s for s, r in results.items() if any(f["severity"] != "info" for fl in r.values() for f in fl)]
+    for sheet, frame, check, _ in unused:
+        print(f"sprite_lint: unused allow row {sheet} {frame} {check} (the flag is gone: drop the row)")
+    allowed = sum(f["severity"] == "note" for r in results.values() for fl in r.values() for f in fl)
+    flagged = [s for s, r in results.items() if any(f["severity"] not in QUIET for fl in r.values() for f in fl)]
     errors = [s for s, r in results.items() if any(f["severity"] == "error" for fl in r.values() for f in fl)]
     print(f"sprite_lint: {len(sheets)} sheets, {len(flagged)} flagged ({len(errors)} with an error), "
-          f"{time.time() - t0:.1f} s")
+          f"{allowed} allowed, {time.time() - t0:.1f} s")
     if a.json:
         Path(a.json).write_text(json.dumps(results, indent=1, sort_keys=True) + "\n")
     return 0
