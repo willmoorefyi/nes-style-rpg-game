@@ -143,7 +143,7 @@ describe('pass RA E2: move resolution', () => {
     expect(Object.fromEntries(Object.entries(live).filter(([, c]) => c.moves).map(([id, c]) => [id, c.moves!.map((v) => [v.id, v.drawn])])))
       .toEqual({ legionnaire: [['stab', true]], centurion: [['shield_stab', true], ['overhand', true]],
         hunter: [['shoot', true], ['cut', true]], ranger: [['kneel_shot', true], ['cut', true], ['throw', true]], barbarian: [['cross', true]],
-        berserker: [['leap_cross', true]], beastmaster: [['lash', true], ['cut', true], ['rake', true]], summoner: [['lash', true], ['cut', true], ['rake', true], ['command', true]],
+        berserker: [['leap_cross', true]], beastmaster: [['lash', true], ['rake', true]], summoner: [['lash', true], ['rake', true], ['command', true]],
         gravity_adept: [['hover_strike', true]], void_walker: [['rift_strike', true]],
         arquebusier: [['fire', true], ['cut', true]], rifleman: [['kneel_fire', true], ['cut', true]],
         ronin: [['draw_cut', true]], samurai: [['draw_cut', true], ['overhead_draw', true], ['thrust', true]],

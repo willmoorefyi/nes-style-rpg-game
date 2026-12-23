@@ -2,14 +2,15 @@
  * Validator of `weapon-motion.yaml` `sharedRod` (the user's ruling, 2026-12-21): how a weapon of a hold group is held
  * at a class's one base rod when the group has no drawn copy. Per group: `mid` (the fist's place along the weapon, 0
  * to 1), `upright` / `level` (animations of `weaponHands.animations`; none in both), `copy` (families of that group
- * whose holders keep a drawn copy on sheets A, W, D). The importer applies it (assets-src/gen/hero_hw_newgroups.py);
+ * whose holders keep a drawn copy on sheets A, W, D), `guard` (ruling 2026-12-22: on a class whose base group is
+ * one of `base`, `angles` gives per animation the 32-angle index the group's weapon is held at). The importer applies it (assets-src/gen/hero_hw_newgroups.py);
  * tests/data/sharedRod.test.ts holds the atlas to it.
  */
 import { HOLD_GROUPS } from '../types/weapons.js';
 
 type Need = (ok: boolean, msg: string) => void;
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
-const KEYS = ['mid', 'upright', 'level', 'copy'];
+const KEYS = ['mid', 'upright', 'level', 'copy', 'guard'];
 
 export function validateSharedRod(s: unknown, groups: Record<string, string[]> | undefined,
   animations: Record<string, unknown> | undefined, need: Need): void {
@@ -30,6 +31,21 @@ export function validateSharedRod(s: unknown, groups: Record<string, string[]> |
           `${at}.${k}: ${String(a)} is no animation of weaponHands.animations`);
         need(!turned.has(a as string), `${at}: ${String(a)} is both upright and level`);
         turned.add(a as string);
+      }
+    }
+    if (r.guard !== undefined) {
+      need(isObj(r.guard), `${at}.guard: expected {base, angles}`);
+      const g = r.guard as Record<string, unknown>;
+      for (const k of Object.keys(g)) need(k === 'base' || k === 'angles', `${at}.guard.${k}: unknown key`);
+      need(Array.isArray(g.base) && g.base.length > 0, `${at}.guard.base: expected a list of hold groups`);
+      for (const b of g.base as unknown[]) {
+        need(HOLD_GROUPS.includes(b as typeof HOLD_GROUPS[number]) && b !== name, `${at}.guard.base: ${String(b)} is no other hold group`);
+      }
+      need(isObj(g.angles) && Object.keys(g.angles).length > 0, `${at}.guard.angles: expected animation -> angle index`);
+      for (const [a, i] of Object.entries(g.angles as Record<string, unknown>)) {
+        need(animations !== undefined && Object.prototype.hasOwnProperty.call(animations, a), `${at}.guard.angles: ${a} is no animation of weaponHands.animations`);
+        need(Number.isInteger(i) && (i as number) >= 0 && (i as number) < 32, `${at}.guard.angles.${a}: expected an angle index from 0 to 31`);
+        need(!turned.has(a), `${at}: ${a} is turned by the row and by its guard`);
       }
     }
     if (r.copy !== undefined) {

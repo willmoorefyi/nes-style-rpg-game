@@ -35,10 +35,12 @@ def shared_rules() -> dict[str, dict]:
     return dict((yaml.safe_load((DATA / "weapon-motion.yaml").read_text()) or {}).get("sharedRod") or {})
 
 
-def rule_frames(rule: dict) -> dict[str, int]:
+def rule_frames(rule: dict, base: str | None = None) -> dict[str, int]:
     """{frame: angle index} of a shared-rod rule: the frames of its `upright` animations stand the weapon up (index
     8 of the 32-angle grid, 90 degrees), those of its `level` animations point it at the enemy (index 0). The
-    animations are `weaponHands.animations` (the one table of which frames an animation plays)."""
+    animations are `weaponHands.animations` (the one table of which frames an animation plays). `guard` (ruling
+    2026-12-22): on a class whose base group is one of the guard's `base`, the frames of its `angles`' animations
+    hold the weapon at the index given (a later animation wins a shared frame)."""
     from gen.hero_hw_rows import DATA
     anims = ((yaml.safe_load((DATA / "weapon-motion.yaml").read_text()) or {}).get("weaponHands") or {}).get("animations") or {}
     out: dict[str, int] = {}
@@ -47,6 +49,11 @@ def rule_frames(rule: dict) -> dict[str, int]:
             if a not in anims:
                 raise SystemExit(f"weapon-motion.yaml sharedRod: `{key}` names no animation `{a}`")
             out.update({f: idx for f in anims[a]})
+    guard = rule.get("guard") or {}
+    for a, idx in (guard.get("angles") or {}).items() if base in (guard.get("base") or []) else ():
+        if a not in anims:
+            raise SystemExit(f"weapon-motion.yaml sharedRod: `guard` names no animation `{a}`")
+        out.update({f: int(idx) for f in anims[a]})
     return out
 
 
@@ -162,6 +169,9 @@ def selftest() -> list[str]:
     by = {g["name"]: g for g in hold["groups"]}
     if [by["pole"]["frames"][n]["a"] for n in grips] != [UPRIGHT, 28, UPRIGHT] or by["pole"].get("mid") != rules["pole"]["mid"]:
         bad.append(f"sheet_types: a derived pole stands upright on the idle and walk frames, at the rule's mid ({by['pole']})")
+    gd = rule_frames(rules.get("sword") or {}, "object")
+    if gd.get("ready") != 4 or gd.get("idle_b") != 4 or gd.get("walk_a") != 29 or rule_frames(rules.get("sword") or {}, "sword"):
+        bad.append(f"rule_frames: a sword on an object base takes the fencer's guard, on any other base no rule ({gd})")
     old_form, _m = HT.sheet_types("t", list(grips), cells, grips, None, [], base="sword",
                                   scheme={"form": "newclass", "base": "sword", "groups": ["sword", "pole"]})
     if {g["name"]: g for g in old_form["groups"]}["pole"]["frames"]["ready"]["a"] != 4:

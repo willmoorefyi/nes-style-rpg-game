@@ -462,8 +462,8 @@ describe('pass RA3: the preview items and class families', () => {
     expect(classFamiliesOf(MOTION, 'barbarian')).toEqual([...WEAPON_FAMILIES]);
     expect(classFamiliesOf(MOTION, 'void_walker')).toEqual(['staff', 'orb', 'sword', 'great_sword', 'hammer', 'mace', 'chakram']);
     expect(classFamiliesOf(MOTION, 'gravity_adept')).toEqual(classFamiliesOf(MOTION, 'void_walker'));
-    expect(classFamiliesOf(MOTION, 'beastmaster')).toEqual(['whip', 'claw', 'knife', 'axe']);
-    expect(classFamiliesOf(MOTION, 'summoner')).toEqual(['whip', 'claw', 'knife', 'axe', 'staff']);
+    expect(classFamiliesOf(MOTION, 'beastmaster')).toEqual(['whip', 'claw']);      // ruling 2026-12-22: no knife, no axe
+    expect(classFamiliesOf(MOTION, 'summoner')).toEqual(['whip', 'claw', 'staff']);
     expect(classFamiliesOf(MOTION, 'warrior')).toBeUndefined();
     expect(() => validateWeaponMotion({ ...RAW_MOTION, classFamilies: { barbarian: 'all' } })).toThrow(/classFamilies\.barbarian/);
     const cls = (id: string) => CLASSES.find((c) => c.id === id)!;

@@ -398,7 +398,7 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
     is_shared = bool(new and (scheme or {}).get("shared"))
     rules = NG.shared_rules() if is_shared else {}
     ends: list[str] = []
-    shared = {name: {**(rules.get(name) or {}), "frames": NG.rule_frames(rules.get(name) or {})} for name in NG.derived(scheme or {})}
+    shared = {name: {**(rules.get(name) or {}), "frames": NG.rule_frames(rules.get(name) or {}, base)} for name in NG.derived(scheme or {})}
     for n in names:
         g = grips.get(n)
         if not g or "drop" in g:

@@ -2643,7 +2643,7 @@
    "id": "ra-h1-barbarian"
   },
   "bard": {
-   "doc": "shared-rod import (ruling 2026-12-21)",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "a4112a43ff6b5678aea3a926e1f488e9c2ccc897",
    "frames": {
     "atk_follow": "98f3d879.dcde502c.aec8a95a",
@@ -2688,8 +2688,8 @@
     "walk_c": "dbd9178c.124cc10f.3f02348c",
     "walk_d": "fdf8f442.34e1f9be.0d83c3d3"
    },
-   "hold": "c3fd51c9548e0be0d166ae19272d3d511224b91c",
-   "id": "ra-sr-bard"
+   "hold": "f756b15e7fee105d7d49de996a6f310996a8c233",
+   "id": "ra-rul-bard"
   },
   "beastmaster": {
    "doc": "h1 hand fixes: CAST and the lash's wind-up keep the weapon in READY's hand",
@@ -3573,7 +3573,7 @@
    "id": "ra-h1-hunter"
   },
   "inquisitor": {
-   "doc": "the inquisitor imported in the new-class form (sheets A, W, C, D; base long gun, knife, sword and whip-handle copies; moves fire, overhead and lash)",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "72656b3ee56fd580db2cf62f5bf0904cf5e07898",
    "frames": {
     "atk_follow": "dc179db0.a146746a.5b7d1faa",
@@ -3619,13 +3619,13 @@
     "ready_gauge": "49e08f75.711da1fc.87800eaf",
     "victory": "17eb8a74.711da1fc.f74c9389",
     "victory_b": "20880532.ee53d521.1e60fbbb",
-    "walk_a": "022d83a3.cc562e56.a07a8b64",
+    "walk_a": "022d83a3.d5668c42.155b9c7a",
     "walk_b": "1ce73fd7.dc69f3f8.1f39958e",
     "walk_c": "f4bb9fea.0d2b37b6.d5226039",
     "walk_d": "d9fd0e1b.7f96af4e.2a0ee445"
    },
-   "hold": "e3ce82a4893d74f440ae5833b3cf3299396732b3",
-   "id": "ra5-inquisitor"
+   "hold": "e983d35b5bc12f2c09d531ae1df10d16073e449f",
+   "id": "ra-rul-inquisitor"
   },
   "knight": {
    "doc": "D-HW44 item 4: the staff is in front of the body on ready_gauge (pole group), the fist over",
@@ -3946,7 +3946,7 @@
    "id": "hw44-bare-itemcast-monk"
   },
   "mystic_warrior": {
-   "doc": "pass RA, shared rod: mystic_warrior imported (2026-12-22)",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "8df1081a48b01731be39c04ef0207364e74c05ba",
    "frames": {
     "atk_follow": "96b4e4b4.711da1fc.582b0cc6",
@@ -3964,7 +3964,7 @@
     "evade": "db1408f0.7d4319f5.36c70195",
     "hurt": "fa000667.711da1fc.-",
     "idle_b": "050831cd.711da1fc.cd028ada",
-    "item": "e411b162.43458a95.c908cdc5",
+    "item": "801d0b66.711da1fc.-",
     "kneel": "a0a3b2d4.981aa9fe.d420a8cb",
     "kneel_b": "871d4be7.981aa9fe.d420a8cb",
     "kneel_in1": "2b42a715.711da1fc.f322109f",
@@ -3985,8 +3985,8 @@
     "walk_c": "95b89af6.711da1fc.17cd3784",
     "walk_d": "57561f2c.711da1fc.38a853a1"
    },
-   "hold": "b19d38909acccf9237084a71251b7c02755d69ee",
-   "id": "ra-sr-mystic_warrior"
+   "hold": "7bd7cb2401dcd98320c712e04b89b9edeacdfd31",
+   "id": "ra-rul-mystic_warrior"
   },
   "necromancer": {
    "doc": "pass RA, shared rod: necromancer imported (2026-12-22)",
@@ -4121,7 +4121,7 @@
    "id": "hw44-bare3-ninja"
   },
   "paladin": {
-   "doc": "shared-rod import (ruling 2026-12-21)",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "25e8d2a6120c9fa2d2f028901078f3e01d35af11",
    "frames": {
     "atk_follow": "85ccac38.5a419cbf.96d0a50f",
@@ -4158,7 +4158,7 @@
     "mv_sky_cut_k3": "85ccac38.5a419cbf.96d0a50f",
     "offhand": "b823664c.711da1fc.1fcb61b5",
     "ready": "0ab82092.711da1fc.145adc46",
-    "ready_gauge": "b6a50932.fe4410c5.5067e93a",
+    "ready_gauge": "b6a50932.603897d7.63b3281a",
     "victory": "9edaac8b.711da1fc.99df4478",
     "victory_b": "bec149ce.6a0deb73.2d44e0f8",
     "walk_a": "573028c2.711da1fc.d37ab36d",
@@ -4166,8 +4166,8 @@
     "walk_c": "a4d5eeb5.711da1fc.88d8be91",
     "walk_d": "23d9f843.711da1fc.3e27885a"
    },
-   "hold": "2d2e7f71096488e225fa92bb0985239175e54f07",
-   "id": "ra-sr-paladin"
+   "hold": "ad59958023778012ebbf74a1128ce89cf736a9dd",
+   "id": "ra-rul-paladin"
   },
   "plague_doctor": {
    "doc": "shared-rod import (ruling 2026-12-21)",
@@ -4465,50 +4465,50 @@
    "id": "ra4-rifleman-r2"
   },
   "ronin": {
-   "doc": "the ronin imported in the new-class form (sheets A, W, C, D; base sword, a heavy copy on sheet C; move draw_cut)",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "fc0c28fbc7cfa6294b5fc187d3558afcb6086d24",
    "frames": {
     "atk_follow": "dae4e480.c5c04d13.75ca20d0",
     "atk_mid": "35918ea2.711da1fc.484df3e7",
-    "atk_wind1": "67af71e8.711da1fc.a7a97eed",
+    "atk_wind1": "67af71e8.8ec10f7b.750ab98d",
     "atk_wind2": "84ee5440.f4763c35.b65a4f5f",
     "attack": "403dccc7.711da1fc.4528a8f1",
     "cast": "97393309.711da1fc.1d1a05ca",
-    "cast_gather": "6d26d173.711da1fc.6a0cacb4",
+    "cast_gather": "6d26d173.5aba3f93.bac9b25b",
     "cast_release": "59f23173.711da1fc.6d0d1f74",
     "cast_rise": "59f23173.711da1fc.6d0d1f74",
-    "chant_b": "f72f676a.711da1fc.299aa99a",
+    "chant_b": "f72f676a.224c1bdc.45ea8ee2",
     "defend": "02262fae.5969e61f.0d07b58a",
     "down": "01730f43.711da1fc.53256419",
     "evade": "55bdfe6a.711da1fc.87bde80b",
     "hurt": "c6d1a47e.711da1fc.-",
-    "idle_b": "e4507cf7.711da1fc.3ffd34a4",
+    "idle_b": "e4507cf7.ac28f035.19ecf4c4",
     "item": "50f90f32.711da1fc.f4264956",
     "kneel": "fec894d6.711da1fc.596f1f11",
     "kneel_b": "3b140dcc.711da1fc.596f1f11",
-    "kneel_in1": "e2b156c1.711da1fc.6d369cac",
+    "kneel_in1": "e2b156c1.73b86aff.e7da8c68",
     "kneel_in2": "f468c7f4.711da1fc.5af40304",
-    "mv_draw_cut_b1": "67af71e8.711da1fc.a7a97eed",
+    "mv_draw_cut_b1": "67af71e8.8ec10f7b.750ab98d",
     "mv_draw_cut_b2": "35918ea2.711da1fc.484df3e7",
     "mv_draw_cut_b3": "3f365346.1e55a929.acb7a451",
     "mv_draw_cut_k1": "84ee5440.f4763c35.b65a4f5f",
     "mv_draw_cut_k2": "403dccc7.711da1fc.4528a8f1",
     "mv_draw_cut_k3": "dae4e480.c5c04d13.75ca20d0",
     "offhand": "7441c1c5.711da1fc.7dfda491",
-    "ready": "0ddda1b3.711da1fc.3ffd34a4",
-    "ready_gauge": "95f7976d.711da1fc.76a2b269",
+    "ready": "0ddda1b3.ac28f035.19ecf4c4",
+    "ready_gauge": "95f7976d.556fa64e.a0049daa",
     "victory": "c0e80636.711da1fc.7a74382a",
     "victory_b": "059461f6.73ea99dc.4b3fe121",
-    "walk_a": "26434242.711da1fc.300c0f5b",
-    "walk_b": "1cff1a84.711da1fc.d67bf90e",
-    "walk_c": "5392a3bc.711da1fc.3dde1752",
-    "walk_d": "71fd063a.711da1fc.067434dc"
+    "walk_a": "26434242.36b4c244.d2d5e0b4",
+    "walk_b": "1cff1a84.e9e16b02.bb6ade9f",
+    "walk_c": "5392a3bc.f72dd3ca.be4fc39f",
+    "walk_d": "71fd063a.f639bcd6.3e27b375"
    },
-   "hold": "4fa3d80d843fe365474614cce956e77449b686ae",
-   "id": "ra4-ronin"
+   "hold": "b6edf300ee08d80abd387c9e88e3450c55576706",
+   "id": "ra-rul-ronin"
   },
   "rune_knight": {
-   "doc": "pass RA, shared rod: rune_knight imported (2026-12-22)",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "d809d5c59517cc992c2fd80ee6e955ea7b5b5181",
    "frames": {
     "atk_follow": "ce6bc693.711da1fc.ba2137e6",
@@ -4526,7 +4526,7 @@
     "evade": "91125f6b.cb1d214a.8529822a",
     "hurt": "8b9f3234.711da1fc.-",
     "idle_b": "a4a6782c.711da1fc.01e20e4b",
-    "item": "84ddce6d.438fece9.cb99f5d5",
+    "item": "84ddce6d.711da1fc.-",
     "kneel": "1ec255c9.c2a8f396.a3f5f638",
     "kneel_b": "29bf45ed.c2a8f396.a3f5f638",
     "kneel_in1": "faef7f77.711da1fc.76607502",
@@ -4547,20 +4547,20 @@
     "walk_c": "243000ff.711da1fc.22b0e892",
     "walk_d": "0df53418.711da1fc.75df73b9"
    },
-   "hold": "93a475ec955d466d717730fa1bbc701b01a598af",
-   "id": "ra-sr-rune_knight"
+   "hold": "f85d474366db574cc6c4603cac2d9ddbcdb07b96",
+   "id": "ra-rul-rune_knight"
   },
   "samurai": {
-   "doc": "h2 hand fix: the move's wind-up key keeps the weapon in the arm of its other keys",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "61f136c24972d8fc2e608e5574c51310d87912a2",
    "frames": {
     "atk_follow": "b3e29427.ab7f8e87.23f34f66",
     "atk_mid": "0229a8c4.711da1fc.b6003a80",
-    "atk_wind1": "65875dc9.711da1fc.a1eaafd5",
+    "atk_wind1": "65875dc9.d0eda8a9.cd74742e",
     "atk_wind2": "83902232.f3bd8cb1.27c39589",
     "attack": "22999f78.711da1fc.87c53dad",
     "cast": "e84608fd.711da1fc.777218ac",
-    "cast_gather": "c3cae6bc.711da1fc.832873d5",
+    "cast_gather": "c3cae6bc.80f96c6e.ec108e51",
     "cast_release": "991e120a.711da1fc.52518d44",
     "cast_rise": "991e120a.711da1fc.52518d44",
     "chant_b": "64adee56.07b35632.8980a0ac",
@@ -4568,42 +4568,42 @@
     "down": "94c31f7e.711da1fc.a5e51027",
     "evade": "64522a2d.711da1fc.3b7ff245",
     "hurt": "1b70635f.711da1fc.-",
-    "idle_b": "dcf69083.711da1fc.bcd7b9ab",
+    "idle_b": "dcf69083.9eba1f0a.cd9b9779",
     "item": "227296ff.711da1fc.89600060",
-    "kneel": "4c736b7d.711da1fc.f1f62bd1",
-    "kneel_b": "03c9c165.711da1fc.f1f62bd1",
-    "kneel_in1": "79d543f0.711da1fc.855b2263",
-    "kneel_in2": "54eee651.711da1fc.ae836788",
-    "mv_draw_cut_b1": "65875dc9.711da1fc.a1eaafd5",
+    "kneel": "4c736b7d.7274e981.d9d71107",
+    "kneel_b": "03c9c165.7274e981.d9d71107",
+    "kneel_in1": "79d543f0.358cdc71.59bae9ca",
+    "kneel_in2": "54eee651.a0b2c9ba.5e960b6c",
+    "mv_draw_cut_b1": "65875dc9.d0eda8a9.cd74742e",
     "mv_draw_cut_b2": "0229a8c4.711da1fc.b6003a80",
     "mv_draw_cut_b3": "d5da3668.6c35d529.ba49319a",
     "mv_draw_cut_k1": "83902232.f3bd8cb1.27c39589",
     "mv_draw_cut_k2": "22999f78.711da1fc.87c53dad",
     "mv_draw_cut_k3": "b3e29427.ab7f8e87.23f34f66",
-    "mv_overhead_draw_b1": "88d93d20.711da1fc.41c08487",
+    "mv_overhead_draw_b1": "88d93d20.f2b13807.793ab3a7",
     "mv_overhead_draw_b2": "3c3283a3.711da1fc.b44f918a",
     "mv_overhead_draw_b3": "f57b3eaf.711da1fc.6193f12a",
     "mv_overhead_draw_k1": "a0c75813.711da1fc.28b3c9e8",
     "mv_overhead_draw_k2": "3c3283a3.711da1fc.173afce5",
     "mv_overhead_draw_k3": "ac2b9d65.711da1fc.715d79d4",
-    "mv_thrust_b1": "78917da3.711da1fc.cf200c28",
+    "mv_thrust_b1": "78917da3.14c1f30b.e3e69110",
     "mv_thrust_b2": "9403053b.711da1fc.eef5a34d",
     "mv_thrust_b3": "f18ccbe9.1f51fa65.d5850925",
     "mv_thrust_k1": "4778371b.bf649289.1749e785",
     "mv_thrust_k2": "8e17261a.711da1fc.3af57f4a",
     "mv_thrust_k3": "94c1a1b7.5ebc50e6.704570e1",
     "offhand": "c71988f1.711da1fc.5b3ee8c2",
-    "ready": "36e72b31.711da1fc.bcd7b9ab",
+    "ready": "36e72b31.9eba1f0a.cd9b9779",
     "ready_gauge": "07628db1.adcf2b85.062c13d6",
     "victory": "d46aa2d2.711da1fc.f046d29c",
     "victory_b": "53aa412e.1063063f.1e7c70af",
-    "walk_a": "6bd555c7.711da1fc.0b65ed6a",
-    "walk_b": "52a65d1c.711da1fc.ce8530b8",
-    "walk_c": "7a77b2cb.711da1fc.346d00fa",
-    "walk_d": "a257c6c9.711da1fc.ecc7ea13"
+    "walk_a": "6bd555c7.135cc5de.9175dc67",
+    "walk_b": "52a65d1c.320a25cb.95a99d2c",
+    "walk_c": "7a77b2cb.6926deba.8e945944",
+    "walk_d": "a257c6c9.9996e16b.20f00db9"
    },
-   "hold": "f4e3a4f1539e11517cc80bfd947cd3ee7f9f9a90",
-   "id": "ra-h2-samurai"
+   "hold": "0d70ec5445bf7cac2e0fc9e767a995edccebbd46",
+   "id": "ra-rul-samurai"
   },
   "shaman": {
    "doc": "shared-rod import (ruling 2026-12-21)",

@@ -29,14 +29,18 @@ const withRule = (r: unknown): unknown => ({ ...RAW_MOTION, sharedRod: r });
 const RULES = RAW_MOTION.sharedRod as Record<string, Record<string, unknown>>;
 
 describe('the shared rod: the rule (weapon-motion.yaml sharedRod)', () => {
-  it('the ruling\'s rows: pole, heavy, long gun and bow; the short groups have none', () => {
+  it('the ruling\'s rows: pole, heavy, long gun and bow; the short groups only the guard of an object base (ruling 2026-12-22, the bard pair)', () => {
+    const guard = { base: ['object'], angles: { walk: 29, walk4: 29, idle: 4 } };
     expect(MOTION.sharedRod).toEqual({
       pole: { mid: 0.45, upright: ['idle', 'walk', 'walk4'], copy: ['staff'] },
-      heavy: { mid: 0.2 },
+      heavy: { mid: 0.2, guard },
+      sword: { guard },
+      knife: { guard },
+      fencing: { guard },
       longgun: { mid: 0.3, level: ['idle', 'walk', 'walk4'], copy: ['gun', 'crossbow'] },
       bow: { mid: 0.5, upright: ['idle', 'walk', 'walk4'] },
     });
-    for (const g of ['knife', 'sword', 'fencing', 'nunchaku', 'object']) expect(RULES[g], g).toBeUndefined();
+    for (const g of ['nunchaku', 'object']) expect(RULES[g], g).toBeUndefined();
   });
 
   it('the validator refuses an unknown group or key, a mid outside 0..1, an unknown animation, one both ways, a foreign family', () => {
@@ -46,6 +50,13 @@ describe('the shared rod: the rule (weapon-motion.yaml sharedRod)', () => {
     expect(() => validateWeaponMotion(withRule({ ...RULES, bow: { upright: ['stroll'] } }))).toThrow(/sharedRod\.bow\.upright: stroll is no animation/);
     expect(() => validateWeaponMotion(withRule({ ...RULES, bow: { upright: ['idle'], level: ['idle'] } }))).toThrow(/sharedRod\.bow: idle is both upright and level/);
     expect(() => validateWeaponMotion(withRule({ ...RULES, pole: { copy: ['gun'] } }))).toThrow(/sharedRod\.pole\.copy: gun is no family of the pole group/);
+    const guarded = (g: unknown): unknown => withRule({ ...RULES, sword: { guard: g } });
+    expect(() => validateWeaponMotion(guarded({ base: ['lute'], angles: { idle: 4 } }))).toThrow(/sharedRod\.sword\.guard\.base: lute is no other hold group/);
+    expect(() => validateWeaponMotion(guarded({ base: ['sword'], angles: { idle: 4 } }))).toThrow(/sharedRod\.sword\.guard\.base: sword is no other hold group/);
+    expect(() => validateWeaponMotion(guarded({ base: ['object'], angles: { stroll: 4 } }))).toThrow(/guard\.angles: stroll is no animation/);
+    expect(() => validateWeaponMotion(guarded({ base: ['object'], angles: { idle: 32 } }))).toThrow(/guard\.angles\.idle: expected an angle index/);
+    expect(() => validateWeaponMotion(guarded({ base: ['object'], tilt: 1, angles: { idle: 4 } }))).toThrow(/guard\.tilt: unknown key/);
+    expect(() => validateWeaponMotion(withRule({ ...RULES, bow: { upright: ['idle'], guard: { base: ['object'], angles: { idle: 4 } } } }))).toThrow(/idle is turned by the row and by its guard/);
     expect(() => validateWeaponMotion(withRule({}))).not.toThrow();
   });
 });
@@ -71,6 +82,9 @@ describe('the shared rod: the atlas is the base rod plus the rule', () => {
         const turned = new Map<string, number>();
         for (const a of rule?.upright ?? []) for (const f of anims[a]) turned.set(f, UPRIGHT);
         for (const a of rule?.level ?? []) for (const f of anims[a]) turned.set(f, LEVEL);
+        // the guard (ruling 2026-12-22): a non-instrument weapon on an object base, at the fencer's angles
+        const guard = rule?.guard?.base.includes(scheme.base as 'object') ? rule.guard.angles : {};
+        for (const [a, i] of Object.entries(guard)) for (const f of anims[a]) turned.set(f, i);
         expect(Object.keys(g.frames).sort()).toEqual(Object.keys(base.frames).sort());
         for (const [f, row] of Object.entries(g.frames)) {
           const b = base.frames[f];

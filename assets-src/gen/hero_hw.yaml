@@ -4883,6 +4883,7 @@ inquisitor:
     mv_fire_k1: {known: [307, 343]}
     mv_fire_k2: {known: [947, 353]}
     mv_fire_k3: {known: [1647, 282]}
+    walk_a: {at: [33.5, 47.0], angle: 329.6, lock: true}   # hand-marked (ruling 2026-12-22, in place of a redraw): WALK_A's rod drawing has three fists and its rod ends 5 px ahead of the belt fist the body-only copy keeps; the grip on that fist, the rod's own angle
     mv_lash_k2: {z: front}   # the lash's contact key: the short handle, read behind, lay wholly under the fist and the arm
     walk_c: {z: front}   # the walk carries the rod at the hip in front of the coat on all four frames (two were read behind)
     walk_d: {z: front}
@@ -6987,8 +6988,6 @@ mystic_warrior:
   base: sword
   fallback_group: sword
   form: newclass
-  grips:   # hand-marked, as the rune knight's: on ITEM the weapon hand is behind the shield and only the rod's lower end shows under its rim, pointing straight down (through the floor): the grip kept where the rod shows, in front as read (behind the figure a short weapon disappears, lint H9), at the walk's carry angle
-    item: {at: [57.0, 57.3], angle: 340}
   groups: [sword, heavy, pole]
   hand_colours:   # hand-set (the last row): sheets W and C draw the weapon hand in a dark gauntlet, sheets A and D bare; the lock read only sheet A's skin, so every walk and attack grip stood off the drawn fist
   - [239, 206, 165]
@@ -7085,6 +7084,7 @@ mystic_warrior:
       sha256: 302031e3e9b842854bc95708546a0d24c05bde9a609a27858fd821f81854ed12
     copies: []
     file: user_art/mystic_warrior/hw/hw-mystic_warrior-d.png
+    recolour: [[655, 1770, 712, 1950, [255, 0, 255]], [445, 1198, 465, 1232, [110, 200, 255]], [471, 1438, 498, 1466, [110, 200, 255]]]   # hand-set (ruling 2026-12-22): ITEM's rod stub under the shield's rim taken out of the rod drawing: the key holds no weapon (layout grips ITEM: none)
     oversize: [OFFHAND, CHANT_B, ITEM, EVADE]   # hand-set: with the layout's key_scale: sheet D's figures are about 1.6x the cell
     job: d
     key_copies:
@@ -7099,7 +7099,7 @@ mystic_warrior:
         ITEM: [6, 518, 506, 1018]
         OFFHAND: [6, 6, 506, 506]
       canvas: [1024, 1024]
-      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      grips: {CHANT_B: front, EVADE: front, ITEM: none, OFFHAND: front}   # hand-set (ruling 2026-12-22): the weapon is not drawn on ITEM: the weapon hand is behind the shield and only the rod's end shows under its rim, pointing through the floor
       key_scale: {OFFHAND: 1.1, CHANT_B: 1.1, ITEM: 1.1, EVADE: 1.1}   # hand-set: the Gemini sheet D draws its four figures about 1.7x the size of sheets A and W (logged at render; the base class's sheet D is sized by its own heights, a promoted class's by sheet A's scale): sized to fit (`oversize`), then to sheet A's heights
       keys: [OFFHAND, CHANT_B, ITEM, EVADE]
       model_heights: {}
@@ -7889,7 +7889,7 @@ paladin:
   form: newclass
   types: {pole: {ready_gauge: sword}}   # hand-set (`sword` names the base rod's drawing): sheet A's pole copy on READY_GAUGE is drawn in another place and 84 degrees off the base rod (both rods there are drawn reversed, logged at render): the base rod's grip stands
   grips:
-    ready_gauge: {at: [24.5, 31.8], angle: 39.3}   # hand-marked: sheet A draws READY_GAUGE's rod reversed (from the raised fist down to the shield, no cyan tip; logged at render), so the reader put the grip at the rod's far end by the belt: the grip is the raised fist; a marked grip's angle is the hand fit's (349, the blade level and ahead), the rod's 39 only its prior
+    ready_gauge: {at: [24.5, 31.8], angle: 39.3, lock: true}   # hand-marked (ruling 2026-12-22: `lock`, the marked angle stands; the hand fit had laid the blade level, across the rod's line): sheet A draws READY_GAUGE's rod reversed (from the raised fist down to the shield, no cyan tip; logged at render), so the reader put the grip at the rod's far end by the belt: the grip is the raised fist; a marked grip's angle is the hand fit's (349, the blade level and ahead), the rod's 39 only its prior
   groups: [sword, heavy, nunchaku, pole]
   hand_colours:
   - [239, 189, 148]
@@ -9735,6 +9735,14 @@ ronin:
   base: sword
   fallback_group: sword
   form: newclass
+  grips:   # hand-set (ruling 2026-12-22: the weapon is shown at rest): in front of the body on the keys whose fist is at the scabbard, where a short weapon would lie wholly behind the hip (H9)
+    ready: {z: front}
+    ready_gauge: {z: front}
+    chant_b: {z: front}
+    walk_a: {z: front}   # with READY (the walk holds one layer)
+    walk_b: {z: front}
+    walk_c: {z: front}
+    walk_d: {z: front}
   groups: [sword, heavy]
   hand_colours:
   - [239, 189, 140]
@@ -9888,8 +9896,6 @@ rune_knight:
   base: sword
   fallback_group: sword
   form: newclass
-  grips:   # hand-marked: on ITEM the weapon hand is behind the shield and only the rod's lower end shows under its rim, pointing straight down (a blade would go 11 px through the floor): the grip kept where the rod shows, in front as read (behind the figure a short weapon disappears, lint H9), at the walk's carry angle
-    item: {at: [57.1, 57.9], angle: 340}
   groups: [sword, heavy, pole]
   hand_colours:
   - [239, 206, 165]
@@ -9987,6 +9993,7 @@ rune_knight:
       sha256: d5ad585bf0fb62790c732ed14b2c84bfaf89a4732f7dd2ea9940baed7e5be959
     copies: []
     file: user_art/rune_knight/hw/hw-rune_knight-d.png
+    recolour: [[655, 1770, 712, 1950, [255, 0, 255]]]   # hand-set (ruling 2026-12-22): ITEM's rod stub under the shield's rim taken out of the rod drawing: the key holds no weapon (layout grips ITEM: none)
     job: d
     key_copies:
       CHANT_B: []
@@ -10000,7 +10007,7 @@ rune_knight:
         ITEM: [6, 518, 506, 1018]
         OFFHAND: [6, 6, 506, 506]
       canvas: [1024, 1024]
-      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      grips: {CHANT_B: front, EVADE: front, ITEM: none, OFFHAND: front}   # hand-set (ruling 2026-12-22): the weapon is not drawn on ITEM: the weapon hand is behind the shield and only the rod's end shows under its rim, pointing through the floor
       keys: [OFFHAND, CHANT_B, ITEM, EVADE]
       model_heights: {CHANT_B: 73, EVADE: 68, ITEM: 67, OFFHAND: 67}
       scale: 4.0
@@ -10047,7 +10054,12 @@ samurai:
   grips:   # hand-set (RA4 import)
     mv_overhead_draw_k1:   # both fists are on the bow above the head: one 21 px gap, more than a fist; the point between them
       known: [193, 569]
-    ready: {z: back}   # behind the body as on the walk and as the ronin's (never drawn: the pair's rest is hidden); the walk test wants one layer
+    ready: {z: front}   # ruling 2026-12-22 (the weapon is shown at rest): in front of the body, where a short weapon would lie wholly behind the hip (H9); it was `back`, never drawn
+    kneel: {z: front}
+    walk_a: {z: front}   # with READY (the walk holds one layer)
+    walk_b: {z: front}
+    walk_c: {z: front}
+    walk_d: {z: front}
   groups: [sword, bow, heavy, pole]
   hand_colours:
   - [181, 140, 74]

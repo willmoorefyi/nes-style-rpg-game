@@ -57,14 +57,14 @@ describe('pass RA E1: the 13 new families and the hold groups', () => {
     expect(MOTION.classFamilies).toEqual({ legionnaire: ['sword', 'spear'], centurion: ['sword', 'spear'],
       hunter: ['bow', 'crossbow', 'knife'], ranger: ['bow', 'crossbow', 'knife', 'sword', 'spear'],
       barbarian: 'any', berserker: 'any', gravity_adept: gravity, void_walker: gravity,
-      beastmaster: ['whip', 'claw', 'knife', 'axe'], summoner: ['whip', 'claw', 'knife', 'axe', 'staff'],
+      beastmaster: ['whip', 'claw'], summoner: ['whip', 'claw', 'staff'],   // ruling 2026-12-22: no knife, no axe
       arquebusier: ['gun', 'crossbow', 'pistol', 'knife'], rifleman: ['gun', 'crossbow', 'pistol', 'knife'],
       ronin: ['katana', 'great_sword'], samurai: ['katana', 'great_sword', 'bow', 'spear'],
       fencer: ['rapier', 'knife', 'whip'], duelist: ['rapier', 'knife', 'whip', 'pistol'],
       aeronaut: ['sword', 'knife', 'pistol', 'gun'], sky_captain: ['sword', 'knife', 'pistol', 'gun'],
       witch_hunter: ['crossbow', 'pistol', 'sword', 'knife'], inquisitor: ['crossbow', 'pistol', 'sword', 'knife', 'mace', 'flail'],
       dancer_hero: ['fan', 'knife', 'whip', 'chakram'], blade_dancer: ['fan', 'knife', 'sword', 'whip'],
-      diver: ['spear', 'knife', 'hammer', 'harpoon'], abyssal_knight: ['spear', 'knife', 'hammer', 'harpoon'],
+      diver: ['spear', 'knife', 'hammer', 'harpoon'], abyssal_knight: ['spear', 'knife', 'hammer', 'harpoon', 'claw'],
       landsknecht: ['spear', 'polearm', 'great_sword'], dragoon: ['spear', 'polearm', 'great_sword'],
       shieldmaiden: ['spear', 'sword', 'mace', 'axe'], valkyrie: ['spear', 'sword', 'mace', 'axe'],
       tinker: ['tool', 'hammer', 'crossbow'], machinist: ['tool', 'hammer', 'crossbow', 'pistol'],
@@ -91,9 +91,9 @@ describe('pass RA E2: the attack moves validator', () => {
     expect([live.arquebusier.fallback, live.arquebusier.fallbackGroup, Object.keys(live.arquebusier.moves)]).toEqual(['cut', 'knife', ['fire', 'cut']]);
     expect(live.arquebusier.moves.fire).toMatchObject({ path: 'place', families: ['gun', 'crossbow', 'pistol'], projectile: { sprite: 'shot', fromStep: 2 } });
     expect(Object.keys(live.rifleman.moves)).toEqual(['kneel_fire', 'cut']);
-    // the ronin pair: sheathed outside a move and on the draw's key 1 (the scabbard is painted), any weapon plays the draw cut
-    expect([live.ronin.fallback, live.ronin.fallbackGroup, live.ronin.rest, live.samurai.rest]).toEqual(['draw_cut', 'sword', 'hidden', 'hidden']);
-    expect(live.ronin.moves.draw_cut.sequence.map((s) => s.overlay ?? 'shown')).toEqual(['hidden', 'shown', 'shown']);
+    // the ronin pair: the weapon shown at rest and on every key of the draw (ruling 2026-12-22; it was hidden at rest and on key 1), any weapon plays the draw cut
+    expect([live.ronin.fallback, live.ronin.fallbackGroup, live.ronin.rest, live.samurai.rest]).toEqual(['draw_cut', 'sword', 'shown', 'shown']);
+    expect(live.ronin.moves.draw_cut.sequence.map((s) => s.overlay ?? 'shown')).toEqual(['shown', 'shown', 'shown']);
     expect(Object.keys(live.samurai.moves)).toEqual(['draw_cut', 'overhead_draw', 'thrust']);
     // the fencer pair: a lunge (rapier, knife), the whip's lash on a lunge, the duelist's pistol fired in place
     expect([live.fencer.fallback, live.fencer.fallbackGroup, Object.keys(live.fencer.moves)]).toEqual(['lunge', 'fencing', ['lunge', 'lash']]);
@@ -119,18 +119,21 @@ describe('pass RA E2: the attack moves validator', () => {
     expect(resolveMove(MOTION, 'gravity_adept', 'staff')).toMatchObject({ id: 'hover_strike', fallback: false, group: 'float', projectile: { returns: true } });
     expect(resolveMove(MOTION, 'gravity_adept', 'knife')).toMatchObject({ id: 'hover_strike', fallback: true, group: 'float', projectile: null });
     expect(resolveMove(MOTION, 'void_walker', null)).toMatchObject({ id: 'rift_strike', fallback: true, overlay: false, projectile: null });
-    // RA3, the beastmaster: the whip cracks in place on its named frames, a knife or an axe cuts, a claw and bare hands rake
-    expect([live.beastmaster.fallback, live.beastmaster.fallbackGroup, Object.keys(live.beastmaster.moves)]).toEqual(['cut', 'knife', ['lash', 'cut', 'rake']]);
-    expect(live.beastmaster.moves.lash).toMatchObject({ families: ['whip'], path: 'place', place: 'held', effects: [{ step: 2, effect: 'whip' }] });
+    // RA3, the beastmaster: the whip (and a Classic nunchaku) cracks in place on its named frames, a claw and bare hands rake;
+    // ruling 2026-12-22: the cut is gone, any other weapon plays the rake (the fallback), held on the knife group at rest
+    expect([live.beastmaster.fallback, live.beastmaster.fallbackGroup, Object.keys(live.beastmaster.moves)]).toEqual(['rake', 'knife', ['lash', 'rake']]);
+    expect(live.beastmaster.moves.lash).toMatchObject({ families: ['whip', 'nunchaku'], path: 'place', place: 'held', effects: [{ step: 2, effect: 'whip' }] });
     expect(live.beastmaster.moves.lash.sequence.map((s) => s.frame)).toEqual(['wind', 'snap', undefined]);
     expect(resolveMove(MOTION, 'beastmaster', null)).toMatchObject({ id: 'rake', fallback: false, overlay: false });
-    expect(resolveMove(MOTION, 'beastmaster', 'nunchaku')).toMatchObject({ id: 'cut', fallback: true, group: 'knife' });
-    // the summoner: the beastmaster's three moves, and a staff commands in place (the called beast's claw lands on step 2)
-    const { command, ...three } = live.summoner.moves;
-    expect({ ...live.summoner, moves: three }).toEqual(live.beastmaster);
+    expect(resolveMove(MOTION, 'beastmaster', 'nunchaku')).toMatchObject({ id: 'lash', fallback: false });
+    expect(resolveMove(MOTION, 'beastmaster', 'knife')).toMatchObject({ id: 'rake', fallback: true, group: 'knife', projectile: null });
+    // the summoner: the beastmaster's two moves, and a staff commands in place (the called beast's claw lands on step 2)
+    const { command, ...two } = live.summoner.moves;
+    expect({ ...live.summoner, moves: two }).toEqual(live.beastmaster);
     expect(command).toMatchObject({ families: ['staff'], path: 'place', place: 'held', effects: [{ step: 2, effect: 'claw' }] });
     expect(resolveMove(MOTION, 'summoner', 'staff')).toMatchObject({ id: 'command', fallback: false });
-    expect(resolveMove(MOTION, 'summoner', 'nunchaku')).toMatchObject({ id: 'cut', fallback: true, group: 'knife' });
+    expect(resolveMove(MOTION, 'summoner', 'nunchaku')).toMatchObject({ id: 'lash', fallback: false });
+    expect(resolveMove(MOTION, 'summoner', 'axe')).toMatchObject({ id: 'rake', fallback: true, group: 'knife' });
     // the berserker: the barbarian's row from a leap, on its own six keys
     expect(live.berserker).toEqual({ ...live.barbarian, fallback: 'leap_cross', moves: { leap_cross: { ...live.barbarian.moves.cross, path: 'leap' } } });
     expect(resolveMove(MOTION, 'berserker', null)).toMatchObject({ id: 'leap_cross', fallback: false, overlay: false });
