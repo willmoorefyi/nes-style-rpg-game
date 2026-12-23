@@ -51,8 +51,8 @@ describe('the shared rod: the rule (weapon-motion.yaml sharedRod)', () => {
 });
 
 describe('the shared rod: the atlas is the base rod plus the rule', () => {
-  it('the diver pair, the lance pair, the shield pair, the tinker pair, the cleric pair, the clockmaker pair, the apothecary pair, the shaman pair and the bard pair are the shared-rod classes; the classes imported with copies carry no rule', () => {
-    expect(SHARED.sort()).toEqual(['abyssal_knight', 'diver', 'dragoon', 'landsknecht', 'machinist', 'shieldmaiden', 'tinker', 'valkyrie'].concat(['cleric', 'paladin', 'clockmaker', 'chronomancer', 'apothecary', 'plague_doctor', 'shaman', 'druid', 'bard', 'virtuoso']).sort());
+  it('the diver pair, the lance pair, the shield pair, the tinker pair, the cleric pair, the clockmaker pair, the apothecary pair, the shaman pair, the bard pair, the rune knight pair and the warlock pair are the shared-rod classes; the classes imported with copies carry no rule', () => {
+    expect(SHARED.sort()).toEqual(['abyssal_knight', 'diver', 'dragoon', 'landsknecht', 'machinist', 'shieldmaiden', 'tinker', 'valkyrie'].concat(['cleric', 'paladin', 'clockmaker', 'chronomancer', 'apothecary', 'plague_doctor', 'shaman', 'druid', 'bard', 'virtuoso', 'rune_knight', 'mystic_warrior', 'warlock', 'necromancer']).sort());
     expect(WITH_COPIES).toHaveLength(22);
     for (const c of WITH_COPIES) expect(schemeOf(c)?.shared, c).toBeUndefined();
   });
@@ -74,7 +74,11 @@ describe('the shared rod: the atlas is the base rod plus the rule', () => {
         expect(Object.keys(g.frames).sort()).toEqual(Object.keys(base.frames).sort());
         for (const [f, row] of Object.entries(g.frames)) {
           const b = base.frames[f];
-          expect({ ...row }, `${g.name} ${f}`).toEqual({ x: b.x, y: b.y, z: b.z, a: turned.get(f) ?? b.a, ...(b.over ? { over: true } : {}) });
+          // a move's row drawn with this group's own rod (the warlock's staff strike: no pole copy on sheets A, W, D)
+          // carries the drawn hold's `mid`; only a move's frames may
+          const { mid, ...rest } = row as typeof row & { mid?: number };
+          if (mid !== undefined) expect(f, `${g.name} ${f}: a row's own mid`).toMatch(/^(mv_|atk_|attack)/);
+          expect(rest, `${g.name} ${f}`).toEqual({ x: b.x, y: b.y, z: b.z, a: turned.get(f) ?? b.a, ...(b.over ? { over: true } : {}) });
         }
       }
     });

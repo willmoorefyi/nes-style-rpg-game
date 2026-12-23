@@ -6818,6 +6818,95 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# The rune knight pair on the shared rod (one sword rod, the shield painted on the body, no copies): RUNE and MYSTC
+# loop their one move each (the preview mace and spear, then their Classic weapons, then bare hands).
+- id: ra_rune_knight
+  name: "RA shared rod - rune knight and mystic warrior, their attack moves looping (the rune cut, the salute sweep)"
+  party:
+    - { class: rune_knight, name: RUNE, level: 20, equipment: [rapier, leather_armor, buckler, cap], spells: [] }
+    - { class: mystic_warrior, name: MYSTC, level: 30, equipment: [mythril_sword, mythril_mail, buckler, cap], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: RUNE cuts with a long sword, RUNE2 a giant sword (the heavy group's place on the sword rod), RUNE3
+# a katana, RUNE4 the preview spear (the pole group's place).
+- id: ra_rune_knight_fight
+  name: "RA shared rod - four rune knights (a long sword, a giant sword, a katana, the preview spear) against two goblins"
+  party:
+    - { class: rune_knight, name: RUNE, level: 20, equipment: [rapier, leather_armor, buckler, cap], spells: [], showWeapon: long_sword }
+    - { class: rune_knight, name: RUNE2, level: 20, equipment: [rapier, leather_armor, buckler, cap], spells: [], showWeapon: giant_sword }
+    - { class: rune_knight, name: RUNE3, level: 20, equipment: [rapier, leather_armor, buckler, cap], spells: [], showWeapon: katana }
+    - { class: rune_knight, name: RUNE4, level: 20, equipment: [rapier, leather_armor, buckler, cap], spells: [], showWeapon: preview_spear }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The mystic warrior alone, looping its move.
+- id: ra_mystic_warrior
+  name: "RA shared rod - mystic warrior, its attack move looping (the salute sweep)"
+  party:
+    - { class: mystic_warrior, name: MYSTC, level: 30, equipment: [mythril_sword, mythril_mail, buckler, cap], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: MYSTC sweeps with a mythril sword, MYST2 a giant sword, MYST3 the preview mace, MYST4 the preview
+# spear.
+- id: ra_mystic_warrior_fight
+  name: "RA shared rod - four mystic warriors (a mythril sword, a giant sword, the preview mace, the preview spear) against two goblins"
+  party:
+    - { class: mystic_warrior, name: MYSTC, level: 30, equipment: [mythril_sword, mythril_mail, buckler, cap], spells: [] }
+    - { class: mystic_warrior, name: MYST2, level: 30, equipment: [mythril_sword, mythril_mail, buckler, cap], spells: [], showWeapon: giant_sword }
+    - { class: mystic_warrior, name: MYST3, level: 30, equipment: [mythril_sword, mythril_mail, buckler, cap], spells: [], showWeapon: preview_mace }
+    - { class: mystic_warrior, name: MYST4, level: 30, equipment: [mythril_sword, mythril_mail, buckler, cap], spells: [], showWeapon: preview_spear }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The warlock pair on the shared rod (one knife rod; the warlock's staff placed by the rule, the necromancer's on its
+# drawn pole copies): WRLK and NECRO loop their moves (the dagger stab, the staff strike, the invocation with the
+# preview orb, then bare hands; there is no scythe or tome to show).
+- id: ra_warlock
+  name: "RA shared rod - warlock and necromancer, their attack moves looping (the dagger stab, the staff strike, the invocation)"
+  party:
+    - { class: warlock, name: WRLK, level: 20, equipment: [small_knife, cloth], spells: [] }
+    - { class: necromancer, name: NECRO, level: 30, equipment: [rune_knife, black_robe, cap], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: WRLK stabs with its small knife, WRLK2 strikes with a staff (placed by the rule: no pole copy was
+# drawn), WRLK3 invokes with the preview orb, WRLK4 a long sword (the fallback: the dagger stab).
+- id: ra_warlock_fight
+  name: "RA shared rod - four warlocks (a small knife, a staff, the preview orb, a long sword) against two goblins"
+  party:
+    - { class: warlock, name: WRLK, level: 20, equipment: [small_knife, cloth], spells: [] }
+    - { class: warlock, name: WRLK2, level: 20, equipment: [small_knife, cloth], spells: [], showWeapon: staff }
+    - { class: warlock, name: WRLK3, level: 20, equipment: [small_knife, cloth], spells: [], showWeapon: preview_orb }
+    - { class: warlock, name: WRLK4, level: 20, equipment: [small_knife, cloth], spells: [], showWeapon: long_sword }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The necromancer alone, looping its moves.
+- id: ra_necromancer
+  name: "RA shared rod - necromancer, its attack moves looping (the dagger stab, the staff strike, the invocation, the reap)"
+  party:
+    - { class: necromancer, name: NECRO, level: 30, equipment: [rune_knife, black_robe, cap], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: NECRO stabs with its rune knife, NECR2 strikes with a staff (the drawn pole copy), NECR3 invokes
+# with the preview orb, NECR4 a giant sword (the heavy group: no scythe exists, so it plays the fallback).
+- id: ra_necromancer_fight
+  name: "RA shared rod - four necromancers (a rune knife, a staff, the preview orb, a giant sword) against two goblins"
+  party:
+    - { class: necromancer, name: NECRO, level: 30, equipment: [rune_knife, black_robe, cap], spells: [] }
+    - { class: necromancer, name: NECR2, level: 30, equipment: [rune_knife, black_robe, cap], spells: [], showWeapon: staff }
+    - { class: necromancer, name: NECR3, level: 30, equipment: [rune_knife, black_robe, cap], spells: [], showWeapon: preview_orb }
+    - { class: necromancer, name: NECR4, level: 30, equipment: [rune_knife, black_robe, cap], spells: [], showWeapon: giant_sword }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:

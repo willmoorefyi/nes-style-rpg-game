@@ -1322,6 +1322,83 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+    rune_knight:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_rune_cut: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    mystic_warrior:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_salute_sweep: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    warlock:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_dagger_stab: {weaponHand: lead}
+      attack_mv_staff_strike: {weaponHand: lead}
+      attack_mv_invoke: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    necromancer:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_dagger_stab: {weaponHand: lead}
+      attack_mv_staff_strike: {weaponHand: lead}
+      attack_mv_invoke: {weaponHand: lead}
+      attack_mv_reap: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
   # Pass RA (docs/REMIX_ATTACK_PLAN.md 6): a new class's HURT key is drawn with open hands and no rod (the pack's
   # rule), so its weapon is not shown on it.
   hiddenStaff:
@@ -1359,6 +1436,10 @@ weaponHands:
     druid: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     bard: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     virtuoso: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    rune_knight: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    mystic_warrior: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    warlock: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    necromancer: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     void_walker:
       hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"
       mv_rift_strike_k2: "the rift strike's key 2 is drawn with the hands flung wide and no rod: the weapon has vanished into the rift"
@@ -1461,6 +1542,10 @@ classFamilies:
   druid: [staff, mace, spear, knife, scythe, whip]
   bard: [instrument, rapier, knife]
   virtuoso: [instrument, rapier, knife]
+  rune_knight: [sword, great_sword, katana, mace, spear]
+  mystic_warrior: [sword, great_sword, katana, mace, spear]
+  warlock: [knife, staff, tome, orb]
+  necromancer: [knife, staff, tome, orb, scythe]
 # Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
 # its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
 # (key 1 to 6 = the sheet's frames mv_<id>_k1 .. k6, each shown `frames` 60 fps frames; a move's keys are 1 to the
@@ -2327,6 +2412,90 @@ attackMoves:
       flourish_cut:
         families: [rapier, knife]
         path: dash
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+  # The rune knight pair on the shared rod (one sword rod, the shield painted on the body, no copies): one move each
+  # on a lunge, the rune cut and the mystic warrior's salute sweep, for a sword, a great sword, a katana, a mace or
+  # a spear (the great sword and the spear placed by the rule). Any other weapon and bare hands play it on the sword
+  # group's grips.
+  rune_knight:
+    fallback: rune_cut
+    fallbackGroup: sword
+    rest: shown
+    moves:
+      rune_cut:
+        families: [sword, great_sword, katana, mace, spear]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+  mystic_warrior:
+    fallback: salute_sweep
+    fallbackGroup: sword
+    rest: shown
+    moves:
+      salute_sweep:
+        families: [sword, great_sword, katana, mace, spear]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+  # The warlock pair on the shared rod (one knife rod). The dagger stab on a lunge (a knife), the staff strike on a
+  # lunge (a staff; its row is drawn with the pole rod) and the invocation in place (a tome or an orb; the object
+  # group, the knife rod's grips). The warlock's three pole copies were refused by the renderer, so its staff is
+  # placed by the rule on sheets A, W, D; the necromancer keeps its drawn pole copies and reaps with a scythe on a
+  # lunge (sheet E, drawn with the heavy rod). Any other weapon and bare hands play the dagger stab on the knife
+  # group's grips.
+  warlock:
+    fallback: dagger_stab
+    fallbackGroup: knife
+    rest: shown
+    moves:
+      dagger_stab:
+        families: [knife]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: stab}]
+        place: held
+      staff_strike:
+        families: [staff]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: blunt}]
+        place: held
+      invoke:
+        families: [tome, orb]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: impact}]
+        place: held
+  necromancer:
+    fallback: dagger_stab
+    fallbackGroup: knife
+    rest: shown
+    moves:
+      dagger_stab:
+        families: [knife]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: stab}]
+        place: held
+      staff_strike:
+        families: [staff]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: blunt}]
+        place: held
+      invoke:
+        families: [tome, orb]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: impact}]
+        place: held
+      reap:
+        families: [scythe]
+        path: lunge
         sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
         effects: [{step: 2, effect: slash}]
         place: held

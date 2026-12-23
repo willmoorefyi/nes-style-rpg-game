@@ -6983,6 +6983,369 @@ monk:
   types:
     pole:
       run_c: sword
+mystic_warrior:
+  base: sword
+  fallback_group: sword
+  form: newclass
+  grips:   # hand-marked, as the rune knight's: on ITEM the weapon hand is behind the shield and only the rod's lower end shows under its rim, pointing straight down (through the floor): the grip kept where the rod shows, in front as read (behind the figure a short weapon disappears, lint H9), at the walk's carry angle
+    item: {at: [57.0, 57.3], angle: 340}
+  groups: [sword, heavy, pole]
+  hand_colours:   # hand-set (the last row): sheets W and C draw the weapon hand in a dark gauntlet, sheets A and D bare; the lock read only sheet A's skin, so every walk and attack grip stood off the drawn fist
+  - [239, 206, 165]
+  - [181, 140, 115]
+  - [115, 82, 74]
+  - [49, 33, 66]
+  moves: [salute_sweep]
+  palette:
+  - [57, 66, 99]
+  - [49, 33, 66]
+  - [140, 156, 181]
+  - [6, 4, 10]
+  - [239, 206, 165]
+  - [74, 156, 222]
+  - [123, 173, 189]
+  - [222, 231, 247]
+  - [156, 198, 231]
+  - [115, 206, 247]
+  - [107, 115, 148]
+  - [82, 90, 123]
+  - [181, 140, 115]
+  - [49, 90, 148]
+  - [115, 82, 74]
+  - [156, 165, 148]
+  renders:
+  - bare:
+      file: user_art/mystic_warrior/hw/hw-mystic_warrior-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 7c2137a72731baa4776e2e751148b24f227b425fdd1c8d1e86c394d49499b064
+    copies: []
+    file: user_art/mystic_warrior/hw/hw-mystic_warrior-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 315.3, DEFEND: 0.0, DOWN: 6.1, KNEEL: 190.0, READY: 45.5, READY_GAUGE: 135.6, VICTORY: 90.0, VICTORY_B: 165.5}
+    sha256: bc78728caf5f6302098ebd07b4557d5b12d966f5b3dcafdc28c52ac2d9acae19
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/mystic_warrior/hw/hw-mystic_warrior-c-bare.png
+      keys: [MV_SALUTE_SWEEP_K1, MV_SALUTE_SWEEP_K2, MV_SALUTE_SWEEP_K3]
+      sha256: 88224f3d3eb4eaab342131120469c63e2d395810d0dd2e0cac1739385cb3a44f
+    copies: []
+    file: user_art/mystic_warrior/hw/hw-mystic_warrior-c.png
+    job: c
+    key_copies:
+      MV_SALUTE_SWEEP_K1: []
+      MV_SALUTE_SWEEP_K2: []
+      MV_SALUTE_SWEEP_K3: []
+    layout:
+      boxes:
+        MV_SALUTE_SWEEP_K1: [6, 134, 506, 634]
+        MV_SALUTE_SWEEP_K2: [518, 134, 1018, 634]
+        MV_SALUTE_SWEEP_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_SALUTE_SWEEP_K1: front, MV_SALUTE_SWEEP_K2: front, MV_SALUTE_SWEEP_K3: front}
+      keys: [MV_SALUTE_SWEEP_K1, MV_SALUTE_SWEEP_K2, MV_SALUTE_SWEEP_K3]
+      model_heights: {MV_SALUTE_SWEEP_K1: 70, MV_SALUTE_SWEEP_K2: 65, MV_SALUTE_SWEEP_K3: 62}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_SALUTE_SWEEP_K1: 137.4, MV_SALUTE_SWEEP_K2: 332.2, MV_SALUTE_SWEEP_K3: 343.8}
+    sha256: 0b87bc5ad153579d34e39f3f54a71e022f2b854965c4a03766677e24f3b7c28f
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/mystic_warrior/hw/hw-mystic_warrior-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 302031e3e9b842854bc95708546a0d24c05bde9a609a27858fd821f81854ed12
+    copies: []
+    file: user_art/mystic_warrior/hw/hw-mystic_warrior-d.png
+    oversize: [OFFHAND, CHANT_B, ITEM, EVADE]   # hand-set: with the layout's key_scale: sheet D's figures are about 1.6x the cell
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      key_scale: {OFFHAND: 1.1, CHANT_B: 1.1, ITEM: 1.1, EVADE: 1.1}   # hand-set: the Gemini sheet D draws its four figures about 1.7x the size of sheets A and W (logged at render; the base class's sheet D is sized by its own heights, a promoted class's by sheet A's scale): sized to fit (`oversize`), then to sheet A's heights
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 320.0, EVADE: 27.4, ITEM: 270.0, OFFHAND: 36.3}
+    sha256: 38b7e0e6c7b20c12e6cc637d752fee72038229049db82cf6a0168b5441c884c8
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/mystic_warrior/hw/hw-mystic_warrior-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: fdd86ac1c777526e4d51b321cdbdc778e0dd098bfac7757eba7dd44397cef034
+    copies: []
+    file: user_art/mystic_warrior/hw/hw-mystic_warrior-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 329.9, WALK_B: 329.9, WALK_C: 329.7, WALK_D: 329.8}
+    sha256: 4306515449273f380c1b0577c24185e6beba000a2e547f9f9c45f32e1a1e49a2
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]
+necromancer:
+  base: knife
+  fallback_group: knife
+  form: newclass
+  grips:   # hand-set: CHANT_B's fist is before the chest and its rod was read behind the figure, where a knife disappears (lint H9): in front
+    chant_b: {z: front}
+  groups: [knife, heavy, object, pole]
+  hand_colours:
+  - [189, 181, 156]
+  - [123, 107, 99]
+  - [156, 156, 123]
+  - [74, 74, 74]
+  moves: [dagger_stab, staff_strike, invoke, reap]
+  palette:
+  - [189, 181, 156]
+  - [82, 57, 57]
+  - [33, 24, 33]
+  - [214, 198, 173]
+  - [57, 41, 41]
+  - [99, 99, 99]
+  - [57, 57, 66]
+  - [41, 16, 49]
+  - [156, 156, 123]
+  - [156, 123, 132]
+  - [239, 231, 206]
+  - [156, 140, 123]
+  - [74, 74, 74]
+  - [99, 74, 66]
+  - [6, 4, 10]
+  - [123, 107, 99]
+  renders:
+  - bare:
+      file: user_art/necromancer/hw/hw-necromancer-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: adc2d3f41f8c96cd196331ab783814e1fec493d95f45c2428948e8d27046e06f
+    copies: [pole]
+    file: user_art/necromancer/hw/hw-necromancer-a1.png
+    job: a1
+    key_copies:
+      CAST: [pole]
+      DEFEND: [pole]
+      DOWN: [pole]
+      HURT: []
+      KNEEL: [pole]
+      READY: [pole]
+      READY_GAUGE: [pole]
+      VICTORY: [pole]
+      VICTORY_B: [pole]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      key_scale: {CAST: 1.08}   # hand-set: the raised arm left the cell's top
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {DEFEND: 65, DOWN: 22, HURT: 67, KNEEL: 55, READY: 71, READY_GAUGE: 70, VICTORY: 72, VICTORY_B: 73}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 90.0, DEFEND: 198.9, DOWN: 354.2, KNEEL: 190.0, READY: 90.0, READY_GAUGE: 29.2, VICTORY: 127.5, VICTORY_B: 158.0}
+    rods:
+      pole: {file: user_art/necromancer/hw/hw-necromancer-a1-rod_pole.png, sha256: da47bb6d30f1a925601cea31e0c36c0b35cec714ad9e4e012f58b6913664f9f1}
+    sha256: 3de7ea3d7c04d1e728786dfafc46e3f7fae6895a67701dc58e2c9b849b3bd3db
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/necromancer/hw/hw-necromancer-c-bare.png
+      keys: [MV_DAGGER_STAB_K1, MV_DAGGER_STAB_K2, MV_DAGGER_STAB_K3, MV_STAFF_STRIKE_K1, MV_STAFF_STRIKE_K2, MV_STAFF_STRIKE_K3,
+        MV_INVOKE_K1, MV_INVOKE_K2, MV_INVOKE_K3]
+      sha256: e0d00844d044cd8f82b681e37bebd431fb6f1fa3824f6534326e567bd5e74b79
+    copies: []
+    file: user_art/necromancer/hw/hw-necromancer-c.png
+    job: c
+    key_copies:
+      MV_DAGGER_STAB_K1: []
+      MV_DAGGER_STAB_K2: []
+      MV_DAGGER_STAB_K3: []
+      MV_INVOKE_K1: []
+      MV_INVOKE_K2: []
+      MV_INVOKE_K3: []
+      MV_STAFF_STRIKE_K1: []
+      MV_STAFF_STRIKE_K2: []
+      MV_STAFF_STRIKE_K3: []
+    key_groups: {MV_INVOKE_K1: object, MV_INVOKE_K2: object, MV_INVOKE_K3: object, MV_STAFF_STRIKE_K1: pole, MV_STAFF_STRIKE_K2: pole,
+      MV_STAFF_STRIKE_K3: pole}
+    layout:
+      boxes:
+        MV_DAGGER_STAB_K1: [6, 6, 506, 506]
+        MV_DAGGER_STAB_K2: [518, 6, 1018, 506]
+        MV_DAGGER_STAB_K3: [1030, 6, 1530, 506]
+        MV_INVOKE_K1: [6, 1030, 506, 1530]
+        MV_INVOKE_K2: [518, 1030, 1018, 1530]
+        MV_INVOKE_K3: [1030, 1030, 1530, 1530]
+        MV_STAFF_STRIKE_K1: [6, 518, 506, 1018]
+        MV_STAFF_STRIKE_K2: [518, 518, 1018, 1018]
+        MV_STAFF_STRIKE_K3: [1030, 518, 1530, 1018]
+      canvas: [1536, 1536]
+      grips: {MV_DAGGER_STAB_K1: front, MV_DAGGER_STAB_K2: front, MV_DAGGER_STAB_K3: front, MV_INVOKE_K1: front, MV_INVOKE_K2: front,
+        MV_INVOKE_K3: front, MV_STAFF_STRIKE_K1: front, MV_STAFF_STRIKE_K2: front, MV_STAFF_STRIKE_K3: front}
+      keys: [MV_DAGGER_STAB_K1, MV_DAGGER_STAB_K2, MV_DAGGER_STAB_K3, MV_STAFF_STRIKE_K1, MV_STAFF_STRIKE_K2, MV_STAFF_STRIKE_K3,
+        MV_INVOKE_K1, MV_INVOKE_K2, MV_INVOKE_K3]
+      model_heights: {MV_DAGGER_STAB_K1: 72, MV_DAGGER_STAB_K2: 68, MV_DAGGER_STAB_K3: 68, MV_INVOKE_K1: 70, MV_INVOKE_K2: 72,
+        MV_INVOKE_K3: 71, MV_STAFF_STRIKE_K1: 71, MV_STAFF_STRIKE_K2: 64, MV_STAFF_STRIKE_K3: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_DAGGER_STAB_K1: 121.0, MV_DAGGER_STAB_K2: 334.7, MV_DAGGER_STAB_K3: 193.8}
+    sha256: cde9a2c75a0c2ef46a85a9e7aaae49f5d43734af89b03418875852560f1319e2
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/necromancer/hw/hw-necromancer-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: e6d343bf6097621845b70e76c50d0faf54ea46d35542679cb4c0533e51648a41
+    copies: [pole]
+    file: user_art/necromancer/hw/hw-necromancer-d.png
+    job: d
+    key_copies:
+      CHANT_B: [pole]
+      EVADE: [pole]
+      ITEM: [pole]
+      OFFHAND: [pole]
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {EVADE: 66, OFFHAND: 66}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 90.0, EVADE: 67.8, ITEM: 90.0, OFFHAND: 104.4}
+    rods:
+      pole: {file: user_art/necromancer/hw/hw-necromancer-d-rod_pole.png, sha256: 7a29616af8bdd3996970cce3a282ef2b53062015ae13d8bf7798ee17ba6b4933}
+    sha256: 6cad38ef7bc0f56a46bfe386f0f27ee1ca16aefcf5b897d4c00ca36387b24f04
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/necromancer/hw/hw-necromancer-e-bare.png
+      keys: [MV_REAP_K1, MV_REAP_K2, MV_REAP_K3]
+      sha256: f32e8df48c09df436d61dd77ef7bae5881b8b27c3a4136b8135d10a5544c49ba
+    copies: []
+    file: user_art/necromancer/hw/hw-necromancer-e.png
+    job: e
+    key_copies:
+      MV_REAP_K1: []
+      MV_REAP_K2: []
+      MV_REAP_K3: []
+    key_groups: {MV_REAP_K1: heavy, MV_REAP_K2: heavy, MV_REAP_K3: heavy}
+    layout:
+      boxes:
+        MV_REAP_K1: [6, 134, 506, 634]
+        MV_REAP_K2: [518, 134, 1018, 634]
+        MV_REAP_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_REAP_K1: front, MV_REAP_K2: front, MV_REAP_K3: front}
+      keys: [MV_REAP_K1, MV_REAP_K2, MV_REAP_K3]
+      model_heights: {MV_REAP_K1: 70, MV_REAP_K2: 70, MV_REAP_K3: 70}
+      scale: 4.0
+    marker: rod
+    sha256: 0ad43f45eb80b08e1f96b78b8fc763e2aa74c77d628a8eb30678d2291514bf75
+    sheet: E
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/necromancer/hw/hw-necromancer-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 264e8afd13b23d148c438cbd6cafb9def81e61fb8e1183772b0835813088e4eb
+    copies: [pole]
+    file: user_art/necromancer/hw/hw-necromancer-w.png
+    job: w
+    key_copies:
+      WALK_A: [pole]
+      WALK_B: [pole]
+      WALK_C: [pole]
+      WALK_D: [pole]
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 67, WALK_B: 70, WALK_C: 67, WALK_D: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 83.0, WALK_B: 82.7, WALK_C: 83.0, WALK_D: 82.7}
+    rods:
+      pole: {file: user_art/necromancer/hw/hw-necromancer-w-rod_pole.png, sha256: fcdc45f44a30166da749230cf6d7116972e2ff3a0a9467e93fefd5c4d899264b}
+    sha256: 2b677362884b9535824073832080c8593a084124db150c720382bf30427c2c92
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, E, W]
 ninja:
   palette:   # D-HW44: locked (the approved sheet's), so a job re-read from another rod copy leaves every other key as it is
   - [74, 74, 74]
@@ -9521,6 +9884,162 @@ ronin:
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
   sheets: [A, C, D, W]
+rune_knight:
+  base: sword
+  fallback_group: sword
+  form: newclass
+  grips:   # hand-marked: on ITEM the weapon hand is behind the shield and only the rod's lower end shows under its rim, pointing straight down (a blade would go 11 px through the floor): the grip kept where the rod shows, in front as read (behind the figure a short weapon disappears, lint H9), at the walk's carry angle
+    item: {at: [57.1, 57.9], angle: 340}
+  groups: [sword, heavy, pole]
+  hand_colours:
+  - [239, 206, 165]
+  - [206, 165, 132]
+  - [173, 132, 99]
+  - [222, 222, 222]
+  moves: [rune_cut]
+  palette:
+  - [6, 4, 10]
+  - [82, 90, 107]
+  - [206, 165, 132]
+  - [132, 148, 189]
+  - [165, 173, 189]
+  - [66, 57, 66]
+  - [107, 107, 123]
+  - [140, 99, 74]
+  - [115, 140, 165]
+  - [107, 74, 132]
+  - [107, 156, 198]
+  - [173, 132, 99]
+  - [239, 206, 165]
+  - [107, 74, 66]
+  - [222, 222, 222]
+  - [173, 99, 148]
+  renders:
+  - bare:
+      file: user_art/rune_knight/hw/hw-rune_knight-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 36117a6dedcb331503a280837fc36a3c46626955b1abd4a444bafec36ffa007d
+    copies: []
+    file: user_art/rune_knight/hw/hw-rune_knight-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      key_scale: {VICTORY_B: 1.03}   # hand-set: the raised sword arm left the cell's top
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 75, DEFEND: 62, DOWN: 35, HURT: 67, KNEEL: 58, READY: 70, READY_GAUGE: 67, VICTORY: 71, VICTORY_B: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 315.3, DEFEND: 0.0, DOWN: 6.1, KNEEL: 190.0, READY: 45.5, READY_GAUGE: 135.6, VICTORY: 90.0, VICTORY_B: 165.5}
+    sha256: c379d9495c4ddff8a2192a65ced6d14a8246d57e79b4355b14020998c33b00d2
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/rune_knight/hw/hw-rune_knight-c-bare.png
+      keys: [MV_RUNE_CUT_K1, MV_RUNE_CUT_K2, MV_RUNE_CUT_K3]
+      sha256: 01668e3fa12d1d6fa8c8e71036a10e821d9e83fe54e00f3cf570ba73af52254c
+    copies: []
+    file: user_art/rune_knight/hw/hw-rune_knight-c.png
+    job: c
+    key_copies:
+      MV_RUNE_CUT_K1: []
+      MV_RUNE_CUT_K2: []
+      MV_RUNE_CUT_K3: []
+    layout:
+      boxes:
+        MV_RUNE_CUT_K1: [6, 134, 506, 634]
+        MV_RUNE_CUT_K2: [518, 134, 1018, 634]
+        MV_RUNE_CUT_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_RUNE_CUT_K1: front, MV_RUNE_CUT_K2: front, MV_RUNE_CUT_K3: front}
+      keys: [MV_RUNE_CUT_K1, MV_RUNE_CUT_K2, MV_RUNE_CUT_K3]
+      model_heights: {MV_RUNE_CUT_K1: 68, MV_RUNE_CUT_K2: 64, MV_RUNE_CUT_K3: 63}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_RUNE_CUT_K1: 138.5, MV_RUNE_CUT_K2: 333.0, MV_RUNE_CUT_K3: 336.8}
+    sha256: 2c9d35956c51400245f6bf5c721f8774016818e5a5b33fdb83b5fb5f194c2dbd
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/rune_knight/hw/hw-rune_knight-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: d5ad585bf0fb62790c732ed14b2c84bfaf89a4732f7dd2ea9940baed7e5be959
+    copies: []
+    file: user_art/rune_knight/hw/hw-rune_knight-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 73, EVADE: 68, ITEM: 67, OFFHAND: 67}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 320.0, EVADE: 27.4, ITEM: 270.0, OFFHAND: 36.3}
+    sha256: 8475daad624211e7c0edba2ad95501db65cb58a862bf76884ed62d04489a738f
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/rune_knight/hw/hw-rune_knight-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 07a70b6a1e28cbd322a31b9d5a46e42712d799e787ffe3d82c55c29ed92ae852
+    copies: []
+    file: user_art/rune_knight/hw/hw-rune_knight-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 70, WALK_B: 70, WALK_C: 70, WALK_D: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 329.9, WALK_B: 329.9, WALK_C: 329.7, WALK_D: 329.8}
+    sha256: 7b318a07c9bc63d840160991a78fb9252334e9a216b4d0978776ed466dd25dd7
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]
 samurai:
   base: sword
   fallback_group: sword
@@ -11578,6 +12097,178 @@ void_walker:
     sheet: W
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
+  sheets: [A, C, D, W]
+warlock:
+  base: knife
+  fallback_group: knife
+  form: newclass
+  groups: [knife, object, pole]
+  hand_colours:
+  - [41, 33, 41]
+  - [66, 57, 66]
+  - [49, 49, 49]
+  - [82, 74, 74]
+  moves: [dagger_stab, staff_strike, invoke]
+  palette:
+  - [90, 57, 57]
+  - [132, 99, 82]
+  - [6, 4, 10]
+  - [41, 33, 41]
+  - [239, 198, 173]
+  - [222, 231, 206]
+  - [66, 57, 66]
+  - [107, 74, 66]
+  - [206, 165, 140]
+  - [49, 49, 49]
+  - [74, 49, 49]
+  - [82, 74, 74]
+  - [107, 24, 115]
+  - [181, 140, 123]
+  - [49, 16, 49]
+  - [57, 41, 41]
+  renders:
+  - bare:
+      file: user_art/warlock/hw/hw-warlock-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: f24d4dff980ae38973ba737262029e5affa8cffa44c45a553646dbd091a14539
+    copies: []
+    file: user_art/warlock/hw/hw-warlock-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      key_scale: {CAST: 1.08}   # hand-set: the raised arm left the cell's top
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 70, DEFEND: 64, DOWN: 25, HURT: 65, KNEEL: 53, READY: 70, READY_GAUGE: 72, VICTORY: 68, VICTORY_B: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 90.0, DEFEND: 198.9, DOWN: 354.2, KNEEL: 190.0, READY: 90.0, READY_GAUGE: 29.2, VICTORY: 127.5, VICTORY_B: 158.0}
+    sha256: e435ac699963f67c73a31fb12e4f6342118c89e45936f2f0170a298ae000ad9a
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/warlock/hw/hw-warlock-c-bare.png
+      keys: [MV_DAGGER_STAB_K1, MV_DAGGER_STAB_K2, MV_DAGGER_STAB_K3, MV_STAFF_STRIKE_K1, MV_STAFF_STRIKE_K2, MV_STAFF_STRIKE_K3,
+        MV_INVOKE_K1, MV_INVOKE_K2, MV_INVOKE_K3]
+      sha256: 8d1bf22e557b6c1c67c94442a78296b25c3c693403e8cc5d6915229c86ca98a0
+    copies: []
+    file: user_art/warlock/hw/hw-warlock-c.png
+    job: c
+    key_copies:
+      MV_DAGGER_STAB_K1: []
+      MV_DAGGER_STAB_K2: []
+      MV_DAGGER_STAB_K3: []
+      MV_INVOKE_K1: []
+      MV_INVOKE_K2: []
+      MV_INVOKE_K3: []
+      MV_STAFF_STRIKE_K1: []
+      MV_STAFF_STRIKE_K2: []
+      MV_STAFF_STRIKE_K3: []
+    key_groups: {MV_INVOKE_K1: object, MV_INVOKE_K2: object, MV_INVOKE_K3: object, MV_STAFF_STRIKE_K1: pole, MV_STAFF_STRIKE_K2: pole,
+      MV_STAFF_STRIKE_K3: pole}
+    layout:
+      boxes:
+        MV_DAGGER_STAB_K1: [6, 6, 506, 506]
+        MV_DAGGER_STAB_K2: [518, 6, 1018, 506]
+        MV_DAGGER_STAB_K3: [1030, 6, 1530, 506]
+        MV_INVOKE_K1: [6, 1030, 506, 1530]
+        MV_INVOKE_K2: [518, 1030, 1018, 1530]
+        MV_INVOKE_K3: [1030, 1030, 1530, 1530]
+        MV_STAFF_STRIKE_K1: [6, 518, 506, 1018]
+        MV_STAFF_STRIKE_K2: [518, 518, 1018, 1018]
+        MV_STAFF_STRIKE_K3: [1030, 518, 1530, 1018]
+      canvas: [1536, 1536]
+      grips: {MV_DAGGER_STAB_K1: front, MV_DAGGER_STAB_K2: front, MV_DAGGER_STAB_K3: front, MV_INVOKE_K1: front, MV_INVOKE_K2: front,
+        MV_INVOKE_K3: front, MV_STAFF_STRIKE_K1: front, MV_STAFF_STRIKE_K2: front, MV_STAFF_STRIKE_K3: front}
+      keys: [MV_DAGGER_STAB_K1, MV_DAGGER_STAB_K2, MV_DAGGER_STAB_K3, MV_STAFF_STRIKE_K1, MV_STAFF_STRIKE_K2, MV_STAFF_STRIKE_K3,
+        MV_INVOKE_K1, MV_INVOKE_K2, MV_INVOKE_K3]
+      model_heights: {MV_DAGGER_STAB_K1: 71, MV_DAGGER_STAB_K2: 66, MV_DAGGER_STAB_K3: 61, MV_INVOKE_K1: 70, MV_INVOKE_K2: 70,
+        MV_INVOKE_K3: 70, MV_STAFF_STRIKE_K1: 70, MV_STAFF_STRIKE_K2: 70, MV_STAFF_STRIKE_K3: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_DAGGER_STAB_K1: 121.0, MV_DAGGER_STAB_K2: 334.7, MV_DAGGER_STAB_K3: 193.8}
+    sha256: abd7a6e6c139b09866f38ba8f7db8cd0b3bd6e68ba58c8e1336ce8cb65c9b952
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/warlock/hw/hw-warlock-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 197e6d4d6a1a38e15f38b2f1773ac03097a4c7fdcc70748060db3cfe4f0efdd6
+    copies: []
+    file: user_art/warlock/hw/hw-warlock-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 70, EVADE: 65, ITEM: 70, OFFHAND: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 90.0, EVADE: 67.8, ITEM: 90.0, OFFHAND: 104.4}
+    sha256: 92c109e05c285d3db959a1bba40b8430cccf92da761f6d457f9d577c39e85277
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/warlock/hw/hw-warlock-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 1c7db7e1b5ab5bd3b603933707935cc248d513f5c3d9175fe92e1d7153acc12b
+    copies: []
+    file: user_art/warlock/hw/hw-warlock-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 70, WALK_B: 70, WALK_C: 70, WALK_D: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 83.0, WALK_B: 82.7, WALK_C: 83.0, WALK_D: 82.7}
+    sha256: 52b457d733e3533eca281600f3b4f33e5346347dea1fe4c19b52dc03f40f4a07
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
   sheets: [A, C, D, W]
 warrior:
   renders:

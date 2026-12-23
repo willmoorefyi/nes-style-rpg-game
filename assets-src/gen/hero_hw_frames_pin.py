@@ -101,6 +101,10 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "bard": "fdbd0da5e5943099c7e85d8be2d855b8d9002addd020737745f94c3548e95e87",
                             "druid": "3999738b135db1d4fd7e2114925504c16dea5d0192afffd269f6b57db98a11ff",
                             "virtuoso": "8b898bb316f4567d403fe89d0f33d78c18ab5c4bf70b38e8a735ce3a6cb47b16",
+                            "rune_knight": "da2ddef2b652ec3b69ecad18a2abe839ea2e15810f536e2fe85389fe8b102a71",
+                            "mystic_warrior": "6b26cb9292cbc6a1c8ddc7b6b4d868e3e3c79819d322a668be250b4870dce9fd",
+                            "warlock": "8ffa9e20eee697d40c14b6108e53b2fab7fbd90a5509985274e3d2e538136f3b",
+                            "necromancer": "71b398ff01a15629410d6188d4c2f9704da504bc61c48484ae4bb891d995f765",
                             "gravity_adept": "6ecff8ecd7de74d7927674769091d239842f69a37161c8cae0968ed162dbd356",
                             "void_walker": "3eea60078010fc5066d50d1424b2da309a73f9ef2206b8cb27fe51172a302c94"}
 
