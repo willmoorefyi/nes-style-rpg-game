@@ -1,0 +1,971 @@
+{
+ "backend": "user",
+ "tool": "ChatGPT (user Drive pipeline)",
+ "pass": "HW",
+ "faces": "left",
+ "cell": [
+  80,
+  80
+ ],
+ "foot_row": 76,
+ "grid": [
+  80,
+  80
+ ],
+ "layout": [
+  8,
+  3
+ ],
+ "poses": [
+  "ready",
+  "cast",
+  "hurt",
+  "down",
+  "victory",
+  "kneel",
+  "ready_gauge",
+  "victory_b",
+  "defend",
+  "walk_a",
+  "walk_b",
+  "walk_c",
+  "walk_d",
+  "offhand",
+  "chant_b",
+  "item",
+  "evade",
+  "mv_piston_k1",
+  "mv_piston_k2",
+  "mv_piston_k3"
+ ],
+ "grips": {
+  "ready": {
+   "at": [
+    43.11,
+    39.36
+   ],
+   "angle": 359.88,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.47,
+   "rod": true,
+   "rod_length": 26.6,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     43.11,
+     39.36
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "cast": {
+   "at": [
+    26.8,
+    44.63
+   ],
+   "angle": 314.91,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.393,
+   "rod": true,
+   "rod_length": 26.5,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     26.8,
+     44.63
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "down": {
+   "drop": {
+    "at": [
+     19.52,
+     78.93
+    ],
+    "angle": 6.37,
+    "length": 21.4
+   },
+   "z": "back",
+   "residual": 0.37
+  },
+  "victory": {
+   "at": [
+    30.59,
+    20.01
+   ],
+   "angle": 90.29,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.465,
+   "rod": true,
+   "rod_length": 25.1,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     30.59,
+     20.01
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "kneel": {
+   "at": [
+    38.13,
+    59.63
+   ],
+   "angle": 214.87,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.429,
+   "rod": true,
+   "rod_length": 26.1,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     38.13,
+     59.63
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "ready_gauge": {
+   "at": [
+    18.76,
+    30.11
+   ],
+   "angle": 90.01,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.383,
+   "rod": true,
+   "rod_length": 24.3,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     18.76,
+     30.11
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "victory_b": {
+   "at": [
+    26.17,
+    45.48
+   ],
+   "angle": 315.16,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.392,
+   "rod": true,
+   "rod_length": 26.7,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     26.17,
+     45.48
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "defend": {
+   "at": [
+    46.24,
+    48.06
+   ],
+   "angle": 0.2,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.469,
+   "rod": true,
+   "rod_length": 26.8,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     46.24,
+     48.06
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "mv_piston_k1": {
+   "at": [
+    37.24,
+    36.75
+   ],
+   "angle": 359.95,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.52,
+   "rod": true,
+   "rod_length": 23.9,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     37.24,
+     36.75
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "mv_piston_k2": {
+   "at": [
+    16.0,
+    36.69
+   ],
+   "angle": 0.32,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.477,
+   "rod": true,
+   "rod_length": 25.1,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     16.0,
+     36.69
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "mv_piston_k3": {
+   "at": [
+    37.17,
+    36.75
+   ],
+   "angle": 359.92,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.52,
+   "rod": true,
+   "rod_length": 24.4,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     37.17,
+     36.75
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "offhand": {
+   "at": [
+    60.2,
+    42.93
+   ],
+   "angle": 345.76,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.752,
+   "rod": true,
+   "rod_length": 24.4,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     60.2,
+     42.93
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "chant_b": {
+   "at": [
+    62.82,
+    40.73
+   ],
+   "angle": 296.39,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.754,
+   "rod": true,
+   "rod_length": 23.8,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     62.82,
+     40.73
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "item": {
+   "at": [
+    62.13,
+    40.67
+   ],
+   "angle": 296.47,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.746,
+   "rod": true,
+   "rod_length": 23.8,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     62.13,
+     40.67
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "evade": {
+   "at": [
+    47.32,
+    44.7
+   ],
+   "angle": 0.1,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.734,
+   "rod": true,
+   "rod_length": 21.8,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     47.32,
+     44.7
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "walk_a": {
+   "at": [
+    39.57,
+    39.79
+   ],
+   "angle": 335.88,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.453,
+   "rod": true,
+   "rod_length": 18.1,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     39.57,
+     39.79
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "walk_b": {
+   "at": [
+    38.9,
+    40.37
+   ],
+   "angle": 335.68,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.445,
+   "rod": true,
+   "rod_length": 16.7,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     38.9,
+     40.37
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "walk_c": {
+   "at": [
+    39.03,
+    40.48
+   ],
+   "angle": 335.68,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.473,
+   "rod": true,
+   "rod_length": 16.8,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     39.03,
+     40.48
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  },
+  "walk_d": {
+   "at": [
+    39.28,
+    40.16
+   ],
+   "angle": 335.03,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.462,
+   "rod": true,
+   "rod_length": 16.7,
+   "float": true,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     39.28,
+     40.16
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
+   }
+  }
+ },
+ "palette": [
+  [
+   214,
+   173,
+   107
+  ],
+  [
+   6,
+   4,
+   10
+  ],
+  [
+   255,
+   239,
+   181
+  ],
+  [
+   181,
+   148,
+   99
+  ],
+  [
+   239,
+   206,
+   132
+  ],
+  [
+   148,
+   99,
+   57
+  ],
+  [
+   57,
+   41,
+   16
+  ],
+  [
+   82,
+   57,
+   33
+  ],
+  [
+   156,
+   165,
+   74
+  ],
+  [
+   173,
+   140,
+   115
+  ],
+  [
+   181,
+   132,
+   66
+  ],
+  [
+   247,
+   222,
+   148
+  ],
+  [
+   156,
+   222,
+   33
+  ],
+  [
+   115,
+   74,
+   41
+  ],
+  [
+   41,
+   8,
+   33
+  ],
+  [
+   198,
+   148,
+   82
+  ]
+ ],
+ "hand_colours": [],
+ "k": {
+  "a1": {
+   "k": 5.2258,
+   "why": "the model's heights (the median of 9 keys: x0.980 the guide's scale)",
+   "pieces": {
+    "CAST": 1,
+    "DEFEND": 1,
+    "DOWN": 1,
+    "HURT": 1,
+    "KNEEL": 1,
+    "READY": 1,
+    "READY_GAUGE": 1,
+    "VICTORY": 1,
+    "VICTORY_B": 1
+   },
+   "specks": 2
+  },
+  "c": {
+   "k": 7.1855,
+   "why": "a1's render px per guide px (its keys x1.048 the model's heights)",
+   "pieces": {
+    "MV_PISTON_K1": 1,
+    "MV_PISTON_K2": 1,
+    "MV_PISTON_K3": 1
+   },
+   "specks": 0
+  },
+  "d": {
+   "k": 9.3236,
+   "why": "the sheet's own size: its keys are x1.189 sheet A's against the model",
+   "pieces": {
+    "CHANT_B": 1,
+    "EVADE": 1,
+    "ITEM": 1,
+    "OFFHAND": 1
+   },
+   "specks": 0
+  },
+  "w": {
+   "k": 8.5929,
+   "why": "the sheet's own size: its keys are x1.096 sheet A's against the model",
+   "pieces": {
+    "WALK_A": 1,
+    "WALK_B": 1,
+    "WALK_C": 1,
+    "WALK_D": 1
+   },
+   "specks": 1
+  }
+ },
+ "old_ready_height": 70,
+ "native_heights": {
+  "ready": 68,
+  "cast": 74,
+  "hurt": 68,
+  "down": 34,
+  "victory": 75,
+  "kneel": 56,
+  "ready_gauge": 68,
+  "victory_b": 73,
+  "defend": 62,
+  "mv_piston_k1": 71,
+  "mv_piston_k2": 69,
+  "mv_piston_k3": 73,
+  "offhand": 66,
+  "chant_b": 73,
+  "item": 73,
+  "evade": 66,
+  "walk_a": 68,
+  "walk_b": 70,
+  "walk_c": 70,
+  "walk_d": 70
+ },
+ "bare": {
+  "ready": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    68,
+    68
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    26.11,
+    32.36
+   ]
+  },
+  "cast": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    74,
+    74
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    7.8,
+    42.63
+   ]
+  },
+  "hurt": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    68,
+    68
+   ]
+  },
+  "down": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    34,
+    34
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    15.52,
+    36.93
+   ]
+  },
+  "victory": {
+   "shift": [
+    0,
+    -1
+   ],
+   "height": [
+    75,
+    75
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    10.59,
+    19.01
+   ]
+  },
+  "kneel": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    56,
+    56
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    35.13,
+    39.63
+   ]
+  },
+  "ready_gauge": {
+   "shift": [
+    0,
+    1
+   ],
+   "height": [
+    67,
+    68
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    10.76,
+    23.11
+   ]
+  },
+  "victory_b": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    73,
+    73
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    8.17,
+    42.48
+   ]
+  },
+  "defend": {
+   "shift": [
+    0,
+    -1
+   ],
+   "height": [
+    61,
+    62
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    34.24,
+    35.06
+   ]
+  },
+  "mv_piston_k1": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    72,
+    71
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    20.24,
+    34.75
+   ]
+  },
+  "mv_piston_k2": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    69,
+    69
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    16.0,
+    30.69
+   ]
+  },
+  "mv_piston_k3": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    72,
+    73
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    20.17,
+    34.75
+   ]
+  },
+  "offhand": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    66,
+    66
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    58.2,
+    32.93
+   ]
+  },
+  "chant_b": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    73,
+    73
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    56.82,
+    38.73
+   ]
+  },
+  "item": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    73,
+    73
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    49.13,
+    38.67
+   ]
+  },
+  "evade": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    66,
+    66
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    24.32,
+    36.7
+   ]
+  },
+  "walk_a": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    68,
+    68
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    23.57,
+    32.79
+   ]
+  },
+  "walk_b": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    70,
+    70
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    18.9,
+    35.37
+   ]
+  },
+  "walk_c": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    70,
+    70
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    20.03,
+    34.48
+   ]
+  },
+  "walk_d": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    71,
+    70
+   ],
+   "drift": 0.0,
+   "gap": 99.0,
+   "at": [
+    17.28,
+    35.16
+   ]
+  }
+ },
+ "rod_scheme": {
+  "base": "mount",
+  "form": "newclass",
+  "groups": [
+   "mount"
+  ],
+  "shared": true,
+  "copied": []
+ },
+ "moves": [
+  "piston"
+ ]
+}

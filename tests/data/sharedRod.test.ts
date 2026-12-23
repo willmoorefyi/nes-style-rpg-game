@@ -63,7 +63,7 @@ describe('the shared rod: the rule (weapon-motion.yaml sharedRod)', () => {
 
 describe('the shared rod: the atlas is the base rod plus the rule', () => {
   it('the diver pair, the lance pair, the shield pair, the tinker pair, the cleric pair, the clockmaker pair, the apothecary pair, the shaman pair, the bard pair, the rune knight pair and the warlock pair are the shared-rod classes; the classes imported with copies carry no rule', () => {
-    expect(SHARED.sort()).toEqual(['abyssal_knight', 'diver', 'dragoon', 'landsknecht', 'machinist', 'shieldmaiden', 'tinker', 'valkyrie'].concat(['cleric', 'paladin', 'clockmaker', 'chronomancer', 'apothecary', 'plague_doctor', 'shaman', 'druid', 'bard', 'virtuoso', 'rune_knight', 'mystic_warrior', 'warlock', 'necromancer']).sort());
+    expect(SHARED.sort()).toEqual(['abyssal_knight', 'diver', 'dragoon', 'landsknecht', 'machinist', 'shieldmaiden', 'tinker', 'valkyrie'].concat(['cleric', 'paladin', 'clockmaker', 'chronomancer', 'apothecary', 'plague_doctor', 'shaman', 'druid', 'bard', 'virtuoso', 'rune_knight', 'mystic_warrior', 'warlock', 'necromancer', 'scholar_hero', 'sage_hero', 'automaton', 'android']).sort());
     expect(WITH_COPIES).toHaveLength(22);
     for (const c of WITH_COPIES) expect(schemeOf(c)?.shared, c).toBeUndefined();
   });
@@ -80,8 +80,10 @@ describe('the shared rod: the atlas is the base rod plus the rule', () => {
         const rule = MOTION.sharedRod?.[g.name as keyof NonNullable<typeof MOTION.sharedRod>];
         expect(g.mid, `${g.name} mid`).toBe(rule?.mid);
         const turned = new Map<string, number>();
-        for (const a of rule?.upright ?? []) for (const f of anims[a]) turned.set(f, UPRIGHT);
-        for (const a of rule?.level ?? []) for (const f of anims[a]) turned.set(f, LEVEL);
+        // a mount base (the automaton pair): no hand turns the weapon, so a rule's angles do not apply (its `mid` does)
+        const held = scheme.base !== 'mount';
+        for (const a of held ? rule?.upright ?? [] : []) for (const f of anims[a]) turned.set(f, UPRIGHT);
+        for (const a of held ? rule?.level ?? [] : []) for (const f of anims[a]) turned.set(f, LEVEL);
         // the guard (ruling 2026-12-22): a non-instrument weapon on an object base, at the fencer's angles
         const guard = rule?.guard?.base.includes(scheme.base as 'object') ? rule.guard.angles : {};
         for (const [a, i] of Object.entries(guard)) for (const f of anims[a]) turned.set(f, i);

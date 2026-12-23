@@ -37,11 +37,12 @@ const FRAMES = ['ready', 'kneel_in1', 'kneel', 'kneel_b', 'cast', 'hurt', 'walk_
   'slash_wind', 'slash_strike', 'slash_b2', 'cast_gather', 'walk_b', 'victory', 'slash_b1', 'slash_b3', 'cast_rise',
   'cast_release', 'run_a', 'run_b', 'defend', 'offhand', 'evade', 'ready_gauge'];
 
-/** Pass RA3: a class whose every move is `place: float` (the gravity pair) is drawn the float way: the weapon at the
+/** Pass RA3: a class whose every move is `place: float` (the gravity pair) or `mount` (the automaton pair) is drawn the float way: the weapon at the
  *  recorded grip alone (heldPlacement.ts `placeApart`; twin: hero_hw_poses.HoldAtlas, hero_grip_float.float_classes). */
 const styleOf = (cls: string): WeaponStyle => {
   const moves = Object.values(m.attackMoves?.[cls]?.moves ?? {});
-  return moves.length > 0 && moves.every((mv) => mv.place === 'float') ? { place: 'float' } : {};
+  const place = moves[0]?.place;
+  return (place === 'float' || place === 'mount') && moves.every((mv) => mv.place === place) ? { place } : {};
 };
 
 interface Py { index: number; x: number; y: number; z: 'front' | 'back' }

@@ -437,7 +437,8 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
                 tctx[name] = {"job": job, "key": x, "mask": masks[x], "k": k, "kind": kind, "raw": (q["x"], q["y"]),
                               "cell": tc(q["x"], q["y"]), "angle": q["angle"], "frac": g.get("frac")}
             if job in off_raw and x in by_job[job]["second_rod"]["keys"] and (g["drop"] or g["grips"]):
-                q, o = g["drop"] or g["grips"][0], DU.read(off_raw[job], boxes[x], masks[x], kind, k, f"{cls}/{name}", log)
+                by = ((rec.get("grips") or {}).get(name) or {}).get("off_known")     # hand-set: the off fist is by this point
+                q, o = g["drop"] or g["grips"][0], DU.read(off_raw[job], boxes[x], masks[x], kind, k, f"{cls}/{name}", log, known=by)
                 if o:   # kept as its offset from the main grip: the two are on one body and are placed together
                     a, b = tc(o["x"], o["y"]), tc(q["x"], q["y"])
                     off_rel[name] = {"d": (a[0] - b[0], a[1] - b[1]), "angle": o["angle"],

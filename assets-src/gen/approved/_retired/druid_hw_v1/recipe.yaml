@@ -1,0 +1,171 @@
+druid:
+  base: pole
+  fallback_group: sword
+  form: newclass
+  groups: [pole, heavy, knife, nunchaku, sword]
+  hand_colours:
+  - [239, 198, 156]
+  - [206, 156, 107]
+  - [156, 115, 74]
+  - [173, 140, 90]
+  moves: [thump, hook_pull, vine_lash]
+  palette:
+  - [239, 198, 156]
+  - [115, 82, 57]
+  - [6, 4, 10]
+  - [123, 74, 107]
+  - [49, 16, 49]
+  - [206, 156, 107]
+  - [74, 57, 49]
+  - [132, 99, 66]
+  - [156, 115, 74]
+  - [165, 156, 148]
+  - [231, 214, 181]
+  - [90, 74, 49]
+  - [247, 239, 222]
+  - [57, 41, 33]
+  - [173, 140, 90]
+  - [140, 140, 74]
+  renders:
+  - bare:
+      file: user_art/druid/hw/hw-druid-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 5b5d3edafa8bbebbdf1fc6faa4c8ad1e08d7471faa95ee2af0ab2cd495df92dd
+    copies: []
+    file: user_art/druid/hw/hw-druid-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {DEFEND: 65, DOWN: 30, HURT: 60, KNEEL: 58, READY: 71, READY_GAUGE: 71, VICTORY: 74, VICTORY_B: 72}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 90.0, DEFEND: 198.9, DOWN: 354.2, KNEEL: 190.0, READY: 90.0, READY_GAUGE: 29.2, VICTORY: 127.5, VICTORY_B: 158.0}
+    sha256: dfb7348adf086defc59685066b77aade14fde6d6e021fc7a382d88bd62266e53
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/druid/hw/hw-druid-c-bare.png
+      keys: [MV_THUMP_K1, MV_THUMP_K2, MV_THUMP_K3, MV_HOOK_PULL_K1, MV_HOOK_PULL_K2, MV_HOOK_PULL_K3, MV_VINE_LASH_K1, MV_VINE_LASH_K2,
+        MV_VINE_LASH_K3]
+      sha256: fa57db537a2811a110fb5278a3f1570260e0568aab7d784bf3c3b1e6d658a131
+    copies: []
+    file: user_art/druid/hw/hw-druid-c.png
+    job: c
+    key_copies:
+      MV_HOOK_PULL_K1: []
+      MV_HOOK_PULL_K2: []
+      MV_HOOK_PULL_K3: []
+      MV_THUMP_K1: []
+      MV_THUMP_K2: []
+      MV_THUMP_K3: []
+      MV_VINE_LASH_K1: []
+      MV_VINE_LASH_K2: []
+      MV_VINE_LASH_K3: []
+    key_groups: {MV_HOOK_PULL_K1: knife, MV_HOOK_PULL_K2: knife, MV_HOOK_PULL_K3: knife, MV_VINE_LASH_K1: nunchaku, MV_VINE_LASH_K2: nunchaku,
+      MV_VINE_LASH_K3: nunchaku}
+    layout:
+      boxes:
+        MV_HOOK_PULL_K1: [6, 518, 506, 1018]
+        MV_HOOK_PULL_K2: [518, 518, 1018, 1018]
+        MV_HOOK_PULL_K3: [1030, 518, 1530, 1018]
+        MV_THUMP_K1: [6, 6, 506, 506]
+        MV_THUMP_K2: [518, 6, 1018, 506]
+        MV_THUMP_K3: [1030, 6, 1530, 506]
+        MV_VINE_LASH_K1: [6, 1030, 506, 1530]
+        MV_VINE_LASH_K2: [518, 1030, 1018, 1530]
+        MV_VINE_LASH_K3: [1030, 1030, 1530, 1530]
+      canvas: [1536, 1536]
+      grips: {MV_HOOK_PULL_K1: front, MV_HOOK_PULL_K2: front, MV_HOOK_PULL_K3: front, MV_THUMP_K1: front, MV_THUMP_K2: front,
+        MV_THUMP_K3: front, MV_VINE_LASH_K1: front, MV_VINE_LASH_K2: front, MV_VINE_LASH_K3: front}
+      keys: [MV_THUMP_K1, MV_THUMP_K2, MV_THUMP_K3, MV_HOOK_PULL_K1, MV_HOOK_PULL_K2, MV_HOOK_PULL_K3, MV_VINE_LASH_K1, MV_VINE_LASH_K2,
+        MV_VINE_LASH_K3]
+      model_heights: {MV_HOOK_PULL_K1: 72, MV_HOOK_PULL_K2: 66, MV_HOOK_PULL_K3: 60, MV_THUMP_K1: 70, MV_THUMP_K2: 70, MV_THUMP_K3: 70,
+        MV_VINE_LASH_K1: 70, MV_VINE_LASH_K2: 70, MV_VINE_LASH_K3: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_HOOK_PULL_K1: 121.0, MV_HOOK_PULL_K2: 334.2, MV_HOOK_PULL_K3: 194.7}
+    sha256: 32bc57ce50f26aeaec1041da298960ce54d01e13c6ff312d401b5574b6f6ba0c
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/druid/hw/hw-druid-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 6c8097b0315b9602c4eee2806abaa8c1b798b5483be2d63da29ad143791a1eb0
+    copies: []
+    file: user_art/druid/hw/hw-druid-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {EVADE: 69, OFFHAND: 68}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 90.0, EVADE: 67.8, ITEM: 90.0, OFFHAND: 104.4}
+    sha256: 800a7a967af7622ff196e1a89b2f23fa5ce4f6f1d7a99262e860611fd2def238
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/druid/hw/hw-druid-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: d6d059eb964c70242cf485183bb85025f77e7730baa9ff6ca64751a39eef7511
+    copies: []
+    file: user_art/druid/hw/hw-druid-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 69, WALK_B: 72, WALK_C: 68, WALK_D: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 83.0, WALK_B: 82.7, WALK_C: 83.0, WALK_D: 82.7}
+    sha256: fcdd35da1624517f7a5a62628559d961777e56d080f7d4850c0dd4942599ee78
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]

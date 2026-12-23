@@ -6910,6 +6910,52 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# The scholar pair on the shared rod (one object rod; a drawn pole copy on sheets A, W, D): SCHOL and SAGE loop their
+# moves (the preview orb in place, then their Classic weapons: a staff prods, a blade plays the prod, then bare hands).
+- id: ra_scholar
+  name: "RA shared rod - scholar and sage, their attack moves looping (the gesture, the raised tome, the prod)"
+  party:
+    - { class: scholar_hero, name: SCHOL, level: 20, equipment: [rapier, leather_armor, cap], spells: [] }
+    - { class: sage_hero, name: SAGE, level: 30, equipment: [rapier, leather_armor, cap], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: SCHOL gestures with the preview orb in place, SCHOL2 prods with a staff, SCHOL3 a long sword (the
+# fallback: the prod on the pole group's grips; at rest the fencer's guard), SAGE raises the orb.
+- id: ra_scholar_fight
+  name: "RA shared rod - three scholars (the preview orb, a staff, a long sword) and a sage (the orb) against two goblins"
+  party:
+    - { class: scholar_hero, name: SCHOL, level: 20, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: preview_orb }
+    - { class: scholar_hero, name: SCHOL2, level: 20, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: staff }
+    - { class: scholar_hero, name: SCHOL3, level: 20, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: long_sword }
+    - { class: sage_hero, name: SAGE, level: 30, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: preview_orb }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The automaton pair (`place: mount`: the weapon rides the forearm): AUTO and ANDRD loop their one move each (the
+# piston, the unfolding cut) with their Classic weapons, then bare hands.
+- id: ra_automaton
+  name: "RA mount - automaton and android, their attack moves looping (the piston, the unfolding cut)"
+  party:
+    - { class: automaton, name: AUTO, level: 20, equipment: [rapier, leather_armor, cap], spells: [] }
+    - { class: android, name: ANDRD, level: 30, equipment: [rapier, leather_armor, cap], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: AUTO drives a long sword on the forearm, AUTO2 a hammer, AUTO3 a cat claw; ANDRD cuts with a long
+# sword (its key 1 shows no weapon: the arm is folded).
+- id: ra_automaton_fight
+  name: "RA mount - three automatons (a long sword, a hammer, a cat claw) and an android (a long sword) against two goblins"
+  party:
+    - { class: automaton, name: AUTO, level: 20, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: long_sword }
+    - { class: automaton, name: AUTO2, level: 20, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: hammer }
+    - { class: automaton, name: AUTO3, level: 20, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: cat_claw }
+    - { class: android, name: ANDRD, level: 30, equipment: [rapier, leather_armor, cap], spells: [], showWeapon: long_sword }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:

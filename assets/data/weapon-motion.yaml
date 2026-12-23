@@ -1399,6 +1399,80 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+    scholar_hero:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_gesture: {weaponHand: lead}
+      attack_mv_prod: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    sage_hero:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_raise_tome: {weaponHand: lead}
+      attack_mv_prod: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    automaton:
+      # the automaton line's sheets: the weapon is mounted on the forearm (`place: mount`), drawn at each frame's recorded point and angle, so these rows only name the frames' animations; no frame is overridden
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_piston: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    android:
+      # the automaton line's sheets: the weapon is mounted on the forearm (`place: mount`), drawn at each frame's recorded point and angle, so these rows only name the frames' animations; no frame is overridden
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_unfold_cut: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
   # Pass RA (docs/REMIX_ATTACK_PLAN.md 6): a new class's HURT key is drawn with open hands and no rod (the pack's
   # rule), so its weapon is not shown on it.
   hiddenStaff:
@@ -1451,6 +1525,10 @@ weaponHands:
       item: "ruling 2026-12-22: the ITEM key raises the item behind the shield; the weapon is put away for it (the recipe marks the key 'none')"
     warlock: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     necromancer: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    scholar_hero: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    sage_hero: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    automaton: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    android: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it", mv_unfold_cut_k1: "the unfolding cut's first key is drawn with the arm folded and no rod (the card): no weapon on it"}
     void_walker:
       hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"
       mv_rift_strike_k2: "the rift strike's key 2 is drawn with the hands flung wide and no rod: the weapon has vanished into the rift"
@@ -1565,6 +1643,10 @@ classFamilies:
   mystic_warrior: [sword, great_sword, katana, mace, spear]
   warlock: [knife, staff, tome, orb]
   necromancer: [knife, staff, tome, orb, scythe]
+  scholar_hero: [tome, orb, staff]
+  sage_hero: [tome, orb, staff]
+  automaton: [claw, hammer, tool, pistol, sword]
+  android: [claw, hammer, tool, pistol, sword]
 # Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
 # its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
 # (key 1 to 6 = the sheet's frames mv_<id>_k1 .. k6, each shown `frames` 60 fps frames; a move's keys are 1 to the
@@ -2509,6 +2591,70 @@ attackMoves:
         sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
         effects: [{step: 2, effect: slash}]
         place: held
+  # The scholar pair on the shared rod (one object rod: a tome or an orb carried in one hand; a drawn pole copy on
+  # sheets A, W, D). A tome or an orb acts in place: the scholar's gesture (the free hand points, the bolt lands on
+  # key 2), the sage's raised tome. A staff prods on a lunge (its row is drawn with the pole rod). Any other weapon
+  # (the red mage line's blades) and bare hands play the prod on the pole group's grips; at rest a blade takes the
+  # fencer's guard (`sharedRod` guard: an object base).
+  scholar_hero:
+    fallback: prod
+    fallbackGroup: pole
+    rest: shown
+    moves:
+      gesture:
+        families: [tome, orb]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: impact}]
+        place: held
+      prod:
+        families: [staff]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: stab}]
+        place: held
+  sage_hero:
+    fallback: prod
+    fallbackGroup: pole
+    rest: shown
+    moves:
+      raise_tome:
+        families: [tome, orb]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: impact}]
+        place: held
+      prod:
+        families: [staff]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: stab}]
+        place: held
+  # The automaton pair (`place: mount`: the weapon rides the forearm, no hand holds it; one mount rod, no copies).
+  # The automaton's piston on a lunge, the android's unfolding cut on a dash (its key 1 is drawn with the arm folded
+  # and no rod: the weapon is not shown on it). Every family, any other weapon and bare hands play the one move.
+  automaton:
+    fallback: piston
+    fallbackGroup: mount
+    rest: shown
+    moves:
+      piston:
+        families: [claw, hammer, tool, pistol, sword]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: impact}]
+        place: mount
+  android:
+    fallback: unfold_cut
+    fallbackGroup: mount
+    rest: shown
+    moves:
+      unfold_cut:
+        families: [claw, hammer, tool, pistol, sword]
+        path: dash
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: mount
 
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2): a move's `place`. `held`: in the weapon hand (the rules above).
 # `float` (the gravity line) and `mount` (the automaton line): the weapon at the frame's recorded grip point and angle,

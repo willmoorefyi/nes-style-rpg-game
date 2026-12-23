@@ -1,0 +1,214 @@
+blade_dancer:
+  base: knife
+  fallback_group: knife
+  form: newclass
+  types_z:   # hand-set: the copies on CAST lie on the layer of the fist (H9)
+    nunchaku: {cast: front}
+    sword: {cast: front, walk_b: back, walk_d: back}   # the walk on one layer (two frames were read in front)
+  grips:   # hand-set (RA5 import)
+    cast: {z: front}   # as the dancer's: the rod hangs from the low fist in front of the skirt (weapon lint H9)
+    mv_double_spin_k3: {off_z: back}   # the red rod's fist is raised behind the head: read in front, its fist patch was 11 px (the off weapon lies behind the figure there)
+    mv_double_spin_k1: {z: front, known: [173, 225]}   # the green rod is raised over the head and its fist reads apart from it: the raised front fist
+  types:   # hand-set: the sword copy drew these figures a little apart from the rod drawing's (IoU 0.47-0.71): the knife rod's grips stand for a sword
+    nunchaku: {defend: sword}   # the handle copy kept the two green rods: the sword copy's grip stands
+    sword: {mv_double_spin_k1: sword, mv_double_spin_k2: sword, mv_double_spin_k3: sword, mv_double_spin_k4: sword, mv_double_spin_k5: sword}
+  groups: [knife, nunchaku, sword]
+  hand_colours:
+  - [214, 156, 115]
+  - [107, 66, 57]
+  - [173, 132, 90]
+  - [140, 90, 82]
+  moves: [double_spin, ribbon_lash]
+  palette:
+  - [107, 66, 57]
+  - [6, 4, 10]
+  - [214, 156, 115]
+  - [239, 181, 82]
+  - [148, 33, 99]
+  - [173, 132, 90]
+  - [189, 115, 49]
+  - [66, 41, 49]
+  - [156, 74, 41]
+  - [41, 74, 74]
+  - [140, 90, 82]
+  - [222, 140, 49]
+  - [239, 206, 140]
+  - [132, 41, 74]
+  - [173, 16, 57]
+  - [49, 107, 107]
+  renders:
+  - bare:
+      file: user_art/blade_dancer/hw/hw-blade_dancer-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: dcd169f637d3c7e5d3c45ff123404a7c9819c73c9da5d423d45883a17e1b65a1
+    copies: [nunchaku, sword]
+    file: user_art/blade_dancer/hw/hw-blade_dancer-a1.png
+    key_files:   # hand-set: DEFEND's rod drawing holds two green rods in one fist (an open defect, a fix candidate); the sword copy drew one: the key is read from it
+      DEFEND:
+        file: user_art/blade_dancer/hw/hw-blade_dancer-a1-rod_sword.png
+        sha256: 6c4438c131930c9b95867e2924688b9460cbe62ae477a17ba965df0ad3583054
+    job: a1
+    key_copies:
+      CAST: [nunchaku, sword]
+      DEFEND: [nunchaku, sword]
+      DOWN: [nunchaku, sword]
+      HURT: []
+      KNEEL: [nunchaku, sword]
+      READY: [nunchaku, sword]
+      READY_GAUGE: [nunchaku, sword]
+      VICTORY: [nunchaku, sword]
+      VICTORY_B: [nunchaku, sword]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      key_scale: {CAST: 1.06}   # hand-set: the raised hand reached the cell's top edge
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 330.0, DEFEND: 168.8, DOWN: 0.1, KNEEL: 270.1, READY: 57.1, READY_GAUGE: 128.7, VICTORY: 89.9, VICTORY_B: 166.8}
+    rods:
+      nunchaku: {file: user_art/blade_dancer/hw/hw-blade_dancer-a1-rod_nunchaku.png, sha256: a91cb0a457778067342ee520a0e2711399abde3386ba2ce28d858a86a9cd079b}
+      sword: {file: user_art/blade_dancer/hw/hw-blade_dancer-a1-rod_sword.png, sha256: 6c4438c131930c9b95867e2924688b9460cbe62ae477a17ba965df0ad3583054}
+    second_rod:
+      keys: [READY, VICTORY, READY_GAUGE, VICTORY_B, DEFEND]
+      near: 80.0   # hand-set: the outfit's orange is within the default 120 of the red second rod (read as rod px)
+      shaft: '#FF0000'
+      tip: '#0000FF'
+    sha256: ad01520d92c7b628d8aa9ffb2a88b7ef24e25111f452a60a7d8f872d4ffda687
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/blade_dancer/hw/hw-blade_dancer-c-bare.png
+      keys: [MV_DOUBLE_SPIN_K1, MV_DOUBLE_SPIN_K2, MV_DOUBLE_SPIN_K3, MV_DOUBLE_SPIN_K4, MV_DOUBLE_SPIN_K5, MV_RIBBON_LASH_K1,
+        MV_RIBBON_LASH_K2, MV_RIBBON_LASH_K3]
+      sha256: 23b0f8c72abdfeb1872a5d256da6623c75b9548c76bac9e7e0b7d6759c1accbc
+    copies: [sword]
+    file: user_art/blade_dancer/hw/hw-blade_dancer-c.png
+    job: c
+    key_copies:
+      MV_DOUBLE_SPIN_K1: [sword]
+      MV_DOUBLE_SPIN_K2: [sword]
+      MV_DOUBLE_SPIN_K3: [sword]
+      MV_DOUBLE_SPIN_K4: [sword]
+      MV_DOUBLE_SPIN_K5: [sword]
+      MV_RIBBON_LASH_K1: []
+      MV_RIBBON_LASH_K2: []
+      MV_RIBBON_LASH_K3: []
+    key_groups: {MV_RIBBON_LASH_K1: nunchaku, MV_RIBBON_LASH_K2: nunchaku, MV_RIBBON_LASH_K3: nunchaku}
+    layout:
+      boxes:
+        MV_DOUBLE_SPIN_K1: [6, 6, 506, 506]
+        MV_DOUBLE_SPIN_K2: [518, 6, 1018, 506]
+        MV_DOUBLE_SPIN_K3: [1030, 6, 1530, 506]
+        MV_DOUBLE_SPIN_K4: [6, 518, 506, 1018]
+        MV_DOUBLE_SPIN_K5: [518, 518, 1018, 1018]
+        MV_RIBBON_LASH_K1: [6, 1030, 506, 1530]
+        MV_RIBBON_LASH_K2: [518, 1030, 1018, 1530]
+        MV_RIBBON_LASH_K3: [1030, 1030, 1530, 1530]
+      canvas: [1536, 1536]
+      key_scale: {MV_DOUBLE_SPIN_K3: 1.06}   # hand-set: the raised fist reached the cell's top edge
+      grips: {MV_DOUBLE_SPIN_K1: front, MV_DOUBLE_SPIN_K2: front, MV_DOUBLE_SPIN_K3: front, MV_DOUBLE_SPIN_K4: front, MV_DOUBLE_SPIN_K5: front,
+        MV_RIBBON_LASH_K1: front, MV_RIBBON_LASH_K2: front, MV_RIBBON_LASH_K3: front}
+      keys: [MV_DOUBLE_SPIN_K1, MV_DOUBLE_SPIN_K2, MV_DOUBLE_SPIN_K3, MV_DOUBLE_SPIN_K4, MV_DOUBLE_SPIN_K5, MV_RIBBON_LASH_K1,
+        MV_RIBBON_LASH_K2, MV_RIBBON_LASH_K3]
+      model_heights: {MV_DOUBLE_SPIN_K1: 71, MV_DOUBLE_SPIN_K2: 64, MV_DOUBLE_SPIN_K3: 60, MV_DOUBLE_SPIN_K4: 60, MV_DOUBLE_SPIN_K5: 60}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_DOUBLE_SPIN_K1: 135.9, MV_DOUBLE_SPIN_K2: 331.1, MV_DOUBLE_SPIN_K3: 339.9, MV_DOUBLE_SPIN_K4: 339.9, MV_DOUBLE_SPIN_K5: 339.9,
+      MV_RIBBON_LASH_K1: 101.4, MV_RIBBON_LASH_K2: 72.8, MV_RIBBON_LASH_K3: 2.6}
+    rods:
+      sword: {file: user_art/blade_dancer/hw/hw-blade_dancer-c-rod_sword.png, sha256: 173a0b196c71ade915b2d6ec9e08701939425c1764e0634d078f54be95b176b9}
+    second_rod:
+      keys: [MV_DOUBLE_SPIN_K1, MV_DOUBLE_SPIN_K2, MV_DOUBLE_SPIN_K3, MV_DOUBLE_SPIN_K4, MV_DOUBLE_SPIN_K5]
+      near: 80.0   # hand-set: the outfit's orange is within the default 120 of the red second rod (read as rod px)
+      shaft: '#FF0000'
+      tip: '#0000FF'
+    sha256: 7a1b1490c0b620f5ddebd0ec231d1df948d392ca738f6e46d050838de9f56232
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/blade_dancer/hw/hw-blade_dancer-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: e23fec26cd59376caa8b0a41ff07c1889ebad74b177bc003877cf279c5a28560
+    copies: [nunchaku, sword]
+    file: user_art/blade_dancer/hw/hw-blade_dancer-d.png
+    job: d
+    key_copies:
+      CHANT_B: [nunchaku, sword]
+      EVADE: [nunchaku, sword]
+      ITEM: [nunchaku, sword]
+      OFFHAND: [nunchaku, sword]
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 89.2, EVADE: 36.4, ITEM: 270.0, OFFHAND: 36.1}
+    rods:
+      nunchaku: {file: user_art/blade_dancer/hw/hw-blade_dancer-d-rod_nunchaku.png, sha256: e9e11ad7bb21632c8ac96fda6345b6e0bdf3241a6f2cf730fff5dce1f1223640}
+      sword: {file: user_art/blade_dancer/hw/hw-blade_dancer-d-rod_sword.png, sha256: 556f9c04f8e57e2eff39f7f588572dc1cb56dbefce18eca1ec85303b73070898}
+    second_rod:
+      keys: [EVADE]
+      near: 80.0   # hand-set: the outfit's orange is within the default 120 of the red second rod (read as rod px)
+      shaft: '#FF0000'
+      tip: '#0000FF'
+    sha256: d38d294dfb568ae298545188e8b82d9d470d5c3d81637282f8ca0d79516e92c4
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/blade_dancer/hw/hw-blade_dancer-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 983f6f923a8bf980d0a34a264a35e90652e330bf8572e2dd06e9d6be95cbda66
+    copies: [nunchaku, sword]
+    file: user_art/blade_dancer/hw/hw-blade_dancer-w.png
+    job: w
+    key_copies:
+      WALK_A: [nunchaku, sword]
+      WALK_B: [nunchaku, sword]
+      WALK_C: [nunchaku, sword]
+      WALK_D: [nunchaku, sword]
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 330.6, WALK_B: 330.9, WALK_C: 330.8, WALK_D: 330.6}
+    rods:
+      nunchaku: {file: user_art/blade_dancer/hw/hw-blade_dancer-w-rod_nunchaku.png, sha256: 1dbf5ee639d2cf75dade13f9bd002fe8f7048c09e87e1f65e895267e93536f5c}
+      sword: {file: user_art/blade_dancer/hw/hw-blade_dancer-w-rod_sword.png, sha256: 482be59d6fef750d7e1d15af7223ac18040ebb434cbe7332fed884dea1c55be2}
+    second_rod:
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      near: 80.0   # hand-set: the outfit's orange is within the default 120 of the red second rod (read as rod px)
+      shaft: '#FF0000'
+      tip: '#0000FF'
+    sha256: 25305407e71c3f013ab0b64dc005920e2e2619549bfe801f8ad3b1ba63e3218f
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]

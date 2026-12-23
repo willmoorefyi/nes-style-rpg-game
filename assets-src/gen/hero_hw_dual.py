@@ -80,15 +80,16 @@ def split(raw: np.ndarray, sr: dict, k: float) -> tuple[np.ndarray, np.ndarray]:
 
 
 def read(off: np.ndarray, box, own: np.ndarray, kind: str, k: float, name: str, log: list[str],
-         tip: float | None = None) -> dict | None:
+         tip: float | None = None, known=None) -> dict | None:
     """The second rod's grip on one key, render px: {x, y, angle, over_len, behind, drop}; None with a log line when
-    the key shows no second rod that can be read."""
+    the key shows no second rod that can be read. `known`: the recipe's hand-set `grips.<key>.off_known`, a render
+    px point the off fist is by (a rod whose tip end lies on the figure was read with the fist at that end)."""
     from gen import hero_grip as G
     from gen import hero_grip_rod as GR
     from gen import monster_sheet_cut as C
     try:
         g = GR.find(off, C.figure_mask(off), box, "drop" if kind == "drop" else "front", k, f"{name} (second rod)",
-                    None, own=own, hidden=True, tip=tip)
+                    None, own=own, known=known, hidden=True, tip=tip)
     except G.GripError as e:
         log.append(f"{name}: the second rod is not read ({e}): no off-hand grip on this key")
         return None
