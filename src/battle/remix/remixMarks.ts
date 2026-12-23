@@ -12,6 +12,7 @@ export class BattleMarks {
   private readonly sentinels = new Map<string, number>();                       // hero id -> the factor on what it takes
   private readonly raging = new Map<string, { attack: number; taken: number }>();
   private readonly focused = new Map<string, Focus>();
+  private readonly steadied = new Map<string, number>();                        // hero id -> the factor on its next shot
   constructor(private readonly rules: RemixBattleRules | undefined) {}
 
   /** The battle has the Defend command. */
@@ -41,6 +42,15 @@ export class BattleMarks {
     return stacks;
   }
 
+  /** Steady: the hero's next shot ignores armour and deals `power`. `takeSteady` spends it (1: none was up). */
+  steady(heroId: string, power: number): void { this.steadied.set(heroId, power); }
+  isSteady(heroId: string): boolean { return this.steadied.has(heroId); }
+  takeSteady(heroId: string): number {
+    const power = this.steadied.get(heroId) ?? 1;
+    this.steadied.delete(heroId);
+    return power;
+  }
+
   /** The factor on the hero's strike: Rage's, and for a Fight (`fight`) the banked Focus, which the call spends. */
   strike(heroId: string, fight = true): number {
     const per = fight ? this.focused.get(heroId)?.per ?? 0 : 0, stacks = fight ? this.spendFocus(heroId) : 0;
@@ -62,13 +72,14 @@ export class BattleMarks {
   /** The hero's next turn takes the stage: Defend and Sentinel end (so one Defend after another leaves no gap). A hero
    *  that waits at the menu keeps them, at the price of every action it does not take. */
   turnStarts(heroId: string): void { this.defending.delete(heroId); this.sentinels.delete(heroId); }
-  fell(heroId: string): void { for (const m of [this.defending, this.sentinels, this.raging, this.focused]) m.delete(heroId); }
-  clear(): void { for (const m of [this.defending, this.sentinels, this.raging, this.focused]) m.clear(); }
+  fell(heroId: string): void { for (const m of [this.defending, this.sentinels, this.raging, this.focused, this.steadied]) m.delete(heroId); }
+  clear(): void { for (const m of [this.defending, this.sentinels, this.raging, this.focused, this.steadied]) m.clear(); }
 
-  /** The mark the party panel shows for a hero, or null: RAGE, SENT, FOC1 to FOC3, DEF, in that order. */
+  /** The mark the party panel shows for a hero, or null: RAGE, SENT, STDY, FOC1 to FOC3, DEF, in that order. */
   tag(heroId: string): string | null {
     if (this.raging.has(heroId)) return 'RAGE';
     if (this.sentinels.has(heroId)) return 'SENT';
+    if (this.steadied.has(heroId)) return 'STDY';
     const f = this.focusStacks(heroId);
     return f > 0 ? `FOC${f}` : this.defending.has(heroId) ? 'DEF' : null;
   }

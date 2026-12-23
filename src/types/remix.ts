@@ -148,7 +148,7 @@ export interface RemixHeroRules {
   potions?: Record<string, number>;
 }
 /** Abilities step A4: what an ability does (one function each in `src/battle/remix/abilities/`). */
-export type AbilityEffect = 'break' | 'shout' | 'cover' | 'sentinel' | 'rage' | 'focus' | 'burst';
+export type AbilityEffect = 'break' | 'shout' | 'cover' | 'sentinel' | 'rage' | 'focus' | 'burst' | 'steal' | 'assassinate' | 'aim' | 'barrage' | 'steady';
 export type AbilityTarget = 'enemy' | 'enemies' | 'self' | 'ally' | 'allies';
 
 /** One record of `assets/data/remix/abilities.yaml` (docs/REMIX_ABILITIES_PLAN.md 6.1). */
@@ -169,6 +169,12 @@ export interface RemixAbility {
   /** break: the share of the target's armour one stack takes, and the most stacks. */
   armour?: number;
   stacks?: number;
+  /** The weapon families the ability needs in hand (absent: any); its row is grey otherwise. */
+  families?: string[];
+  /** steal: points added to the chance. assassinate: `chance` is the kill's base %, `most` its cap. barrage: `strikes`. */
+  bonus?: number;
+  most?: number;
+  strikes?: number;
   /** No menu row: the ability works by itself (Cover). */
   passive?: boolean;
   /** The factor on damage the hero takes while the mark is up (sentinel, rage, focus). */
@@ -184,6 +190,18 @@ export interface RemixAbility {
   hit?: number;
   turns?: number;
   fear?: number;
+}
+
+/** Steal (abilities step A5): the chance is `base + level - enemy level` %, clamped; a success gives the rare item
+ *  `rare` of the time (by the enemy's family, else by its stage), else the common one of its stage. */
+export interface StealRules {
+  base: number; min: number; max: number; rare: number;
+  /** [from stage, item id], ascending: the last row at or under the enemy's stage. */
+  common: Array<[number, string]>;
+  rareFamily?: Record<string, string>;
+  rareStage?: Array<[number, string]>;
+  /** Boss ids that can be stolen from (absent: none). */
+  bosses?: string[];
 }
 
 export interface RemixBattleRules {
@@ -213,6 +231,9 @@ export interface RemixBattleRules {
   stagger?: RemixStaggerRules;
   /** Step B5: the heroes' side (absent: the classic rules when an enemy strikes a hero). */
   heroes?: RemixHeroRules;
+  /** Abilities step A5: a hero's level at each stage (an enemy copy's `level`), and the steal table. */
+  stageLevel?: Record<number, number>;
+  steal?: StealRules;
   /** Abilities step A1: Defend. `taken`: the factor on damage until the hero's gauge next fills; `gauge`: the share its next fill starts at. */
   defend?: { taken: number; gauge: number };
   /** Enemy HP factor by stage: random enemies, and bosses. */

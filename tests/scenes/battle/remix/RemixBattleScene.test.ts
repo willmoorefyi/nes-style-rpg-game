@@ -279,7 +279,7 @@ describe('the stage', () => {
     expect(fought()).toBe(true);
   });
 
-  it('a class with no ability and no spells keeps a greyed Magic row; a mage keeps Magic', () => {
+  it('abilities step A5: the thief\'s second row is Steal, the arquebusier\'s Steady, the hunter\'s Aim; a mage keeps Magic', () => {
     const t = setup(['garland']);
     t.step(null, 12);
     const rowOf = (hero: string): { label: string; enabled?: boolean } | null => {
@@ -289,7 +289,9 @@ describe('the stage', () => {
       }
       return null;
     };
-    expect(rowOf('party_3')).toMatchObject({ label: 'Magic', enabled: false });   // the thief
+    expect(rowOf('party_1')).toMatchObject({ label: 'Steady', enabled: true });
+    expect(rowOf('party_2')).toMatchObject({ label: 'Aim', enabled: true });
+    expect(rowOf('party_3')).toMatchObject({ label: 'Steal', enabled: true });
     expect(rowOf('party_4')).toMatchObject({ label: 'Magic', enabled: true });    // the black mage
   });
 
@@ -334,6 +336,10 @@ describe('layout', () => {
     expect(own('Sentinel', 'KNT stands guard.')).toBe('KNT Sentinel');
     expect(own('Rage', 'KNT rages!')).toBe('KNT Rage');
     expect(own('Focus', 'KNT focuses. (2)')).toBe('KNT Focus 2');
+    expect(own('Steady', 'KNT steadies.')).toBe('KNT Steady');
+    const stole = logLine({ actorId: 'party_3', actorName: 'THF', actionType: 'ability', abilityName: 'Steal', targetId: 'enemy_0', targetName: 'Ogre' },
+      [{ text: 'THF hits Ogre for 12!' }, { text: 'Stole Potion!' }], 600);
+    expect(stole).toMatch(/^THF Steal>Ogre .*12.* \+Potion$/);
     const covered = logLine({ actorId: 'enemy_0', actorName: 'Ogre', actionType: 'fight', targetId: 'party_3', targetName: 'WHM' },
       [{ text: 'KNT covers WHM!' }, { text: 'KNT takes 31 damage!' }], 600);
     expect(covered).toMatch(/^Ogre>WHM .*31.* COV$/);

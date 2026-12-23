@@ -40,6 +40,7 @@ export function typedEnemy(e: EnemyData, type: EnemyType, stage: number, boss: b
     ...e,
     stats: { ...e.stats, hp: Math.ceil(e.stats.hp * hp), evade: (e.stats.evade ?? 0) + atStage(t.evade, stage), hits: (e.stats.hits ?? 1) + more },
     armour: atStage(t.armour, stage), ward: atStage(t.ward, stage), remixType: type, baseHp: e.stats.hp, ...scales,
+    remixStage: stage, remixBoss: boss, ...(b.stageLevel?.[stage] !== undefined ? { level: b.stageLevel[stage] } : {}),
     ...(t.physical !== undefined ? { physical: t.physical } : {}), ...(t.word ? { typeWord: t.word } : {}), ...(t.hint ? { typeHint: t.hint } : {}),
   };
 }

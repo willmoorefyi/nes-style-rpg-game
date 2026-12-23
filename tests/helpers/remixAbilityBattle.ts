@@ -1,5 +1,5 @@
 /**
- * A scripted Remix ATB battle for the ability tests (abilities step A4b): party S of a stage against enemies that
+ * A scripted Remix ATB battle for the ability tests (abilities step A4b): party S (or R) of a stage against enemies that
  * cannot be beaten and barely scratch, driven one staged action at a time.
  */
 import type { BattleCommand } from '../../src/battle/BattleCommands.js';
@@ -7,6 +7,7 @@ import { RemixBattleMachine } from '../../src/battle/remix/RemixBattleMachine.js
 import type { StagedAction } from '../../src/battle/remix/remixTurn.js';
 import { RemixWorld } from '../../src/data/remix/RemixWorld.js';
 import { remixEnemy } from '../../src/data/remix/remixBattle.js';
+import type { Inventory } from '../../src/entities/Inventory.js';
 import type { EnemyData } from '../../src/types/index.js';
 import { SPELLS, enemyCopy } from './balanceData.js';
 import { mulberry32 } from './battlePolicies.js';
@@ -19,8 +20,8 @@ export function tame(id: string, more: Partial<EnemyData> = {}): EnemyData {
   return { ...e, stats: { ...e.stats, hp: 99999 }, attackScale: 0.01, spellScale: 0.01, ...more };
 }
 
-export function abilityBattle(stage: Stage, foes: EnemyData[], seed = 5): RemixBattleMachine {
-  const m = new RemixBattleMachine({ party: remixParty('S', stage), enemies: foes, spells: SPELLS, canRun: false }, atbRules(), mulberry32(seed), RemixWorld.rules!.battle);
+export function abilityBattle(stage: Stage, foes: EnemyData[], seed = 5, which: 'S' | 'R' = 'S', inventory?: Inventory): RemixBattleMachine {
+  const m = new RemixBattleMachine({ party: remixParty(which, stage), inventory, enemies: foes, spells: SPELLS, canRun: false }, atbRules(), mulberry32(seed), RemixWorld.rules!.battle);
   m.startBattle(); m.begin();
   return m;
 }

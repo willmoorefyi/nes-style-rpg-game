@@ -175,7 +175,7 @@ export class RemixBattleMachine implements BattleView {
   /** Why the hero cannot use the ability now ("2T", "-"; the menu's grey row), or null: it can. */
   abilityBlock(heroId: string, abilityId: string): string | null {
     const a = this.abilities.byId(abilityId);
-    return a ? abilityBlock(this, heroId, a) : null;   // an unknown id is not blocked: the resolver loses the turn
+    return a ? abilityBlock({ abilities: this.abilities, marks: this.marks, partyById: this.partyById }, heroId, a) : null;   // an unknown id is not blocked: the resolver loses the turn
   }
 
   /** Battle seconds until the party may use `itemId` again (abilities step A3; 0: ready). */

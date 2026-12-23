@@ -23,7 +23,7 @@ describe('abilities.yaml', () => {
     }
   });
 
-  it('steps A4a, A4b: party S\'s lines (warrior, barbarian, monk and their promotions); no other class has an ability yet', () => {
+  it('steps A4a, A4b, A5: the lines of parties S and R; no other class has an ability yet', () => {
     const by = (cls: string): string[] => abilities.filter((a) => a.classes.includes(cls)).map((a) => a.id);
     expect(by('warrior')).toEqual(['break']);
     expect(by('knight')).toEqual(['break', 'cover', 'sentinel']);
@@ -31,7 +31,14 @@ describe('abilities.yaml', () => {
     expect(by('berserker')).toEqual(['shout', 'rage']);
     expect(by('monk')).toEqual(['focus']);
     expect(by('master')).toEqual(['focus_m', 'burst']);
-    expect([...new Set(abilities.flatMap((a) => a.classes))].sort()).toEqual(['barbarian', 'berserker', 'knight', 'master', 'monk', 'warrior']);
+    expect(by('thief')).toEqual(['steal']);
+    expect(by('ninja')).toEqual(['steal_n', 'assassinate']);
+    expect(by('hunter')).toEqual(['aim']);
+    expect(by('ranger')).toEqual(['aim', 'barrage']);
+    expect(by('arquebusier')).toEqual(['steady']);
+    expect(by('rifleman')).toEqual(['steady']);
+    expect([...new Set(abilities.flatMap((a) => a.classes))].sort()).toEqual(
+      ['arquebusier', 'barbarian', 'berserker', 'hunter', 'knight', 'master', 'monk', 'ninja', 'ranger', 'rifleman', 'thief', 'warrior']);
   });
 
   it('a passive ability has no cooldown, and every class with two listed abilities has a menu verb', () => {

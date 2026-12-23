@@ -111,7 +111,7 @@ Each step ends on `npm run play`; B1 and B5 get their own plan and review.
 | B4 (done, section 13) | Rows and reach on both sides, openings, stagger, the layout's rear band | Sections 4 and 5; layout fit tests |
 | B5 (done: `docs/REMIX_HEROES_SIDE_PLAN.md`, result in its section 11) | The heroes' side and heals | Its bands |
 | B6 (done: result in section 14) | Chaos under ATB: form chains, interludes, arrival, the colossus view | The mode plan's Chaos row |
-| Then | Abilities with Defend, MP, item cooldowns, stat deltas (the mode plan's RX2 to RX5) | theirs |
+| Then | Abilities with Defend, MP, item cooldowns, stat deltas (the mode plan's RX2 to RX5). **Built 2026-12-22** as `REMIX_ABILITIES_PLAN.md` steps A1 to A5 (Defend, MP, item cooldowns, the abilities of parties S and R); not built: the rifleman's Rounds and Powder, stat deltas, the other lines (that plan's sections 18 and 1) | theirs |
 
 - The turn-based Remix battle stays the path for the Chaos fight until B6, and is removed after B6. From B1 every other Remix battle is ATB.
 - RE1's measurements (its section 8.3) and the `remix_five_battle` scenario are re-made in B1.

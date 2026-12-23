@@ -2,10 +2,12 @@
  * The abilities pass on the ATB clock (docs/REMIX_ABILITIES_PLAN.md 3.2, 8). Guardrails: each number is pinned near
  * its measured value (in the name); re-baseline with a note. `ATB_REPORT=1` prints the measurements.
  */
+import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
 import { RemixWorld } from '../../src/data/remix/RemixWorld.js';
 import { remixEnemy } from '../../src/data/remix/remixBattle.js';
-import type { AbilityEffect } from '../../src/types/remix.js';
+import type { AbilityEffect, RemixEnemyFile } from '../../src/types/remix.js';
 import { SPELLS, enemyCopy } from '../helpers/balanceData.js';
 import { mulberry32 } from '../helpers/battlePolicies.js';
 import { chooseAbility, runAtbBattle, type AtbPolicy } from '../helpers/remixAtb.js';
@@ -134,6 +136,32 @@ describe('no line of party S is a trap or the whole plan (abilities step A4b; ba
       expect(tusk - ALONE[0][1]).toBeLessThanOrEqual(12);
       expect(nocturne - ALONE[0][2]).toBeGreaterThanOrEqual(-6);
       expect(nocturne - ALONE[0][2]).toBeLessThanOrEqual(12);
+    });
+  }
+});
+
+const ENEMY_FILE = parse(readFileSync('assets/data/remix/enemies.yaml', 'utf-8')) as RemixEnemyFile;
+
+/** [stage, the share (%) of the thief's Steal uses that took an item]. */
+const STEALS: Array<[2 | 5, number]> = [[2, 44.7], [5, 56.1]];
+
+describe('Steal pays about four times in ten (abilities step A5, band AB5: 30 to 60 % of uses on-level)', () => {
+  for (const [stage, share] of STEALS) {
+    it(`stage ${stage}, party R against the stage's random enemies: ${share} % of Steal uses take an item`, () => {
+      let uses = 0, took = 0;
+      const pool = Object.entries(ENEMY_FILE.enemies).filter(([, r]) => r.stage === stage && !r.boss).map(([id]) => id);
+      for (let s = 1; s <= SEEDS; s++) {
+        const rng = mulberry32(s * 7919 + stage);
+        const foes = [0, 1, 2].map(() => remixEnemy(enemyCopy(pool[Math.floor(rng() * pool.length)]), RemixWorld.rules));
+        runAtbBattle(remixParty('R', stage), foes, SPELLS, 'skilled', rng, { potions: 0, abilities: ['steal'],
+          onAction: (a) => { if (a.abilityName === 'Steal') { uses++; if (a.messages.some((m) => m.text.startsWith('Stole '))) took++; } } });
+      }
+      const got = Math.round((1000 * took) / uses) / 10;
+      if (process.env.ATB_REPORT) console.log('steal', stage, uses, got);
+      expect(uses).toBeGreaterThan(SEEDS / 2);
+      expect(Math.abs(got - share)).toBeLessThanOrEqual(5);
+      expect(share).toBeGreaterThanOrEqual(30);
+      expect(share).toBeLessThanOrEqual(60);
     });
   }
 });

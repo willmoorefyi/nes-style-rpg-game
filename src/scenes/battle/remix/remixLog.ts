@@ -32,11 +32,12 @@ export function logLine(info: NextActionInfo, messages: Array<{ text: string }>,
   if (info.actionType === 'defend') return `${info.actorName} DEF`;
   const label = info.actionType === 'fight' ? '' : info.actionType === 'ability' ? info.abilityName ?? 'Ability' : actionLabel(info);
   // abilities step A4b: an ability on the hero itself is its name (Focus with the stacks now banked)
-  const own = info.actionType === 'ability' ? messages.map((m) => /(?: stands guard\.| rages!| focuses\. \((\d)\))$/.exec(m.text)).find(Boolean) : undefined;
+  const own = info.actionType === 'ability' ? messages.map((m) => /(?: stands guard\.| rages!| steadies\.| focuses\. \((\d)\))$/.exec(m.text)).find(Boolean) : undefined;
   if (own) return `${info.actorName} ${label}${own[1] ? ` ${own[1]}` : ''}`;
   // step B3b: what the target's type or element did to the action
   const stacks = messages.map((m) => BROKEN.exec(m.text)?.[1]).find(Boolean);
-  const mark = (stacks ? ` BRK${stacks}` : '') + (messages.some((m) => COVERED.test(m.text)) ? ' COV' : '') + Object.entries(MARKS).filter(([text]) => messages.some((m) => m.text === text)).map(([, m]) => m).join('');
+  const stole = messages.map((m) => /^Stole (.+)!$/.exec(m.text)?.[1]).find(Boolean);
+  const mark = (stacks ? ` BRK${stacks}` : '') + (stole ? ` +${stole}` : '') + (messages.some((m) => COVERED.test(m.text)) ? ' COV' : '') + Object.entries(MARKS).filter(([text]) => messages.some((m) => m.text === text)).map(([, m]) => m).join('');
   return fitEntry(info.actorName, label, entryTarget(info), compactResult(messages, info.actorName) + mark, widthPx * (24 / LOG_FONT));
 }
 

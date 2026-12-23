@@ -196,3 +196,10 @@ Plan, results and the decisions log: `docs/REMIX_ABILITIES_PLAN.md` (section 13)
 - **Numbers**: the stage is busy most of a battle, so an ability that gives up a turn must return more than a strike (plan 17, decision 1). Fit with `ATB_REPORT=1 npx vitest run tests/balance/remixAbilities.test.ts`; the pins of `remixAtb.test.ts` and `remixChaos.test.ts` move with every ability the policy uses.
 - **Tests**: `tests/helpers/remixAbilityBattle.ts` (`tame` enemies, `abilityBattle`, `step`, `turnOf`); one file an effect under `tests/battle/remix/abilities/`.
 
+## The abilities pass, step A5: Steal, Assassinate, Aim, Barrage, Steady (2026-12-22)
+
+- **Striking abilities** share `abilities/strike.ts`: `fillAfterStrike` (the record's `recovery` on the weapon's fill or reload), `holdsFamily` (the record's `families`; `abilityBlock` greys the row without one). A strike's special roll goes through `StrikeMods` (`sure`, `crit`), never into `remixPhysical`.
+- **Enemy copies** carry `remixStage`, `remixBoss`, `level` (`typedEnemy`; `rules.battle.stageLevel`). The steal table: `rules.battle.steal` (`StealRules`).
+- **Not built**: the rifleman's Rounds and its Powder pool (plan 18, decision 1).
+- **Tests**: `abilityBattle(stage, foes, seed, 'R', inventory)` for party R; a blocked ability command is refused by `submit`, so a scripted test must not send one while it cools (the hero would stay ready for ever).
+

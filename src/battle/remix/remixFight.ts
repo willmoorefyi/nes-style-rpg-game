@@ -45,6 +45,9 @@ export function remixHits(actor: Character, target: EnemyInstance): number {
   return hitsUnder(1 + Math.floor(Math.max(0, partyHitPercent(actor) + STRONG_HIT) / 32), actor.getBuffAmount(HIT_MULT));
 }
 
+/** Added to a roll out of 200 that must succeed (Aim's land roll, Assassinate's critical). */
+const SURE = 1000;
+
 /** The Fight's roll; `through`: the target is spectral and the strike was not enchanted, so only a share landed. */
 export function resolveRemixAttack(actor: Character, target: EnemyInstance, rng: () => number, mods?: StrikeMods): PhysicalResult & { through: boolean } {
   const strong = strongAgainst(strikeTraits(actor), target);
@@ -52,9 +55,9 @@ export function resolveRemixAttack(actor: Character, target: EnemyInstance, rng:
   // abilities step A4: Break's stacks take a share of the copy's own armour; Shout adds to the aim
   const armour = (target.data.armour ?? 0) * (mods?.armour ?? 1) + (target.buffs.get('defense') ?? 0);
   const rolled = remixPhysical(
-    { attack: partyAttack(actor) + (strong ? STRONG_ATTACK : 0), hitPercent: partyHitPercent(actor) + (strong ? STRONG_HIT : 0) + typeAim(actor, target) + (mods?.hit ?? 0),
-      hits: remixHits(actor, target), crit: partyCrit(actor), blind: actor.statusTracker.has('blind') },
-    { evade: enemyEvade(target), armour: armourMet(armour, weapon?.piercePct, weaponPierce(weapon)), helpless: target.status.isHelpless(),
+    { attack: partyAttack(actor) + (strong ? STRONG_ATTACK : 0), hitPercent: partyHitPercent(actor) + (strong ? STRONG_HIT : 0) + typeAim(actor, target) + (mods?.hit ?? 0) + (mods?.sure ? SURE : 0),
+      hits: remixHits(actor, target), crit: mods?.crit ? SURE : partyCrit(actor), blind: !mods?.sure && actor.statusTracker.has('blind') },
+    { evade: mods?.sure ? 0 : enemyEvade(target), armour: armourMet(armour, weapon?.piercePct, weaponPierce(weapon)), helpless: target.status.isHelpless(),
       blind: target.status.has('blind') },
     rng,
   );

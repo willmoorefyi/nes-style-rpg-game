@@ -4,10 +4,10 @@
  */
 import type { AbilityEffect, AbilityTarget, RemixAbility } from '../../types/remix.js';
 
-export const ABILITY_EFFECTS: readonly AbilityEffect[] = ['break', 'shout', 'cover', 'sentinel', 'rage', 'focus', 'burst'];
+export const ABILITY_EFFECTS: readonly AbilityEffect[] = ['break', 'shout', 'cover', 'sentinel', 'rage', 'focus', 'burst', 'steal', 'assassinate', 'aim', 'barrage', 'steady'];
 const TARGETS: readonly AbilityTarget[] = ['enemy', 'enemies', 'self', 'ally', 'allies'];
 /** The numbers an effect reads, each positive when present. */
-const NUMBERS = ['recovery', 'power', 'armour', 'stacks', 'hit', 'turns', 'fear', 'taken', 'threshold', 'chance', 'attack', 'start'] as const;
+const NUMBERS = ['recovery', 'power', 'armour', 'stacks', 'hit', 'turns', 'fear', 'taken', 'threshold', 'chance', 'attack', 'start', 'bonus', 'most', 'strikes'] as const;
 export const ABILITY_NAME_MAX = 8;
 /** The most abilities one class has (the menu's list). */
 export const ABILITIES_PER_CLASS = 3;
@@ -28,6 +28,7 @@ export function validateAbilities(raw: unknown): RemixAbility[] {
     if (typeof rec.cooldown !== 'number' || rec.cooldown < 0 || !Number.isInteger(rec.cooldown)) fail('cooldown: a whole number of own turns, 0 or more');
     for (const k of NUMBERS) if (rec[k] !== undefined && (typeof rec[k] !== 'number' || (rec[k] as number) <= 0)) fail(`${k}: a positive number`);
     if (rec.passive !== undefined && typeof rec.passive !== 'boolean') fail('passive: true or false');
+    if (rec.families !== undefined && !(Array.isArray(rec.families) && rec.families.every((f) => typeof f === 'string'))) fail('families: a list of weapon family ids');
     for (const c of rec.classes as string[]) {
       perClass.set(c, (perClass.get(c) ?? 0) + 1);
       if ((perClass.get(c) ?? 0) > ABILITIES_PER_CLASS) fail(`${c} has more than ${ABILITIES_PER_CLASS} abilities`);

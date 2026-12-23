@@ -50,6 +50,27 @@ export function chooseAbility(m: RemixBattleMachine, id: string, only?: readonly
     if (a.effect === 'rage' && life > RAGE_SWINGS * swing(actor)) return use;
     if (a.effect === 'focus' && m.marks.focusStacks(id) < (a.stacks ?? 1) && actor.currentHp >= actor.maxHp * 0.7 && small > (1 + (a.power ?? 0)) * swing(actor)) return use;
     if (a.effect === 'burst' && big && m.marks.focusStacks(id) >= 3) return { ...use, targetId: big.id };
+    // step A5: Steal once from each enemy that has something while none is nearly down; Assassinate the strongest
+    // non-boss it can kill, else the boss; Aim at an evasive or rear target; Barrage at three or more; Steady before
+    // a shot at armour
+    const foes = m.livingEnemies;
+    if (a.effect === 'steal') {
+      const mark = foes.find((e) => !m.abilities.wasRobbed(e.id) && !e.data.remixBoss);
+      if (mark && !!RemixWorld.rules?.battle?.steal && foes.every((e) => e.currentHp >= e.data.stats.hp * 0.3)) return { ...use, targetId: mark.id };
+    }
+    if (a.effect === 'assassinate' && big) {
+      const prey = [...foes].filter((e) => !e.data.remixBoss && !e.data.protect?.includes('death') && (e.data.level ?? 0) <= actor.level).sort((x, y) => y.currentHp - x.currentHp)[0];
+      if (prey && prey.currentHp > 2 * swing(actor)) return { ...use, targetId: prey.id };
+      if (big.data.remixBoss) return { ...use, targetId: big.id };
+    }
+    if (a.effect === 'aim') {
+      const hard = foes.find((e) => (e.data.stats.evade ?? 0) >= 40 || m.rows.enemy(e) === 'rear');
+      if (hard) return { ...use, targetId: hard.id };
+    }
+    if (a.effect === 'barrage' && foes.length >= 3) return use;
+    // (the shot goes to the weakest enemy, which must outlive a plain shot or the steadied one is wasted)
+    const weakest = foes.length > 0 ? foes.reduce((x, y) => (x.currentHp <= y.currentHp ? x : y)) : undefined;
+    if (a.effect === 'steady' && weakest && (weakest.data.armour ?? 0) >= 30 && weakest.currentHp > 2 * swing(actor, weakest.data.armour)) return use;
     if (a.effect === 'sentinel' && m.allParty.filter((c) => c !== actor && c.currentHp > 0 && c.currentHp < c.maxHp * 0.4).length >= 2) return use;
   }
   return null;

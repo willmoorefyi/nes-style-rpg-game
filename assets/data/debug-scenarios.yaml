@@ -7128,6 +7128,19 @@
   items: { potion: 5 }
   gold: 100
   enemies: [barrow_king, ogre, ogre]
+- id: remix_abilities_r
+  name: A5 - Remix abilities, party R's promoted lines (the ninja's Shadow list - Steal and Assassinate, the ranger's Hunt list - Aim and Barrage, the rifleman's Steady)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: knight, name: KNT, level: 22, equipment: [mythril_sword, mythril_mail], spells: [] }
+    - { class: rifleman, name: RFL, level: 22, equipment: [mythril_musket, fine_powder], spells: [] }
+    - { class: ranger, name: RNG, level: 22, equipment: [long_bow, leather_armor], spells: [] }
+    - { class: ninja, name: NIN, level: 22, equipment: [large_dagger, leather_armor], spells: [] }
+    - { class: black_mage, name: BLM, level: 22, equipment: [large_dagger, robe], spells: [{ id: fire, level: 1 }, { id: fir2, level: 3 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [barrow_king, ogre, ogre, ogre]
 - id: remix_heroes_battle
   name: B5 - Remix, the heroes' side (an ogre mage's ICE2 and two ogres on plate, leather and robes; a healer with CURE2 and HEAL; potions heal 30 %)
   mode: battle

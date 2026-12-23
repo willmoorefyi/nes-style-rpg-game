@@ -70,7 +70,9 @@ function field(partyStage: Stage, enemyStage = partyStage): Field {
  *  Re-baselined at step A2 (MP): the knight of stages 5 to 8 casts nothing in Remix, so every one of its turns is a swing with
  *  the heavy sword's recovery (before, RUSE and CURE turns shortened its mean); the band's top is 2.05 and the fights are
  *  shorter, since no turn goes to a knight's spell (abilities plan section 14). */
-const ON_LEVEL: Array<[Stage, number, number, number]> = [[2, 1.63, 1.2, 15.9], [5, 1.99, 0.84, 18], [8, 1.78, 1.03, 17.6]];
+// Re-baselined at abilities step A5: the thief's Steal and the ninja's Assassinate have their own recoveries, the
+// ranger's Aim a slow one (the cap moved inside its band).
+const ON_LEVEL: Array<[Stage, number, number, number]> = [[2, 1.73, 1.16, 16], [5, 1.87, 0.8, 18.2], [8, 1.98, 1.03, 16.3]];
 
 describe('ATB on-level fights, party R against four random enemies of its stage (guardrails)', () => {
   for (const [stage, cap, ratio, seconds] of ON_LEVEL) {
@@ -101,10 +103,10 @@ describe('ATB on-level fights, party R against four random enemies of its stage 
  *  a strike, the user's ruling of 2026-12-22, and stage 5 and 8 bosses were eased to 2.5 and 6.2); the turn-based number beside each is a reference, not a target. */
 const ATB_FIGHTS: Array<{ win: [number, number]; seconds: [number, number] }> = [
   // re-baselined at abilities step A3 (the `skilled` policy; boss HP refitted to it), A4a (Break and Shout in the policy)
-  // and A4b (Rage, Focus, Burst, Sentinel, Cover)
-  { win: [99.5, 100], seconds: [29, 26] }, { win: [100, 100], seconds: [23, 17] }, { win: [84.5, 83], seconds: [33, 27] },
-  { win: [100, 97], seconds: [15, 16] }, { win: [75, 65], seconds: [38, 38] }, { win: [89.5, 64.5], seconds: [32, 28] },
-  { win: [94, 80.5], seconds: [41, 45] }, { win: [91, 63], seconds: [43, 50] },
+  // A4b (Rage, Focus, Burst, Sentinel, Cover) and A5 (party R: Steal, Assassinate, Aim, Barrage, Steady)
+  { win: [99.5, 100], seconds: [29, 26] }, { win: [100, 100], seconds: [23, 17] }, { win: [84.5, 84.5], seconds: [33, 26] },
+  { win: [100, 98.5], seconds: [15, 16] }, { win: [75, 65.5], seconds: [38, 38] }, { win: [89.5, 78.5], seconds: [32, 24] },
+  { win: [94, 86.5], seconds: [41, 41] }, { win: [91, 74], seconds: [43, 46] },
 ];
 
 describe('the reference fights on ATB, beside the turn-based reference (guardrails)', () => {

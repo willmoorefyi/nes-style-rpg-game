@@ -66,6 +66,10 @@ export interface EnemyRosterFields {
   /** The type's word on the target line ("Black Knight: armoured"); absent for a plain enemy. */
   typeWord?: string;
   typeHint?: string;
+  /** Abilities step A5 (Remix copies): its stage, the level of a hero of that stage, and whether it is a boss. */
+  remixStage?: number;
+  level?: number;
+  remixBoss?: boolean;
   /** Step B4 (Remix copies): called to the rear line (covered while an enemy of the front stands). */
   row?: 'rear';
   /** Pass CG-4: the NES formation surprise rate of the groups it leads (default 4; openingRound.ts, D-CG8). */

@@ -13,6 +13,7 @@ import { castConfusedFire } from '../confusion.js';
 import { DEFAULT_SPELL_ACCURACY, statusHits } from '../DamageFormula.js';
 import { castLine, chargeStops, silenceStops } from '../itemCast.js';
 import { guardFor } from './abilities/guard.js';
+import { GUNS } from './abilities/strike.js';
 import { resolveAbility } from './remixAbilities.js';
 import { one, type Played } from './remixPlayed.js';
 export type { Played } from './remixPlayed.js';
@@ -85,8 +86,12 @@ export function resolveCommand(d: ActionDeps, cmd: BattleCommand, isEnemy: boole
   if (remix && target && hero) {
     const ranged = hero.getEquipped('weapon')?.reach === 'ranged';
     // abilities step A4b: Rage's factor and a banked Focus (spent here) ride on the Fight
-    const key = executeRemixAttack(d.hit, cmd.actorId, target.id, d.rows.heroStrike(cmd.actorId, target, ranged) * d.marks.strike(cmd.actorId), d.battle?.stagger?.pierce,
-      d.abilities.strike(cmd.actorId, target.id));
+    // abilities step A5: a steadied gun's shot ignores the armour and deals more (the mark is spent by a shot that lands)
+    const steadied = GUNS.includes(hero.getEquipped('weapon')?.family ?? '') && d.marks.isSteady(cmd.actorId) ? d.marks.takeSteady(cmd.actorId) : 0;
+    const mods = d.abilities.strike(cmd.actorId, target.id);
+    const key = executeRemixAttack(d.hit, cmd.actorId, target.id, d.rows.heroStrike(cmd.actorId, target, ranged) * d.marks.strike(cmd.actorId) * (steadied || 1), d.battle?.stagger?.pierce,
+      steadied ? { ...mods, armour: 0 } : mods);
+    if (steadied && d.missed()) d.marks.steady(cmd.actorId, steadied);   // a miss keeps the mark for the next shot
     if (key && target.currentHp > 0 && d.stagger(target.id)) d.say(STAGGERED);
   } else if (enemy && cmd.type === 'fight' && cmd.targetId && (d.rows.on || d.battle?.heroes)) {
     const struck = guardFor(d, cmd.targetId);   // abilities step A4b: a Sentinel or a Cover takes the strike
