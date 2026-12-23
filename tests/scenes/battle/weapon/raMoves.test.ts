@@ -150,7 +150,7 @@ describe('pass RA E2: move resolution', () => {
         aeronaut: [['swoop_cut', true], ['fire', true]], sky_captain: [['swoop_cut', true], ['point_fire', true], ['flourish_fire', true]],
         witch_hunter: [['fire', true], ['backhand', true]], inquisitor: [['fire', true], ['overhead', true], ['lash', true]],
         dancer_hero: [['pirouette', true], ['ribbon_lash', true], ['throw', true]], blade_dancer: [['double_spin', true], ['ribbon_lash', true]],
-        diver: [['lunge', true], ['harpoon_throw', true]], abyssal_knight: [['lunge', true], ['harpoon_throw', true], ['anchor_drop', true]],
+        diver: [['lunge', true], ['harpoon_throw', true]], abyssal_knight: [['lunge', true], ['harpoon_throw', true], ['anchor_drop', true], ['drill_punch', true]],
         landsknecht: [['braced_thrust', true]], dragoon: [['plunge', true]],
         shieldmaiden: [['shield_strike', true]], valkyrie: [['turn_strike', true]],
         tinker: [['bonk', true], ['fire', true]], machinist: [['bonk', true], ['hip_fire', true]],

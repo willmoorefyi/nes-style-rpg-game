@@ -1,0 +1,173 @@
+apothecary:
+  base: knife
+  fallback_group: knife
+  form: newclass
+  grips:   # hand-set: READY read behind, the four walk keys in front: one layer through the walk (ruling R24)
+    ready: {z: front}
+  groups: [knife]
+  hand_colours:
+  - [239, 198, 156]
+  - [198, 148, 115]
+  - [156, 115, 82]
+  moves: [lob, flick]
+  palette:
+  - [57, 41, 33]
+  - [198, 148, 115]
+  - [82, 90, 74]
+  - [156, 115, 82]
+  - [41, 8, 41]
+  - [6, 4, 10]
+  - [132, 123, 140]
+  - [82, 57, 49]
+  - [107, 74, 57]
+  - [239, 198, 156]
+  - [198, 107, 140]
+  - [173, 165, 156]
+  - [198, 156, 189]
+  - [132, 99, 66]
+  - [57, 66, 49]
+  - [255, 222, 198]
+  renders:
+  - bare:
+      file: user_art/apothecary/hw/hw-apothecary-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: e95534e96a383ed99fe83692d756327749b74684a14bffe69e3a9c8ef7278d86
+    copies: []
+    file: user_art/apothecary/hw/hw-apothecary-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 75, DEFEND: 62, DOWN: 35, HURT: 67, KNEEL: 58, READY: 70, READY_GAUGE: 67, VICTORY: 71, VICTORY_B: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 315.3, DEFEND: 36.6, DOWN: 6.1, KNEEL: 190.0, READY: 45.5, READY_GAUGE: 135.6, VICTORY: 90.0, VICTORY_B: 165.5}
+    sha256: 67386335f1402d4f0a2850d790ac53a98910c6ea1d3f6b2608792a9b6886425d
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/apothecary/hw/hw-apothecary-c-bare.png
+      keys: [MV_LOB_K1, MV_LOB_K2, MV_LOB_K3, MV_FLICK_K1, MV_FLICK_K2, MV_FLICK_K3]
+      sha256: f299f4901e6a80d6e5e0593e296014d88879cc0e9a094ccf96577247e6224d4e
+    copies: []
+    file: user_art/apothecary/hw/hw-apothecary-c.png
+    job: c
+    key_copies:
+      MV_FLICK_K1: []
+      MV_FLICK_K2: []
+      MV_FLICK_K3: []
+      MV_LOB_K1: []
+      MV_LOB_K2: []
+      MV_LOB_K3: []
+    layout:
+      boxes:
+        MV_FLICK_K1: [6, 518, 506, 1018]
+        MV_FLICK_K2: [518, 518, 1018, 1018]
+        MV_FLICK_K3: [1030, 518, 1530, 1018]
+        MV_LOB_K1: [6, 6, 506, 506]
+        MV_LOB_K2: [518, 6, 1018, 506]
+        MV_LOB_K3: [1030, 6, 1530, 506]
+      canvas: [1536, 1024]
+      grips: {MV_FLICK_K1: front, MV_FLICK_K2: front, MV_FLICK_K3: front, MV_LOB_K1: front, MV_LOB_K2: front, MV_LOB_K3: none}
+      keys: [MV_LOB_K1, MV_LOB_K2, MV_LOB_K3, MV_FLICK_K1, MV_FLICK_K2, MV_FLICK_K3]
+      model_heights: {MV_FLICK_K1: 70, MV_FLICK_K2: 66, MV_FLICK_K3: 70, MV_LOB_K1: 70, MV_LOB_K2: 70, MV_LOB_K3: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_FLICK_K1: 0.1, MV_FLICK_K2: 0.1, MV_FLICK_K3: 360.0}
+    sha256: 916ab3272184e3a87bab684c452b0d40c13f28497daec9e64175acd9bad82975
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/apothecary/hw/hw-apothecary-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 0d42785eac270922da18af5cdcf8b1d6e01c953df02961bf43cea6f5fc57c11b
+    copies: []
+    file: user_art/apothecary/hw/hw-apothecary-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 73, EVADE: 68, ITEM: 67, OFFHAND: 67}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 90.1, EVADE: 27.4, ITEM: 270.0, OFFHAND: 36.3}
+    sha256: 2bd176afa8e0f7efcb9b2c7672aa31190c59651074724ff3bd8137dd98945bb4
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/apothecary/hw/hw-apothecary-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: aaa06de4d2d88771e6c73d95471cb2ad1b09418cb84a86571b231764d0bd2a18
+    copies: []
+    file: user_art/apothecary/hw/hw-apothecary-w.png
+    fixes:
+    - bare: {file: user_art/apothecary/hw/hw-apothecary-w-fix_walk_c-u1-bare.png, sha256: 84b04f0231e95602844ab45183cf4c44099d9967fe9f50929abfdc9cfdc9e4b9}
+      file: user_art/apothecary/hw/hw-apothecary-w-fix_walk_c-u1.png
+      keys: [WALK_C]
+      layout:
+        boxes:
+          WALK_C: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {WALK_C: front}
+        keys: [WALK_C]
+        model_heights: {WALK_C: 70}
+        scale: 4.0
+      sha256: d2acac79ce23f4ea8c248497bba70b496f8e39edeeec4ed054048fe813f3c6c2
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 70, WALK_B: 70, WALK_C: 70, WALK_D: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 329.9, WALK_B: 329.9, WALK_C: 329.7, WALK_D: 329.8}
+    sha256: 1ad662a730083c158e5f9ce7707f5d68aec1289977fc04b88c879b737163d92e
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]

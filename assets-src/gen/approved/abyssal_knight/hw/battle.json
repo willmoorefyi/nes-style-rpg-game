@@ -42,7 +42,10 @@
   "mv_harpoon_throw_k3",
   "mv_anchor_drop_k1",
   "mv_anchor_drop_k2",
-  "mv_anchor_drop_k3"
+  "mv_anchor_drop_k3",
+  "mv_drill_punch_k1",
+  "mv_drill_punch_k2",
+  "mv_drill_punch_k3"
  ],
  "grips": {
   "ready": {
@@ -2465,6 +2468,16 @@
    },
    "specks": 2
   },
+  "e": {
+   "k": 7.2388,
+   "why": "the sheet's own size: its keys are x0.858 sheet A's against the model",
+   "pieces": {
+    "MV_DRILL_PUNCH_K1": 1,
+    "MV_DRILL_PUNCH_K2": 1,
+    "MV_DRILL_PUNCH_K3": 1
+   },
+   "specks": 0
+  },
   "w": {
    "k": 9.8149,
    "why": "the sheet's own size: its keys are x1.067 sheet A's against the model",
@@ -2501,6 +2514,9 @@
   "chant_b": 68,
   "item": 65,
   "evade": 65,
+  "mv_drill_punch_k1": 67,
+  "mv_drill_punch_k2": 65,
+  "mv_drill_punch_k3": 69,
   "walk_a": 67,
   "walk_b": 70,
   "walk_c": 69,
@@ -2852,6 +2868,36 @@
     40.61
    ]
   },
+  "mv_drill_punch_k1": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    67,
+    67
+   ]
+  },
+  "mv_drill_punch_k2": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    65,
+    65
+   ]
+  },
+  "mv_drill_punch_k3": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    69,
+    69
+   ]
+  },
   "walk_a": {
    "shift": [
     0,
@@ -2922,6 +2968,7 @@
   "form": "newclass",
   "groups": [
    "pole",
+   "fist",
    "heavy",
    "knife"
   ],
@@ -2932,6 +2979,7 @@
  "moves": [
   "lunge",
   "harpoon_throw",
-  "anchor_drop"
+  "anchor_drop",
+  "drill_punch"
  ]
 }

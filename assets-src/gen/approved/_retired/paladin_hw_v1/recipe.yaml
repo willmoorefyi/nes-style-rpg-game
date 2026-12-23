@@ -1,0 +1,188 @@
+paladin:
+  base: sword
+  fallback_group: sword
+  form: newclass
+  types: {pole: {ready_gauge: sword}}   # hand-set (`sword` names the base rod's drawing): sheet A's pole copy on READY_GAUGE is drawn in another place and 84 degrees off the base rod (both rods there are drawn reversed, logged at render): the base rod's grip stands
+  grips:
+    ready_gauge: {at: [24.5, 31.8], angle: 39.3, lock: true}   # hand-marked (ruling 2026-12-22: `lock`, the marked angle stands; the hand fit had laid the blade level, across the rod's line): sheet A draws READY_GAUGE's rod reversed (from the raised fist down to the shield, no cyan tip; logged at render), so the reader put the grip at the rod's far end by the belt: the grip is the raised fist; a marked grip's angle is the hand fit's (349, the blade level and ahead), the rod's 39 only its prior
+  groups: [sword, heavy, nunchaku, pole]
+  hand_colours:
+  - [239, 189, 148]
+  - [181, 140, 99]
+  - [148, 107, 74]
+  - [115, 74, 57]
+  moves: [sky_cut, lash]
+  palette:
+  - [115, 74, 57]
+  - [6, 4, 10]
+  - [181, 140, 99]
+  - [247, 239, 214]
+  - [222, 173, 99]
+  - [214, 206, 198]
+  - [82, 57, 66]
+  - [247, 198, 107]
+  - [90, 57, 16]
+  - [107, 107, 107]
+  - [239, 189, 148]
+  - [165, 115, 41]
+  - [148, 107, 74]
+  - [181, 173, 165]
+  - [140, 140, 132]
+  - [206, 148, 49]
+  renders:
+  - bare:
+      file: user_art/paladin/hw/hw-paladin-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: ceb32e70dacd9a6b17e4051b8418a62bd23b58e9369474c5d75b197aa6d76a26
+    copies: [pole]
+    file: user_art/paladin/hw/hw-paladin-a1.png
+    job: a1
+    key_copies:
+      CAST: [pole]
+      DEFEND: [pole]
+      DOWN: [pole]
+      HURT: []
+      KNEEL: [pole]
+      READY: [pole]
+      READY_GAUGE: [pole]
+      VICTORY: [pole]
+      VICTORY_B: [pole]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      key_scale: {VICTORY: 1.03, VICTORY_B: 1.03}   # hand-set: the raised arm leaves the cell's top
+      model_heights: {DEFEND: 66, DOWN: 30, HURT: 76, KNEEL: 54, READY: 72, VICTORY: 75, VICTORY_B: 75}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 90.1, DEFEND: 0.0, DOWN: 357.0, KNEEL: 190.0, READY: 90.1, READY_GAUGE: 38.3, VICTORY: 129.2, VICTORY_B: 156.7}
+    rods:
+      pole: {file: user_art/paladin/hw/hw-paladin-a1-rod_pole.png, sha256: ff72e6265ecd7a04e8b7aeede50038a51b33703e13b8e9b5a55b7265c08c924c}
+    sha256: 674515f6f858dcb76634a8f559758bd7f11a28be8e1e6b59d7b07c06f86108d1
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/paladin/hw/hw-paladin-c-bare.png
+      keys: [MV_SKY_CUT_K1, MV_SKY_CUT_K2, MV_SKY_CUT_K3, MV_LASH_K1, MV_LASH_K2, MV_LASH_K3]
+      sha256: 2ab47092a8b6e37204feb0d4035fab045acc9c92be1acec90b3cbef1754c79b8
+    copies: []
+    file: user_art/paladin/hw/hw-paladin-c.png
+    job: c
+    key_copies:
+      MV_LASH_K1: []
+      MV_LASH_K2: []
+      MV_LASH_K3: []
+      MV_SKY_CUT_K1: []
+      MV_SKY_CUT_K2: []
+      MV_SKY_CUT_K3: []
+    key_groups: {MV_LASH_K1: nunchaku, MV_LASH_K2: nunchaku, MV_LASH_K3: nunchaku}
+    layout:
+      boxes:
+        MV_LASH_K1: [6, 518, 506, 1018]
+        MV_LASH_K2: [518, 518, 1018, 1018]
+        MV_LASH_K3: [1030, 518, 1530, 1018]
+        MV_SKY_CUT_K1: [6, 6, 506, 506]
+        MV_SKY_CUT_K2: [518, 6, 1018, 506]
+        MV_SKY_CUT_K3: [1030, 6, 1530, 506]
+      canvas: [1536, 1024]
+      grips: {MV_LASH_K1: front, MV_LASH_K2: front, MV_LASH_K3: front, MV_SKY_CUT_K1: two_hand, MV_SKY_CUT_K2: two_hand, MV_SKY_CUT_K3: two_hand}
+      keys: [MV_SKY_CUT_K1, MV_SKY_CUT_K2, MV_SKY_CUT_K3, MV_LASH_K1, MV_LASH_K2, MV_LASH_K3]
+      model_heights: {MV_LASH_K1: 71, MV_LASH_K2: 67, MV_LASH_K3: 66}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_SKY_CUT_K1: 141.4, MV_SKY_CUT_K2: 334.7, MV_SKY_CUT_K3: 336.9}
+    sha256: ee755ffb804163cb847182884769d81e6f6087c954c553ffc99aafbc4982b9b9
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/paladin/hw/hw-paladin-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 018066e83f7b9478a643773747268b40f768243a5ef7c7ceb4594e383182c3fd
+    copies: [pole]
+    file: user_art/paladin/hw/hw-paladin-d.png
+    fixes:
+    - bare: {file: user_art/paladin/hw/hw-paladin-d-fix_chant_b-u1-bare.png, sha256: f82757f576443aa7613530c2e9e096a4a7b552154711a91c15d4135ec21ea0a3}
+      file: user_art/paladin/hw/hw-paladin-d-fix_chant_b-u1.png
+      key_copies:
+        CHANT_B: [pole]
+      keys: [CHANT_B]
+      layout:
+        boxes:
+          CHANT_B: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {CHANT_B: front}
+        keys: [CHANT_B]
+        model_heights: {CHANT_B: 69}
+        scale: 4.0
+      rod_angles: {CHANT_B: 90.0}
+      rods:
+        pole: {file: user_art/paladin/hw/hw-paladin-d-fix_chant_b-u1-rod_pole.png, sha256: 6a5a0c65085b3d0ff44c3a7f6fb3e04016c0a163374130c4fa987143b09bbbf7}
+      sha256: 11dce26e98e6047554d19d7940fcd91d3d1a69a510355b4821ac69d0f181fde4
+    job: d
+    key_copies:
+      CHANT_B: [pole]
+      EVADE: [pole]
+      ITEM: [pole]
+      OFFHAND: [pole]
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {EVADE: 70, OFFHAND: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 90.1, EVADE: 68.0, ITEM: 90.1, OFFHAND: 102.3}
+    rods:
+      pole: {file: user_art/paladin/hw/hw-paladin-d-rod_pole.png, sha256: 4962397ace1cfaee561a267811e87174fcaa8276bdb0d8f40d227086a2581bf2}
+    sha256: 02029dd1e9e0c9e8ed8c9584b0f6ed8a6dada2fdfb0b9f632aa46b9fd2fde080
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/paladin/hw/hw-paladin-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: b68b9787a117cf80427b94fd00fadc4f68d3dad9350a9258c464933043a7edb4
+    copies: [pole]
+    file: user_art/paladin/hw/hw-paladin-w.png
+    job: w
+    key_copies:
+      WALK_A: [pole]
+      WALK_B: [pole]
+      WALK_C: [pole]
+      WALK_D: [pole]
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 72, WALK_B: 73, WALK_C: 73, WALK_D: 73}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 90.0, WALK_B: 90.0, WALK_C: 90.0, WALK_D: 90.0}
+    rods:
+      pole: {file: user_art/paladin/hw/hw-paladin-w-rod_pole.png, sha256: 2dde185732f8e8f374e99a03f744d8c4d3e11fd7064aee9bfddca3ca50e49e55}
+    sha256: c36b723ac1e6231d604ae2f9165e174ea937e42a862f65b2a766026e38c7b81d
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]

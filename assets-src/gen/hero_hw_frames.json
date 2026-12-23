@@ -2392,8 +2392,8 @@
  ],
  "reimport": {
   "abyssal_knight": {
-   "doc": "shared-rod import (ruling 2026-12-21)",
-   "entry": "77294973bb95a6f1ce6581d4f85a5631766f1f9e",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
+   "entry": "bb5bfa20fc0dc91bb27a30d84ff359f9aedc69f3",
    "frames": {
     "atk_follow": "c219b3b7.885ad207.4ef6b38f",
     "atk_mid": "bd68b5e8.711da1fc.7200e78e",
@@ -2421,6 +2421,12 @@
     "mv_anchor_drop_k1": "42979df4.f151257f.d2b5319f",
     "mv_anchor_drop_k2": "22afeef3.3cf2a935.9b545f6e",
     "mv_anchor_drop_k3": "1084d582.6a785d2b.f51841d3",
+    "mv_drill_punch_b1": "fdb52ae0.711da1fc.d0c40d16",
+    "mv_drill_punch_b2": "bfefe27a.711da1fc.-",
+    "mv_drill_punch_b3": "5fa6a92a.711da1fc.-",
+    "mv_drill_punch_k1": "834af158.711da1fc.-",
+    "mv_drill_punch_k2": "5e4acd59.711da1fc.-",
+    "mv_drill_punch_k3": "319b278e.711da1fc.-",
     "mv_harpoon_throw_b1": "b2c9f73e.711da1fc.174b0984",
     "mv_harpoon_throw_b2": "d058f944.711da1fc.8fe9a433",
     "mv_harpoon_throw_b3": "ebd554df.711da1fc.-",
@@ -2443,8 +2449,8 @@
     "walk_c": "32a26f5e.711da1fc.6b3320df",
     "walk_d": "f677d01a.711da1fc.7dad8491"
    },
-   "hold": "e8d64d16e32ef8a3eefe9afe2ca11721636ba29a",
-   "id": "ra-sr-abyssal_knight"
+   "hold": "484b2d5a5756c99575388675a3ee35e4f900dc81",
+   "id": "ra-rd-abyssal_knight"
   },
   "aeronaut": {
    "doc": "docs/REMIX_GEAR_PLAN.md",
@@ -2539,7 +2545,7 @@
    "id": "ra-sr-android"
   },
   "apothecary": {
-   "doc": "shared-rod import (ruling 2026-12-21)",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
    "entry": "4157c625d12273392d5ba8c0fd053d142a64d28b",
    "frames": {
     "atk_follow": "e6f82f54.711da1fc.-",
@@ -2581,11 +2587,11 @@
     "victory_b": "38ab3da3.0e94a9e0.c7229eec",
     "walk_a": "9c9fa0b2.0cdc86b5.b83ccbdd",
     "walk_b": "4e180897.842a7f70.1b872aed",
-    "walk_c": "05212114.bd3082c3.e57c1efc",
+    "walk_c": "e76b4f0b.711da1fc.9da82666",
     "walk_d": "3a7a40ee.69015914.7297c5a5"
    },
-   "hold": "52d5bc488d8e0ccea6a3f1c47d9d3713dbe72873",
-   "id": "ra-sr-apothecary"
+   "hold": "f09dd1dbd71ea4fcd0d633a929f6eb4e8c1cc4a4",
+   "id": "ra-rd-apothecary"
   },
   "arquebusier": {
    "doc": "docs/REMIX_GEAR_PLAN.md",
@@ -4075,65 +4081,65 @@
    "id": "ra-rul-mystic_warrior"
   },
   "necromancer": {
-   "doc": "pass RA, shared rod: necromancer imported (2026-12-22)",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
    "entry": "f4abdc7551ab27b5c585f7533ebec5db85851e1d",
    "frames": {
-    "atk_follow": "1bda1d70.7231e20a.f27a0a45",
-    "atk_mid": "7c43e6d8.7b43a6b4.99b1f1de",
-    "atk_wind1": "ee20bab3.711da1fc.430a38da",
-    "atk_wind2": "8a1a5d3f.711da1fc.ee9daa61",
-    "attack": "92e3433d.289def78.b596d613",
-    "cast": "54ff3f75.711da1fc.65be2dad",
-    "cast_gather": "797e8c17.711da1fc.8199d8c1",
-    "cast_release": "6462e144.711da1fc.d1047e43",
-    "cast_rise": "6462e144.711da1fc.d1047e43",
-    "chant_b": "784529dc.b6885a7a.5b86609c",
-    "defend": "183ac3db.711da1fc.66632917",
-    "down": "77d54cc9.711da1fc.74cc0d7b",
-    "evade": "ffec583b.711da1fc.58aa5a3b",
-    "hurt": "664f8b6f.711da1fc.-",
-    "idle_b": "4e3e8c3c.711da1fc.f8cdfaf1",
-    "item": "94cc3ab6.711da1fc.aedb782a",
-    "kneel": "eb334e74.d55b585d.6ba0a043",
-    "kneel_b": "f5e236d2.d55b585d.6ba0a043",
-    "kneel_in1": "95eb72c2.711da1fc.b34c672c",
-    "kneel_in2": "ade012c8.4e115ae2.03c95162",
-    "mv_dagger_stab_b1": "ee20bab3.711da1fc.430a38da",
-    "mv_dagger_stab_b2": "7c43e6d8.7b43a6b4.99b1f1de",
-    "mv_dagger_stab_b3": "feefb87f.894846f2.565366c1",
-    "mv_dagger_stab_k1": "8a1a5d3f.711da1fc.ee9daa61",
-    "mv_dagger_stab_k2": "92e3433d.289def78.b596d613",
-    "mv_dagger_stab_k3": "1bda1d70.7231e20a.f27a0a45",
-    "mv_invoke_b1": "4b5922d2.711da1fc.1c9c43b0",
-    "mv_invoke_b2": "8419165f.60233b5f.aa26b415",
-    "mv_invoke_b3": "88e9d194.7faabb31.8fb7d6de",
-    "mv_invoke_k1": "fe513eea.412422d3.b2aa0b03",
-    "mv_invoke_k2": "9f1c78f9.e4fd11d3.d8a61b65",
-    "mv_invoke_k3": "69ec7a6e.1aef200d.06de8c9d",
-    "mv_reap_b1": "50655a70.711da1fc.430a38da",
-    "mv_reap_b2": "2940cb4c.711da1fc.43300109",
-    "mv_reap_b3": "a11ebb9b.47c45a96.2674f6f6",
-    "mv_reap_k1": "1eca9675.5c4e9d1d.23f48d1e",
-    "mv_reap_k2": "29bd9592.711da1fc.30fcf7f5",
-    "mv_reap_k3": "2c015ccc.65ac4f3b.e19ce74a",
-    "mv_staff_strike_b1": "6fc1c926.711da1fc.1c9c43b0",
-    "mv_staff_strike_b2": "7506ed44.89d94f4c.9385537c",
-    "mv_staff_strike_b3": "30f49b89.c8faf185.77a15cba",
-    "mv_staff_strike_k1": "b1b6ff1d.9ac573e8.ff1a6704",
-    "mv_staff_strike_k2": "594e8f7f.961d26eb.be36663e",
-    "mv_staff_strike_k3": "52912cd5.f55c8bdd.8c28cc14",
-    "offhand": "220ead81.711da1fc.14700998",
-    "ready": "370c63a7.711da1fc.b34c672c",
-    "ready_gauge": "cc3a17c6.1175b12e.48814291",
-    "victory": "a8ea5e3a.711da1fc.9fa44bc3",
-    "victory_b": "2e9b0f78.d2c4d314.7054592a",
-    "walk_a": "403954de.711da1fc.6f24e833",
-    "walk_b": "d5f058d6.711da1fc.210468d6",
-    "walk_c": "bf6ab852.711da1fc.b676cdba",
-    "walk_d": "380bd883.711da1fc.279745f5"
+    "atk_follow": "dfd25deb.2c3775e3.1738cce2",
+    "atk_mid": "78937c14.5e4f1692.82ac5fb0",
+    "atk_wind1": "122d76cd.711da1fc.883b3caa",
+    "atk_wind2": "027d221d.711da1fc.67214ed6",
+    "attack": "e96ea8da.50fc6845.242c6ca7",
+    "cast": "859247c3.711da1fc.338fabf5",
+    "cast_gather": "3c2c633b.711da1fc.5f802a21",
+    "cast_release": "a4f53825.711da1fc.68e52680",
+    "cast_rise": "a4f53825.711da1fc.68e52680",
+    "chant_b": "c17ef0a7.5b30741d.521f12c2",
+    "defend": "2cbfce8c.a511bf67.c1a1b6e6",
+    "down": "8a451110.711da1fc.415760ce",
+    "evade": "323be41c.711da1fc.539a3748",
+    "hurt": "1f2f7cd7.711da1fc.-",
+    "idle_b": "d46dd1a5.711da1fc.28e47485",
+    "item": "6136bb64.711da1fc.8f4ba0cf",
+    "kneel": "4784837e.ee06b79b.e98966ca",
+    "kneel_b": "4140e9aa.ee06b79b.e98966ca",
+    "kneel_in1": "0dc0dd54.711da1fc.a92349aa",
+    "kneel_in2": "0f8eedc7.b399f5da.ffb16176",
+    "mv_dagger_stab_b1": "122d76cd.711da1fc.883b3caa",
+    "mv_dagger_stab_b2": "78937c14.5e4f1692.82ac5fb0",
+    "mv_dagger_stab_b3": "1c9870ce.d0449517.569be174",
+    "mv_dagger_stab_k1": "027d221d.711da1fc.67214ed6",
+    "mv_dagger_stab_k2": "e96ea8da.50fc6845.242c6ca7",
+    "mv_dagger_stab_k3": "dfd25deb.2c3775e3.1738cce2",
+    "mv_invoke_b1": "ceddacf4.711da1fc.f2cf2065",
+    "mv_invoke_b2": "c928023a.55b211e4.59a06b02",
+    "mv_invoke_b3": "60dd9403.17b9fdd9.edcbe934",
+    "mv_invoke_k1": "7dd66f59.2836ee23.5afd3370",
+    "mv_invoke_k2": "ed07e0ca.485788d2.c0874d4f",
+    "mv_invoke_k3": "66cc00e6.4f052860.df8abfac",
+    "mv_reap_b1": "24d96cd9.711da1fc.855ee765",
+    "mv_reap_b2": "841eb2db.3d7d1454.b8877517",
+    "mv_reap_b3": "8e92c328.774b41d0.8b972166",
+    "mv_reap_k1": "bc9b6f97.711da1fc.f625dc50",
+    "mv_reap_k2": "30929821.194a1e57.a9c29a2a",
+    "mv_reap_k3": "ea21415e.f082c25e.1ed2d666",
+    "mv_staff_strike_b1": "d0fd8c75.711da1fc.e73cf50d",
+    "mv_staff_strike_b2": "dfdc34a4.675cd55b.e21338b9",
+    "mv_staff_strike_b3": "08636245.4a68ca5d.af3bf50b",
+    "mv_staff_strike_k1": "139323db.595d44f4.67192b1e",
+    "mv_staff_strike_k2": "0fd252ca.622f0f07.e0de642c",
+    "mv_staff_strike_k3": "e82944c1.aa858ff6.9261f927",
+    "offhand": "657908c3.711da1fc.7b208706",
+    "ready": "bc766c3c.711da1fc.45f31edd",
+    "ready_gauge": "116cac7b.63004246.d3faf1c7",
+    "victory": "1e9f632d.711da1fc.12552c89",
+    "victory_b": "334e4390.5dcedcd4.6fbec15b",
+    "walk_a": "32511cc0.711da1fc.108e9b83",
+    "walk_b": "cd74fd03.711da1fc.3f92b7a0",
+    "walk_c": "fbd2fdf6.711da1fc.2e82347f",
+    "walk_d": "d5994aed.711da1fc.44ece6eb"
    },
-   "hold": "b37593284ddffa71cbeb93c088890c715ed33daa",
-   "id": "ra-sr-necromancer"
+   "hold": "c2648deb1c34394a8775ce55c7a6441b7db6bc76",
+   "id": "ra-rd-necromancer"
   },
   "ninja": {
    "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (third review, bare copies batch 3)",
@@ -4207,7 +4213,7 @@
    "id": "hw44-bare3-ninja"
   },
   "paladin": {
-   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
    "entry": "25e8d2a6120c9fa2d2f028901078f3e01d35af11",
    "frames": {
     "atk_follow": "85ccac38.5a419cbf.96d0a50f",
@@ -4219,7 +4225,7 @@
     "cast_gather": "55b68d77.711da1fc.5f81ae31",
     "cast_release": "37527aff.711da1fc.0240cf15",
     "cast_rise": "37527aff.711da1fc.0240cf15",
-    "chant_b": "78bae6b1.711da1fc.c7280f93",
+    "chant_b": "624ae62e.90abcb5a.8a8398c1",
     "defend": "187c530b.60c1295f.64be3947",
     "down": "c0f19605.711da1fc.2cf4e99f",
     "evade": "3f0d9360.9034582d.bfaa7500",
@@ -4252,8 +4258,8 @@
     "walk_c": "a4d5eeb5.711da1fc.88d8be91",
     "walk_d": "23d9f843.711da1fc.3e27885a"
    },
-   "hold": "ad59958023778012ebbf74a1128ce89cf736a9dd",
-   "id": "ra-rul-paladin"
+   "hold": "f06f8640856ec25fe1e022e91b44208590c85ad1",
+   "id": "ra-rd-paladin"
   },
   "plague_doctor": {
    "doc": "shared-rod import (ruling 2026-12-21)",
@@ -4317,7 +4323,7 @@
    "id": "ra-sr-plague_doctor"
   },
   "ranger": {
-   "doc": "docs/REMIX_GEAR_PLAN.md",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
    "entry": "f7ff804860cb49daf0efe50c280ecace546a46e4",
    "frames": {
     "atk_follow": "04bafe4a.711da1fc.a8c5d6c7",
@@ -4352,10 +4358,10 @@
     "mv_kneel_shot_k1": "69a6128a.711da1fc.48cdd7e8",
     "mv_kneel_shot_k2": "6bfb877f.711da1fc.1ba343bb",
     "mv_kneel_shot_k3": "04bafe4a.711da1fc.a8c5d6c7",
-    "mv_throw_b1": "04ddbf38.711da1fc.09a6be9c",
+    "mv_throw_b1": "025edf71.711da1fc.8343f470",
     "mv_throw_b2": "6eb88480.711da1fc.c682304b",
     "mv_throw_b3": "203a45df.711da1fc.-",
-    "mv_throw_k1": "8fac2430.711da1fc.8b0c56bc",
+    "mv_throw_k1": "5a5f1011.b1451090.e16ff360",
     "mv_throw_k2": "4fae58ac.711da1fc.878c5464",
     "mv_throw_k3": "5b4b5775.711da1fc.-",
     "offhand": "002dd191.711da1fc.882aa1b5",
@@ -4368,8 +4374,8 @@
     "walk_c": "7ef9384f.711da1fc.8d417e46",
     "walk_d": "4dbad652.711da1fc.1c87e755"
    },
-   "hold": "90902db94868a74f1765dc6a0f008f2cfe4abeda",
-   "id": "ra-rg-merge-ranger"
+   "hold": "672b5be1187941aedc608cfe42957bb505e830c9",
+   "id": "ra-rd-ranger"
   },
   "red_mage": {
    "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (third review, bare copies batch 3)",
@@ -5102,14 +5108,14 @@
    "id": "ra-rg-merge-tinker"
   },
   "valkyrie": {
-   "doc": "shared-rod import (ruling 2026-12-21)",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
    "entry": "e1bec18396cdde40dfdfa13d69a8017ac2e80a36",
    "frames": {
     "atk_follow": "99b31775.0e1c8bc6.65bab277",
-    "atk_mid": "5b63d281.9d2b3986.0279ddc5",
+    "atk_mid": "c9e2d21b.50818c5f.249f52d6",
     "atk_wind1": "77a501c7.a42680c1.8e53544c",
     "atk_wind2": "ad010aca.1e35cbf6.af69249b",
-    "attack": "7e850d1a.8c942bbd.9984c376",
+    "attack": "eb55fa1c.82a77049.667aec95",
     "cast": "2c7486cc.cd175b1b.0040e3c7",
     "cast_gather": "39bb2947.5053c9ef.7c745245",
     "cast_release": "8c746f23.45bd7563.26fba88d",
@@ -5126,12 +5132,12 @@
     "kneel_in1": "7e5f32cb.b97a0cb7.328767dc",
     "kneel_in2": "a5363331.6465a1f9.c134b4dc",
     "mv_turn_strike_b1": "77a501c7.a42680c1.8e53544c",
-    "mv_turn_strike_b2": "5b63d281.9d2b3986.0279ddc5",
+    "mv_turn_strike_b2": "c9e2d21b.50818c5f.249f52d6",
     "mv_turn_strike_b3": "8fb81595.f548e90d.61854fdc",
     "mv_turn_strike_b4": "f8dd999e.711da1fc.bebadacd",
     "mv_turn_strike_b5": "42eefc15.dd4d1bf4.8b0f43fc",
     "mv_turn_strike_k1": "ad010aca.1e35cbf6.af69249b",
-    "mv_turn_strike_k2": "7e850d1a.8c942bbd.9984c376",
+    "mv_turn_strike_k2": "eb55fa1c.82a77049.667aec95",
     "mv_turn_strike_k3": "99b31775.0e1c8bc6.65bab277",
     "mv_turn_strike_k4": "863dfb0e.711da1fc.9460314a",
     "mv_turn_strike_k5": "7ce20d9d.d10852ee.bf3e5668",
@@ -5145,8 +5151,8 @@
     "walk_c": "e6a9e725.58749114.b27ca1db",
     "walk_d": "0c32b50a.7a4208c8.376e003b"
    },
-   "hold": "b69a82179f841c4842f25ca70ebb317908dc0544",
-   "id": "ra-sr-valkyrie"
+   "hold": "a3f3d37ab55d25c9457707bf745a8de1c75a417a",
+   "id": "ra-rd-valkyrie"
   },
   "virtuoso": {
    "doc": "shared-rod import (ruling 2026-12-21)",

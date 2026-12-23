@@ -1,0 +1,175 @@
+valkyrie:
+  base: pole
+  fallback_group: sword
+  form: newclass
+  regroup: {axe: sword}   # the card: an axe beside the shield is held one-handed, as a sword
+  groups: [pole, sword]
+  hand_colours:
+  - [239, 181, 148]
+  - [198, 140, 107]
+  - [156, 107, 74]
+  - [107, 66, 66]
+  moves: [turn_strike]
+  palette:
+  - [74, 82, 107]
+  - [198, 140, 107]
+  - [49, 41, 74]
+  - [107, 66, 66]
+  - [148, 173, 198]
+  - [189, 198, 214]
+  - [239, 181, 148]
+  - [123, 140, 165]
+  - [82, 33, 90]
+  - [222, 231, 239]
+  - [132, 41, 123]
+  - [156, 107, 74]
+  - [247, 247, 247]
+  - [148, 49, 99]
+  - [6, 4, 10]
+  - [99, 107, 132]
+  renders:
+  - bare:
+      file: user_art/valkyrie/hw/hw-valkyrie-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 2493bdda23576cedf0feee6c580e7a9954fdd0e63e6ee5c9db1105576b3564bb
+    copies: []
+    file: user_art/valkyrie/hw/hw-valkyrie-a1.png
+    recolour: [[1500, 1854, 1652, 1886, [255, 0, 255]]]   # hand-set: DEFEND's loose stub (a short rod in no fist, left of the shield, logged at render) reads as background; the rod in the fist is the one read
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      key_scale: {CAST: 1.04, VICTORY: 1.04, VICTORY_B: 1.04}   # hand-set: the raised arm and the helm's wings leave the cell's top
+      model_heights: {CAST: 76, DEFEND: 60, DOWN: 33, HURT: 66, KNEEL: 53, READY: 70, READY_GAUGE: 66, VICTORY: 75, VICTORY_B: 75}
+      scale: 4.0
+    marker: rod
+    marker_tol: 115.0
+    rod_angles: {CAST: 315.0, DEFEND: 329.3, DOWN: 8.6, KNEEL: 270.1, READY: 44.9, READY_GAUGE: 134.5, VICTORY: 90.0, VICTORY_B: 161.1}
+    sha256: 5a6830f4fa1c42b38aa07b6984cc9adb8804cb9f99726ed4734781cf10072137
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/valkyrie/hw/hw-valkyrie-c-bare.png
+      keys: [MV_TURN_STRIKE_K1, MV_TURN_STRIKE_K2, MV_TURN_STRIKE_K3, MV_TURN_STRIKE_K4, MV_TURN_STRIKE_K5]
+      sha256: e01e63a42727dde7151ce8e3fbd831c4b4d6749ac0175aba58c3bc260cf41a8a
+    copies: []
+    file: user_art/valkyrie/hw/hw-valkyrie-c.png
+    fixes:
+    - bare: {file: user_art/valkyrie/hw/hw-valkyrie-c-fix_mv_turn_strike_k2-u2-bare.png, sha256: 6543a0bfd716c603014a02c64eb0dbf185e68f14a266eecca0acd7cb9b3d7294}
+      file: user_art/valkyrie/hw/hw-valkyrie-c-fix_mv_turn_strike_k2-u2.png
+      keys: [MV_TURN_STRIKE_K2]
+      layout:
+        boxes:
+          MV_TURN_STRIKE_K2: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {MV_TURN_STRIKE_K2: front}
+        keys: [MV_TURN_STRIKE_K2]
+        model_heights: {MV_TURN_STRIKE_K2: 59}
+        scale: 4.0
+      rod_angles: {MV_TURN_STRIKE_K2: 0.0}
+      sha256: 9437e26a202ddfebe5019498e3fdd6951317bd7479184b2c93d8589797392f3a
+    job: c
+    key_copies:
+      MV_TURN_STRIKE_K1: []
+      MV_TURN_STRIKE_K2: []
+      MV_TURN_STRIKE_K3: []
+      MV_TURN_STRIKE_K4: []
+      MV_TURN_STRIKE_K5: []
+    layout:
+      boxes:
+        MV_TURN_STRIKE_K1: [6, 6, 506, 506]
+        MV_TURN_STRIKE_K2: [518, 6, 1018, 506]
+        MV_TURN_STRIKE_K3: [1030, 6, 1530, 506]
+        MV_TURN_STRIKE_K4: [6, 518, 506, 1018]
+        MV_TURN_STRIKE_K5: [518, 518, 1018, 1018]
+      canvas: [1536, 1024]
+      grips: {MV_TURN_STRIKE_K1: front, MV_TURN_STRIKE_K2: front, MV_TURN_STRIKE_K3: front, MV_TURN_STRIKE_K4: front, MV_TURN_STRIKE_K5: front}
+      keys: [MV_TURN_STRIKE_K1, MV_TURN_STRIKE_K2, MV_TURN_STRIKE_K3, MV_TURN_STRIKE_K4, MV_TURN_STRIKE_K5]
+      model_heights: {MV_TURN_STRIKE_K1: 61, MV_TURN_STRIKE_K2: 61, MV_TURN_STRIKE_K3: 61, MV_TURN_STRIKE_K4: 59, MV_TURN_STRIKE_K5: 63}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_TURN_STRIKE_K1: 0.1, MV_TURN_STRIKE_K2: 0.1, MV_TURN_STRIKE_K3: 0.1, MV_TURN_STRIKE_K4: 0.0, MV_TURN_STRIKE_K5: 0.1}
+    sha256: 465037b60fcc3f6d4ba8a37576490b2f7160f0c68786e741edaa9432d52af440
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/valkyrie/hw/hw-valkyrie-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 21c8855a2bd8411da8bc14180f383c9e671eecb3af489cb7f0e6a3adb60ad4de
+    copies: []
+    file: user_art/valkyrie/hw/hw-valkyrie-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 71, EVADE: 67, ITEM: 72, OFFHAND: 63}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 75.9, EVADE: 25.5, ITEM: 270.1, OFFHAND: 45.5}
+    sha256: 2a72f6a08ce6ce0449e052fe1a8f8f67f45ef16314906f512e0a4dfc1d2ca62f
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/valkyrie/hw/hw-valkyrie-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 2b79c2ef0f7d97ddcc619f6552691db08423662f2b2d535c86b137631479e8dc
+    copies: []
+    file: user_art/valkyrie/hw/hw-valkyrie-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 68, WALK_B: 70, WALK_C: 68, WALK_D: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 332.2, WALK_B: 331.8, WALK_C: 332.1, WALK_D: 331.7}
+    sha256: 1c51e38c0d8870181c550aa1dfa8991c2d5351bd2fd9e37560ff8e7425472838
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]

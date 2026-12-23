@@ -6447,7 +6447,7 @@
 # The diver pair on the shared rod: DIVR and ABYS loop their moves (the javelin, then their Classic weapons,
 # then bare hands).
 - id: ra_abyssal_knight
-  name: "RA shared rod - diver and abyssal knight, their attack moves looping (the lunge, the anchor drop with a hammer)"
+  name: "RA shared rod - diver and abyssal knight, their attack moves looping (the lunge, the anchor drop with a hammer, the drill punch bare-handed)"
   party:
     - { class: diver, name: DIVR, level: 20, equipment: [long_sword, iron_armor], spells: [] }
     - { class: abyssal_knight, name: ABYS, level: 30, equipment: [long_sword, iron_armor], spells: [] }
@@ -6456,14 +6456,26 @@
   enemies: [goblin]
   heroAnim: moves
 # A normal battle: ABYS lunges with the javelin, ABYS2 with a knife, ABYS3 drops a hammer two-handed (the anchor
-# drop), ABYS4 holds its long sword (the fallback lunge on the knife group's grips).
+# drop), ABYS4 holds a cat claw: the drill punch (sheet E; the gauntlet is a drill on the contact frame, no weapon is
+# drawn during the move). ra_abyssal_knight_punch has the bare-handed punch and the fallback.
 - id: ra_abyssal_knight_fight
-  name: "RA shared rod - four abyssal knights (the javelin, a knife, a hammer, a long sword) against two goblins"
+  name: "RA shared rod - four abyssal knights (the javelin, a knife, a hammer, a cat claw: the drill punch) against two goblins"
   party:
     - { class: abyssal_knight, name: ABYS, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: javelin }
     - { class: abyssal_knight, name: ABYS2, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: small_knife }
     - { class: abyssal_knight, name: ABYS3, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: mythril_hammer }
-    - { class: abyssal_knight, name: ABYS4, level: 30, equipment: [long_sword, iron_armor], spells: [] }
+    - { class: abyssal_knight, name: ABYS4, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: cat_claw }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# A normal battle: ABYS punches bare-handed (the drill punch), ABYS2 with a cat claw (the same move), ABYS3 holds its
+# long sword (no move lists a sword: the fallback lunge on the knife group's grips).
+- id: ra_abyssal_knight_punch
+  name: "RA shared rod - three abyssal knights (bare hands and a cat claw: the drill punch; a long sword: the fallback lunge) against two goblins"
+  party:
+    - { class: abyssal_knight, name: ABYS, level: 30, equipment: [iron_armor], spells: [] }
+    - { class: abyssal_knight, name: ABYS2, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: cat_claw }
+    - { class: abyssal_knight, name: ABYS3, level: 30, equipment: [long_sword, iron_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]

@@ -1,0 +1,206 @@
+necromancer:
+  base: knife
+  fallback_group: knife
+  form: newclass
+  grips:   # hand-set: CHANT_B's fist is before the chest and its rod was read behind the figure, where a knife disappears (lint H9): in front
+    chant_b: {z: front}
+  groups: [knife, heavy, object, pole]
+  hand_colours:
+  - [189, 181, 156]
+  - [123, 107, 99]
+  - [156, 156, 123]
+  - [74, 74, 74]
+  moves: [dagger_stab, staff_strike, invoke, reap]
+  palette:
+  - [189, 181, 156]
+  - [82, 57, 57]
+  - [33, 24, 33]
+  - [214, 198, 173]
+  - [57, 41, 41]
+  - [99, 99, 99]
+  - [57, 57, 66]
+  - [41, 16, 49]
+  - [156, 156, 123]
+  - [156, 123, 132]
+  - [239, 231, 206]
+  - [156, 140, 123]
+  - [74, 74, 74]
+  - [99, 74, 66]
+  - [6, 4, 10]
+  - [123, 107, 99]
+  renders:
+  - bare:
+      file: user_art/necromancer/hw/hw-necromancer-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: adc2d3f41f8c96cd196331ab783814e1fec493d95f45c2428948e8d27046e06f
+    copies: [pole]
+    file: user_art/necromancer/hw/hw-necromancer-a1.png
+    job: a1
+    key_copies:
+      CAST: [pole]
+      DEFEND: [pole]
+      DOWN: [pole]
+      HURT: []
+      KNEEL: [pole]
+      READY: [pole]
+      READY_GAUGE: [pole]
+      VICTORY: [pole]
+      VICTORY_B: [pole]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      key_scale: {CAST: 1.08}   # hand-set: the raised arm left the cell's top
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {DEFEND: 65, DOWN: 22, HURT: 67, KNEEL: 55, READY: 71, READY_GAUGE: 70, VICTORY: 72, VICTORY_B: 73}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 90.0, DEFEND: 198.9, DOWN: 354.2, KNEEL: 190.0, READY: 90.0, READY_GAUGE: 29.2, VICTORY: 127.5, VICTORY_B: 158.0}
+    rods:
+      pole: {file: user_art/necromancer/hw/hw-necromancer-a1-rod_pole.png, sha256: da47bb6d30f1a925601cea31e0c36c0b35cec714ad9e4e012f58b6913664f9f1}
+    sha256: 3de7ea3d7c04d1e728786dfafc46e3f7fae6895a67701dc58e2c9b849b3bd3db
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/necromancer/hw/hw-necromancer-c-bare.png
+      keys: [MV_DAGGER_STAB_K1, MV_DAGGER_STAB_K2, MV_DAGGER_STAB_K3, MV_STAFF_STRIKE_K1, MV_STAFF_STRIKE_K2, MV_STAFF_STRIKE_K3,
+        MV_INVOKE_K1, MV_INVOKE_K2, MV_INVOKE_K3]
+      sha256: e0d00844d044cd8f82b681e37bebd431fb6f1fa3824f6534326e567bd5e74b79
+    copies: []
+    file: user_art/necromancer/hw/hw-necromancer-c.png
+    job: c
+    key_copies:
+      MV_DAGGER_STAB_K1: []
+      MV_DAGGER_STAB_K2: []
+      MV_DAGGER_STAB_K3: []
+      MV_INVOKE_K1: []
+      MV_INVOKE_K2: []
+      MV_INVOKE_K3: []
+      MV_STAFF_STRIKE_K1: []
+      MV_STAFF_STRIKE_K2: []
+      MV_STAFF_STRIKE_K3: []
+    key_groups: {MV_INVOKE_K1: object, MV_INVOKE_K2: object, MV_INVOKE_K3: object, MV_STAFF_STRIKE_K1: pole, MV_STAFF_STRIKE_K2: pole,
+      MV_STAFF_STRIKE_K3: pole}
+    layout:
+      boxes:
+        MV_DAGGER_STAB_K1: [6, 6, 506, 506]
+        MV_DAGGER_STAB_K2: [518, 6, 1018, 506]
+        MV_DAGGER_STAB_K3: [1030, 6, 1530, 506]
+        MV_INVOKE_K1: [6, 1030, 506, 1530]
+        MV_INVOKE_K2: [518, 1030, 1018, 1530]
+        MV_INVOKE_K3: [1030, 1030, 1530, 1530]
+        MV_STAFF_STRIKE_K1: [6, 518, 506, 1018]
+        MV_STAFF_STRIKE_K2: [518, 518, 1018, 1018]
+        MV_STAFF_STRIKE_K3: [1030, 518, 1530, 1018]
+      canvas: [1536, 1536]
+      grips: {MV_DAGGER_STAB_K1: front, MV_DAGGER_STAB_K2: front, MV_DAGGER_STAB_K3: front, MV_INVOKE_K1: front, MV_INVOKE_K2: front,
+        MV_INVOKE_K3: front, MV_STAFF_STRIKE_K1: front, MV_STAFF_STRIKE_K2: front, MV_STAFF_STRIKE_K3: front}
+      keys: [MV_DAGGER_STAB_K1, MV_DAGGER_STAB_K2, MV_DAGGER_STAB_K3, MV_STAFF_STRIKE_K1, MV_STAFF_STRIKE_K2, MV_STAFF_STRIKE_K3,
+        MV_INVOKE_K1, MV_INVOKE_K2, MV_INVOKE_K3]
+      model_heights: {MV_DAGGER_STAB_K1: 72, MV_DAGGER_STAB_K2: 68, MV_DAGGER_STAB_K3: 68, MV_INVOKE_K1: 70, MV_INVOKE_K2: 72,
+        MV_INVOKE_K3: 71, MV_STAFF_STRIKE_K1: 71, MV_STAFF_STRIKE_K2: 64, MV_STAFF_STRIKE_K3: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_DAGGER_STAB_K1: 121.0, MV_DAGGER_STAB_K2: 334.7, MV_DAGGER_STAB_K3: 193.8}
+    sha256: cde9a2c75a0c2ef46a85a9e7aaae49f5d43734af89b03418875852560f1319e2
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/necromancer/hw/hw-necromancer-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: e6d343bf6097621845b70e76c50d0faf54ea46d35542679cb4c0533e51648a41
+    copies: [pole]
+    file: user_art/necromancer/hw/hw-necromancer-d.png
+    job: d
+    key_copies:
+      CHANT_B: [pole]
+      EVADE: [pole]
+      ITEM: [pole]
+      OFFHAND: [pole]
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {EVADE: 66, OFFHAND: 66}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 90.0, EVADE: 67.8, ITEM: 90.0, OFFHAND: 104.4}
+    rods:
+      pole: {file: user_art/necromancer/hw/hw-necromancer-d-rod_pole.png, sha256: 7a29616af8bdd3996970cce3a282ef2b53062015ae13d8bf7798ee17ba6b4933}
+    sha256: 6cad38ef7bc0f56a46bfe386f0f27ee1ca16aefcf5b897d4c00ca36387b24f04
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/necromancer/hw/hw-necromancer-e-bare.png
+      keys: [MV_REAP_K1, MV_REAP_K2, MV_REAP_K3]
+      sha256: f32e8df48c09df436d61dd77ef7bae5881b8b27c3a4136b8135d10a5544c49ba
+    copies: []
+    file: user_art/necromancer/hw/hw-necromancer-e.png
+    job: e
+    key_copies:
+      MV_REAP_K1: []
+      MV_REAP_K2: []
+      MV_REAP_K3: []
+    key_groups: {MV_REAP_K1: heavy, MV_REAP_K2: heavy, MV_REAP_K3: heavy}
+    layout:
+      boxes:
+        MV_REAP_K1: [6, 134, 506, 634]
+        MV_REAP_K2: [518, 134, 1018, 634]
+        MV_REAP_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_REAP_K1: front, MV_REAP_K2: front, MV_REAP_K3: front}
+      keys: [MV_REAP_K1, MV_REAP_K2, MV_REAP_K3]
+      model_heights: {MV_REAP_K1: 70, MV_REAP_K2: 70, MV_REAP_K3: 70}
+      scale: 4.0
+    marker: rod
+    sha256: 0ad43f45eb80b08e1f96b78b8fc763e2aa74c77d628a8eb30678d2291514bf75
+    sheet: E
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/necromancer/hw/hw-necromancer-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 264e8afd13b23d148c438cbd6cafb9def81e61fb8e1183772b0835813088e4eb
+    copies: [pole]
+    file: user_art/necromancer/hw/hw-necromancer-w.png
+    job: w
+    key_copies:
+      WALK_A: [pole]
+      WALK_B: [pole]
+      WALK_C: [pole]
+      WALK_D: [pole]
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 67, WALK_B: 70, WALK_C: 67, WALK_D: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 83.0, WALK_B: 82.7, WALK_C: 83.0, WALK_D: 82.7}
+    rods:
+      pole: {file: user_art/necromancer/hw/hw-necromancer-w-rod_pole.png, sha256: fcdc45f44a30166da749230cf6d7116972e2ff3a0a9467e93fefd5c4d899264b}
+    sha256: 2b677362884b9535824073832080c8593a084124db150c720382bf30427c2c92
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, E, W]

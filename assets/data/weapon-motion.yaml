@@ -1015,6 +1015,7 @@ weaponHands:
       attack_mv_lunge: {weaponHand: lead}
       attack_mv_harpoon_throw: {weaponHand: lead}
       attack_mv_anchor_drop: {weaponHand: lead}
+      attack_mv_drill_punch: {weaponHand: lead}
       cast: {weaponHand: lead}
       kneel: {weaponHand: lead}
       walk: {weaponHand: lead}
@@ -1632,7 +1633,7 @@ classFamilies:
   dancer_hero: [fan, knife, whip, chakram]
   blade_dancer: [fan, knife, sword, whip]
   diver: [spear, knife, hammer, harpoon]
-  abyssal_knight: [spear, knife, hammer, harpoon, claw]   # the claw: ruling 2026-12-22, for the drill punch to come (sheet E; not wired yet)
+  abyssal_knight: [spear, knife, hammer, harpoon, claw]   # the claw: ruling 2026-12-22, the drill punch (sheet E, imported 2026-12-23)
   landsknecht: [spear, polearm, great_sword]
   dragoon: [spear, polearm, great_sword]
   shieldmaiden: [spear, sword, mace, axe]
@@ -2176,7 +2177,9 @@ attackMoves:
         place: held
   # The abyssal knight (shared rod, as the diver): the diver's lunge with a spear or a knife and its harpoon throw; a
   # hammer is brought down two-handed on a lunge (the anchor drop: its row is drawn with the heavy rod, so the heavy
-  # group has its own grips on those keys). Any other weapon and bare hands play the lunge on the knife group's grips.
+  # group has its own grips on those keys). A claw and bare hands play the drill punch on a lunge (sheet E: the keys
+  # hold no rod; the gauntlet is drawn as a drill on key 2 only, so no weapon is drawn during the move). Any other
+  # weapon plays the lunge on the knife group's grips.
   abyssal_knight:
     fallback: lunge
     fallbackGroup: knife
@@ -2200,6 +2203,12 @@ attackMoves:
         path: lunge
         sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 8}]
         effects: [{step: 2, effect: blunt}]
+        place: held
+      drill_punch:
+        families: [claw]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: stab}]
         place: held
   # The lance pair on the shared rod (one pole rod; their 80 x 80 `@hw` sheets replace pass CL's oversize lance
   # sheets while the weapon overlay is on). The landsknecht braces and thrusts two-handed on a lunge with a spear, a
@@ -2229,8 +2238,9 @@ attackMoves:
         place: held
   # The shield pair on the shared rod (one pole rod; the round shield is painted on the body). The shieldmaiden's
   # shield strike, on a lunge: behind the shield (key 1), the shield punch (key 2, a blunt hit), the strike over the
-  # rim (key 3, the action resolves), recovered (key 4). The valkyrie turns between the punch and the strike (five
-  # keys, the wings flared on key 3; the action resolves on key 4). A spear, a sword, a mace or an axe plays it (the
+  # rim (key 3, the action resolves), recovered (key 4). The valkyrie's key 2 is a jab by the weapon arm, the shield
+  # on the body (redrawn 2026-12-23: the shield punch drew the two arms swapped), so its first effect is a stab; she
+  # turns between the jab and the strike (five keys, the wings flared on key 3; the action resolves on key 4). A spear, a sword, a mace or an axe plays it (the
   # axe one-handed, on the sword group's grips); any other weapon and bare hands play it on the sword group's grips.
   shieldmaiden:
     fallback: shield_strike
@@ -2253,7 +2263,7 @@ attackMoves:
         families: [spear, sword, mace, axe]
         path: lunge
         sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 6}, {key: 4, frames: 6}, {key: 5, frames: 8}]
-        effects: [{step: 2, effect: blunt}, {step: 4, effect: stab}]
+        effects: [{step: 2, effect: stab}, {step: 4, effect: stab}]
         resolve: 4
         place: held
   # The tinker pair on the shared rod (one knife rod; a drawn long-gun copy kept on sheets A, W, D). A tool or a
