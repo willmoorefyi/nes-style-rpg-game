@@ -203,3 +203,14 @@ Plan, results and the decisions log: `docs/REMIX_ABILITIES_PLAN.md` (section 13)
 - **Rounds and Powder (step A5b, plan 20)**: a class's own pool is `rules.mp.pools` (it becomes `classData.mp` with no spell costs; `listedAbilities` treats only a class with spell levels as a caster); an ability with `cost` is paid from it; one with `choices` opens `AbilityMenu.openChoices` and sends `abilityChoice`; a carried element is `StrikeMods.element`.
 - **Tests**: `abilityBattle(stage, foes, seed, 'R', inventory)` for party R; a blocked ability command is refused by `submit`, so a scripted test must not send one while it cools (the hero would stay ready for ever).
 
+
+## Pass RW (2026-12-23): every weapon family drawn, moves on the Remix stage
+
+Plan and result: `docs/REMIX_GEAR_PLAN.md` section 14 (14.6 is what was built).
+
+- A hero's attack move plays in a Remix battle: `src/scenes/battle/remix/remixMovePlayer.ts` fits the move to the stage's frames (`RemixStage` hands it the scene's layers).
+- New weapon families with items: `harpoon` (diver line, barbarian) and `flask` (apothecary line, barbarian; finesse, ranged); three records each in `remix/items.yaml`.
+- The shield-slot lines instrument, tome, fan and kit carry a `family` (kit: `tool`) and have weapon art; `shownPiece` (`src/data/attackMoves.ts`) decides whether the hand shows the weapon or the piece.
+- `gen/weapons.yaml` row kinds: `drawn: <shape>` (a bow's drawn set, shown on a step with `overlay: drawn`), `named: {rest, wind}` (a whip), `chain: {handle: [x0, x1], head: [x0, x1]}` (a flail: handle, link, hanging head; the whole flail on a strike frame).
+- A weapon-art change re-records `weapons.files` and its `why` in `gen/hero_hw_frames.json` (`tests/data/hwBatchD.test.ts`, verify tier) and may move `tests/fixtures/ra/liveFights.json`.
+- Scenarios: `remix_weapons_rw_a`, `remix_weapons_rw_b`.

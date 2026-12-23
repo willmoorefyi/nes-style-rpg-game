@@ -58,7 +58,8 @@ chests:
   CHEST_CS21_SHELLS: {item: killer_bow}                       # wat-lagoon, was potion
   CHEST_CS26_YARD: {item: ogrekiller}                         # wat-hrimfell-1, was soft
   CHEST_CS26_STAIR: {item: reapers_scythe}                    # wat-hrimfell-2, was cabin
-  CHEST_WND_D2_LOFT_B: {item: philosophers_flask}             # sky-castle-1f, was cabin
+  CHEST_WND_D2_INSTRUMENT_B: {item: leviathan_spine}          # sky-castle-3f, was phoenix_down
+  CHEST_WND_D2_NICHE_NORTH_WEST: {item: philosophers_flask}   # sky-castle-3f, was ether
   CHEST_WND_D2_BAY_SOUTH_EAST: {item: gungnir}                # sky-castle-4f, was cabin
   CHEST_WND_D2_BOILER_A: {item: rising_sun}                   # sky-castle-4f, was hi_potion
   CHEST_WND_D2_BOILER_B: {item: kaiser_knuckles}              # sky-castle-4f, was ether
@@ -73,7 +74,6 @@ chests:
   CHEST_CS22_GALLERY_WEST: {item: starsteel_hauberk}          # wnd-cairnmoor-b2, was tent
   CHEST_CS22_OSSUARY_EAST: {item: soul_scythe}                # wnd-cairnmoor-b2, was potion
   CHEST_CS22_STAIR_FOOT: {item: artemis_bow}                  # wnd-cairnmoor-b3, was antidote
-  CHEST_CS23_BOILER: {item: leviathan_spine}                  # wnd-windworks-2, was house
   CHEST_CS23_WEST_CRATES: {item: skyfarers_greatcoat}         # wnd-windworks-3, was 4970 G
   CHEST_CS23_WEST_GANTRY: {item: long_rifle}                  # wnd-windworks-3, was potion
   CHEST_CS23_WINCH: {item: crystal_plate}                     # wnd-windworks-3, was soft

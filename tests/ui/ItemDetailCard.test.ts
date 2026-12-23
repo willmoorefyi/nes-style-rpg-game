@@ -59,7 +59,7 @@ describe('pass ID: the item card', () => {
     const scales = Object.entries(portraitMeta().frames).filter(([id]) => ItemRegistry.getItem(id))
       .map(([id, f]) => ({ id, s: portraitScale(f, AREA.width, AREA.imageHeight) }));
     expect(scales).toHaveLength(114);
-    expect(Object.keys(portraitMeta().frames)).toHaveLength(114 + 143);
+    expect(Object.keys(portraitMeta().frames)).toHaveLength(114 + 149);
     const low = scales.reduce((a, b) => (b.s < a.s ? b : a));
     expect(low.id).toBe('heal_staff');
     expect(low.s).toBeCloseTo(0.87, 3);

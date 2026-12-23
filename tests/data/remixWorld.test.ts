@@ -114,11 +114,11 @@ describe('pass RP: the Remix treasure', () => {
     expect(treasure.CHEST_WND_D2_ADAMANT).toBeUndefined();
   });
 
-  it('RP2 F4: a chest of a consumable no shop sells changes only under an authored placement: 10 of them (5 Ether, 2 Hi-Potion, 3 Phoenix Down)', () => {
+  it('RP2 F4: a chest of a consumable no shop sells changes only under an authored placement: 12 of them (6 Ether, 2 Hi-Potion, 4 Phoenix Down; pass RW took an Ether and a Phoenix Down of the Sky Castle for its two uniques)', () => {
     const rare = Object.entries(treasure).filter(([flag]) => kind(flag) === 'rare');
     for (const [flag, row] of rare) expect(authored.get(row.item)?.chest, flag).toBe(flag);
     const lost = (id: string) => rare.filter(([flag]) => chests.get(flag)!.item === id).length;
-    expect([lost('ether'), lost('hi_potion'), lost('phoenix_down')]).toEqual([5, 2, 3]);
+    expect([lost('ether'), lost('hi_potion'), lost('phoenix_down')]).toEqual([6, 2, 4]);
     // a poison dungeon keeps an antidote chest, and no villager's promise is broken
     expect(rules.groups.find((g) => g.id === 'marsh-cave')!.maps.some((m) =>
       [...chests.entries()].some(([flag, c]) => c.map === m && c.item === 'antidote' && !treasure[flag]))).toBe(true);

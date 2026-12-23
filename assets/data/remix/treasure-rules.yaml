@@ -89,8 +89,8 @@ unique:
   artemis_bow: {group: cs22, chest: CHEST_CS22_STAIR_FOOT}   # wnd-cairnmoor-b3, was antidote
   soul_scythe: {group: cs22, chest: CHEST_CS22_OSSUARY_EAST}   # wnd-cairnmoor-b2, was potion
   # Pass RW (docs/REMIX_GEAR_PLAN.md 14.2): the G8 harpoon and flask
-  leviathan_spine: {group: cs23, chest: CHEST_CS23_BOILER}   # wnd-windworks-2, was house
-  philosophers_flask: {group: sky-castle, chest: CHEST_WND_D2_LOFT_B}   # sky-castle-1f, was cabin
+  leviathan_spine: {group: sky-castle, chest: CHEST_WND_D2_INSTRUMENT_B}
+  philosophers_flask: {group: sky-castle, chest: CHEST_WND_D2_NICHE_NORTH_WEST}
 fixed:
   kusarigama: {group: citadel, chest: CHEST_ORD_O_CISTERN}   # citadel-1f, was cabin
   harvest_sickle: {group: cs17, chest: CHEST_CS17_CLUTCH}   # ord-roc-eyrie-b2, was potion
