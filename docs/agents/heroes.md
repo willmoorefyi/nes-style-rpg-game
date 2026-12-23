@@ -20,7 +20,7 @@ Stage-table rows for hero sheets (the full table: `art-pipeline.md`). The kneel 
 
 **Render acceptance rules (user rulings 2026-12-16, restated 2026-12-21).** They decide what a render, an import and a review may call a defect; the full list is the tools repo's `hw/webui/newclass/ACCEPTANCE.md`.
 
-- NOT defects (never reject, re-render or log one as open for these): the weapon in a different hand between READY (idle) and a separate pose or sequence (CAST, CHANT, ITEM, an attack move, victory); a figure facing the other way (the cutter mirrors it); a figure's size or a rod's length off (the cutter sizes it); a pole below the ground.
+- NOT defects (never reject, re-render or log one as open for these): the weapon in a different hand between READY (idle) and a separate pose or sequence (CAST, CHANT, ITEM, an attack move, victory); a figure facing the other way (the cutter mirrors it); a figure's size or a rod's length off (the cutter sizes it); a pole below the ground; a weapon drawn over the face or the head (the user, 2026-12-23: "I don't care about weapons covering faces"; RA-I-613).
 - Defects: the weapon changing hands inside one sequence (between a move's keys, between walk frames); a rod held by no fist; a third arm, or two arms from one shoulder; a walk that does not alternate feet.
 
 - Review sprites as flat PNGs: one PNG per character showing all its poses at once, each labelled, nearest-neighbour upscaled.
