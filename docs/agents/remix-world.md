@@ -200,6 +200,6 @@ Plan, results and the decisions log: `docs/REMIX_ABILITIES_PLAN.md` (section 13)
 
 - **Striking abilities** share `abilities/strike.ts`: `fillAfterStrike` (the record's `recovery` on the weapon's fill or reload), `holdsFamily` (the record's `families`; `abilityBlock` greys the row without one). A strike's special roll goes through `StrikeMods` (`sure`, `crit`), never into `remixPhysical`.
 - **Enemy copies** carry `remixStage`, `remixBoss`, `level` (`typedEnemy`; `rules.battle.stageLevel`). The steal table: `rules.battle.steal` (`StealRules`).
-- **Not built**: the rifleman's Rounds and its Powder pool (plan 18, decision 1).
+- **Rounds and Powder (step A5b, plan 20)**: a class's own pool is `rules.mp.pools` (it becomes `classData.mp` with no spell costs; `listedAbilities` treats only a class with spell levels as a caster); an ability with `cost` is paid from it; one with `choices` opens `AbilityMenu.openChoices` and sends `abilityChoice`; a carried element is `StrikeMods.element`.
 - **Tests**: `abilityBattle(stage, foes, seed, 'R', inventory)` for party R; a blocked ability command is refused by `submit`, so a scripted test must not send one while it cools (the hero would stay ready for ever).
 

@@ -61,7 +61,7 @@ export function resolveRemixAttack(actor: Character, target: EnemyInstance, rng:
       blind: target.status.has('blind') },
     rng,
   );
-  const through = rolled.hit && target.data.physical !== undefined && !enchantedStrike(actor, target);
+  const through = rolled.hit && target.data.physical !== undefined && !enchantedStrike(actor, target) && !mods?.element;
   return { ...rolled, through, damage: through ? Math.max(1, Math.floor(rolled.damage * (target.data.physical ?? 1))) : rolled.damage };
 }
 
@@ -91,15 +91,18 @@ export function executeRemixAttack(deps: PhysicalHitDeps, actorId: string, targe
     deps.say(`${actor.name} missed!`);
     return false;
   }
-  const result = { ...rolled, damage: scaled(rolled.damage, factor * (mods?.damage ?? 1)) };
+  // abilities step A5b: an element the strike carries (Rounds) meets the target as a spell's does
+  const met = elementMet(mods?.element, target);
+  const result = { ...rolled, damage: scaled(rolled.damage, factor * (mods?.damage ?? 1) * (met === 'weak' ? ELEMENT_WEAK : met === 'resist' ? ELEMENT_RESIST : 1)) };
   setEnemyHp(target, Math.max(0, target.currentHp - result.damage));
   deps.say(attackLine(actor.name, target.displayName, result));
   deps.damage({ targetId, damage: result.damage, isHeal: false, isCrit: result.critical });
+  if (met) deps.say(met === 'weak' ? WEAK : RESISTED);
   if (result.through) deps.say(PASSES_THROUGH);
   else if (strongAgainst(strikeTraits(actor), target) && strikeTraits(actor)?.element) deps.say(WEAK);
   applyWeaponTraits(deps, actor, actorId, target, result);
   if (target.currentHp <= 0) deps.say(`${target.displayName} defeated!`);
-  return keyStrike(actor, target, pierce);
+  return met === 'weak' || keyStrike(actor, target, pierce);
 }
 
 /** Step B5 (docs/REMIX_HEROES_SIDE_PLAN.md 2.1): an enemy's strike on a hero. The attack (with its buffs) times the
@@ -134,6 +137,8 @@ export function executeRemixEnemyAttack(deps: PhysicalHitDeps, enemyId: string, 
   applyAttackStatus(enemy, hero, result.hitsLanded, deps.rng, deps.say);
 }
 
+/** A carried element on a strike (Rounds): a weakness, fitted under a spell's x1.5 since every shot of the battle has it, and a resistance. */
+const ELEMENT_WEAK = 1.3, ELEMENT_RESIST = 0.5;
 export const PASSES_THROUGH = 'It passes through!';
 export const WEAK = 'Weak!';
 export const RESISTED = 'Resisted.';

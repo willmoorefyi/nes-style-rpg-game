@@ -100,6 +100,8 @@ function remixMagic(c: CharacterClassData, access: RemixAccess): Partial<Charact
   if (!mp) return null;
   const base = mp.base[c.copyOf ?? c.id];
   if (base !== undefined) return { mp: { base, perLevel: mp.perLevel, intDiv: mp.intDiv, costs: mp.costs } };
+  const own = mp.pools?.[c.id];   // step A5b: a pool with its own name that pays for abilities (no spell costs)
+  if (own) return { mp: { ...own, intDiv: 0, costs: [] }, spellLevels: { white: 0, black: 0 }, spellCharges: [] };
   if (c.spellLevels.white === 0 && c.spellLevels.black === 0) return null;
   return { spellLevels: { white: 0, black: 0 }, spellCharges: [] };
 }

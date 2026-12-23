@@ -10,12 +10,15 @@ export interface StrikeMods {
   armour: number; hit: number; damage?: number;
   /** Abilities step A5: the strike cannot miss (Aim); every hit that lands is critical (Assassinate on a boss). */
   sure?: boolean; crit?: boolean;
+  /** Abilities step A5b: an element the strike carries (Rounds). */
+  element?: string;
 }
 
 export class AbilityState {
   private readonly cooling = new Map<string, number>();        // `${heroId}:${abilityId}` -> own turns left
   private readonly broken = new Map<string, { stacks: number; share: number }>();   // enemy id
   private readonly aim = new Map<string, { hit: number; power: number; turns: number }>();   // hero id
+  private readonly rounds = new Map<string, string>();   // hero id -> the element its shots carry
   private readonly stolen = new Set<string>();   // enemy id: one success an enemy a battle
   constructor(private readonly records: readonly RemixAbility[], private readonly verbs: Readonly<Record<string, string>> = {}) {}
 
@@ -57,11 +60,15 @@ export class AbilityState {
     return { armour: b ? Math.max(0, 1 - b.stacks * b.share) : 1, hit: this.aimOf(heroId), damage: this.aim.get(heroId)?.power ?? 1 };
   }
 
+  /** Rounds: the element the hero's shots carry for the battle (a new pick replaces it). */
+  loadRounds(heroId: string, element: string): void { this.rounds.set(heroId, element); }
+  roundOf(heroId: string): string | undefined { return this.rounds.get(heroId); }
+
   /** Steal took the enemy's item. */
   robbed(enemyId: string): void { this.stolen.add(enemyId); }
   wasRobbed(enemyId: string): boolean { return this.stolen.has(enemyId); }
 
   /** A combatant fell (a hero's aim ends; an enemy's stacks go with it) or left by a form change. */
-  drop(id: string): void { this.aim.delete(id); this.broken.delete(id); }
-  clear(): void { this.cooling.clear(); this.broken.clear(); this.aim.clear(); this.stolen.clear(); }
+  drop(id: string): void { this.aim.delete(id); this.broken.delete(id); this.rounds.delete(id); }
+  clear(): void { this.cooling.clear(); this.broken.clear(); this.aim.clear(); this.stolen.clear(); this.rounds.clear(); }
 }

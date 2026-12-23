@@ -29,12 +29,12 @@ beforeAll(installRemix);
 afterAll(() => { RemixWorld.apply('classic'); });
 afterEach(() => { resetSettingsCache(); });   // an Active test must not leave its mode to the next test
 
-interface Opts { forms?: boolean; promoted?: boolean; typeHints?: string[]; opening?: Opening; canRun?: boolean; enemyHp?: Record<number, number>; before?: (party: ReturnType<typeof remixParty>) => void }
+interface Opts { forms?: boolean; promoted?: boolean | 'R'; typeHints?: string[]; opening?: Opening; canRun?: boolean; enemyHp?: Record<number, number>; before?: (party: ReturnType<typeof remixParty>) => void }
 function setup(enemies: string[], o: Opts = {}) {
   let pressed: string | null = null;
   const input = { isPressed: vi.fn(() => false), isJustPressed: vi.fn((a: string) => a === pressed), holdOff: vi.fn() };
   const deps = createMockBattleSceneDeps(input as never);
-  const party = o.forms ? remixParty('S', 8, 40) : o.promoted ? remixParty('S', 5) : remixParty('R', 2);
+  const party = o.forms ? remixParty('S', 8, 40) : o.promoted === 'R' ? remixParty('R', 5) : o.promoted ? remixParty('S', 5) : remixParty('R', 2);
   o.before?.(party);
   const foes = enemies.map((id) => remixEnemy(enemyCopy(id), RemixWorld.rules));
   const scene = new RemixBattleScene(deps, { party, enemies: foes, spells: SPELLS,
@@ -277,6 +277,33 @@ describe('the stage', () => {
       t.step(t.scene.menu.state === 'command' ? 'select' : null);
     }
     expect(fought()).toBe(true);
+  });
+
+  it('abilities step A5b: the rifleman\'s Arms list offers Rounds; its own list shows four elements with the Powder cost; a pick loads it and the title counts PP down', () => {
+    const t = setup(['ogre', 'ogre', 'ogre', 'ogre'], { promoted: 'R' });
+    for (let i = 0; i < 900 && !(t.scene.menu.state === 'command' && t.scene.menu.heroId === 'party_1'); i++) t.step(t.scene.menu.state === 'command' ? 'select' : null);
+    t.step(null, 12);
+    const pp = t.party[1].mp;
+    t.step('down');
+    expect(t.scene.menu.commandMenu.selectedItem).toMatchObject({ label: 'Arms' });
+    t.step('confirm');
+    expect(t.scene.menu.abilityMenu?.selectedItem).toMatchObject({ label: 'Steady' });
+    t.step('down');
+    expect(t.scene.menu.abilityMenu?.selectedItem).toMatchObject({ label: 'Rounds', enabled: true });
+    t.step('confirm');
+    expect(t.scene.menu.state).toBe('ability_ui');
+    expect(t.scene.menu.abilityMenu?.selectedItem).toMatchObject({ label: 'Fire 4PP', value: 'fire' });
+    t.step('cancel');
+    expect(t.scene.menu.abilityMenu?.selectedItem).toMatchObject({ label: 'Steady' });   // back in the ability list
+    t.step('down'); t.step('confirm'); t.step('down');
+    expect(t.scene.menu.abilityMenu?.selectedItem).toMatchObject({ label: 'Ice 4PP', value: 'ice' });
+    t.step('confirm');
+    expect(t.scene.menu.state).toBe('closed');
+    for (let i = 0; i < 600 && !t.scene.battle.abilities.roundOf('party_1'); i++) t.step(t.scene.menu.state === 'command' ? 'select' : null);
+    expect(t.scene.battle.abilities.roundOf('party_1')).toBe('ice');
+    expect(t.party[1].mp).toBe(pp - 4);
+    for (let i = 0; i < 300 && !t.scene.logLines.some((l) => / Rounds ice$/.test(l)); i++) t.step(t.scene.menu.state === 'command' ? 'select' : null);
+    expect(t.scene.logLines.some((l) => / Rounds ice$/.test(l))).toBe(true);
   });
 
   it('abilities step A5: the thief\'s second row is Steal, the arquebusier\'s Steady, the hunter\'s Aim; a mage keeps Magic', () => {

@@ -1,5 +1,5 @@
 /**
- * Abilities step A5 (docs/REMIX_ABILITIES_PLAN.md 7): Aim, Barrage and Steady. Real data.
+ * Abilities step A5 (docs/REMIX_ABILITIES_PLAN.md 7): Aim, Barrage, Steady and Rounds (step A5b). Real data.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { BattleCommand } from '../../../../src/battle/BattleCommands.js';
@@ -102,5 +102,63 @@ describe('Steady', () => {
     expect(bare).toBeGreaterThan(1.7);
     expect(bare).toBeLessThan(2.3);
     expect(plated).toBeGreaterThan(bare * 1.3);
+  });
+});
+
+describe('Rounds and Powder (step A5b)', () => {
+  const pick = (element: string) => (id: string): BattleCommand | null => (id === GUN ? { type: 'ability', actorId: GUN, abilityId: 'rounds', abilityChoice: element } : null);
+  const foe = (more: object = {}) => ({ ...tame('ogre'), elementalProfile: undefined, weakness: 'fire', resist: 'ice', ...more });
+
+  it('the record and the pool: the rifleman, four elements, 4 Powder a pick; the pool is 10 + level / 2, named PP, and pays for no spell', () => {
+    expect(record('rounds')).toMatchObject({ classes: ['rifleman'], effect: 'rounds', target: 'self', cost: 4, choices: ['fire', 'ice', 'lightning', 'holy'], cooldown: 0 });
+    const m = abilityBattle(5, [foe()], 5, 'R'), rifle = m.allParty[1];
+    expect(rifle.classData.mp).toMatchObject({ name: 'PP', base: 10, perLevel: 0.5, intDiv: 0, costs: [] });
+    expect(rifle.maxMp).toBe(Math.floor(10 + 0.5 * (rifle.level - 1)));
+    expect(rifle.classData.spellLevels).toEqual({ white: 0, black: 0 });
+    expect(abilityBattle(2, [foe()], 5, 'R').allParty[1].classData.mp).toBeUndefined();   // the arquebusier has none
+  });
+
+  it('a pick costs the turn and 4 Powder and loads the element; a second pick replaces it; too little Powder blocks the row', () => {
+    const m = abilityBattle(5, [foe()], 5, 'R'), rifle = m.allParty[1];
+    rifle.mp = 9;
+    const a = turnOf(m, GUN, pick('fire'));
+    expect(a.abilityName).toBe('Rounds');
+    expect(a.damageEvents).toEqual([]);
+    expect(a.messages[0].text).toBe(`${rifle.name} loads fire rounds.`);
+    expect([rifle.mp, m.abilities.roundOf(GUN)]).toEqual([5, 'fire']);
+    turnOf(m, GUN, pick('ice'));
+    expect([rifle.mp, m.abilities.roundOf(GUN)]).toEqual([1, 'ice']);
+    expect(m.abilityBlock(GUN, 'rounds')).toBe('-');
+    expect(rifle.restorePool(0.3)).toBe(true);   // an Ether's share refills Powder as it does MP
+    expect(rifle.mp).toBe(1 + Math.ceil(0.3 * rifle.maxMp));
+    expect(m.abilityBlock(GUN, 'rounds')).toBeNull();
+  });
+
+  it('a loaded element meets a weakness at x1.3 with "Weak!" and a resistance at x0.5 with "Resisted."; a pick outside the list does nothing', () => {
+    const mean = (element: string | null): { dmg: number; said: Set<string> } => {
+      let sum = 0, n = 0;
+      const said = new Set<string>();
+      for (let seed = 1; n < 60; seed++) {
+        const m = abilityBattle(5, [foe()], seed, 'R');
+        if (element) turnOf(m, GUN, pick(element));
+        const a = turnOf(m, GUN, fight(GUN));
+        if (a.missed) continue;
+        for (const l of a.messages) if (l.text === 'Weak!' || l.text === 'Resisted.') said.add(l.text);
+        sum += total(a); n++;
+      }
+      return { dmg: sum / n, said };
+    };
+    const plain = mean(null), fire = mean('fire'), ice = mean('ice'), holy = mean('holy');
+    expect(fire.dmg / plain.dmg).toBeGreaterThan(1.17);
+    expect(fire.dmg / plain.dmg).toBeLessThan(1.43);
+    expect([...fire.said]).toEqual(['Weak!']);
+    expect(ice.dmg / plain.dmg).toBeGreaterThan(0.4);
+    expect(ice.dmg / plain.dmg).toBeLessThan(0.6);
+    expect([...ice.said]).toEqual(['Resisted.']);
+    expect(holy.dmg / plain.dmg).toBeGreaterThan(0.9);
+    expect(holy.dmg / plain.dmg).toBeLessThan(1.1);
+    const m = abilityBattle(5, [foe()], 5, 'R');
+    expect(turnOf(m, GUN, pick('water')).messages[0].text).toBe('Nothing happens.');
+    expect(m.abilities.roundOf(GUN)).toBeUndefined();
   });
 });

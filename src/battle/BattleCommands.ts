@@ -10,6 +10,8 @@ export interface BattleCommand {
   itemId?: string;
   /** An `ability` command's record id (Remix, `abilities.yaml`). */
   abilityId?: string;
+  /** Remix: the pick of an ability that offers a list (Rounds: an element). */
+  abilityChoice?: string;
   /** No menu was shown: the member's turn is certain to be lost (play-test item 3); it never executes. */
   skip?: boolean;
   /** A `magic` command cast by this worn item (FF1 item use, pass EQ 7.3: free, not stopped by silence). */

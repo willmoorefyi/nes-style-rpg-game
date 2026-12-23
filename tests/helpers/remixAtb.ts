@@ -68,6 +68,18 @@ export function chooseAbility(m: RemixBattleMachine, id: string, only?: readonly
       if (hard) return { ...use, targetId: hard.id };
     }
     if (a.effect === 'barrage' && foes.length >= 3) return use;
+    // step A5b: Rounds once: the element that does most to the enemies by their HP (weak x1.5, resisted x0.5), when it
+    // is worth a tenth more than a plain shot
+    if (a.effect === 'rounds' && !m.abilities.roundOf(id) && life > 6 * swing(actor)) {
+      const mult = (e: (typeof foes)[number], c: string): number => {
+        const p = e.data.elementalProfile;
+        if (e.data.weakness === c || p?.weaknesses?.some((x) => x === c)) return 1.5;
+        return e.data.resist === c || p?.resistances?.some((x) => x === c) || p?.immunities?.some((x) => x === c) ? 0.5 : 1;
+      };
+      const score = (c: string): number => foes.reduce((sum, e) => sum + e.currentHp * mult(e, c), 0) / life;
+      const pick = [...(a.choices ?? [])].sort((x, y) => score(y) - score(x))[0];
+      if (pick && score(pick) >= 1.1) return { ...use, abilityChoice: pick };
+    }
     // (the shot goes to the weakest enemy, which must outlive a plain shot or the steadied one is wasted)
     const weakest = foes.length > 0 ? foes.reduce((x, y) => (x.currentHp <= y.currentHp ? x : y)) : undefined;
     if (a.effect === 'steady' && weakest && (weakest.data.armour ?? 0) >= 30 && weakest.currentHp > 2 * swing(actor, weakest.data.armour)) return use;

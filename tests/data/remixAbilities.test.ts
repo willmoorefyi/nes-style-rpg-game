@@ -36,7 +36,7 @@ describe('abilities.yaml', () => {
     expect(by('hunter')).toEqual(['aim']);
     expect(by('ranger')).toEqual(['aim', 'barrage']);
     expect(by('arquebusier')).toEqual(['steady']);
-    expect(by('rifleman')).toEqual(['steady']);
+    expect(by('rifleman')).toEqual(['steady', 'rounds']);
     expect([...new Set(abilities.flatMap((a) => a.classes))].sort()).toEqual(
       ['arquebusier', 'barbarian', 'berserker', 'hunter', 'knight', 'master', 'monk', 'ninja', 'ranger', 'rifleman', 'thief', 'warrior']);
   });

@@ -32,8 +32,8 @@ export function logLine(info: NextActionInfo, messages: Array<{ text: string }>,
   if (info.actionType === 'defend') return `${info.actorName} DEF`;
   const label = info.actionType === 'fight' ? '' : info.actionType === 'ability' ? info.abilityName ?? 'Ability' : actionLabel(info);
   // abilities step A4b: an ability on the hero itself is its name (Focus with the stacks now banked)
-  const own = info.actionType === 'ability' ? messages.map((m) => /(?: stands guard\.| rages!| steadies\.| focuses\. \((\d)\))$/.exec(m.text)).find(Boolean) : undefined;
-  if (own) return `${info.actorName} ${label}${own[1] ? ` ${own[1]}` : ''}`;
+  const own = info.actionType === 'ability' ? messages.map((m) => /(?: stands guard\.| rages!| steadies\.| focuses\. \((\d)\)| loads (\w+) rounds\.)$/.exec(m.text)).find(Boolean) : undefined;
+  if (own) return `${info.actorName} ${label}${own[1] ?? own[2] ? ` ${own[1] ?? own[2]}` : ''}`;
   // step B3b: what the target's type or element did to the action
   const stacks = messages.map((m) => BROKEN.exec(m.text)?.[1]).find(Boolean);
   const stole = messages.map((m) => /^Stole (.+)!$/.exec(m.text)?.[1]).find(Boolean);

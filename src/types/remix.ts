@@ -106,7 +106,9 @@ export interface RemixRules {
   battle?: RemixBattleRules;
   /** Abilities step A2: Magic Points. `base`: the pool's base by mage class id (a copy class takes its source's); a
    *  class with no row casts nothing in Remix. `ether`: the share of a pool an Ether restores. */
-  mp?: { perLevel: number; intDiv: number; costs: number[]; base: Record<string, number>; ether: number };
+  mp?: { perLevel: number; intDiv: number; costs: number[]; base: Record<string, number>; ether: number;
+    /** Abilities step A5b: a non-mage class's own pool (the rifleman's Powder): it pays for abilities, not spells. */
+    pools?: Record<string, { name: string; base: number; perLevel: number }> };
 }
 /** Step B3b: an enemy's battle type (docs/REMIX_BATTLE_PLAN.md 3); absent on a row: plain. */
 export type EnemyType = 'plain' | 'armoured' | 'beast' | 'warded' | 'bulwark' | 'swift' | 'spectral';
@@ -148,7 +150,7 @@ export interface RemixHeroRules {
   potions?: Record<string, number>;
 }
 /** Abilities step A4: what an ability does (one function each in `src/battle/remix/abilities/`). */
-export type AbilityEffect = 'break' | 'shout' | 'cover' | 'sentinel' | 'rage' | 'focus' | 'burst' | 'steal' | 'assassinate' | 'aim' | 'barrage' | 'steady';
+export type AbilityEffect = 'break' | 'shout' | 'cover' | 'sentinel' | 'rage' | 'focus' | 'burst' | 'steal' | 'assassinate' | 'aim' | 'barrage' | 'steady' | 'rounds';
 export type AbilityTarget = 'enemy' | 'enemies' | 'self' | 'ally' | 'allies';
 
 /** One record of `assets/data/remix/abilities.yaml` (docs/REMIX_ABILITIES_PLAN.md 6.1). */
@@ -171,6 +173,9 @@ export interface RemixAbility {
   stacks?: number;
   /** The weapon families the ability needs in hand (absent: any); its row is grey otherwise. */
   families?: string[];
+  /** rounds: the points of the class's pool a use costs, and the list the player picks from (elements). */
+  cost?: number;
+  choices?: string[];
   /** steal: points added to the chance. assassinate: `chance` is the kill's base %, `most` its cap. barrage: `strikes`. */
   bonus?: number;
   most?: number;

@@ -53,3 +53,8 @@
 # Steady: the next shot of the battle ignores all of the target's armour and deals `power`. It costs the turn; the
 # next gauge starts at `start`. Guns only.
 - {id: steady, name: Steady, classes: [arquebusier, rifleman], effect: steady, target: self, cooldown: 3, power: 2, start: 0.5, families: [gun, musket, pistol]}
+
+# Rounds (step A5b): the player picks one of `choices`; the element rides on the rifleman's shots for the battle or
+# until another is picked. A weakness is x1.3 on the shot (and staggers), a resistance halves it. Picking costs
+# the turn and `cost` of the class's pool (Powder, rules.mp.pools).
+- {id: rounds, name: Rounds, classes: [rifleman], effect: rounds, target: self, cooldown: 0, cost: 4, choices: [fire, ice, lightning, holy], families: [gun, musket, pistol]}

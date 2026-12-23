@@ -88,7 +88,8 @@ export function resolveCommand(d: ActionDeps, cmd: BattleCommand, isEnemy: boole
     // abilities step A4b: Rage's factor and a banked Focus (spent here) ride on the Fight
     // abilities step A5: a steadied gun's shot ignores the armour and deals more (the mark is spent by a shot that lands)
     const steadied = GUNS.includes(hero.getEquipped('weapon')?.family ?? '') && d.marks.isSteady(cmd.actorId) ? d.marks.takeSteady(cmd.actorId) : 0;
-    const mods = d.abilities.strike(cmd.actorId, target.id);
+    const gun = GUNS.includes(hero.getEquipped('weapon')?.family ?? '');
+    const mods = { ...d.abilities.strike(cmd.actorId, target.id), ...(gun && d.abilities.roundOf(cmd.actorId) ? { element: d.abilities.roundOf(cmd.actorId) } : {}) };   // step A5b: Rounds
     const key = executeRemixAttack(d.hit, cmd.actorId, target.id, d.rows.heroStrike(cmd.actorId, target, ranged) * d.marks.strike(cmd.actorId) * (steadied || 1), d.battle?.stagger?.pierce,
       steadied ? { ...mods, armour: 0 } : mods);
     if (steadied && d.missed()) d.marks.steady(cmd.actorId, steadied);   // a miss keeps the mark for the next shot

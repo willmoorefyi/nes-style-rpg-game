@@ -444,3 +444,22 @@ The user's ruling: harder bosses. `bossHp` of stage 5 is 4.8 (was 4.2) and of st
 | Lord Nocturne and two bloodbones | 81 (was 91), 50 s | 49.5 (was 74), 55 s |
 
 The sweep also tried 5.4 and 3.6: party S 80.5 / 84 / 72 %, party R 54.5 / 48.5 / 24.5 %. Party R has no healer and falls off steeply with fight length, so the smaller step was taken. The pins of `remixAtb.test.ts` and `remixAbilities.test.ts` and the turn-based reference of the Ashen Queen (36.3 / 77.3 %) are re-baselined.
+
+## 20. A5b result: Rounds and Powder (2026-12-23)
+
+**Built.** The rifleman's second ability and its pool. `rules.mp.pools` in `access.yaml` gives a non-mage class its own pool (`rifleman: {name: PP, base: 10, perLevel: 0.5}`): `remixAccess` writes it on the class as `mp` with no spell costs, so the Character's pool API, the menu's title line (`RFL 18PP`), a rest and an Ether (30 % of the pool) all serve it unchanged. `RemixAbility` gained `cost` (points of the class's pool; the row is grey without them) and `choices` (a list the player picks from); `BattleCommand.abilityChoice` carries the pick. `AbilityState.loadRounds` / `roundOf` hold the element; a gun Fight passes it as `StrikeMods.element` and `executeRemixAttack` applies it. The menu: the rifleman's row is "Arms" (Steady, Rounds); Rounds opens its own list in the command window (`Fire 4PP`, `Ice 4PP`, `Thunder 4PP`, `Holy 4PP`, the loaded one marked `*`); cancel returns to the ability list. The log reads `RFL Rounds fire`.
+
+| Ability | Class | Rule as built |
+|---|---|---|
+| Rounds | rifleman | Pick fire, ice, lightning or holy: the element rides on the rifleman's gun shots for the battle or until another pick (a fall unloads it). A weakness is x1.3 on the shot, says "Weak!" and is a key strike (it staggers); a resistance or an immunity halves it; a spectral enemy takes the shot in full. Costs the turn and 4 Powder. No cooldown |
+| Powder | rifleman | A pool of `10 + (level - 1) / 2`, floored (18 at level 18, 26 at level 34), named PP |
+
+**Measured** (party R, 5 potions, `skilled`, 200 seeds): the Tusk King 75.5 % (was 67.5), Lord Nocturne 65 % (was 49.5); both are weak to fire. The Ashen Queen resists fire, ice and lightning, so the policy loads nothing there (65 %, unchanged). Random fights of party R did not move (the policy loads only when the enemies have six of the rifleman's shots of life left and the best element is worth a tenth more by HP).
+
+**Decisions log**
+
+1. **A weakness is x1.3, not a spell's x1.5** (the plan). Rounds puts the element on every shot of the battle for one turn and 4 Powder, and the rifleman is party R's hardest hitter: at x1.5 Lord Nocturne moved by +20 points and the Tusk King by +11.5; at x1.3 by +15.5 and +8. Lord Nocturne is half a point over AB3's +15; left, since party R's 49.5 % there after the boss refit was the mode's hardest fight.
+2. **Powder is 10 + (level - 1) / 2** (the plan: 10 + level / 2): the pool arithmetic of A2 counts levels above the first.
+3. **Lightning rounds read "Thunder"** in the list, so the row fits the command window with its cost.
+4. **Status and Field Magic screens** show the rifleman's pool through A2's code paths (`poolLine`); neither was looked at in the browser in this step.
+5. A scripting slip of mine while editing the harness policy removed Steady's rule for one measurement (the Ashen Queen read 57.5 %); restored before any pin was written.

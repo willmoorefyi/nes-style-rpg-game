@@ -106,7 +106,7 @@ const ATB_FIGHTS: Array<{ win: [number, number]; seconds: [number, number] }> = 
   // A4b (Rage, Focus, Burst, Sentinel, Cover) and A5 (party R: Steal, Assassinate, Aim, Barrage, Steady)
   { win: [99.5, 100], seconds: [29, 26] }, { win: [100, 100], seconds: [23, 17] }, { win: [84.5, 84.5], seconds: [33, 26] },
   { win: [100, 98.5], seconds: [15, 16] }, { win: [75, 65.5], seconds: [38, 38] }, { win: [84, 65], seconds: [35, 27] },
-  { win: [90, 67.5], seconds: [47, 48] }, { win: [81, 49.5], seconds: [50, 55] },   // boss HP of stages 5 to 8 raised 2026-12-23
+  { win: [90, 75.5], seconds: [47, 48] }, { win: [81, 65], seconds: [50, 53] },   // boss HP of stages 5 to 8 raised 2026-12-23; A5b: fire rounds
 ];
 
 describe('the reference fights on ATB, beside the turn-based reference (guardrails)', () => {

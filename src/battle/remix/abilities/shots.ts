@@ -1,6 +1,7 @@
 /**
  * The ranged lines (docs/REMIX_ABILITIES_PLAN.md 7): Aim (a strike that cannot miss and ignores evade and the rows),
- * Barrage (several weaker strikes, each on a random living enemy) and Steady (the next shot ignores armour).
+ * Barrage (several weaker strikes, each on a random living enemy), Steady (the next shot ignores armour) and Rounds
+ * (an element on the shots, paid from the class's pool).
  */
 import type { RemixAbility } from '../../../types/remix.js';
 import type { BattleCommand } from '../../BattleCommands.js';
@@ -48,4 +49,16 @@ export function steady(d: ActionDeps, cmd: BattleCommand, ability: RemixAbility)
   d.marks.steady(cmd.actorId, ability.power ?? 1);
   d.say(`${hero.name} steadies.`);
   return { ...one('lost'), next: { start: ability.start ?? 0 } };
+}
+
+/** Rounds: the picked element rides on the hero's shots from now on. It costs the turn and `cost` of the pool. */
+export function rounds(d: ActionDeps, cmd: BattleCommand, ability: RemixAbility): Played {
+  const hero = d.partyById.get(cmd.actorId), element = cmd.abilityChoice, cost = ability.cost ?? 0;
+  if (!hero || !element || !ability.choices?.includes(element)) { d.say('Nothing happens.'); return one('lost'); }
+  if (!holdsFamily(hero, ability)) { d.say(WRONG_WEAPON); return one('lost'); }
+  if (hero.mp < cost) { d.say(`${hero.name} has too little ${hero.classData.mp?.name ?? 'MP'}!`); return one('lost'); }
+  hero.mp = hero.mp - cost;
+  d.abilities.loadRounds(cmd.actorId, element);
+  d.say(`${hero.name} loads ${element} rounds.`);
+  return one('single');
 }

@@ -172,6 +172,8 @@ rules:
     costs: [2, 4, 7, 10, 14, 19, 25, 32]
     base: {white_mage: 10, white_wizard: 10, black_mage: 10, black_wizard: 10, red_mage: 6, red_wizard: 6}
     ether: 0.3
+    # abilities step A5b: the rifleman's Powder (10 + level / 2; pays for Rounds; Ether and a rest refill it)
+    pools: {rifleman: {name: PP, base: 10, perLevel: 0.5}}
   battle:
     accuracyK: 150         # a gun's shot grows by strength / (strength + K) ("Accuracy")
     intScale: 100          # a spell's damage grows by 1 + INT / intScale
@@ -231,7 +233,7 @@ rules:
     # abilities step A1: Defend. taken: damage from strikes and spells until the gauge next fills; gauge: that fill's start
     defend: {taken: 0.5, gauge: 0.25}
     # abilities step A4b: the menu row of a class with two or more abilities (it opens their list)
-    abilityVerbs: {knight: Guard, berserker: Fury, master: Chi, ninja: Shadow, ranger: Hunt}
+    abilityVerbs: {knight: Guard, berserker: Fury, master: Chi, ninja: Shadow, ranger: Hunt, rifleman: Arms}
     # abilities step A5: a hero's level at each stage (an enemy copy of the stage has it: Steal, Assassinate)
     stageLevel: {1: 3, 2: 6, 3: 10, 4: 14, 5: 18, 6: 23, 7: 29, 8: 34}
     # Steal: the chance is base + level - the enemy's level %, within [min, max]. A success gives the rare item `rare`

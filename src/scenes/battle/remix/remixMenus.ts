@@ -212,6 +212,14 @@ export class RemixMenus {
   }
 
   private useAbility(id: string, ability: RemixAbility, onCancel: () => void): void {
+    if (ability.choices) {   // step A5b: the ability's own list (Rounds); cancel returns to where it was opened from
+      const actor = this.host.machine.allParty[Number(id.split('_')[1])], from = this.abilityList.isOpen;
+      this.menu.visible = false;
+      this.abilityList.openChoices(this.host.machine, id, actor, ability, (abilityChoice) => this.submit({ type: 'ability', actorId: id, abilityId: ability.id, abilityChoice }),
+        () => { this.abilityList.close(); if (from) this.showAbilities(id); else onCancel(); });
+      this.phase = 'ability_ui';
+      return;
+    }
     if (ability.target !== 'enemy') return this.submit({ type: 'ability', actorId: id, abilityId: ability.id });
     this.menu.visible = false;
     this.aim(false, false, (targetId) => this.submit({ type: 'ability', actorId: id, abilityId: ability.id, targetId }), onCancel);
