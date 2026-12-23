@@ -17,7 +17,7 @@ import type { Window } from '../../../ui/Window.js';
 import type { ActiveHeroMarker } from '../ActiveHeroMarker.js';
 import type { BattleDisplayManager } from '../BattleDisplayManager.js';
 import type { BattleFieldTargeting } from '../BattleFieldTargeting.js';
-import { AbilityMenu, abilityLabel, abilityVerb, listedAbilities } from './remixAbilityMenu.js';
+import { AbilityMenu, abilityLabel, abilityVerb, listedAbilities, type AbilityFlowHost } from './remixAbilityMenu.js';
 import { BattleListMenus, canOpenItems, canOpenSpells } from '../BattleListMenus.js';
 import { PANEL_FONT, type BattleSceneConfig } from '../BattleSceneTypes.js';
 import { NOTICE_FRAMES, holdFrames } from '../battleTiming.js';
@@ -60,6 +60,7 @@ export class RemixMenus {
    *  two or more open `abilityList`; none: the row is Magic. */
   private abilities: RemixAbility[] = [];
   private readonly abilityList: AbilityMenu;
+  private readonly abilityFlow: AbilityFlowHost;
   private readonly lists: BattleListMenus;
 
   constructor(private readonly host: MenuHost) {
@@ -83,6 +84,8 @@ export class RemixMenus {
     w.addChild(this.title, this.menu, this.hint, this.sideRow);
     this.title.visible = this.menu.visible = this.hint.visible = this.sideRow.visible = false;
     this.abilityList = new AbilityMenu(w, host.events, w.contentX, w.contentY + TITLE_PITCH);
+    this.abilityFlow = { machine, rootVisible: (on) => { this.menu.visible = on; }, setState: (state) => { this.phase = state; },
+      aimEnemy: (onConfirm, onCancel) => this.aim(false, false, onConfirm, onCancel), submit: (command) => this.submit(command) };
     const menus = this;
     this.lists = new BattleListMenus({
       battle: {
@@ -193,36 +196,10 @@ export class RemixMenus {
     if (value === 'fight') {
       this.menu.visible = false;
       this.aim(false, false, (targetId) => this.submit({ type: 'fight', actorId: id, targetId }), () => { this.menu.visible = true; this.phase = 'command'; });
-    } else if (value === 'magic' && this.abilities.length === 1) this.useAbility(id, this.abilities[0], () => { this.menu.visible = true; this.phase = 'command'; });
-    else if (value === 'magic' && this.abilities.length > 1) this.showAbilities(id);
+    } else if (value === 'magic' && this.abilities.length > 0) this.abilityList.take(this.abilityFlow, id, this.abilities);
     else if (value === 'magic') this.lists.showSpells(actor);
     else if (value === 'item') this.lists.showItems(actor);
     else if (value === 'run') this.submit({ type: 'run', actorId: id });
-  }
-
-  /** The ability list in place of the root rows; cancel returns to them. */
-  private showAbilities(id: string): void {
-    const back = (): void => { this.abilityList.close(); this.menu.visible = true; this.phase = 'command'; };
-    this.menu.visible = false;
-    this.abilityList.open(this.host.machine, id, this.abilities, (a) => {
-      if (this.abilityList.list) this.abilityList.list.visible = false;
-      this.useAbility(id, a, () => { if (this.abilityList.list) this.abilityList.list.visible = true; this.phase = 'ability_ui'; });
-    }, back);
-    this.phase = 'ability_ui';
-  }
-
-  private useAbility(id: string, ability: RemixAbility, onCancel: () => void): void {
-    if (ability.choices) {   // step A5b: the ability's own list (Rounds); cancel returns to where it was opened from
-      const actor = this.host.machine.allParty[Number(id.split('_')[1])], from = this.abilityList.isOpen;
-      this.menu.visible = false;
-      this.abilityList.openChoices(this.host.machine, id, actor, ability, (abilityChoice) => this.submit({ type: 'ability', actorId: id, abilityId: ability.id, abilityChoice }),
-        () => { this.abilityList.close(); if (from) this.showAbilities(id); else onCancel(); });
-      this.phase = 'ability_ui';
-      return;
-    }
-    if (ability.target !== 'enemy') return this.submit({ type: 'ability', actorId: id, abilityId: ability.id });
-    this.menu.visible = false;
-    this.aim(false, false, (targetId) => this.submit({ type: 'ability', actorId: id, abilityId: ability.id, targetId }), onCancel);
   }
 
   /** The target cursor (the active hero's arrow hides while it is up, as in Classic). */
