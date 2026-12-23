@@ -16,10 +16,13 @@ import { advanceAt, advanceFrames, castAt, castReturnAt, CAST_FRAMES, pickAttack
   type AttackReach, type AttackStyle } from '../attackChoreography.js';
 import type { BattleDisplayManager } from '../BattleDisplayManager.js';
 import type { BattleEffects } from '../BattleEffects.js';
+import type { BattleLayers } from '../BattleLayers.js';
 import type { ActionFx, StatusFx } from '../fx/index.js';
 import { clampHeroY } from '../heroBody.js';
 import { actionTargetIds, type StatusDiff } from '../presentedState.js';
 import { compactResult } from '../TurnList.js';
+import { MoveStage } from '../weapon/moveStage.js';
+import { RemixMovePlayer } from './remixMovePlayer.js';
 import { FRAMES_PER_SECOND } from '../../../battle/remix/atbRules.js';
 
 export interface StageHost {
@@ -33,6 +36,8 @@ export interface StageHost {
   emit(event: ActionSound): void;
   /** The action is presented: its line goes to the log. */
   onPresent(info: NextActionInfo, result: ActionResult): void;
+  /** Where a move draws its projectile and effects (none: a move shows the hero's frames only). */
+  layers?: BattleLayers;
   /** The random source of the hero's attack style. */
   rng?: () => number;
 }
@@ -45,6 +50,8 @@ interface Playing {
   style: AttackStyle; reach: AttackReach; advance: number; last: AttackFrame;
   /** The frame the outcome is presented at (null: not known yet: an effect's impact, an enemy's contact). */
   presentAt: number | null; presented: boolean; enemyIndex: number; fxStarted: boolean;
+  /** The hero plays its class's attack move (pass RA): the move draws its own effects, not the slash. */
+  moved: boolean;
 }
 
 /** Frames an enemy with no pose art waits before its blow lands. */
@@ -54,7 +61,10 @@ const MISS_STYLE: AttackStyle = 'dash';
 
 export class RemixStage {
   private now: Playing | null = null;
-  constructor(private readonly host: StageHost) {}
+  private readonly moves: RemixMovePlayer;
+  constructor(private readonly host: StageHost) {
+    this.moves = new RemixMovePlayer(host.layers ? new MoveStage(host.layers, host.display, host.effects) : null);
+  }
 
   /** An action is on stage and not yet over. */
   get playing(): boolean { return this.now !== null; }
@@ -80,13 +90,16 @@ export class RemixStage {
     const style: AttackStyle = motion !== 'melee' ? 'lunge' : display.rangedActor(actor) ? 'ranged' : action.missed ? MISS_STYLE
       : pickAttackStyle(this.host.rng);
     const advance = Math.min(advanceFrames(style), Math.max(1, total - RETURN_FRAMES));
+    // pass RA: a class with attack moves plays its weapon's move, a miss too (the party view knows it)
+    const move = motion === 'melee' && actor ? display.party?.moveOf(display.partySprites.indexOf(actor)) ?? null : null;
+    const moved = !!move && !!actor && this.moves.begin(actor, target, move, total);
     this.now = {
       action, info, result: actionResult(action), diff, motion, t: 0, total, actor, target, style, advance,
       home: { x: actor?.x ?? 0, y: actor?.y ?? 0 }, last: { dx: 0, dy: 0, pose: 'ready' },
       targetIds: actionTargetIds(info, battle, spells.find((s) => s.id === info.spellId)?.targeting),
       reach: motion === 'melee' && actor ? measureReach(actor, target) : { dx: 0, dy: 0 },
       presentAt: motion === 'none' ? 0 : null, presented: false,
-      enemyIndex: action.isEnemy && actor ? display.enemySprites.indexOf(actor) : -1, fxStarted: false,
+      enemyIndex: action.isEnemy && actor ? display.enemySprites.indexOf(actor) : -1, fxStarted: false, moved,
     };
     if (motion === 'cast' && actor) display.setActorPose(actor, 'cast_gather');
     if (motion === 'enemy') this.startEnemy(this.now);
@@ -111,6 +124,7 @@ export class RemixStage {
       this.host.display.setActorPose(p.actor, null);
       this.host.display.throwWeapon(p.actor, null);
     }
+    this.moves.end();
     this.now = null;
   }
 
@@ -122,11 +136,22 @@ export class RemixStage {
   }
 
   private stepMelee(p: Playing): void {
+    if (p.moved) return this.stepMove(p);
     const back = p.total - RETURN_FRAMES;
     if (p.t >= p.advance && !p.fxStarted) this.startFx(p);   // the contact frame: a ranged shot's effect, else at once
     if (p.t < p.advance) this.place(p, advanceAt(p.style, (p.t / p.advance) * advanceFrames(p.style), p.reach, { rise: this.host.display.isRising(p.actor) }));
     else if (p.t < back) this.place(p, advanceAt(p.style, advanceFrames(p.style), p.reach));
     else this.place(p, returnAt(p.last, p.t - back, p.style), false);
+  }
+
+  /** A move: the hero's frames from the move's own timeline; the action is presented as its `resolve` step starts. */
+  private stepMove(p: Playing): void {
+    const { frame, arrived } = this.moves.at(p.t, { rise: this.host.display.isRising(p.actor) }, () => {
+      this.startFx(p);
+      const wait = this.moves.resolved(p.result.missed ? [] : p.result.damageEvents);
+      p.presentAt = Math.min(Math.max(p.presentAt ?? 0, p.t + wait), Math.max(p.t, p.total - 1));
+    });
+    this.place(p, frame, !arrived);
   }
 
   private stepCast(p: Playing): void {
@@ -172,7 +197,7 @@ export class RemixStage {
       const word = compactResult(p.result.messages, p.info.actorName).split(' ')[0];   // "Asleep", "Stunned"
       if (word) numbers.addFloat(word, 'miss', p.actor);
     }
-    if (p.motion === 'melee') numbers.slashTargets(p.result.damageEvents);
+    if (p.motion === 'melee' && !p.moved) numbers.slashTargets(p.result.damageEvents);
     emitActionSounds(p.info, p.result, (event) => this.host.emit(event));
     display.holds = [];
     display.updatePartyDisplay();

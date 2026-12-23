@@ -113,7 +113,7 @@ export class RemixBattleScene implements Scene {
     if (this.display.enemyView) this.display.enemyView.onCue = (_i, cue, sprite, at) => fx.playCue(cue === 'hold' ? 'glint' : 'impact_dust', sprite, at);
     this.stage = new RemixStage({
       battle, display: this.display, effects: this.effects, numbers: new ActionNumbers(battle, this.display, this.effects), fx,
-      statusFx: createStatusFx(this.layers, this.display, battle), spells: this.spells, emit,
+      statusFx: createStatusFx(this.layers, this.display, battle), spells: this.spells, emit, layers: this.layers,
       onPresent: (info, result) => {
         rowView.sync();
         this.log.add(logLine(info, result.messages, this.log.widthPx));
