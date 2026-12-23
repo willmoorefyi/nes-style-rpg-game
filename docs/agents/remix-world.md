@@ -186,3 +186,13 @@ Plan, results and the decisions log: `docs/REMIX_ABILITIES_PLAN.md` (section 13)
 - **State**: `machine.abilities` (`AbilityState`): `of(classId)`, `turnsLeft(heroId, id)`, `strike(heroId, enemyId)` (the `StrikeMods` every hero strike passes to `executeRemixAttack`). A mark that changes a roll goes there, never into a formula.
 - **Menu**: `RemixMenus` relabels its second row (`Menu.setItem`): the ability for a class with no spells, else Magic. `StagedAction.abilityName` feeds the log.
 - **Harness**: `chooseAbility` runs before every policy but `careless`; `runAtbBattle(..., { abilities: false })` for an off / on comparison (plan 16).
+
+## The abilities pass, step A4b: Cover, Sentinel, Rage, Focus, Burst (2026-12-22)
+
+- **Hero marks**: `machine.marks` (`BattleMarks`, `src/battle/remix/remixMarks.ts`): Defend, Sentinel, Rage, Focus. `strike(heroId)` is the factor on the hero's Fight (it spends a banked Focus; pass `false` for a strike that is not the Fight), `taken(heroId)` the factor on what it takes, `tag(heroId)` the party panel's mark. A new mark on a hero goes there; a mark on an enemy or on aim goes to `AbilityState`.
+- **Who takes an enemy's strike**: `guardFor` (`abilities/guard.ts`), asked by the enemy Fight branch of `remixActions.ts` only (never the slam's second target, never a spell).
+- **A hero that plays itself** (Rage): `settle()` of the machine queues `rageCommand`'s Fight where it would push the hero to the ready list.
+- **Menu**: `remixAbilityMenu.ts`: `listedAbilities` (none for a caster, never a passive), `abilityLabel` (the grey reason from `machine.abilityBlock`), `AbilityMenu` (the list, state `ability_ui`). The row's verb for a class with two or more: `rules.battle.abilityVerbs` in `access.yaml`.
+- **Numbers**: the stage is busy most of a battle, so an ability that gives up a turn must return more than a strike (plan 17, decision 1). Fit with `ATB_REPORT=1 npx vitest run tests/balance/remixAbilities.test.ts`; the pins of `remixAtb.test.ts` and `remixChaos.test.ts` move with every ability the policy uses.
+- **Tests**: `tests/helpers/remixAbilityBattle.ts` (`tame` enemies, `abilityBattle`, `step`, `turnOf`); one file an effect under `tests/battle/remix/abilities/`.
+

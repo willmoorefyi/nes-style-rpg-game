@@ -23,6 +23,8 @@ import { losesTurn, type TickSubject } from '../StatusTick.js';
 import type { BattleView, EnemyInstance, NextActionInfo } from '../types.js';
 import { AtbClock, type ClockUnit } from './AtbClock.js';
 import { changeForm } from './remixForms.js';
+import { rageCommand } from './abilities/rage.js';
+import { abilityBlock } from './remixAbilities.js';
 import { AbilityState } from './remixAbilityState.js';
 import { ItemCooldowns } from './remixCooldowns.js';
 import { BattleMarks } from './remixMarks.js';
@@ -76,7 +78,7 @@ export class RemixBattleMachine implements BattleView {
     applyStartHp(this.enemies, config.enemyHp);
     this.marks = new BattleMarks(battle);
     this.cooldowns = new ItemCooldowns(battle?.items, () => this.clock.time);
-    this.abilities = new AbilityState(battle?.abilities ?? []);
+    this.abilities = new AbilityState(battle?.abilities ?? [], battle?.abilityVerbs);
     this.rows = new BattleRows(battle?.rows, this.partyById, this.enemies, config.formation);
     for (const e of this.enemies) if (e.data.ai) e.aiBehavior = dataDrivenAI(e.data.ai, spells) ?? undefined;
     this.forms = new Map((config.forms ?? []).map((f) => [f.id, f]));
@@ -170,6 +172,12 @@ export class RemixBattleMachine implements BattleView {
   /** The battle second a staggered enemy may join the queue again, or null (the timeline, tests). */
   staggerHeldUntil(id: string): number | null { return this.staggers.heldUntil(id); }
 
+  /** Why the hero cannot use the ability now ("2T", "-"; the menu's grey row), or null: it can. */
+  abilityBlock(heroId: string, abilityId: string): string | null {
+    const a = this.abilities.byId(abilityId);
+    return a ? abilityBlock(this, heroId, a) : null;   // an unknown id is not blocked: the resolver loses the turn
+  }
+
   /** Battle seconds until the party may use `itemId` again (abilities step A3; 0: ready). */
   itemReadyIn(itemId: string): number { return this.cooldowns.readyIn(itemId); }
 
@@ -177,7 +185,7 @@ export class RemixBattleMachine implements BattleView {
   submit(command: BattleCommand): boolean {
     const at = this.readyList.indexOf(command.actorId);
     if (this._state !== 'running' || at < 0 || this.cooldowns.blocks(command)) return false;
-    if (command.type === 'ability' && this.abilities.turnsLeft(command.actorId, command.abilityId ?? '') > 0) return false;
+    if (command.type === 'ability' && this.abilityBlock(command.actorId, command.abilityId ?? '') !== null) return false;
     if (command.type === 'item' && command.itemId) {
       if (this.freeItems(command.itemId) <= 0) return false;
       this.held.set(command.itemId, (this.held.get(command.itemId) ?? 0) + 1);
@@ -227,7 +235,10 @@ export class RemixBattleMachine implements BattleView {
       if (out(id) || !this.clock.isFull(id) || this.waiting.has(id)) continue;
       this.waiting.add(id);
       const hero = this.partyById.get(id);
-      if (hero && !losesTurn(this.subject(id, false)!)) this.readyList.push(id);
+      // abilities step A4b: a raging hero has no menu; its Fight is queued as a lost turn is
+      const raged = hero && this.marks.isRaging(id) && !losesTurn(this.subject(id, false)!) ? rageCommand(id, this.enemies, this.rng) : null;
+      if (raged) this.queue.push({ id, isEnemy: false, command: raged });
+      else if (hero && !losesTurn(this.subject(id, false)!)) this.readyList.push(id);
       else this.queue.push({ id, isEnemy: !hero });
     }
     if (this.firstStrike.size === 0) endFirstStrike(this.clock, this.enemies.map((e) => e.id));
@@ -242,6 +253,8 @@ export class RemixBattleMachine implements BattleView {
       this.marks.turnStarts(entry.id);
       this.abilities.turnStarts(entry.id);
       const action = playTurn(this.host, entry);
+      // an enemy's hit that takes HP empties a banked Focus (a hero's own poison is not one)
+      if (action.isEnemy) for (const e of action.damageEvents) if (!e.isHeal && e.damage > 0) this.marks.hurt(e.targetId);
       this.staggers.turnStarts(entry.id);
       this.firstStrike.delete(entry.id);
       this.onStage = { action, left: action.seconds };

@@ -5,6 +5,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { RemixWorld } from '../../src/data/remix/RemixWorld.js';
 import { remixEnemy } from '../../src/data/remix/remixBattle.js';
+import type { AbilityEffect } from '../../src/types/remix.js';
 import { SPELLS, enemyCopy } from '../helpers/balanceData.js';
 import { mulberry32 } from '../helpers/battlePolicies.js';
 import { chooseAbility, runAtbBattle, type AtbPolicy } from '../helpers/remixAtb.js';
@@ -19,7 +20,7 @@ const SEEDS = 200;
 /** Party S's win rate (%) in a reference fight, potions as given. */
 const median = (xs: number[]): number => [...xs].sort((a, b) => a - b)[xs.length >> 1] ?? 0;
 /** Party S against a reference boss with the policy's abilities on or off: win % and the median seconds of a win. */
-function fight(boss: string, abilities: boolean): { win: number; seconds: number } {
+function fight(boss: string, abilities: boolean | readonly AbilityEffect[]): { win: number; seconds: number } {
   const f = REFERENCE_FIGHTS.find((x) => x.enemies[0] === boss)!;
   const secs: number[] = [];
   for (let s = 1; s <= SEEDS; s++) {
@@ -43,9 +44,9 @@ function wins(boss: string, policy: AtbPolicy, potions: number, heals = true): n
 
 /** [boss, potions, win % without Defend, with]. */
 const DEFEND: Array<[string, number, number, number]> = [
-  ['lich', 2, 76, 74.5],
-  ['astos', 2, 81.5, 82.5],
-  ['ashen_queen', 2, 83, 73.5],
+  ['lich', 2, 76, 72.5],
+  ['astos', 2, 81, 81],
+  ['ashen_queen', 2, 88.5, 77.5],
 ];
 
 describe('Defend is neither a trap nor the best plan (abilities step A1)', () => {
@@ -66,11 +67,11 @@ describe('Defend is neither a trap nor the best plan (abilities step A1)', () =>
 
 /** [boss, win % of party S with 5 potions, win % of the same party casting no heal and no LIFE with 99 potions]. */
 const SUSTAIN: Array<[string, number, number]> = [
-  ['astos', 82, 70.5],
-  ['lich', 76, 63.5],
-  ['ashen_queen', 83, 29.5],
-  ['tusk_king', 88.5, 58.5],
-  ['lord_nocturne', 90.5, 38.5],
+  ['astos', 81.5, 70.5],
+  ['lich', 76.5, 52.5],
+  ['ashen_queen', 88.5, 40],
+  ['tusk_king', 93.5, 62],
+  ['lord_nocturne', 92, 48.5],
 ];
 
 describe('items alone do not replace a healer (abilities step A3, the mode plan RX2)', () => {
@@ -86,15 +87,15 @@ describe('items alone do not replace a healer (abilities step A3, the mode plan 
   }
 });
 
-/** [boss, the ability the policy uses there, win % off, win % on, seconds off, seconds on]. */
+/** [boss, the abilities the policy uses there (promoted from G5: Sentinel, Cover, Rage, Focus to three, Burst), win % off, win % on, seconds off, seconds on]. */
 const ABILITIES: Array<[string, string, number, number, number, number]> = [
-  ['lich', 'Shout', 79.5, 78.5, 40.2, 39.4],
-  ['ashen_queen', 'Break', 86, 87.5, 36.5, 33.1],
-  ['tusk_king', 'Shout', 91, 88.5, 48, 44.5],
-  ['lord_nocturne', 'Shout', 84, 87.5, 52.7, 48.7],
+  ['lich', 'Break, Shout, Focus', 79.5, 75, 40.2, 38.5],
+  ['ashen_queen', 'its promoted lines', 85.5, 89.5, 36.4, 32.1],
+  ['tusk_king', 'its promoted lines', 91, 94, 48, 40.5],
+  ['lord_nocturne', 'its promoted lines', 83, 91, 52.7, 43],
 ];
 
-describe('Break and Shout pay for their turn (abilities step A4a; bands AB1 to AB3 as the result section restates them)', () => {
+describe('party S\'s abilities pay for their turn (abilities steps A4a, A4b; bands AB1 to AB3 as the result sections restate them)', () => {
   for (const [boss, name, winOff, winOn, secOff, secOn] of ABILITIES) {
     it(`${boss}, party S with ${name}: wins ${winOff} % without and ${winOn} % with (within -5 to +15 points), in ${secOff} s and ${secOn} s (1.0 to 1.35 times as fast)`, () => {
       const off = fight(boss, false), on = fight(boss, true);
@@ -107,6 +108,32 @@ describe('Break and Shout pay for their turn (abilities step A4a; bands AB1 to A
       expect(winOn - winOff).toBeLessThanOrEqual(15);
       expect(secOff / secOn).toBeGreaterThanOrEqual(1);
       expect(secOff / secOn).toBeLessThanOrEqual(1.35);
+    });
+  }
+});
+
+/** [the effects added to Break and Shout, win % at the Tusk King, at Lord Nocturne]; the first row is Break and Shout alone. */
+const ALONE: Array<[AbilityEffect[], number, number]> = [
+  [[], 89, 86],
+  [['sentinel'], 89.5, 87],
+  [['rage'], 91.5, 88],
+  [['focus'], 93, 89],
+  [['focus', 'burst'], 93.5, 89],
+];
+
+describe('no line of party S is a trap or the whole plan (abilities step A4b; band AB3 a line at a time)', () => {
+  const base: AbilityEffect[] = ['break', 'shout'];
+  const run = (more: AbilityEffect[]): [number, number] => [fight('tusk_king', [...base, ...more]).win, fight('lord_nocturne', [...base, ...more]).win];
+  for (const [more, tusk, nocturne] of ALONE) {
+    it(`Break and Shout${more.length ? ` with ${more.join(' and ')}` : ''}: ${tusk} % at the Tusk King, ${nocturne} % at Lord Nocturne (a line moves the win rate by -6 to +12 points)`, () => {
+      const [a, b] = run(more);
+      if (process.env.ATB_REPORT) console.log('alone', more.join('+') || 'base', a, b);
+      expect(Math.abs(a - tusk)).toBeLessThanOrEqual(4);
+      expect(Math.abs(b - nocturne)).toBeLessThanOrEqual(4);
+      expect(tusk - ALONE[0][1]).toBeGreaterThanOrEqual(-6);
+      expect(tusk - ALONE[0][1]).toBeLessThanOrEqual(12);
+      expect(nocturne - ALONE[0][2]).toBeGreaterThanOrEqual(-6);
+      expect(nocturne - ALONE[0][2]).toBeLessThanOrEqual(12);
     });
   }
 });

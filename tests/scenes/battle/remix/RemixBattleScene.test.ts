@@ -29,12 +29,12 @@ beforeAll(installRemix);
 afterAll(() => { RemixWorld.apply('classic'); });
 afterEach(() => { resetSettingsCache(); });   // an Active test must not leave its mode to the next test
 
-interface Opts { forms?: boolean; typeHints?: string[]; opening?: Opening; canRun?: boolean; enemyHp?: Record<number, number>; before?: (party: ReturnType<typeof remixParty>) => void }
+interface Opts { forms?: boolean; promoted?: boolean; typeHints?: string[]; opening?: Opening; canRun?: boolean; enemyHp?: Record<number, number>; before?: (party: ReturnType<typeof remixParty>) => void }
 function setup(enemies: string[], o: Opts = {}) {
   let pressed: string | null = null;
   const input = { isPressed: vi.fn(() => false), isJustPressed: vi.fn((a: string) => a === pressed), holdOff: vi.fn() };
   const deps = createMockBattleSceneDeps(input as never);
-  const party = o.forms ? remixParty('S', 8, 40) : remixParty('R', 2);
+  const party = o.forms ? remixParty('S', 8, 40) : o.promoted ? remixParty('S', 5) : remixParty('R', 2);
   o.before?.(party);
   const foes = enemies.map((id) => remixEnemy(enemyCopy(id), RemixWorld.rules));
   const scene = new RemixBattleScene(deps, { party, enemies: foes, spells: SPELLS,
@@ -224,6 +224,61 @@ describe('the stage', () => {
     expect(t.scene.menu.state).toBe('command');           // a cooling row cannot be taken
   });
 
+  it('abilities step A4b: a knight\'s second row is its verb and opens the list (Break, Sentinel; Cover is passive); cancel returns; Sentinel shows SENT', () => {
+    const t = setup(['ogre', 'ogre'], { promoted: true });
+    const idle = (): string | null => (t.scene.menu.state === 'command' && t.scene.menu.heroId !== 'party_0' ? 'select' : null);
+    for (let i = 0; i < 900 && !(t.scene.menu.state === 'command' && t.scene.menu.heroId === 'party_0'); i++) t.step(idle());
+    t.step(null, 12);
+    expect(t.scene.menu.abilityRow).toBeNull();
+    t.step('down');
+    expect(t.scene.menu.commandMenu.selectedItem).toMatchObject({ label: 'Guard', value: 'magic' });
+    t.step('confirm');
+    expect(t.scene.menu.state).toBe('ability_ui');
+    expect(t.scene.menu.stopsTime).toBe(true);
+    expect(t.scene.menu.commandMenu.visible).toBe(false);
+    expect(t.scene.menu.abilityMenu?.selectedItem).toMatchObject({ label: 'Break', value: 'break' });
+    t.step('cancel');
+    expect([t.scene.menu.state, t.scene.menu.abilityMenu, t.scene.menu.commandMenu.visible]).toEqual(['command', null, true]);
+    t.step('confirm', 12);
+    t.step('down');
+    expect(t.scene.menu.abilityMenu?.selectedItem).toMatchObject({ label: 'Sentinel', value: 'sentinel', enabled: true });
+    t.step('confirm');
+    expect(t.scene.menu.state).toBe('closed');
+    for (let i = 0; i < 600 && !t.scene.battle.marks.isSentinel('party_0'); i++) t.step(idle());
+    expect(t.scene.battle.marks.isSentinel('party_0')).toBe(true);
+    t.step();
+    expect(t.scene.partyPanel.rows[0].status.text).toBe('SENT');
+    for (let i = 0; i < 300 && t.scene.logLines.length === 0; i++) t.step(idle());
+    expect(t.scene.logLines.some((l) => /^\S+ Sentinel/.test(l))).toBe(true);
+  });
+
+  it('abilities step A4b: a raging berserker gets no menu; the master\'s Burst row is blocked with nothing banked and Focus counts its stacks', () => {
+    const t = setup(['ogre', 'ogre', 'ogre', 'ogre'], { promoted: true });
+    const at = (hero: string): void => { for (let i = 0; i < 900 && !(t.scene.menu.state === 'command' && t.scene.menu.heroId === hero); i++) t.step(t.scene.menu.state === 'command' ? 'select' : null); t.step(null, 12); };
+    at('party_2');
+    t.step('down');
+    expect(t.scene.menu.commandMenu.selectedItem).toMatchObject({ label: 'Chi' });
+    t.step('confirm');
+    expect(t.scene.menu.abilityMenu?.selectedItem).toMatchObject({ label: 'Focus', enabled: true });
+    t.step('down');
+    expect(t.scene.menu.abilityMenu?.selectedItem).toMatchObject({ label: 'Burst -', enabled: false });
+    t.step('cancel');
+    at('party_1');
+    t.step('down'); t.step('confirm'); t.step('down');
+    expect(t.scene.menu.abilityMenu?.selectedItem).toMatchObject({ label: 'Rage', value: 'rage' });
+    t.step('confirm');
+    for (let i = 0; i < 600 && !t.scene.battle.marks.isRaging('party_1'); i++) t.step(t.scene.menu.state === 'command' ? 'select' : null);
+    expect(t.scene.battle.marks.isRaging('party_1')).toBe(true);
+    t.step();
+    expect(t.scene.partyPanel.rows[1].status.text).toBe('RAGE');
+    const name = t.party[1].name, fought = (): boolean => t.scene.logLines.some((l) => l.startsWith(`${name}>`));
+    for (let i = 0; i < 2500 && !fought() && !t.ended(); i++) {
+      expect(t.scene.menu.heroId).not.toBe('party_1');
+      t.step(t.scene.menu.state === 'command' ? 'select' : null);
+    }
+    expect(fought()).toBe(true);
+  });
+
   it('a class with no ability and no spells keeps a greyed Magic row; a mage keeps Magic', () => {
     const t = setup(['garland']);
     t.step(null, 12);
@@ -272,6 +327,16 @@ describe('layout', () => {
       expect(scene.gaugeBars.bars[i].parent).toBe(row.root);
       expect(row.root.y + PANEL_FONT).toBeLessThanOrEqual(panel.window.contentY + panel.window.contentHeight);
     });
+  });
+
+  it('abilities step A4b, the log: an ability on the hero itself is its name (Focus with its stacks); a covered strike is marked COV', () => {
+    const own = (abilityName: string, text: string): string => logLine({ actorId: 'party_0', actorName: 'KNT', actionType: 'ability', abilityName }, [{ text }], 600);
+    expect(own('Sentinel', 'KNT stands guard.')).toBe('KNT Sentinel');
+    expect(own('Rage', 'KNT rages!')).toBe('KNT Rage');
+    expect(own('Focus', 'KNT focuses. (2)')).toBe('KNT Focus 2');
+    const covered = logLine({ actorId: 'enemy_0', actorName: 'Ogre', actionType: 'fight', targetId: 'party_3', targetName: 'WHM' },
+      [{ text: 'KNT covers WHM!' }, { text: 'KNT takes 31 damage!' }], 600);
+    expect(covered).toMatch(/^Ogre>WHM .*31.* COV$/);
   });
 
   it('the log\'s three lines fit the message window, and the longest line fits its width', () => {

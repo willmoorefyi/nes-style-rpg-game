@@ -13,7 +13,7 @@ export function breakStrike(d: ActionDeps, cmd: BattleCommand, ability: RemixAbi
   const hero = d.partyById.get(cmd.actorId), target = d.enemies.find((e) => e.id === cmd.targetId);
   if (!hero || !target || target.currentHp <= 0) { d.say('No target.'); return one('lost'); }
   const ranged = hero.getEquipped('weapon')?.reach === 'ranged';
-  const key = executeRemixAttack(d.hit, cmd.actorId, target.id, d.rows.heroStrike(cmd.actorId, target, ranged) * (ability.power ?? 1),
+  const key = executeRemixAttack(d.hit, cmd.actorId, target.id, d.rows.heroStrike(cmd.actorId, target, ranged) * (ability.power ?? 1) * d.marks.strike(cmd.actorId, false),
     d.battle?.stagger?.pierce, d.abilities.strike(cmd.actorId, target.id));
   const next = fillAfterFight(hero.getEquipped('weapon'), hero.stats.agility, d.rules, d.battle);
   if (d.missed()) return { ...one('lost'), next };

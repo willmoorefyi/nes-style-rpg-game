@@ -14,7 +14,7 @@ import { RemixWorld } from '../../src/data/remix/RemixWorld.js';
 import type { EnemyData, SpellData } from '../../src/types/index.js';
 import { swing } from './remixKits.js';
 import { chooseSkilled } from './remixSkilled.js';
-import type { AtbRules } from '../../src/types/remix.js';
+import type { AbilityEffect, AtbRules } from '../../src/types/remix.js';
 
 /** `skilled` (abilities step A3): a boss fight played with the mages' strongest spells (`remixSkilled.ts`). `guarded`
  *  (step A1): `skilled`, and a hero under 40 % HP that would Fight defends while a living ally can still heal it. */
@@ -29,26 +29,38 @@ export function atbRules(): AtbRules { return readAtbRules(RemixWorld.atb); }
 /** Abilities step A4 (plan 6.5): Break on the largest foe while it has armour 20 or more, room for a stack and three of
  *  the hero's swings of life left; Shout when two or more enemies live with more than ten of the
  *  hero's swings of life between them and the party's aim is not raised. */
-export function chooseAbility(m: RemixBattleMachine, id: string): BattleCommand | null {
+/** Rage is worth its turn when the enemies have this many of the hero's swings left. */
+const RAGE_SWINGS = 10;
+
+export function chooseAbility(m: RemixBattleMachine, id: string, only?: readonly AbilityEffect[]): BattleCommand | null {
   const actor = m.allParty[Number(id.split('_')[1])];
   for (const a of m.abilities.of(actor.classData.id)) {
-    if (m.abilities.turnsLeft(id, a.id) > 0) continue;
+    if (m.abilities.turnsLeft(id, a.id) > 0 || (only && !only.includes(a.effect))) continue;
     const big = [...m.livingEnemies].sort((x, y) => y.currentHp - x.currentHp)[0];
     if (a.effect === 'break' && big && (big.data.armour ?? 0) >= 20 && m.abilities.breakStacks(big.id) < (a.stacks ?? 1) && big.currentHp > 3 * swing(actor, big.data.armour)) {
       return { type: 'ability', actorId: id, abilityId: a.id, targetId: big.id };
     }
     const life = m.livingEnemies.reduce((sum, e) => sum + e.currentHp, 0);
+    const small = Math.min(...m.livingEnemies.map((e) => e.currentHp));   // the Fight goes to the weakest: a banked strike must not be wasted on it
     if (a.effect === 'shout' && m.livingEnemies.length >= 2 && m.abilities.aimOf(id) === 0 && life > 10 * swing(actor)) return { type: 'ability', actorId: id, abilityId: a.id };
+    // step A4b: Rage in a long fight, once; Focus while healthy and the weakest enemy would outlive the banked strike, up to the bank; Burst on a full bank; Sentinel when
+    // two allies are low
+    const use: BattleCommand = { type: 'ability', actorId: id, abilityId: a.id };
+    if (a.passive || m.abilityBlock(id, a.id) !== null) continue;
+    if (a.effect === 'rage' && life > RAGE_SWINGS * swing(actor)) return use;
+    if (a.effect === 'focus' && m.marks.focusStacks(id) < (a.stacks ?? 1) && actor.currentHp >= actor.maxHp * 0.7 && small > (1 + (a.power ?? 0)) * swing(actor)) return use;
+    if (a.effect === 'burst' && big && m.marks.focusStacks(id) >= 3) return { ...use, targetId: big.id };
+    if (a.effect === 'sentinel' && m.allParty.filter((c) => c !== actor && c.currentHp > 0 && c.currentHp < c.maxHp * 0.4).length >= 2) return use;
   }
   return null;
 }
 
-export function chooseCommand(m: RemixBattleMachine, id: string, policy: AtbPolicy, rng: () => number, abilities = true): BattleCommand {
+export function chooseCommand(m: RemixBattleMachine, id: string, policy: AtbPolicy, rng: () => number, abilities: boolean | readonly AbilityEffect[] = true): BattleCommand {
   const party = m.allParty, living = m.livingEnemies;
   const actor = party[Number(id.split('_')[1])];
   const waiting = m.waitingActions.map((q) => q.command);
   if (policy !== 'careless' && abilities) {
-    const use = chooseAbility(m, id);
+    const use = chooseAbility(m, id, abilities === true ? undefined : abilities);
     if (use) return use;
   }
   if (policy === 'skilled' || policy === 'guarded') {
@@ -100,8 +112,8 @@ export interface AtbOptions {
   /** Step B6: the form records the battle can reach; a policy of the caller's; each action as it takes the stage. */
   forms?: EnemyData[];
   choose?: (m: RemixBattleMachine, id: string) => BattleCommand;
-  /** Abilities step A4: false turns the policy's abilities off (the bands compare the two). Default on. */
-  abilities?: boolean;
+  /** Abilities step A4: false turns the policy's abilities off, a list keeps only those effects (the bands compare). Default on. */
+  abilities?: boolean | readonly AbilityEffect[];
   onAction?: (a: StagedAction, m: RemixBattleMachine) => void;
 }
 

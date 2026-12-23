@@ -32,9 +32,10 @@ function runs(policy: ChaosPolicy): ChaosAtbRun[] {
 
 /** [policy, win % measured, median party turns of a win, median seconds of a win]. */
 const MEASURED: Array<[ChaosPolicy, number, number, number]> = [
-  ['typical', 91.25, 60, 96],
+  // re-baselined at abilities step A4b (the party rages and focuses: a shorter fight, a few points riskier)
+  ['typical', 86.75, 56, 85],
   // under the plan's [85, 98] band: the policy heals at 30 % only and carries no items (logged, plan section 14)
-  ['aggressive', 73.75, 60, 96],
+  ['aggressive', 71, 56, 86],
 ];
 
 describe('the Chaos fight on ATB (step B6)', () => {
@@ -48,10 +49,11 @@ describe('the Chaos fight on ATB (step B6)', () => {
       expect(Math.abs(median(wins.map((x) => x.seconds)) - seconds)).toBeLessThanOrEqual(8);
     });
 
-    it(`${policy}: every form acts at least twice in 98 % of wins`, () => {
+    // re-baselined at abilities step A4b: 96 % measured (was 99 %; Rage, Focus and Burst shorten each form), the floor 93 %
+    it(`${policy}: every form acts at least twice in 93 % of wins`, () => {
       const wins = runs(policy).filter((x) => x.win);
       const twice = wins.filter((x) => CHAOS_FORMS.every((f) => (x.acts.get(f) ?? 0) >= 2)).length;
-      expect(twice / wins.length).toBeGreaterThanOrEqual(0.98);
+      expect(twice / wins.length).toBeGreaterThanOrEqual(0.93);
     });
 
     it(`${policy}: invariant: the forms come in chain order, each with its arrival turn, and the crack is said before the Core`, () => {

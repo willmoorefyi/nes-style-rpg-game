@@ -230,6 +230,8 @@ rules:
     bonusVsType: {bow: swift}      # a bow's aim is +40 hit against a swift foe (the land roll only)
     # abilities step A1: Defend. taken: damage from strikes and spells until the gauge next fills; gauge: that fill's start
     defend: {taken: 0.5, gauge: 0.25}
+    # abilities step A4b: the menu row of a class with two or more abilities (it opens their list)
+    abilityVerbs: {knight: Guard, berserker: Fury, master: Chi}
     # abilities step A3: battle seconds before the party may use an item id again (from a use that succeeded); worn: an
     # item that casts a spell
     items: {cooldown: {potion: 10, antidote: 8, soft: 20, hi_potion: 18, ether: 40, phoenix_down: 30}, worn: 45}

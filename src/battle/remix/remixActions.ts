@@ -12,6 +12,7 @@ import { enemyHits, partyHits, partyMagicDefense } from '../CombatStats.js';
 import { castConfusedFire } from '../confusion.js';
 import { DEFAULT_SPELL_ACCURACY, statusHits } from '../DamageFormula.js';
 import { castLine, chargeStops, silenceStops } from '../itemCast.js';
+import { guardFor } from './abilities/guard.js';
 import { resolveAbility } from './remixAbilities.js';
 import { one, type Played } from './remixPlayed.js';
 export type { Played } from './remixPlayed.js';
@@ -83,11 +84,13 @@ export function resolveCommand(d: ActionDeps, cmd: BattleCommand, isEnemy: boole
   const hits = enemy ? enemyHits(enemy) : hero ? (remix && target ? remixHits(hero, target) : partyHits(hero)) : 1;
   if (remix && target && hero) {
     const ranged = hero.getEquipped('weapon')?.reach === 'ranged';
-    const key = executeRemixAttack(d.hit, cmd.actorId, target.id, d.rows.heroStrike(cmd.actorId, target, ranged), d.battle?.stagger?.pierce,
+    // abilities step A4b: Rage's factor and a banked Focus (spent here) ride on the Fight
+    const key = executeRemixAttack(d.hit, cmd.actorId, target.id, d.rows.heroStrike(cmd.actorId, target, ranged) * d.marks.strike(cmd.actorId), d.battle?.stagger?.pierce,
       d.abilities.strike(cmd.actorId, target.id));
     if (key && target.currentHp > 0 && d.stagger(target.id)) d.say(STAGGERED);
   } else if (enemy && cmd.type === 'fight' && cmd.targetId && (d.rows.on || d.battle?.heroes)) {
-    executeRemixEnemyAttack(d.hit, enemy.id, cmd.targetId, d.rows.enemyStrike(enemy, cmd.targetId) * d.marks.taken(cmd.targetId), d.battle?.heroes);
+    const struck = guardFor(d, cmd.targetId);   // abilities step A4b: a Sentinel or a Cover takes the strike
+    executeRemixEnemyAttack(d.hit, enemy.id, struck, d.rows.enemyStrike(enemy, struck) * d.marks.taken(struck), d.battle?.heroes);
   } else if (enemy && cmd.type === 'slam' && cmd.targetId && heroRules && enemy.data.attackScale !== undefined) {
     // step B6: the slam's two strikes take the Remix roll and the rows' factor, as any enemy strike does (B5)
     executeSlam(d.hit, enemy.id, cmd.targetId, (e, hero, rng, heroId) => {

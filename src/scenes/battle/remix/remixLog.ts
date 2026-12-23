@@ -22,15 +22,21 @@ const MARKS: Record<string, string> = { [PASSES_THROUGH]: ' thru', [WEAK]: ' WEA
 /** Break's line, as the log's mark: the stacks now on the target. */
 const BROKEN = /'s armour breaks! \((\d)\)$/;
 
+/** A Sentinel or a Cover took the strike (the log's mark COV). */
+const COVERED = / covers .+!$/;
+
 /** One log line for an action: `ACTOR LABEL>TARGET RESULT`, fitted to `widthPx` (the turn list's rules). */
 export function logLine(info: NextActionInfo, messages: Array<{ text: string }>, widthPx: number): string {
   const row = info.actionType === 'row' ? messages.map((m) => / moves to the (rear|front)\.$/.exec(m.text)?.[1]).find(Boolean) : undefined;
   if (row) return `${info.actorName} ROW ${row}`;   // step B4
   if (info.actionType === 'defend') return `${info.actorName} DEF`;
   const label = info.actionType === 'fight' ? '' : info.actionType === 'ability' ? info.abilityName ?? 'Ability' : actionLabel(info);
+  // abilities step A4b: an ability on the hero itself is its name (Focus with the stacks now banked)
+  const own = info.actionType === 'ability' ? messages.map((m) => /(?: stands guard\.| rages!| focuses\. \((\d)\))$/.exec(m.text)).find(Boolean) : undefined;
+  if (own) return `${info.actorName} ${label}${own[1] ? ` ${own[1]}` : ''}`;
   // step B3b: what the target's type or element did to the action
   const stacks = messages.map((m) => BROKEN.exec(m.text)?.[1]).find(Boolean);
-  const mark = (stacks ? ` BRK${stacks}` : '') + Object.entries(MARKS).filter(([text]) => messages.some((m) => m.text === text)).map(([, m]) => m).join('');
+  const mark = (stacks ? ` BRK${stacks}` : '') + (messages.some((m) => COVERED.test(m.text)) ? ' COV' : '') + Object.entries(MARKS).filter(([text]) => messages.some((m) => m.text === text)).map(([, m]) => m).join('');
   return fitEntry(info.actorName, label, entryTarget(info), compactResult(messages, info.actorName) + mark, widthPx * (24 / LOG_FONT));
 }
 

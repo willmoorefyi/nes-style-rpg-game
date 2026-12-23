@@ -12,7 +12,10 @@ export class AbilityState {
   private readonly cooling = new Map<string, number>();        // `${heroId}:${abilityId}` -> own turns left
   private readonly broken = new Map<string, { stacks: number; share: number }>();   // enemy id
   private readonly aim = new Map<string, { hit: number; power: number; turns: number }>();   // hero id
-  constructor(private readonly records: readonly RemixAbility[]) {}
+  constructor(private readonly records: readonly RemixAbility[], private readonly verbs: Readonly<Record<string, string>> = {}) {}
+
+  /** The menu row of a class with two or more abilities. */
+  verb(classId: string): string { return this.verbs[classId] ?? 'Skill'; }
 
   get any(): boolean { return this.records.length > 0; }
   byId(id: string | undefined): RemixAbility | undefined { return this.records.find((a) => a.id === id); }

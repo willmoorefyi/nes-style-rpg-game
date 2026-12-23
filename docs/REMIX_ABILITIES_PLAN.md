@@ -369,3 +369,40 @@ Chaos is unchanged (one enemy: no Shout; armour under 20: no Break): typical 90.
 6. **Break's stacks show in the log line** (`BRK1`, `BRK2`), not on the target cursor's name plate (6.4): the plate has no free room beside a long name; revisit with A4b's marks.
 7. `StagedAction.abilityName` and `NextActionInfo.abilityName` carry the name to the log (the second is a classic type: one optional field). `Played` and `one` moved to `remixPlayed.ts` so the ability functions and the resolver do not import each other.
 8. Browser (headless, `?mute=1`; shots `a4_*.png` under `$TF_WIP_DIR/review/remix-atb/a2/`): `remix_abilities_s`: the warrior's Break row, its strike and `BRK1`, "Break 2T" then "Break 1T"; the barbarian's Shout, an ogre frightened, the party's aim up and gone after three turns; no console warning. (The scripted party, which only Fights, lost to the Barrow King.)
+
+## 17. A4b result (2026-12-22)
+
+**Built.** Five more effects, each one function under `src/battle/remix/abilities/`: `guard.ts` (Sentinel, and `guardFor`, which the enemy's Fight asks for the hero that takes its strike: a Sentinel, else a Cover), `rage.ts` (Rage, and `rageCommand`, the Fight the machine queues for a raging hero in place of its menu), `focus.ts` (Focus, Burst). The hero marks live in `BattleMarks` (`remixMarks.ts`): Defend, Sentinel, Rage, Focus; `strike(heroId)` is the factor on the hero's Fight (it spends a banked Focus), `taken(heroId)` the product on what it takes, `hurt(heroId)` an enemy hit that took HP, `tag(heroId)` the party panel's mark (`RAGE`, `SENT`, `FOC1` to `FOC3`, `DEF`). `machine.abilityBlock(heroId, id)` says why a row cannot be taken (`2T`, `-`) and `submit` refuses on it.
+
+The menu (`remixAbilityMenu.ts`): a class with one listed ability shows it on the second row; with two or more the row is the class's verb (`rules.battle.abilityVerbs`: Guard, Fury, Chi; else "Skill") and opens their list in the command window (state `ability_ui`, battle time stopped as for a spell list; cancel returns). A passive ability (Cover) has no row. The log reads `KNT Sentinel`, `BSK Rage`, `MST Focus 2`, `MST Burst>Barrow King x3 1533`, and ` COV` on an enemy strike a knight took. Scenario `remix_abilities_s2`.
+
+| Ability | Classes | Rule as built |
+|---|---|---|
+| Cover (passive) | knight | An enemy's single-target strike at an ally under 25 % HP lands on the knight half the time (the knight alive, able to act, not the target). The slam's second target and spells are never moved |
+| Sentinel | knight | Until the knight's next turn takes the stage every enemy single-target strike at an ally lands on the knight, who takes x0.7 of everything. Costs the turn. Cooldown 5 own turns |
+| Rage | berserker | For the battle (a fall ends it): strikes x1.6, damage taken x1.3, and each turn is a Fight on a random living enemy, queued by the machine with no menu. Costs the turn it starts |
+| Focus | monk (2 stacks), master (3) | Banks a stack; the next Fight deals 1 + 1.5 a stack and spends the bank. The gauge after Focus starts half full. While a stack is banked the hero takes x1.15, and each enemy hit that takes HP takes one stack |
+| Burst | master | Spends every stack (it needs one): a strike at 1 + 2 a stack; recovery x1.3; cooldown 3 own turns |
+
+**Measured** (party S, 5 potions, `skilled`, 200 seeds; the policy's abilities off / on).
+
+| Boss | Win % off / on | Seconds off / on |
+|---|---|---|
+| Lich and two earth elementals (G4: Break, Shout, Focus) | 79.5 / 75 | 40.2 / 38.5 |
+| the Ashen Queen and a fire lizard (G5 on: the promoted lines) | 85.5 / 89.5 | 36.4 / 32.1 |
+| the Tusk King and two sabertooths | 91 / 94 | 48 / 40.5 |
+| Lord Nocturne and two bloodbones | 83 / 91 | 52.7 / 43 |
+
+A line at a time, on top of Break and Shout (Tusk King / Lord Nocturne, win %): none 89 / 86; Sentinel 89.5 / 87; Rage 91.5 / 88; Focus 93 / 89; Focus and Burst 93.5 / 89. The reference fights of party S moved to 99.5, 100, 84.5, 100, 75, 89.5, 94, 91 % (party R's knight has the same Guard list and the party barely moved: Lord Nocturne 63, was 64.5; in 40 fights against the Ashen Queen it covered nobody and stood Sentinel once, its allies being in the rear row and felled by spells). Chaos: typical 86.75 % in 56 party turns and 85 s (was 91.25 %, 60, 96 s), aggressive 71 % (was 73.75 %).
+
+**Decisions log**
+
+1. **The stage is the bottleneck, not the gauge.** The stage is busy 81 to 86 % of a battle, so a hero acts about once a round of the queue whatever its gauge does: a turn given up is nearly a whole strike lost, and "the next gauge starts half full" returns little of it. Focus at the plan's +75 % a stack lost 6 to 13 points against Astos and Lich and did not shorten the fight, even with its penalty set to nothing. Fitted: +150 % a stack (was +75 %), taken x1.15 (was x1.5), and an enemy hit takes one stack (the plan: the whole bank). Burst is 1 + 2 a stack (was 1 + 1), so a full bank is better spent on it (x7) than on a Fight (x5.5).
+2. **Rage x1.6 dealt, x1.3 taken** (the plan: x1.33 and x1.5; at x1.5 / x1.5 it moved nothing or cost 3 points). It still costs its turn.
+3. **Focus's "0 evade" is not built**: the x1.15 and the stack lost to a hit are its risk.
+4. **Cover's roll is one a strike**, taken from the battle's rng only when a knight could cover (so a party with no knight plays as before, seed for seed). A Sentinel comes before a Cover. A confused hero's strike at an ally is not an enemy's: nobody covers it, and it takes no Focus stack. A hero's own poison takes no stack either.
+5. **The bands**: AB1 and AB2 as section 16 restated them (the fight is won 1.0 to 1.35 times as fast: measured 1.04 to 1.23); AB3 (-5 to +15 points: measured -4.5 to +8); a line at a time moves the win rate by -6 to +12 points (measured +0.5 to +4.5). AB6 (the monk swapped for a second warrior) is not measured: left for the final fit after A5.
+6. **Late bosses are now won 89 to 94 % by party S** with every line in use, above the lower half of the band that A3's boss HP was fitted to. Not refitted here: A5 adds party R's lines, and one refit of `bossHp` after it serves both. Chaos lost 3 to 4.5 points and 4 party turns, because its policy now rages and focuses; re-baselined, not retuned. Every Chaos form still acts twice in 96 % of wins (was 99 %; the guardrail's floor moved from 98 % to 93 %).
+7. **The policy** (`chooseAbility`): Rage when the enemies have ten of the berserker's swings of life left (after a Shout when two or more live); Focus while at 70 % HP or more, the bank has room and the weakest enemy would outlive the banked strike (a banked strike on a nearly dead foe is wasted: without this rule Focus lost 7 points against Astos's gargoyles); Burst on three stacks; Sentinel when two allies are under 40 % HP. `runAtbBattle(..., { abilities: [effects] })` keeps only the named effects.
+8. Sizes: `RemixBattleMachine.ts` 348 lines and `remixMenus.ts` 254 (the heuristic is 250; neither has a pinned ceiling). The ability list went into its own module; the machine's next addition should move its ready-list bookkeeping out.
+9. Browser (headless, `?mute=1`; shots `a4b_*.png` under `$TF_WIP_DIR/review/remix-atb/a4b/`): `remix_abilities_s2`: the knight's Guard list (Break, Sentinel), `SENT` on the panel until its next turn; the berserker's Fury list, Rage, `RAGE`, then no menu for it; the master's Chi list, `Focus 1/3` to `Focus 3/3` (greyed when full), `Burst -` greyed with nothing banked, Burst for 1,533 on the Barrow King, then `Burst 3T`; no console warning.

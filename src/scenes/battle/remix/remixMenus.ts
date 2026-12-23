@@ -17,11 +17,12 @@ import type { Window } from '../../../ui/Window.js';
 import type { ActiveHeroMarker } from '../ActiveHeroMarker.js';
 import type { BattleDisplayManager } from '../BattleDisplayManager.js';
 import type { BattleFieldTargeting } from '../BattleFieldTargeting.js';
+import { AbilityMenu, abilityLabel, abilityVerb, listedAbilities } from './remixAbilityMenu.js';
 import { BattleListMenus, canOpenItems, canOpenSpells } from '../BattleListMenus.js';
 import { PANEL_FONT, type BattleSceneConfig } from '../BattleSceneTypes.js';
 import { NOTICE_FRAMES, holdFrames } from '../battleTiming.js';
 
-export type MenuState = 'closed' | 'command' | 'side' | 'target' | 'spell_ui' | 'item_ui' | 'notice';
+export type MenuState = 'closed' | 'command' | 'side' | 'target' | 'spell_ui' | 'item_ui' | 'ability_ui' | 'notice';
 /** The commands on the root menu's side keys, as in FF6: left offers Row, right offers Defend. */
 export type SideCommand = 'row' | 'defend';
 /** Frames after the menu opens during which confirm is ignored (a press meant for the hero before). */
@@ -55,8 +56,10 @@ export class RemixMenus {
   private readonly hint: BitmapText;
   private readonly sideRow: BitmapText;
   private side: SideCommand | null = null;
-  /** The open hero's ability on the second row (a class with no spells; abilities step A4), or null: the row is Magic. */
-  private ability: RemixAbility | null = null;
+  /** The open hero's abilities on the second row (a class with no spells; abilities step A4): one is the row itself,
+   *  two or more open `abilityList`; none: the row is Magic. */
+  private abilities: RemixAbility[] = [];
+  private readonly abilityList: AbilityMenu;
   private readonly lists: BattleListMenus;
 
   constructor(private readonly host: MenuHost) {
@@ -79,6 +82,7 @@ export class RemixMenus {
     this.sideRow = text(0xffffff, TITLE_PITCH);
     w.addChild(this.title, this.menu, this.hint, this.sideRow);
     this.title.visible = this.menu.visible = this.hint.visible = this.sideRow.visible = false;
+    this.abilityList = new AbilityMenu(w, host.events, w.contentX, w.contentY + TITLE_PITCH);
     const menus = this;
     this.lists = new BattleListMenus({
       battle: {
@@ -101,7 +105,7 @@ export class RemixMenus {
   /** The battle id of the hero whose menu is open, or null. */
   get heroId(): string | null { return this.hero; }
   /** A list or a target cursor is open: battle time waits. */
-  get stopsTime(): boolean { return this.phase === 'target' || this.phase === 'spell_ui' || this.phase === 'item_ui'; }
+  get stopsTime(): boolean { return this.phase === 'target' || this.phase === 'spell_ui' || this.phase === 'item_ui' || this.phase === 'ability_ui'; }
   get commandMenu(): Menu { return this.menu; }
   /** The side command on offer (state `side`), the hint line, and which side keys this battle has. */
   get sideCommand(): SideCommand | null { return this.side; }
@@ -111,8 +115,10 @@ export class RemixMenus {
     return { row: rows.on && rows.formation !== 'surrounded', defend: marks.canDefend };
   }
   get listedItemIds(): readonly string[] { return this.lists.listedItemIds; }
-  /** The open hero's ability row, or null (its second row is Magic). */
-  get abilityRow(): RemixAbility | null { return this.ability; }
+  /** The open hero's ability row when it has just one, or null (its second row is Magic or opens the list). */
+  get abilityRow(): RemixAbility | null { return this.abilities.length === 1 ? this.abilities[0] : null; }
+  /** The open ability list (state `ability_ui`), or null. */
+  get abilityMenu(): Menu | null { return this.abilityList.list; }
 
   update(dt: number): void {
     const { machine, input } = this.host;
@@ -136,6 +142,7 @@ export class RemixMenus {
       case 'target': this.host.targeting.updateFieldTargeting(); this.host.targeting.updateTargetVisuals(); break;
       case 'spell_ui': this.lists.updateSpells(input); break;
       case 'item_ui': this.lists.updateItems(input); break;
+      case 'ability_ui': this.abilityList.update(input); break;
       case 'notice':
         this.noticeTimer -= dt;
         if (this.noticeTimer <= 0 || input.isJustPressed('confirm')) { this.host.notice(null); this.phase = 'command'; this.guard = MENU_CONFIRM_GUARD; }
@@ -146,6 +153,7 @@ export class RemixMenus {
   /** Take every menu down (the hero is no longer ready, or the battle is decided). */
   close(): void {
     this.lists.closeAll();
+    this.abilityList.close();
     this.host.targeting.clearTargetArrow();
     if (this.phase === 'notice') this.host.notice(null);
     this.title.visible = this.menu.visible = this.hint.visible = this.sideRow.visible = false;
@@ -168,9 +176,9 @@ export class RemixMenus {
     this.title.text = actor.classData.mp ? `${actor.name} ${actor.mp}${actor.classData.mp.name ?? 'MP'}` : actor.name;
     this.title.visible = this.menu.visible = this.hint.visible = true;
     // abilities step A4: a class that casts nothing shows its ability where Magic stands, with the own turns left
-    this.ability = actor.classData.mp || actor.classData.spellLevels.white + actor.classData.spellLevels.black > 0 ? null : machine.abilities.of(actor.classData.id)[0] ?? null;
-    const left = this.ability ? machine.abilities.turnsLeft(heroId, this.ability.id) : 0;
-    if (this.ability) this.menu.setItem(1, left > 0 ? `${this.ability.name} ${left}T` : this.ability.name, left === 0);
+    this.abilities = listedAbilities(machine, actor);
+    if (this.abilities.length === 1) { const row = abilityLabel(machine, heroId, this.abilities[0]); this.menu.setItem(1, row.label, row.enabled); }
+    else if (this.abilities.length > 1) this.menu.setItem(1, abilityVerb(machine, actor.classData.id), true);
     else this.menu.setItem(1, 'Magic', canOpenSpells(actor));
     this.menu.setItemEnabled(2, canOpenItems(config.inventory, (id) => (config.inventory?.getQuantity(id) ?? 0) - machine.freeItems(id), actor));
     this.menu.setIndex(0);
@@ -185,14 +193,28 @@ export class RemixMenus {
     if (value === 'fight') {
       this.menu.visible = false;
       this.aim(false, false, (targetId) => this.submit({ type: 'fight', actorId: id, targetId }), () => { this.menu.visible = true; this.phase = 'command'; });
-    } else if (value === 'magic' && this.ability) {
-      const abilityId = this.ability.id;
-      if (this.ability.target !== 'enemy') return this.submit({ type: 'ability', actorId: id, abilityId });
-      this.menu.visible = false;
-      this.aim(false, false, (targetId) => this.submit({ type: 'ability', actorId: id, abilityId, targetId }), () => { this.menu.visible = true; this.phase = 'command'; });
-    } else if (value === 'magic') this.lists.showSpells(actor);
+    } else if (value === 'magic' && this.abilities.length === 1) this.useAbility(id, this.abilities[0], () => { this.menu.visible = true; this.phase = 'command'; });
+    else if (value === 'magic' && this.abilities.length > 1) this.showAbilities(id);
+    else if (value === 'magic') this.lists.showSpells(actor);
     else if (value === 'item') this.lists.showItems(actor);
     else if (value === 'run') this.submit({ type: 'run', actorId: id });
+  }
+
+  /** The ability list in place of the root rows; cancel returns to them. */
+  private showAbilities(id: string): void {
+    const back = (): void => { this.abilityList.close(); this.menu.visible = true; this.phase = 'command'; };
+    this.menu.visible = false;
+    this.abilityList.open(this.host.machine, id, this.abilities, (a) => {
+      if (this.abilityList.list) this.abilityList.list.visible = false;
+      this.useAbility(id, a, () => { if (this.abilityList.list) this.abilityList.list.visible = true; this.phase = 'ability_ui'; });
+    }, back);
+    this.phase = 'ability_ui';
+  }
+
+  private useAbility(id: string, ability: RemixAbility, onCancel: () => void): void {
+    if (ability.target !== 'enemy') return this.submit({ type: 'ability', actorId: id, abilityId: ability.id });
+    this.menu.visible = false;
+    this.aim(false, false, (targetId) => this.submit({ type: 'ability', actorId: id, abilityId: ability.id, targetId }), onCancel);
   }
 
   /** The target cursor (the active hero's arrow hides while it is up, as in Classic). */

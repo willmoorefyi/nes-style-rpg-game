@@ -23,13 +23,24 @@ describe('abilities.yaml', () => {
     }
   });
 
-  it('step A4a: the warrior line has Break, the barbarian line Shout, and no other class has an ability yet', () => {
+  it('steps A4a, A4b: party S\'s lines (warrior, barbarian, monk and their promotions); no other class has an ability yet', () => {
     const by = (cls: string): string[] => abilities.filter((a) => a.classes.includes(cls)).map((a) => a.id);
     expect(by('warrior')).toEqual(['break']);
-    expect(by('knight')).toEqual(['break']);
+    expect(by('knight')).toEqual(['break', 'cover', 'sentinel']);
     expect(by('barbarian')).toEqual(['shout']);
-    expect(by('berserker')).toEqual(['shout']);
-    expect([...new Set(abilities.flatMap((a) => a.classes))].sort()).toEqual(['barbarian', 'berserker', 'knight', 'warrior']);
+    expect(by('berserker')).toEqual(['shout', 'rage']);
+    expect(by('monk')).toEqual(['focus']);
+    expect(by('master')).toEqual(['focus_m', 'burst']);
+    expect([...new Set(abilities.flatMap((a) => a.classes))].sort()).toEqual(['barbarian', 'berserker', 'knight', 'master', 'monk', 'warrior']);
+  });
+
+  it('a passive ability has no cooldown, and every class with two listed abilities has a menu verb', () => {
+    for (const a of abilities.filter((x) => x.passive)) expect(a.cooldown, a.id).toBe(0);
+    const access = parse(readFileSync('assets/data/remix/access.yaml', 'utf-8')) as { rules?: { battle?: { abilityVerbs?: Record<string, string> } } };
+    const verbs = access.rules?.battle?.abilityVerbs ?? {};
+    for (const cls of new Set(abilities.flatMap((a) => a.classes))) {
+      if (abilities.filter((a) => a.classes.includes(cls) && !a.passive).length > 1) expect(verbs[cls], cls).toBeTruthy();
+    }
   });
 
   it('no class has more than three', () => {

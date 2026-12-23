@@ -148,7 +148,7 @@ export interface RemixHeroRules {
   potions?: Record<string, number>;
 }
 /** Abilities step A4: what an ability does (one function each in `src/battle/remix/abilities/`). */
-export type AbilityEffect = 'break' | 'shout';
+export type AbilityEffect = 'break' | 'shout' | 'cover' | 'sentinel' | 'rage' | 'focus' | 'burst';
 export type AbilityTarget = 'enemy' | 'enemies' | 'self' | 'ally' | 'allies';
 
 /** One record of `assets/data/remix/abilities.yaml` (docs/REMIX_ABILITIES_PLAN.md 6.1). */
@@ -169,6 +169,17 @@ export interface RemixAbility {
   /** break: the share of the target's armour one stack takes, and the most stacks. */
   armour?: number;
   stacks?: number;
+  /** No menu row: the ability works by itself (Cover). */
+  passive?: boolean;
+  /** The factor on damage the hero takes while the mark is up (sentinel, rage, focus). */
+  taken?: number;
+  /** cover: the ally's HP share under which the knight steps in, and how often. */
+  threshold?: number;
+  chance?: number;
+  /** rage: the factor on the hero's strikes. */
+  attack?: number;
+  /** focus: the share of a fill the next gauge starts at. */
+  start?: number;
   /** shout: hit % added to every living ally, for this many of its own turns; the share of enemies that roll FEAR at all. */
   hit?: number;
   turns?: number;
@@ -176,7 +187,9 @@ export interface RemixAbility {
 }
 
 export interface RemixBattleRules {
-  /** Abilities step A4: the ability records (`abilities.yaml`, put here by `RemixWorld.install`). */
+  /** Abilities step A4: the ability records (`abilities.yaml`, put here by `RemixWorld.install`), and the menu row of a
+   *  class with two or more (by class id; absent: "Skill"). */
+  abilityVerbs?: Record<string, string>;
   abilities?: RemixAbility[];
   /** Abilities step A3: battle seconds before an item id may be used again, party-wide (`worn`: an item that casts a spell). */
   items?: { cooldown: Record<string, number>; worn?: number };
