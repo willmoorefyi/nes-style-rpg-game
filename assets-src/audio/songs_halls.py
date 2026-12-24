@@ -1,4 +1,6 @@
-"""Original composition (pass CG-5): temple.  See songs_field.py for notation.
+"""Original composition (pass CG-5): temple, as the game played it before music tranche 6 (docs/MUSIC_PLAN.md 15).
+Kept, unregistered (`LEGACY`, with songs_legacy_depths.py): nothing here is built; the live `temple` is
+songs_lairs.py.  See songs_field.py for notation.
 
 NES FF1 role (docs/CLASSIC_GAPS_PLAN.md 8): the temple theme (the Temple of Fiends and the Sea Shrine).  Original
 music.  The castles' theme of that pass is songs_legacy_towns.py; the live `castle` is songs_court.py.
@@ -42,4 +44,4 @@ def temple() -> Song:
                 reverb=dict(wet=0.34, rt60=2.8), motif="A5-F5 / G5-E5 falling chant")
 
 
-ALL = dict(temple=temple)
+LEGACY = dict(temple=temple)
