@@ -32,7 +32,7 @@ import { getSettings } from '../../../core/Settings.js';
 import { HINT_FRAMES, RemixLog, logLine } from './remixLog.js';
 import { RemixMenus } from './remixMenus.js';
 import { RemixStage } from './remixStage.js';
-import { RemixRowView } from './remixRowView.js';
+import { RemixRowView, rowViewHost } from './remixRowView.js';
 import { RemixFieldView } from './remixField.js';
 import { RemixInterludes } from './remixInterludes.js';
 import type { BattleMessage } from '../../../battle/ActionResolution.js';
@@ -62,6 +62,7 @@ export class RemixBattleScene implements Scene {
   private activeHero!: ActiveHeroMarker;
   private interludes!: RemixInterludes;
   private field!: RemixFieldView;
+  private rowView!: RemixRowView;
   private devClock: BattleDevClock | null = null;
   private phase: RemixPhase = 'intro';
   private timer = 0;
@@ -76,11 +77,18 @@ export class RemixBattleScene implements Scene {
 
   constructor(private readonly deps: BattleSceneDeps, private readonly config: Config) {
     this.spells = config.spells ?? [];
-    this.battle = new RemixBattleMachine({ ...config, spells: this.spells }, readAtbRules(config.atb), config.rng);
+    this.battle = new RemixBattleMachine({ ...config, spells: this.spells, dualFight: (i) => this.dualFight(i) }, readAtbRules(config.atb), config.rng);
     config.enemies.forEach((data, i) => {   // a debug scenario's action pattern, as the classic scene attaches it
       const actions = config.enemyAi?.[data.id];
       if (actions?.length) this.battle.setEnemyAI(i, new BossAI({ actions }, this.spells));
     });
+  }
+
+  /** Plan E13: member i's Fight plays a `place: dual` move (the off hand strikes). A member whose move is not known
+   *  (no motion data loaded) counts as dual, so the numbers never depend on the art. */
+  private dualFight(i: number): boolean {
+    const move = this.display?.party?.moveOf(i);
+    return !move || move.move.place === 'dual';
   }
 
   enter(): void {
@@ -101,7 +109,7 @@ export class RemixBattleScene implements Scene {
     this.display = new BattleDisplayManager(this.container, battle, config, enemyWindow);
     this.activeHero = new ActiveHeroMarker(this.layers.hud);
     this.field = new RemixFieldView(config.formation, this.layers, this.display, battle);   // R5: a Back Attack mirrored, Surrounded two-sided
-    const rowView = new RemixRowView(battle.rows, () => this.display.partySprites);
+    const rowView = this.rowView = new RemixRowView(battle.rows, rowViewHost(this.display));
     this.display.onSpriteSwap = (old, next) => { this.field.swapped(next); rowView.swapped(next); this.activeHero.replace(old, next); };
     this.display.createEnemySprites();
     this.display.createPartySprites();
@@ -121,7 +129,7 @@ export class RemixBattleScene implements Scene {
       statusFx: createStatusFx(this.layers, this.display, battle), spells: this.spells, emit, layers: this.layers,
       onStage: (info) => this.field.aim(info),
       onPresent: (info, result) => {
-        rowView.sync();
+        rowView.sync(true);   // a Row command: the hero walks to its new row inside the action's stage time
         this.log.add(logLine(info, result.messages, this.log.widthPx));
         if (result.messages.some((m) => battle.allParty.some((c) => m.text === `${c.name} fell!`))) this.hold = Math.max(this.hold, KO_HOLD_FRAMES);
       },
@@ -207,6 +215,7 @@ export class RemixBattleScene implements Scene {
       }
     }
     this.stage.update(dt);
+    this.rowView.update(dt);
     const marks = battle.allParty.map((_, i) => battle.marks.tag(battle.getPartyId(i))).join();
     if (marks !== this.marksShown) { this.marksShown = marks; this.display.partyPanel.refresh(); }   // a mark that ended with a filled gauge
     if (battle.isOver && !this.stage.playing && !this.interludes.playing) this.finish();

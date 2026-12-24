@@ -12,14 +12,19 @@ type InnState = 'confirm' | 'notice' | 'fade_in' | 'hold' | 'fade_out' | 'done';
 export const INN_NOTICE_FRAMES = 90;
 /** Frames for each half of the rest fade (to black, and back). */
 export const INN_FADE_FRAMES = 20;
-/** Frames the black screen holds "Your party rests..." before fading back. */
+/** Frames the black screen holds "Your party rests..." before fading back when no jingle plays (audio off, `?mute=1`). */
 export const INN_HOLD_FRAMES = 60;
+/**
+ * Frames the black screen holds while the inn's jingle plays (music tranche 3, docs/MUSIC_PLAN.md 4): the jingle is
+ * 7.2 s and starts with the fade to black, so the fade back begins as it ends. Confirm still skips the hold.
+ */
+export const INN_JINGLE_FRAMES = 400;
 
 const textStyle = { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff };
 
 /**
  * The inn: a Yes/No box over the visible town (`transparent`), the party's gold, a notice when the
- * party can't pay, and a fade to black while the party rests (HP, charges and status restored).
+ * party can't pay, and a fade to black while the party rests (HP, charges and status restored) to the inn's jingle.
  */
 export class InnScene implements Scene {
   readonly container = new Container();
@@ -33,6 +38,7 @@ export class InnScene implements Scene {
   private overlay?: Graphics;
   private messageText?: BitmapText;
   private timer = 0;
+  private holdFrames = INN_HOLD_FRAMES;
 
   constructor(game: Game, shopData: ShopData) {
     this.game = game;
@@ -114,6 +120,18 @@ export class InnScene implements Scene {
     this.overlay.alpha = 0;
     this.container.addChild(this.overlay);
     this.state = 'fade_in';
+    this.playJingle();
+  }
+
+  /**
+   * The inn's jingle, once (a one-shot: it does not loop). The field's own track comes back when this scene pops
+   * (`ExplorationScene.onResume`), also when confirm cut the rest short. With audio off the hold stays short.
+   */
+  private playJingle(): void {
+    const audio = this.game.audio;
+    if (!audio || audio.isDisabled) return;
+    this.holdFrames = INN_JINGLE_FRAMES;
+    audio.playMusic('inn', false)?.catch((e) => console.error('Inn jingle failed:', e));
   }
 
   enter(): void {}
@@ -146,7 +164,7 @@ export class InnScene implements Scene {
         return;
       case 'hold':
         this.timer += dt;
-        if (this.timer >= INN_HOLD_FRAMES || this.game.input.isJustPressed('confirm')) {
+        if (this.timer >= this.holdFrames || this.game.input.isJustPressed('confirm')) {
           if (this.messageText) this.messageText.visible = false;
           this.state = 'fade_out';
           this.timer = 0;

@@ -230,29 +230,30 @@ export class AiEnemyView {
   }
 
   /** Put the enemy sprites back in enemy-index order: into the slots they held before a D5' raise, else inside the
-   *  child slots they occupy. */
+   *  child slots they occupy. A two-sided field (Surrounded) keeps its enemies under two parents: the slots are those
+   *  of the raised sprite's own parent, and each parent's sprites are ordered among themselves. */
   restoreOrder(sprites: Container[]): void {
+    const home = sprites[this.raised]?.parent;
     this.raised = -1;
     const slots = this.homeSlots;
     this.homeSlots = null;
-    const parent = sprites.find((s) => s?.parent)?.parent;
-    if (slots && parent) {
-      const idx = sprites.map((_, i) => i).filter((i) => sprites[i]?.parent === parent);
-      for (const i of idx) parent.removeChild(sprites[i]);
-      idx.forEach((e, k) => parent.addChildAt(sprites[e], Math.min(slots[k] ?? parent.children.length, parent.children.length)));
-      return;
+    if (slots && home) {
+      const idx = sprites.map((_, i) => i).filter((i) => sprites[i]?.parent === home);
+      for (const i of idx) home.removeChild(sprites[i]);
+      idx.forEach((e, k) => home.addChildAt(sprites[e], Math.min(slots[k] ?? home.children.length, home.children.length)));
     }
     this.reorder(sprites, (a, b) => a - b);
   }
 
   private reorder(sprites: Container[], cmp: (a: number, b: number) => number): void {
-    const parent = sprites.find((s) => s?.parent)?.parent;
-    if (!parent) return;
-    const idx = sprites.map((_, i) => i).filter((i) => sprites[i]?.parent === parent);
-    const slots = idx.map((i) => parent.getChildIndex(sprites[i])).sort((a, b) => a - b);
-    const want = [...idx].sort(cmp);
-    if (want.every((e, k) => parent.getChildIndex(sprites[e]) === slots[k])) return;
-    for (const i of idx) parent.removeChild(sprites[i]);
-    want.forEach((e, k) => parent.addChildAt(sprites[e], slots[k]));
+    const parents = new Set(sprites.map((s) => s?.parent).filter((p): p is Container => !!p));
+    for (const parent of parents) {
+      const idx = sprites.map((_, i) => i).filter((i) => sprites[i]?.parent === parent);
+      const slots = idx.map((i) => parent.getChildIndex(sprites[i])).sort((a, b) => a - b);
+      const want = [...idx].sort(cmp);
+      if (want.every((e, k) => parent.getChildIndex(sprites[e]) === slots[k])) continue;
+      for (const i of idx) parent.removeChild(sprites[i]);
+      want.forEach((e, k) => parent.addChildAt(sprites[e], slots[k]));
+    }
   }
 }

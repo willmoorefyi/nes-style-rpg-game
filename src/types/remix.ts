@@ -102,6 +102,8 @@ export interface RemixRules {
   enemyDamage: number;
   /** The most HP a poison tick takes from an enemy (the lesser of 5 % of its HP and this). */
   enemyPoisonCap?: number;
+  /** Plan E13 (D-RX36): the factor on the damage of the off-hand weapon's strike (absent: the off hand never strikes). */
+  offhand?: { strike: number };
   /** Story wording Remix replaces: [classic words, Remix words]. */
   text?: Array<[string, string]>;
   /** Each row gives its `lines` (both classes) a rule for its `families`. */

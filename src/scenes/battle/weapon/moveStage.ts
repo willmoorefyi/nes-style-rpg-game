@@ -218,8 +218,9 @@ export class MoveStage {
     const r = this.run;
     if (!r || r.resolved) return;
     r.resolved = true;
-    r.hits = events.filter((e) => e.targetId.startsWith('enemy_') && !e.isHeal)
-      .flatMap((e) => this.display.enemySprites[parseInt(e.targetId.split('_')[1], 10)] ?? []);
+    // an enemy struck twice (plan E13: the off hand's own damage event) is one place to draw each effect
+    r.hits = [...new Set(events.filter((e) => e.targetId.startsWith('enemy_') && !e.isHeal)
+      .flatMap((e) => this.display.enemySprites[parseInt(e.targetId.split('_')[1], 10)] ?? []))];
     if (r.flight && !r.flight.back) this.arrive(r);
     for (const e of r.pending.splice(0)) this.land(r, e);
   }

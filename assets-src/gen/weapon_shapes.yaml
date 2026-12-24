@@ -10,8 +10,8 @@ shapes:
     sheet: w13
   arquebus:
     box: ARQUEBUS
-    scale: 0.752
-    sheet: w14
+    dot_halo: 5
+    sheet: w14b
   artemis_bow:
     box: ARTEMIS BOW
     sheet: w27
@@ -40,8 +40,8 @@ shapes:
     sheet: w16
   blunderbuss:
     box: BLUNDERBUSS
-    scale: 0.833
-    sheet: w14
+    dot_halo: 5
+    sheet: w14b
   bronze_sword:
     box: BRONZE SWORD
     scale: 0.743
@@ -282,8 +282,8 @@ shapes:
     sheet: w12c
   long_rifle:
     box: LONG RIFLE
-    scale: 0.746
-    sheet: w14
+    dot_halo: 5
+    sheet: w14b
   long_sword:
     box: LONG SWORD
     sheet: w1
@@ -305,12 +305,17 @@ shapes:
     sheet: w4
   masters_kit:
     box: MASTERS KIT
+    dot_halo: 6
+    scale: 0.42
+    sheet: w29c
+  masters_kit_w29:
+    box: MASTERS KIT
     scale: 0.354
     sheet: w29
   matchlock:
     box: MATCHLOCK
-    scale: 0.73
-    sheet: w14
+    dot_halo: 5
+    sheet: w14b
   moonring:
     box: MOONRING
     sheet: w10
@@ -351,8 +356,8 @@ shapes:
     sheet: w16
   mythril_musket:
     box: MYTHRIL MUSKET
-    scale: 0.769
-    sheet: w14
+    dot_halo: 5
+    sheet: w14b
   mythril_rapier:
     box: MYTHRIL RAPIER
     sheet: w23
@@ -363,6 +368,11 @@ shapes:
     box: MYTHRIL SWORD
     sheet: w5
   mythril_tools:
+    box: MYTHRIL TOOLS
+    dot_halo: 6
+    scale: 0.42
+    sheet: w29c
+  mythril_tools_w29:
     box: MYTHRIL TOOLS
     scale: 0.354
     sheet: w29
@@ -485,8 +495,14 @@ shapes:
     sheet: w8
   silver_harp:
     box: SILVER HARP
+    sheet: w28c
+  silver_harp_w28:
+    box: SILVER HARP
     sheet: w28
   sirens_lyre:
+    box: SIRENS LYRE
+    sheet: w28c
+  sirens_lyre_w28:
     box: SIRENS LYRE
     sheet: w28
   skullbreaker:
@@ -532,6 +548,11 @@ shapes:
     scale: 1
     sheet: w25
   tool_roll:
+    box: TOOL ROLL
+    dot_halo: 6
+    scale: 0.42
+    sheet: w29c
+  tool_roll_w29:
     box: TOOL ROLL
     scale: 0.326
     sheet: w29
@@ -874,6 +895,53 @@ sheets:
       sheet: w14
     sha256: 5f1955a4543171b7ce0755f7f0f1cf77191df0bfa587d07ad42e2070492c44eb
     tool: Gemini (web, pass RG)
+  w14b:
+    file: user_art/weapons/w14b.png
+    layout:
+      boxes:
+        ARQUEBUS:
+        - 40
+        - 220
+        - 600
+        - 400
+        BLUNDERBUSS:
+        - 40
+        - 600
+        - 600
+        - 780
+        LONG RIFLE:
+        - 40
+        - 790
+        - 600
+        - 970
+        MATCHLOCK:
+        - 40
+        - 30
+        - 600
+        - 210
+        MYTHRIL MUSKET:
+        - 40
+        - 410
+        - 600
+        - 590
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - MATCHLOCK
+        - 56
+      - - ARQUEBUS
+        - 57
+      - - MYTHRIL MUSKET
+        - 58
+      - - BLUNDERBUSS
+        - 47
+      - - LONG RIFLE
+        - 60
+      sheet: w14b
+    sha256: 207dcd59a8a9a30a9bdd74d442b62648e7daa43806602ae4da07211b6e2af147
+    tool: Gemini (web, factory render tf-be5, 2026-12-24)
   w15:
     file: user_art/weapons/w15.png
     layout:
@@ -1577,6 +1645,32 @@ sheets:
       sheet: w28
     sha256: aab7fd4a99be32116148178f6759a48f0ecf724b0517b36a6ae379fd2bbeb334
     tool: Gemini (web, pass RW)
+  w28c:
+    file: user_art/weapons/w28c.png
+    layout:
+      boxes:
+        SILVER HARP:
+        - 40
+        - 30
+        - 600
+        - 210
+        SIRENS LYRE:
+        - 40
+        - 220
+        - 600
+        - 400
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - SILVER HARP
+        - 26
+      - - SIRENS LYRE
+        - 28
+      sheet: w28c
+    sha256: e8f9ca7220823056f43ed0ed7c6ce925fb02ceb0404d1e1c46e67aad3c8cc82b
+    tool: Gemini (web, RA-I-223, 2026-12-24)
   w29:
     file: user_art/weapons/w29.png
     layout:
@@ -1643,6 +1737,39 @@ sheets:
       sheet: w29b
     sha256: f5304e5831b1173b98c3108a7a4a8637c3c0cd404a4232e53af2028a95502d85
     tool: Gemini (web, pass RW)
+  w29c:
+    file: user_art/weapons/w29c.png
+    layout:
+      boxes:
+        MASTERS KIT:
+        - 96
+        - 736
+        - 608
+        - 967
+        MYTHRIL TOOLS:
+        - 96
+        - 403
+        - 608
+        - 621
+        TOOL ROLL:
+        - 96
+        - 70
+        - 608
+        - 288
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - TOOL ROLL
+        - 24
+      - - MYTHRIL TOOLS
+        - 24
+      - - MASTERS KIT
+        - 24
+      sheet: w29c
+    sha256: 359a25c9cbe5290ba0694ece1b88dd0d06df4cce8b5b8388914d2f4af37df8e5
+    tool: Gemini (web, RA-I-225)
   w3:
     file: user_art/weapons/w3.png
     layout:

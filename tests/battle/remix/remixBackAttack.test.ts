@@ -124,6 +124,19 @@ describe('a Back Attack through the machine: the rows are reversed', () => {
     expect(strike(foes, HNT, { formation: 'back' }, 1)).toBe(strike(foes, HNT, {}, 1));
   });
 
+  it('Surrounded (the user\'s note of 2026-12-24): every hero counts as the front, whatever its set row', () => {
+    const mageFront = taken(BLM, { rows: { [BLM]: 'front' } });
+    expect(taken(BLM, {}), 'a normal battle: the mage is covered').toBeLessThan(mageFront);
+    expect(taken(BLM, { formation: 'surrounded' }), 'set to the rear, struck in full').toBe(mageFront);
+    expect(taken(WAR, { formation: 'surrounded', rows: { [WAR]: 'rear' } })).toBe(taken(WAR, {}));
+    const { m, party } = battle(['ogre'], { formation: 'surrounded' });
+    const ids = party.map((_, i) => `party_${i}`);
+    expect(ids.map((id) => m.rows.hero(id))).toEqual(ids.map(() => 'front'));
+    expect(m.rows.weights(ids)).toEqual(ids.map(() => rules().frontWeight));
+    // the knife of a rear-set mage strikes at the front factor too
+    expect(strike(['ogre'], BLM, { formation: 'surrounded' })).toBe(strike(['ogre'], BLM, { rows: { [BLM]: 'front' } }));
+  });
+
   it('damage taken: a front-set hero takes the rear\'s share, a rear-set hero the full strike', () => {
     const full = taken(WAR, {});
     expect(full).toBeGreaterThan(4);

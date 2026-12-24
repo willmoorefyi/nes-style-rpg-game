@@ -398,6 +398,8 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
     is_shared = bool(new and (scheme or {}).get("shared"))
     rules = NG.shared_rules() if is_shared else {}
     ends: list[str] = []
+    # RA-I-223 (the user's choice, 2026-12-23): the base group's `turn` holds this class's one rod at a set angle
+    turn = NG.turn_frames(rules.get(base) or {}, cls, names) if is_shared else {}
     shared = {name: {**(rules.get(name) or {}), "frames": NG.rule_frames(rules.get(name) or {}, base)} for name in NG.derived(scheme or {})}
     for n in names:
         g = grips.get(n)
@@ -441,6 +443,8 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
                     row["over"] = True
             elif over:
                 row["over"] = True
+            if n in turn and ty is None and not g.get("float"):
+                row["a"] = turn[n]
             if rule is not None and ty is None:
                 # the shared rod (ruling 2026-12-21): the base rod's grip, turned on the rule's frames; the group's
                 # `mid` is the rule's (below)
