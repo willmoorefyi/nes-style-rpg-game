@@ -120,7 +120,8 @@ export class RemixStage {
     if (!p) return;
     if (!p.presented) this.present(p);
     if (p.actor && !p.action.isEnemy) {
-      p.actor.position.set(p.home.x, p.home.y);
+      // an action with no motion never moved its actor: a Row command's walk (remixRowView.ts) keeps the place it gave
+      if (p.motion !== 'none') p.actor.position.set(p.home.x, p.home.y);
       this.host.display.setActorPose(p.actor, null);
       this.host.display.throwWeapon(p.actor, null);
     }

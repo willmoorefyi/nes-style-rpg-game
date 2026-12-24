@@ -32,7 +32,7 @@ import { getSettings } from '../../../core/Settings.js';
 import { HINT_FRAMES, RemixLog, logLine } from './remixLog.js';
 import { RemixMenus } from './remixMenus.js';
 import { RemixStage } from './remixStage.js';
-import { RemixRowView } from './remixRowView.js';
+import { RemixRowView, rowViewHost } from './remixRowView.js';
 import { RemixInterludes } from './remixInterludes.js';
 import type { BattleMessage } from '../../../battle/ActionResolution.js';
 import type { RemixBattleConfig } from '../../../battle/remix/remixRows.js';
@@ -60,6 +60,7 @@ export class RemixBattleScene implements Scene {
   private runAway!: RunAwayView;
   private activeHero!: ActiveHeroMarker;
   private interludes!: RemixInterludes;
+  private rowView!: RemixRowView;
   private devClock: BattleDevClock | null = null;
   private phase: RemixPhase = 'intro';
   private timer = 0;
@@ -105,7 +106,7 @@ export class RemixBattleScene implements Scene {
 
     this.display = new BattleDisplayManager(this.container, battle, config, enemyWindow);
     this.activeHero = new ActiveHeroMarker(this.layers.hud);
-    const rowView = new RemixRowView(battle.rows, () => this.display.partySprites);
+    const rowView = this.rowView = new RemixRowView(battle.rows, rowViewHost(this.display));
     this.display.onSpriteSwap = (old, next) => { rowView.swapped(next); this.activeHero.replace(old, next); };
     this.display.createEnemySprites();
     this.display.createPartySprites();
@@ -122,7 +123,7 @@ export class RemixBattleScene implements Scene {
       battle, display: this.display, effects: this.effects, numbers: new ActionNumbers(battle, this.display, this.effects), fx,
       statusFx: createStatusFx(this.layers, this.display, battle), spells: this.spells, emit, layers: this.layers,
       onPresent: (info, result) => {
-        rowView.sync();
+        rowView.sync(true);   // a Row command: the hero walks to its new row inside the action's stage time
         this.log.add(logLine(info, result.messages, this.log.widthPx));
         if (result.messages.some((m) => battle.allParty.some((c) => m.text === `${c.name} fell!`))) this.hold = Math.max(this.hold, KO_HOLD_FRAMES);
       },
@@ -208,6 +209,7 @@ export class RemixBattleScene implements Scene {
       }
     }
     this.stage.update(dt);
+    this.rowView.update(dt);
     const marks = battle.allParty.map((_, i) => battle.marks.tag(battle.getPartyId(i))).join();
     if (marks !== this.marksShown) { this.marksShown = marks; this.display.partyPanel.refresh(); }   // a mark that ended with a filled gauge
     if (battle.isOver && !this.stage.playing && !this.interludes.playing) this.finish();
