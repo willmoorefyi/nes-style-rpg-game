@@ -55,6 +55,7 @@ This file holds only what every session needs. The detail of each area lives in 
 | **Remix mode**: the mode switch, Remix shops, chest overlay, drops, the own-class equip rule, five heroes, multipliers, weapon rules, traits | `docs/agents/remix-world.md` (+ `docs/REMIX_PLACEMENT_PLAN.md`, `docs/REMIX_ENGINE_PLAN.md`) | Remix world (pass RP), the engine's first part (pass RE1) |
 | Where a new module goes, the import direction rules, the structure guard | `docs/agents/architecture.md` (+ `docs/TECH_DEBT_PLAN.md`) | Architecture (pass TD) |
 | The debug menu, adding a scenario, scenario families | `docs/agents/debug-scenarios.md` | Debug Menu & Battle Scenarios |
+| **The factory**: filing work (`factory add`), the review site, claims, the browser lock, how a task moves | `docs/agents/factory.md` (+ the tools repo's `factory/PLAN.md`) | The factory (pass SF) |
 
 **Keeping this file small (rule).** `AGENTS.md` is loaded into every session, so it stays under 30 KB: a pass's notes, results, rulings and previews go into the matching `docs/agents/` guide (or a new one, with a row here), never into this file.
 
