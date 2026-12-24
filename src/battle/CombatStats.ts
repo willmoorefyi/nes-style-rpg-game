@@ -25,13 +25,42 @@ export type MemberView = Pick<Character, 'baseStats' | 'level' | 'classData' | '
 
 /** `c` with `item` in `slot` (null: the slot emptied); `c` itself is not changed. */
 export function withEquipped(c: MemberView, slot: EquipmentSlot, item: ItemData | null): MemberView {
+  return { ...viewOf(c), getEquipped: (s: EquipmentSlot) => (s === slot ? item : c.getEquipped(s)) };
+}
+
+/** A plain view of `c` (a `Character`'s accessors and methods read through, so a field can be replaced). */
+function viewOf(c: MemberView): MemberView {
   return {
     baseStats: c.baseStats,
     level: c.level,
     classData: c.classData,
-    getEquipped: (s: EquipmentSlot) => (s === slot ? item : c.getEquipped(s)),
+    getEquipped: (s: EquipmentSlot) => c.getEquipped(s),
     getBuffAmount: (stat: string) => c.getBuffAmount(stat),
   };
+}
+
+/**
+ * Plan E13 of docs/REMIX_ATTACK_PLAN.md (D-RX36): what `get` returns for a member's off-hand strike, or null when it
+ * has none. The two hands are swapped: the second weapon (the shield slot of a two-weapon class) is the `weapon`, so
+ * its own attack, hit, crit, traits and the class's rule for its family apply (D-RG10), and the main-hand weapon is
+ * still worn. None for a class without `offhandStrike` (every Classic record) or with no weapon in that slot (the fan).
+ */
+export function offhandEquipped(c: Pick<MemberView, 'classData' | 'getEquipped'>): ((slot: EquipmentSlot) => ItemData | null) | null {
+  const second = c.getEquipped('shield');
+  if (c.classData.offhandStrike === undefined || second?.type !== 'weapon') return null;
+  return (slot) => (slot === 'weapon' ? second : slot === 'shield' ? c.getEquipped('weapon') : c.getEquipped(slot));
+}
+
+/** Plan E13: the attack of the off hand's strike under its factor (0: no second strike). */
+export function offhandAttack(c: MemberView): number {
+  const getEquipped = offhandEquipped(c);
+  return getEquipped ? Math.floor(partyAttack({ ...viewOf(c), getEquipped }) * (c.classData.offhandStrike ?? 0)) : 0;
+}
+
+/** Both hands' attack, for a comparison outside battle (the Equip screen, the shop): the Fight's first strike plus
+ *  the off hand's. Equal to `partyAttack` for a one-weapon member. */
+export function fightAttack(c: MemberView): number {
+  return partyAttack(c) + offhandAttack(c);
 }
 
 /** A class with `unarmedMartial: true` in classes.yaml (FF1 Black Belt / Master). */

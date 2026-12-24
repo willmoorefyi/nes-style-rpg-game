@@ -25,5 +25,8 @@ export interface ClassicClassFields {
   /** Task T2 (Remix records only; access.yaml `offhand`): the weapon families this class may hold as a second weapon
    *  in the shield slot (`all`: every family). Absent: the slot takes no weapon. */
   offhandFamilies?: readonly string[] | 'all';
+  /** Plan E13 (Remix records with `offhandFamilies` only; access.yaml `rules.offhand.strike`): the factor on the
+   *  damage of the second weapon's strike. Absent: the off hand never strikes. */
+  offhandStrike?: number;
 }
 export interface WeaponRule { attack?: number; hit?: number; crit?: number; hitPercent?: { base: number; growth: number } }

@@ -82,6 +82,7 @@ export function remixClasses(classes: readonly CharacterClassData[], access: Rem
     }
   }
   const off = offhandFamilies(access);
+  const strike = access.rules?.offhand?.strike;   // plan E13: the second weapon's strike
   const out = new Map<string, CharacterClassData>();
   for (const c of classes) {
     const unarm = c.unarmedMartial && !keep.has(c.id);
@@ -90,7 +91,7 @@ export function remixClasses(classes: readonly CharacterClassData[], access: Rem
     const offhand = off.get(c.id);
     if (unarm || weaponRules || magic || offhand) {
       out.set(c.id, { ...c, ...(unarm ? { unarmedMartial: false } : {}), ...(weaponRules ? { weaponRules } : {}), ...magic,
-        ...(offhand ? { offhandFamilies: offhand } : {}) });
+        ...(offhand ? { offhandFamilies: offhand, ...(strike !== undefined ? { offhandStrike: strike } : {}) } : {}) });
     }
   }
   return out;
