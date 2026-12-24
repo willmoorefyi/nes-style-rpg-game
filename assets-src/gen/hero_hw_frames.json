@@ -3751,8 +3751,8 @@
    "id": "ra-rg-merge-hunter"
   },
   "inquisitor": {
-   "doc": "docs/REMIX_GEAR_PLAN.md",
-   "entry": "72656b3ee56fd580db2cf62f5bf0904cf5e07898",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md RA-I-047: the walk redrawn as W2, the far hand on the rod on all four keys (the user's ruling A6, 2026-12-23)",
+   "entry": "2922c496bcd49d470ad8ebc9f46b81595d2d09b2",
    "frames": {
     "atk_follow": "dc179db0.a146746a.5b7d1faa",
     "atk_mid": "3ae82ff9.ad260ee9.413a3bd8",
@@ -3797,13 +3797,13 @@
     "ready_gauge": "49e08f75.711da1fc.87800eaf",
     "victory": "17eb8a74.711da1fc.f74c9389",
     "victory_b": "20880532.ee53d521.1e60fbbb",
-    "walk_a": "022d83a3.d5668c42.155b9c7a",
-    "walk_b": "1ce73fd7.dc69f3f8.1f39958e",
-    "walk_c": "f4bb9fea.0d2b37b6.d5226039",
-    "walk_d": "d9fd0e1b.7f96af4e.2a0ee445"
+    "walk_a": "81752c29.847cb2e8.8467c385",
+    "walk_b": "fe9e2b94.908b94e1.896bdeb9",
+    "walk_c": "4b9cf18a.f019a0e1.f5020ba3",
+    "walk_d": "0b482b5e.a7e71f00.4e1e6203"
    },
-   "hold": "6d41b00a01911f265ad67651fece797471067058",
-   "id": "ra-rg-merge-inquisitor"
+   "hold": "823be5ede294f726a28276e7d81935af4816f12c",
+   "id": "tf-5s2-inquisitor-w2"
   },
   "knight": {
    "doc": "D-HW44 item 4: the staff is in front of the body on ready_gauge (pole group), the fist over",
