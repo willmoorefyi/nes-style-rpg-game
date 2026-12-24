@@ -1,5 +1,5 @@
 /**
- * Global player preferences (not part of the save data), stored in `localStorage` under `ff.settings`.
+ * Global player preferences (not part of the save data), stored in `localStorage` under `tf.settings` (`storageKeys.ts`).
  * Read once and cached; `setMessageSpeed` and `setAirshipView` write through. Without `localStorage` (Node tests, a private context) the
  * defaults apply silently; a storage exception or an invalid stored value warns once and falls back to the default.
  */
@@ -17,7 +17,8 @@ export interface GameSettings {
   battleMode: BattleMode;
 }
 
-export const SETTINGS_KEY = 'ff.settings';
+import { SETTINGS_KEY } from './storageKeys.js';
+export { SETTINGS_KEY };
 /** Speed 3 (pass F item 6): slower than the old timing, which is about speed 5. */
 export const DEFAULT_MESSAGE_SPEED: MessageSpeed = 3;
 /** Mode 7 by default since M7-3 brought the near detail (D-M8); Top-down stays a Config option and `?mode7=0`. */

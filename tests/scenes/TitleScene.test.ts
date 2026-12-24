@@ -7,6 +7,7 @@ import { SaveManager } from '../../src/systems/SaveManager.js';
 import { TitleScene } from '../../src/scenes/TitleScene.js';
 import type { Game } from '../../src/core/Game.js';
 import { createMockGame } from '../helpers/testUtils.js';
+import { saveKey } from '../../src/core/storageKeys.js';
 
 // Mock localStorage for Node.js test environment
 const localStorageMock = (() => {
@@ -59,7 +60,7 @@ describe('TitleScene business logic', () => {
         saveDate: new Date().toISOString(),
         slotId: 0,
       };
-      localStorageMock.setItem('ff1_save_0', JSON.stringify(saveData));
+      localStorageMock.setItem(saveKey(0), JSON.stringify(saveData));
 
       const slots = SaveManager.getSaveSlots();
       const hasSaves = slots.some((s) => s !== null);

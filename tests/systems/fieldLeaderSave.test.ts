@@ -11,6 +11,7 @@ import { GameFlags } from '../../src/core/GameFlags.js';
 import { ClassRegistry } from '../../src/data/ClassRegistry.js';
 import { leaderClassId } from '../../src/scenes/exploration/FieldPlayer.js';
 import { loadRealRegistries } from '../helpers/realData.js';
+import { saveKey } from '../../src/core/storageKeys.js';
 
 const store: Record<string, string> = {};
 Object.defineProperty(globalThis, 'localStorage', {
@@ -43,7 +44,7 @@ describe('QOL leader: the save', () => {
     party.swap(0, 1);                                  // B now first, still the chosen leader
     party.swap(0, 3);                                  // B moves to slot 3
     expect(save(0, party)).toBe(true);
-    const raw = JSON.parse(store.ff1_save_0);
+    const raw = JSON.parse(store[saveKey(0)]);
     expect(raw.version).toBe(SAVE_VERSION);            // no version change
     expect(raw.party.fieldLeader).toBe(3);
     const loaded = SaveManager.load(0)!;
@@ -54,7 +55,7 @@ describe('QOL leader: the save', () => {
 
   it('a save without the field (older saves) loads with none chosen: the first living member leads', () => {
     expect(save(1, four())).toBe(true);
-    const raw = JSON.parse(store.ff1_save_1);
+    const raw = JSON.parse(store[saveKey(1)]);
     expect('fieldLeader' in raw.party).toBe(false);
     const loaded = SaveManager.load(1)!;
     expect(loaded.party.fieldLeader).toBeNull();

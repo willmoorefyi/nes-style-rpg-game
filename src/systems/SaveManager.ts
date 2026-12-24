@@ -7,8 +7,8 @@ import { parseBoosts, type Boosts } from '../core/Boosts.js';
 import { shedForbiddenGear } from '../data/remix/remixAccess.js';
 import { RemixWorld } from '../data/remix/RemixWorld.js';
 import { isGameMode, type GameMode } from '../types/remix.js';
+import { saveKey } from '../core/storageKeys.js';
 
-const SAVE_KEY_PREFIX = 'ff1_save_';
 const MAX_SLOTS = 3;
 /**
  * The one save version `load` reads. Saves of an earlier world are not migrated (the user's ruling, 2026-12-21: no
@@ -128,7 +128,7 @@ export class SaveManager {
     if (location !== undefined) data.location = location;
     
     try {
-      localStorage.setItem(`${SAVE_KEY_PREFIX}${slotId}`, JSON.stringify(data));
+      localStorage.setItem(saveKey(slotId), JSON.stringify(data));
       return true;
     } catch (e) {
       console.error(`Failed to save to slot ${slotId}:`, e);
@@ -140,7 +140,7 @@ export class SaveManager {
     if (slotId < 0 || slotId >= MAX_SLOTS) return null;
     const modeBefore = RemixWorld.mode;
     try {
-      const raw = localStorage.getItem(`${SAVE_KEY_PREFIX}${slotId}`);
+      const raw = localStorage.getItem(saveKey(slotId));
       if (!raw) return null;
       
       const data: SaveData = JSON.parse(raw);
@@ -178,7 +178,7 @@ export class SaveManager {
     const slots: (SlotSummary | null)[] = [];
     for (let i = 0; i < MAX_SLOTS; i++) {
       try {
-        const raw = localStorage.getItem(`${SAVE_KEY_PREFIX}${i}`);
+        const raw = localStorage.getItem(saveKey(i));
         if (!raw) {
           slots.push(null);
           continue;
@@ -205,7 +205,7 @@ export class SaveManager {
 
   static deleteSave(slotId: number): boolean {
     if (slotId < 0 || slotId >= MAX_SLOTS) return false;
-    localStorage.removeItem(`${SAVE_KEY_PREFIX}${slotId}`);
+    localStorage.removeItem(saveKey(slotId));
     return true;
   }
 }
