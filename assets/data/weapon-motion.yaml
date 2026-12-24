@@ -183,6 +183,11 @@ twoStick:
   coiled: [whip]
   step: 2
   hang: {forward: 6, drop: 3, clear: 9}
+  # RA-I-222: a flail on a move's keys (src/scenes/battle/weapon/chainSwing.ts). The whole taut flail shows on the
+  # hit key only; on the other keys and bridges the head trails the handle's turn since the frame before: it points
+  # the way the handle did `lag` angle steps (of 32) ago, pulled down by `sag`, on `chain` px of links; a handle
+  # that turned less than `minTurn` steps lets the head hang as at rest. Never below the ground line.
+  swing: {lag: 6, sag: 0.5, chain: 6, minTurn: 2}
   tuck:
     frames: [ready, idle_b]
     classes:
