@@ -7776,9 +7776,6 @@ necromancer:
   form: newclass
   grips:   # hand-set: CHANT_B's fist is before the chest and its rod was read behind the figure, where a knife disappears (lint H9): in front
     chant_b: {z: front}
-    # hand-set (sheet C2): the dagger stab's keys 2 and 3 hold the fist before the coat and the rod was read behind the figure, where a knife disappears (lint H9): in front
-    mv_dagger_stab_k2: {z: front}
-    mv_dagger_stab_k3: {z: front}
   groups: [knife, heavy, object, pole]
   hand_colours:
   - [165, 156, 132]
@@ -7807,7 +7804,7 @@ necromancer:
   - bare:
       file: user_art/necromancer/hw/hw-necromancer-a1-bare.png
       keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
-      sha256: c9eb65b3c142bc73abd75faebaf71335f84a6978f9a553df0cedde93d5d16329
+      sha256: 75095d3792ce4eb356c49191a79245b4cd98ee2924d276f87beab304689b3fda
     copies: [pole]
     file: user_art/necromancer/hw/hw-necromancer-a1.png
     job: a1
@@ -7822,7 +7819,7 @@ necromancer:
       VICTORY: [pole]
       VICTORY_B: [pole]
     layout:
-      key_scale: {CAST: 1.08}   # hand-set (sheet A2): the raised arm left the cell's top
+      key_scale: {CAST: 1.08}   # hand-set (sheet A3): the raised hand left the cell's top
       boxes:
         CAST: [518, 6, 1018, 506]
         DEFEND: [1030, 1030, 1530, 1530]
@@ -7842,15 +7839,16 @@ necromancer:
     marker: rod
     rod_angles: {CAST: 90.0, DEFEND: 198.9, DOWN: 354.2, KNEEL: 190.0, READY: 90.0, READY_GAUGE: 29.2, VICTORY: 127.5, VICTORY_B: 158.0}
     rods:
-      pole: {file: user_art/necromancer/hw/hw-necromancer-a1-rod_pole.png, sha256: 204049800923fa48198f15e66922b1ba55a0e6ac62218ed9ee2aad86ede1d7dd}
-    sha256: 294bf2a2b84a68815b65207dda906b4451a6b496d53dbc820e778f8291027872
+      pole: {file: user_art/necromancer/hw/hw-necromancer-a1-rod_pole.png, sha256: c847f709617c2613670524a7f148379b310b0d24c368f4b8736e211d97e16699}
+    marker_tol: 175.0   # sheet A3: dull rod colours (a resized JPEG), the tolerance `record` measures
+    sha256: c90859cc72e16923404f4880ef97dc8c6b08535d2fb77bf9dfd65ff007b17d13
     sheet: A
     tool: ChatGPT (user Drive pipeline)
   - bare:
       file: user_art/necromancer/hw/hw-necromancer-c-bare.png
       keys: [MV_DAGGER_STAB_K1, MV_DAGGER_STAB_K2, MV_DAGGER_STAB_K3, MV_STAFF_STRIKE_K1, MV_STAFF_STRIKE_K2, MV_STAFF_STRIKE_K3,
         MV_INVOKE_K1, MV_INVOKE_K2, MV_INVOKE_K3]
-      sha256: 1a3ab07480878a6631b37e0be4702182a4a48dcea5c14063f4db913ff22b7502
+      sha256: b414ab8b57ed4eaa72fb875fb63a345cbf47ae8dd1541abe2fbd07daed12de75
     copies: []
     file: user_art/necromancer/hw/hw-necromancer-c.png
     job: c
@@ -7877,7 +7875,6 @@ necromancer:
         MV_STAFF_STRIKE_K1: [6, 518, 506, 1018]
         MV_STAFF_STRIKE_K2: [518, 518, 1018, 1018]
         MV_STAFF_STRIKE_K3: [1030, 518, 1530, 1018]
-      key_scale: {MV_DAGGER_STAB_K1: 1.04, MV_DAGGER_STAB_K2: 1.04, MV_DAGGER_STAB_K3: 1.04}   # hand-set (sheet C2): key 1's raised arm left the cell's top (the three keys, so the stab does not pop)
       canvas: [1536, 1536]
       grips: {MV_DAGGER_STAB_K1: front, MV_DAGGER_STAB_K2: front, MV_DAGGER_STAB_K3: front, MV_INVOKE_K1: front, MV_INVOKE_K2: front,
         MV_INVOKE_K3: front, MV_STAFF_STRIKE_K1: front, MV_STAFF_STRIKE_K2: front, MV_STAFF_STRIKE_K3: front}
@@ -7888,7 +7885,8 @@ necromancer:
       scale: 4.0
     marker: rod
     rod_angles: {MV_DAGGER_STAB_K1: 121.0, MV_DAGGER_STAB_K2: 334.7, MV_DAGGER_STAB_K3: 193.8}
-    sha256: ae7b150a9b7c5d447e93e0a3e162dafde3c21ca28d508c4cfd2eea54bf9d2d08
+    marker_tol: 115.0   # sheet C3: dull rod colours, as sheet A3
+    sha256: 7934bca722e29949fecdc86be4fe60626602f6e7b729e1a8d4cb4ece205396d0
     sheet: C
     tool: ChatGPT (user Drive pipeline)
   - bare:
@@ -7981,6 +7979,7 @@ necromancer:
   scheme: rod
   shared_rod: true
   sheets: [A, C, D, E, W]
+  types: {pole: {ready_gauge: sword, victory: sword}}   # hand-set (sheet A3; `sword` names the base rod's drawing): sheet A's pole copy on READY_GAUGE and VICTORY is drawn 10 to 11 px off the base rod's fist: the base rod's grip stands there
 ninja:
   palette:   # D-HW44: locked (the approved sheet's), so a job re-read from another rod copy leaves every other key as it is
   - [74, 74, 74]
