@@ -1,11 +1,12 @@
 /**
- * The user's ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15): how a formation is drawn.
+ * The user's ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15, 16): how a formation is drawn.
  * - **Back Attack**: the field is mirrored. Every actor stands in the actors layer's mirrored group (fieldMirror.ts):
  *   the party on the left, the enemies on the right, each facing the other; the rows are the swapped ones
  *   (remixRowView.ts reads `BattleRows.hero`), so a rear-set hero stands nearest the enemies.
  * - **Surrounded**: the party stands in one line in the middle of the screen and the enemies on both sides
  *   (rendering/EnemyLayoutSides.ts); the right side's enemies stand in the mirrored group. A hero faces a side: it
- *   stands in the plain layer (facing left) or in the mirrored group (facing right), at the same place.
+ *   stands in the plain layer (facing left) or in a mirrored wrapper of its own (facing right), at the same place
+ *   on screen and in the draw order (`turnInPlace`: the line's heroes overlap, an upper one under the one below it).
  *   The facing rule: at the start the heroes face the two sides in turn (slot 0 left, slot 1 right, ...); a hero turns
  *   to the enemy it acts on, and to an enemy that strikes it alone; a hero whose side has no enemy left turns to the
  *   other side when the next action takes the stage. To run, all turn left (the run goes off the right edge).
@@ -15,10 +16,10 @@ import type { Container } from 'pixi.js';
 import { isEnemyId, isPartyId } from '../../../battle/battleIds.js';
 import type { Formation } from '../../../battle/remix/remixRows.js';
 import type { BattleView } from '../../../battle/types.js';
-import { SIDE_PARTY_X, computeSurroundedLayout, type LayoutSide } from '../../../rendering/EnemyLayoutSides.js';
+import { SIDE_PARTY_X, computeSurroundedLayout, surroundedFits, type LayoutSide } from '../../../rendering/EnemyLayoutSides.js';
 import type { BattleDisplayManager } from '../BattleDisplayManager.js';
 import type { BattleLayers } from '../BattleLayers.js';
-import { layerFor, setMirrored } from '../fieldMirror.js';
+import { layerFor, setMirrored, turnInPlace } from '../fieldMirror.js';
 import { partySlot } from '../partySprites.js';
 import type { TargetSides } from '../targetSides.js';
 
@@ -34,11 +35,11 @@ export class RemixFieldView {
 
   constructor(private readonly formation: Formation | undefined, private readonly layers: BattleLayers,
     private readonly display: BattleDisplayManager, private readonly battle: Pick<BattleView, 'allEnemies' | 'allParty'>) {
-    if (formation === 'surrounded') display.enemyLayout = (inputs) => {
+    if (formation === 'surrounded') display.enemyLayout = { fits: surroundedFits, boxes: (inputs) => {
       const laid = computeSurroundedLayout(inputs);
       this.sides = laid.sides;
       return laid.boxes;
-    };
+    } };
   }
 
   /** The cursor's sides on a two-sided field (null: one side). */
@@ -64,7 +65,7 @@ export class RemixFieldView {
       this.facing = display.partySprites.map((_, i) => (sides.size < 2 ? this.sides[0] ?? 'left' : i % 2 === 0 ? 'left' : 'right'));
       display.partySprites.forEach((s, i) => { s.x += this.lineDx(i); });
     }
-    display.partySprites.forEach((s, i) => this.place(s, this.facingOf(i)));
+    display.partySprites.forEach((s, i) => this.turn(s, this.facingOf(i)));
   }
 
   /** Late art replaced a sprite: the new one stands where the formation has it (it took the old one's layer). */
@@ -106,7 +107,13 @@ export class RemixFieldView {
     const sprite = this.display.partySprites[i];
     if (!sprite || this.facing[i] === side) return;
     this.facing[i] = side;
-    this.place(sprite, side);
+    this.turn(sprite, side);
+  }
+
+  /** A hero faces `side`: a Back Attack's stands in the group with every actor; a Surrounded one turns in place. */
+  private turn(sprite: Container, side: LayoutSide): void {
+    if (this.formation === 'surrounded') turnInPlace(sprite, this.layers.actors, side === 'right');
+    else this.place(sprite, side);
   }
 
   private place(sprite: Container, side: LayoutSide): void {

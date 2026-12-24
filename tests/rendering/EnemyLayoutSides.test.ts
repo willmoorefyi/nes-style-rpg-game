@@ -1,5 +1,5 @@
 /**
- * The user's ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15): the two-sided enemy layout of a Surrounded
+ * The user's ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15, 16): the two-sided enemy layout of a Surrounded
  * fight: the split, the one-enemy rule, and the fit of the formations of nine and of the huge sizes.
  */
 import { describe, expect, it } from 'vitest';

@@ -255,9 +255,9 @@ Stagger, as the share of the enemies' actions it takes (party R with a bow, spar
 9. **Layout**: rear columns first (furthest from the party). A formation that needs a worse pass for two lines, or cannot fit them, is laid out as one line; a formation with no rear enemy is laid out exactly as before (the golden layouts are unchanged).
 10. The log writes a Row action as `NAME ROW rear`; a stagger adds ` STG`.
 
-**Not built**: the step between the rows is a snap, not an animation; the Order screen shows the row as a word, with no picture.
+**Not built**: the step between the rows is a snap, not an animation; the Order screen shows the row as a word, with no picture. **Ruled 2026-12-24 (section 15)**: the animated step is to be built as its own task; the Order screen's row picture is filed as a small task too.
 
-The mirrored view of a Back Attack and the two-sided view of Surrounded were built on 2026-12-24 (section 15).
+The mirrored view of a Back Attack and the two-sided view of Surrounded were built on 2026-12-24 (ruling R5 in section 15, the result in section 16).
 
 Scenario `remix_rows_battle`.
 
@@ -296,9 +296,27 @@ Invariants over the 800 runs: the forms come in chain order, each change is foll
 - The turn-based Remix path (the classic scene with Remix records, `damageScale`, `tests/helpers/remixFights.ts`' turn-based reference) now runs only when `atb.yaml` fails to load. Its removal is a cleanup of its own, with the abilities pass.
 - Showstopper against the forms; a new form's pace is tested only through the real records (all four are bosses of one tempo).
 
-## 15. The formations' views: ruling R5 and its result (2026-12-24)
+## 15. Rulings on the pieces of the rows step not built (user, 2026-12-24)
 
-**The ruling** (user, R5 of 2026-12-24, with the note of 2026-12-23). A Back Attack and a Surrounded fight must look like what they are, not like any fight under a banner line. In a Back Attack the party fights reversed and its rows are reversed too: a hero whose set row is the rear stands and counts as the front for that battle, a front-set hero as the rear; the field is mirrored. In a Surrounded fight the party stands in the middle in one line (there are no rows) with enemies on both sides. A battle with no formation and a Flank look as they did.
+Part of the question round of factory task tf-jf8 (the other five rulings, R1 to R4 and R7, are in `docs/REMIX_ABILITIES_PLAN.md` section 21). Answered by the user on 2026-12-24.
+
+| # | Call | Ruling (user, 2026-12-24) | Follows |
+|---|---|---|---|
+| R5 | The mirrored view of a Back Attack and the two-sided view of Surrounded (section 13, "Not built": only the banner line and the rules exist) | **Build both views.** | One build task (priority 3), with the note below |
+| R6 | The step between the rows, now a snap (`remixRowView.ts`) | **Build a short walk between the rows** (about a quarter of a second, on the walk frames every class has) | One build task (priority 4) |
+
+**The user's note on R5 (2026-12-23), part of the ruling.** In a Back Attack the party fights reversed and the ROWS are reversed too: a hero whose set row is rear stands and counts as front for that battle, and a front hero as rear (the mode plan's D-RX43 and 4.10 already say this). So:
+
+- The mirrored view must show the swapped rows: the rear-set heroes are drawn nearest the enemies, the front-set heroes furthest.
+- The build task must first verify with a test that the rule is live in the rules, not only in `BattleRows.hero()`: through the real machine, damage dealt (a rear-set melee hero strikes at the front's factor, a front-set one at the rear's), damage taken (a front-set hero takes the rear's factor), targeting weights and melee reach. If any of it is not live, it is fixed in that task before the view is built.
+
+What exists at the ruling: `BattleRows.hero()` swaps the chosen row when the formation is `back`, its unit test (`tests/battle/remix/remixRows.test.ts`) pins the swapped rows and weights, and `remixRowView.test.ts` pins that the sprites' offsets follow the swapped rows. No test drives a Back Attack's damage through `RemixBattleMachine`, and the field is not mirrored.
+
+Not a ruling, filed with these: the Order screen shows a hero's row as a word with no picture (the reference told the user it would be filed as a small task unless refused; it was not).
+
+## 16. The formations' views: the result of ruling R5 (2026-12-24)
+
+**The ruling** (section 15: R5 of 2026-12-24, with the note of 2026-12-23). A Back Attack and a Surrounded fight must look like what they are, not like any fight under a banner line. In a Back Attack the party fights reversed and its rows are reversed too: a hero whose set row is the rear stands and counts as the front for that battle, a front-set hero as the rear; the field is mirrored. In a Surrounded fight the party stands in the middle in one line (there are no rows) with enemies on both sides. A battle with no formation and a Flank look as they did.
 
 **Step 1: the reversed rows through the machine.** `tests/battle/remix/remixBackAttack.test.ts` runs Back Attacks through `RemixBattleMachine` with the real data and a constant random source, so two battles that differ only in the formation or in one hero's set row roll the same strike. It proves: a front-set melee hero strikes at the rear factor and a rear-set one at the front factor; a bow and a spell are unchanged; on a covered enemy of the rear the front-set hero meets the stacking floor and the rear-set hero the one half; a front-set hero takes the rear's share of an enemy's strike (x0.7) and a rear-set hero the full strike; the enemies pick rear-set heroes about twice as often (30 seeds); the Row command changes the chosen row, says the row fought from, and the next strike follows. **Every part of the rule was live: no rule was changed.**
 
@@ -306,7 +324,7 @@ Invariants over the 800 runs: the forms come in chain order, each change is foll
 
 - **The mirrored group** (`src/scenes/battle/fieldMirror.ts`): a child of the actors layer flipped about the screen's middle. An actor in it keeps a normal battle's coordinates and is drawn facing the other way, so the lunges, the enemies' travel, the row step, the active hero's step and the run are the code of a normal battle. What is drawn for such an actor elsewhere goes to that layer's own mirrored group (the slash, the hit and element flashes, a move's projectile and tether, the run's dust) or is placed by the actor's box on screen (the damage numbers, the target arrow, outline and label, the active hero's arrow), so no text is ever flipped. The spell and status effects already read global bounds.
 - **Back Attack** (`src/scenes/battle/remix/remixField.ts`): every actor stands in the group. The party is on the left facing right, the enemies on the right facing left, at the mirror image of a normal battle's places. The rows are the swapped ones (`remixRowView.ts` reads `BattleRows.hero`): the rear-set heroes stand nearest the enemies, the front-set 96 px behind them.
-- **Surrounded**: the party stands in one straight line on the screen's middle (x 960), no hero behind another. The enemies are split over the two sides (`src/rendering/EnemyLayoutSides.ts`); the right side's stand in the mirrored group. A hero faces a side by standing in the plain layer or in the group, at the same place.
+- **Surrounded**: the party stands in one straight line on the screen's middle (x 960), no hero behind another. The enemies are split over the two sides (`src/rendering/EnemyLayoutSides.ts`); the right side's stand in the mirrored group. A hero faces a side by standing in the plain layer or in a mirrored wrapper of its own (`turnInPlace`), at the same place on screen and in the draw order.
 - **The cursor** (`src/scenes/battle/targetSides.ts`): in a Surrounded fight up and down run down the left side and then the right (wrapping), left and right cross to the enemy of the other side nearest in height. In a Back Attack it moves as ever; its arrow and label sit at the enemy's mirrored shoulder, the label to the arrow's left.
 - **Scenarios**: `remix_back_attack`, `remix_surrounded`, `remix_surrounded_nine` (a debug scenario's `formation` key).
 
@@ -320,8 +338,10 @@ Invariants over the 800 runs: the forms come in chain order, each change is foll
 6. **The facing rule in Surrounded**: at the start the heroes face the two sides in turn (slot 0 left, slot 1 right, and so on); a hero turns to the enemy it acts on, and to an enemy that strikes it alone (it must: the enemy's run ends on it); a spell on the whole party turns nobody; a hero whose side has no enemy left turns to the other side when the next action takes the stage; to run, all turn left and run off the right edge. A turn is a snap, not an animation.
 7. **Enemy rows still count in Surrounded** (an enemy of the rear is covered while an enemy of the front stands, on whichever side): the rule is the formation's, not the side's. On each side the rear line stands furthest from the party.
 8. The Back Attack's run goes off the left edge (away from the enemies).
+9. **Review round (2026-12-24): the line's draw order.** The first build put a right-facing hero in the actors layer's one mirrored group, which is the layer's last child: the heroes of the line overlap by about half (82 px pitch, 160 px cells), so a right-facing hero was drawn over the hero below it, and a hero turned back was drawn over every right-side enemy. A Surrounded hero is now turned in place: a mirrored wrapper of its own at the hero's index among the layer's children, so the slot order is the draw order whatever the heroes face; the group (the right side's enemies) stays the last child. A Back Attack is unchanged (every actor in the group).
+10. **Review round: the fit warning.** A battle's own layout carries its own fit check (`EnemyFieldLayout`: `boxes`, `fits`); Surrounded's is `surroundedFits`, so a formation that does not fit its two sides logs the usual warning once.
 
-**Tests**: `tests/battle/remix/remixBackAttack.test.ts` (8), `tests/scenes/battle/remix/remixField.test.ts` (14: the positions of both formations, the facing rule, the cursor, and that a battle with no formation and a Flank make no group and stand in their old places), `tests/scenes/battle/fieldMirror.test.ts` (8), `tests/rendering/EnemyLayoutSides.test.ts` (8: the split, one enemy, nine of each small size, the huge sizes, the rear line), `tests/systems/debugScenarioFormation.test.ts` (3). The golden layouts and every earlier battle test are unchanged.
+**Tests**: `tests/battle/remix/remixBackAttack.test.ts` (8), `tests/scenes/battle/remix/remixField.test.ts` (16: the positions of both formations, the facing rule, the line's draw order, the fit warning, the cursor, and that a battle with no formation and a Flank make no group and stand in their old places), `tests/scenes/battle/fieldMirror.test.ts` (9), `tests/rendering/EnemyLayoutSides.test.ts` (8: the split, one enemy, nine of each small size, the huge sizes, the rear line), `tests/systems/debugScenarioFormation.test.ts` (3). The golden layouts and every earlier battle test are unchanged.
 
 **Browser** (headless, `?mute=1`; the captures are in the sign-off reference of tf-074): `remix_back_attack` (the start, a target cursor, a hero's melee run and its number, the run), `remix_surrounded` (the start, the cursor crossed to the right side, a gun shot to the right), `remix_surrounded_nine` (enemies striking from both sides).
 

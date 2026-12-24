@@ -1,5 +1,5 @@
 /**
- * The user's ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15): the target cursor on a two-sided field (a
+ * The user's ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15, 16): the target cursor on a two-sided field (a
  * Surrounded fight). Up and down run through the left side's enemies and then the right side's (each in enemy order),
  * wrapping from the last to the first, so every enemy is reached with two keys; left and right cross to the enemy of
  * the other side nearest in height. Pure.

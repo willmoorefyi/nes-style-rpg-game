@@ -1,5 +1,5 @@
 /**
- * The user's ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15), step 1: in a Back Attack the heroes' rows
+ * The user's ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15, 16), step 1: in a Back Attack the heroes' rows
  * are reversed, through the real machine. A hero whose set row is the rear deals, takes and is targeted as the front;
  * a front-set hero as the rear. Real data; the random source is a constant, so two battles that differ only in the
  * formation or in a hero's set row roll the same strike and the damage differs by the rows' factor alone.

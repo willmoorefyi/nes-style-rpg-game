@@ -1,5 +1,5 @@
 /**
- * The user's ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15): the mirrored group of a layer, and the
+ * The user's ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15, 16): the mirrored group of a layer, and the
  * cursor's order on a two-sided field.
  */
 import { describe, expect, it, vi } from 'vitest';
@@ -9,7 +9,7 @@ import { measureReach } from '../../../src/scenes/battle/actionHelpers.js';
 import { REACH_OVERLAP } from '../../../src/scenes/battle/attackChoreography.js';
 import { BattleEffects } from '../../../src/scenes/battle/BattleEffects.js';
 import { BattleLayers } from '../../../src/scenes/battle/BattleLayers.js';
-import { boundsFor, isMirrored, layerFor, mirrorOf, onScreen, screenRect, setMirrored } from '../../../src/scenes/battle/fieldMirror.js';
+import { boundsFor, isMirrored, layerFor, mirrorOf, onScreen, screenRect, setMirrored, turnInPlace } from '../../../src/scenes/battle/fieldMirror.js';
 import { acrossIndex, bySide, type TargetSides } from '../../../src/scenes/battle/targetSides.js';
 
 const boxAt = (x: number, y: number, w: number, h: number): Graphics => {
@@ -39,6 +39,27 @@ describe('the mirrored group', () => {
     expect([b.x, b.width]).toEqual([GAME_WIDTH - 260, 160]);
     setMirrored(s, actors, false);
     expect([isMirrored(s), s.parent, s.x]).toEqual([false, actors, 100]);
+  });
+  it('a sprite turned in place keeps its place on screen and in the layer\'s draw order, both ways', () => {
+    const actors = layer(), fx = layer('fx.flash');
+    const [a, b, c] = [boxAt(880, 100, 160, 160), boxAt(880, 180, 160, 160), boxAt(880, 260, 160, 160)];
+    actors.addChild(a, b, c);
+    const group = mirrorOf(actors);
+    turnInPlace(b, actors, true);
+    const wrap = b.parent!;
+    expect(actors.children).toEqual([a, wrap, c, group]);
+    expect([wrap.label, wrap.scale.x, wrap.x, isMirrored(b), b.x]).toEqual(['actors.turn.mirror', -1, GAME_WIDTH, true, 880]);
+    expect(screenRect(b).x).toBe(GAME_WIDTH - 880 - 160);
+    expect(layerFor(b, fx)).toBe(mirrorOf(fx));          // its effects go to the layer's one group
+    expect(mirrorOf(actors)).toBe(group);                // a wrapper is never taken for the group
+    turnInPlace(b, actors, true);                        // already turned: nothing moves
+    expect(actors.children).toEqual([a, wrap, c, group]);
+    const weapon = boxAt(880, 180, 40, 40), fist = boxAt(880, 180, 8, 8);
+    wrap.addChildAt(weapon, 0);                          // what is drawn with it joined it in the wrapper
+    wrap.addChild(fist);
+    turnInPlace(b, actors, false);
+    expect(actors.children).toEqual([a, weapon, b, fist, c, group]);
+    expect([isMirrored(b), b.x, wrap.parent]).toEqual([false, 880, null]);
   });
   it('an unmirrored sprite reads exactly what it read before; a layer with no mirrored actor gets no group', () => {
     const actors = layer(), fx = layer('fx.flash');

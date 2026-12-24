@@ -43,6 +43,12 @@ export interface MonsterArtSource {
  * and is drawn as the top actor meanwhile (D5'), below every effect and the message window; an in-place (ranged) attack
  * is drawn above the other enemy sprites only (D5). A heavy attack pulses red in its hold and shakes the screen on contact.
  */
+/** A battle's own enemy layout: the boxes in enemy order, and whether the formation fits it (else it is warned of). */
+export interface EnemyFieldLayout {
+  boxes(inputs: EnemyBoxInput[]): EnemyBox[];
+  fits(inputs: EnemyBoxInput[]): boolean;
+}
+
 export class AiEnemyView {
   readonly poses: EnemyActorPoses;
   private frames: (MonsterFrames | null)[] = [];
@@ -62,8 +68,8 @@ export class AiEnemyView {
   onCue: ((i: number, cue: PoseCue, sprite: Container, at?: FxCuePoint) => void) | null = null;
   /** Reads a frame's pixels (the glint's walk down the weapon; tests inject the atlas PNG). */
   pixels: (t: Texture) => Pixels | null = readPixels;
-  /** R5: a layout of its own (a Surrounded fight's two sides; it does its own fit check); null: the battle's usual one. */
-  layout: ((inputs: EnemyBoxInput[]) => EnemyBox[]) | null = null;
+  /** R5: a layout of its own (a Surrounded fight's two sides) with its own fit check; null: the battle's usual one. */
+  layout: EnemyFieldLayout | null = null;
 
   constructor(private readonly enemies: EnemyData[], private readonly art: MonsterArtSource = battleArt) {
     this.poses = new EnemyActorPoses(enemies.length);
@@ -121,11 +127,11 @@ export class AiEnemyView {
     this.holds = holds;
     // a colossus form is placed by its ColossusView, never laid out or checked here (docs/CHAOS_FORMS_PLAN.md 4.2)
     const { inputs, boxesOf } = atlasLayout(this.enemies, this.frames);
-    if (!this.warned && !this.layout && inputs.length > 0 && !formationFits(inputs)) {
+    if (!this.warned && inputs.length > 0 && !(this.layout?.fits ?? formationFits)(inputs)) {
       this.warned = true;
       console.warn(formationWarning(this.enemies.map((e) => e.id)));
     }
-    const boxes = boxesOf(inputs.length > 0 ? (this.layout ?? computeEnemyLayoutAi)(inputs) : []);
+    const boxes = boxesOf(inputs.length > 0 ? (this.layout?.boxes ?? computeEnemyLayoutAi)(inputs) : []);
     this.base = [];
     this.boxes = boxes;
     return this.enemies.map((e, i) => {

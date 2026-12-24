@@ -1,5 +1,5 @@
 /**
- * The user's ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15): where a formation's actors stand in the
+ * The user's ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15, 16): where a formation's actors stand in the
  * Remix battle scene. A Back Attack is mirrored with the rear-set heroes nearest the enemies; a Surrounded fight has
  * the party in one line in the middle and enemies on both sides, the heroes turning to their targets; a battle with
  * no formation and a Flank stand exactly where they stood (no mirrored group is made).
@@ -12,6 +12,7 @@ import { RemixBattleScene } from '../../../../src/scenes/battle/remix/RemixBattl
 import { REAR_DX } from '../../../../src/scenes/battle/remix/remixRowView.js';
 import { ACTIVE_STEP } from '../../../../src/scenes/battle/ActiveHeroMarker.js';
 import { isMirrored, screenRect } from '../../../../src/scenes/battle/fieldMirror.js';
+import { formationWarning } from '../../../../src/scenes/battle/formationCheck.js';
 import { partySlot } from '../../../../src/scenes/battle/partySprites.js';
 import { SIDE_AREA, SIDE_PARTY_X } from '../../../../src/rendering/EnemyLayoutSides.js';
 import { ENEMY_AREA } from '../../../../src/rendering/EnemyLayoutAi.js';
@@ -209,6 +210,45 @@ describe('a Surrounded fight', () => {
     for (let k = 0; k < FOES.length; k++) { seen.push(under()); step('down'); }
     expect(new Set(seen).size).toBe(FOES.length);          // down alone reaches every enemy
     expect(seen.map(side).join()).toMatch(/^(left,)+(right,?)+$/);
+  });
+  it('the line is drawn top to bottom whatever the heroes face: at the start, and after a turn to each side', () => {
+    const { scene } = setup(FOES, 'surrounded');
+    const actors = scene.partySprites.find((p) => !isMirrored(p))!.parent!;
+    /** The party's indices in the order the actors layer draws them (depth first). */
+    const drawn = (): number[] => {
+      const out: number[] = [];
+      const walk = (c: Container): void => { const i = scene.partySprites.indexOf(c); if (i >= 0) out.push(i); else c.children.forEach((k) => walk(k as Container)); };
+      walk(actors);
+      return out;
+    };
+    const on = (side: 'left' | 'right'): number => scene.enemySprites.findIndex((_, i) => scene.fieldView.sideOf(i) === side);
+    expect(drawn()).toEqual([0, 1, 2, 3, 4]);
+    scene.fieldView.aim({ actorId: 'party_2', targetId: `enemy_${on('right')}` });   // left to right
+    expect(isMirrored(scene.partySprites[2])).toBe(true);
+    expect(drawn()).toEqual([0, 1, 2, 3, 4]);
+    scene.fieldView.aim({ actorId: 'party_1', targetId: `enemy_${on('left')}` });    // right to left
+    scene.fieldView.aim({ actorId: 'party_2', targetId: `enemy_${on('left')}` });    // and back again
+    expect(scene.partySprites.map(isMirrored)).toEqual([false, false, false, true, false]);
+    expect(drawn()).toEqual([0, 1, 2, 3, 4]);
+    // the right side's enemies (the layer's mirrored group) stay above the line; a turned-back hero leaves no wrapper
+    expect(actors.children[actors.children.length - 1].label).toBe('actors.mirror');
+    expect(mirrorGroups(scene)).toBeGreaterThanOrEqual(2);
+    expect(actors.children.filter((c) => c.label === 'actors.turn.mirror')).toHaveLength(1);
+    scene.fieldView.gather();
+    expect(drawn()).toEqual([0, 1, 2, 3, 4]);
+    expect(actors.children.filter((c) => c.label === 'actors.turn.mirror')).toHaveLength(0);
+  });
+  it('a formation that does not fit its two sides is laid out and warned of once, as in any battle', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    try {
+      const fits = setup(FOES, 'surrounded');
+      expect(fits.scene.enemySprites).toHaveLength(FOES.length);
+      expect(warn.mock.calls.filter(([m]) => m === formationWarning(FOES))).toHaveLength(0);
+      const crowd = Array<string>(9).fill('dragon');   // nine huge enemies: four or five a side do not fit 740 px
+      const { scene } = setup(crowd, 'surrounded');
+      expect(scene.enemySprites).toHaveLength(9);
+      expect(warn.mock.calls.filter(([m]) => m === formationWarning(crowd))).toHaveLength(1);
+    } finally { warn.mockRestore(); }
   });
   it('to run, the whole party turns left', () => {
     const { scene } = setup(FOES, 'surrounded');

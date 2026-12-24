@@ -1,5 +1,5 @@
 /**
- * The user's ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15): a debug scenario may open its Remix battle
+ * The user's ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15, 16): a debug scenario may open its Remix battle
  * in a formation; the Back Attack and Surrounded scenarios exist and name theirs.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';

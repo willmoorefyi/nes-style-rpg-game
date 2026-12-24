@@ -1,5 +1,5 @@
 /**
- * The user's ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15): the enemy layout of a Surrounded fight.
+ * The user's ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15, 16): the enemy layout of a Surrounded fight.
  * The party stands in the middle of the screen and the formation is split over its two sides. Each side is packed by
  * `computeEnemyLayoutAi` into SIDE_AREA, the part of the usual enemy area left of the party's line; the right side's
  * boxes are in the same coordinates and are drawn mirrored about the screen's middle (scenes/battle/fieldMirror.ts),
