@@ -136,6 +136,7 @@ def people(r: ClassicFloor) -> None:
 
 def encounters_and_gates(r: ClassicFloor) -> None:
     r.encounters_ += [{"enemyIds": ["garland"], "flag": "GARLAND_DEFEATED", "isBoss": True, "message": GARLAND_MSG,
+                       "preBattleMusic": "tension",
                        "postVictoryCutscene": "garland_defeated", "x": x, "y": GARLAND[1],
                        **({"npc": "garland"} if x == 22 else {})} for x in (20, 22, 23)]
     gate = {"x": GATE[0], "y": GATE[1], "requiredItem": "lute",
