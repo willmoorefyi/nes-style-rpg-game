@@ -5,14 +5,16 @@
  * whose holders keep a drawn copy on sheets A, W, D), `guard` (ruling 2026-12-22: on a class whose base group is
  * one of `base`, `angles` gives per animation the 32-angle index the group's weapon is held at), `turn` (the user's
  * choice, 2026-12-23: on a class of `classes` whose base group is this one, the index the class's one rod is held at
- * on the frames of `angles`' animations and of `moves`' attack moves). The importer applies it (assets-src/gen/hero_hw_newgroups.py);
+ * on the frames of `angles`' animations and of `moves`' attack moves), `layer` (RA-I-102: `{reach, show}`, the
+ * group's weapon goes in front of the figure where the base rod is behind it and less than `show` of the first
+ * `reach` px of its line would be in view). The importer applies it (assets-src/gen/hero_hw_newgroups.py);
  * tests/data/sharedRod.test.ts holds the atlas to it.
  */
 import { HOLD_GROUPS } from '../types/weapons.js';
 
 type Need = (ok: boolean, msg: string) => void;
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
-const KEYS = ['mid', 'upright', 'level', 'copy', 'guard', 'turn'];
+const KEYS = ['mid', 'upright', 'level', 'copy', 'guard', 'turn', 'layer'];
 const isIndex = (i: unknown): boolean => Number.isInteger(i) && (i as number) >= 0 && (i as number) < 32;
 
 /** A row's `turn`: {classes, angles?: animation -> index, moves?: attack move -> index}, at least one of the two. */
@@ -72,6 +74,13 @@ export function validateSharedRod(s: unknown, groups: Record<string, string[]> |
       }
     }
     if (r.turn !== undefined) validateTurn(r.turn, `${at}.turn`, animations, need);
+    if (r.layer !== undefined) {
+      need(isObj(r.layer), `${at}.layer: expected {reach, show}`);
+      const l = r.layer as Record<string, unknown>;
+      for (const k of Object.keys(l)) need(k === 'reach' || k === 'show', `${at}.layer.${k}: unknown key`);
+      need(typeof l.reach === 'number' && l.reach > 4 && l.reach <= 80, `${at}.layer.reach: expected px over 4, up to 80`);
+      need(typeof l.show === 'number' && l.show > 0 && l.show <= 1, `${at}.layer.show: expected a share over 0, up to 1`);
+    }
     if (r.copy !== undefined) {
       need(Array.isArray(r.copy) && (r.copy as unknown[]).length > 0, `${at}.copy: expected a list of families`);
       for (const f of r.copy as unknown[]) {
