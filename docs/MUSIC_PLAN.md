@@ -90,7 +90,7 @@ Twenty tracks, all original, built by code (`assets-src/audio/songs_*.py`). They
 |------------------------------------------|-------|-------------|
 | Every boss plays `boss` | `src/systems/BattleTrigger.ts` sets `music: 'boss'` for any boss config | Garland, the four fiends, the 27 site bosses and every form of Chaos share one track. The form-change script has a `music` step (`assets/data/battle-interludes.yaml`) that no interlude uses. (Tranche 2 gave the fiends and Chaos their own tracks: section 12.) |
 | Remix battles play `battle` | `src/scenes/battle/remix/RemixBattleScene.ts` falls back to `battle` | The reimagined mode has no sound of its own. (Tranche 1 gave it `battle_remix`.) |
-| The 28 Classic sites play `dungeon` | 130 compiled maps carry `music: dungeon`; `music-map.yaml` has no site rows | A crypt, a windmill works and a forest sound the same. |
+| The 28 Classic sites play `dungeon` | 130 compiled maps carry `music: dungeon`; `music-map.yaml` has no site rows | A crypt, a windmill works and a forest sound the same. (Tranche 8 gave the sites three tracks of their own and routed every site map: section 13.) |
 | Every town plays `town` | 80 town maps (Cornelia, Pravoka, Elfheim, Melmond, Crescent Lake, Onrac, Gaia, Lufenia) | The blighted town and the elf town share the cheerful tune. (Tranche 4 gave Elfheim, Melmond and the four far towns their own tracks.) |
 | Shops, inns and houses play `shop` | 51 maps | Acceptable; the inn's rest itself is silent (`InnScene` plays nothing). |
 | Cutscenes | One `music` step in `cutscenes.yaml` (`opening` at the bridge) | No sad, tense or sacred cue exists to call. |
@@ -185,9 +185,9 @@ The track list (section 4) names the motif of every track. The rule of thumb: th
 | `temple` | live, **built** (tranche 6) | Sacred place, fallen | 76, 4/4 | D minor | Organ and choir; tolling music box low | Organ pedal; timpani, sparse | Fiend motif in full, slow | 76 |
 | `sky` | live | Dungeon (the Sky Castle) | 100, 4/4 | A Lydian | Music box and organ arpeggios; strings | Fretless; soft kit | Crystal figure, mechanical (staccato) | 67 |
 | `past` | live | Final dungeon | 88, 4/4 | B minor | Choir and organ; strings; horn | Organ pedal; timpani | Main theme in the minor against the fiend motif | 76 |
-| `site_grave` | new | Site: crypts, barrows, the haunted castle | 80, 3/4 | G minor | Organ and pizzicato; choir | Pizzicato bass; none | Loss motif; fiend tritone | 63 |
-| `site_wild` | new | Site: woods, mires, oases, eyries | 108 dotted, 6/8 | E Dorian | Flute and oboe in dialogue; harp | Fretless drone and fifth; toms | Party motif, modal | 60 |
-| `site_works` | new | Site: mines, mills, towers, vaults, wrecks | 120, 4/4 | B minor | Pizzicato and music-box machine figure; low oboe | Slap, 2-bar ostinato; closed hat, rim | Crystal figure's rhythm, broken | 64 |
+| `site_grave` | new, **built** (tranche 8) | Site: crypts, barrows, the haunted castle | 80, 3/4 | G minor | Pipe organ and pizzicato; choir | Pizzicato bass; none | Loss motif; fiend tritone | 63, whole file |
+| `site_wild` | new, **built** (tranche 8) | Site: woods, mires, oases, eyries | 108 dotted, 6/8 | E Dorian | Flute and oboe in dialogue; harp | Fretless root and fifth; three hand drums (the kit's toms) | Party motif, modal | 62, whole file |
+| `site_works` | new, **built** (tranche 8) | Site: mines, mills, towers, vaults, wrecks | 120, 4/4 | B minor | Pizzicato and music-box machine figure; low oboe | Slap, 2-bar ostinato; closed hat, rim | Crystal figure's rhythm, broken | 64, whole file |
 | `crystal` | new | Sacred place (crystal chambers, shrines) | 60, 4/4 | C Lydian | Choir, harp, music box | Held bass; none | Crystal figure; main theme cell, augmented | 64 |
 | `sad` | new | Sad or tender scene | 66, 3/4 | A minor | Piano alone, then oboe and strings | Held bass; none | Loss motif | 65 |
 | `tension` | new | Tension | 100, 4/4 | C# pedal, chromatic | Tremolo strings, low piano | Timpani pulse | Fiend motif, first three notes, rising by semitones | 62 |
@@ -328,9 +328,9 @@ Each is its own task, labelled for the user's sign-off, with a reference page th
 | 3 | Front of house (built 2026-12-24, section 9) | `title`, `opening`, `menu`, `shop`, `inn` |
 | 4 | Towns and castle (built 2026-12-24, for sign-off) | `town`, `town_elf`, `town_blight`, `town_far`, `castle` |
 | 5 | Travel (built 2026-12-24, section 10) | `overworld`, `ship`, `airship`, `keyitem` |
-| 6 | Depths (built 2026-12-24, section 13) | `dungeon`, `cave`, `volcano`, `temple` |
+| 6 | Depths (built 2026-12-24, section 14) | `dungeon`, `cave`, `volcano`, `temple` |
 | 7 | Heights and the end | `sky`, `past`, `ending` |
-| 8 | Sites | `site_grave`, `site_wild`, `site_works` |
+| 8 | Sites (built 2026-12-24, section 13) | `site_grave`, `site_wild`, `site_works` |
 | 9 | Story cues | `sad`, `tension`, `crystal` |
 
 ---
@@ -442,7 +442,66 @@ Check results (`check_tracks.py fiend chaos chaos_final --built --twice`): all t
 
 ---
 
-## 13. Tranche 6 as built: the depths (2026-12-24)
+## 13. Tranche 8 as built: the Classic sites (2026-12-24)
+
+Three new tracks on the SNES route, in `assets-src/audio/songs_sites.py`. All three are new ids in `MUSIC_NAMES` and the manifest, each looping whole; `dungeon` and every other `.ogg` are untouched.
+
+| Id | BPM, key | Form | Voices | Length | What it is |
+|----|----------|------|--------|--------|------------|
+| `site_grave` | 80, 3/4, G minor | A 8, A' 8, B 8, close 4 | 7 | 63.0 s, whole file | A slow, bare waltz. A pipe organ states the loss motif (Bb A, up to D, C Bb, down to G; each of its bars is two bars of 3/4) over a plucked bass on the downbeat and pizzicato on two and three. The second time a pizzicato line takes the motif an octave up over the organ's falling long notes and the choir. In the middle the organ leaps the fiend motif's tritone (G up to Db, sinking to C). The close is the motif alone, plucked, and it stops a step above the tonic on the dominant: the loop begins it again. No percussion. |
+| `site_wild` | 108 dotted, 6/8, E Dorian | A 8, A' 8, B 8, B' 8, A 8, A' 8, turn 8 | 5 | 62.2 s, whole file | A flute and an oboe talk in two-bar turns over a harp, a fretless bass on root and fifth and three hand drums. The flute opens on the party motif in the mode (E F# B G) and answers itself with the same four notes on the Dorian major fourth (A B E C#); the oboe replies below, then leads while the flute replies above. In the middle they play together (the oboe in long notes), then pass the motif up a sequence (E minor, G, A, B minor) a bar each. The turn thins to single calls and hands back through B minor. |
+| `site_works` | 120, 4/4, B minor | Machine 4, A 8, A' 8, B 8, machine 4 | 5 | 64.0 s, whole file | The crystal figure's sixteenths with every third one knocked out: the pizzicato plays the figure's notes (root, fifth, ninth, third) on eleven steps of a bar and a music box strikes in the five holes, three against four. A slap bass turns a two-bar ostinato under a closed hat and a rim. The machine runs alone for four bars; a low oboe enters late in long notes, sings a wider second strain and leaves before the end; in the middle the music box stops and the oboe is alone over the wheel. |
+
+**Which site plays what.** One track a site (a site's floors share it, so the music does not start again on a stair). The three new tracks take 23 of the 28 sites. The ice and cavern sites share `cave` and the fire shrine `volcano`, as the main quest's ice and fire dungeons do (the Ice Cave plays `cave`, Gurgu `volcano`); the Hermit's Hut has no boss and no fights of its own kind and keeps `town`. No site stays on `dungeon`. The rows are in `assets/data/music-map.yaml` (globs on the site map ids; the generated maps still say `music: dungeon` and are not edited), and `tests/data/musicMap.test.ts` holds every map of every site to this table.
+
+| Site | Name | Place types | Track | Why |
+|------|------|-------------|-------|-----|
+| cs01 | Erdrick's Crypt | crypt | `site_grave` | A crypt. |
+| cs02 | Rotting Row | house, cellar | `site_grave` | A ruined town house of the restless dead. |
+| cs03 | The Beacon Tower and Smugglers' Cove | tower, sea cave | `site_works` | A tower with its lamp and causeway; the cove's floors share the site's track. |
+| cs04 | Howling Hollow | den | `site_wild` | A beasts' den in the woods. |
+| cs05 | The Elfheim Royal Barrow | barrow | `site_grave` | A barrow. |
+| cs06 | The Moonwell Circle | grove, well cave | `site_wild` | A grove. |
+| cs07 | Webwood | thicket, hollow | `site_wild` | A wood. |
+| cs08 | The Gloam Caverns | cavern | `cave` | Wet caverns: the cave track's harp and drips. |
+| cs09 | The Duergar Deepmine | mine | `site_works` | A mine with its rail lines. |
+| cs10 | The Melmond Undercroft | undercroft | `site_grave` | The vaults under the blighted town. |
+| cs11 | The Basilisk Mire | fen, sunken temple | `site_wild` | A mire. |
+| cs12 | The Sand-Keel | keel | `site_works` | A wreck with its sand valves. |
+| cs13 | The Mistwood | mistwood, glen | `site_wild` | A wood. |
+| cs14 | The Ember Shrine | ember | `volcano` | A fire dungeon, as Gurgu. |
+| cs15 | The Frost Shrine | frost | `cave` | An ice dungeon, as the Ice Cave. |
+| cs16 | The Stormspire | storm | `site_works` | A tower. |
+| cs17 | The Roc's Eyrie | eyrie | `site_wild` | An eyrie. |
+| cs18 | The Hermit's Hut | hut, cellar | `town` (its maps' own) | A home, no boss. |
+| cs19 | The Drowned Galleon | galleon | `site_works` | A wreck. |
+| cs20 | The Lost Oasis | oasis, sand tomb | `site_wild` | An oasis; its tomb floors share the site's track. |
+| cs21 | The Hidden Lagoon | lagoon, sea cave, coral | `site_wild` | An open lagoon and its tides. |
+| cs22 | Cairnmoor | cairnmoor | `site_grave` | Barrows. |
+| cs23 | The Windworks | windworks | `site_works` | A mill. |
+| cs24 | The Star Vaults | vaults | `site_works` | Vaults. |
+| cs25 | Castle Nocturne | nocturne | `site_grave` | The haunted castle. |
+| cs26 | Hrimfell | snowfield, hrimfell | `cave` | An ice hall, as the Ice Cave. |
+| cs27 | The Tusk Barrens | barrens, frost cave | `site_wild` | Open barrens and their herds; the ice caves share the site's track. |
+| cs28 | Nerrick's Millrace | millrace | `site_works` | A mill. |
+
+Decisions of the build:
+
+- **The shrines are not on `crystal`.** That track is tranche 9's and is not built; a row naming it would name a track the manifest lacks. The Ember and Frost Shrines are dungeons with bosses, not still places, so the fire and ice tracks fit them; if `crystal` should take a site when it lands, it is one row of `music-map.yaml`.
+- **One track a site, not a track a floor**: the cove under the Beacon Tower, the Oasis's tomb, the Lagoon's grotto and the Barrens' ice caves play their site's track. A split is one more row each (a floor's glob before its site's).
+- **`site_wild` is written as 3/4 at 162**, as the ship's and the far towns' 6/8 are. Its loop is 56 bars (62.2 s), not the row's 60: 54 bars are 60.0 s to the sample, with no margin over the 60 s rule, and the phrases are eight bars. The row now says 62.
+- **The bass of `site_wild` follows the chords on root and fifth**; a drone on E alone sat a second under the D chord in every fourth bar. The row now says so.
+- **The organ of `site_grave` is the pipe organ** (`s_pipeorgan`, no vibrato), not the drawbar organ.
+- **The loss motif does not close at the end of `site_grave`**: its last note is the second degree over the dominant, not the tonic. The motif reaches home in the organ's first statement only.
+- **The broken figure is one small generator** (`Cog`, `songs_sites.py`): `Fig`'s steps with holes. No chord of `site_works` has a ninth outside the key (the figure plays the ninth), so the dominant is the flat seventh (A), not F#.
+- **The slap ostinato is two bars a chord** (`Held`, from `songs_front.py`, round a `Bass` of eight beats).
+- **Levels after measuring** (per-track energy before the effects, against `town_far`, `town_blight` and `shop`): the grave's pizzicato parts raised 2 to 3 dB and its choir raised (the first build sat at -21.4 dBFS RMS, under the loudness floor; now -19.7), the wild's hand drums lowered, the works' music box and bass raised.
+
+Check results (`check_tracks.py site_grave site_wild site_works --built --twice`): all three pass; peak -3.1, -3.0, -3.1 dBFS; RMS -19.7, -16.3, -18.2 dBFS; seam jump 0.05, 0.24, 0.35 of an ordinary step; energy above 16.5 kHz under -89 dB; two builds byte-identical. No other `.ogg` changed. Tests: `tests/data/musicMap.test.ts`, `tests/data/musicTracks.test.ts`. As in section 6, the composer cannot hear: the tunes are the user's call at sign-off.
+
+---
+
+## 14. Tranche 6 as built: the depths (2026-12-24)
 
 Four tracks on the SNES route, in `assets-src/audio/songs_depths.py` (`dungeon`, `cave`) and `songs_lairs.py` (`volcano`, `temple`). The four songs these ids played before are kept, unregistered and never built: the old dungeon in `songs_legacy_depths.py`, whose `LEGACY` names all four, and the old cave, volcano and temple where they were, in `songs_caves.py` and `songs_halls.py` (their `ALL` is now `LEGACY`; the two paths stay because pass RN's rename guard lists them, a file that goes is a change to its allowlist); and `songs_field.py` now holds only the notation and the scales the songs share. No manifest entry and no map changed: every one loops whole.
 

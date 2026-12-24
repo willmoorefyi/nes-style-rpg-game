@@ -8090,6 +8090,38 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin, goblin, goblin, goblin, wolf, wolf, wolf, wolf]
+# The follow-up to ruling R5 (the browser check of the paths its first pass left to unit tests): a thrown chakram
+# (THF), a class's own move with a tethered projectile (DIV, the harpoon), a spell on every enemy (BLM, FIR2) and a
+# hero's status icons (WHM), in both formations. No enemy casts (a spell that silences or sleeps a hero changes
+# whose menu opens, and a capture script counts on the order); `alwaysEscape`: the run is one command away.
+- id: remix_back_moves
+  name: R5 - Remix, a Back Attack with a chakram, a harpoon, FIR2 on all enemies and status icons on a hero
+  mode: battle
+  gameMode: remix
+  formation: back
+  party:
+    - { class: thief, name: THF, level: 25, equipment: [steel_chakram, leather_armor], spells: [] }
+    - { class: diver, name: DIV, level: 25, equipment: [fishing_harpoon, chain_mail], spells: [] }
+    - { class: white_mage, name: WHM, level: 25, equipment: [staff, robe], spells: [{ id: cure, level: 1 }], status: [poison, blind, silence] }
+    - { class: black_mage, name: BLM, level: 25, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: slep, level: 1 }, { id: fir2, level: 3 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre, ogre]
+  boosts: { alwaysEscape: true }
+- id: remix_surrounded_moves
+  name: R5 - Remix, Surrounded with a chakram, a harpoon, FIR2 on both sides and status icons on a hero
+  mode: battle
+  gameMode: remix
+  formation: surrounded
+  party:
+    - { class: thief, name: THF, level: 25, equipment: [steel_chakram, leather_armor], spells: [] }
+    - { class: diver, name: DIV, level: 25, equipment: [fishing_harpoon, chain_mail], spells: [] }
+    - { class: white_mage, name: WHM, level: 25, equipment: [staff, robe], spells: [{ id: cure, level: 1 }], status: [poison, blind, silence] }
+    - { class: black_mage, name: BLM, level: 25, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: slep, level: 1 }, { id: fir2, level: 3 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre, ogre, wolf, wolf]
+  boosts: { alwaysEscape: true }
 # Abilities step A1 (docs/REMIX_ABILITIES_PLAN.md 3): Defend is the right key and Row the left on the command menu; the
 # hunter's bow staggers a gargoyle (swift): its slot on the timeline moves back.
 - id: remix_defend_battle

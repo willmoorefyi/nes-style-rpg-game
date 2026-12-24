@@ -14,6 +14,10 @@
 - **Ids (D-CS2).** Site `cs<nn>`; map ids `<rp>-<slug>[-bN | -Nf | -N]` (`rp` in a1 elf ert fir ord wat wnd, never a
   stage or town glob); flags `CS<nn>_<NAME>` / `CHEST_CS<nn>_<NAME>` (`GameFlags.SITE_FLAG`, known to `isKnownFlag`),
   the boss `CS<nn>_BOSS`; a site map sets only its own site's flags and gives no key or verifier-read item (D-CS21).
+- **Music (music tranche 8, `docs/MUSIC_PLAN.md` 13).** A site's maps play one track, chosen by a glob row of
+  `assets/data/music-map.yaml` (`site_grave`, `site_wild`, `site_works`, or `cave` / `volcano`; the generated maps keep
+  `music: dungeon`). A new site needs a row there, a row of the plan's table and of `SITE_TRACKS` in
+  `tests/data/musicMap.test.ts`, which fails a site map that still plays `dungeon`.
 - **Mechanics** (pure rules in `src/systems/fieldRulesSites.ts`, scene side `src/scenes/exploration/FieldSites.ts`,
   types `src/types/sites.ts`, allowed on site maps only, D-CS18): M1 gold chests (`MapNPC.chestGold`, `goldFoundText`),
   M2 levers on inspect cells (`setFlag | clearFlag | toggleFlag`, `requiredFlag`, `blockedText`, `onText`, `offText`,
