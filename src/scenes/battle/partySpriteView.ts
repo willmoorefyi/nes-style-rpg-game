@@ -181,9 +181,11 @@ export class PartySpriteView {
   offhandOf(i: number): ItemData | null {
     if (this.moveOf(i)?.move.place !== 'dual') return null;
     if (this.offhandOverride.has(i)) return this.offhandOverride.get(i) ?? null;
-    // pass RW: a dual class showing its off-hand piece (the blade dancer's fan) holds the same piece in both hands
-    const shown = this.weaponOf(i);
-    return debugOffhand(i) ?? (shown && shown.id === this.party[i]?.getEquipped('shield')?.id ? shown : null);
+    // task T2: what the off-hand slot holds: a second weapon, or a piece with a family (pass RW: the blade dancer's
+    // fan, beside a blade or in both hands when the fan is the piece it shows); a debug scenario's `offhand` wins
+    const worn = this.party[i]?.getEquipped('shield') ?? null;
+    const own = worn && (worn.type === 'weapon' || worn.family) ? worn : null;
+    return debugOffhand(i) ?? (own && own.type !== 'weapon' ? { ...own, type: 'weapon' } : own);
   }
 
   /** Member i's off-hand weapon view (tests, previews); null until it has held one. */

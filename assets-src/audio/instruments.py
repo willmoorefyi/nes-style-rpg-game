@@ -228,3 +228,7 @@ INSTRUMENTS = {
     "guitar": guitar, "pizz": pizz, "celesta": celesta, "chime": chime, "deep_bell": deep_bell,
     "bass": bass, "strings": strings, "brass": brass, "wind": wind,
 }
+
+from .snes_voices import SNES  # noqa: E402  the sampled-style voices (docs/MUSIC_PLAN.md 5.1): "s_strings", "s_harp", ...
+
+INSTRUMENTS.update(SNES)

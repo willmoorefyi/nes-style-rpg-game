@@ -23,8 +23,8 @@ Out (later passes, listed so nothing is lost): the abilities of the other 25 lin
 | Mode plan | Holds now |
 |---|---|
 | Run is a held key (5.1) | Run is a menu row (S9) |
-| Cast shares: a delay before the action (4.5, 6.1 `cast`) | Not built. An ability's time cost is a recovery factor on the next fill (`NextFill`, as a weapon's recovery, B2). A1 to A5 use recovery only |
-| Fire: load, fire at x1.8 ignoring defence, a reload turn (row 15) | The gun itself reloads and pierces (S7, B2). The arquebusier's ability is restated in section 7 |
+| Cast shares: a delay before the action (4.5, 6.1 `cast`) | Not built. An ability's time cost is a recovery factor on the next fill (`NextFill`, as a weapon's recovery, B2). A1 to A5 use recovery only. **Ruled 2026-12-24 (section 21, R4): abilities have no cast times** |
+| Fire: load, fire at x1.8 ignoring defence, a reload turn (row 15) | The gun itself reloads and pierces (S7, B2). The arquebusier's ability is restated in section 7. **Ruled 2026-12-24 (section 21, R3): the verb is Steady** |
 | Aim: 50 % cast share (row 13) | Aim: recovery 1.5 |
 | Defence stacks lower `defense` (row 1) | A Remix enemy has percentage `armour` (B2). Break lowers armour points |
 | Gauge pushes at half strength on a boss (D-RX21) | Kept: a boss takes half the stagger delay |
@@ -148,7 +148,7 @@ Numbers are start values; section 8 fits them.
 | barbarian | Shout | `shout` | Every living ally's hit % +20 for 3 of its own turns; each enemy rolls fear as the FEAR spell does (the classic status roll and protection). Costs the turn. Cooldown 5 |
 | berserker | Shout | `shout` | As the barbarian's |
 | berserker | Rage | `rage` | A toggle for the battle (ends on a fall): the berserker's attack x1.33, damage taken x1.5, and its turns play by themselves (Fight on a random living enemy in reach; no menu). Costs the turn it starts. Cancel is not offered in A4 (the mode plan: until battle end or KO) |
-| monk | Focus | `focus` | Banks one stack (most 2). The monk's next Fight deals x2 per... see below. The next fill after Focus starts at 50 %. While a stack is banked the monk takes x1.5 damage and has 0 evade; a hit that damages the monk empties the bank. Cooldown 0 |
+| monk | Focus | `focus` | Banks one stack (most 2). The monk's next Fight deals x2 per... see below. The next fill after Focus starts at 50 %. While a stack is banked the monk takes x1.5 damage (the plan's "0 evade" is struck: ruling R7 of section 21, 2026-12-24; the factor was fitted to x1.15, section 17); a hit that damages the monk empties the bank. Cooldown 0 |
 | master | Focus | `focus` | As the monk's, most 3 stacks |
 | master | Burst | `burst` | Spends every stack: a Fight at x(1 + 0.5 x stacks... see below). Cooldown 3 |
 
@@ -399,7 +399,7 @@ A line at a time, on top of Break and Shout (Tusk King / Lord Nocturne, win %): 
 
 1. **The stage is the bottleneck, not the gauge.** The stage is busy 81 to 86 % of a battle, so a hero acts about once a round of the queue whatever its gauge does: a turn given up is nearly a whole strike lost, and "the next gauge starts half full" returns little of it. Focus at the plan's +75 % a stack lost 6 to 13 points against Astos and Lich and did not shorten the fight, even with its penalty set to nothing. Fitted: +150 % a stack (was +75 %), taken x1.15 (was x1.5), and an enemy hit takes one stack (the plan: the whole bank). Burst is 1 + 2 a stack (was 1 + 1), so a full bank is better spent on it (x7) than on a Fight (x5.5).
 2. **Rage x1.6 dealt, x1.3 taken** (the plan: x1.33 and x1.5; at x1.5 / x1.5 it moved nothing or cost 3 points). It still costs its turn.
-3. **Focus's "0 evade" is not built**: the x1.15 and the stack lost to a hit are its risk.
+3. **Focus's "0 evade" is not built**: the x1.15 and the stack lost to a hit are its risk. Ruled 2026-12-24 (section 21, R7): it stays unbuilt and is struck from the plan.
 4. **Cover's roll is one a strike**, taken from the battle's rng only when a knight could cover (so a party with no knight plays as before, seed for seed). A Sentinel comes before a Cover. A confused hero's strike at an ally is not an enemy's: nobody covers it, and it takes no Focus stack. A hero's own poison takes no stack either.
 5. **The bands**: AB1 and AB2 as section 16 restated them (the fight is won 1.0 to 1.35 times as fast: measured 1.04 to 1.23); AB3 (-5 to +15 points: measured -4.5 to +8); a line at a time moves the win rate by -6 to +12 points (measured +0.5 to +4.5). AB6 (the monk swapped for a second warrior) is not measured: left for the final fit after A5.
 6. **Late bosses are now won 89 to 94 % by party S** with every line in use, above the lower half of the band that A3's boss HP was fitted to. Not refitted here: A5 adds party R's lines, and one refit of `bossHp` after it serves both. Chaos lost 3 to 4.5 points and 4 party turns, because its policy now rages and focuses; re-baselined, not retuned. Every Chaos form still acts twice in 96 % of wins (was 99 %; the guardrail's floor moved from 98 % to 93 %).
@@ -463,3 +463,15 @@ The sweep also tried 5.4 and 3.6: party S 80.5 / 84 / 72 %, party R 54.5 / 48.5 
 3. **Lightning rounds read "Thunder"** in the list, so the row fits the command window with its cost.
 4. **Status and Field Magic screens** show the rifleman's pool through A2's code paths (`poolLine`); neither was looked at in the browser in this step.
 5. A scripting slip of mine while editing the harness policy removed Steady's rule for one measurement (the Ashen Queen read 57.5 %); restored before any pin was written.
+
+## 21. Rulings on the open design calls (user, 2026-12-24)
+
+Seven calls of the Remix battle were put to the user as one question round (factory task tf-jf8; the reference with the captures was `$TF_WIP_DIR/review/factory/refs/tf-jf8/ref.md`). The user answered every one on 2026-12-24. R1 to R4 and R7 are recorded here; R5 and R6 (the formation views and the step between rows) are in `docs/REMIX_BATTLE_SYSTEM_PLAN.md` section 15.
+
+| # | Call | Ruling (user, 2026-12-24) | Follows |
+|---|---|---|---|
+| R1 | The command menu's shape: Row and Defend off the list, on the left and right keys with the hint line `< Row   Defend >` (3.1) | **Kept as built.** The alternatives (a scrolling list of six or seven rows; Row dropped from battle) are refused | Nothing to build |
+| R2 | Whether only the mage classes cast (the mode plan's revision 8, 2026-12-03; built in A2: the knight's and the ninja's spell lists are gone) | **Confirmed: only the white, black and red lines cast.** The knight does not get level 1 to 3 white magic back | Nothing to build |
+| R3 | The rifleman's (and arquebusier's) first verb: Steady in place of the mode plan's Fire (row 15) | **Steady, as built** (section 18: the turn given up, the next shot that lands ignores armour and deals x2, cooldown 3). Not renamed Fire, and no bought ammunition | Nothing to build. The mode plan's row 15 is superseded by section 7 and section 18 here |
+| R4 | Whether abilities get cast times (the mode plan's 4.5 and 6.1 `cast`; none built, section 2 row "Cast shares") | **No cast times for abilities.** An ability's time cost stays a recovery factor or a start share on the next fill (`NextFill`). It may be raised again for a line not built yet | Nothing to build |
+| R7 | Focus's "0 evade" while a stack is banked (6.3; not built, section 17 decision 3) | **Not built, and struck from the plan.** Focus's risk is the x1.15 damage taken and the stack an enemy hit removes, as measured in section 17 | Nothing to build; row 6.3 edited |

@@ -255,7 +255,11 @@ Stagger, as the share of the enemies' actions it takes (party R with a bow, spar
 9. **Layout**: rear columns first (furthest from the party). A formation that needs a worse pass for two lines, or cannot fit them, is laid out as one line; a formation with no rear enemy is laid out exactly as before (the golden layouts are unchanged).
 10. The log writes a Row action as `NAME ROW rear`; a stagger adds ` STG`.
 
-**Not built**: the mirrored view of a Back Attack and the two-sided view of Surrounded (the banner line and the rules only); the step between the rows is a snap, not an animation; the Order screen shows the row as a word, with no picture.
+**Not built**: the mirrored view of a Back Attack and the two-sided view of Surrounded (the banner line and the rules only). **Ruled 2026-12-24 (section 15): the two formation views and the animated step are to be built**, each as its own task.
+
+**Built since (2026-12-24, factory bead tf-j7t): the Order screen's row picture.** Beside the list the Remix Order screen draws the formation (`src/scenes/fieldOrder/FormationPicture.ts`): each hero's battle sprite at half size in the party's order, in the Front column or the Rear one (the rear on the right, away from the enemies' side, as in battle), redrawn on a row change and on a swap; the cursor's hero is underlined (the underline follows up and down), the first pick of a swap in yellow. The word stays in the list. Classic builds no picture. Scenario `remix_order` (field menu, Order); test: `tests/scenes/FieldOrderScene.test.ts`.
+
+**The step between the rows (ruling R6, built 2026-12-24).** A Row command walks the hero between the rows: `RemixRowView.sync(true)` starts the walk when the action is presented (its first frame on stage) and `update` moves the sprite over `ROW_WALK_FRAMES` (16 frames, about a quarter of a second) through whole-pixel places to exactly `REAR_DX`. The sheet's walk keys play once through (four keys at 4 frames each, or walk_a, READY, walk_b, READY: the feet alternate), then the battle's own pose returns. The hero keeps facing the enemies both ways (a step back, not a turn). The stage time is unchanged (the lost turn's 30 frames, `atb.yaml`); the rules moved the hero when the action took the stage, as before, so timing and results are the same for the same seed. The battle's start still places every hero at once. A sprite swapped mid-walk takes the place and finishes the walk; a hero hit on the way shows the battle's pose (hurt, a kneel, down) and still arrives; the direction comes from the two offsets, so a Back Attack's swapped rows walk the right way (the mirrored field of R5 must flip the offset's sign in the view when it is built). **A defect found and fixed with it:** the stage put a hero with no motion back at the place it had when the action began (`RemixStage.finish`), so since B4 a Row command's snap showed only for the action's 30 frames and the sprite then returned to its old row, while the rules counted the new one. The stage now restores the place only of an actor it moved; `RemixBattleScene.test.ts` pins that the sprite stays.
 
 Scenario `remix_rows_battle`.
 
@@ -294,3 +298,20 @@ Invariants over the 800 runs: the forms come in chain order, each change is foll
 - The turn-based Remix path (the classic scene with Remix records, `damageScale`, `tests/helpers/remixFights.ts`' turn-based reference) now runs only when `atb.yaml` fails to load. Its removal is a cleanup of its own, with the abilities pass.
 - Showstopper against the forms; a new form's pace is tested only through the real records (all four are bosses of one tempo).
 
+## 15. Rulings on the pieces of the rows step not built (user, 2026-12-24)
+
+Part of the question round of factory task tf-jf8 (the other five rulings, R1 to R4 and R7, are in `docs/REMIX_ABILITIES_PLAN.md` section 21). Answered by the user on 2026-12-24.
+
+| # | Call | Ruling (user, 2026-12-24) | Follows |
+|---|---|---|---|
+| R5 | The mirrored view of a Back Attack and the two-sided view of Surrounded (section 13, "Not built": only the banner line and the rules exist) | **Build both views.** | One build task (priority 3), with the note below |
+| R6 | The step between the rows, now a snap (`remixRowView.ts`) | **Build a short walk between the rows** (about a quarter of a second, on the walk frames every class has) | One build task (priority 4) |
+
+**The user's note on R5 (2026-12-23), part of the ruling.** In a Back Attack the party fights reversed and the ROWS are reversed too: a hero whose set row is rear stands and counts as front for that battle, and a front hero as rear (the mode plan's D-RX43 and 4.10 already say this). So:
+
+- The mirrored view must show the swapped rows: the rear-set heroes are drawn nearest the enemies, the front-set heroes furthest.
+- The build task must first verify with a test that the rule is live in the rules, not only in `BattleRows.hero()`: through the real machine, damage dealt (a rear-set melee hero strikes at the front's factor, a front-set one at the rear's), damage taken (a front-set hero takes the rear's factor), targeting weights and melee reach. If any of it is not live, it is fixed in that task before the view is built.
+
+What exists at the ruling: `BattleRows.hero()` swaps the chosen row when the formation is `back`, its unit test (`tests/battle/remix/remixRows.test.ts`) pins the swapped rows and weights, and `remixRowView.test.ts` pins that the sprites' offsets follow the swapped rows. No test drives a Back Attack's damage through `RemixBattleMachine`, and the field is not mirrored.
+
+Not a ruling, filed with these: the Order screen shows a hero's row as a word with no picture (the reference told the user it would be filed as a small task unless refused; it was not).

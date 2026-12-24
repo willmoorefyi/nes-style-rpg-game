@@ -76,6 +76,8 @@ export interface RemixAccessRow {
   /** With `all`: the lines left out (D-RG19: the barbarian's hands take rings only). */
   except?: string[];
 }
+/** A row of `offhand`: both classes of its `lines`, the promoted class of its `promoted`; `all`: every family. */
+export interface RemixOffhandRow { lines?: string[]; promoted?: string[]; families: string[] | 'all' }
 export interface RemixAccess {
   /** line -> [base class id, promoted class id] */
   lines: Record<string, [string, string]>;
@@ -83,6 +85,8 @@ export interface RemixAccess {
   armour: Record<string, RemixAccessRow>;
   /** Pass RP2: a classic armour piece's line (RG 6.3a); `only`: exactly these classes; `also`: extra lines. */
   classic: Record<string, { line: string; only?: string[]; also?: string[] }>;
+  /** Task T2 (D-RG19, D-RA3): who may hold a second weapon in the shield slot, and of which families. */
+  offhand?: RemixOffhandRow[];
   /** The lines that keep the monk's unarmed rule in Remix. */
   unarmed: string[];
   /** RG's Remix retunes of classic pieces. */
@@ -98,6 +102,8 @@ export interface RemixRules {
   enemyDamage: number;
   /** The most HP a poison tick takes from an enemy (the lesser of 5 % of its HP and this). */
   enemyPoisonCap?: number;
+  /** Plan E13 (D-RX36): the factor on the damage of the off-hand weapon's strike (absent: the off hand never strikes). */
+  offhand?: { strike: number };
   /** Story wording Remix replaces: [classic words, Remix words]. */
   text?: Array<[string, string]>;
   /** Each row gives its `lines` (both classes) a rule for its `families`. */

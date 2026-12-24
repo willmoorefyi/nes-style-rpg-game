@@ -39,8 +39,10 @@ describe('the shared rod: the rule (weapon-motion.yaml sharedRod)', () => {
       fencing: { guard },
       longgun: { mid: 0.3, level: ['idle', 'walk', 'walk4'], copy: ['musket', 'crossbow'] },
       bow: { mid: 0.5, upright: ['idle', 'walk', 'walk4'] },
+      // the user's choice of 2026-12-23 (RA-I-223): the bard pair's instrument lies back across the body
+      object: { turn: { classes: ['bard', 'virtuoso'], angles: { idle: 20 }, moves: { strum: 19, windmill_strum: 19 } } },
     });
-    for (const g of ['nunchaku', 'object']) expect(RULES[g], g).toBeUndefined();
+    expect(RULES.nunchaku).toBeUndefined();
   });
 
   it('the validator refuses an unknown group or key, a mid outside 0..1, an unknown animation, one both ways, a foreign family', () => {
@@ -57,6 +59,12 @@ describe('the shared rod: the rule (weapon-motion.yaml sharedRod)', () => {
     expect(() => validateWeaponMotion(guarded({ base: ['object'], angles: { idle: 32 } }))).toThrow(/guard\.angles\.idle: expected an angle index/);
     expect(() => validateWeaponMotion(guarded({ base: ['object'], tilt: 1, angles: { idle: 4 } }))).toThrow(/guard\.tilt: unknown key/);
     expect(() => validateWeaponMotion(withRule({ ...RULES, bow: { upright: ['idle'], guard: { base: ['object'], angles: { idle: 4 } } } }))).toThrow(/idle is turned by the row and by its guard/);
+    const turned = (t: unknown): unknown => withRule({ ...RULES, object: { turn: t } });
+    expect(() => validateWeaponMotion(turned({ angles: { idle: 20 } }))).toThrow(/sharedRod\.object\.turn\.classes/);
+    expect(() => validateWeaponMotion(turned({ classes: ['bard'] }))).toThrow(/sharedRod\.object\.turn: expected angles or moves/);
+    expect(() => validateWeaponMotion(turned({ classes: ['bard'], angles: { stroll: 20 } }))).toThrow(/turn\.angles: stroll is no animation/);
+    expect(() => validateWeaponMotion(turned({ classes: ['bard'], moves: { strum: 32 } }))).toThrow(/turn\.moves\.strum: expected an angle index/);
+    expect(() => validateWeaponMotion(turned({ classes: ['bard'], tilt: 1, moves: { strum: 19 } }))).toThrow(/turn\.tilt: unknown key/);
     expect(() => validateWeaponMotion(withRule({}))).not.toThrow();
   });
 });
@@ -99,6 +107,36 @@ describe('the shared rod: the atlas is the base rod plus the rule', () => {
       }
     });
   }
+
+  it('the turn (RA-I-223, the user\'s choice of 2026-12-23): the bard pair hold an instrument back across the body on READY and every strum frame; no other row moves', () => {
+    const turn = MOTION.sharedRod!.object!.turn!;
+    const anims = MOTION.weaponHands!.animations as Record<string, string[]>;
+    for (const cls of turn.classes) {
+      expect(schemeOf(cls)?.base, cls).toBe('object');
+      const sheet = ATLAS.sheets[`${cls}@hw`] as { bladeHold?: BladeHold; grips?: Record<string, { a: number; x: number; y: number }> };
+      const rows = sheet.bladeHold!.groups!.find((g) => g.name === 'object')!.frames;
+      const want = new Map<string, number>();
+      for (const [a, i] of Object.entries(turn.angles ?? {})) for (const f of anims[a]) want.set(f, i);
+      const moves = Object.keys(turn.moves ?? {}).filter((m) => MOTION.attackMoves?.[cls]?.moves[m]);
+      expect(moves, `${cls}: one strum move`).toHaveLength(1);
+      const strum = Object.keys(rows).filter((f) => f.startsWith(`mv_${moves[0]}_`));
+      expect(strum, cls).toHaveLength(6);          // three keys and three bridges
+      for (const f of strum) want.set(f, turn.moves![moves[0]]);
+      for (const [f, row] of Object.entries(rows)) {
+        const drawn = sheet.grips![f];
+        expect([row.x, row.y], `${cls} ${f}: the fist stays where it is drawn`).toEqual([drawn.x, drawn.y]);
+        expect(row.a, `${cls} ${f}`).toBe(want.get(f) ?? drawn.a);
+      }
+    }
+    // the other object-base classes (a tome, an orb) keep the drawn hold
+    const others = SHARED.filter((c) => schemeOf(c)?.base === 'object' && !turn.classes.includes(c));
+    expect(others.sort()).toEqual(['sage_hero', 'scholar_hero']);
+    for (const cls of others) {
+      const sheet = ATLAS.sheets[`${cls}@hw`] as { bladeHold?: BladeHold; grips?: Record<string, { a: number }> };
+      const rows = sheet.bladeHold!.groups!.find((g) => g.name === 'object')!.frames;
+      for (const [f, row] of Object.entries(rows)) expect(row.a, `${cls} ${f}`).toBe(sheet.grips![f].a);
+    }
+  });
 
   it('the diver: a hammer sits a fifth of the way up its haft, a knife and a sword on the pole rod as it is', () => {
     const hold = ATLAS.sheets['diver@hw'].bladeHold!;
