@@ -43,7 +43,7 @@ families:
   great_sword: {lines: [dark_fighter_hero, warrior, landsknecht, rune_knight, barbarian], promoted: []}
   katana: {lines: [ronin, barbarian], promoted: [thief]}
   rapier: {lines: [fencer, bard, red_mage, warrior, barbarian], promoted: []}
-  knife: {lines: [thief, warlock, black_mage, diver, hunter, arquebusier, fencer, gravity_adept, scholar_hero, bard, apothecary, barbarian], promoted: []}
+  knife: {lines: [thief, warlock, black_mage, diver, hunter, arquebusier, fencer, gravity_adept, scholar_hero, bard, apothecary, aeronaut, dancer_hero, barbarian], promoted: []}   # the aeronaut and dancer lines: factory task tf-1aa (their drawn knife moves)
   axe: {lines: [shieldmaiden, barbarian], promoted: []}
   hammer: {lines: [tinker, clockmaker, cleric, automaton, barbarian], promoted: []}
   staff: {lines: [white_mage, black_mage, shaman, gravity_adept, scholar_hero, apothecary, monk, red_mage, beastmaster, clockmaker, warlock, cleric, barbarian], promoted: []}
@@ -55,7 +55,7 @@ families:
   bow: {lines: [hunter, ronin, barbarian], promoted: []}
   crossbow: {lines: [witch_hunter, hunter, tinker, barbarian], promoted: []}
   musket: {lines: [arquebusier, barbarian], promoted: []}
-  whip: {lines: [beastmaster, barbarian], promoted: []}
+  whip: {lines: [beastmaster, dancer_hero, barbarian], promoted: []}   # the dancer line: factory task tf-1aa (the ribbon lash)
   mace: {lines: [cleric, warrior, white_mage, witch_hunter, barbarian], promoted: []}
   chakram: {lines: [dancer_hero, aeronaut, thief, barbarian], promoted: []}
   flail: {lines: [witch_hunter, cleric, barbarian], promoted: []}
@@ -94,8 +94,8 @@ armour:
 # The off-hand slot (task T2 of docs/REMIX_ATTACK_OPEN_ISSUES.md 8; D-RG19, D-RA3): the classes that may hold a second
 # weapon in the shield slot (their Equip row reads "Off hand"), and its families (`all`: every family). The weapon must
 # be one the class may equip at all (`families` above). The barbarian line: any weapon (D-RG10). The blade dancer: a
-# second blade (its fan is an off-hand piece already, `armour.fan`; a knife joins when the dancer line may equip one,
-# task T1). The sky captain: the pistol fired from the other hand. Their base classes stay one-handed.
+# second blade (its fan is an off-hand piece already, `armour.fan`; the dancer line holds the knife since factory task
+# tf-1aa). The sky captain: the pistol fired from the other hand. Their base classes stay one-handed.
 offhand:
   - {lines: [barbarian], families: all}
   - {promoted: [dancer_hero], families: [sword, knife]}
