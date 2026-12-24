@@ -654,6 +654,8 @@ Gemini in the shared Chrome (the RA session is told when the tab is taken and fr
 
 The musket lengths (the brief suggests 46 to 52 px on the arquebusier line; lengthened on 2026-12-23, RA-I-228: 47 to 60 px, the remix-world guide's note; the slim redraw `w14b` at those lengths is imported, 2026-12-24), projectile art (arrow, shot), a muzzle flash, the `gun` to `musket` rename in `weapon-motion.yaml` (the RA session's), abilities or traits for the new weapons, any balance of them.
 
+Since 2026-12-24 (factory bead tf-dzs) the projectile art and the muzzle flash are drawn: `docs/agents/heroes.md`, "Projectile sprites".
+
 ### 14.6 Result (2026-12-23)
 
 Built as planned, with these differences and calls (mine, for the user's eye):
