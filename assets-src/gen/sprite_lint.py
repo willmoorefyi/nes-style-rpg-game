@@ -11,7 +11,8 @@ idle and an attack frame: a weapon or shield changing hands), `limbs` (extremiti
 other key) and `strip` (a thin band or specks the idle lacks). Severity `error`, `warn` or `info` (a weak signal, not
 counted), or `note`: a known false error or warning of the per-sheet allow list (sprite_lint_allow.py), printed with
 its reason and not counted; a sorted table on stdout, `--json` writes {sheet: {frame: [{check, severity, reason, value}]}}, `--strips`
-a review PNG per flagged sheet.
+a review PNG per flagged sheet. A sheet directory's id is its `character`, else its path under `approved/`
+(`warrior/hw`; strip file `warrior_hw.png`), so several HW directories in one run keep their own results.
 Exit 0 always (a lint, not a gate): wire it into an import as a gate by reading the JSON.
 """
 from __future__ import annotations
@@ -25,10 +26,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 if str(HERE.parent) not in sys.path:                      # run as a script: make the `gen` package importable
     sys.path.insert(0, str(HERE.parent))
-from gen.sprite_lint_allow import allow_key, apply_allow  # noqa: E402
+from gen.sprite_lint_allow import apply_allow  # noqa: E402
 from gen.sprite_lint_atlas import ATLAS, Atlas, sequences_of  # noqa: E402
 from gen.sprite_lint_checks import Sheet, lint  # noqa: E402
-from gen.sprite_lint_strips import read_sheet_dir, write_strip  # noqa: E402
+from gen.sprite_lint_strips import dir_id, read_sheet_dir, strip_path, unique_id, write_strip  # noqa: E402
 
 QUIET = ("info", "note")           # not counted as a flag: a weak signal, an allowed false error
 SKIP = ("idle_", "daze")            # breathing / orbit / daze frames: not part of a checked sequence
@@ -80,7 +81,7 @@ def main(argv: list[str] | None = None) -> int:
     t0 = time.time()
     sheets: list[Sheet] = [dir_sheet(Path(d)) for d in a.sheet]
     dir_sheets = list(sheets)
-    keys = {id(s): allow_key(Path(d)) for s, d in zip(sheets, a.sheet)}   # the allow list's key: <class>/hw
+    keys = {id(s): dir_id(Path(d)) for s, d in zip(sheets, a.sheet)}   # the allow list's key: <class>/hw
     if a.ids or a.all:
         atlas = Atlas(a.atlas)
         ids = sorted(atlas.sheets) if a.all else a.ids
@@ -93,6 +94,7 @@ def main(argv: list[str] | None = None) -> int:
     results: dict[str, dict[str, list[dict]]] = {}
     unused: list[tuple[str, str, str, str]] = []
     for s in sheets:
+        s.sid = unique_id(s.sid, results)   # two sheets of one run never share a row, a JSON key or a strip file
         res = lint(s)
         if s in dir_sheets:   # drawn keys only, no in-betweens: a key-to-key jump is expected, the atlas judges motion
             for fl in res.values():
@@ -104,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
         if a.strips and any(f["severity"] not in QUIET for fl in res.values() for f in fl):
             shown = {f: [x for x in fl if x["severity"] not in QUIET] for f, fl in res.items()}
             shown = {f: v for f, v in shown.items() if v}
-            write_strip(Path(a.strips) / f"{s.sid}.png", s.sid, s.frames, s.sequences, shown)
+            write_strip(strip_path(Path(a.strips), s.sid), s.sid, s.frames, s.sequences, shown)
     print("\n".join(table(results)))
     for sheet, frame, check, _ in unused:
         print(f"sprite_lint: unused allow row {sheet} {frame} {check} (the flag is gone: drop the row)")

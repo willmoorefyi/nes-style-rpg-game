@@ -1,14 +1,12 @@
 """sprite_lint's per-sheet allow list: the known false errors, each with its reason (RA-I-317, 2026-12-23).
 
 A row is (sheet, frame, check, reason). `sheet` is the sheet's allow key: an atlas id, or for `--sheet DIR` the
-directory under `approved/` (`shieldmaiden/hw`); `frame` and `check` are the lint's own names, as its table prints
+directory under `approved/` (`shieldmaiden/hw`, sprite_lint_strips.dir_id); `frame` and `check` are the lint's own names, as its table prints
 them. A listed error or warning becomes a `note` (printed with the reason, kept in the JSON with `allowed`), so an
 import can require 0 errors. A row is for a flag a person looked at and judged false: never list a real defect, and
 drop a row when its sheet is redrawn (a row that matches nothing is reported as unused).
 """
 from __future__ import annotations
-
-from pathlib import Path
 
 _SHIELD = "the shield is thrust forward on the same arm (no hand change)"
 _RUNE = "the shield is before the body on READY and drawn back on the same arm in the cut (seen by eye)"
@@ -28,16 +26,6 @@ ALLOW: tuple[tuple[str, str, str, str], ...] = (
     ("samurai/hw", "mv_thrust_k2", "strip", _SAYA),
     ("samurai/hw", "mv_thrust_k3", "strip", _SAYA),
 )
-
-
-def allow_key(d: Path) -> str:
-    """The allow key of a sheet directory: its path under `approved/`, else its name."""
-    parts = d.resolve().parts
-    if "approved" in parts:
-        i = len(parts) - 1 - parts[::-1].index("approved")
-        if i + 1 < len(parts):
-            return "/".join(parts[i + 1:])
-    return d.name
 
 
 def apply_allow(key: str, res: dict[str, list[dict]], allow=ALLOW) -> list[tuple[str, str, str, str]]:
