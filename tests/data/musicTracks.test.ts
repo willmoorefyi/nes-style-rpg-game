@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 
-interface Row { ok: boolean; problems: string[]; voices: number; seconds: number; loop: boolean; loop_start: number }
+interface Row { ok: boolean; problems: string[]; voices: number; seconds: number; loop: boolean; loop_start: number; bpm: number; key: string }
 interface VoiceRow { ok: boolean; problems: string[]; worst_cents?: number; lanes?: number }
 
 const DEMOS = ['demo_battle', 'demo_town', 'demo_title'];
@@ -49,6 +49,24 @@ describe('SNES-route music tracks (MUSIC_PLAN 5.6)', () => {
     for (const [id, row] of Object.entries(report)) if (row.loop) expect(row.seconds - row.loop_start, id).toBeGreaterThanOrEqual(60);
     expect(report.demo_battle.loop_start).toBeCloseTo((4 * 4 * 60) / 164, 4);
     expect(report.demo_town.loop_start).toBe(0);
+  });
+
+  it('tranche 4 (towns and castle): the five tracks are SNES-route songs at their rows\' tempo and key, in the manifest', () => {
+    const rows: Array<[string, number, string]> = [
+      ['town', 104, 'F major'], ['town_elf', 88, 'E major'], ['town_blight', 72, 'D minor'],
+      ['town_far', 144, 'Bb major'], ['castle', 84, 'Bb major'],        // town_far: 6/8, a dotted quarter = 96
+    ];
+    for (const [id, bpm, key] of rows) {
+      expect(report[id], id).toBeDefined();
+      expect(report[id].bpm, id).toBe(bpm);
+      expect(report[id].key, id).toContain(key);
+      expect(Object.keys(manifest.music), id).toContain(id);
+      expect(existsSync(`assets/audio/music/${id}.ogg`), id).toBe(true);
+    }
+    const legacy = readFileSync('assets-src/audio/songs_legacy_towns.py', 'utf-8');
+    expect(legacy).toContain('def town()');
+    expect(legacy).toContain('def castle()');
+    expect(readFileSync('assets-src/audio/__init__.py', 'utf-8')).not.toMatch(/import[^)]*songs_legacy/);
   });
 
   it('a loop start in the manifest is the one its song gives, and no test phrase is in the manifest or built into assets/', () => {
