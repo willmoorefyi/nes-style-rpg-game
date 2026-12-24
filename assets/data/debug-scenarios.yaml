@@ -8136,6 +8136,20 @@
   items: { potion: 5 }
   gold: 100
   enemies: [ogre, ogre, ogre, ogre]
+# The plague doctor's censer swing (the flail move) in a Remix battle: its key 1 hangs the head straight down between
+# the legs (weapon-motion.yaml twoStick.swing.heads). The class is not on the flail's line, so each shows its flail
+# (showWeapon) over a staff: a steel one, a dark one, and the threshing flail.
+- id: remix_plague_doctor_flail
+  name: RW - Remix, plague doctors swinging flails (a morning star, the dark Skullbreaker, a threshing flail) against two ogres
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: plague_doctor, name: PLGD, level: 22, equipment: [staff, cloth], spells: [], showWeapon: morning_star }
+    - { class: plague_doctor, name: PLGD2, level: 22, equipment: [staff, cloth], spells: [], showWeapon: skullbreaker }
+    - { class: plague_doctor, name: PLGD3, level: 22, equipment: [staff, cloth], spells: [], showWeapon: threshing_flail }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre]
 - id: remix_heroes_battle
   name: B5 - Remix, the heroes' side (an ogre mage's ICE2 and two ogres on plate, leather and robes; a healer with CURE2 and HEAL; potions heal 30 %)
   mode: battle
