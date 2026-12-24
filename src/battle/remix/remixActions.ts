@@ -27,6 +27,7 @@ import type { AtbClock, Speed } from './AtbClock.js';
 import type { AtbRules, RemixBattleRules } from '../../types/remix.js';
 import { STAGGERED, WEAK, executeRemixAttack, executeRemixEnemyAttack, fillAfterFight, remixHits, resolveRemixEnemyAttack } from './remixFight.js';
 import { executeSlam } from '../slamAttack.js';
+import { offhandFactor, offhandStriker, strikeBoth } from './offhandStrike.js';
 import type { BattleRows } from './remixRows.js';
 import type { BattleMarks } from './remixMarks.js';
 
@@ -50,6 +51,8 @@ export interface ActionDeps {
   /** Abilities step A4: cooldowns, Break's stacks, Shout's aim. */
   abilities: AbilityState;
   stagger: (enemyId: string) => boolean;
+  /** Plan E13: whether the hero's Fight plays a `place: dual` move (absent: any second weapon strikes). */
+  dual?: (heroId: string) => boolean;
   hit: PhysicalHitDeps;
   executor: SpellExecutor;
   canRun: boolean;
@@ -90,10 +93,22 @@ export function resolveCommand(d: ActionDeps, cmd: BattleCommand, isEnemy: boole
     const steadied = GUNS.includes(hero.getEquipped('weapon')?.family ?? '') && d.marks.isSteady(cmd.actorId) ? d.marks.takeSteady(cmd.actorId) : 0;
     const gun = GUNS.includes(hero.getEquipped('weapon')?.family ?? '');
     const mods = { ...d.abilities.strike(cmd.actorId, target.id), ...(gun && d.abilities.roundOf(cmd.actorId) ? { element: d.abilities.roundOf(cmd.actorId) } : {}) };   // step A5b: Rounds
-    const key = executeRemixAttack(d.hit, cmd.actorId, target.id, d.rows.heroStrike(cmd.actorId, target, ranged) * d.marks.strike(cmd.actorId) * (steadied || 1), d.battle?.stagger?.pierce,
-      steadied ? { ...mods, armour: 0 } : mods);
+    const marks = d.marks.strike(cmd.actorId);
+    // plan E13: on a `place: dual` move a second weapon strikes too, a Fight of its own under the off hand's factor
+    // (its own reach for the rows and its own Rounds; a steadied shot is the main hand's)
+    const second = d.dual?.(cmd.actorId) === false ? null : offhandStriker(hero);
+    const keys = strikeBoth(d.hit, cmd.actorId, second, (hit, off) => {
+      if (!off) {
+        return executeRemixAttack(hit, cmd.actorId, target.id, d.rows.heroStrike(cmd.actorId, target, ranged) * marks * (steadied || 1), d.battle?.stagger?.pierce,
+          steadied ? { ...mods, armour: 0 } : mods);
+      }
+      const piece = second?.getEquipped('weapon');
+      const round = GUNS.includes(piece?.family ?? '') ? d.abilities.roundOf(cmd.actorId) : undefined;
+      return executeRemixAttack(hit, cmd.actorId, target.id, d.rows.heroStrike(cmd.actorId, target, piece?.reach === 'ranged') * marks * offhandFactor(hero),
+        d.battle?.stagger?.pierce, { ...d.abilities.strike(cmd.actorId, target.id), ...(round ? { element: round } : {}) });
+    });
     if (steadied && d.missed()) d.marks.steady(cmd.actorId, steadied);   // a miss keeps the mark for the next shot
-    if (key && target.currentHp > 0 && d.stagger(target.id)) d.say(STAGGERED);
+    if (keys.includes(true) && target.currentHp > 0 && d.stagger(target.id)) d.say(STAGGERED);
   } else if (enemy && cmd.type === 'fight' && cmd.targetId && (d.rows.on || d.battle?.heroes)) {
     const struck = guardFor(d, cmd.targetId);   // abilities step A4b: a Sentinel or a Cover takes the strike
     executeRemixEnemyAttack(d.hit, enemy.id, struck, d.rows.enemyStrike(enemy, struck) * d.marks.taken(struck), d.battle?.heroes);

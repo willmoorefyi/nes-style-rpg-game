@@ -2453,7 +2453,7 @@
    "id": "ra-rd-abyssal_knight"
   },
   "aeronaut": {
-   "doc": "docs/REMIX_GEAR_PLAN.md",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "acfe93820a6e40e2f9636ba5c4e654b96d7f9c4d",
    "frames": {
     "atk_follow": "cfd84933.6be9605e.54c79d92",
@@ -2498,8 +2498,8 @@
     "walk_c": "c29c815e.711da1fc.2490d31d",
     "walk_d": "09cbbdd4.711da1fc.ac62cc56"
    },
-   "hold": "00eab48d78ac8bd45332a7704857f6275e9d3acf",
-   "id": "ra-rg-merge-aeronaut"
+   "hold": "3dec39953aee82f3f94fb15abc379e8490d5fa06",
+   "id": "ra-i-229-aeronaut"
   },
   "android": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
@@ -2545,14 +2545,14 @@
    "id": "ra-sr-android"
   },
   "apothecary": {
-   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "4157c625d12273392d5ba8c0fd053d142a64d28b",
    "frames": {
     "atk_follow": "e6f82f54.711da1fc.-",
-    "atk_mid": "5cb789c3.711da1fc.2c1b066e",
+    "atk_mid": "5cb789c3.bf9d381c.1b1826d0",
     "atk_wind1": "81d61458.dfaf869b.c2d720a5",
     "atk_wind2": "d8a4ecf3.6cb4180a.44ea5d53",
-    "attack": "d6f6ed30.711da1fc.36d4051d",
+    "attack": "d6f6ed30.17c289f4.e014b972",
     "cast": "7aaf0ea3.711da1fc.2e851fee",
     "cast_gather": "2f7b278e.b5c76334.bb34dec7",
     "cast_release": "18c71ab2.711da1fc.ba8b42dd",
@@ -2575,10 +2575,10 @@
     "mv_flick_k2": "81017540.711da1fc.0cec7559",
     "mv_flick_k3": "655eb760.711da1fc.164a7aea",
     "mv_lob_b1": "81d61458.dfaf869b.c2d720a5",
-    "mv_lob_b2": "5cb789c3.711da1fc.2c1b066e",
+    "mv_lob_b2": "5cb789c3.bf9d381c.1b1826d0",
     "mv_lob_b3": "3beb2f28.711da1fc.-",
     "mv_lob_k1": "d8a4ecf3.6cb4180a.44ea5d53",
-    "mv_lob_k2": "d6f6ed30.711da1fc.36d4051d",
+    "mv_lob_k2": "d6f6ed30.17c289f4.e014b972",
     "mv_lob_k3": "e6f82f54.711da1fc.-",
     "offhand": "e4cde592.711da1fc.113694d0",
     "ready": "daff3e62.41ef03cd.373ea7db",
@@ -2590,8 +2590,8 @@
     "walk_c": "e76b4f0b.711da1fc.9da82666",
     "walk_d": "3a7a40ee.69015914.7297c5a5"
    },
-   "hold": "f09dd1dbd71ea4fcd0d633a929f6eb4e8c1cc4a4",
-   "id": "ra-rd-apothecary"
+   "hold": "8818cee2a63175d7f0934f91340e11d3d2f4bf82",
+   "id": "ra-i227-apothecary"
   },
   "arquebusier": {
    "doc": "docs/REMIX_GEAR_PLAN.md",
@@ -3702,7 +3702,7 @@
    "id": "ra-f2-gravity_adept-d2"
   },
   "hunter": {
-   "doc": "docs/REMIX_GEAR_PLAN.md",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "a586b91c8a38793f85be7f30078223e8cd454c96",
    "frames": {
     "atk_follow": "bf05cafb.711da1fc.66df1428",
@@ -3747,12 +3747,12 @@
     "walk_c": "0a3b12d4.711da1fc.2a2da39d",
     "walk_d": "87c616b6.711da1fc.1b6ea463"
    },
-   "hold": "7c4e032e0364fa7f9d6ee40da44cce3d449e4a6e",
-   "id": "ra-rg-merge-hunter"
+   "hold": "5c51830237c2cbbd5c27bbb45417a6780ec6b0f8",
+   "id": "ra-i-229-hunter"
   },
   "inquisitor": {
-   "doc": "docs/REMIX_GEAR_PLAN.md",
-   "entry": "72656b3ee56fd580db2cf62f5bf0904cf5e07898",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md RA-I-047: the walk redrawn as W2, the far hand on the rod on all four keys (the user's ruling A6, 2026-12-23)",
+   "entry": "2922c496bcd49d470ad8ebc9f46b81595d2d09b2",
    "frames": {
     "atk_follow": "dc179db0.a146746a.5b7d1faa",
     "atk_mid": "3ae82ff9.ad260ee9.413a3bd8",
@@ -3797,13 +3797,13 @@
     "ready_gauge": "49e08f75.711da1fc.87800eaf",
     "victory": "17eb8a74.711da1fc.f74c9389",
     "victory_b": "20880532.ee53d521.1e60fbbb",
-    "walk_a": "022d83a3.d5668c42.155b9c7a",
-    "walk_b": "1ce73fd7.dc69f3f8.1f39958e",
-    "walk_c": "f4bb9fea.0d2b37b6.d5226039",
-    "walk_d": "d9fd0e1b.7f96af4e.2a0ee445"
+    "walk_a": "81752c29.847cb2e8.8467c385",
+    "walk_b": "fe9e2b94.908b94e1.896bdeb9",
+    "walk_c": "4b9cf18a.f019a0e1.f5020ba3",
+    "walk_d": "0b482b5e.a7e71f00.4e1e6203"
    },
-   "hold": "6d41b00a01911f265ad67651fece797471067058",
-   "id": "ra-rg-merge-inquisitor"
+   "hold": "823be5ede294f726a28276e7d81935af4816f12c",
+   "id": "tf-5s2-inquisitor-w2"
   },
   "knight": {
    "doc": "D-HW44 item 4: the staff is in front of the body on ready_gauge (pole group), the fist over",
@@ -4348,14 +4348,14 @@
    "id": "ra-rd-paladin"
   },
   "plague_doctor": {
-   "doc": "shared-rod import (ruling 2026-12-21)",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "f97ab6d1a9cf3e1424f593f7af4c2444c5c361d9",
    "frames": {
     "atk_follow": "33a9d499.711da1fc.-",
-    "atk_mid": "ba563e0c.711da1fc.7c4c5e7e",
+    "atk_mid": "ba563e0c.e74c5d6b.071a4534",
     "atk_wind1": "a739b16c.bbf283ca.003072eb",
     "atk_wind2": "b7c13df6.ed09d8bd.2bee9991",
-    "attack": "65c48ccc.711da1fc.69eda7c7",
+    "attack": "65c48ccc.766f5829.8083067d",
     "cast": "94693263.711da1fc.ab8a8190",
     "cast_gather": "bee47252.0e52e145.2dd8a261",
     "cast_release": "f8434ac0.711da1fc.f4f51f02",
@@ -4390,10 +4390,10 @@
     "mv_flick_k2": "89e68cfb.711da1fc.938f2c63",
     "mv_flick_k3": "0144c71c.711da1fc.f91755cf",
     "mv_lob_b1": "a739b16c.bbf283ca.003072eb",
-    "mv_lob_b2": "ba563e0c.711da1fc.7c4c5e7e",
+    "mv_lob_b2": "ba563e0c.e74c5d6b.071a4534",
     "mv_lob_b3": "37b0e4cd.711da1fc.-",
     "mv_lob_k1": "b7c13df6.ed09d8bd.2bee9991",
-    "mv_lob_k2": "65c48ccc.711da1fc.69eda7c7",
+    "mv_lob_k2": "65c48ccc.766f5829.8083067d",
     "mv_lob_k3": "33a9d499.711da1fc.-",
     "offhand": "c9b36cd5.711da1fc.c56ca305",
     "ready": "307dc7b4.8ba10d42.9b5e5849",
@@ -4405,11 +4405,11 @@
     "walk_c": "6c442438.13f7d661.6b05b911",
     "walk_d": "e9692bae.ff87a372.7d820d59"
    },
-   "hold": "3cdee7d387939c2c2be496ecffe573d1d2ff27cf",
-   "id": "ra-sr-plague_doctor"
+   "hold": "648c05a2d390ccbe30152d237c3236807c15dba9",
+   "id": "ra-i227-plague_doctor"
   },
   "ranger": {
-   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "f7ff804860cb49daf0efe50c280ecace546a46e4",
    "frames": {
     "atk_follow": "04bafe4a.711da1fc.a8c5d6c7",
@@ -4460,8 +4460,8 @@
     "walk_c": "7ef9384f.711da1fc.8d417e46",
     "walk_d": "4dbad652.711da1fc.1c87e755"
    },
-   "hold": "672b5be1187941aedc608cfe42957bb505e830c9",
-   "id": "ra-rd-ranger"
+   "hold": "0122e5ebd37353e95afb1b12ae777d02b936958a",
+   "id": "ra-i-229-ranger"
   },
   "red_mage": {
    "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (third review, bare copies batch 3)",
@@ -5622,9 +5622,9 @@
  },
  "weapons": {
   "files": {
-   "weapons-ai.json": "8a704a6b06cc682ff9d0e7b8d588de5c28c5a23d",
-   "weapons-ai.png": "718183c7aa136e985df5174e67d5fa7fa7e48c23"
+   "weapons-ai.json": "d29798cab448b40eacf11d70fb73ddc05bcbf638",
+   "weapons-ai.png": "efec4738d4f8ada17b6cbbe8fed9d8da71000ece"
   },
-  "why": "D-HW35 (user ruling 2026-12-12): heal_staff, mage_staff and wizard_staff are full-length staves (gen/weapons.yaml length: staff; gen/weapon_lengthen.py), 32 -> 57 px in every frame. No hero frame or grip changes; the baseline keeps the pre-batch-D weapon sha1s. D-HW45 (user ruling 2026-12-18): the nunchaku's 32 angle slots hold one stick (cut from its `wind` frame) instead of `rest`, a chain link is added (`twoStick`), and the iron nunchaku is metal throughout (gen/weapons.yaml metal: true); every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. D-HW46 (user ruling 2026-12-18, the w5 pilot): iron_sword, mythril_sword, coral_sword, flame_sword, ice_brand and were_sword are drawn on their own shapes (sheet w5) inside the long sword's envelope (gen/weapon_envelope.py) instead of recolours of it; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. D-HW46, sheets w6, w6b, w7, w8, w8b (2026-12-18): dragon_sword, rune_sword, vorpal_sword, bane_sword, falchion, scimitar, the five staves beside the plain staff (all five lengthened to the staff's exact length, `length: staff`), mythril_knife, rune_knife, dragon_claw, silver_axe and mythril_hammer (the last two cut at scale 1) are drawn on their own shapes inside their family's envelope. No hero frame or grip changes. Pass RG (2026-12-20, docs/REMIX_GEAR_PLAN.md 10): the five Remix spears (javelin, pilum, mythril_spear, trident, gungnir; sheet w9) are added; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. Pass RG, the chakram pilot (2026-12-20, docs/REMIX_GEAR_PLAN.md 11): the five Remix chakrams (throwing_ring, steel_chakram, mythril_chakram, moonring, rising_sun; sheet w10) are added; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. Pass RG, the remaining Remix families (2026-12-20, docs/REMIX_GEAR_PLAN.md 12): the 47 weapons of the polearm, bow, crossbow, musket, whip, mace, flail, kusarigama, scythe, pistol and orb families (sheets w11, w12c, w13 to w21) are added; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. Pass RG (2026-12-20, docs/REMIX_GEAR_PLAN.md 13): the 23 new Remix weapons of the sword, great sword, katana, rapier, knife, claw, axe, hammer and staff families (sheets w22 to w25) are added; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. Pass RA E1 (docs/REMIX_ATTACK_PLAN.md, 2026-12-20): the preview-only weapons of assets/data/preview-weapons.yaml are added as family stand-ins (`standIn: true`): preview_spear and preview_bow cut from the staff, preview_crossbow and preview_orb from the rod, preview_mace from the hammer, preview_chakram from the knife; preview_whip is the nunchaku's own art (its named frames, stick and link; not marked a stand-in); every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. The merge of pass RG into pass RA (2026-12-23): the atlas is rebuilt from both passes' sources (the Remix weapons and the preview stand-ins together); every weapon's frames are px-identical to its pass's own build (re-packed). Merge follow-up (2026-12-23): the six stand-in rows preview_spear, preview_bow, preview_crossbow, preview_orb, preview_mace and preview_chakram are removed (their families' Remix items are drawn); no other weapon's frames change. Pass RW (2026-12-23, docs/REMIX_GEAR_PLAN.md 14): the five bows are redrawn at a bow's length, belly down (sheet w27; the w12c rows retired) with a drawn set (w27b); the harpoons and flasks (w30), the instruments and tomes (w28), the tools (w29) and the fans (w29b) are added; the five whips gain named frames (coiled w31, wound back w32, their own image as the snap); the five flails are split into a handle, a link and a head with the whole flail as the drawn set; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. Pass RA after pass RW (2026-12-23): the stand-in `preview_whip` is removed (the drawn whips carry their named frames); every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. RA-I-221 (2026-12-23): the five whips' coiled `rest` frames are cut larger from the same sheet w31 (weapon_shapes.yaml scale 0.775 -> 1.3: 11 x 18 -> about 17 x 29 px, the coil at least 16 px wide); every other frame is px-identical (re-packed). No hero frame or grip changes."
+  "why": "D-HW35 (user ruling 2026-12-12): heal_staff, mage_staff and wizard_staff are full-length staves (gen/weapons.yaml length: staff; gen/weapon_lengthen.py), 32 -> 57 px in every frame. No hero frame or grip changes; the baseline keeps the pre-batch-D weapon sha1s. D-HW45 (user ruling 2026-12-18): the nunchaku's 32 angle slots hold one stick (cut from its `wind` frame) instead of `rest`, a chain link is added (`twoStick`), and the iron nunchaku is metal throughout (gen/weapons.yaml metal: true); every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. D-HW46 (user ruling 2026-12-18, the w5 pilot): iron_sword, mythril_sword, coral_sword, flame_sword, ice_brand and were_sword are drawn on their own shapes (sheet w5) inside the long sword's envelope (gen/weapon_envelope.py) instead of recolours of it; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. D-HW46, sheets w6, w6b, w7, w8, w8b (2026-12-18): dragon_sword, rune_sword, vorpal_sword, bane_sword, falchion, scimitar, the five staves beside the plain staff (all five lengthened to the staff's exact length, `length: staff`), mythril_knife, rune_knife, dragon_claw, silver_axe and mythril_hammer (the last two cut at scale 1) are drawn on their own shapes inside their family's envelope. No hero frame or grip changes. Pass RG (2026-12-20, docs/REMIX_GEAR_PLAN.md 10): the five Remix spears (javelin, pilum, mythril_spear, trident, gungnir; sheet w9) are added; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. Pass RG, the chakram pilot (2026-12-20, docs/REMIX_GEAR_PLAN.md 11): the five Remix chakrams (throwing_ring, steel_chakram, mythril_chakram, moonring, rising_sun; sheet w10) are added; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. Pass RG, the remaining Remix families (2026-12-20, docs/REMIX_GEAR_PLAN.md 12): the 47 weapons of the polearm, bow, crossbow, musket, whip, mace, flail, kusarigama, scythe, pistol and orb families (sheets w11, w12c, w13 to w21) are added; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. Pass RG (2026-12-20, docs/REMIX_GEAR_PLAN.md 13): the 23 new Remix weapons of the sword, great sword, katana, rapier, knife, claw, axe, hammer and staff families (sheets w22 to w25) are added; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. Pass RA E1 (docs/REMIX_ATTACK_PLAN.md, 2026-12-20): the preview-only weapons of assets/data/preview-weapons.yaml are added as family stand-ins (`standIn: true`): preview_spear and preview_bow cut from the staff, preview_crossbow and preview_orb from the rod, preview_mace from the hammer, preview_chakram from the knife; preview_whip is the nunchaku's own art (its named frames, stick and link; not marked a stand-in); every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. The merge of pass RG into pass RA (2026-12-23): the atlas is rebuilt from both passes' sources (the Remix weapons and the preview stand-ins together); every weapon's frames are px-identical to its pass's own build (re-packed). Merge follow-up (2026-12-23): the six stand-in rows preview_spear, preview_bow, preview_crossbow, preview_orb, preview_mace and preview_chakram are removed (their families' Remix items are drawn); no other weapon's frames change. Pass RW (2026-12-23, docs/REMIX_GEAR_PLAN.md 14): the five bows are redrawn at a bow's length, belly down (sheet w27; the w12c rows retired) with a drawn set (w27b); the harpoons and flasks (w30), the instruments and tomes (w28), the tools (w29) and the fans (w29b) are added; the five whips gain named frames (coiled w31, wound back w32, their own image as the snap); the five flails are split into a handle, a link and a head with the whole flail as the drawn set; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. Pass RA after pass RW (2026-12-23): the stand-in `preview_whip` is removed (the drawn whips carry their named frames); every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. RA-I-221 (2026-12-23): the five whips' coiled `rest` frames are cut larger from the same sheet w31 (weapon_shapes.yaml scale 0.775 -> 1.3: 11 x 18 -> about 17 x 29 px, the coil at least 16 px wide); every other frame is px-identical (re-packed). No hero frame or grip changes. RA-I-228 (2026-12-23): the five muskets are cut longer from the same sheet w14 (gen/weapon_shapes.yaml scale): matchlock 38 -> 56 px, arquebus 42 -> 57, mythril_musket 46 -> 58, blunderbuss 32 -> 47, long_rifle 52 -> 60, to the long-gun rods of the arquebusier line (56 to 59 px on the fire keys); every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. RA-I-228, the slim sheet (user ruling 2026-12-24: the length is right, the guns are too chunky): the five muskets are cut from their slim redraw, sheet w14b (gen/weapon_shapes.yaml, no scale; `dot_halo: 5` in-paints the grip dot's blurred rim), at the same lengths and grip points and 9 to 10 px tall (were 15 to 19): matchlock 54 x 10, arquebus 56 x 9, mythril_musket 58 x 9, blunderbuss 46 x 10, long_rifle 58 x 10; sheet w14 stays tracked, retired; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. RA-I-223 (2026-12-24, the user's choice 2A of 2026-12-23): the silver harp and the siren's lyre are cut from the new sheet w28c (light strings across the opening, a short handle carrying the grip dot; 28 x 16 -> 28 x 18 and 30 x 16 -> 30 x 18 px), their w28 rows kept as silver_harp_w28 and sirens_lyre_w28 (retired, not cut into the atlas); the mandolin and every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. RA-I-225 (2026-12-24): the three kit tools (tool_roll, mythril_tools, masters_kit) are redrawn stubby and thick on their own sheet w29c (weapon_shapes.yaml scale 0.42, dot_halo 6: 27 px long, the handle 5 px and the head 11 to 12 px thick inside the outline, where the w29 cuts were 2 px; the w29 rows are retired as `*_w29`); every other weapon's frames are px-identical (re-packed). No hero frame or grip changes."
  }
 }

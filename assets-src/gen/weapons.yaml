@@ -160,7 +160,7 @@ weapons:
   rowan_staff: {shape: rowan_staff, envelope: staff, length: staff}
   judgement_staff: {shape: judgement_staff, length: staff}   # the staff's length and grip; the scales head is taller than the envelope allows
   # pass RW (docs/REMIX_GEAR_PLAN.md 14): the harpoons and flasks (sheet w30) and the off-hand pieces a move shows as
-  # a weapon: instruments and tomes (w28), tools (w29), fans (w29b)
+  # a weapon: instruments and tomes (w28), tools (w29c since RA-I-225; were w29), fans (w29b)
   fishing_harpoon: {shape: fishing_harpoon}
   whalers_harpoon: {shape: whalers_harpoon}
   leviathan_spine: {shape: leviathan_spine}
