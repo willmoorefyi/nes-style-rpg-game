@@ -1,11 +1,13 @@
 /**
- * The scanner of the rename guard (pass RN, docs/RENAME_PLAN.md section 6): walks the checkout and counts, per file,
- * the lines (and the file's own name) that still carry the old name. Used by tests/data/renameGuard.test.ts and by the
+ * The scanner of the rename guard (pass RN, docs/RENAME_PLAN.md section 6): lists the checkout's files (from git, so
+ * that ignored, machine-local files are never read) and counts, per file, the lines (and the file's own name) that
+ * still carry the old name. Used by tests/data/renameGuard.test.ts and by the
  * recorder scripts/rename-guard.ts; the recorded counts are tests/data/renameAllow.ts.
  *
  * Every pattern is built from parts, so that this file holds none of them.
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { lstatSync, readdirSync, readFileSync } from 'node:fs';
 
 const T = 'f'.repeat(2); // the two-letter token, lower case
 const TU = T.toUpperCase();
@@ -110,10 +112,11 @@ export function nameMatches(name: string): boolean {
   return R_ANY.test(name) && (R_WORDS.test(name) || R_AFFIX.test(name) || R_TACTICS.test(name) || R_FOLDER.test(name) || hasTokenNumber(name));
 }
 
-/** Skipped at any depth. */
+/** Skipped at any depth (git lists the lock file; the others only matter to the fallback walk). */
 const SKIP_NAMES = new Set(['node_modules', '.git', 'dist', '__pycache__', '.DS_Store', 'package-lock.json']);
 /**
- * Skipped by path: the worktrees, the render cache (hash names) and the folders .gitignore keeps local to a machine.
+ * Skipped by path: the worktrees, the render cache (hash names) and the folders .gitignore keeps local to a machine
+ * (the last only matter to the fallback walk: git's list leaves ignored paths out by itself).
  * The allowlist is skipped because it is the record: its keys are the very paths that match.
  */
 const SKIP_PATHS = new Set([
@@ -122,6 +125,55 @@ const SKIP_PATHS = new Set([
   'tests/data/renameAllow.ts',
 ]);
 const BINARY = /\.(png|jpe?g|gif|webp|ico|ogg|wav|mp3|ttf|woff2?|zip|gz|pdf|tsbuildinfo)$/i;
+/** A file with a NUL in its first bytes is binary whatever its name (a database, an archive). */
+const SNIFF_BYTES = 8192;
+
+function skipped(path: string): boolean {
+  const parts = path.split('/');
+  let prefix = '';
+  for (const part of parts) {
+    prefix = prefix === '' ? part : `${prefix}/${part}`;
+    if (SKIP_NAMES.has(part) || SKIP_PATHS.has(prefix)) return true;
+  }
+  return false;
+}
+
+/**
+ * The files of the checkout as git sees them: tracked, plus untracked and not ignored (so `.gitignore` and
+ * `.git/info/exclude` decide what is machine-local, not a list kept here). Null when git cannot answer.
+ */
+function gitFiles(root: string): string[] | null {
+  try {
+    const out = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'],
+      { cwd: root, encoding: 'utf-8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
+    return [...new Set(out.split('\0').filter((p) => p !== '' && !p.endsWith('/')))];
+  } catch (error) {
+    console.warn(`renameScan: git ls-files failed, walking the directory instead: ${String(error)}`);
+    return null;
+  }
+}
+
+/** The fallback list, without git: every file under `root` outside the skip lists (symbolic links not followed). */
+function walkFiles(root: string): string[] {
+  const files: string[] = [];
+  const walk = (dir: string): void => {
+    for (const entry of readdirSync(dir === '' ? root : `${root}/${dir}`, { withFileTypes: true })) {
+      const path = dir === '' ? entry.name : `${dir}/${entry.name}`;
+      if (skipped(path)) continue;
+      if (entry.isDirectory()) walk(path);
+      else if (entry.isFile()) files.push(path);
+    }
+  };
+  walk('');
+  return files;
+}
+
+/** The text of a file, or null when it is binary (by its name, or by a NUL in its first bytes). */
+function textOf(file: string): string | null {
+  if (BINARY.test(file)) return null;
+  const bytes = readFileSync(file);
+  return bytes.subarray(0, SNIFF_BYTES).includes(0) ? null : bytes.toString('utf-8');
+}
 
 export interface RenameHit {
   /** 1-based line number; 0 is the file's or folder's own name. */
@@ -146,21 +198,24 @@ export function scanText(path: string, text: string): RenameHit[] {
  */
 export function scanTree(root = '.'): Map<string, RenameHit[]> {
   const found = new Map<string, RenameHit[]>();
-  const walk = (dir: string): void => {
-    for (const entry of readdirSync(dir === '' ? root : `${root}/${dir}`, { withFileTypes: true })) {
-      const path = dir === '' ? entry.name : `${dir}/${entry.name}`;
-      if (SKIP_NAMES.has(entry.name) || SKIP_PATHS.has(path) || entry.isSymbolicLink()) continue;
-      const named: RenameHit[] = nameMatches(entry.name) ? [{ line: 0, text: entry.name }] : [];
-      if (entry.isDirectory()) {
-        if (named.length > 0) found.set(`${path}/`, named);
-        walk(path);
-      } else if (entry.isFile()) {
-        const hits = BINARY.test(entry.name) ? named : [...named, ...scanText(path, readFileSync(`${root}/${path}`, 'utf-8'))];
-        if (hits.length > 0) found.set(path, hits);
-      }
+  const folders = new Set<string>();
+  for (const path of gitFiles(root) ?? walkFiles(root)) {
+    if (skipped(path)) continue;
+    const parts = path.split('/');
+    const name = parts[parts.length - 1];
+    // Not a plain file: a link, a nested checkout, or a tracked file deleted from the disk.
+    if (!lstatSync(`${root}/${path}`, { throwIfNoEntry: false })?.isFile()) continue;
+    const text = textOf(`${root}/${path}`);
+    for (let i = 1; i < parts.length; i += 1) {
+      const folder = parts.slice(0, i).join('/');
+      if (folders.has(folder)) continue;
+      folders.add(folder);
+      if (nameMatches(parts[i - 1])) found.set(`${folder}/`, [{ line: 0, text: parts[i - 1] }]);
     }
-  };
-  walk('');
+    const named: RenameHit[] = nameMatches(name) ? [{ line: 0, text: name }] : [];
+    const hits = text === null ? named : [...named, ...scanText(path, text)];
+    if (hits.length > 0) found.set(path, hits);
+  }
   return new Map([...found].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
 

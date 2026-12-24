@@ -10,9 +10,13 @@
  * The patterns are built from parts here and in the scanner, so that these files hold none of them (the scan reads
  * them too, and they are not in the allowlist).
  *
- * Time (measured at step 1, 2026-12-24, 14 cores): the scan of the tree takes 0.55 s (about 13,000 paths, 5,900 of
- * them text, 59 MB); the file about 0.8 s in the play project. The plan's target is under 3 s.
+ * Time (measured at step 1, 2026-12-24, 14 cores): the scan of the tree takes 0.6 s (git's list of tracked and
+ * untracked-but-not-ignored files, about 5,900 of them text, 59 MB; ignored machine-local files are never read);
+ * the file about 0.9 s in the play project. The plan's target is under 3 s.
  */
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { describe, it, expect } from 'vitest';
 import { RENAME_ALLOW } from './renameAllow.js';
 import { compareToAllowlist, lineMatches, nameMatches, scanText, scanTree, REPLACEMENTS } from '../helpers/renameScan.js';
@@ -39,7 +43,7 @@ describe('the rename guard: the tree', () => {
     }
   });
 
-  it('scans the tree well inside the per-file budget (0.55 s measured; the bound is a hang guard, not a target)', () => {
+  it('scans the tree well inside the per-file budget (0.6 s measured; the bound is a hang guard, not a target)', () => {
     expect(seconds).toBeLessThan(20);
   });
 });
@@ -105,6 +109,29 @@ describe('the rename guard: the rules', () => {
     expect(nameMatches(`STEPS_${T}1_PLAN.md`)).toBe(true);
     expect(nameMatches(`9a${t}54239def487c${t}50d16f.png`)).toBe(false);
     expect(nameMatches('diff1.png')).toBe(false);
+  });
+});
+
+describe('the rename guard: what is scanned', () => {
+  it('reads the files git lists (tracked, and untracked but not ignored), never an ignored or a binary one', () => {
+    const root = mkdtempSync(`${tmpdir()}/rename-scan-`);
+    try {
+      const line = `// ${T}1's rule\n`;
+      execFileSync('git', ['init', '-q'], { cwd: root });
+      for (const dir of ['src', 'local/store', `docs/${t}1-facts`]) mkdirSync(`${root}/${dir}`, { recursive: true });
+      writeFileSync(`${root}/.gitignore`, 'local/\n*.db\n.env*\n');
+      writeFileSync(`${root}/src/tracked.ts`, line);
+      writeFileSync(`${root}/src/untracked.ts`, line);
+      writeFileSync(`${root}/docs/${t}1-facts/a.md`, 'clean\n');
+      writeFileSync(`${root}/local/store/backup.darc`, line); // an ignored folder
+      writeFileSync(`${root}/state.db`, line); // an ignored pattern
+      writeFileSync(`${root}/.env.local`, line);
+      writeFileSync(`${root}/blob.darc`, Buffer.concat([Buffer.from([1, 0, 2]), Buffer.from(line)])); // not ignored, binary
+      execFileSync('git', ['add', 'src/tracked.ts'], { cwd: root });
+      expect([...scanTree(root).keys()]).toEqual([`docs/${t}1-facts/`, 'src/tracked.ts', 'src/untracked.ts']);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
 
