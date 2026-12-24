@@ -311,3 +311,37 @@ describe('SNES-route voices (MUSIC_PLAN 5.1; assets-src/audio/check_voices.py)',
     expect(src).toContain('_kit_phrase("phrase_kit", "kit", True)');
   });
 });
+
+describe('Music tranche 2, the great foes (MUSIC_PLAN 4, 8, 12): fiend, chaos, chaos_final', () => {
+  const report = scoreCheck();
+  const TRANCHE = ['fiend', 'chaos', 'chaos_final'];
+  const loopStart = (id: string) => { const e = manifest.music[id]; return typeof e === 'string' ? 0 : e.loopStart; };
+
+  it.each(TRANCHE)('%s is on the SNES route (it sets max_voices), in the manifest and built', (id) => {
+    expect(Object.keys(report), id).toContain(id);
+    expect(report[id].problems).toEqual([]);
+    expect(Object.keys(manifest.music)).toContain(id);
+    expect(existsSync(pathOf(manifest.music[id]))).toBe(true);
+  });
+
+  it('the rows of the plan: tempo, key, the introductions of 4, 8 and 8 bars, the loops of 64, 91 and 123 s', () => {
+    expect(report.fiend.bpm).toBe(225);                                       // 12/8: a dotted quarter = 150
+    expect(report.fiend.key).toContain('D minor');
+    expect(report.fiend.loop_start).toBeCloseTo((4 * 6 * 60) / 225, 4);
+    expect(report.fiend.seconds - report.fiend.loop_start).toBeCloseTo((40 * 6 * 60) / 225, 1);            // 64.0 s
+    expect(report.chaos.bpm).toBe(132);
+    expect(report.chaos.key).toContain('G minor');
+    expect(report.chaos.loop_start).toBeCloseTo((8 * 4 * 60) / 132, 4);
+    expect(report.chaos.seconds - report.chaos.loop_start).toBeCloseTo((50 * 4 * 60) / 132, 1);            // 90.9 s
+    expect(report.chaos_final.bpm).toBe(172);
+    expect(report.chaos_final.key).toContain('E minor to E major');
+    expect(report.chaos_final.loop_start).toBeCloseTo((8 * 4 * 60) / 172, 4);
+    expect(report.chaos_final.seconds - report.chaos_final.loop_start).toBeCloseTo((88 * 4 * 60) / 172, 1); // 122.8 s
+    for (const id of TRANCHE) expect(loopStart(id), id).toBe(report[id].loop_start);
+  });
+
+  it('boss stays its own track (tranche 1\'s), beside the three', () => {
+    expect(pathOf(manifest.music.boss)).toBe('assets/audio/music/boss.ogg');
+    expect(new Set(['boss', ...TRANCHE].map((id) => pathOf(manifest.music[id]))).size).toBe(4);
+  });
+});

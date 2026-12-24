@@ -60,6 +60,8 @@ export interface EnemyData extends EnemyRosterFields {
   attackAnim?: 'heavy';
   /** A heavy attacker's tint pulse in the raised hold, "#rrggbb" (default #ffb0b0; lighter on pale art, the lich). */
   pulseTint?: string;
+  /** The battle track of a fight this enemy is in (an id of audio-manifest.json; battleMusic.ts). Missing: `boss` or `battle`. */
+  music?: string;
   /** A boss form record (CHAOS_FORMS_PLAN 2.2, 3.6): the id of the battle's first form. Such records have no `num`. */
   formOf?: string;
   /** A colossus form (ColossusView): its art id in assets/sprites/colossus.json. */
