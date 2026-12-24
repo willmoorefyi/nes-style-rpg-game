@@ -1,11 +1,11 @@
-"""Original compositions (pass CG-5): ship, airship, menu.  See songs_field.py for notation.
+"""Original compositions (pass CG-5): ship, airship (the menu is songs_front.py since music tranche 3).  See songs_field.py for notation.
 
 The NES FF1 roles (docs/CLASSIC_GAPS_PLAN.md 8): the world map by ship and by airship, and the field menu.  Original
 music in the house style; no NES melody is used.
 """
 from __future__ import annotations
 
-from .music import Arp, Bass, Drums, P, Pad, Section, Song, Stab, Track
+from .music import Arp, Bass, Drums, P, Pad, Section, Song, Track
 from .songs_field import MAJOR, mode
 
 MIXOLYDIAN = (0, 2, 4, 5, 7, 9, 10)
@@ -86,30 +86,4 @@ def airship() -> Song:
                 reverb=dict(wet=0.16, rt60=1.2), motif="A4-E5-A5 leap, then a climb")
 
 
-# =========================================================================== MENU
-def menu() -> Song:
-    """F major, 84 bpm, 4/4: a quiet music-box waltz of thirds over a harp.  Form A (8) A' (8) = 16 bars, ~46 s."""
-    scale = mode(5, MAJOR)
-    sc = set(scale)
-    tracks = [
-        Track("box", "celesta", pan=0.15, gain=0.55, check=True),
-        Track("box2", "chime", pan=-0.15, gain=0.2, check=True),
-        Track("harp", "harp", pan=-0.3, gain=0.4),
-        Track("bass", "bass", dict(cutoff=700.0, saw_mix=0.1), gain=0.4),
-        Track("pad", "strings", dict(a=0.8, r=1.2, cutoff=1500.0), gain=0.3),
-    ]
-    A = P("A5:4 C6:4 F6:2  E6:4 C6:4 G5:2  F5:4 A5:4 D6:2  C6:4 Bb5:4 A5:2  "
-          "G5:4 Bb5:4 E6:2  D6:4 C6:4 A5:2  Bb5:4 G5:4 E5:4 G5:4  F5:1")
-    CH = "F:1 C:1 Dm:1 F:1 C:1 Dm:1 Gm:1 F:1"
-    harp = Arp([0, 1, 2, 3, 2, 1, 2, 1], step=0.5, lo=53, span=6, vel=0.5)
-    base = dict(harp=harp, bass=Bass([(0, 1.9, "r"), (2, 1.9, "5")], lo=41), pad=Pad(lo=53, count=3, vel=0.6))
-    secs = [
-        Section(8, CH, {**base, "box": A}),
-        Section(8, CH, {**base, "box": A, "box2": A.shift_scale(-2, sc).transpose(12)}, levels={"pad": 1.2}),
-    ]
-    return Song("menu", 84, 4, "F major", scale, tracks, secs,
-                echo=dict(delays=(0.24, 0.3), fb=0.42, wet=0.32, damp=3000.0),
-                reverb=dict(wet=0.22, rt60=1.7), motif="A5-C6-F6 music-box thirds")
-
-
-ALL = dict(ship=ship, airship=airship, menu=menu)
+ALL = dict(ship=ship, airship=airship)

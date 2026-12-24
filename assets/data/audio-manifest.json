@@ -18,8 +18,12 @@
     "temple": "assets/audio/music/temple.ogg",
     "sky": "assets/audio/music/sky.ogg",
     "past": "assets/audio/music/past.ogg",
-    "opening": "assets/audio/music/opening.ogg",
-    "ending": "assets/audio/music/ending.ogg"
+    "opening": {
+      "path": "assets/audio/music/opening.ogg",
+      "loopStart": 10.434785
+    },
+    "ending": "assets/audio/music/ending.ogg",
+    "inn": "assets/audio/music/inn.ogg"
   },
   "sfx": {
     "cursor-move": "assets/audio/sfx/cursor-move.ogg",

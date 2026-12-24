@@ -31,6 +31,7 @@ export function createMockAudio() {
     mute: vi.fn(),
     unmute: vi.fn(),
     isMuted: false,
+    isDisabled: false,
     currentTrack: null,
   };
 }
