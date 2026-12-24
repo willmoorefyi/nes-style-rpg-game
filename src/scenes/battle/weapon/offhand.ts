@@ -1,8 +1,9 @@
 /**
- * Pass RA E7 (docs/REMIX_ATTACK_PLAN.md 5.2): the off-hand weapon of a `dual` class. There is no off-hand equipment
- * slot yet (E10, a Remix phase): a debug scenario's party member may name an `offhand` item, which the scenario
- * loader sets here for the battle view to read (partySpriteView.ts). With none set the off hand shows the hero's own
- * drawn fist and no overlay.
+ * Pass RA E7 (docs/REMIX_ATTACK_PLAN.md 5.2): the off-hand weapon of a `dual` class. In Remix it is what the member
+ * wears in its off-hand slot (task T2: the shield slot of a two-weapon class, access.yaml `offhand`; read by
+ * partySpriteView.ts `offhandOf`). A debug scenario's party member may still name an `offhand` item (previews, and
+ * Classic, which has no such slot): the scenario loader sets it here and it wins over the worn one. With neither the
+ * off hand shows the hero's own drawn fist and no overlay.
  * Beside it, the weapon a scenario's member SHOWS in battle in place of its equipped one (`showWeapon`): the way a
  * normal debug battle draws a preview-weapons.yaml item, which no inventory can hold. Only the view reads it (the
  * overlay and the move its family resolves to); the battle maths stays on the equipped weapon.

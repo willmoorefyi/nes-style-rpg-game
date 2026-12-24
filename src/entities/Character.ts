@@ -2,7 +2,7 @@ import type { CharacterClassData, CharacterSaveData, EquipmentSlot, ItemData, St
 import { ClassRegistry } from '../data/ClassRegistry.js';
 import { ItemRegistry } from '../data/ItemRegistry.js';
 import { StatusTracker, type StatusEffect } from '../battle/StatusEffects.js';
-import { equipClassOf, slotOf } from './EquipmentRules.js';
+import { equipClassOf, fitsOffhand, OFFHAND_SLOT, slotOf } from './EquipmentRules.js';
 import { maxChargesFor, SPELL_LEVELS } from './SpellCharges.js';
 import { poolCasts, poolCost, poolMax } from './magicPool.js';
 import { levelForXp, MAX_LEVEL, xpToReach } from './ExperienceTable.js';
@@ -113,9 +113,10 @@ export class Character {
     return item.usableBy.includes(equipClassOf(this.classData)) || (!!inherited && item.usableBy.includes(inherited));
   }
 
-  /** True if this class may use the item and the item fits `slot` (a cap is never body armour). */
+  /** True if this class may use the item and the item fits `slot` (a cap is never body armour); a two-weapon class
+   *  (Remix, task T2) also holds a weapon of its off-hand families in the shield slot. */
   canEquipIn(slot: EquipmentSlot, item: ItemData): boolean {
-    return this.canEquip(item) && slotOf(item) === slot;
+    return this.canEquip(item) && (slotOf(item) === slot || (slot === OFFHAND_SLOT && fitsOffhand(this.classData, item)));
   }
 
   /** Equip `item` in `slot`. Returns the item it replaced (or null), or false if refused. */

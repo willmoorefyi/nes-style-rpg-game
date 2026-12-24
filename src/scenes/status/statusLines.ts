@@ -1,7 +1,7 @@
 import { castLabel, poolLine } from '../../entities/magicPool.js';
 import type { Character } from '../../entities/Character.js';
 import type { EquipmentSlot } from '../../types/index.js';
-import { SLOT_LABELS } from '../../ui/labels.js';
+import { slotLabel } from '../../ui/labels.js';
 import { partyRowData } from '../../ui/PartyPanel.js';
 import { SpellRegistry } from '../../data/SpellRegistry.js';
 import { SPELL_LEVELS } from '../../entities/SpellCharges.js';
@@ -59,7 +59,7 @@ export function battleLines(c: Character, cuts?: { armourScale: number; wardScal
 
 /** One line per slot: `Weapon: Rapier`. */
 export function equipmentLines(c: Character): string[] {
-  return EQUIPMENT_SLOTS.map((slot) => `${`${SLOT_LABELS[slot]}:`.padEnd(8)}${c.getEquipped(slot)?.name ?? 'None'}`);
+  return EQUIPMENT_SLOTS.map((slot) => `${`${slotLabel(c.classData, slot)}: `.padEnd(8)}${c.getEquipped(slot)?.name ?? 'None'}`);
 }
 
 /** MS-7: one line per spell level the member has charges or spells in: "L1 2/2  CURE, FIRE". */
