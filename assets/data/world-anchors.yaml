@@ -11,7 +11,7 @@
 # pravoka-matoya's distance). The full 31-pair table is in docs/NATURAL_WORLD_PLAN.md, "NW-1 result".
 tolerance: 2
 fit:
-  scale: [0.95, 1.05]                   # s* = sum(d_w * d_r) / sum(d_r^2) over the pairs (pass S1, D-S4: FF1's scale)
+  scale: [0.95, 1.05]                   # s* = sum(d_w * d_r) / sum(d_r^2) over the pairs (pass S1, D-S4: the original's scale)
   longPair: 23                          # a pair is long when s* x d_r >= 23 world cells (20 x 0.86 / 0.735)
   ratio: {long: [0.70, 1.30], short: [0.55, 1.60]}       # r = d_w / (s* x d_r)
   bearing: {long: 40, short: 60}        # max error in compass degrees, min(|d|, 360 - |d|); every pair is checked
@@ -108,11 +108,11 @@ pairs:
   - [pravoka, matoya]
 distanceExempt: []
 # 6.1 step 6: path length in the hop's mode (verifier BFS, docks included) <= factor x the Euclidean distance;
-# airship hops are straight lines and have no detour check. Pass S1 (docs/STEPS_ORIG_PLAN.md 5.3.5): a pair with an FF1
-# approach rule (`Approach`, `world.py`'s `approaches`; its leg's window in assets/data/orig-travel.yaml) is gated
-# there instead (FF1's own detours run to 4.8x), so those pairs left this list
+# airship hops are straight lines and have no detour check. Pass S1 (docs/STEPS_ORIG_PLAN.md 5.3.5): a pair with an approach
+# rule of the original (`Approach`, `world.py`'s `approaches`; its leg's window in assets/data/orig-travel.yaml) is gated
+# there instead (the original's own detours run to 4.8x), so those pairs left this list
 detours:
   - {pair: [pravoka, dwarf], mode: ship+walking, factor: 2.5}
   - {pair: [melmond, sarda], mode: walking, factor: 3.0, via: "through the tunnel"}
   - {pair: [melmond, crescent], mode: ship+walking, factor: 2.5}
-  - {pair: [ice, desert], mode: ship+canoe+walking, factor: 3.5, via: "down R-ice, by sea round the peninsula, up R-volcano (NW2); pass S1: 2.5 -> 3.5, the Cinder Gorge is FF1's long canoe way (5.3.5)"}
+  - {pair: [ice, desert], mode: ship+canoe+walking, factor: 3.5, via: "down R-ice, by sea round the peninsula, up R-volcano (NW2); pass S1: 2.5 -> 3.5, the Cinder Gorge is the original's long canoe way (5.3.5)"}

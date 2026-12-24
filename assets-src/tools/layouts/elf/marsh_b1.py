@@ -6,7 +6,7 @@ A peat bog in a flooded cavern under the fens. Four mud banks stand in black wat
 west and east banks (each with a stair down to its own half of B2) and the north mound, the roof of the drowned
 barrow below. Single-plank boardwalks join them in one ring. Peat shoals spread off the banks; one joins the south
 bank to the west bank, a short cut that burns. Four dead-end boardwalks end at chests, a fifth at a rotten pier, a
-sixth at the sunken shrine isle. Pass S1 (S1-4a, docs/STEPS_ORIG_PLAN.md 4.2): the three floors at FF1's size
+sixth at the sunken shrine isle. Pass S1 (S1-4a, docs/STEPS_ORIG_PLAN.md 4.2): the three floors at the original's size
 (cells >= 2,910, 18 chests, entrance to the bier 140-190 steps, the clear 665-899), chance 8/256.
 """
 from __future__ import annotations
@@ -83,7 +83,7 @@ def build() -> Floor:
     f.npcs += [
         chest("b1_west_sword", "iron_sword", "an Iron Sword", 7, 13),
         chest("b1_east", "antidote", "an Antidote", 56, 13),
-        chest("b1_reed", "tent", "a Tent", 17, 44),               # pass S1 (S1-4a): FF1's size, more chests
+        chest("b1_reed", "tent", "a Tent", 17, 44),               # pass S1 (S1-4a): the original's size, more chests
         chest("b1_north_shield", "iron_shield", "an Iron Shield", 46, 6),
         {"id": "elf_d_fenwarden", "sprite": "guard", "tint": "#7f9a6a", "x": 35, "y": 39, "dialog": talk(
             ["Fenwarden Ysolde: Keep to the planks. The brown shoals look like firm ground, and they eat your boots "
@@ -92,7 +92,7 @@ def build() -> Floor:
             # CS-L331 (classic playtest 2026-12-12, rule 45): no pointer to the keep once the guard falls
             ["Fenwarden Ysolde: The water has gone still since you came up. Whatever kept the barrow is quiet."])},
     ]
-    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U9): FF1's door rooms, unlocked
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U9): the original's door rooms, unlocked
     f.room("south_room", [(22, 23, 31, 27)], [(26, 28)])
     return f
 

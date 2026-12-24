@@ -6,7 +6,7 @@ The mouth opens south (WORLD 4.4: below the cliff rows) into a hall of ice colum
 stands by his sledge. Two branches leave it: north, the cutters' road winds up to the stair chamber (the way down, cut
 into the ice) and its blind cutters' alcove, with a branch off the road down to the meltwater pool (a chest, a
 dead-end drain); west through a gully to the frozen fall's grotto (a chest, and a dead-end spur). Pass S1 (S1-4c,
-docs/STEPS_ORIG_PLAN.md 4.2): the road at FF1's length (B1-B3: the mouth to the eye 236-320 steps, the clear 377-509,
+docs/STEPS_ORIG_PLAN.md 4.2): the road at the original's length (B1-B3: the mouth to the eye 236-320 steps, the clear 377-509,
 14+ chests), chance 8/256; the chests sit close by the ways. Playtest fix 4 (CS-L191): B1's two sealed pockets moved
 down to B3, where B2's thin ice drops you (a fall through ice goes down, never up).
 """
@@ -38,7 +38,7 @@ def build() -> Floor:
     g.rect(GATE[0], 35, GATE[1], H - 1, "-")   # the mouth, up from the hollow
     g.rect(12, 22, 27, 34, "-")          # the hall of ice columns
     g.rect(15, 30, 24, 33, "+")          # a sheet of clear ice before the mouth
-    # north branch (pass S1, S1-4c: FF1's length): the cutters' road winds up to the stair chamber
+    # north branch (pass S1, S1-4c: the original's length): the cutters' road winds up to the stair chamber
     g.rect(19, 17, 20, 21, "-")
     g.rect(19, 17, 41, 18, "-")
     g.rect(40, 11, 41, 16, "-")
@@ -76,7 +76,7 @@ def build() -> Floor:
     f.npcs += [
         chest("b1_grotto_sword", "flame_sword", "a Flame Sword", 7, 28),
         chest("b1_pool", "ether", "an Ether", 33, 21),
-        chest("b1_alcove", "soft", "a Soft", 12, 4),                 # pass S1 (S1-4c): FF1's size, more chests
+        chest("b1_alcove", "soft", "a Soft", 12, 4),                 # pass S1 (S1-4c): the original's size, more chests
         chest("b1_notch", "potion", "a Potion", 43, 11),
         {"id": "fir_d2_cutter", "sprite": "ice_cutter_brannoc", "x": 18, "y": 33, "dialog": talk(
             (DONE, ["Ice-cutter Brannoc: The cold has gone out of the deep ice. You did that, didn't you? The whole "

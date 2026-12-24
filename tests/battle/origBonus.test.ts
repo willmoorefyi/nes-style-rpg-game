@@ -1,7 +1,7 @@
 /**
- * Pass EQ 7.1 (docs/EQUIP_ORIG_PLAN.md): FF1's "strong against" bonus. A weapon that names the enemy's family (or `all`,
+ * Pass EQ 7.1 (docs/EQUIP_ORIG_PLAN.md): the original's "strong against" bonus. A weapon that names the enemy's family (or `all`,
  * Excalibur), or whose element the enemy is weak to, attacks with attack +4 and hit% +40 (so more hits, 1 + hit%/32).
- * The game's old x1.5 family damage bonus is gone; the Mythril weapons no longer slay undead (FF1).
+ * The game's old x1.5 family damage bonus is gone; the Mythril weapons no longer slay undead (the original).
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { Character } from '../../src/entities/Character.js';
@@ -25,7 +25,7 @@ function knight(weapon: string | null): Character {
   return c;
 }
 
-describe('EQ 7.1: the FF1 strong-against bonus', () => {
+describe('EQ 7.1: the original\'s strong-against bonus', () => {
   beforeAll(loadRealRegistries);
 
   it('a family slayer, a weak element and Excalibur are strong; a plain weapon, unarmed and the Mythril Sword are not', () => {

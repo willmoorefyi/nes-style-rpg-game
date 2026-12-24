@@ -2,7 +2,7 @@
 (docs/MUSIC_PLAN.md 15).  Kept, unregistered (`LEGACY`, with songs_legacy_depths.py): nothing here is built; the
 live songs of these ids are songs_depths.py (cave) and songs_lairs.py (volcano).  See songs_field.py for notation.
 
-NES FF1 roles (docs/CLASSIC_GAPS_PLAN.md 8): the caverns' theme (Matoya's cave, the Ice Cave, the waterfall, the dwarf
+The NES original's roles (docs/CLASSIC_GAPS_PLAN.md 8): the caverns' theme (Matoya's cave, the Ice Cave, the waterfall, the dwarf
 hall, the sage's cave, Cardia) and the fire theme (the Earth Cave, Gurgu Volcano, the giant's tunnel).  Original music.
 """
 from __future__ import annotations

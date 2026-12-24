@@ -2,7 +2,7 @@ import { TerrainType } from '../types/index.js';
 import type { MovementMode } from './MovementMode.js';
 import { vehicleTerrainAllows } from '../systems/fieldRulesVehicles.js';
 
-/** Canoe mode (the `canoe` item's ability): River and Lake only, never the sea. FF1 rolls rivers at the land chance (pass S1, D-S2): x1. */
+/** Canoe mode (the `canoe` item's ability): River and Lake only, never the sea. The original rolls rivers at the land chance (pass S1, D-S2): x1. */
 export class CanoeMode implements MovementMode {
   readonly id = 'canoe';
 

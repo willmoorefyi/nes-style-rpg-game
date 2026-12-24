@@ -8,7 +8,7 @@ pool hall, the tide hall, down the sluice to the deep gallery, east and up the r
 the stairwell `down`. West, the sunken library: a corridor to the stacks, rows of shelves standing in the tide with a
 sinkhole among them, south down the copyists' stair to the reading room, and on down four winding aisles to the
 stairwell `down_west`. The routes meet only in the stair room. Ten chests: five in the halls, five in the library
-(S1-4e: the halls and the aisles grown to FF1's size).
+(S1-4e: the halls and the aisles grown to the original's size).
 The whole floor is the boss approach (`canSave: false`).
 """
 from __future__ import annotations
@@ -34,7 +34,7 @@ def halls(f: Floor) -> None:
     for x0 in (29, 34, 39):
         g.rect(x0, 27, x0 + 2, 29, "≈")  # its three pools
     g.rect(33, 32, 33, 33, "_")          # the pool hall's south drain (a dead end)
-    # S1-4e: the halls run on at FF1's size: down to the tide hall, the sluice, the deep gallery, the rising passage
+    # S1-4e: the halls run on at the original's size: down to the tide hall, the sluice, the deep gallery, the rising passage
     g.rect(41, 32, 42, 37, "-")          # the passage south from the pool hall
     g.rect(24, 38, 44, 43, "-")          # the tide hall ...
     for x0 in (29, 37):
@@ -59,7 +59,7 @@ def library(f: Floor) -> None:
     g.rect(20, 3, 20, 3, "-")            # the map closet (a dead end; CS-L287: from row 3)
     g.rect(6, 18, 7, 26, "-")            # the copyists' stair passage south
     g.rect(3, 27, 12, 32, "-")           # the reading room
-    # S1-4e: the library runs on at FF1's size: the copyists' aisles wind down through the stacks to its stairwell
+    # S1-4e: the library runs on at the original's size: the copyists' aisles wind down through the stacks to its stairwell
     g.rect(4, 33, 5, 38, "-")            # the passage south from the reading room
     g.rect(2, 39, 18, 41, "-")           # the first aisle (east) ...
     g.rect(16, 42, 18, 44, "-")
@@ -113,8 +113,8 @@ def build() -> Floor:
         chest("b4_aisle_one", "phoenix_down", "a Phoenix Down", 20, 40),
         chest("b4_aisle_three", "hi_potion", "a Hi-Potion", 20, 52),
         chest("b4_stacks", "soft", "a Soft", 18, 58),
-        chest("b4_nook_ribbon", "ribbon", "a Ribbon", 14, 28),      # pass CG-2 (C11): FF1's Sea Shrine B4 Ribbon
-        chest("b4_carrel_axe", "light_axe", "a Light Axe", 20, 46),   # pass CG-2 (C12): FF1's Sea Shrine B4 Light Axe
+        chest("b4_nook_ribbon", "ribbon", "a Ribbon", 14, 28),      # pass CG-2 (C11): the original's Sea Shrine B4 Ribbon
+        chest("b4_carrel_axe", "light_axe", "a Light Axe", 20, 46),   # pass CG-2 (C12): the original's Sea Shrine B4 Light Axe
         # CS-L330 (rule 44): the drowned librarian is gone (Melmond's pupil tells of Dr. Unne's lost tablet)
     ]
     return f

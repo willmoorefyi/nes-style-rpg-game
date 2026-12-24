@@ -12,7 +12,7 @@ prop answering) but keeps what the main quest pins:
   `tests/fixtures/classicPins/<map>.json`, the map's mainline pins taken before its conversion
   (`python3 -I assets-src/tools/layouts/classic/classic_pins.py <map>`); a pin that moves on purpose is listed in the
   fixture's `moved` with its reason.
-- **Per-map encounters.** `chance` (FF1's, `orig-travel.yaml` `chances.maps`: 0 quiet, 8-12 the floors, 24 the Sky
+- **Per-map encounters.** `chance` (the original's, `orig-travel.yaml` `chances.maps`: 0 quiet, 8-12 the floors, 24 the Sky
   Castle's 5F) and the map's own table are required; no site flags, no site boss (the bosses stay the scripts' own
   scripted encounters).
 - **Drawn drops and cut stairs.** `holes()` puts a drawn, walkable hole prop on each one-way drop cell (rule 21: a drop

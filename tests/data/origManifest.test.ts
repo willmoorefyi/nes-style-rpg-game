@@ -1,7 +1,7 @@
 /**
- * Pass CG-0 (docs/CLASSIC_GAPS_PLAN.md 3): the canonical NES FF1 content, `assets/data/orig-manifest.yaml`, checked
- * against this game's data. Every FF1 equippable, consumable, key item, spell, bestiary enemy and music track must map
- * to a game id, or carry a `pending: CG-n` that names a tranche still allowed to be open. So absent FF1 content fails a
+ * Pass CG-0 (docs/CLASSIC_GAPS_PLAN.md 3): the canonical content of the NES original, `assets/data/orig-manifest.yaml`, checked
+ * against this game's data. Every equippable, consumable, key item, spell, bestiary enemy and music track of the original must map
+ * to a game id, or carry a `pending: CG-n` that names a tranche still allowed to be open. So absent content of the original fails a
  * test (the audit's structural finding: nothing could fail on the missing Ribbon).
  */
 import { describe, expect, it } from 'vitest';
@@ -27,16 +27,16 @@ const SPELLS = read<Array<{ id: string; level: number; type: string }>>('assets/
 const ENEMIES = read<Array<{ id: string; num?: number; formOf?: string; baseEnemy?: string }>>('assets/data/enemies.yaml');
 /** The enemies without a bestiary number: Chaos's form records. */
 const ADDED_ENEMIES = ['chaos_orrery', 'chaos_horizon', 'chaos_horizon_core'];
-/** Pass CS's site bosses (D-CS8), numbered after FF1's 128 (user ruling 2026-12-06; by build order since CS-4, CS-L68). */
+/** Pass CS's site bosses (D-CS8), numbered after the original's 128 (user ruling 2026-12-06; by build order since CS-4, CS-L68). */
 const SITE_BOSSES = ['grave_warden', 'fever_wight', 'deserter_mate', 'grey_alpha', 'barrow_king', 'moon_sentinel', 'broodmother',
   'gloam_gaoler', 'deep_delver', 'plague_magus', 'stonegaze', 'gravemaw', 'keelmaw', 'mistfang', 'cinderheart', 'rime_wyrm', 'tempest', 'old_talon',
   'wreck_naga', 'mirage_sphinx', 'tide_king', 'jarl_hrimgar', 'barrow_thane', 'gear_colossus', 'starseer', 'lord_nocturne', 'tusk_king'];
 const MUSIC = (JSON.parse(readFileSync('assets/data/audio-manifest.json', 'utf-8')) as { music: Record<string, string> }).music;
 
-/** The tranches whose FF1 content may still be missing; each tranche removes its id (CG-11: none). */
+/** The tranches whose content from the original may still be missing; each tranche removes its id (CG-11: none). */
 const PENDING_ALLOWED = new Set<string>([]);
 
-/** The game's gear without an FF1 counterpart (EQ 3.3 retunes and the kept extras). */
+/** The game's gear without a counterpart in the original (EQ 3.3 retunes and the kept extras). */
 const ADDED_GEAR = ['iron_sword', 'robe', 'rune_knife', 'dragon_claw'];
 
 const ids = (r: Row): string[] => (r.game === undefined ? [] : Array.isArray(r.game) ? r.game : [r.game]);
@@ -59,7 +59,7 @@ function present(rows: Row[], exists: (id: string) => boolean): void {
   }
 }
 
-describe('CG-0: every piece of NES FF1 content exists in the game', () => {
+describe('CG-0: every piece of the NES original\'s content exists in the game', () => {
   const itemIds = new Set(ITEMS.map((i) => i.id));
 
   it('the counts: 40 weapons, 40 armours, 64 spells, 128 bestiary enemies', () => {
@@ -74,21 +74,21 @@ describe('CG-0: every piece of NES FF1 content exists in the game', () => {
     }
   });
 
-  it('every FF1 equippable is an item (or a pending tranche)', () => present(M.gear, (id) => itemIds.has(id)));
-  it('every FF1 consumable and key item is an item', () => {
+  it('every equippable of the original is an item (or a pending tranche)', () => present(M.gear, (id) => itemIds.has(id)));
+  it('every consumable and key item of the original is an item', () => {
     present(M.consumables, (id) => itemIds.has(id));
     present(M.keyItems, (id) => ITEMS.find((i) => i.id === id)?.type === 'key');
   });
-  it('every FF1 spell is a spell of its level and school', () => present(M.spells, (id) => {
+  it('every spell of the original is a spell of its level and school', () => present(M.spells, (id) => {
     const row = M.spells.find((s) => ids(s).includes(id))!;
     const s = SPELLS.find((x) => x.id === id);
     return !!s && s.level === row.level && s.type === row.school;
   }));
-  it('every FF1 bestiary enemy is an enemy at its number', () => present(M.enemies, (id) => {
+  it('every bestiary enemy of the original is an enemy at its number', () => present(M.enemies, (id) => {
     const row = M.enemies.find((e) => ids(e).includes(id))!;
     return ENEMIES.find((e) => e.id === id)?.num === row.num;
   }));
-  it('every enemy without an FF1 number is a listed non-FF1 record: a boss form (formOf) or a site boss (baseEnemy, 129 on) of an FF1 enemy', () => {
+  it('every enemy without a number in the original is a listed record not in the original: a boss form (formOf) or a site boss (baseEnemy, 129 on) of an enemy of the original', () => {
     expect(ENEMIES.filter((e) => e.num === undefined).map((e) => e.id).sort()).toEqual([...ADDED_ENEMIES].sort());
     expect(ENEMIES.filter((e) => (e.num ?? 0) > 128).map((e) => [e.id, e.num])).toEqual(
       SITE_BOSSES.map((id, i) => [id, siteBossNumbers(SITE_BOSSES.length, new Set(ENEMIES.map((e) => e.num ?? 0)))[i]]));
@@ -97,7 +97,7 @@ describe('CG-0: every piece of NES FF1 content exists in the game', () => {
       expect(ENEMIES.find((x) => x.id === e.baseEnemy)?.num, e.id).toBeLessThanOrEqual(128);
     }
   });
-  it('every FF1 music track is a track', () => present(M.music, (id) => id in MUSIC));
+  it('every music track of the original is a track', () => present(M.music, (id) => id in MUSIC));
 
   it('the mapped gear agrees with the EQ tables (origTables GEAR names the same orig key)', () => {
     for (const g of M.gear) {
@@ -105,7 +105,7 @@ describe('CG-0: every piece of NES FF1 content exists in the game', () => {
     }
   });
 
-  it('every gear item of the game is FF1 gear or a listed non-FF1 extra', () => {
+  it('every gear item of the game is the original\'s gear or a listed extra not in the original', () => {
     const mapped = new Set(M.gear.flatMap(ids));
     for (const it of ITEMS.filter((i) => i.type === 'weapon' || i.type === 'armor')) {
       expect(mapped.has(it.id) || ADDED_GEAR.includes(it.id), `${it.id}: map it in orig-manifest.yaml or list it in ADDED_GEAR`).toBe(true);

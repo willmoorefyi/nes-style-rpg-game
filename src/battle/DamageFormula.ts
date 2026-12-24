@@ -1,6 +1,6 @@
 import { magicElementMultiplier, type ElementalProfile, type ElementRelation, type ElementType } from './Elements.js';
 
-/** FF1 (NES) battle formulas. Every roll goes through the injected `rng` (0 ≤ rng() < 1). */
+/** The NES original's battle formulas. Every roll goes through the injected `rng` (0 ≤ rng() < 1). */
 
 /** Base of the physical hit roll: chance = (168 + hit% − evade) / 200. */
 const PHYSICAL_HIT_BASE = 168;
@@ -8,11 +8,11 @@ const PHYSICAL_HIT_BASE = 168;
 const MAGIC_HIT_BASE = 148;
 /** Bonus to hit a sleeping or paralysed target. */
 const HELPLESS_BONUS = 40;
-/** FF1 blind (B8): a blind attacker loses 40 on the hit roll; a blind defender is hit 40 more easily. */
+/** The original's blind (B8): a blind attacker loses 40 on the hit roll; a blind defender is hit 40 more easily. */
 const BLIND_PENALTY = 40;
-/** FF1: a spell's connect base rises by 40 against a weakness. */
+/** The original: a spell's connect base rises by 40 against a weakness. */
 const WEAK_CONNECT_BONUS = 40;
-/** Spell accuracy when the data gives none (FF1's usual value). */
+/** Spell accuracy when the data gives none (the original's usual value). */
 export const DEFAULT_SPELL_ACCURACY = 24;
 
 /** Uniform integer in [lo, hi]. */
@@ -55,7 +55,7 @@ export interface PhysicalResult {
 }
 
 /**
- * FF1 physical attack. Per hit: a hit roll, then rand(A, 2A) − absorb (min 1); a crit adds another
+ * The original's physical attack. Per hit: a hit roll, then rand(A, 2A) − absorb (min 1); a crit adds another
  * rand(A, 2A) that ignores absorb.
  */
 export function physicalAttack(
@@ -84,7 +84,7 @@ export function physicalAttack(
 
 /**
  * True when a spell connects / a status spell lands: (base + accuracy − magic defence) / 200. The base is 148;
- * FF1 raises it to 188 against an element the target is weak to and sets it to 0 against one it resists.
+ * the original raises it to 188 against an element the target is weak to and sets it to 0 against one it resists.
  */
 export function statusHits(accuracy: number, magicDefense: number, rng: () => number = Math.random,
   relation: ElementRelation = 'normal'): boolean {
@@ -103,7 +103,7 @@ export function statusChance(accuracy: number, magicDefense: number, relation: E
 }
 
 export interface MagicSpell {
-  /** FF1 effectivity E. */
+  /** The original's effectivity E. */
   power: number;
   accuracy?: number;
   element?: string;
@@ -123,9 +123,9 @@ export interface MagicResult {
 }
 
 /**
- * FF1 spell damage: rand(E, 2E), with E × 1.5 against a weakness and the damage halved against a
+ * The original's spell damage: rand(E, 2E), with E × 1.5 against a weakness and the damage halved against a
  * resistance; doubled when the spell connects. The connect roll's base is 148, 188 against a weakness and 0
- * against a resistance (FF1). Caster INT is not used (as in FF1).
+ * against a resistance (the original). Caster INT is not used (as in the original).
  */
 export function magicDamage(
   spell: MagicSpell,

@@ -5,7 +5,7 @@
 
 # ── Damage spell ────────────────────────────────────────────
 - id: fir3                   # Unique lowercase ID
-  name: FIR3                 # Display name (FF1 uses 4-char abbreviations)
+  name: FIR3                 # Display name (the original uses 4-char abbreviations)
   level: 5                   # Spell level 1-8 (determines charge pool)
   type: black                # white | black
   effect: damage             # Effect type (see list below)

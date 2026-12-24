@@ -58,7 +58,7 @@ describe('MS-3: field magic', () => {
     expect(target.currentHp - 1).toBe(healAmount(cure, () => 0.5));
   });
 
-  it('CURE (power 16) heals 16–32 in the field and in battle, whatever the caster’s INT (FF1)', () => {
+  it('CURE (power 16) heals 16–32 in the field and in battle, whatever the caster’s INT (the original)', () => {
     const cure16 = { ...SpellRegistry.getSpell('cure')!, power: 16 };
     const big = () => {
       const t = new Character({ name: 'BIG', classData: ClassRegistry.getClass('warrior')!, level: 30 });

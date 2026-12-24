@@ -30,7 +30,7 @@ SPINE = ((112, 70), (110, 62), (110, 54), (113, 45), (120, 37), (130, 30), (138,
 CRAG = ((111, 52), (117, 52), (122, 51))      # the spur the Citadel is cut into (its icon's top row: the crag)
 BAY = (136, 52)                               # the arc's bay, open to the south-east (Cardia)
 BAY_MOUTH = ((136, 50), (145, 60))
-# pass S1: the east end stops at x 60 (world 216): Lufenia's tail (WIND) now runs south past it to FF1's offset, and
+# pass S1: the east end stops at x 60 (world 216): Lufenia's tail (WIND) now runs south past it to the original's offset, and
 # WIND's TIP_STRAIT parts it from FIRE's Rime Hollow instead
 NORTH_SEA = ((-140, -60), (-100, -61), (-60, -59), (-20, -60), (20, -60), (60, -58))
 # the named islets (world cells; Cornelia-relative in EXTRA): the reach roots and the hermit's hut
@@ -39,7 +39,7 @@ ISLETS = {"ord_isle_hermit": (152, 70), "ord_isle_north": (151, 59), "ord_isle_s
 LOOK = ((144, 78), (141, 69), (137, 87))      # look-only islets of Cardia (Q9's default), at fixed cells
 HORSESHOE = (169, 87)                         # the bite out of Bahamut's isle: its bay, open to the east
 # CS-L360 (playtest 2026-12-12): the landing meadow is no longer below the Citadel's gate but at the far end of an
-# FF1-like hike (`Hike` below): world cell (110, 53) on the heath's west edge, below the Roc's Eyrie, about 28 steps
+# A hike like the original's (`Hike` below): world cell (110, 53) on the heath's west edge, below the Roc's Eyrie, about 28 steps
 # from the gate; written in world cells (unscaled) and turned back into a pre-scale offset for `sites(extra=...)`
 MEADOW = (110, 53)
 STORM = (156, 49)                             # CS-5 (site 16): the Stormspire's sea stack, alone in the north sea
@@ -93,7 +93,7 @@ def spec() -> RegionSpec:
                SpotDef("ord_s_stack_airship", "ord_isle_stack", (0, 1), "landing"),
                SpotDef("ord_s_west_airship", "ord_isle_west", (0, 1), "landing")],
         north=("ord_citadel", "ord_bahamut"),
-        hikes=[Hike("ord_citadel", "ord_s_citadel_airship")],   # CS-L360: FF1's walk in from the meadow (NW2 7)
+        hikes=[Hike("ord_citadel", "ord_s_citadel_airship")],   # CS-L360: the original's walk in from the meadow (NW2 7)
     )
 
 

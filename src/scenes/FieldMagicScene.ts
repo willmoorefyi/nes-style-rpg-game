@@ -107,7 +107,7 @@ export class FieldMagicScene implements Scene {
     const caster = this.game.party.get(idx);
     if (!caster || isFallen(caster)) return;
     this.spells = caster.getLearnedSpells()
-      .sort((a, b) => SpellRegistry.compare(a.spellId, b.spellId))       // QOL 2026-12-03: by level, then FF1's order
+      .sort((a, b) => SpellRegistry.compare(a.spellId, b.spellId))       // QOL 2026-12-03: by level, then the original's order
       .map(({ spellId, level }) => ({ spell: SpellRegistry.getSpell(spellId), level }))
       .filter((e): e is FieldSpell => e.spell != null && isFieldSpell(e.spell));
     if (this.spells.length === 0) {

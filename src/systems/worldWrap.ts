@@ -1,5 +1,5 @@
 /**
- * The world wrap (pass WR, docs/WORLD_WRAP_PLAN.md 3): a map with `wrap: true` is a torus, as FF1's world is. This
+ * The world wrap (pass WR, docs/WORLD_WRAP_PLAN.md 3): a map with `wrap: true` is a torus, as the original's world is. This
  * pure module does the wrap maths for the game, the field rules and the verifier. On a flat map every function behaves
  * exactly as the inline code it replaced (bounds tests, plain differences).
  *

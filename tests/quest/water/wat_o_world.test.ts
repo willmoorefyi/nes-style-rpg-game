@@ -180,7 +180,7 @@ describe('NW-R WATER: R-waterfall and the cave behind the falls (4.1; NW-4 ledge
     expect(reach(E('wat_onrac'), (c) => walkable(c) || canoe(c)).has(key(E('wat_waterfall')))).toBe(true);
   });
 
-  // pass S1 (5.3.5): the stream runs from the falls down its walled valley to the downs north-east of Onrac (FF1's
+  // pass S1 (5.3.5): the stream runs from the falls down its walled valley to the downs north-east of Onrac (the original's
   // approach from the south), no longer to the sea; the ship never sails up a River either way
   it('the stream from the ledge is a long River run (no Water on it)', () => {
     const river = cellsOf(reach(E('wat_waterfall'), (c) => c === 'r' || c === 's')).filter((c) => at(c) === 'r');

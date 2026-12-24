@@ -1,8 +1,8 @@
 /**
- * PT3 R5 (docs/PLAYTEST_PT3_PLAN.md item 4; user ruling 2026-11-30): the sea rolls 6/256 per ship step, twice FF1's
+ * PT3 R5 (docs/PLAYTEST_PT3_PLAN.md item 4; user ruling 2026-11-30): the sea rolls 6/256 per ship step, twice the original's
  * 3/256, so the Pravoka -> Elfheim voyage (133 sea steps) averages about 3.1 battles and is calm only about 1 time in
  * 25. Every `modes: [ship]` zone of the world source and of the compiled world carries encounterChance 6
- * (`layouts/world_balance.py` SHIP_CHANCE), every other zone and the map default FF1's 10, and orig-travel.yaml's
+ * (`layouts/world_balance.py` SHIP_CHANCE), every other zone and the map default the original's 10, and orig-travel.yaml's
  * world chances name the same figures.
  */
 import { describe, it, expect } from 'vitest';

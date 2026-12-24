@@ -9,7 +9,7 @@ def _g(enemy: str, lo: int, hi: int | None = None) -> dict:
     return {"id": enemy, "min": lo, "max": lo if hi is None else hi}
 
 
-# the map default: the Cornelia fields, the north road to the bridge included (FF1: the Coneria domain)
+# the map default: the Cornelia fields, the north road to the bridge included (the original: the Coneria domain)
 FIELDS = [{"groups": [_g("goblin", 3, 5)], "weight": 5},
           {"groups": [_g("wolf", 1, 2)], "weight": 3},
           {"groups": [_g("goblin", 2, 3), _g("wolf", 1)], "weight": 3},

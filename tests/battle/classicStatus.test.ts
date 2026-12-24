@@ -1,5 +1,5 @@
 /**
- * Pass CG-1 (docs/CLASSIC_GAPS_PLAN.md 4): the NES FF1 status rules.
+ * Pass CG-1 (docs/CLASSIC_GAPS_PLAN.md 4): the NES original's status rules.
  * - Battle end (DIS `ConvertIBAilmentToOB`): only dead, stone and poison leave a battle, one of them, dead > stone >
  *   poison; sleep, paralysis, mute, dark and fear clear. A save loads by the same rule.
  * - MUTE blocks the Item command (MECH), consumables included.

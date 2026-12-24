@@ -28,7 +28,7 @@ MIN_ELONG = 1.25    # a rounder patch gives no forearm axis (the brief's angle i
 TILT = 20.0         # degrees the brief may lean the blade off the hand's axis
 ALIGN = {"thrust_lunge": "along", "thrust_recover": "along", "punch_chamber": "along", "punch_jab": "along",
          "punch_recover": "along"}
-STOW = ("item",)    # keys whose gripping hand is busy: the weapon is not shown (FF1: no weapon on Item)
+STOW = ("item",)    # keys whose gripping hand is busy: the weapon is not shown (the original: no weapon on Item)
 
 
 def colours(cells: dict[str, np.ndarray], grips: dict[str, dict], top: int = 4) -> list[list[int]]:

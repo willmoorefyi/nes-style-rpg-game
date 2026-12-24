@@ -31,7 +31,7 @@ BACKDROP = "fiend_hall"
 PLACE = "fiend_past"
 PACK = "clfiend"
 FLOOD = {"from": "water", "hue": 15, "sat": 0.6, "shade": 0.45}                         # the nave's flood, `≈`
-# pass S1 (S1-4g): FF1's Temple of the Past chances x/256, one per floor (the fiend floors 9 / 10 / 11 / 12, D-S2);
+# pass S1 (S1-4g): the original's Temple of the Past chances x/256, one per floor (the fiend floors 9 / 10 / 11 / 12, D-S2);
 # the shrine of Chaos has no random battles
 CHANCE = {"past-temple-1": 9, "past-temple-2": 10, "past-temple-3": 11, "past-temple-4": 12, "past-temple-5": 8,
           "past-chaos": 0}

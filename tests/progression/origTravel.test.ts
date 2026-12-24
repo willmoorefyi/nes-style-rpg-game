@@ -1,5 +1,5 @@
 /**
- * FF1 travel targets (docs/STEPS_ORIG_PLAN.md 3.1-3.2, pass S1): the measurement on a hand-computed fixture, the tour
+ * The original's travel targets (docs/STEPS_ORIG_PLAN.md 3.1-3.2, pass S1): the measurement on a hand-computed fixture, the tour
  * heuristic against brute force, and every `enforce: true` entry of assets/data/orig-travel.yaml on the real world.
  */
 import { describe, it, expect } from 'vitest';
@@ -55,7 +55,7 @@ describe('tour heuristic', () => {
     return best;
   }
 
-  // The same heuristic measured FF1's figures (phase 1's tour.py), so both sides are measured alike; it stays within 10 %
+  // The same heuristic measured the original's figures (phase 1's tour.py), so both sides are measured alike; it stays within 10 %
   // of the optimum on these grids.
   it('nearest neighbour + 2-opt is within 10 % of brute force on seeded 6-point grids', () => {
     let seed = 7;

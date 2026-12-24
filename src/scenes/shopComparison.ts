@@ -19,7 +19,7 @@ export interface EquipComparison {
 }
 
 /**
- * The shop's comparison, on the battle formulas (FF1 `CombatStats`), so a Monk's unarmed attack and double hits, or
+ * The shop's comparison, on the battle formulas (the original's `CombatStats`), so a Monk's unarmed attack and double hits, or
  * his absorb without body armour, are compared as they really fight. `motion`: the attack moves (the loaded data).
  */
 export function compareEquip(c: MemberView, item: ItemData, slot: EquipmentSlot, motion: FightMoves = fightMoves()): EquipComparison {

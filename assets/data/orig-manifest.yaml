@@ -1,6 +1,6 @@
-# The canonical NES FF1 content (pass CG, docs/CLASSIC_GAPS_PLAN.md 3): every equippable, consumable, key item,
-# spell, bestiary enemy and music track of FF1, mapped to this game's ids. tests/data/origManifest.test.ts fails on any
-# row with neither `game` nor an allowed `pending`, so absent FF1 content cannot go unnoticed.
+# The canonical content of the NES original (pass CG, docs/CLASSIC_GAPS_PLAN.md 3): every equippable, consumable, key item,
+# spell, bestiary enemy and music track of the original, mapped to this game's ids. tests/data/origManifest.test.ts fails on any
+# row with neither `game` nor an allowed `pending`, so absent content of the original cannot go unnoticed.
 # Sources (each fact cited in docs/orig-facts/facts.md):
 #   MECH  GameFAQs NES FF1 mechanics FAQ 57009 (anomie, Paulygon): spells, learn lists, charges, item effects
 #   DIS   Entroper/FF1Disassembly (Disch): the music tracks (lut_VehicleMusic, lut_TilesetMusicTrack)

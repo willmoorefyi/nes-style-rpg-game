@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(1, str(Path(__file__).resolve().parents[2]))
 from classic.classic_floor import ClassicFloor  # noqa: E402
 
-EXIT = ("overworld", "a1_matoya")                  # pass S1: FF1 has no battles in Matoya's cave (chance 0)
+EXIT = ("overworld", "a1_matoya")                  # pass S1: the original has no battles in Matoya's cave (chance 0)
 NOTE = """Concept: a witch's burrow scooped out of a mossy hillock: one lopsided chamber round a hearth, jars to the roof, a bed in a bay.
 Distinct: a lit hearth between two torches as the room's heart, with a nook dug in under its wall; a sleeping bay off the east side with her bed; a lopsided, stepped chamber with two side bays instead of a square room
 Topology: one floor; the door passage opens into the chamber, a north nook, a west bay and an east sleeping bay"""
@@ -23,7 +23,7 @@ SEEN = "A1_O_HERB_GIVEN"
 EYE = "item:crystal_eye"
 W, H = 26, 22
 OX = 4                                   # pass S1: the chamber sits 4 cells east, a store and a tunnel added
-DOOR_X = 16                              # the tunnel's mouth in the hill (FF1: story 16-28, clear 28-40)
+DOOR_X = 16                              # the tunnel's mouth in the hill (the original: story 16-28, clear 28-40)
 
 
 def matoya_lines() -> list[dict]:
@@ -48,7 +48,7 @@ def broom(n: int, x: int, y: int, before: str, after: str) -> dict:
 
 
 def backwards(hint: str) -> str:
-    """LANDMARKS (user ruling 2026-12-03): FF1's broom that talks backwards. The hint is true of this game's world map
+    """LANDMARKS (user ruling 2026-12-03): the original's broom that talks backwards. The hint is true of this game's world map
     (the torus of pass WR; the airship's grass-only landing, fieldRulesVehicles.ts), spelt from its last letter."""
     return f"The broom mutters: \"{hint[::-1]}\""
 
@@ -90,7 +90,7 @@ def build() -> ClassicFloor:
         f.prop("jars", x, y)
     f.prop("stump_table", 6, 9)
     for i, (item, name, x, y) in enumerate((("potion", "a Potion", 7, 14), ("antidote", "an Antidote", 7, 18),
-                                            ("tent", "a Tent", 13, 16))):   # pass S1: FF1's three chests, in the store
+                                            ("tent", "a Tent", 13, 16))):   # pass S1: the original's three chests, in the store
         f.npcs.append({"id": f"chest_matoya_{i + 1}", "sprite": "chest", "x": x, "y": y, "chestItem": item,
                        "chestFlag": f"CHEST_A1_O_MATOYA_{i + 1}", "dialog": [f"You found {name}!"]})
     f.npcs.append({"id": "matoya", "sprite": "vendor_f", "tint": "#b59ad6", "x": 9 + OX, "y": 5, "dialog": matoya_lines(),

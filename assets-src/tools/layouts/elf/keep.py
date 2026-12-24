@@ -20,10 +20,10 @@ blocking piece stands off the ways, in corners and against walls.
 Bats (the user's cave bat field sheet `bat`, 2026-12-03; it hovers and flaps instead of walking): four flit about the
 ruin, the courtyard (20, 19) and the long hall (18, 8) on 1F, the two galleries (4, 12) and (29, 12) on 2F.
 
-Pass S1 (S1-4a, docs/STEPS_ORIG_PLAN.md 4.2): FF1's keep has no random battles (chance 0), and its story route (gate
+Pass S1 (S1-4a, docs/STEPS_ORIG_PLAN.md 4.2): the original's keep has no random battles (chance 0), and its story route (gate
 to the king) is about 23 steps: the grand stair gives that route; the wings, galleries and chests stay for the clear.
 
-The false king asks for the crown from the Marsh Cave (he sits his throne from the start, as in FF1; 2026-12-03, before that he appeared only once the Marsh Cave's guard had fallen).
+The false king asks for the crown from the Marsh Cave (he sits his throne from the start, as in the original; 2026-12-03, before that he appeared only once the Marsh Cave's guard had fallen).
 His cutscene `elf_o_crown_taken` takes it, pays the party off with an Ether and sets ELF_O_CROWN_GIVEN; then Astos
 stands in his place, and talking to him starts the fight (astos and his three gargoyle sentinels). His
 postVictoryCutscene `elf_astos_unmasked` gives the crystal eye (D-W14) and points to Matoya (the herb chain, PT3-B4;

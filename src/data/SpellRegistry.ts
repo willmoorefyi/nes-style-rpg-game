@@ -23,7 +23,7 @@ export class SpellRegistry {
   }
 
   /**
-   * The list order of spells (QOL 2026-12-03): by level, then by spells.yaml's order within the level (FF1's slot
+   * The list order of spells (QOL 2026-12-03): by level, then by spells.yaml's order within the level (the original's slot
    * order: the white spells, then the black); an id the registry doesn't know sorts last. Used by every spell list.
    */
   static compare(a: string, b: string): number {

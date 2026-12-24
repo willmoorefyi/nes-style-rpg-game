@@ -28,7 +28,7 @@ def orig_case(g, meta, doc, case) -> None:
 
 def approach_cases(g, meta, b, doc, case) -> None:
     """Pass S1 (STEPS_ORIG_PLAN 5.3.5): `approaches` passes on the composed world and fails on each mutated record:
-    check 1 (a leg's FF1 steps doubled, its window missed), check 3 (the wrong side), check 4 (a barrier that does not
+    check 1 (a leg's steps in the original doubled, its window missed), check 3 (the wrong side), check 4 (a barrier that does not
     force the detour: the temple's hollow named for Cornelia - Pravoka)."""
     import dataclasses
     from worldgen import gates_route

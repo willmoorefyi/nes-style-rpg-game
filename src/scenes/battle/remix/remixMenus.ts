@@ -23,7 +23,7 @@ import { PANEL_FONT, type BattleSceneConfig } from '../BattleSceneTypes.js';
 import { NOTICE_FRAMES, holdFrames } from '../battleTiming.js';
 
 export type MenuState = 'closed' | 'command' | 'side' | 'target' | 'spell_ui' | 'item_ui' | 'ability_ui' | 'notice';
-/** The commands on the root menu's side keys, as in FF6: left offers Row, right offers Defend. */
+/** The commands on the root menu's side keys, as in the 16-bit sequels: left offers Row, right offers Defend. */
 export type SideCommand = 'row' | 'defend';
 /** Frames after the menu opens during which confirm is ignored (a press meant for the hero before). */
 export const MENU_CONFIRM_GUARD = 10;

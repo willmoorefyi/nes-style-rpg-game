@@ -1,5 +1,5 @@
 """Onrac's five shops and the inn (docs/WORLD_PLAN.md 4.0.1, 4.6; WAT-T), each with its own counter layout; the
-keepers stand behind it and sell the `onrac_*` records (pass EQ: FF1 sells no arms here, so the weapon and armour shops are closed).
+keepers stand behind it and sell the `onrac_*` records (pass EQ: the original sells no arms here, so the weapon and armour shops are closed).
 Written by `town_onrac_interiors.py`.
 """
 from __future__ import annotations
