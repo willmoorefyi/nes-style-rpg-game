@@ -70,7 +70,7 @@ scriptedEncounters:
     enemyIds: [goblin]      # Enemy IDs from enemies.yaml
     flag: EXAMPLE_BOSS_DEFEATED  # Story flag set after victory (prevents re-trigger)
     # requiredFlag: SOME_FLAG  # Optional: encounter only triggers if this flag is set
-    isBoss: true             # true = no running allowed, boss music plays
+    isBoss: true             # true = no running allowed, boss music plays (or the `music` of an enemy record)
     message: "A powerful foe blocks the path!"  # Pre-battle dialog (optional)
 
 # ═══ VEHICLES ═══

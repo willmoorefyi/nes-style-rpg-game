@@ -16,6 +16,7 @@ import type { BattleConfig } from '../battle/BattleStateMachine.js';
 import { battleBoosts } from '../core/Boosts.js';
 import { openingFor } from '../battle/openingRound.js';
 import { formationFor, type Formation } from '../battle/remix/remixRows.js';
+import { battleMusic } from './battleMusic.js';
 
 /** Loads the monster atlas pages a formation needs (BattleArt; tests inject their own). Never rejects. */
 export interface MonsterArtPreload {
@@ -138,7 +139,7 @@ export class BattleTrigger {
       typeHints: newTypeHints(enemies, RemixWorld.rules, this.game.gameFlags),
       enemyAi,
       enemyStatus,
-      music: bossConfig?.isBoss ? 'boss' : undefined,
+      music: battleMusic(enemies, !!bossConfig?.isBoss),
       boosts: remixRewards(battleBoosts(this.game.boosts), RemixWorld.rules),
       ...(forms.length > 0 ? { forms } : {}),
       ...(enemyHp ? { enemyHp } : {}),
