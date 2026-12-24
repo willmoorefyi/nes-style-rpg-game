@@ -294,3 +294,133 @@ Invariants over the 800 runs: the forms come in chain order, each change is foll
 - The turn-based Remix path (the classic scene with Remix records, `damageScale`, `tests/helpers/remixFights.ts`' turn-based reference) now runs only when `atb.yaml` fails to load. Its removal is a cleanup of its own, with the abilities pass.
 - Showstopper against the forms; a new form's pace is tested only through the real records (all four are bosses of one tempo).
 
+
+## 15. The balance pass with parties that use items (2026-12-24)
+
+The user's ruling of 2026-12-23: the earlier reading of a party without healers (abilities plan, section 15, findings 2 and 3: "potions add nothing measurable") is not trusted, since such a party would use its items. This pass gives the harness a bag and measures every stage again. No game number changed in this pass: the changes it proposes are the user's to pick (the end of this section).
+
+**Built (tests only)**
+
+- `tests/helpers/remixItems.ts`: `STAGE_STOCK`, the bag a party carries into a fight at each gear stage, and `chooseItem`, the item step every ATB policy now shares (`sensible`, `skilled`, `guarded`, the two Chaos policies). In order: a Phoenix Down on a fallen hero when nobody living can cast LIFE; a Hi-Potion, else a Potion, on the most hurt hero under 50 % of its HP when no ally can heal it, under 30 % when a healer lives but no heal is on its way; an Ether for a mage that cannot pay for its strongest spell. The step asks `itemReadyIn` (the cooldowns of abilities step A3) and `freeItems`, and a heal or item already queued for the hero counts.
+- The bag (a guess at a careful player; Potions and Ethers are sold, Hi-Potions and Phoenix Downs come only from chests and Steal, about 40 of each in the world):
+
+  | Stage | Potion | Hi-Potion | Ether | Phoenix Down |
+  |---|---|---|---|---|
+  | 1 | 6 | 0 | 0 | 0 |
+  | 2 | 10 | 0 | 0 | 0 |
+  | 3 | 15 | 1 | 2 | 1 |
+  | 4 | 20 | 2 | 3 | 1 |
+  | 5 | 25 | 3 | 4 | 2 |
+  | 6 | 30 | 4 | 5 | 2 |
+  | 7 | 30 | 5 | 6 | 3 |
+  | 8 | 30 | 6 | 6 | 3 |
+
+- Party N (`remixKits.ts`, `remixParty('N', stage)`): party S with a second warrior in the white mage's place (warrior, barbarian, monk, warrior, black mage). Nobody heals. Party R (warrior, arquebusier, hunter, thief, black mage) has no healer either.
+- `tests/battle/remix/remixItemPolicy.test.ts` (play tier): a hero under the threshold is given a potion and drinks it; above it the bag stays shut; a Hi-Potion first and a Potion while it cools; a queued heal counts; the lower threshold beside a healer; the Phoenix Down; the Ether; the `sensible` policy.
+- `AtbRun.items` counts the uses that succeeded.
+
+**Measured: the reference bosses** (`tests/balance/remixAtb.test.ts`, `skilled`, 200 seeds, the stage's bag). The ATB battle has no rounds: the length is the median seconds of a win. Items are uses a fight, as Potion / Hi-Potion / Ether / Phoenix Down. "Before" is the same policy with an empty bag.
+
+| Boss | Party S: win, s, items | Party R: win, s, items | Party N: win, s, items |
+|---|---|---|---|
+| Garland, G1 | 100 % (before 99.5), 30 s, 0.7 / 0 / 0 / 0 | 100 % (100), 27 s, 1.6 / 0 / 0 / 0 | 100 % (100), 23 s, 1.3 / 0 / 0 / 0 |
+| nine pirates, G2 | 100 % (100), 23 s, none | 100 % (100), 17 s, none | 100 % (100), 19 s, none |
+| Astos and three gargoyles, G3 | 86.5 % (88), 39 s, 0.7 / 0.8 / 0 / 0.8 | 83.5 % (86), 28 s, 1.0 / 0.9 / 0 / 0.7 | 93 % (95.5), 31 s, 1.1 / 1.0 / 0 / 0.7 |
+| the Vampire and three mummies, G4 | 100 % (100), 16 s, 0.2 / 0.5 / 0 / 0.1 | 97.5 % (99), 19 s, 0.2 / 0.9 / 0 / 1.0 | 100 % (100), 17 s, 0.1 / 0.6 / 0 / 0.8 |
+| Lich and two earth elementals, G4 | 75.5 % (73), 43 s, 1.0 / 1.2 / 0 / 0.4 | 72.5 % (68), 41 s, 1.5 / 1.5 / 0 / 0.9 | 90 % (91.5), 37 s, 1.2 / 1.3 / 0 / 0.8 |
+| the Ashen Queen and a fire lizard, G5 | 95 % (83.5), 41 s, 1.2 / 1.5 / 0.1 / 0.5 | 87.5 % (66), 30 s, 0.5 / 1.0 / 0 / 1.0 | 89 % (72.5), 28 s, 0.2 / 0.9 / 0 / 1.0 |
+| the Tusk King and two sabertooths, G8 | 99 % (92), 48 s, 0.5 / 1.2 / 0.1 / 0.4 | 97.5 % (87), 50 s, 1.8 / 2.0 / 0 / 1.1 | 96 % (86.5), 44 s, 1.6 / 1.9 / 0.1 / 0.9 |
+| Lord Nocturne and two bloodbones, G8 | 97 % (81.5), 53 s, 0.7 / 1.5 / 0.3 / 0.5 | 90.5 % (68.5), 56 s, 2.1 / 2.2 / 0.1 / 1.1 | 88 % (69), 46 s, 1.8 / 2.1 / 0.1 / 1.1 |
+
+**Measured: a random fight at every stage** (four random enemies of the stage, `sensible`, 200 seeds, the stage's bag): win %, median seconds, item uses a fight.
+
+| Stage | Party S | Party R | Party N |
+|---|---|---|---|
+| 1 | 99.5 %, 19.7 s, 0.19 | 100 %, 17.2 s, 0.54 | 100 %, 17.4 s, 0.57 |
+| 2 | 100 %, 14.6 s, 0.01 | 100 %, 16.2 s, 0.25 | 100 %, 12.7 s, 0.09 |
+| 3 | 100 %, 22.7 s, 0.10 | 100 %, 19.0 s, 0.38 | 100 %, 18.9 s, 0.32 |
+| 4 | 98.5 %, 25.0 s, 0.45 | 100 %, 20.3 s, 0.40 | 100 %, 20.3 s, 0.41 |
+| 5 | 99.5 %, 21.7 s, 0.28 | 100 %, 18.5 s, 0.40 | 100 %, 19.1 s, 0.56 |
+| 6 | 99.5 %, 24.1 s, 0.25 | 100 %, 15.1 s, 0.14 | 100 %, 20.4 s, 0.40 |
+| 7 | 100 %, 22.0 s, 0.06 | 100 %, 16.4 s, 0.09 | 100 %, 19.7 s, 0.11 |
+| 8 | 100 %, 23.1 s, 0.02 | 100 %, 16.3 s, 0.08 | 100 %, 20.0 s, 0.11 |
+
+**Measured: Chaos** (`tests/balance/remixChaos.test.ts`, party S at level 40, stage 8's bag, 400 seeds): typical 93 % (before 86.75), 58 party turns, 87 s, items 0.7 / 1.3 / 0.8 / 0.5 a fight; aggressive (the bag opens under 30 %, 15 % beside a healer) 84.25 % (before 71), 59 turns, 90 s. Every form still acts twice in 96 % of wins.
+
+**Which item does it** (scratch sims outside the repo, same seeds; the three late bosses: Ashen Queen / Tusk King / Lord Nocturne):
+
+| Bag | Party S | Party R | Party N |
+|---|---|---|---|
+| empty | 83.5 / 92 / 81.5 | 66 / 87 / 68.5 | 72.5 / 86.5 / 69 |
+| Potions only | 86 / 93 / 80.5 | 65.5 / 83.5 / 65.5 | 72 / 79.5 / 72.5 |
+| the bag without Phoenix Downs | 85 / 91.5 / 84 | 66.5 / 88 / 79.5 | 73.5 / 89 / 83 |
+| the bag without Hi-Potions | 94.5 / 99.5 / 96 | 84.5 / 95.5 / 85.5 | 87.5 / 87 / 88 |
+| the whole bag | 95 / 99 / 97 | 87.5 / 97.5 / 90.5 | 89 / 96 / 88 |
+
+The thresholds matter little: 35 / 20 %, 40 / 0 %, 50 / 30 % and 60 / 40 % (no healer / beside a healer) are within 5 points of each other on every fight but Lord Nocturne, where 60 / 40 gives party R 96.5 % and party N 93 % (90.5 and 88 at 50 / 30). 50 / 30 is the policy's.
+
+**Findings**
+
+1. **The user's doubt was right for the bag, and the earlier finding stands for the plain Potion.** A Potion (30 % of a hero's HP, 10 s cooldown) is still worth about the Fight it replaces: potions alone move no party by more than 7 points either way. The Phoenix Down is what a party without a healer lives on: added to the potions, about one a boss fight lifts parties R and N by 15 to 20 points at the Ashen Queen and at Lord Nocturne, because a boss's focus fells one hero and the feather returns that hero's whole output for one turn. The Hi-Potion (60 %) added to the potions gives R and N 1 to 14 points.
+2. **With a bag the late bosses are over their band.** The fit of abilities step A3 and of 2026-12-23 wanted party S at 75 to 90 %: it now wins 95 to 99 % at stages 5 and 8, and the two parties without a healer 88 to 97.5 %. Astos (83.5 to 93 %) and Lich (72.5 to 90 %) hold: at stages 3 and 4 the bag is one or two Hi-Potions and one Phoenix Down.
+3. **A healer is not needed.** Party N (a second warrior for the white mage) wins as often as party S at stages 1 to 4 (Lich: 90 % against 75.5 %) and within 9 points of it after. The sustain invariant of step A3 (party S casting no heal, potions without end) still holds as written, 10 to 56 points apart, because it gives that party potions only.
+4. **Random fights are won at every stage by every party** (98.5 to 100 %), in 13 to 25 s (the plan's 10 to 20 s; party S runs to 25 s at stage 4, since `sensible` saves its MP), with a third of an item a fight on average. Their cost is attrition, which this harness does not measure (one fight at a time, full HP and MP).
+5. **Chaos** rises into the upper half of the mode plan's [85, 98] band for the typical policy (93 %); the aggressive policy is a point under the band (84.25 %).
+
+**Pins re-baselined** (guardrails; old to new). All are in `tests/balance/`.
+
+| Test | Pin | Old | New |
+|---|---|---|---|
+| `remixAtb` on-level, party R, G2 | cap, hero per enemy action, seconds | 1.73, 1.16, 16 | 1.72, 1.15, 16.2 |
+| `remixAtb` on-level, party R, G5 | the same | 1.87, 0.8, 18.2 | 1.79, 0.8, 18.5 |
+| `remixAtb` on-level, party R, G8 | the same | 1.98, 1.03, 16.3 | 1.96, 1.03, 16.3 |
+| `remixAtb` reference fights, party S | win % in fight order | 99.5, 100, 84.5, 100, 75, 84, 90, 81 | 100, 100, 86.5, 100, 75.5, 95, 99, 97 |
+| | seconds | 29, 23, 33, 15, 38, 35, 47, 50 | 30, 23, 39, 16, 43, 41, 48, 53 |
+| `remixAtb` reference fights, party R | win % | 100, 100, 84.5, 98.5, 65.5, 65, 75.5, 65 | 100, 100, 83.5, 97.5, 72.5, 87.5, 97.5, 90.5 |
+| | seconds | 26, 17, 26, 16, 38, 27, 48, 53 | 27, 17, 28, 19, 41, 30, 50, 56 |
+| `remixAtb` reference fights, party N | win %, seconds | new | 100, 100, 93, 100, 90, 89, 96, 88; 23, 19, 31, 17, 37, 28, 44, 46 |
+| `remixAtb` every stage, parties S, R, N | win %, seconds, items | new | the table above |
+| `remixAbilities` Defend (2 potions): Lich | without, with | 76, 72.5 | 77.5, 75.5 |
+| Astos | | 81, 81 | 80.5, 79 |
+| Ashen Queen | | 83.5, 71 | 85.5, 81.5 |
+| `remixAbilities` sustain: Astos | heals and 5 potions, no heal and 99 | 81.5, 70.5 | 81, 70.5 |
+| Lich | | 76.5, 52.5 | 76, 56 |
+| Ashen Queen | | 83.5, 34.5 | 84.5, 33.5 |
+| Tusk King | | 87, 41 | 89.5, 48 |
+| Lord Nocturne | | 86.5, 27 | 83, 27.5 |
+| `remixAbilities` abilities off / on: Lich | win off, on; seconds off, on | 79.5, 75; 40.2, 38.5 | 76, 70; 41.7, 40.8 |
+| Ashen Queen | | 78.5, 84; 40.8, 35.4 | 82, 86; 43.8, 40.1 |
+| Tusk King | | 84, 90; 56.1, 47.3 | 83.5, 93; 58.2, 48.4 |
+| Lord Nocturne | | 78, 81; 61.7, 50.1 | 76, 80.5; 64.7, 51.8 |
+| the band's floor (abilities off to on) | points | -5 | -7 (Lich measures -6) |
+| `remixAbilities` a line at a time: Break and Shout | Tusk King, Lord Nocturne | 79, 77 | 85.5, 77 |
+| with Sentinel | | 80.5, 77.5 | 85, 77.5 |
+| with Rage | | 84, 75 | 87, 78.5 |
+| with Focus | | 83.5, 78.5 | 88.5, 81 |
+| with Focus and Burst | | 85, 80.5 | 89.5, 84.5 |
+| `remixAbilities` Steal, stage 2 | % of uses | 44.7 | 43.5 |
+| `remixChaos` typical | win %, party turns, seconds | 86.75, 56, 85 | 93, 58, 87 |
+| `remixChaos` aggressive | | 71, 56, 86 | 84.25, 59, 90 |
+
+The pins of the abilities tests moved though they still give the party potions only: the shared item step now also gives a potion to a hero under 30 % while a healer lives (before, never beside a healer).
+
+**Proposed to the user** (not applied; scratch sims with the numbers changed in memory, 200 seeds, Ashen Queen / Tusk King / Lord Nocturne)
+
+| Option | Party S, bag | Party R, bag | Party N, bag | Party S, no Phoenix Down | Party R, no Phoenix Down |
+|---|---|---|---|---|---|
+| A: as built (`bossHp` 4.8 / 3.1) | 95 / 99 / 97 | 87.5 / 97.5 / 90.5 | 89 / 96 / 88 | 85 / 91.5 / 84 | 66.5 / 88 / 79.5 |
+| B: `bossHp` 5.4 at stage 5, 3.6 at 6 to 8 | 92.5 / 98 / 94 | 76.5 / 88.5 / 87.5 | 81 / 88.5 / 87.5 | 80 / 89 / 75.5 | 55 / 77 / 69.5 |
+| C: B and `bossAttack`, `bossSpell` x1.12 at stages 5 to 8 | 92.5 / 93 / 90 | 73 / 79.5 / 68 | 80.5 / 78.5 / 68.5 | 80.5 / 79 / 69 | 50 / 61.5 / 46 |
+| D: `bossHp` 6.0 and 4.0 | 87 / 97.5 / 90 | 69.5 / 80 / 79.5 | 78 / 84 / 74 | 77 / 86 / 71 | 40.5 / 67.5 / 53.5 |
+
+The Tusk King answers to attack, not to HP (98 % under B, 93 % under C). C is the recommendation: party S with a bag stands at the top of its band (90 to 93 %), the parties without a healer in it (68 to 80 %), and a party S that keeps its feathers at 69 to 80 %.
+
+The plain Potion: at a share of 0.45 (now 0.3) potions alone lift party R by 6 at Lich, 6 at the Tusk King and 11 at Lord Nocturne (69, 89.5, 76.5 %) and party S by 0 to 4.5; with the whole bag the gain is 0 to 7 points. With option C and a 0.45 Potion together: party S 94.5 / 93 / 92, party R 73 / 85 / 77.5, party N 80.5 / 80.5 / 75 (bag); Astos 86 / 85.5 / 94.5 and Lich 79 / 79.5 / 92 (S / R / N).
+
+**Decisions log**
+
+1. Party N is party S with a second warrior for the white mage (the abilities plan's 12.14 wording), so that the pair S and N differ by the healer alone.
+2. The stock is a guess, written down in `STAGE_STOCK`; the result is sensitive to the Phoenix Downs (one a fight is enough), not to the count of Potions.
+3. The abilities band's floor (off to on) is relaxed from -5 to -7 points: Lich measures -6 with the item step (was -4.5). A guardrail.
+4. The aggressive Chaos policy measures 84.25 %, a point under the mode plan's band; pinned.
+5. Not measured: attrition over a dungeon (the bag is full at every fight), stages 6 and 7 bosses (no reference fight there), a bag with Antidotes and Softs (no policy uses them), a player who saves the bag for the boss's last phase.
