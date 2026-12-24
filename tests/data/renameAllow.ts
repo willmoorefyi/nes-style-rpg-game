@@ -5,7 +5,7 @@
  * hand. It only shrinks: a step of the pass lowers it as it cleans, and tests/data/renameGuard.test.ts fails on a
  * count above or below the tree's.
  *
- * Now: 2458 occurrences in 430 paths.
+ * Now: 2426 occurrences in 422 paths.
  */
 export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   '.claude/agents/sprite-reviewer.md': 1,
@@ -19,7 +19,6 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'assets-src/audio/songs_story.py': 1,
   'assets-src/backgrounds/hd/README.md': 1,
   'assets-src/gen/hero_hand.py': 1,
-  'assets-src/gen/hwd/build_jobs.py': 1,
   'assets-src/gen/monster_scale.yaml': 1,
   'assets-src/gen/monsters.yaml': 1,
   'assets-src/gen/retired/monsters_v1.yaml': 1,
@@ -27,9 +26,6 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'assets-src/gen/weapon_lengthen.py': 1,
   'assets-src/gen/weapons.yaml': 1,
   'assets-src/maps/temple-of-fiends.yaml': 1,
-  'assets-src/tools/build_map.py': 2,
-  'assets-src/tools/det_changed.py': 2,
-  'assets-src/tools/det_changed_selftest.py': 1,
   'assets-src/tools/layouts/a1/matoya.py': 4,
   'assets-src/tools/layouts/a1/temple.py': 5,
   'assets-src/tools/layouts/a1/world_a1_checks.py': 5,
@@ -96,8 +92,7 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'assets-src/tools/layouts/world_specs/scale.py': 1,
   'assets-src/tools/layouts/world_specs/water.py': 3,
   'assets-src/tools/layouts/world_specs/wind.py': 1,
-  'assets-src/tools/terrain/region.py': 7,
-  'assets-src/tools/terrain/region_selftest.py': 6,
+  'assets-src/tools/terrain/region.py': 1,
   'assets-src/tools/worldgen/bundle.py': 4,
   'assets-src/tools/worldgen/gates_orig.py': 10,
   'assets-src/tools/worldgen/gates_reach.py': 1,
@@ -139,7 +134,6 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'docs/FIX_PLAN_PENINSULA.md': 92,
   'docs/HERO_NEW_CLASS_ART_PLAN.md': 1,
   'docs/HERO_WEAPON_PLAN.md': 7,
-  'docs/HW_DOWEL_PLAN.md': 1,
   'docs/IMPROVEMENT_PLAN_2026-04-27.md': 2,
   'docs/KNEEL_PLAN.md': 1,
   'docs/MODE7_PLAN.md': 3,
@@ -156,7 +150,7 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'docs/PLAYTEST_RESULTS.md': 3,
   'docs/PROGRESS.md': 10,
   'docs/PROJECT_STATUS.md': 5,
-  'docs/QUEST_PLAN.md': 6,
+  'docs/QUEST_PLAN.md': 4,
   'docs/REDESIGN_FIX_PLAN.md': 1,
   'docs/REDESIGN_PLAN.md': 10,
   'docs/REMEDIATION_PLAN.md': 2,
@@ -174,11 +168,11 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'docs/RUN_AWAY.md': 3,
   'docs/STATUS_2026-11-18.md': 1,
   'docs/STEPS_ORIG_PLAN.md': 138,
-  'docs/TEST_SPEED_PLAN.md': 4,
-  'docs/TEST_SPEED_PLAN_2.md': 8,
+  'docs/TEST_SPEED_PLAN.md': 2,
+  'docs/TEST_SPEED_PLAN_2.md': 6,
   'docs/TEST_SPEED_PLAN_2_FILES.md': 7,
   'docs/TODO.md': 4,
-  'docs/WORLD_PLAN.md': 15,
+  'docs/WORLD_PLAN.md': 13,
   'docs/WORLD_WRAP_PLAN.md': 3,
   'docs/agents/chaos-boss-forms.md': 2,
   'docs/agents/classic-dungeons.md': 1,
@@ -191,7 +185,7 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'docs/agents/maps.md': 1,
   'docs/agents/progression.md': 4,
   'docs/agents/steps-encounters.md': 8,
-  'docs/agents/test-tiers.md': 3,
+  'docs/agents/test-tiers.md': 2,
   'docs/agents/towns.md': 1,
   'docs/agents/world.md': 9,
   'docs/orig-facts/README.md': 7,
@@ -373,7 +367,6 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'tests/entities/handsSlot.test.ts': 1,
   'tests/entities/npcIdleAnim.test.ts': 1,
   'tests/helpers/testUtils.ts': 3,
-  'tests/helpers/yamlParseCache.ts': 3,
   'tests/progression/macroGeography.test.ts': 1,
   'tests/progression/origApproaches.test.ts': 5,
   'tests/progression/origTravel.test.ts': 4,
@@ -437,5 +430,4 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'tests/systems/spotVehicles.test.ts': 2,
   'tests/tiers.ts': 2,
   'tests/ui/ControlsHint.test.ts': 3,
-  'vite.config.ts': 1,
 };
