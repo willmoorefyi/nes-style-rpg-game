@@ -231,7 +231,7 @@ b5.npcs += [
 ]
 b5.encounters_.append({
     "x": 14, "y": 22, "npc": "ashen_queen", "enemyIds": ["ashen_queen", "fire_lizard"], "flag": WON,
-    "isBoss": True, "postVictoryCutscene": "fir_ashen_falls",
+    "isBoss": True, "postVictoryCutscene": "fir_ashen_falls", "preBattleMusic": "tension",
     "message": "She rises, and keeps rising: six arms unfold from the robe, a serpent's coil pours out beneath it, "
                "and a salamander crawls from the altar's coals to her side."})
 b5.write_gurgu("Gurgu Volcano B5: the queen's ash court; she waits in the cleft due south of the stair, before the "
