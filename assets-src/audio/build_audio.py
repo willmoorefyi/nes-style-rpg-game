@@ -40,10 +40,10 @@ def main() -> int:
         if only and name not in only:
             continue
         path = out / "audio" / kind / f"{name}.ogg"
-        pr = verify.probe(path)
-        x = verify.decode_ogg(path)
         if not path.exists():                  # a test phrase that was not asked for
             continue
+        pr = verify.probe(path)
+        x = verify.decode_ogg(path)
         loop = kind == "music" and reg[name]().loop
         a = verify.analyze(x, loop, reg[name]().loop_start_sample if kind == "music" else 0)
         print(verify.row(f"{kind}/{name}", pr, a, loop))
