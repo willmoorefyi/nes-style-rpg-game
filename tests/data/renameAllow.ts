@@ -5,7 +5,7 @@
  * hand. It only shrinks: a step of the pass lowers it as it cleans, and tests/data/renameGuard.test.ts fails on a
  * count above or below the tree's.
  *
- * Now: 2062 occurrences in 426 paths.
+ * Now: 2053 occurrences in 425 paths.
  */
 export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   '.claude/agents/sprite-reviewer.md': 1,
@@ -94,7 +94,7 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'assets-src/tools/layouts/world_specs/ordeal.py': 3,
   'assets-src/tools/layouts/world_specs/water.py': 3,
   'assets-src/tools/layouts/world_specs/wind.py': 1,
-  'assets-src/tools/terrain/region.py': 7,
+  'assets-src/tools/terrain/region.py': 6,
   'assets-src/tools/terrain/region_selftest.py': 6,
   'assets-src/tools/worldgen/bundle.py': 2,
   'assets-src/tools/worldgen/gates_orig.py': 2,
@@ -153,7 +153,7 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'docs/PLAYTEST_RESULTS.md': 3,
   'docs/PROGRESS.md': 10,
   'docs/PROJECT_STATUS.md': 5,
-  'docs/QUEST_PLAN.md': 6,
+  'docs/QUEST_PLAN.md': 4,
   'docs/REDESIGN_FIX_PLAN.md': 1,
   'docs/REDESIGN_PLAN.md': 10,
   'docs/REMEDIATION_PLAN.md': 2,
@@ -171,11 +171,11 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'docs/RUN_AWAY.md': 3,
   'docs/STATUS_2026-11-18.md': 1,
   'docs/STEPS_ORIG_PLAN.md': 126,
-  'docs/TEST_SPEED_PLAN.md': 4,
+  'docs/TEST_SPEED_PLAN.md': 2,
   'docs/TEST_SPEED_PLAN_2.md': 8,
   'docs/TEST_SPEED_PLAN_2_FILES.md': 7,
   'docs/TODO.md': 4,
-  'docs/WORLD_PLAN.md': 15,
+  'docs/WORLD_PLAN.md': 14,
   'docs/WORLD_WRAP_PLAN.md': 3,
   'docs/agents/chaos-boss-forms.md': 2,
   'docs/agents/classic-dungeons.md': 1,
@@ -186,7 +186,7 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'docs/agents/gameplay-rules.md': 9,
   'docs/agents/landmarks-npc-art.md': 1,
   'docs/agents/maps.md': 1,
-  'docs/agents/progression.md': 4,
+  'docs/agents/progression.md': 3,
   'docs/agents/steps-encounters.md': 6,
   'docs/agents/test-tiers.md': 3,
   'docs/agents/towns.md': 1,
@@ -249,7 +249,6 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'src/progression/questCurve.ts': 2,
   'src/progression/questExplore.ts': 1,
   'src/progression/questExploreTour.ts': 1,
-  'src/progression/questMutateLock.ts': 2,
   'src/progression/questShops.ts': 1,
   'src/progression/travelDungeon.ts': 1,
   'src/progression/travelMeasure.ts': 3,

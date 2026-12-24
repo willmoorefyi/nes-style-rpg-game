@@ -40,7 +40,7 @@ from .region_chunks import (OBJ_REACH, PAINT_KEYS, RING_PAD, RegionError, change
                             chunked, painted)
 
 TOOLS = Path(__file__).resolve().parent.parent
-LOCK_PATH = Path("/tmp/ff-game-world-compile.lock")
+LOCK_PATH = Path("/tmp/tf-world-compile.lock")
 LOCK_TIMEOUT = 30 * 60
 WORLD_IDS = ("overworld",)                     # compiled under the lock even before they have regions
 

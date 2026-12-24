@@ -132,7 +132,7 @@ These parts of `docs/QUEST_PLAN.md` rev 3 hold for pass W unchanged, unless 1.2 
   same holds for `fieldStep`, `canEnter`, `canLand`, `dockFor`, `npcOutcome`, `transitionOpen`, `dueEncounter` and
   `patchedTerrain`.
 - **Per-chunk RNG seeding (GAP-14)** and its locality selftest (QUEST 3.5).
-- **The world-compile lock** (`fcntl.flock` on `/tmp/ff-game-world-compile.lock`): its `FFG_WORLD_LOCK_HELD=1` child
+- **The world-compile lock** (`fcntl.flock` on `/tmp/tf-world-compile.lock`): its `FFG_WORLD_LOCK_HELD=1` child
   rule, its 30-minute timeout and its exit 3 (QUEST 3.5).
 - **`build_map.py overworld --region <r>`**, its copy-from-base values for the other boxes, its staleness failure and
   its selftest (QUEST 3.5).
@@ -2056,7 +2056,7 @@ asserts).
   (its code and kit art) and one digest per region (its ground cells, its anchored objects and the map-wide paint
   keys). A base that differs fails with `--region: stale base, run a full compile (<why>)`. `--check-determinism
   --region <r>` works, as do `--src-dir DIR` and `--out DIR`.
-- **The world-compile lock.** It is an exclusive `fcntl.flock` on `/tmp/ff-game-world-compile.lock`, taken by the
+- **The world-compile lock.** It is an exclusive `fcntl.flock` on `/tmp/tf-world-compile.lock`, taken by the
   CLI for every compile of `overworld` or of a source with regions: build, `--region` and `--check-determinism`. A
   waiter prints `waiting for the world-compile lock`. At 30 min (`FFG_WORLD_LOCK_TIMEOUT`) it prints `world-compile
   lock timeout after 30 min; holder pid <n>` and exits 3. The `--hash` children run with `FFG_WORLD_LOCK_HELD=1`.
