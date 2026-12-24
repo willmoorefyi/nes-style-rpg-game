@@ -58,9 +58,10 @@ export function offhandAttack(c: MemberView): number {
 }
 
 /** Both hands' attack, for a comparison outside battle (the Equip screen, the shop): the Fight's first strike plus
- *  the off hand's. Equal to `partyAttack` for a one-weapon member. */
-export function fightAttack(c: MemberView): number {
-  return partyAttack(c) + offhandAttack(c);
+ *  the off hand's. Equal to `partyAttack` for a one-weapon member. `dual` false: the Fight's move is not a
+ *  `place: dual` one (the caller's knowledge, `fightIsDual` of src/data/attackMoves.ts), so the off hand does not strike. */
+export function fightAttack(c: MemberView, dual = true): number {
+  return partyAttack(c) + (dual ? offhandAttack(c) : 0);
 }
 
 /** A class with `unarmedMartial: true` in classes.yaml (FF1 Black Belt / Master). */

@@ -59,6 +59,15 @@ export function shownPiece<T extends { type: string; family?: WeaponFamily }>(mo
   return { ...piece, type: 'weapon' };
 }
 
+/** Plan E13: whether a Fight by class `classId` with `weapon` and the off-hand piece `off` plays a `place: dual` move
+ *  (the off hand's weapon is drawn and strikes), by the piece the hero shows (`shownPiece`), as the battle view
+ *  resolves it. A class without moves, or no motion data: true, so the numbers never depend on the art. */
+export function fightIsDual<T extends { type: string; family?: WeaponFamily }>(motion: Moves | null, classId: string,
+  weapon: T | null, off: T | null): boolean {
+  const move = resolveMove(motion, classId, shownPiece(motion, classId, weapon, off)?.family ?? null);
+  return !move || move.move.place === 'dual';
+}
+
 /** The keys of move `id`: its frames are `mv_<id>_k1` .. `k<n>`, its bridges `mv_<id>_b1` .. `b<n>` (n: `moveKeyCount`). */
 export function moveKeys(id: string): MoveKeys {
   return `mv_${id}`;
