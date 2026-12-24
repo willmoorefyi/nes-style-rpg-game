@@ -235,10 +235,10 @@ describe('pass RP: the Remix drops', () => {
     }
   });
 
-  it('every sold piece has a dropper but four G1 pieces, the Ogrekiller, the Witchfire Bolts and the four sold harpoons and flasks and the three tomes (more pieces than monsters at G1 and at G7; pass RW and the tome wiring of 2026-12-24: these have no dropper yet; logged)', () => {
+  it('every sold piece has a dropper but four G1 pieces, the Ogrekiller, the Witchfire Bolts the four sold harpoons and flasks, the Primer and the Lufenian Codex (more pieces than monsters at G1 and at G7, and no G2 or G3 monster is free for the Primer; pass RW: these have no dropper yet; the white dragon carries the Grimoire, 2026-12-24; logged)', () => {
     const dropped = new Set(Object.values(drops.drops));
     const none = remix.filter((i) => sold.has(i.id) && !dropped.has(i.id)).map((i) => i.id);
-    expect(none.sort()).toEqual(['acid_flask', 'fire_flask', 'fishing_harpoon', 'grimoire', 'lufenian_codex', 'motley', 'ogrekiller', 'oilskin_coat', 'paper_fan', 'primer', 'training_gi', 'whalers_harpoon', 'witchfire_bolts']);
+    expect(none.sort()).toEqual(['acid_flask', 'fire_flask', 'fishing_harpoon', 'lufenian_codex', 'motley', 'ogrekiller', 'oilskin_coat', 'paper_fan', 'primer', 'training_gi', 'whalers_harpoon', 'witchfire_bolts']);
     expect(Object.values(drops.drops).some((i) => remixById.get(i)!.type === 'armor')).toBe(true);
   });
 });
