@@ -115,6 +115,8 @@ idleHold:
 # steps, at most `maxTurn` degrees, then slid along its axis by up to `slide` native px (src/scenes/battle/weapon/groundRule.ts).
 # hw-weapons-v2: tolerance 4 (was 1): the user, 2026-12-12, on dips of 2-4 px below the ground: "totally fine", so the
 # rule no longer turns a weapon that barely dips.
+# Bead tf-iqn: a flail's taut whole sprite on a move's hit key takes the rule with tolerance 0 (groundRule.ts
+# `tautRule`): a taut chain 1 to 2 px under the soles read as a flail driven into the ground (the pendulum).
 groundRule:
   tolerance: 4
   maxTurn: 67.5
