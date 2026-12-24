@@ -104,7 +104,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "rune_knight": "551b31f5c59b268512ad3516c8827c646a51e304480d3cc3038b948f8dfe36bc",
                             "mystic_warrior": "22ab59a5e6a2835bcb28de6960033c0daa2cc2e30e4f8f7bb8b9249893fc10c1",
                             "warlock": "b53c93f282aeae4c3952ff564810501c97b6c40e60e3a4a822968fa97b469a55",
-                            "necromancer": "382e74ed2d7bc0e325b1f09ce588c0547b31b77047e6401046a25cbe91893f98",
+                            "necromancer": "92f5806a21bb2df95793c80b9101ea204fe8ae1ca44cdf4836c15a4ab3cc465c",
                             "scholar_hero": "da4f8f807f962f5ef40549e247d39b67f88ef81ae714806c9a2fab51223352e1",
                             "sage_hero": "9d7af9b3af52ddf2c473c707caedc815b1103cfc4e5754a6018987e4fe6856e8",
                             "automaton": "60eb9d359fd30009bf265ec36d7c67167cc2b169d4245bb0caba44cff3f0649b",
