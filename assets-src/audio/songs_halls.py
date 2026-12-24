@@ -1,4 +1,4 @@
-"""Original composition (pass CG-5): temple, as the game played it before music tranche 6 (docs/MUSIC_PLAN.md 13).
+"""Original composition (pass CG-5): temple, as the game played it before music tranche 6 (docs/MUSIC_PLAN.md 14).
 Kept, unregistered (`LEGACY`, with songs_legacy_depths.py): nothing here is built; the live `temple` is
 songs_lairs.py.  See songs_field.py for notation.
 

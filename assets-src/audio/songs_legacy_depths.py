@@ -1,4 +1,4 @@
-"""The songs of the depths that the game played before music tranche 6 (docs/MUSIC_PLAN.md 13), as they were (pulse
+"""The songs of the depths that the game played before music tranche 6 (docs/MUSIC_PLAN.md 14), as they were (pulse
 leads, saw strings, FM bells): the old dungeon here, and `LEGACY`, the four together, with the old cave and volcano
 of songs_caves.py and the old temple of songs_halls.py (pass CG-5; they stay in their own modules).  Kept,
 unregistered: no id of `LEGACY` is in the song registry, so nothing here is built.  The live songs of these ids
