@@ -30,7 +30,7 @@
 - id: pravoka_armor
   type: armor
   name: Pravoka Armor
-  inventory: [leather_armor, chain_mail, iron_armor, wooden_shield, gloves, travellers_cloak, leather_cowl]
+  inventory: [leather_armor, chain_mail, iron_armor, wooden_shield, gloves, travellers_cloak, leather_cowl, primer]
 
 - id: pravoka_item
   type: item
@@ -79,7 +79,7 @@
 - id: crescent_armor
   type: armor
   name: Crescent Armor
-  inventory: [mythril_mail, mythril_shield, buckler, mythril_helm, silver_gauntlet, troubadours_doublet, gigas_hide, mythril_greatcoat, mystic_robe, plague_mask, silver_tiara, mythril_bracers, ember_ring, rime_ring, flame_arrows]
+  inventory: [mythril_mail, mythril_shield, buckler, mythril_helm, silver_gauntlet, troubadours_doublet, gigas_hide, mythril_greatcoat, mystic_robe, plague_mask, silver_tiara, mythril_bracers, ember_ring, rime_ring, flame_arrows, grimoire]
 
 - id: crescent_item
   type: item
@@ -96,7 +96,7 @@
 - id: onrac_armor
   type: armor
   name: Onrac Armor
-  inventory: [mirage_veil, dragonhide, admirals_coat, wyvern_leather, masters_gi, war_fan, sages_hat, shinobi_mask, diadem, storm_ring, mythril_shot, witchfire_bolts]
+  inventory: [mirage_veil, dragonhide, admirals_coat, wyvern_leather, masters_gi, war_fan, sages_hat, shinobi_mask, diadem, storm_ring, mythril_shot, witchfire_bolts, lufenian_codex]
   greeting: ["The racks are full this season. Try something on."]
 
 - id: onrac_item
@@ -113,7 +113,7 @@
 - id: gaia_armor
   type: armor
   name: Gaia Armor
-  inventory: [gold_armlet, pro_ring, mirage_veil, dragonhide, admirals_coat, wyvern_leather, masters_gi, war_fan, sages_hat, shinobi_mask, diadem, storm_ring, mythril_shot, witchfire_bolts]
+  inventory: [gold_armlet, pro_ring, mirage_veil, dragonhide, admirals_coat, wyvern_leather, masters_gi, war_fan, sages_hat, shinobi_mask, diadem, storm_ring, mythril_shot, witchfire_bolts, lufenian_codex]
 
 - id: gaia_item
   type: item
