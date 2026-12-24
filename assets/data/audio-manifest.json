@@ -55,7 +55,10 @@
     },
     "ending": "assets/audio/music/ending.ogg",
     "inn": "assets/audio/music/inn.ogg",
-    "keyitem": "assets/audio/music/keyitem.ogg"
+    "keyitem": "assets/audio/music/keyitem.ogg",
+    "site_grave": "assets/audio/music/site_grave.ogg",
+    "site_wild": "assets/audio/music/site_wild.ogg",
+    "site_works": "assets/audio/music/site_works.ogg"
   },
   "sfx": {
     "cursor-move": "assets/audio/sfx/cursor-move.ogg",

@@ -47,3 +47,36 @@ maps:
   - {glob: onrac*, track: town_far}
   - {glob: gaia*, track: town_far}
   - {glob: lufenia*, track: town_far}
+  # Music tranche 8 (docs/MUSIC_PLAN.md 13): the Classic sites of assets/data/sites.yaml by kind. One track a site:
+  # the graves, the wild places and the works have their own; the ice and cavern sites share `cave` and the fire
+  # shrine `volcano`, as the main quest's ice and fire dungeons do. The Hermit's Hut (ord-hermit-*) has no row and
+  # keeps its maps' `town`. tests/data/musicMap.test.ts holds every site map to the plan's table.
+  - {glob: a1-erdrick-crypt-*, track: site_grave}      # cs01
+  - {glob: a1-rotting-row*, track: site_grave}         # cs02
+  - {glob: elf-royal-barrow-*, track: site_grave}      # cs05
+  - {glob: ert-undercroft-*, track: site_grave}        # cs10
+  - {glob: wnd-cairnmoor-*, track: site_grave}         # cs22
+  - {glob: wnd-nocturne-*, track: site_grave}          # cs25
+  - {glob: a1-howling-hollow*, track: site_wild}       # cs04
+  - {glob: elf-moonwell*, track: site_wild}            # cs06
+  - {glob: elf-webwood*, track: site_wild}             # cs07
+  - {glob: ert-basilisk-*, track: site_wild}           # cs11
+  - {glob: fir-mistwood, track: site_wild}             # cs13
+  - {glob: fir-shadow-glen*, track: site_wild}         # cs13
+  - {glob: ord-roc-eyrie-*, track: site_wild}          # cs17
+  - {glob: wat-lost-oasis*, track: site_wild}          # cs20
+  - {glob: wat-lagoon*, track: site_wild}              # cs21
+  - {glob: wnd-tusk-*, track: site_wild}               # cs27
+  - {glob: a1-lighthouse-*, track: site_works}         # cs03
+  - {glob: a1-cove-*, track: site_works}               # cs03
+  - {glob: ert-deepmine-*, track: site_works}          # cs09
+  - {glob: fir-sand-keel-*, track: site_works}         # cs12
+  - {glob: ord-stormspire-*, track: site_works}        # cs16
+  - {glob: wat-galleon-*, track: site_works}           # cs19
+  - {glob: wnd-windworks-*, track: site_works}         # cs23
+  - {glob: wnd-star-vaults-*, track: site_works}       # cs24
+  - {glob: ert-millrace-*, track: site_works}          # cs28
+  - {glob: elf-gloam-*, track: cave}                   # cs08
+  - {glob: fir-frost-shrine-*, track: cave}            # cs15
+  - {glob: wat-hrimfell-*, track: cave}                # cs26
+  - {glob: fir-ember-shrine-*, track: volcano}         # cs14

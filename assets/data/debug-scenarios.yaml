@@ -8090,6 +8090,38 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin, goblin, goblin, goblin, wolf, wolf, wolf, wolf]
+# The follow-up to ruling R5 (the browser check of the paths its first pass left to unit tests): a thrown chakram
+# (THF), a class's own move with a tethered projectile (DIV, the harpoon), a spell on every enemy (BLM, FIR2) and a
+# hero's status icons (WHM), in both formations. No enemy casts (a spell that silences or sleeps a hero changes
+# whose menu opens, and a capture script counts on the order); `alwaysEscape`: the run is one command away.
+- id: remix_back_moves
+  name: R5 - Remix, a Back Attack with a chakram, a harpoon, FIR2 on all enemies and status icons on a hero
+  mode: battle
+  gameMode: remix
+  formation: back
+  party:
+    - { class: thief, name: THF, level: 25, equipment: [steel_chakram, leather_armor], spells: [] }
+    - { class: diver, name: DIV, level: 25, equipment: [fishing_harpoon, chain_mail], spells: [] }
+    - { class: white_mage, name: WHM, level: 25, equipment: [staff, robe], spells: [{ id: cure, level: 1 }], status: [poison, blind, silence] }
+    - { class: black_mage, name: BLM, level: 25, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: slep, level: 1 }, { id: fir2, level: 3 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre, ogre]
+  boosts: { alwaysEscape: true }
+- id: remix_surrounded_moves
+  name: R5 - Remix, Surrounded with a chakram, a harpoon, FIR2 on both sides and status icons on a hero
+  mode: battle
+  gameMode: remix
+  formation: surrounded
+  party:
+    - { class: thief, name: THF, level: 25, equipment: [steel_chakram, leather_armor], spells: [] }
+    - { class: diver, name: DIV, level: 25, equipment: [fishing_harpoon, chain_mail], spells: [] }
+    - { class: white_mage, name: WHM, level: 25, equipment: [staff, robe], spells: [{ id: cure, level: 1 }], status: [poison, blind, silence] }
+    - { class: black_mage, name: BLM, level: 25, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: slep, level: 1 }, { id: fir2, level: 3 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre, ogre, wolf, wolf]
+  boosts: { alwaysEscape: true }
 # Abilities step A1 (docs/REMIX_ABILITIES_PLAN.md 3): Defend is the right key and Row the left on the command menu; the
 # hunter's bow staggers a gargoyle (swift): its slot on the timeline moves back.
 - id: remix_defend_battle
@@ -8342,6 +8374,23 @@
   items: { potion: 5 }
   gold: 100
   enemies: [gravemaw]
+# The follow-up to plan E13: the Equip screen's ATK counts the off hand only on a `place: dual` move. Open the menu's
+# Equip: SKYC (a chakram: the swoop, `held`; its flintlock does not fire) shows the chakram's attack alone, and taking
+# the flintlock off previews no change; SKY2 (a sword: `point_fire`, dual) and BLDN (two swords) show both hands.
+- id: remix_offhand_held
+  name: "E13 - Remix off hand in the Equip screen: SKYC (chakram + flintlock, a held move) shows one hand's ATK; SKY2 (sword + flintlock) and BLDN both"
+  mode: field
+  gameMode: remix
+  map: cornelia-weapon-shop
+  spawn: [2, 6]
+  facing: up
+  party:
+    - { class: sky_captain, name: SKYC, level: 30, equipment: [steel_chakram, flintlock, leather_armor], spells: [] }
+    - { class: sky_captain, name: SKY2, level: 30, equipment: [long_sword, flintlock, leather_armor], spells: [] }
+    - { class: blade_dancer, name: BLDN, level: 30, equipment: [long_sword, short_sword, cloth], spells: [] }
+  items: { potion: 2, long_sword: 1 }
+  gold: 100
+  enemies: []
 # The off hand in the prompts (the follow-up to T2): buy a weapon at the Cornelia counter, or confirm one in the Item
 # menu: a two-weapon class with its main hand filled is asked "Which hand?"; the knight is not.
 - id: remix_offhand_shop

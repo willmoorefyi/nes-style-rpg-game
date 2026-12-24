@@ -60,3 +60,23 @@ export function headOf(tex: Texture, read: (t: Texture) => Pixels | null = readP
   heads.set(tex, head);
   return head;
 }
+
+const boxes = new WeakMap<Texture, { x: number; y: number; width: number; height: number } | null>();
+
+/** The box of the frame's opaque pixels, in texture px (where the drawing is inside its cell), or null (no pixels to
+ *  read, or an empty frame). Cached. */
+export function opaqueBox(tex: Texture, read: (t: Texture) => Pixels | null = readPixels): { x: number; y: number; width: number; height: number } | null {
+  if (boxes.has(tex)) return boxes.get(tex) ?? null;
+  const px = read(tex);
+  let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
+  for (let row = 0; px && row < px.h; row++) {
+    for (let col = 0; col < px.w; col++) {
+      if (px.data[(row * px.w + col) * 4 + 3] === 0) continue;
+      x0 = Math.min(x0, col); x1 = Math.max(x1, col);
+      y0 = Math.min(y0, row); y1 = row;
+    }
+  }
+  const box = x1 < 0 ? null : { x: x0, y: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 };
+  boxes.set(tex, box);
+  return box;
+}
