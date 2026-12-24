@@ -135,7 +135,7 @@ Results and the decisions log: `docs/REMIX_BATTLE_SYSTEM_PLAN.md` (section 13); 
 
 ## The formations' views: a Back Attack mirrored, Surrounded two-sided (ruling R5, 2026-12-24)
 
-The result and the decisions log: `docs/REMIX_BATTLE_SYSTEM_PLAN.md` section 15.
+The result and the decisions log: `docs/REMIX_BATTLE_SYSTEM_PLAN.md` section 15 (the ruling) and 16 (the result).
 
 - **The mirrored group** (`src/scenes/battle/fieldMirror.ts`). An actor that stands on the right of the screen is a child of `mirrorOf(layers.actors)`, a group flipped about the screen's middle. Inside it the actor keeps a normal battle's coordinates, so every motion (a lunge, an enemy's travel, the row step, the active step, the run) is written once and runs toward the enemies on either side. A battle with no formation and a Flank never make the group.
 - **Drawing for an actor on another layer.** Use the actor's own space and `layerFor(sprite, layer)` (the layer's mirrored group: a flash, a slash, a projectile, the run's dust), or the actor's box on screen, `screenRect(sprite)` / `onScreen(sprite, box)`, on an unmirrored layer (anything with text: a number, the target label, an arrow, an outline). Never read `sprite.x` or `heroRect` of an actor to place something on another layer without one of the two. `heroBounds` is global and is right as it is (the spell and status effects use it). A reach between two actors is measured with `boundsFor(actor, target)`.
