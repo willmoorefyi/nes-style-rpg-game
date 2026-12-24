@@ -19,6 +19,7 @@ import { readPixels, type Pixels } from './fx/texturePixels.js';
 import { kneelSinkPx } from './enemyOffsets.js';
 import { heroBounds } from './heroBody.js';
 import { EnemyDrawOrder } from './enemyDrawOrder.js';
+import { setRestOffset } from './restOffset.js';
 
 /** The heavy attack's red pulse during its held telegraph (actorTint `pulse`), on for 4 frames, off for 4; an enemy's
  *  `pulseTint` replaces it (the pale lich takes a lighter one, so it does not turn muddy). */
@@ -197,6 +198,8 @@ export class AiEnemyView {
       }
       const sink = f ? kneelSinkPx(f.kneelSink, this.poses.kneelAmount(i), f.scale * (this.boxes[i]?.scaleFactor ?? 1)) : 0;
       sprite.position.set(b.x + st.dx + (st.travelDx ?? 0), b.y + st.dy + (st.travelDy ?? 0) + sink);
+      // an attacker's lunge and travel are a motion, not its place: an effect started on it meanwhile draws at rest
+      setRestOffset(sprite, this.poses.isLunging(i) ? { dx: st.dx + (st.travelDx ?? 0), dy: st.dy + (st.travelDy ?? 0) } : null);
       const hold = this.poses.holdFrame(i);
       const pulse = hold !== null && Math.floor(hold / 4) % 2 === 0 ? pulseTintOf(this.enemies[i]) : null;
       if (tintOf(sprite, 'pulse') !== pulse) setTint(sprite, 'pulse', pulse);

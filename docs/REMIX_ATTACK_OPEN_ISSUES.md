@@ -92,17 +92,17 @@ A move is wired for each family below. Classic (`assets/data/items.yaml`) has no
 | Class | RA only | Remix only |
 |-------|---------|------------|
 | abyssal_knight | claw, hammer, harpoon | - |
-| aeronaut | gun, knife, pistol | chakram |
+| aeronaut | gun, pistol (the knife: granted, factory task tf-1aa) | chakram |
 | android | pistol, sword, tool | - |
 | apothecary | flask, tool | staff |
 | arquebusier | crossbow, gun, pistol | musket |
 | automaton | pistol, sword, tool | - |
 | bard | instrument | - |
 | beastmaster | claw | staff |
-| blade_dancer | fan, knife, whip | chakram |
+| blade_dancer | fan (the knife and the whip: granted, tf-1aa) | chakram |
 | chronomancer | chakram, flail, rapier | hammer, orb |
 | clockmaker | chakram, flail, rapier | hammer, staff |
-| dancer_hero | fan, knife, whip | - |
+| dancer_hero | fan (the knife and the whip: granted, tf-1aa) | - |
 | diver | hammer, harpoon | - |
 | druid | knife, mace, spear, whip | - |
 | duelist | whip | - |
@@ -122,7 +122,7 @@ A move is wired for each family below. Classic (`assets/data/items.yaml`) has no
 | scholar_hero | orb, tome | knife |
 | shaman | knife, mace, spear | - |
 | shieldmaiden | mace | - |
-| sky_captain | gun, knife | chakram |
+| sky_captain | gun (the knife: granted, tf-1aa) | chakram |
 | summoner | claw | - |
 | tinker | tool | - |
 | valkyrie | mace | - |
@@ -246,7 +246,7 @@ Accepted or confirmed on the same sheet, closed: RA-I-068 (A4, the valkyrie's ch
 
 | T | Task | State | Ids |
 |---|------|-------|-----|
-| T1 | Weapon access against the attack moves: for 40 classes the families a class may equip in Remix (`assets/data/remix/access.yaml`) differ from the families it has a move for (`classFamilies`). Decide which table wins, then bring the moves' family lists (or the access rows) into line by data and list any family that needs a new drawn row. | to do; the user picks the winning table | section 3.1 |
+| T1 | Weapon access against the attack moves: for 40 classes the families a class may equip in Remix (`assets/data/remix/access.yaml`) differ from the families it has a move for (`classFamilies`). Decide which table wins, then bring the moves' family lists (or the access rows) into line by data and list any family that needs a new drawn row. | to do; the user picks the winning table. First part done 2026-12-24 (factory task tf-1aa): access grants the knife to the aeronaut and dancer lines and the whip to the dancer line, so `swoop_cut`, `pirouette` / `double_spin` and `ribbon_lash` play with their own families; the rest is pinned in `tests/data/remixMoveAccess.test.ts` (a list that only shrinks) | section 3.1 |
 | T2 | The off-hand slot: the sky captain and the blade dancer fight with two weapons, the second fixed by a debug scenario. Add the slot (equip screen, save field, access rows) in the gear session. | done 2026-12-24 (factory task tf-q2v): in Remix the shield slot of the barbarian line, the blade dancer and the sky captain is the off hand and takes a second weapon (`access.yaml` `offhand`; `docs/agents/remix-world.md` "The off-hand slot"); the battle view draws the worn piece; scenario `remix_offhand`. The second weapon adds no strike yet (plan E13) | RA-I-215 |
 | T3 | Weapon look faults: the whip's very small rest coil (done: RA-I-221 closed), the flail that reads as a thin spear when taut, the instrument held like a club (done by data: RA-I-223; its strings redrawn on sheet w28c), the wire-thin tools, the tome as a plain block, the flask behind the fist on the lob's key 2, the short matchlock (RA-I-228: done, lengthened and cut from the slim sheet w14b; RA-I-229 the hand and gun audit: fixed by data, the other four muskets checked in section 3.2). Weapon art and placement data, the gear session's. | to do | RA-I-221, 222, 223, 225, 226, 227, 228, 229 |
 | T4 | The three refused pole copies: the warlock's sheets A and W and the chronomancer's sheet D have no drawn staff copy; the staff is placed by the rule. Stay on the rule, or draw the three on ChatGPT. | to do; the rule stands until drawn. The browser pass of 2026-12-24 shows the warlock's hold is wrong on its staff strike (RA-I-097): draw the warlock's two | RA-I-309, 080, 097 |
