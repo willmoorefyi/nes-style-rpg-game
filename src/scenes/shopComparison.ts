@@ -13,6 +13,8 @@ export interface EquipComparison {
   /** Hits per attack now and with the item (weapons only). */
   nowHits?: number;
   nextHits?: number;
+  /** A weapon taken in the off hand (Remix): the absorb change of what it replaces there, when there is one. */
+  defDiff?: number;
 }
 
 /**
@@ -24,7 +26,9 @@ export function compareEquip(c: MemberView, item: ItemData, slot: EquipmentSlot)
   if (item.type === 'weapon') {
     const now = partyAttack(c);
     const next = partyAttack(after);
-    return { label: 'ATK', now, next, diff: next - now, nowHits: partyHits(c), nextHits: partyHits(after) };
+    const cmp: EquipComparison = { label: 'ATK', now, next, diff: next - now, nowHits: partyHits(c), nextHits: partyHits(after) };
+    const defDiff = slot === 'weapon' ? 0 : partyAbsorb(after) - partyAbsorb(c);
+    return defDiff ? { ...cmp, defDiff } : cmp;
   }
   const now = partyAbsorb(c);
   const next = partyAbsorb(after);

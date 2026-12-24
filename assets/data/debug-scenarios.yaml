@@ -8251,3 +8251,21 @@
   items: { potion: 5, long_sword: 1, flintlock: 1, paper_fan: 1 }
   gold: 100
   enemies: [goblin, goblin]
+# The off hand in the prompts (the follow-up to T2): buy a weapon at the Cornelia counter, or confirm one in the Item
+# menu: a two-weapon class with its main hand filled is asked "Which hand?"; the knight is not.
+- id: remix_offhand_shop
+  name: "T2 - Remix off hand in the shop's Equip-now prompt and the Item menu's quick equip (Which hand?)"
+  mode: field
+  gameMode: remix
+  map: cornelia-weapon-shop
+  spawn: [2, 6]
+  facing: up
+  party:
+    - { class: blade_dancer, name: BLDN, level: 30, equipment: [short_sword, cloth], spells: [] }
+    - { class: barbarian, name: BARB, level: 20, equipment: [hand_axe, wolf_pelt], spells: [] }
+    - { class: berserker, name: BERS, level: 30, equipment: [hand_axe, wolf_pelt], spells: [] }
+    - { class: sky_captain, name: SKYC, level: 30, equipment: [long_sword, leather_armor], spells: [] }
+    - { class: knight, name: KNGT, level: 30, equipment: [short_sword, chain_mail], spells: [] }
+  items: { potion: 2, long_sword: 2, flintlock: 1, hammer: 1 }
+  gold: 9000
+  enemies: []
