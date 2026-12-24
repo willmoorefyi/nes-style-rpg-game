@@ -367,7 +367,8 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
             hand_m[job] = NC.hand_mask(raw, fg & ~mark, rec)
         for x in lay["keys"]:
             pix.append(rgb[masks[x]])
-        det.append(C.detail_px(rgb, [masks[x] for x in lay["keys"]], k))
+        if not rec.get("palette"):   # only an unlocked sheet's palette reads the small features (half a check's time)
+            det.append(C.detail_px(rgb, [masks[x] for x in lay["keys"]], k))
     from gen import pixelize as PX
     if rec.get("palette"):          # plan 11 (D-HW24): locked at the first approval; a fix job maps onto it
         pal = np.array(rec["palette"], np.uint8)

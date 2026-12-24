@@ -252,7 +252,7 @@ The on-hold process stands (rod drawing, bare copy, the promoted class drawn fro
 | E10 | Off-hand slot for the barbarian line (D-RX36): `Character`, save data, Equip scene, quick equip, the item card's "can equip". The slot type goes in a new types file (F12) | `Character.ts`, `SaveManager`, `EquipScene.ts`, `ItemMenuEquip.ts` | No: needs RX0 so Classic is untouched |
 | E11 | Equip by family in Remix: a class's weapons are its `classFamilies` | Remix overlay loader, `Character.canEquip` | No: RX0, RX5 |
 | E12 | The real weapon items, shops and chests | Remix item data | No: RX5 |
-| E13 | Two damage events for the barbarian line, the off hand at x0.75 | Remix battle machine | No: RX1 |
+| E13 | Two damage events for the barbarian line, the off hand at x0.75 (built 2026-12-24 for every two-weapon class: `docs/agents/remix-world.md` "The off hand's strike") | Remix battle machine | No: RX1 |
 | E14 | Importer: the new-class recipe (bare copy as the body source, `scheme: rod`), group copies, the new rods, a second rod, `mv_<id>` keys and their bridges | `hero_hw.py`, `hero_hw_atlas.py`, `hero_hw_hands.py`, `hero_hw_review.py`, `hero_drawn.py`, tools repo `hw/webui/newclass/` | Yes |
 
 E1 to E9 and E14 are display work on the existing battle scene and are built and reviewed through debug scenarios. E10 to E13 belong to Remix phases; they are listed so the art is not built on an assumption the engine later breaks.

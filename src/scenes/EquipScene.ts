@@ -7,10 +7,10 @@ import { Window } from '../ui/Window.js';
 import { Menu, type MenuItem } from '../ui/Menu.js';
 import { TextRenderer } from '../ui/TextRenderer.js';
 import { HelpWindow, HELP_RECT } from '../ui/HelpWindow.js';
-import { SLOT_LABELS } from '../ui/labels.js';
+import { slotLabel } from '../ui/labels.js';
 import { ItemRegistry } from '../data/ItemRegistry.js';
-import { CANT_EQUIP_TEXT, equipFromBag } from '../entities/EquipmentRules.js';
-import { partyAbsorb, partyAttack, withEquipped, type MemberView } from '../battle/CombatStats.js';
+import { CANT_EQUIP_TEXT, equipFromBag, slotTypes } from '../entities/EquipmentRules.js';
+import { fightAttack, partyAbsorb, withEquipped, type MemberView } from '../battle/CombatStats.js';
 import { GAME_WIDTH, SCREEN_MARGIN } from '../core/LayoutConstants.js';
 
 const SLOTS: EquipmentSlot[] = ['weapon', 'armor', 'shield', 'helmet', 'hands'];
@@ -20,7 +20,8 @@ const ITEM_Y = SCREEN_MARGIN + TOP_HEIGHT + SCREEN_MARGIN;
 
 type Phase = 'selectMember' | 'selectSlot' | 'selectItem';
 
-/** `ATK 12` / `DEF 4`, or with a preview `ATK 12 -> 19  +7` (the battle numbers: `partyAttack`, `partyAbsorb`). */
+/** `ATK 12` / `DEF 4`, or with a preview `ATK 12 -> 19  +7` (the battle numbers: `fightAttack`, both
+ *  hands' strikes of a two-weapon member (plan E13), and `partyAbsorb`). */
 export function equipPreview(c: MemberView, slot?: EquipmentSlot, item?: ItemData | null): string {
   const row = (label: string, stat: (v: MemberView) => number): string => {
     const now = stat(c);
@@ -29,7 +30,7 @@ export function equipPreview(c: MemberView, slot?: EquipmentSlot, item?: ItemDat
     const diff = next - now;
     return `${label} ${now} -> ${next}${diff === 0 ? '' : `  ${diff > 0 ? '+' : ''}${diff}`}`;
   };
-  return `${row('ATK', partyAttack)}\n${row('DEF', partyAbsorb)}`;
+  return `${row('ATK', fightAttack)}\n${row('DEF', partyAbsorb)}`;
 }
 
 export class EquipScene implements Scene {
@@ -112,7 +113,7 @@ export class EquipScene implements Scene {
     const char = this.member!;
     const items: MenuItem[] = SLOTS.map(s => {
       const eq = char.getEquipped(s);
-      return { label: `${SLOT_LABELS[s]}: ${eq?.name ?? '-'}`, value: s };
+      return { label: `${slotLabel(char.classData, s)}: ${eq?.name ?? '-'}`, value: s };
     });
     this.slotMenu = new Menu({
       items,
@@ -139,9 +140,10 @@ export class EquipScene implements Scene {
   private buildItemMenu(): void {
     if (this.itemMenu) this.itemWindow.removeChild(this.itemMenu);
     const char = this.member!;
-    const type = this.selectedSlot === 'weapon' ? 'weapon' : 'armor';
-    // only items that fit the slot being edited (no chain mail in the shield slot)
-    const compatible = ItemRegistry.getAllByType(type).filter(i => char.canEquipIn(this.selectedSlot, i));
+    // only items that fit the slot being edited (no chain mail in the shield slot; a two-weapon class's off hand
+    // lists its second weapons after the off-hand pieces)
+    const compatible = slotTypes(char.classData, this.selectedSlot).flatMap((t) => ItemRegistry.getAllByType(t))
+      .filter(i => char.canEquipIn(this.selectedSlot, i));
     const items: MenuItem[] = [{ label: '(Unequip)', value: '' }];
     for (const i of compatible) {
       if (this.game.inventory.has(i.id)) items.push({ label: i.name, value: i.id });
@@ -209,7 +211,7 @@ export class EquipScene implements Scene {
     const slot = SLOTS[this.slotMenu.selectedIndex];
     if (!slot) return;
     const worn = this.member?.getEquipped(slot);
-    this.help.setText(worn ? worn.description ?? worn.name : `${SLOT_LABELS[slot]}: nothing equipped.`);
+    this.help.setText(worn ? worn.description ?? worn.name : `${this.member ? slotLabel(this.member.classData, slot) : ''}: nothing equipped.`);
   }
 
   /** Live ATK/DEF preview and description for the highlighted item ('(Unequip)' previews an empty slot). */

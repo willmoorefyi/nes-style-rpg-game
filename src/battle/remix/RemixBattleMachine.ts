@@ -104,6 +104,7 @@ export class RemixBattleMachine implements BattleView {
       actions: {
         party: this.party, enemies: this.enemies, partyById: this.partyById, spells, inventory: config.inventory, rng, clock: this.clock, rules, battle, executor, rows: this.rows, marks: this.marks, cooldowns: this.cooldowns, abilities: this.abilities,
         stagger: (id) => this.stagger(id),
+        dual: config.dualFight ? (id) => config.dualFight?.(partyIds.indexOf(id)) ?? true : undefined,
         hit: { rng, enemies: this.enemies, partyMember: (id) => this.partyById.get(id), partyIds, say, damage, missed: () => { this.log.missed = true; } },
         canRun: config.canRun ?? true, runCertain: () => !!config.boosts?.alwaysEscape || this.firstStrike.size > 0 || config.formation === 'flank',
         escape: () => { this.pending = 'escaped'; }, say, damage, missed: () => this.log.missed, lines: () => this.log.messages.map((m) => m.text),

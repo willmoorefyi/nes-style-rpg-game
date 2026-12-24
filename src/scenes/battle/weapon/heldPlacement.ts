@@ -6,6 +6,7 @@
  */
 import type { Texture } from 'pixi.js';
 import type { ItemData } from '../../../types/index.js';
+import type { GroundRuleData } from '../../../types/weapons.js';
 import type { HeroSheetFrames } from '../../../rendering/heroSheet.js';
 import { WEAPON_SCALE, type WeaponArt } from '../../../rendering/WeaponArt.js';
 import { placeWeapon, type Grip, type Placement, type WeaponFrame } from './gripPlacement.js';
@@ -60,11 +61,11 @@ export function heldIdle(h: Held, name: string, anim: string | undefined): HeldP
  *  at its grip. D-HW36: every placement but a planted hold and a `drop` grip is then rested on the ground.
  *  D-HW37: a staff with no hold on this frame (and no `drop` grip) is held at its midpoint, or (D-HW39) carried near
  *  the head; the ground rule then reads the same moved frames. HW-F: a frame with a hold row (`hold`) is placed by
- *  the row alone (`placeHold`): no idle hold, midpoint or carry grip. */
+ *  the row alone (`placeHold`): no idle hold, midpoint or carry grip. `rule`: the ground rule (the view passes a
+ *  taut flail's, groundRule.ts `tautRule`). */
 export function placeAngled(h: Held, name: string, g: Grip, frames: readonly WeaponFrame[], anim: string | undefined,
-  hold: HoldPlace | undefined): Placement | null {
+  hold: HoldPlace | undefined, rule: GroundRuleData | undefined = h.art.motion?.groundRule): Placement | null {
   const foot = h.hero.footRow;
-  const rule = h.art.motion?.groundRule;
   if (hold) return placeHold(g, hold, frames, WEAPON_SCALE, foot, rule);
   const idle = heldIdle(h, name, anim);
   const held = idle && foot !== undefined ? placeHeld(g, idle, frames, WEAPON_SCALE, foot) : null;

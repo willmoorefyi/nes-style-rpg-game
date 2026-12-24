@@ -55,7 +55,7 @@ const enemies = readYaml<Array<{ id: string; sprite?: string; baseEnemy?: string
 /** Battle art is looked up by `sprite` (palette-swap variants), like BattleArt.monsterSpriteKey. */
 const spriteOf = (e: { id: string; sprite?: string }) => (e.sprite || e.id).replace(/\.png$/i, '');
 const manifest = JSON.parse(readFileSync(join(assets, 'data/audio-manifest.json'), 'utf-8')) as {
-  music: Record<string, string>;
+  music: Record<string, string | { path: string }>;   // a track with a loop start is { path, loopStart } (pass MU)
   sfx: Record<string, string>;
 };
 const mapNpcSprites = readdirSync(join(assets, 'maps'))
@@ -381,8 +381,8 @@ describe('asset coverage (run `npm run assets` after adding content)', () => {
 
   describe('audio', () => {
     const files = [...Object.entries(manifest.music), ...Object.entries(manifest.sfx)];
-    it.each(files)('"%s" → %s exists', (_id, path) => {
-      expect(existsSync(resolve(assets, '..', path))).toBe(true);
+    it.each(files)('"%s" → %s exists', (_id, entry) => {
+      expect(existsSync(resolve(assets, '..', typeof entry === 'string' ? entry : entry.path))).toBe(true);
     });
   });
 });
