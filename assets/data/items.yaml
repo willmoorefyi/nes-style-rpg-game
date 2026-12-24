@@ -539,7 +539,7 @@
   - knight
   - ninja
   weight: 3
-# Pass EQ (docs/EQUIP_FF1_PLAN.md 3.1): the FF1 shop items the game lacked, the hand slot and the House
+# Pass EQ (docs/EQUIP_ORIG_PLAN.md 3.1): the FF1 shop items the game lacked, the hand slot and the House
 - id: large_dagger
   name: Large Dagger
   description: "A long dagger. ATK 7, hit +10."
@@ -885,7 +885,7 @@
 # Each tranche adds its records only between its own pair of lines, so the merges never conflict. W1-F adds the key items and the late gear.
 # === W1-F (pass W: owned by W1-F) ===
 # The pass W late gear (WORLD_PLAN 3.6, its band caps retired by pass EQ: every gear item has NES FF1 stats and jobs,
-# docs/EQUIP_FF1_PLAN.md Appendix A; shops sell FF1's lists, the rest is found in chests). First used at B3 Elfheim
+# docs/EQUIP_ORIG_PLAN.md Appendix A; shops sell FF1's lists, the rest is found in chests). First used at B3 Elfheim
 - id: silver_armlet
   name: Silver Armlet
   description: "A silver band. DEF 15, evade -1."
@@ -1395,7 +1395,7 @@
 # === end WND-D2 ===
 # === PST (pass W: owned by PST) ===
 # === end PST ===
-# === pass CG-2 (NES FF1 gear; chest-only, prices = the NES list prices (MECH), stats from ff1_equipment_reference) ===
+# === pass CG-2 (NES FF1 gear; chest-only, prices = the NES list prices (MECH), stats from equipment_reference) ===
 - id: were_sword
   name: Were Sword
   description: "Strong vs werebeasts. ATK 18, hit +15."

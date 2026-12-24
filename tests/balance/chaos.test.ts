@@ -13,12 +13,12 @@
  * C6 (pool 6000, no arrival turn, no gated crack) this file was RED: 4 rounds, no form acted twice in every win,
  * and the crack was skipped in 363 / 362 of the runs that reached F4 (2.2).
  *
- * Pass EQ (docs/EQUIP_FF1_PLAN.md D-EQ5, D-EQ17) re-measured it: the party's explicit gear now has FF1's numbers (the
+ * Pass EQ (docs/EQUIP_ORIG_PLAN.md D-EQ5, D-EQ17) re-measured it: the party's explicit gear now has FF1's numbers (the
  * Masamune hits at 50 %, not 10 %, so the Knight and the Ninja land about two more hits a turn), and the Chaos fight
  * ends sooner: win 100 / 100, median 10 rounds, every form acts twice in only 31.8 / 32.3 % of wins. The bounds that
  * broke their intent are rewritten to the measured value and marked INTENT for the user (Chaos itself is unchanged).
  *
- * Pass S1 (S1-5, docs/STEPS_FF1_PLAN.md "S1-5 result") retuned the four forms for the FF1 gear (the pool stays 20000,
+ * Pass S1 (S1-5, docs/STEPS_ORIG_PLAN.md "S1-5 result") retuned the four forms for the FF1 gear (the pool stays 20000,
  * U-3): defense 100 / 160 / 140 / 110 -> 140 / 200 / 180 / 150, attack 50 / 50 / 35 / 45 -> 60 / 60 / 45 / 55. Every
  * bound is back at its pre-EQ target; MEASURED is S1-5's.
  */

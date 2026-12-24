@@ -1,4 +1,4 @@
-# S1-0 feasibility fit (docs/STEPS_FF1_PLAN.md, "S1-0 result")
+# S1-0 feasibility fit (docs/STEPS_ORIG_PLAN.md, "S1-0 result")
 
 Base f191ba48, re-measured on a192fe00 (identical tables). Each table: `npm run grind-fit -- --estimate --variant <v>` (M: `--b-dungeons marsh_cave,waterfall_cave,sea_shrine,mirage_sky`). "Fights vs today" is the stage's modelled fights (grind x route + exploration) minus today's model's.
 

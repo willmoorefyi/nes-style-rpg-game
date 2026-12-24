@@ -14,7 +14,7 @@ cavern-earth-b1..b3.yaml.
                    wall beside his bier, and the only way on is the charnel stair behind him, down to the east hall and
                    the rod seal (keyItemGates, requiredItem rod, permanent, EARTH_SEAL_BROKEN) over the stair to B4
 
-Pass S1 (S1-4b, docs/STEPS_FF1_PLAN.md 4.2): the floors at FF1's size (B1-B3: cells >= 1,155, 18 chests, the mouth to
+Pass S1 (S1-4b, docs/STEPS_ORIG_PLAN.md 4.2): the floors at FF1's size (B1-B3: cells >= 1,155, 18 chests, the mouth to
 the vampire 200-270 steps, the clear 639-865), chance 8/256; blind drifts end at the new chests.
 
 Classic pass tranche B (CS-L240+): on ClassicFloor (cavern_common.Floor, place type `earth_cave`). B3's vampire is met

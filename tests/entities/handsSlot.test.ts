@@ -1,5 +1,5 @@
 /**
- * Pass EQ T1 (docs/EQUIP_FF1_PLAN.md D-EQ1, D-EQ2, D-EQ5): the fifth equipment slot `hands` (FF1's glove slot:
+ * Pass EQ T1 (docs/EQUIP_ORIG_PLAN.md D-EQ1, D-EQ2, D-EQ5): the fifth equipment slot `hands` (FF1's glove slot:
  * gloves, gauntlets and the ProRing). Absorb and evade read it like the other armour; it is not body armour for the
  * Monk rule; saves carry it, and a save written before it loads with the slot empty.
  */

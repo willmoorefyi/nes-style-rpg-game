@@ -27,9 +27,9 @@ Status: plan (2026-11-27). Branch `equip-ff1` from `mainline` 9b07bab7.
   5. Equipment effects work: weapon elements and slayer bonuses (FF1), armour resistances, and item-use spells in
      battle.
 
-**Inputs** (read-only research, in `docs/ff1-facts/` since the closeout; `game_equipment.yaml` was not copied): `ff1_shop_report.md`, `ff1_shops_reference.yaml`,
-`ff1_equipment_stats_report.md`, `ff1_equipment_reference.yaml` (80 FF1 items: stats, jobs, specials, finds) and
-`game_equipment.yaml`. Where the sources conflict, this plan uses `ff1_equipment_reference.yaml`'s value (the
+**Inputs** (read-only research, in `docs/orig-facts/` since the closeout; `game_equipment.yaml` was not copied): `shop_report.md`, `shops_reference.yaml`,
+`equipment_stats_report.md`, `equipment_reference.yaml` (80 FF1 items: stats, jobs, specials, finds) and
+`game_equipment.yaml`. Where the sources conflict, this plan uses `equipment_reference.yaml`'s value (the
 majority value) and notes the conflict.
 
 **Measured on mainline 9b07bab7**, with `npm run quest -- --only df` and a scratch `curveOf` probe in
@@ -76,7 +76,7 @@ The scratch scripts that derive this plan's tables are `/tmp/equip-plan/spec.py`
 | D-EQ11 | **Kits.** A kit row becomes `{ gear, found?, spells }`. `gear` is what the party buys: the best shop gear the class may use, sold up to its tier's town, one item per slot. **Best** is the first by rank: weapons by ATK, then hit, then crit (higher first); armour by DEF (higher first), then weight (lower first); then the id. A stage kit's `gear` equals its tier's town kit `gear`, row by row. The one exception is the Monk / Master weapon, judged by each kit's own band low level (below). `found` lists chest items that rank strictly before that slot's `gear` item (e.g. `gold_armlet` 24 / 1 before `iron_armor` 24 / 23). They are equipped after `gear` and replace the item in their slot. A found item must sit in a chest on a map of the stage or of an ancestor (`after`, transitively, with `maps` globs). It is given to no more members than there are such chests, in the order W, T, WM, BM, Mo, RM. The promoted rows (Kn, Ni, WW, BW, Ma, RW, from S19 on) are a second party and draw from their own copy of the same chest pool, because a kit describes one party at a time. The new `kitSources.test.ts` enforces the rule. `kitPrice` sums `gear` only, so found gear costs nothing. A Monk / Master takes no weapon when 2 × the band's low level ≥ the weapon's ATK (unarmed is better). Spells stay as they are; every kit spell is still sold by its band. The tier of each stage is today's alias: S1-S2 cornelia, S3 pravoka, S4-S10 elfheim, S11-S13 melmond, S14-S17 crescent, S18-S22 onrac, S23-S30 gaia. |
 | D-EQ12 | **Act 1 (R1).** Cornelia sells Cloth, Wooden (`leather_armor`) and Chain Armor only. The kits `start`, `lv2`, `arrive` and `full` lose `wooden_shield`. Their caps are replaced: `arrive` / `full` keep one `cap` (the temple chest) on the warrior, as `found`. `fieldCampaign.SHOPPING` drops its four caps. The balance tests are re-measured (section 9.2). |
 | D-EQ13 | **HOUSE** is a new consumable `house` (3000 G; sold at Elfheim, Crescent, Onrac and Gaia). It gives a full rest like the Cabin, then opens `saveMenu`, as FF1's HOUSE does. The camp rules apply. `ItemEffects.isPartyItem` gains `house`. |
-| D-EQ14 | **WORLD_PLAN 3.6's band caps are retired** (`gearBands.test.ts`): FF1 sells Steel Armor at Melmond, gold bracelets at Gaia and nothing at Onrac. `tests/data/ff1Shops.test.ts` pins the exact FF1 table instead. `gearBands.test.ts` keeps its kit and key-item parts; its `FOUND` list becomes every chest-only gear item. WORLD_PLAN 3.6 gets a "superseded" note. |
+| D-EQ14 | **WORLD_PLAN 3.6's band caps are retired** (`gearBands.test.ts`): FF1 sells Steel Armor at Melmond, gold bracelets at Gaia and nothing at Onrac. `tests/data/origShops.test.ts` pins the exact FF1 table instead. `gearBands.test.ts` keeps its kit and key-item parts; its `FOUND` list becomes every chest-only gear item. WORLD_PLAN 3.6 gets a "superseded" note. |
 | D-EQ18 | **Debug scenarios.** A scenario item the new jobs refuse is replaced by the best item (D-EQ11 rank) of the same slot that the class may use and whose ATK / DEF is at most the refused item's; with none, it is dropped (`/tmp/equip-plan/scenarios.py`: 55 entries, e.g. white_mage `white_robe` → `gold_armlet`, black_mage `wizard_staff` → `power_staff`). `crossFileValidation`'s scenario-gear check uses `canEquip`'s rule (`copyOf`, then `upgradeFrom`). |
 | D-EQ15 | **Effects (R5.5), in section 7:** the FF1 attack bonus, armour `resist`, and worn-item `battleSpell` in the battle Item command. |
 | D-EQ16 | **Test-first, green commits.** Each tranche adds its failing tests (section 9.1) before the change. Each commit passes `npm run build` and `npm run test:fast`. Items, shops, chests, kits and debug scenarios read each other, so they land in one data tranche (T2). |
@@ -86,7 +86,7 @@ The scratch scripts that derive this plan's tables are `/tmp/equip-plan/spec.py`
 
 ### 3.1 New items (17 ids)
 
-All at FF1 NES stats (`ff1_equipment_reference.yaml`):
+All at FF1 NES stats (`equipment_reference.yaml`):
 
 - **Weapons:** `large_dagger`, `iron_staff`, `sabre`, `long_sword`, `silver_axe`.
 - **Armour:** `copper_bracelet` (body), `buckler` (shield), `great_helm` ("Great Helm", FF1's Iron Helmet; the
@@ -195,7 +195,7 @@ Every changed map is regenerated by its script and compiled with `build_map.py <
 assets-src/maps` clean. The world map is not touched. Region tests that pin a swapped chest are updated. Find them with `grep -rn "<old id>" tests` and by item, e.g.
 `elf_t_town.test.ts:149` pins the vault's chests as `['ether', 'phoenix_down', 'tnt']`. C8's `hall_east` is also a pad
 and an entrance on citadel-2f (`citadel.py` lines 140 and 153, pinned in `ord_o_sites.test.ts`), so only the chest's
-id changes and `ff1Chests.test.ts`'s "old id gone" check looks at chest NPCs only.
+id changes and `origChests.test.ts`'s "old id gone" check looks at chest NPCs only.
 
 ## 5. Shops (`assets/data/shops.yaml`), exactly FF1 (`/tmp/equip-plan/shops_new.py`)
 
@@ -347,15 +347,15 @@ integrator's `--mutate` refills it.
 |---|---|---|
 | `tests/entities/handsSlot.test.ts` | Covers: hands null on a new Character; equip / unequip; `canEquipIn('hands')` (and a cap refused there); absorb +DEF, evade −weight; the Monk rule with gloves; `toJSON` 5 slots; a 4-slot v5 save loads through `SaveManager.load` with hands null; `equipFromBag` swaps gloves | T1 |
 | `tests/scenes/equipHands.test.ts` | Equip: 5 rows in order and the preview. Status: a "Hands:" line. The shop comparison shows the gloves' DEF +1. The label fits. | T1 |
-| `tests/core/schemaValidationEq.test.ts` | Rejects a bad slot (T1); the `battleSpell` / `resist` / `closed` types are covered by `ff1Items` and `ff1Shops` (T2). | T1 |
-| `tests/data/ff1Items.test.ts` | Every Appendix A row's stats, price, jobs and effects. No copy id in any `usableBy`. Every copy class `canEquip`s exactly its `copyOf` source's items (both tiers). Cat Claw: Kn Ni RW BW. | T2 |
-| `tests/data/ff1Shops.test.ts` | Every shop equals section 5 (order too). Every sold item has its NES price (a literal table). Every spell is sold exactly once. `closed` ⇔ empty. Bottle 50000. | T2 |
+| `tests/core/schemaValidationEq.test.ts` | Rejects a bad slot (T1); the `battleSpell` / `resist` / `closed` types are covered by `origItems` and `origShops` (T2). | T1 |
+| `tests/data/origItems.test.ts` | Every Appendix A row's stats, price, jobs and effects. No copy id in any `usableBy`. Every copy class `canEquip`s exactly its `copyOf` source's items (both tiers). Cat Claw: Kn Ni RW BW. | T2 |
+| `tests/data/origShops.test.ts` | Every shop equals section 5 (order too). Every sold item has its NES price (a literal table). Every spell is sold exactly once. `closed` ⇔ empty. Bottle 50000. | T2 |
 | `tests/data/obtainability.test.ts` | Every gear / consumable item is sold, chested, gifted or forged (Smyth's `give_item`). It passes on mainline and guards T3. | T2 |
-| `tests/data/ff1Chests.test.ts` | C1-C17: the item at the map and cell, the new chest id and flag, the old id gone. | T2 |
+| `tests/data/origChests.test.ts` | C1-C17: the item at the map and cell, the new chest id and flag, the old id gone. | T2 |
 | `tests/data/kitSources.test.ts` | D-EQ11: gear sold up to the tier and best by rank; stage gear = its tier's town gear (the Monk / Master weapon judged per kit); found ranks strictly before its slot's gear; found by ancestry with copies (base and promoted rows on separate pools); every row equips; `walled(crescent)` and `walled(gaia)` true, no other town walled. | T2 |
 | `tests/scenes/closedShop.test.ts` | `openShopScene` registers and pushes nothing for a closed shop, and still opens an open one. | T2 |
 | `tests/systems/houseItem.test.ts` | Full rest, the fallen stay fallen, consumed, the camp rule, `saveMenu` pushed. | T2 |
-| `tests/battle/ff1Bonus.test.ts` | A Flame Sword vs an undead (family) and vs a fire-weak enemy gets +4 / +40 (seeded: exact hit% and attack into `physicalAttack`). A Mythril Sword vs undead gets nothing. Excalibur vs anything gets the bonus. Unarmed gets none. | T3 |
+| `tests/battle/origBonus.test.ts` | A Flame Sword vs an undead (family) and vs a fire-weak enemy gets +4 / +40 (seeded: exact hit% and attack into `physicalAttack`). A Mythril Sword vs undead gets nothing. Excalibur vs anything gets the bonus. Unarmed gets none. | T3 |
 | `tests/battle/armourResist.test.ts` | A ProRing blocks RUB / XXXX (`status_death`). Dragon Armor reduces FIR2 damage like AFIR. The Aegis blocks a stone spell. Without them, no effect. | T3 |
 | `tests/battle/itemCast.test.ts` | With no consumables in the bag and the Zeus Gauntlet worn, the Item command is enabled and lists it. The Zeus Gauntlet worn: the Item list shows "Zeus Gauntlet (worn)"; the cast hits all enemies with LIT2 and uses no charge, even silenced; the gauntlet stays. A copy in the bag but not worn is not listed. Defender casts RUSE on its wearer. | T3 |
 
@@ -377,7 +377,7 @@ integrator's `--mutate` refills it.
 - **Scenes and battle:**
   - `ShopScene`, `ShopDetailPanel`, `ShopComparison`, `EquipScene`, `StatusScene`, `ItemSelectionUI`, `BattleScene`
     tests that read changed shop lists or item stats
-  - `FAMILY_BONUS` has no test on mainline; `ff1Bonus.test.ts` is its only coverage
+  - `FAMILY_BONUS` has no test on mainline; `origBonus.test.ts` is its only coverage
 - **Balance (re-measured, D-EQ17):**
   - `garland`, `fieldPacing`, `economy`, `fieldCampaign.ts`, `zones`
   - `w_a1_t`, `w_elf_d`, `w_elf_o`, `w_ert_d`, `w_fir_d1`, `w_fir_d2`, `w_ord_o`, `w_wat_d`, `w_wnd_d2`, `w_pst`
@@ -426,7 +426,7 @@ The check list:
 |---|---|---|
 | T0 | this plan | - |
 | T1 | the `hands` slot: types, Character, CombatStats, labels, Equip / Status UI, the schema slot check, the save round trip; tests 9.1 rows 1-3 | build, fast |
-| T2 | the data tranche: `copyOf` (843cb6fc's lines) and `canEquip` by `copyOf`; `schemaValidationItems.ts`; items.yaml regenerated (Appendix A, the 17 new items, effect fields as data, descriptions, NES prices, no copy ids); the House; shops (5) and closed shops; the Bottle; chest swaps C1-C17 (scripts, maps); kits (6, `found`) and their readers; the debug-scenario migration (D-EQ18); tests 9.1 (`ff1Items`, `ff1Shops`, `obtainability`, `ff1Chests`, `closedShop`, `houseItem`, `kitSources`) and every 9.2 data / region / scene test; `gearBands` rewrite; the balance re-measure (D-EQ17) | build, fast, `quest --strict`, maps |
+| T2 | the data tranche: `copyOf` (843cb6fc's lines) and `canEquip` by `copyOf`; `schemaValidationItems.ts`; items.yaml regenerated (Appendix A, the 17 new items, effect fields as data, descriptions, NES prices, no copy ids); the House; shops (5) and closed shops; the Bottle; chest swaps C1-C17 (scripts, maps); kits (6, `found`) and their readers; the debug-scenario migration (D-EQ18); tests 9.1 (`origItems`, `origShops`, `obtainability`, `origChests`, `closedShop`, `houseItem`, `kitSources`) and every 9.2 data / region / scene test; `gearBands` rewrite; the balance re-measure (D-EQ17) | build, fast, `quest --strict`, maps |
 | T3 | mechanics 7.1-7.3 and their tests; the balance re-measured again where they move it | build, fast, `quest --strict` |
 
 As built, T2 and T3 landed as one commit: the balance re-measure is the long part of both, and measuring once on the

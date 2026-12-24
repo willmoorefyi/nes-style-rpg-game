@@ -1,4 +1,4 @@
-"""The Temple of Fiends (pass S1, docs/STEPS_FF1_PLAN.md 5.4; S0) -> assets-src/maps/temple-of-fiends.yaml.
+"""The Temple of Fiends (pass S1, docs/STEPS_ORIG_PLAN.md 5.4; S0) -> assets-src/maps/temple-of-fiends.yaml.
 
   python3 -I assets-src/tools/layouts/a1/temple.py && python3 -I assets-src/tools/build_map.py temple-of-fiends
 
@@ -175,7 +175,7 @@ def build() -> Path:
         r.room(rid, rects, doors)
     r.keep([(DOOR[0], y) for y in range(26, H)] + [(21, y) for y in range(25, 29)])   # the story route stays open
     ent = {"entry": [DOOR[0], H - 2], "time_gate": [GATE[0], GATE[1] + 1], "garland_front": [GARLAND[0], GARLAND[1] + 1]}
-    return r.write_classic("Temple of Fiends (pass S1: FF1's shape and size, docs/STEPS_FF1_PLAN.md 5.4; classic pass "
+    return r.write_classic("Temple of Fiends (pass S1: FF1's shape and size, docs/STEPS_ORIG_PLAN.md 5.4; classic pass "
                            "E: the ruin on the site construction path).", ent, chance=8, table=TABLE, backdrop="temple",
                            extra={"canSave": False, "contrast": CONTRAST})
 

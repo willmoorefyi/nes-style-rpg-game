@@ -1,6 +1,6 @@
 /**
  * Classic fix (2026-12-21, found by pass TD): FAST and SLOW wrote an `agility` buff that nothing read. They now drive
- * FF1's hit multiplier (docs/ff1-facts/ff1_facts.md "Buffs/debuffs"): FAST doubles the hits (never more than twice),
+ * FF1's hit multiplier (docs/orig-facts/facts.md "Buffs/debuffs"): FAST doubles the hits (never more than twice),
  * SLOW takes an attack down to one hit; both end with the battle.
  */
 import { describe, expect, it } from 'vitest';

@@ -1,7 +1,7 @@
 /**
  * Gear, magic and inn bands of pass W (docs/WORLD_PLAN.md 3.6, which replaces QUEST_PLAN 6.1; QUEST 4.4's done-when;
- * W1-F), as pass EQ left them (docs/EQUIP_FF1_PLAN.md D-EQ14, user ruling R1: every shop sells exactly NES FF1's
- * inventory, pinned by `ff1Shops.test.ts`). WORLD_PLAN 3.6's per-band gear caps, "every band adds an upgrade for each
+ * W1-F), as pass EQ left them (docs/EQUIP_ORIG_PLAN.md D-EQ14, user ruling R1: every shop sells exactly NES FF1's
+ * inventory, pinned by `origShops.test.ts`). WORLD_PLAN 3.6's per-band gear caps, "every band adds an upgrade for each
  * base class" and "no item stronger than its band earlier" are retired: FF1 sells Steel Armor at Melmond, a Gold
  * Bracelet at Gaia and nothing at Onrac. It still checks:
  * - every shop is `<town>_<kind>` of a band town and every inn charges its band's price;

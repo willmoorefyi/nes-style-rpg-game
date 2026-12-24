@@ -1,6 +1,6 @@
 /**
- * `npm run travel [-- --json FILE] [--only id,id]` (docs/STEPS_FF1_PLAN.md 3.2): every leg and dungeon row of
- * `assets/data/ff1-travel.yaml` with FF1's figure, its window, the game's value and OK / OUT (an enforced OUT row
+ * `npm run travel [-- --json FILE] [--only id,id]` (docs/STEPS_ORIG_PLAN.md 3.2): every leg and dungeon row of
+ * `assets/data/orig-travel.yaml` with FF1's figure, its window, the game's value and OK / OUT (an enforced OUT row
  * exits 1).
  */
 import { mkdirSync, writeFileSync } from 'node:fs';

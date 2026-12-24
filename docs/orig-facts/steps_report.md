@@ -233,6 +233,6 @@ Grind per stage: S11 7.0, S10 and S14 6.0, S12 5.0, S6 and S13 4.0, S15 and S17 
 ## Files
 
 - `world_pairs.json`: every leg's steps by mode, expected battles, the game zones crossed, the hikes and the areas.
-- `ff1_dungeons.json`, `game_dungeons.json`: the per-floor cells, battle cells, chests and clear tours.
+- `dungeons.json`, `game_dungeons.json`: the per-floor cells, battle cells, chests and clear tours.
 - `totals.json`, `anchors_cmp.json`, `curve_by_stage.json`.
 - `scripts/`: the decoders and measurements, reproducible from `/tmp/steps-ff1`. `fetch*.py` downloads the public sources; `steps.ts` is the vite-node driver for the instrumented curve copy.

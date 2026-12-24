@@ -1,5 +1,5 @@
-# Pass EQ (docs/EQUIP_FF1_PLAN.md 5, user ruling 2026-11-27): every shop sells exactly NES FF1's inventory, in
-# FF1's order, at NES prices (tests/data/ff1Shops.test.ts); the shops FF1 lacks stay as closed records (`closed: true`).
+# Pass EQ (docs/EQUIP_ORIG_PLAN.md 5, user ruling 2026-11-27): every shop sells exactly NES FF1's inventory, in
+# FF1's order, at NES prices (tests/data/origShops.test.ts); the shops FF1 lacks stay as closed records (`closed: true`).
 
 # ═══ CORNELIA SHOPS ═══
 

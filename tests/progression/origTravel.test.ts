@@ -1,6 +1,6 @@
 /**
- * FF1 travel targets (docs/STEPS_FF1_PLAN.md 3.1-3.2, pass S1): the measurement on a hand-computed fixture, the tour
- * heuristic against brute force, and every `enforce: true` entry of assets/data/ff1-travel.yaml on the real world.
+ * FF1 travel targets (docs/STEPS_ORIG_PLAN.md 3.1-3.2, pass S1): the measurement on a hand-computed fixture, the tour
+ * heuristic against brute force, and every `enforce: true` entry of assets/data/orig-travel.yaml on the real world.
  */
 import { describe, it, expect } from 'vitest';
 import { loadFixture } from '../fixtures/quest/loadFixture.js';
@@ -70,7 +70,7 @@ describe('tour heuristic', () => {
   });
 });
 
-describe('ff1-travel.yaml on the real world', () => {
+describe('orig-travel.yaml on the real world', () => {
   const root = process.cwd();
   const targets = loadTravelTargets(root);
   const ctx = createQuestContext(loadQuestWorld({ root }));

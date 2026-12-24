@@ -1,10 +1,10 @@
 /**
- * The grind fit (pass S1, docs/STEPS_FF1_PLAN.md 3.4, 5.5):
+ * The grind fit (pass S1, docs/STEPS_ORIG_PLAN.md 3.4, 5.5):
  *
- *   npm run grind-fit -- --base docs/steps_ff1_base.json        the base figures (every stage's point, gold, grind)
+ *   npm run grind-fit -- --base docs/steps_orig_base.json        the base figures (every stage's point, gold, grind)
  *   npm run grind-fit -- --estimate [--variant A|B] [--json F]  the feasibility fit on today's data, weighted as plan
  *                                                                3.4 says (FF1's chances and FF1-length walks)
- *   npm run grind-fit -- --check docs/steps_ff1_base.json       every point within ±0.5 and gold within ±15 % (S-3)
+ *   npm run grind-fit -- --check docs/steps_orig_base.json       every point within ±0.5 and gold within ±15 % (S-3)
  *
  * The curve is run once with a trace (questCurveTrace.ts); every fit is a replay of that trace, so a grind vector
  * costs a replay, not a route search. Stages are fitted in witness order, earlier stages held (5.5 step 1).
@@ -40,7 +40,7 @@ function rows(r: ReplayResult, grind: Map<string, number>): BaseRow[] {
 
 if (opt('--base')) {
   const r = replayCurve(ctx, trace, (_s, g) => g);
-  writeFileSync(opt('--base')!, `${JSON.stringify({ note: 'pass S1 base (docs/STEPS_FF1_PLAN.md 4.4)', stages: rows(r, fileGrind) }, null, 1)}\n`);
+  writeFileSync(opt('--base')!, `${JSON.stringify({ note: 'pass S1 base (docs/STEPS_ORIG_PLAN.md 4.4)', stages: rows(r, fileGrind) }, null, 1)}\n`);
   console.log(`base: ${r.points.size} points written to ${opt('--base')}`);
 }
 
@@ -60,7 +60,7 @@ if (opt('--check')) {
 }
 
 if (args.includes('--estimate')) estimate(opt('--variant') ?? 'A');
-if (opt('--fit')) fitReal(opt('--fit')!.split(','), opt('--base-file') ?? 'docs/steps_ff1_base.json');
+if (opt('--fit')) fitReal(opt('--fit')!.split(','), opt('--base-file') ?? 'docs/steps_orig_base.json');
 
 /** `--fit S0,S3`: on today's data (no weighting), each named stage's grind (in witness order, 0.5 steps, >= 1.0, no
  *  cap: D-S12) that puts its point closest to the base file's level; prints each stage's base, level and gold. */

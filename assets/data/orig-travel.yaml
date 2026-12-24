@@ -1,8 +1,8 @@
-# FF1 travel and encounter targets (pass S1, docs/STEPS_FF1_PLAN.md 3.1). `enforce` turns true in the tranche
+# FF1 travel and encounter targets (pass S1, docs/STEPS_ORIG_PLAN.md 3.1). `enforce` turns true in the tranche
 # that brings an entry into its window. Steps: legs from the origin's world arrival to the target door; dungeons
 # from the start entrance to the goal (story) and the clear tour (every chest, stair and the goal).
-source: Derived in scratch (phase 1; its report and FF1 data are docs/ff1-facts/steps_report.md, ff1_dungeons.json) from the NES FF1 data published in github.com/Entroper/FF1Disassembly
-  and FF1Randomizer vanilla tables (FF1Lib/maps/default.json, Teleporters.cs, ItemLocations.cs). Only derived figures; docs/STEPS_FF1_PLAN.md
+source: Derived in scratch (phase 1; its report and FF1 data are docs/orig-facts/steps_report.md, dungeons.json) from the NES FF1 data published in github.com/Entroper/FF1Disassembly
+  and FF1Randomizer vanilla tables (FF1Lib/maps/default.json, Teleporters.cs, ItemLocations.cs). Only derived figures; docs/STEPS_ORIG_PLAN.md
   3.1.
 tolerance:
   ratio: [0.85, 1.15]

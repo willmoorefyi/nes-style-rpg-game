@@ -1,5 +1,5 @@
 /**
- * `assets/data/ff1-travel.yaml` (docs/STEPS_FF1_PLAN.md 3.1): the FF1 travel and encounter targets, and the check of
+ * `assets/data/orig-travel.yaml` (docs/STEPS_ORIG_PLAN.md 3.1): the FF1 travel and encounter targets, and the check of
  * one run's figures against them (rows for the report and the test).
  */
 import { readFileSync } from 'node:fs';
@@ -31,7 +31,7 @@ export interface TravelRow {
 }
 
 export function loadTravelTargets(root: string): TravelTargets {
-  return parse(readFileSync(join(root, 'assets/data/ff1-travel.yaml'), 'utf8')) as TravelTargets;
+  return parse(readFileSync(join(root, 'assets/data/orig-travel.yaml'), 'utf8')) as TravelTargets;
 }
 
 /** Every leg and dungeon row (a leg with a ruled exception is reported, never failed). */

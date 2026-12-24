@@ -1,5 +1,5 @@
 /**
- * Pass EQ (docs/EQUIP_FF1_PLAN.md 5, D-EQ7, D-EQ8, R1, R4): every shop sells exactly NES FF1's inventory, in FF1's
+ * Pass EQ (docs/EQUIP_ORIG_PLAN.md 5, D-EQ7, D-EQ8, R1, R4): every shop sells exactly NES FF1's inventory, in FF1's
  * order, at the NES price; the spell shops follow FF1's levels and sell each of the 64 spells exactly once; the four
  * shops FF1 lacks are closed (empty); the Bottle costs FF1's 50000.
  */
@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import type { ItemData, MapData, ShopData } from '../../src/types/index.js';
-import { CLOSED, NES_PRICE, SHOPS } from './ff1Tables.js';
+import { CLOSED, NES_PRICE, SHOPS } from './origTables.js';
 
 const shops = parse(readFileSync('assets/data/shops.yaml', 'utf-8')) as ShopData[];
 const items = new Map((parse(readFileSync('assets/data/items.yaml', 'utf-8')) as ItemData[]).map((i) => [i.id, i]));
