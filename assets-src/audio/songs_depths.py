@@ -1,4 +1,4 @@
-"""Music tranche 6, the depths (docs/MUSIC_PLAN.md 4, 8, 14): dungeon, cave.
+"""Music tranche 6, the depths (docs/MUSIC_PLAN.md 4, 8, 15): dungeon, cave.
 
 Original compositions on the plan's motifs (MUSIC_PLAN 3) on the SNES route: the sampled-style voices of
 snes_voices.py, eight notes at most at once, a 16 kHz band.  The volcano and the temple are songs_lairs.py; the

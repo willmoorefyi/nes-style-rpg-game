@@ -233,7 +233,7 @@ describe('Music tranche 1, the battle set (MUSIC_PLAN 4, 8, 11): battle, battle_
   });
 });
 
-describe('Music tranche 6, the depths (MUSIC_PLAN 4, 8, 14): dungeon, cave, volcano, temple', () => {
+describe('Music tranche 6, the depths (MUSIC_PLAN 4, 8, 15): dungeon, cave, volcano, temple', () => {
   const report = scoreCheck();
   const TRANCHE = ['dungeon', 'cave', 'volcano', 'temple'];
   const src = (file: string) => readFileSync(`assets-src/audio/${file}`, 'utf-8');

@@ -1,5 +1,5 @@
 """Original compositions (pass CG-5): cave, volcano, as the game played them before music tranche 6
-(docs/MUSIC_PLAN.md 14).  Kept, unregistered (`LEGACY`, with songs_legacy_depths.py): nothing here is built; the
+(docs/MUSIC_PLAN.md 15).  Kept, unregistered (`LEGACY`, with songs_legacy_depths.py): nothing here is built; the
 live songs of these ids are songs_depths.py (cave) and songs_lairs.py (volcano).  See songs_field.py for notation.
 
 NES FF1 roles (docs/CLASSIC_GAPS_PLAN.md 8): the caverns' theme (Matoya's cave, the Ice Cave, the waterfall, the dwarf

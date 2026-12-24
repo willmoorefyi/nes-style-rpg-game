@@ -8374,6 +8374,23 @@
   items: { potion: 5 }
   gold: 100
   enemies: [gravemaw]
+# The follow-up to plan E13: the Equip screen's ATK counts the off hand only on a `place: dual` move. Open the menu's
+# Equip: SKYC (a chakram: the swoop, `held`; its flintlock does not fire) shows the chakram's attack alone, and taking
+# the flintlock off previews no change; SKY2 (a sword: `point_fire`, dual) and BLDN (two swords) show both hands.
+- id: remix_offhand_held
+  name: "E13 - Remix off hand in the Equip screen: SKYC (chakram + flintlock, a held move) shows one hand's ATK; SKY2 (sword + flintlock) and BLDN both"
+  mode: field
+  gameMode: remix
+  map: cornelia-weapon-shop
+  spawn: [2, 6]
+  facing: up
+  party:
+    - { class: sky_captain, name: SKYC, level: 30, equipment: [steel_chakram, flintlock, leather_armor], spells: [] }
+    - { class: sky_captain, name: SKY2, level: 30, equipment: [long_sword, flintlock, leather_armor], spells: [] }
+    - { class: blade_dancer, name: BLDN, level: 30, equipment: [long_sword, short_sword, cloth], spells: [] }
+  items: { potion: 2, long_sword: 1 }
+  gold: 100
+  enemies: []
 # The off hand in the prompts (the follow-up to T2): buy a weapon at the Cornelia counter, or confirm one in the Item
 # menu: a two-weapon class with its main hand filled is asked "Which hand?"; the knight is not.
 - id: remix_offhand_shop

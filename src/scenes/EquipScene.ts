@@ -10,7 +10,8 @@ import { HelpWindow, HELP_RECT } from '../ui/HelpWindow.js';
 import { slotLabel } from '../ui/labels.js';
 import { ItemRegistry } from '../data/ItemRegistry.js';
 import { CANT_EQUIP_TEXT, equipFromBag, slotTypes } from '../entities/EquipmentRules.js';
-import { fightAttack, partyAbsorb, withEquipped, type MemberView } from '../battle/CombatStats.js';
+import { partyAbsorb, withEquipped, type MemberView } from '../battle/CombatStats.js';
+import { fightMoves, previewAttack, type FightMoves } from './fightPreview.js';
 import { GAME_WIDTH, SCREEN_MARGIN } from '../core/LayoutConstants.js';
 
 const SLOTS: EquipmentSlot[] = ['weapon', 'armor', 'shield', 'helmet', 'hands'];
@@ -20,9 +21,9 @@ const ITEM_Y = SCREEN_MARGIN + TOP_HEIGHT + SCREEN_MARGIN;
 
 type Phase = 'selectMember' | 'selectSlot' | 'selectItem';
 
-/** `ATK 12` / `DEF 4`, or with a preview `ATK 12 -> 19  +7` (the battle numbers: `fightAttack`, both
- *  hands' strikes of a two-weapon member (plan E13), and `partyAbsorb`). */
-export function equipPreview(c: MemberView, slot?: EquipmentSlot, item?: ItemData | null): string {
+/** `ATK 12` / `DEF 4`, or with a preview `ATK 12 -> 19  +7` (the battle numbers: `previewAttack`, both
+ *  hands' strikes of a two-weapon member on a dual move (plan E13), and `partyAbsorb`). */
+export function equipPreview(c: MemberView, slot?: EquipmentSlot, item?: ItemData | null, motion: FightMoves = fightMoves()): string {
   const row = (label: string, stat: (v: MemberView) => number): string => {
     const now = stat(c);
     if (slot === undefined || item === undefined) return `${label} ${now}`;
@@ -30,7 +31,7 @@ export function equipPreview(c: MemberView, slot?: EquipmentSlot, item?: ItemDat
     const diff = next - now;
     return `${label} ${now} -> ${next}${diff === 0 ? '' : `  ${diff > 0 ? '+' : ''}${diff}`}`;
   };
-  return `${row('ATK', fightAttack)}\n${row('DEF', partyAbsorb)}`;
+  return `${row('ATK', (v) => previewAttack(v, motion))}\n${row('DEF', partyAbsorb)}`;
 }
 
 export class EquipScene implements Scene {
