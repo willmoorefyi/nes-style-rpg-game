@@ -68,6 +68,7 @@ export function validateScriptedEncounters(value: unknown, npcIds: string[]): vo
     expect(`${p}.isBoss`, e.isBoss, 'boolean');
     optional(`${p}.requiredFlag`, e.requiredFlag, 'string');
     optional(`${p}.message`, e.message, 'string');
+    optional(`${p}.preBattleMusic`, e.preBattleMusic, 'string');
     optional(`${p}.postVictoryCutscene`, e.postVictoryCutscene, 'string');
     if (e.npc === undefined) return;
     expect(`${p}.npc`, e.npc, 'string');
