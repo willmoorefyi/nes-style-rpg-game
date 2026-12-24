@@ -58,7 +58,10 @@
     "keyitem": "assets/audio/music/keyitem.ogg",
     "site_grave": "assets/audio/music/site_grave.ogg",
     "site_wild": "assets/audio/music/site_wild.ogg",
-    "site_works": "assets/audio/music/site_works.ogg"
+    "site_works": "assets/audio/music/site_works.ogg",
+    "sad": "assets/audio/music/sad.ogg",
+    "tension": "assets/audio/music/tension.ogg",
+    "crystal": "assets/audio/music/crystal.ogg"
   },
   "sfx": {
     "cursor-move": "assets/audio/sfx/cursor-move.ogg",

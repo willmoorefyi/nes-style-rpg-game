@@ -34,6 +34,10 @@ maps:
   - {glob: sky-castle-*, track: sky}
   # tileset 7: the Temple of Fiends of the past
   - {glob: past-*, track: past}
+  # Music tranche 9 (docs/MUSIC_PLAN.md 14): a sacred place plays `crystal`. Cornelia's wayside shrine is the one
+  # such map (the crystals stand on their fiends' floors, which keep their dungeon's track; the Classic sites named
+  # shrines are tranche 8's).
+  - {glob: cornelia-house-shrine, track: crystal}
   # Music tranche 4 (docs/MUSIC_PLAN.md 4 and 8): the towns by family. A shop or an inn inside a town keeps `shop`
   # (these rows come before the families, whose globs would take them); a town's houses, vault and spring play the
   # town's own track. Cornelia and Pravoka match no row and keep their maps' `town`; the castles' rows are above.
