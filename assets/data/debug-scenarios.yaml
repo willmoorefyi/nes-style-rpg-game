@@ -7977,6 +7977,23 @@
   items: { labrys: 1, joyeuse: 1, masamune: 1, crystal_plate: 1, robe_of_stars: 1, opal_armlet: 1 }
   gold: 100
   enemies: []
+# The Order screen's formation picture (bead tf-j7t): open the field menu, Order; left / right moves the hero under the
+# cursor between the rows. Two start in the front by their class, three in the rear.
+- id: remix_order
+  name: Remix - the Order screen's formation picture (menu, Order)
+  mode: field
+  gameMode: remix
+  map: cornelia
+  entrance: south_gate
+  party:
+    - { class: knight, name: KNT, level: 20, equipment: [mythril_sword, mythril_armor], spells: [] }
+    - { class: berserker, name: BSK, level: 20, equipment: [], spells: [] }
+    - { class: dragoon, name: DRG, level: 20, equipment: [], spells: [] }
+    - { class: rifleman, name: RIF, level: 20, equipment: [mythril_musket], spells: [] }
+    - { class: white_wizard, name: WHW, level: 20, equipment: [], spells: [{ id: cure, level: 1 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: []
 - id: remix_five_battle
   name: RE1 - Remix, a party of five in battle (ogres)
   mode: battle
