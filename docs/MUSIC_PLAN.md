@@ -183,8 +183,8 @@ The track list (section 4) names the motif of every track. The rule of thumb: th
 | `cave` | live, **built** (tranche 6) | Cave | 76 dotted, 6/8 | E minor (Dorian) | Flute, late entry; harp ostinato; music-box drips | Harp is the bass; none | Crystal figure in the minor | 63 |
 | `volcano` | live, **built** (tranche 6) | Dungeon (fire, earth) | 120, 4/4 | D minor | Brass in octaves; string ostinato | Slap pedal; toms and timpani | Fiend motif's rhythm | 64 |
 | `temple` | live, **built** (tranche 6) | Sacred place, fallen | 76, 4/4 | D minor | Organ and choir; tolling music box low | Organ pedal; timpani, sparse | Fiend motif in full, slow | 76 |
-| `sky` | live | Dungeon (the Sky Castle) | 100, 4/4 | A Lydian | Music box and organ arpeggios; strings | Fretless; soft kit | Crystal figure, mechanical (staccato) | 67 |
-| `past` | live | Final dungeon | 88, 4/4 | B minor | Choir and organ; strings; horn | Organ pedal; timpani | Main theme in the minor against the fiend motif | 76 |
+| `sky` | live, **built** (tranche 7) | Dungeon (the Sky Castle) | 100, 4/4 | A Lydian | Music box and organ arpeggios; strings | Fretless; soft kit | Crystal figure, mechanical (staccato) | 67, whole file |
+| `past` | live, **built** (tranche 7) | Final dungeon | 88, 4/4 | B minor | Choir and organ; strings; horn | Organ pedal; timpani | Main theme in the minor against the fiend motif | 76, whole file |
 | `site_grave` | new, **built** (tranche 8) | Site: crypts, barrows, the haunted castle | 80, 3/4 | G minor | Pipe organ and pizzicato; choir | Pizzicato bass; none | Loss motif; fiend tritone | 63, whole file |
 | `site_wild` | new, **built** (tranche 8) | Site: woods, mires, oases, eyries | 108 dotted, 6/8 | E Dorian | Flute and oboe in dialogue; harp | Fretless root and fifth; three hand drums (the kit's toms) | Party motif, modal | 62, whole file |
 | `site_works` | new, **built** (tranche 8) | Site: mines, mills, towers, vaults, wrecks | 120, 4/4 | B minor | Pizzicato and music-box machine figure; low oboe | Slap, 2-bar ostinato; closed hat, rim | Crystal figure's rhythm, broken | 64, whole file |
@@ -199,7 +199,7 @@ The track list (section 4) names the motif of every track. The rule of thumb: th
 | `chaos_final` | new, **built** (tranche 2) | Final boss, last form (the Last Horizon and its Core) | 172, 4/4 with 7/8 turns | E minor to E major | Full: organ, choir, trumpet, strings | Sixteenth ostinato; double-time kit | Fiend ostinato under the main theme, which breaks through in the major at the end of the loop; party motif | 123, intro 8 bars |
 | `victory` | live, **built** (tranche 1) | Victory fanfare | 138, 4/4 | C major | Brass in thirds; strings; harp run | Timpani, snare roll | Party motif, twice, to a held chord | 9, one-shot |
 | `gameover` | live, **built** (tranche 1) | Game over | 60, 4/4 | A minor, open ending | Piano; strings | Held bass | Loss motif | 14, one-shot |
-| `ending` | live | Ending | 80 to 96, 4/4 | G major (through E minor, C) | Flute, piano, strings, brass, choir in turn | Enters late; timpani, crash | Loss motif resolved; party motif; crystal figure; main theme in full, last | 150, plays through and loops |
+| `ending` | live, **built** (tranche 7) | Ending | 80 to 92 by section (was 80 to 96), 4/4 | G major (through E minor, C) | Piano, flute, strings, horn, trumpet, choir in turn; music box close | Enters late; timpani, crash | Loss motif resolved; party motif; crystal figure; main theme in full, last | 148, plays through and loops |
 
 Wiring the new ids needs small engine and data changes, each named in its tranche (section 8): `BattleTrigger` choosing `fiend` or `chaos` by the boss, the `music` step in the Chaos interludes, `RemixBattleScene`'s default, rows of `music-map.yaml` for the towns and the site maps, a jingle in `InnScene`, a key-item jingle at the pickup. Until a tranche lands, its ids are not in the manifest and nothing changes.
 
@@ -240,6 +240,8 @@ A song that sets `max_voices=8` fails to build when more than eight notes are he
 ### 5.4 The score format (built: `music.py`'s DSL, `Song.intro_bars`)
 
 A track is one Python function returning a `Song` in a `songs_*.py` module under `assets-src/audio/`: tempo, bar length, scale, a `Track` list (instrument, pan, gain, bus), and `Section`s, each with a chord string and a part per track. Melodies are note strings (`"B5:4. A5:8 G5:4 D6:4"`); accompaniments are generators that follow the chords (`Pad`, `Arp`, `Bass`, `Stab`, `Drums`, and `Fig` for a written broken-chord figure such as the crystal figure). The theory check refuses a melody note outside the scale and the chord unless it is marked `!`. A new SNES-route song spreads `SNES = dict(band_limit=16000.0, max_voices=8)` into its `Song`. Modules stay small: one to three songs each.
+
+**A tempo per section** (built by tranche 7 for the ending's medley). A `Section` may set `bpm`; a section that does not keeps the song's. The tempo steps at the section's first beat (no ritardando), and a note keeps the tempo of the beat it starts on. A song in which no section sets one is timed by the same arithmetic as before (`Song.beat_clock`), so every older track builds to the bytes it had.
 
 **Loop points.** A track loops whole unless its song sets `intro_bars` (built by the engine tranche, task 0 of section 8). A whole-file loop is rendered circularly: tails wrap round the end, and the length is a multiple of 256 samples so the Vorbis decoder adds no gap. With `intro_bars = n` the first n bars are heard once and the track loops from their end:
 
@@ -329,7 +331,7 @@ Each is its own task, labelled for the user's sign-off, with a reference page th
 | 4 | Towns and castle (built 2026-12-24, for sign-off) | `town`, `town_elf`, `town_blight`, `town_far`, `castle` |
 | 5 | Travel (built 2026-12-24, section 10) | `overworld`, `ship`, `airship`, `keyitem` |
 | 6 | Depths (built 2026-12-24, section 15) | `dungeon`, `cave`, `volcano`, `temple` |
-| 7 | Heights and the end | `sky`, `past`, `ending` |
+| 7 | Heights and the end (built 2026-12-24, section 16) | `sky`, `past`, `ending` |
 | 8 | Sites (built 2026-12-24, section 13) | `site_grave`, `site_wild`, `site_works` |
 | 9 | Story cues (built 2026-12-24, section 14) | `sad`, `tension`, `crystal` |
 
@@ -582,3 +584,42 @@ Decisions of the build:
 - **The cave is silent of its flute for 24 bars in a row** across the loop point (19 s of 63): the type's "enters late and leaves early", taken literally. If it reads as empty, the fix is the flute's close over all sixteen bars.
 
 Check results (`check_tracks.py dungeon cave volcano temple --built --twice`): all four pass; peak -2.6, -3.0, -3.0, -3.0 dBFS (the dungeon's is 0.1 dB inside the -2.5 rule); RMS -17.2, -16.3, -15.5, -16.6 dBFS; seam jump 0.10, 0.12, 0.07, 0.23 of an ordinary step; energy above 16.5 kHz under -99 dB; two builds byte-identical. No other `.ogg` changed. As in section 6, the composer cannot hear: the tunes are the user's call at sign-off.
+
+---
+
+## 16. Tranche 7 as built: heights and the end (2026-12-24)
+
+Three tracks on the SNES route, in `assets-src/audio/songs_heights.py` (`sky`, `past`) and `songs_finale.py` (`ending`). The three songs these ids played before are kept, unregistered, in `songs_legacy_heights.py` (`LEGACY`, never built); `songs_story.py`, which held only the old ending, is gone. All three loop whole.
+
+| Id | BPM, key | Form | Voices | Length | What it is |
+|----|----------|------|--------|--------|------------|
+| `sky` | 100, A Lydian | Machine 4, A 8, B 8, A' 8 | 8 | 67.2 s, whole file | A music box plays the crystal figure in sixteenths with half gates (staccato) and starts alone; a drawbar organ ticks a broken chord in staccato eighths from bar 3. The Lydian fourth is the B major chord over the tonic pedal (`B/A`), every second bar. The strings sing a long line over it (A), a second strain over F# minor, E and B (B), and the line again with a second string voice a third below (A'). Fretless bass in octaves; kick, off-beat hat and a rim on two and four, never two at once. |
+| `past` | 88, B minor | Ground 4, A 8, B 8, A' 8 | 7 | 76.4 s, whole file | The organ pedal plays the fiend motif in full (B, up to F, down to E, then C, D, B) as a two-bar ground, alone at first under the choir's open fifths. The choir sings the main theme in the minor, degree for degree (D C# B, up to F#), over it: the theme's held sixth lands on the motif's C (a C major chord, the Phrygian second), and its last note on the same C before the ground falls home. In the middle the ground moves to E and then to F#, and the horn breaks the theme's cell off twice, the second time a step higher with the strings an octave above, over tremolo strings. The choir and the strings return with the theme in octaves over a horn line. Pitched timpani on the ground's first and last notes. |
+| `ending` | 80 to 92 by section, G major | 8 sections, 52 bars (below) | 8 | 148.5 s, whole file | A medley; it plays through, then loops. |
+
+The ending's sections:
+
+| # | Bars | BPM | Key | What plays |
+|---|------|-----|-----|------------|
+| 1 | 8 | 80 | E minor | A piano alone on the loss motif (G F#, up to B, then A G, down to E), twice, with its own broken chords; it hangs on the dominant. |
+| 2 | 8 | 80 | E minor to G major | The flute takes the motif, then answers it in the major (B A, up to D, then C B, down to G): the step down now leads home. Strings come in under it; a cadence in G. |
+| 3 | 8 | 88 | C major | The party motif in sequence on the strings (on C, A minor, F, G) over the harp's crystal figure and the choir; the bass enters here; a horn leads the turn to D. |
+| 4 | 4 | 80 | G major | The crystal figure alone with the choir, as the title opens. |
+| 5 | 8 | 92 | G major | The main theme on flute and strings in octaves over the title's horn line, a walking bass and a soft march. |
+| 6 | 8 | 88 | G major | The main theme in full: trumpet and strings in octaves, horn, choir, walking bass, pitched timpani, a crash on each half and a snare roll between them. |
+| 7 | 8 | 80 | G major | The party motif on the music box (the title's close), then the theme's cell at half speed on the piano and a held G major chord. |
+
+Decisions of the build:
+
+- **The ending changes tempo by section**, as the task allowed: `Section.bpm` (5.4). The tempos are 80, 88 and 92, not the row's "80 to 96": the full statement is broader (88) than the one before it (92), so the top of the range is not used. The row now says 80 to 92.
+- **The ending is 148.5 s**, the row's "about 150": 52 bars. The row now says 148.
+- **The main theme is the last tune, not the last sound**: the close after it (section 7) is the party motif on the music box and then the theme's own first cell, so the last notes heard are still the theme's.
+- **The ending's checked scale is G major and C major together** (a song has one scale): section 3 has F, the others F#.
+- **The trumpet plays the theme an octave under the written line** in section 6 (its top note would be G6); the strings have the written octave above it.
+- **The loss motif resolved** is the motif's two bars moved from E minor to G major, note for note by degree. In the minor the step down does not reach the tonic; in the major the same shape ends on it.
+- **`past` keeps the ground on the tonic through both statements of the theme** and harmonises round it (`Em/B`, `D7/C`, `Cmaj7`, `A/E`): the theme does not bend to the motif, nor the motif to the theme. The ground's F natural against the B minor chord is meant.
+- **The Sky Castle's intro comes round again** (the whole file loops): the four bars of the machine alone are the breath between passes, as the title's harp is.
+- **Levels set after measuring** (`render_song(stems=...)`): the sky's organ up 3 dB (it sat 7 dB under the music box it partners), the pedal of `past` down 1 dB (it was the loudest part) and its tremolo strings up 2.5 dB, the ending's kit up 4 dB (its crash and roll were 20 dB under the tune).
+- **Nothing in the game changed**: the ids, the manifest entries (plain paths: no loop start) and `music-map.yaml` are as they were.
+
+Check results (`check_tracks.py sky past ending --built --twice`): all three pass; peak -2.9, -2.9, -3.0 dBFS; RMS -18.1, -17.1, -17.7 dBFS; seam jump 0.07, 0.49, 0.03 of an ordinary step; energy above 16.5 kHz under -90 dB; two builds byte-identical. No other `.ogg` changed; `menu`, `opening`, `battle` and `keyitem` were rebuilt after the tempo change to the bytes they had. As in section 6, the composer cannot hear: the tunes are the user's call at sign-off.
