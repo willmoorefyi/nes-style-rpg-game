@@ -7,7 +7,7 @@
 All shared types live in `src/types/index.ts`. Key ones:
 
 - `CharacterData` — character stats, class, equipment, spell charges
-- `EnemyData` / `EnemyInstance` — enemy definitions and battle instances
+- `EnemyData` / `EnemyInstance` — enemy definitions and battle instances (`EnemyData.music`, music tranche 2: the track of a fight this enemy is in, `src/systems/battleMusic.ts`; missing means `boss` for a boss fight, else `battle`)
 - `SpellData` — spell definitions (level, type, effect, targeting, element)
 - `ItemData` — items (weapons, armor, consumables, key items)
 - `MapData` — tile maps with layers, NPCs, transitions (`effect: door` zooms into shop/house doors, `effect: whiteout` blows snow to white and back (CS-L184), `effect: warp` a teleport pad's pillar of light (CS-L205), otherwise fade), encounters (`encounters`, `encounterZones`, `encounterChance`: FF1's per-step chance out of 256, see "Steps and encounters (pass S1)"), `inspect` cells, `name` (the HUD label; no label when missing), `camp` (Tent/Cabin allowed; world map only) and `battleBackgrounds` (`default`, `terrain`, and per-encounter-zone `zones`)

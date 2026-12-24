@@ -326,6 +326,7 @@
   size: large
 # === ERT-D lich (pass W: owned by ERT-D; only its bossPhases, ai and specials) ===
 - id: lich
+  music: fiend             # music tranche 2 (docs/MUSIC_PLAN.md 4): the four fiends' own battle track
   name: Rime Sovereign
   num: 49
   tuned: true                # D4: keeps its tuned numbers
@@ -1676,6 +1677,7 @@
   size: huge
 # === FIR-D1 ashen_queen (pass W: owned by FIR-D1; only its bossPhases, ai and specials) ===
 - id: ashen_queen
+  music: fiend             # music tranche 2 (docs/MUSIC_PLAN.md 4): the four fiends' own battle track
   name: Ashen Queen
   num: 67
   description: "A sun priestess who entered the sacred flame and came out six-armed and serpent-tailed. She would burn the world clean."
@@ -2620,6 +2622,7 @@
   size: large
 # === WAT-D drowned_sovereign (pass W: owned by WAT-D; only its bossPhases, ai and specials) ===
 - id: drowned_sovereign
+  music: fiend             # music tranche 2 (docs/MUSIC_PLAN.md 4): the four fiends' own battle track
   name: Drowned Sovereign
   num: 102
   description: "A crowned king in impossibly flowing robes. He saved his sinking kingdom by drowning it, and would save the world the same way."
@@ -3100,6 +3103,7 @@
 # === end WND-D2 warmech ===
 # === WND-D2 hollow_seraph (pass W: owned by WND-D2; only its bossPhases, ai and specials) ===
 - id: hollow_seraph
+  music: fiend             # music tranche 2 (docs/MUSIC_PLAN.md 4): the four fiends' own battle track
   name: Hollow Seraph
   num: 119
   description: "A hollow shell of black steel and brass plates hovering apart around a clockwork heart, under a broken gear halo and four blade wings of light. She has stilled the winds of the world."
@@ -3214,6 +3218,7 @@
 # === end PST death_eye ===
 # === PST lich_2 (pass W: owned by PST; only its bossPhases, ai and specials) ===
 - id: lich_2
+  music: fiend             # music tranche 2 (docs/MUSIC_PLAN.md 4): the four fiends' own battle track
   name: Rime Sovereign II
   num: 124
   rematchOf: lich
@@ -3301,6 +3306,7 @@
   size: large
 # === PST ashen_queen_2 (pass W: owned by PST; only its bossPhases, ai and specials) ===
 - id: ashen_queen_2
+  music: fiend             # music tranche 2 (docs/MUSIC_PLAN.md 4): the four fiends' own battle track
   name: Ashen Queen II
   num: 125
   rematchOf: ashen_queen
@@ -3340,6 +3346,7 @@
 # === end PST ashen_queen_2 ===
 # === PST drowned_sovereign_2 (pass W: owned by PST; only its bossPhases, ai and specials) ===
 - id: drowned_sovereign_2
+  music: fiend             # music tranche 2 (docs/MUSIC_PLAN.md 4): the four fiends' own battle track
   name: Drowned Sovereign II
   num: 126
   rematchOf: drowned_sovereign
@@ -3385,6 +3392,7 @@
 # === end PST drowned_sovereign_2 ===
 # === PST hollow_seraph_2 (pass W: owned by PST; only its bossPhases, ai and specials) ===
 - id: hollow_seraph_2
+  music: fiend             # music tranche 2 (docs/MUSIC_PLAN.md 4): the four fiends' own battle track
   name: Hollow Seraph II
   num: 127
   rematchOf: hollow_seraph
@@ -3430,6 +3438,7 @@
   size: boss
 # === end PST hollow_seraph_2 ===
 - id: chaos
+  music: chaos
   name: Chaos
   num: 128
   description: "A colossal overlord in a star-flecked void robe, its head a crown of living flame ringed by the four Fiends' orbs. It waits at the end of the loop of time and would end everything that has been."
@@ -3478,6 +3487,7 @@
 # agility 160, D-C7-3, not the 5 + evade / 6 rule, which applies to numbered records only). Until a
 # colossus master is approved the records keep F1's sprite as the art fallback; `colossus:` names the art id.
 - id: chaos_orrery
+  music: chaos
   name: Chaos
   formOf: chaos
   description: "The Sovereign's robe burns away. Within, black-gold armillary rings turn around an armoured torso, an eclipse ringed by flame where the head was."
@@ -3520,6 +3530,7 @@
     arrivalTurn: true   # CHAOS_FIX_PLAN 2.4 M6: the new form acts at once after the change
   size: boss
 - id: chaos_horizon
+  music: chaos_final
   name: Chaos
   formOf: chaos
   description: "The Last Horizon. It fills the sky: its shoulders are mountain ranges, its arms span the world, and its head is a black sun inside a great halo of light."
@@ -3573,6 +3584,7 @@
     arrivalTurn: true   # CHAOS_FIX_PLAN 2.4 M6: the new form acts at once after the change
   size: boss
 - id: chaos_horizon_core
+  music: chaos_final
   name: Chaos
   formOf: chaos
   description: "The Core Laid Bare. The fissure down the horizon's chest is torn open, and the white-hot heart of the end of all things shows through."
