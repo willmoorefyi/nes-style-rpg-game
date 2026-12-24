@@ -575,7 +575,7 @@ The other eleven Remix families, 47 weapons, each on a motion the weapon-ready s
 | polearm (5) | `w11` | `heavy`, else `thrust` | like the staff and the spear, butt on the ground |
 | bow (5) | `w12c` | `bow`, else `shoot` | |
 | crossbow (5) | `w13` | `gun`, else `shoot` | |
-| musket (5) | `w14` | `gun`, else `shoot` | |
+| musket (5) | `w14b` (the slim redraw, 2026-12-24; `w14` retired) | `gun`, else `shoot` | |
 | whip (5) | `w15` | `lash` (new: advances, plays the slash keys, effect `whip`) | |
 | mace (5) | `w16` | `bludgeon` | |
 | flail (5) | `w17` | `heavy`, else `bludgeon` | |
@@ -652,7 +652,7 @@ Gemini in the shared Chrome (the RA session is told when the tab is taken and fr
 
 ### 14.5 Not in this pass
 
-The musket lengths (the brief suggests 46 to 52 px on the arquebusier line; lengthened on 2026-12-23, RA-I-228: 47 to 60 px, the remix-world guide's note; the slim redraw `w14b` at those lengths is ordered, 2026-12-24), projectile art (arrow, shot), a muzzle flash, the `gun` to `musket` rename in `weapon-motion.yaml` (the RA session's), abilities or traits for the new weapons, any balance of them.
+The musket lengths (the brief suggests 46 to 52 px on the arquebusier line; lengthened on 2026-12-23, RA-I-228: 47 to 60 px, the remix-world guide's note; the slim redraw `w14b` at those lengths is imported, 2026-12-24), projectile art (arrow, shot), a muzzle flash, the `gun` to `musket` rename in `weapon-motion.yaml` (the RA session's), abilities or traits for the new weapons, any balance of them.
 
 ### 14.6 Result (2026-12-23)
 
