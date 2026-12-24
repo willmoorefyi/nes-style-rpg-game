@@ -8243,6 +8243,20 @@
   items: { potion: 5 }
   gold: 100
   enemies: [ogre, ogre]
+# Factory bead tf-cmc: the kusarigama as handle (the sickle), chain and weight (weapons.yaml `chain.under`): the weight
+# hangs from the butt at rest and swings on a move's keys; the whole sprite shows on a strike. The ninja has a
+# nunchaku tuck row and still hangs it (a weapon with a head never tucks).
+- id: remix_kusarigama
+  name: RW - Remix, the kusarigama's chain (a ninja's Kusarigama, a barbarian's Shadow Chain, a berserker's Orochi) against two ogres
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: ninja, name: NIN, level: 22, equipment: [kusarigama], spells: [] }
+    - { class: barbarian, name: BAR, level: 22, equipment: [shadow_chain], spells: [] }
+    - { class: berserker, name: BSK, level: 22, equipment: [orochi], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre]
 - id: remix_heroes_battle
   name: B5 - Remix, the heroes' side (an ogre mage's ICE2 and two ogres on plate, leather and robes; a healer with CURE2 and HEAL; potions heal 30 %)
   mode: battle

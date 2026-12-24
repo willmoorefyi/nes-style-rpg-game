@@ -121,9 +121,13 @@ weapons:
   mythril_flail: {shape: mythril_flail, chain: {handle: [19, 39], head: [0, 8]}}   # pass RW: handle, chain and head; the whole flail on a strike
   scorpion_tail: {shape: scorpion_tail, chain: {handle: [18, 38], head: [0, 8]}}   # pass RW: handle, chain and head; the whole flail on a strike
   skullbreaker: {shape: skullbreaker, chain: {handle: [18, 40], head: [0, 8]}}   # pass RW: handle, chain and head; the whole flail on a strike
-  kusarigama: {shape: kusarigama}
-  shadow_chain: {shape: shadow_chain}
-  orochi: {shape: orochi}
+  # factory bead tf-cmc (2026-12-24): the kusarigama as handle (the sickle), chain and head (the weight). The drawn chain
+  # loops back under the handle, so the split is a box, not columns (`under`, weapon_cut.py `chain_parts`): the px at
+  # col >= from[0] and row >= from[1] are chain and weight; the head is its columns from row `top` down (the weight
+  # and its first links); the chain leaves the handle at column `end` (the butt cap, behind the fist).
+  kusarigama: {shape: kusarigama, chain: {handle: [0, 36], head: [19, 27], under: {from: [8, 9], top: 13, end: 33}}}
+  shadow_chain: {shape: shadow_chain, chain: {handle: [0, 36], head: [18, 26], under: {from: [8, 9], top: 12, end: 33}}}
+  orochi: {shape: orochi, chain: {handle: [0, 36], head: [19, 27], under: {from: [8, 8], top: 10, end: 33}}}
   harvest_sickle: {shape: harvest_sickle}
   reapers_scythe: {shape: reapers_scythe}
   soul_scythe: {shape: soul_scythe}

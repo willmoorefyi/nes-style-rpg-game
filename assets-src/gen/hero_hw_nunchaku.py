@@ -73,7 +73,8 @@ def layout(cfg: dict | None, cls: str, frame: str, row: dict, stick: dict, floor
         h = cfg["hang"]
         # a raised stick (pointing more than UP_SIN above level): the second hangs clear of the fist, not beside it
         # pointing back (screen-right): past the tip on that side; else forward of the tip
-        x = (min(tip[0] - h["forward"], row["x"] - h["clear"]) if dy < -UP_SIN
+        # a chain at the butt (a negative reach: the kusarigama) always hangs clear of the fist, forward of it
+        x = (min(tip[0] - h["forward"], row["x"] - h["clear"]) if reach < 0 or dy < -UP_SIN
              else tip[0] + h["forward"] if dx > UP_SIN else tip[0] - h["forward"])
         pit = end = (x, tip[1] + h["drop"])
         sa, sz = hang_angle(end[1], length, floor), row["z"]
