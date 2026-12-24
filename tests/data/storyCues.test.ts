@@ -1,5 +1,5 @@
 /**
- * Music tranche 9, the story cues (docs/MUSIC_PLAN.md 4, 8, 13): `sad`, `tension` and `crystal` are SNES-route songs
+ * Music tranche 9, the story cues (docs/MUSIC_PLAN.md 4, 8, 14): `sad`, `tension` and `crystal` are SNES-route songs
  * at their rows' tempo, metre and key, built and in the manifest; every `music` step of a cutscene names a track of
  * the manifest; and the cues play where the plan's table says: a death, a threat before a fight, a crystal's
  * restoration, and the one sacred map. The decoded checks need ffmpeg: `check_tracks.py sad tension crystal --built
@@ -56,7 +56,7 @@ describe('Music tranche 9: the three cue tracks (MUSIC_PLAN 4)', () => {
   });
 });
 
-describe('Music tranche 9: where the cues play (MUSIC_PLAN 13)', () => {
+describe('Music tranche 9: where the cues play (MUSIC_PLAN 14)', () => {
   it('every music step of a cutscene names a track of the manifest', () => {
     for (const s of scripts) for (const step of s.steps) if (step.type === 'music') expect(step.track! in manifest.music, `${s.id}: ${step.track}`).toBe(true);
   });

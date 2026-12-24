@@ -27,6 +27,7 @@ Layout
     songs_legacy_fight.py   the battle, boss, victory and gameover songs of before tranche 1, kept and unregistered
     songs_foes.py, songs_chaos.py   music tranche 2 on the SNES route: fiend (and the fiend-motif ostinato the
                     three share); chaos, chaos_final
+    songs_sites.py  music tranche 8 on the SNES route: site_grave, site_wild, site_works (the Classic sites by kind)
     songs_front.py, songs_rooms.py   music tranche 3 on the SNES route: title, opening, menu; shop, inn (a one-shot)
     songs_legacy_front.py   the title, shop, opening and menu songs of before tranche 3, kept and unregistered
     songs_travel.py, songs_jingles.py   music tranche 5 on the SNES route: overworld, ship, airship; keyitem (a one-shot)
@@ -92,7 +93,9 @@ MUSIC_NAMES = ["title", "overworld", "town", "shop", "dungeon", "battle", "boss"
                "battle_remix",
                # music tranche 2 (docs/MUSIC_PLAN.md 8): the four fiends' battle and the Chaos fight's two tracks
                "fiend", "chaos", "chaos_final",
-               # music tranche 9 (docs/MUSIC_PLAN.md 13): the story cues of the cutscenes; crystal is also a shrine's track
+               # music tranche 8 (docs/MUSIC_PLAN.md 8, 13): the Classic sites by kind
+               "site_grave", "site_wild", "site_works",
+               # music tranche 9 (docs/MUSIC_PLAN.md 14): the story cues of the cutscenes; crystal is also a shrine's track
                "sad", "tension", "crystal"]
 # docs/MUSIC_PLAN.md 7: the three proof tracks of the SNES-style route.  Built beside the live tracks but in no
 # manifest: the game never loads them.
@@ -139,10 +142,11 @@ def song_registry() -> dict:
     from . import songs_cues
     from . import (songs_caves, songs_chaos, songs_court, songs_demo, songs_field, songs_fight, songs_foes, songs_front,
                    songs_halls, songs_heights, songs_jingles, songs_outcome, songs_outlands, songs_phrases, songs_rooms,
-                   songs_story, songs_towns, songs_travel)
+                   songs_sites, songs_story, songs_towns, songs_travel)
     return {**songs_field.ALL, **songs_fight.ALL, **songs_outcome.ALL, **songs_travel.ALL, **songs_caves.ALL, **songs_halls.ALL,
             **songs_heights.ALL, **songs_story.ALL, **songs_front.ALL, **songs_rooms.ALL, **songs_jingles.ALL,
-            **songs_towns.ALL, **songs_outlands.ALL, **songs_court.ALL, **songs_foes.ALL, **songs_chaos.ALL, **songs_cues.ALL, **songs_demo.ALL, **songs_phrases.ALL}
+            **songs_towns.ALL, **songs_outlands.ALL, **songs_court.ALL, **songs_foes.ALL, **songs_chaos.ALL, **songs_sites.ALL, **songs_cues.ALL,
+            **songs_demo.ALL, **songs_phrases.ALL}
 
 
 def render_music(name: str) -> tuple[np.ndarray, bool]:

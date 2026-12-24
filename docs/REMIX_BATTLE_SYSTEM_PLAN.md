@@ -355,7 +355,26 @@ Not a ruling, filed with these: the Order screen shows a hero's row as a word wi
 
 - A turn in Surrounded is a snap; the hero does not turn while the cursor is on an enemy, only when its action takes the stage.
 - Five heroes in one straight line overlap each other more than on the usual diagonal (the pitch is 82 px, a hero's cell 160).
-- A hero's status icons sit beside its head on the screen's right in every formation, so in a Back Attack they are on the enemies' side.
-- A mirrored enemy's target label can cross the enemy above it (the label is to the arrow's left there).
-- Not looked at in the browser: a spell on all enemies of both sides, a thrown weapon (chakram) and a class with attack moves in a mirrored fight, Surrounded's run, a fight whose art arrives late (the Back Attack's run was looked at: the party runs off the left edge, its dust behind it). The tests cover the projectile's layer and the reach only in units.
+- (Closed by the follow-up below: the status icons' side, the target label on the enemy above, and the paths not looked at in the browser.)
+
+**The follow-up: the browser check of the other paths (2026-12-24)**
+
+Scenarios `remix_back_moves` and `remix_surrounded_moves` (a thief with a chakram, a diver with a harpoon, a black mage with FIR2, a white mage with three statuses). Captures (headless, `?mute=1&slow=3`): `$TF_WIP_DIR/review/remix-atb/j9p/` (its README lists them).
+
+Looked at, right as built, in both formations: FIR2's flames on each enemy of either side and the numbers over them; the chakram's flight toward the enemies, its slash and its return (in Surrounded: to the right side, the thief turned); the diver's harpoon on its tether, the stab effect pointing into the enemy, the haul back; the run (Back Attack: off the left edge; Surrounded: all turn and run off the right edge, the dust behind them); the first frames of the battle (every actor stands at its place from the first frame the field is drawn).
+
+Fixed:
+1. **A mirrored hero's status icons** sat on the enemies' side. `StatusAnchor.facing` is now the side the actor faces on screen (flipped for a mirrored actor): the icons sit behind the head, the mute bubble and the zZz before the face, in every formation.
+2. **A target label on the enemy above.** On a field with a mirrored enemy the label goes under its enemy's box when the row above is within 4 px of another standing enemy's drawing (`targetLabelPlace.ts`). A battle with no mirrored enemy is unchanged.
+3. **The arrow and the label did not follow a moving target** (seen when a cursor opened on an enemy in mid-strike: the label stayed where the enemy had been). They are placed every frame now. Classic's cursor is open only when nothing moves, so it reads the same places as before.
+
+Decisions:
+1. The label under the box is preferred to a label moved sideways: beside the arrow on the other side it lands on the next column.
+2. The neighbours are measured by their opaque pixels, not their cells: a cell's empty margin (the ogre mage's is 150 px wide) would move the label in nearly every formation.
+3. The enemies of the two scenarios cast nothing: a spell that sleeps or silences a hero changes whose menu opens, and a capture script counts on the order.
+
+Seen and left:
+- A spell on all of five or more enemies: the effect starts 4 frames later on each next target, and the outcome is presented before the fourth and fifth start, so the last targets show their number with no flames (seen on the two wolves of `remix_surrounded_moves`). Not a matter of the mirror: the stage's time limits the stagger. Filed as its own task.
+- The first frames of a battle were captured, but whether a placeholder was on screen before the art cannot be told from them (the art is there in the first frame captured); the swap's placement stays covered by `remixField.test.ts`.
+- `remix_surrounded_nine`'s labels were not captured again after fix 2.
 

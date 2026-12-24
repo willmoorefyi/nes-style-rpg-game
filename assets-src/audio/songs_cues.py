@@ -1,4 +1,4 @@
-"""Music tranche 9, the story cues (docs/MUSIC_PLAN.md 4, 8, 13): sad, tension, crystal.
+"""Music tranche 9, the story cues (docs/MUSIC_PLAN.md 4, 8, 14): sad, tension, crystal.
 
 Original compositions on the plan's motifs (MUSIC_PLAN 3) on the SNES route: the sampled-style voices of
 snes_voices.py, eight notes at most at once, a 16 kHz band.  Cutscenes call them with a `music` step

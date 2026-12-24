@@ -1,7 +1,8 @@
 /**
  * Pass CG-5 (docs/CLASSIC_GAPS_PLAN.md 8): every compiled map resolves to a track of the audio manifest, and the NES
  * groupings hold (facts §9): castles, the volcano group, the cave group, the dungeon group, the temple group, the sky
- * castle and the past temple each share one track; towns, shops and inns keep theirs.
+ * castle and the past temple each share one track; towns, shops and inns keep theirs. Music tranche 8: every map of a
+ * Classic site plays the track the plan's table (docs/MUSIC_PLAN.md 13) gives its site.
  */
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
@@ -64,5 +65,46 @@ describe('CG-5: the music map', () => {
       expect(existsSync(`assets/audio/music/${id}.ogg`), id).toBe(true);
     }
     for (const id of IDS.filter((i) => SHOP.test(i))) expect(map(id).music, id).toBe('shop');
+  });
+  // Music tranche 8 (docs/MUSIC_PLAN.md 13): one track a Classic site. The table is the plan's; a site with no row of
+  // music-map.yaml (the Hermit's Hut) keeps its maps' own track.
+  const SITE_TRACKS: Record<string, string> = {
+    cs01: 'site_grave', cs02: 'site_grave', cs05: 'site_grave', cs10: 'site_grave', cs22: 'site_grave', cs25: 'site_grave',
+    cs04: 'site_wild', cs06: 'site_wild', cs07: 'site_wild', cs11: 'site_wild', cs13: 'site_wild', cs17: 'site_wild',
+    cs20: 'site_wild', cs21: 'site_wild', cs27: 'site_wild',
+    cs03: 'site_works', cs09: 'site_works', cs12: 'site_works', cs16: 'site_works', cs19: 'site_works', cs23: 'site_works',
+    cs24: 'site_works', cs28: 'site_works',
+    cs08: 'cave', cs15: 'cave', cs26: 'cave', cs14: 'volcano', cs18: 'town',
+  };
+  const SITES = (parse(readFileSync('assets/data/sites.yaml', 'utf-8')) as { sites: Array<{ id: string; name: string; maps: Array<{ id: string }> }> }).sites;
+  const SITE_MAPS = new Set(SITES.flatMap((s) => s.maps.map((m) => m.id)));
+
+  it('every Classic site has a track in the table, and the three site tracks are each used', () => {
+    expect(SITES.map((s) => s.id).sort()).toEqual(Object.keys(SITE_TRACKS).sort());
+    for (const id of ['site_grave', 'site_wild', 'site_works']) {
+      expect(MUSIC[id], id).toBe(`assets/audio/music/${id}.ogg`);
+      expect(Object.values(SITE_TRACKS), id).toContain(id);
+    }
+  });
+
+  it.each(SITES.map((s) => [s.id, s.name, s] as const))('%s (%s): every map of the site plays its assigned track', (id, _name, site) => {
+    expect(site.maps.length).toBeGreaterThan(0);
+    for (const m of site.maps) {
+      expect(IDS, m.id).toContain(m.id);
+      expect(trackFor(TABLE, m.id, 'walking', map(m.id).music), m.id).toBe(SITE_TRACKS[id]);
+    }
+  });
+
+  it('a site row takes site maps only: no other map plays a site track, and no site map still plays dungeon', () => {
+    for (const id of IDS) {
+      const track = trackFor(TABLE, id, 'walking', map(id).music);
+      if (track.startsWith('site_')) expect(SITE_MAPS.has(id), id).toBe(true);
+      if (SITE_MAPS.has(id)) expect(track, id).not.toBe('dungeon');
+    }
+    const siteRows = TABLE.maps.filter((r) => r.track.startsWith('site_'));
+    for (const row of siteRows) {
+      const re = new RegExp(`^${row.glob.replace(/\*/g, '.*')}$`);
+      expect(IDS.some((id) => re.test(id)), row.glob).toBe(true);
+    }
   });
 });
