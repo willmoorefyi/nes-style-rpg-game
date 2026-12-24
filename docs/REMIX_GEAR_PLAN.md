@@ -575,7 +575,7 @@ The other eleven Remix families, 47 weapons, each on a motion the weapon-ready s
 | polearm (5) | `w11` | `heavy`, else `thrust` | like the staff and the spear, butt on the ground |
 | bow (5) | `w12c` | `bow`, else `shoot` | |
 | crossbow (5) | `w13` | `gun`, else `shoot` | |
-| musket (5) | `w14` | `gun`, else `shoot` | |
+| musket (5) | `w14b` (the slim redraw, 2026-12-24; `w14` retired) | `gun`, else `shoot` | |
 | whip (5) | `w15` | `lash` (new: advances, plays the slash keys, effect `whip`) | |
 | mace (5) | `w16` | `bludgeon` | |
 | flail (5) | `w17` | `heavy`, else `bludgeon` | |
@@ -652,7 +652,7 @@ Gemini in the shared Chrome (the RA session is told when the tab is taken and fr
 
 ### 14.5 Not in this pass
 
-The musket lengths (the brief suggests 46 to 52 px on the arquebusier line), projectile art (arrow, shot), a muzzle flash, the `gun` to `musket` rename in `weapon-motion.yaml` (the RA session's), abilities or traits for the new weapons, any balance of them.
+The musket lengths (the brief suggests 46 to 52 px on the arquebusier line; lengthened on 2026-12-23, RA-I-228: 47 to 60 px, the remix-world guide's note; the slim redraw `w14b` at those lengths is imported, 2026-12-24), projectile art (arrow, shot), a muzzle flash, the `gun` to `musket` rename in `weapon-motion.yaml` (the RA session's), abilities or traits for the new weapons, any balance of them.
 
 ### 14.6 Result (2026-12-23)
 
@@ -665,5 +665,5 @@ Built as planned, with these differences and calls (mine, for the user's eye):
 - **Instrument, tome, fan, tool** stay shield-slot pieces (Remix's off-hand lines; kit is family `tool`); `shownPiece` (`src/data/attackMoves.ts`) puts the piece in the hand when the class has a move for its family and none for the weapon's (or holds no weapon); the blade dancer's piece is also its off hand.
 - **The six new weapons** (14.2) are sold at Pravoka (stage 2) and the stage-5 weapon shop; the two stage-8 uniques lie in the Sky Castle's third floor (Leviathan Spine in `CHEST_WND_D2_INSTRUMENT_B`, Philosopher's Flask in `CHEST_WND_D2_NICHE_NORTH_WEST`: the Windworks' deep chests were all taken). Numbers are starting values; no trait or ability for them yet.
 - **Re-baselined pins** (logged, not defects): 149 Remix records, 130 weapons, 30 uniques, 263 item pictures, 12 rare-consumable chests taken (6 Ether, 2 Hi-Potion, 4 Phoenix Down), the four sold harpoons and flasks have no dropper yet, the preview list gains harpoon and flask, `tests/fixtures/ra/liveFights.json` (hunter and samurai with the short bow: the release key holds one frame longer), the weapon atlas in `hero_hw_frames.json`.
-- **Known weak spots:** the harps' strings are lost at the atlas's size; the fishing harpoon's shaft is one pixel wide; the tools are cut small (scale 0.33 to 0.35).
+- **Known weak spots:** the harps' strings were lost at the atlas's size (fixed 2026-12-24, RA-I-223: the silver harp and the siren's lyre are cut from sheet `w28c`, two bold white strings each at the atlas's size where the render draws four; the old rows are `silver_harp_w28` and `sirens_lyre_w28` in `weapon_shapes.yaml`, retired, not deleted; the mandolin stays on `w28`); the fishing harpoon's shaft is one pixel wide; the tools are cut small (scale 0.33 to 0.35).
 - Scenarios: `remix_weapons_rw_a`, `remix_weapons_rw_b`. Captures: `$TF_WIP_DIR/review/rw-weapons/moves/`.

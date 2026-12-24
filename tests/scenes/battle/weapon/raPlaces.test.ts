@@ -290,7 +290,7 @@ describe('pass RA E7: place dual', () => {
     expect([classic.view.moveOf(0), classic.view.offhandOf(0), classic.view.offView(0)]).toEqual([null, null, null]);
   });
 
-  it('the off-hand item is the debug scenario\'s until a slot exists; the three RA3 scenarios are in the data', () => {
+  it('a debug scenario\'s off-hand item is shown (Classic has no off-hand slot; Remix\'s is task T2); the three RA3 scenarios are in the data', () => {
     const { view } = setup(dual, 'hand_axe');
     expect(view.offhandOf(0)).toBeNull();
     setDebugOffhands([item('hammer')]);

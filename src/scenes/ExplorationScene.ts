@@ -119,7 +119,7 @@ export class ExplorationScene implements Scene {
 
   constructor(game: Game) {
     this.game = game;
-    this.music = new FieldMusic({ play: (id) => game.audio.playMusic(id), loadYaml: game.assets?.loadYaml?.bind(game.assets) });
+    this.music = new FieldMusic({ play: (id) => game.audio.playMusic(id), playOnce: (id) => game.audio.playMusic(id, false), loadYaml: game.assets?.loadYaml?.bind(game.assets) });
     this.camera = new Camera(this.worldContainer);
     this.mapTransition = new MapTransitionSystem(game.data);
     this.npcInteraction = new NPCInteractionSystem();
@@ -396,6 +396,7 @@ export class ExplorationScene implements Scene {
   private step(dt: number): void {
     if (this.paused || this.loading) return;
     this.ambient.update(dt); // loops under dialogs and the battle flash too
+    this.music.tick(this.game.inventory);   // music tranche 5: the key-item fanfare, under a dialog or a cutscene too
     // C5: Battle flash animation
     if (this.battleFlash.active) {
       this.battleFlash.update();

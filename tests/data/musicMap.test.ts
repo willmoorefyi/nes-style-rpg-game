@@ -4,7 +4,7 @@
  * castle and the past temple each share one track; towns, shops and inns keep theirs.
  */
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { trackFor, type MusicTable } from '../../src/scenes/exploration/fieldMusic.js';
 import type { MapData } from '../../src/types/index.js';
@@ -34,5 +34,34 @@ describe('CG-5: the music map', () => {
     expect(group(/^past-/)).toEqual(new Set(['past']));
     expect(group(/^(cornelia|elfheim)-castle|^western-keep-|^citadel-/)).toEqual(new Set(['castle']));
     expect(trackFor(TABLE, 'cornelia', 'walking', map('cornelia').music)).toBe('town');
+  });
+
+  // Music tranche 4 (docs/MUSIC_PLAN.md 4): each town family has its own track; its shops and inn keep `shop`.
+  const SHOP = /-(inn|shop|black-magic|white-magic)$/;
+  const tracksOf = (ids: string[]): Set<string> => new Set(ids.map((id) => trackFor(TABLE, id, 'walking', map(id).music)));
+  const FAMILIES: Array<[string, string]> = [
+    ['cornelia', 'town'], ['pravoka', 'town'], ['elfheim', 'town_elf'], ['melmond', 'town_blight'],
+    ['crescent', 'town_far'], ['onrac', 'town_far'], ['gaia', 'town_far'], ['lufenia', 'town_far'],
+  ];
+
+  it.each(FAMILIES)('the %s maps play %s, their shops and inn play shop, a castle plays castle', (family, track) => {
+    const all = IDS.filter((id) => id === family || id.startsWith(`${family}-`));
+    const castle = all.filter((id) => id.startsWith(`${family}-castle`));
+    const shops = all.filter((id) => SHOP.test(id));
+    const town = all.filter((id) => !castle.includes(id) && !shops.includes(id));
+    expect(town).toContain(family);
+    expect(town.length, 'houses').toBeGreaterThan(1);
+    expect(tracksOf(town)).toEqual(new Set([track]));
+    expect(shops.length, 'shops').toBeGreaterThanOrEqual(3);
+    expect(tracksOf(shops)).toEqual(new Set(['shop']));
+    if (castle.length) expect(tracksOf(castle)).toEqual(new Set(['castle']));
+  });
+
+  it('the three town tracks of tranche 4 are in the manifest, built, and the shop rows change no map', () => {
+    for (const id of ['town_elf', 'town_blight', 'town_far']) {
+      expect(MUSIC[id], id).toBe(`assets/audio/music/${id}.ogg`);
+      expect(existsSync(`assets/audio/music/${id}.ogg`), id).toBe(true);
+    }
+    for (const id of IDS.filter((i) => SHOP.test(i))) expect(map(id).music, id).toBe('shop');
   });
 });

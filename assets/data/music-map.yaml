@@ -34,3 +34,16 @@ maps:
   - {glob: sky-castle-*, track: sky}
   # tileset 7: the Temple of Fiends of the past
   - {glob: past-*, track: past}
+  # Music tranche 4 (docs/MUSIC_PLAN.md 4 and 8): the towns by family. A shop or an inn inside a town keeps `shop`
+  # (these rows come before the families, whose globs would take them); a town's houses, vault and spring play the
+  # town's own track. Cornelia and Pravoka match no row and keep their maps' `town`; the castles' rows are above.
+  - {glob: "*-inn", track: shop}
+  - {glob: "*-shop", track: shop}
+  - {glob: "*-black-magic", track: shop}
+  - {glob: "*-white-magic", track: shop}
+  - {glob: elfheim*, track: town_elf}
+  - {glob: melmond*, track: town_blight}
+  - {glob: crescent*, track: town_far}
+  - {glob: onrac*, track: town_far}
+  - {glob: gaia*, track: town_far}
+  - {glob: lufenia*, track: town_far}
