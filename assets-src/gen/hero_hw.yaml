@@ -208,6 +208,9 @@ aeronaut:
     ready: {z: back}   # one layer with the walk: the lead hand's weapon is behind the body
   types:   # hand-set (RA5 import): sheet D's knife copy drew another figure on these keys (IoU 0.39, 0.72): the sword rod's row stands
     knife: {evade: sword, offhand: sword}
+    # RA-I-229 (2026-12-24): the body of the shot is the one-hand pistol pose, and the copy's level gun lay across the
+    # eyes on the recoil key; the gun follows the hand there (the sword rod's 45 degrees, behind the figure)
+    longgun: {mv_fire_k3: sword}
   types_z:   # hand-set: the swoop's key 1 fix raises the knife in front of the cap; read behind, the knife vanished (weapon lint H9)
     knife: {mv_swoop_cut_k1: front, ready: back}   # READY: one layer with the walk (behind, the lead hand's)
     longgun: {ready: front}   # the long gun is carried in front on the walk; READY as the walk

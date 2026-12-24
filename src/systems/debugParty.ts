@@ -3,7 +3,7 @@ import { Character } from '../entities/Character.js';
 import { ClassRegistry } from '../data/ClassRegistry.js';
 import { ItemRegistry } from '../data/ItemRegistry.js';
 import { SpellRegistry } from '../data/SpellRegistry.js';
-import { slotOf } from '../entities/EquipmentRules.js';
+import { OFFHAND_SLOT, slotOf } from '../entities/EquipmentRules.js';
 import type { StatusEffect } from '../battle/StatusEffects.js';
 
 /**
@@ -32,8 +32,8 @@ export interface DebugMember {
   mp?: number;
   /** Start with these status effects, e.g. `[poison]`, for menu and battle checks. */
   status?: string[];
-  /** Pass RA E7 (debug only, no equipment slot yet): the item a `dual` class shows in its off hand in battle (an
-   *  items.yaml or preview-weapons.yaml weapon id). */
+  /** Pass RA E7 (debug only; it wins over the worn off-hand piece of task T2's slot, which Classic does not have):
+   *  the item a `dual` class shows in its off hand in battle (an items.yaml or preview-weapons.yaml weapon id). */
   offhand?: string;
   /** Pass RA (debug only): the weapon the hero SHOWS in battle in place of its equipped one, so a normal battle can
    *  draw a preview-weapons.yaml item (the view and its move only; the battle maths stays on the equipment). */
@@ -90,7 +90,9 @@ export function buildMember(member: DebugMember, context: string): Character | n
   const character = new Character({ name: member.name, classData, level: member.level });
   for (const itemId of member.equipment) {
     const item = ItemRegistry.getItem(itemId);
-    const slot = item ? slotOf(item) : null;
+    // task T2: a second weapon in the list goes to a two-weapon class's off-hand slot (Remix)
+    const second = !!item && slotOf(item) === 'weapon' && !!character.getEquipped('weapon') && character.canEquipIn(OFFHAND_SLOT, item);
+    const slot = second ? OFFHAND_SLOT : item ? slotOf(item) : null;
     if (!item || !slot || character.equip(slot, item) === false) {
       console.warn(`${context}: ${member.name} cannot equip '${itemId}'`);
     }

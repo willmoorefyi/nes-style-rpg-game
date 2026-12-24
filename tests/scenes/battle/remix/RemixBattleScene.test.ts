@@ -7,6 +7,7 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { resetSettingsCache, setBattleMode } from '../../../../src/core/Settings.js';
 import { RemixBattleScene } from '../../../../src/scenes/battle/remix/RemixBattleScene.js';
+import { REAR_DX, ROW_WALK_FRAMES } from '../../../../src/scenes/battle/remix/remixRowView.js';
 import { GAUGE } from '../../../../src/scenes/battle/remix/remixGauges.js';
 import { LOG_FONT, LOG_LINES, LOG_PITCH, logLine } from '../../../../src/scenes/battle/remix/remixLog.js';
 import { BattleScene } from '../../../../src/scenes/BattleScene.js';
@@ -184,6 +185,26 @@ describe('the stage', () => {
     expect(t.scene.battle.rows.hero('party_0')).toBe('rear');
     for (let i = 0; i < 200 && !t.scene.logLines.some((l) => l.endsWith(' ROW rear')); i++) t.step(t.scene.menu.state === 'command' ? 'select' : null);
     expect(t.scene.logLines.some((l) => l.endsWith(' ROW rear'))).toBe(true);
+  });
+
+  it('ruling R6: a Row command walks the sprite to the rear over ROW_WALK_FRAMES inside the action\'s stage time, and it stays there when the action ends', () => {
+    const t = setup(['garland']);
+    const sprite = t.scene.partySprites[0];
+    const home = sprite.x;                               // the warrior starts in the front: no offset
+    t.step(null, 12);
+    t.step('left');
+    t.step('confirm');
+    for (let i = 0; i < 400 && t.scene.battle.rows.hero('party_0') === 'front'; i++) t.step(t.scene.menu.state === 'command' ? 'select' : null);
+    expect(t.scene.battle.stage?.action.command?.type).toBe('row');
+    const stageFrames = Math.round(t.scene.battle.stage!.action.seconds * 60);
+    expect(stageFrames).toBe(30);                        // the lost turn's stage time, unchanged
+    const xs: number[] = [sprite.x - home];
+    for (let i = 0; i < stageFrames + 10; i++) { t.step(t.scene.menu.state === 'command' ? 'select' : null); xs.push(sprite.x - home); }
+    expect(xs[0]).toBeGreaterThan(0);
+    expect(xs[0]).toBeLessThan(REAR_DX / 4);              // no snap: the first frame is a short step
+    expect(xs[Math.floor(ROW_WALK_FRAMES / 2) - 1]).toBe(REAR_DX / 2);
+    for (let i = 1; i < xs.length; i++) expect(xs[i]).toBeGreaterThanOrEqual(xs[i - 1]);
+    expect(xs.slice(ROW_WALK_FRAMES - 1).every((x) => x === REAR_DX)).toBe(true);   // arrived, and not put back when the stage ends
   });
 
   it('abilities step A1, Defend (the right key): the hero defends, the panel says DEF until its next turn, the log says so', () => {

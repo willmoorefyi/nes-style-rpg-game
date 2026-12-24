@@ -12,6 +12,21 @@ export function slotOf(item: ItemData): EquipmentSlot | null {
   return item.slot ?? (item.type === 'weapon' ? 'weapon' : 'armor');
 }
 
+/** The slot a second weapon is held in (D-RG19: the shield slot). */
+export const OFFHAND_SLOT: EquipmentSlot = 'shield';
+
+/** Task T2: whether a class holds `item` as a second weapon (a weapon of one of its `offhandFamilies`; Remix records only). */
+export function fitsOffhand(c: Pick<CharacterClassData, 'offhandFamilies'>, item: ItemData): boolean {
+  const families = c.offhandFamilies;
+  return item.type === 'weapon' && !!families && (families === 'all' || (!!item.family && families.includes(item.family)));
+}
+
+/** The item types a slot's list offers: weapons in the weapon slot, armour elsewhere, both in a two-weapon class's off hand. */
+export function slotTypes(c: Pick<CharacterClassData, 'offhandFamilies'>, slot: EquipmentSlot): ('weapon' | 'armor')[] {
+  if (slot === 'weapon') return ['weapon'];
+  return slot === OFFHAND_SLOT && c.offhandFamilies ? ['armor', 'weapon'] : ['armor'];
+}
+
 /** The class id an item's `usableBy` is read for: a copy class equips as its classic source (pass EQ D-EQ4). */
 export function equipClassOf(c: Pick<CharacterClassData, 'id' | 'copyOf'>): string {
   return c.copyOf ?? c.id;

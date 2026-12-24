@@ -57,6 +57,28 @@ def rule_frames(rule: dict, base: str | None = None) -> dict[str, int]:
     return out
 
 
+def turn_frames(rule: dict, cls: str, names: list[str]) -> dict[str, int]:
+    """{frame: angle index} of the base group's own `turn` (the user's choice of 2026-12-23, RA-I-223: an instrument
+    lies back across the body): on a class of the turn's `classes`, the class's one rod is held at the index given on
+    the frames of its `angles`' animations and on every frame (keys and bridges) of its `moves`, instead of the
+    drawn angle. It turns the base rod, so every group placed from it follows, unless the group's own rule turns
+    the frame."""
+    from gen.hero_hw_rows import DATA
+    turn = rule.get("turn") or {}
+    if cls not in (turn.get("classes") or []):
+        return {}
+    anims = ((yaml.safe_load((DATA / "weapon-motion.yaml").read_text()) or {}).get("weaponHands") or {}).get("animations") or {}
+    out: dict[str, int] = {}
+    for a, idx in (turn.get("angles") or {}).items():
+        if a not in anims:
+            raise SystemExit(f"weapon-motion.yaml sharedRod: `turn` names no animation `{a}`")
+        out.update({f: int(idx) for f in anims[a]})
+    for m, idx in (turn.get("moves") or {}).items():
+        own = [n for n in names if n.startswith(f"mv_{m}_") and n[len(m) + 4:len(m) + 5] in "kb" and n[len(m) + 5:].isdigit()]
+        out.update({f: int(idx) for f in own})
+    return out
+
+
 def copy_groups(base: str) -> list[str]:
     """The groups of a shared-rod class that take a drawn copy on sheets A, W and D when the pack carries one: those
     whose rule has `copy` (a staff, a long gun), never the base group."""
@@ -172,6 +194,10 @@ def selftest() -> list[str]:
     gd = rule_frames(rules.get("sword") or {}, "object")
     if gd.get("ready") != 4 or gd.get("idle_b") != 4 or gd.get("walk_a") != 29 or rule_frames(rules.get("sword") or {}, "sword"):
         bad.append(f"rule_frames: a sword on an object base takes the fencer's guard, on any other base no rule ({gd})")
+    tn = turn_frames(rules.get("object") or {}, "bard", ["ready", "mv_strum_k1", "mv_strum_b3", "mv_strum_kx", "mv_flourish_cut_k1"])
+    if tn.get("mv_strum_k1") is None or tn.get("mv_strum_k1") != tn.get("mv_strum_b3") or tn.get("ready") is None \
+            or "mv_flourish_cut_k1" in tn or "mv_strum_kx" in tn or turn_frames(rules.get("object") or {}, "scholar_hero", ["ready"]):
+        bad.append(f"turn_frames: the bard's instrument is turned on READY and every strum frame, no other class's ({tn})")
     old_form, _m = HT.sheet_types("t", list(grips), cells, grips, None, [], base="sword",
                                   scheme={"form": "newclass", "base": "sword", "groups": ["sword", "pole"]})
     if {g["name"]: g for g in old_form["groups"]}["pole"]["frames"]["ready"]["a"] != 4:

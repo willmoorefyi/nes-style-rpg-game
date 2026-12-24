@@ -38,7 +38,16 @@ export function logLine(info: NextActionInfo, messages: Array<{ text: string }>,
   const stacks = messages.map((m) => BROKEN.exec(m.text)?.[1]).find(Boolean);
   const stole = messages.map((m) => /^Stole (.+)!$/.exec(m.text)?.[1]).find(Boolean);
   const mark = (stacks ? ` BRK${stacks}` : '') + (stole ? ` +${stole}` : '') + (messages.some((m) => COVERED.test(m.text)) ? ' COV' : '') + Object.entries(MARKS).filter(([text]) => messages.some((m) => m.text === text)).map(([, m]) => m).join('');
-  return fitEntry(info.actorName, label, entryTarget(info), compactResult(messages, info.actorName) + mark, widthPx * (24 / LOG_FONT));
+  return fitEntry(info.actorName, label, entryTarget(info), strikeResults(messages, info).join(' + ') + mark, widthPx * (24 / LOG_FONT));
+}
+
+/** The result of each strike of the action: one, or the two of a Fight whose off hand struck too (plan E13 of
+ *  docs/REMIX_ATTACK_PLAN.md: `x3 210! + 229`, `Miss + 57KO`). */
+function strikeResults(messages: Array<{ text: string }>, info: NextActionInfo): string[] {
+  const strike = (text: string): boolean => text.startsWith(`${info.actorName} hits `) || text === `${info.actorName} missed!`;
+  const second = info.actionType === 'fight' ? messages.findIndex((m, i) => i > 0 && strike(m.text) && messages.slice(0, i).some((b) => strike(b.text))) : -1;
+  if (second < 0) return [compactResult(messages, info.actorName)];
+  return [compactResult(messages.slice(0, second), info.actorName), compactResult(messages.slice(second), info.actorName)];
 }
 
 export class RemixLog {

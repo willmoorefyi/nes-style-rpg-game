@@ -185,9 +185,11 @@ def _render(s: dict) -> np.ndarray:
     return C.render_rgb(Image.open(HERE / s["file"]))
 
 
-def cut_shape(rgb: np.ndarray, box, k: float, name: str, dot=None) -> tuple[np.ndarray, tuple[float, float]]:
+def cut_shape(rgb: np.ndarray, box, k: float, name: str, dot=None, halo: int = 0) -> tuple[np.ndarray, tuple[float, float]]:
     """(native RGBA of the shape, grip point in it) from its box of the sheet render. `dot` (a shape row's `dot`, sheet
-    px; pass RG): the grip point of a drawing whose render carries no cyan dot (the strung bows, sheet w12b)."""
+    px; pass RG): the grip point of a drawing whose render carries no cyan dot (the strung bows, sheet w12b). `halo` (a
+    shape row's `dot_halo`, sheet px; sheet w14b, RA-I-228): the dot's blurred rim on a resized render, in-painted
+    with the dot (the grip point stays the centre of the pure dot)."""
     from gen import hero_grip as G
     from gen import monster_sheet_cut as C
     from gen import pixelize as PX
@@ -199,6 +201,8 @@ def cut_shape(rgb: np.ndarray, box, k: float, name: str, dot=None) -> tuple[np.n
         raise SystemExit(f"weapon_cut: {name}: no cyan grip dot")
     ys, xs = np.nonzero(cy)
     dot = (float(xs.mean()), float(ys.mean())) if cy.any() else (float(dot[0]) - x0, float(dot[1]) - y0)
+    for _ in range(int(halo)):
+        cy = cy | (G._ring(cy) & fg)
     ring = G._ring(cy) & fg & ~cy
     for _ in range(2):
         ring = G._ring(ring | cy) & fg & ~cy
@@ -310,7 +314,8 @@ def shapes() -> dict[str, tuple[np.ndarray, tuple[float, float]]]:
         rs = rgb.shape[1] / lay["canvas"][0]
         x0, y0, x1, y1 = lay["boxes"][row["box"]]
         box = (x0 * rs, y0 * rs, x1 * rs, y1 * rs)
-        out[name] = cut_shape(rgb, box, float(lay["guide_px_per_art_px"]) * rs / shape_scale(name, row), name, (row or {}).get("dot"))
+        out[name] = cut_shape(rgb, box, float(lay["guide_px_per_art_px"]) * rs / shape_scale(name, row), name, (row or {}).get("dot"),
+                              int((row or {}).get("dot_halo", 0)))
         if row.get("grip_dx"):                   # D-HW46: the drawn grip dot sits too far up the handle: the fist's
             out[name] = (out[name][0], (out[name][1][0] + float(row["grip_dx"]), out[name][1][1]))   # point moves (native px, + = to the butt)
     return out
