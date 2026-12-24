@@ -44,6 +44,9 @@ export interface MenuHost {
   activeHero: ActiveHeroMarker;
   /** A one-off line ("Silenced."), or null to take it down. */
   notice(text: string | null): void;
+  /** The target cursor of the hero choosing is on `targetId` (null: taken down); `last`: the cursor is gone. A
+   *  Surrounded fight turns the hero to the enemy under it (remixField.ts `look`). */
+  look?(heroId: string, targetId: string | null, last?: boolean): void;
 }
 
 export class RemixMenus {
@@ -139,7 +142,11 @@ export class RemixMenus {
         if (input.isJustPressed('confirm') && this.hero && this.side) this.submit({ type: this.side, actorId: this.hero });
         else if (input.isJustPressed('cancel') || input.isJustPressed(this.side === 'row' ? 'right' : 'left')) this.offer(null);
         break;
-      case 'target': this.host.targeting.updateFieldTargeting(); this.host.targeting.updateTargetVisuals(); break;
+      case 'target':
+        this.host.targeting.updateFieldTargeting();
+        this.host.targeting.updateTargetVisuals();
+        this.look();
+        break;
       case 'spell_ui': this.lists.updateSpells(input); break;
       case 'item_ui': this.lists.updateItems(input); break;
       case 'ability_ui': this.abilityList.update(input); break;
@@ -154,6 +161,7 @@ export class RemixMenus {
   close(): void {
     this.lists.closeAll();
     this.abilityList.close();
+    if (this.phase === 'target' && this.hero) this.host.look?.(this.hero, null, true);   // taken down under the cursor: as it stood
     this.host.targeting.clearTargetArrow();
     if (this.phase === 'notice') this.host.notice(null);
     this.title.visible = this.menu.visible = this.hint.visible = this.sideRow.visible = false;
@@ -227,9 +235,23 @@ export class RemixMenus {
 
   /** The target cursor (the active hero's arrow hides while it is up, as in Classic). */
   private aim(isParty: boolean, revive: boolean, onConfirm: (targetId: string) => void, onCancel: () => void, initialId?: string): void {
-    const done = (f: () => void): void => { this.host.activeHero.setArrowVisible(true); f(); };
+    const hero = this.hero;
+    const done = (f: () => void, chosen: string | null): void => {
+      this.host.activeHero.setArrowVisible(true);
+      if (hero) this.host.look?.(hero, chosen, true);   // chosen: it keeps facing its target; cancelled: it turns back
+      f();
+    };
     this.host.activeHero.setArrowVisible(false);
-    if (this.host.targeting.enterFieldTargeting(isParty, revive, (id) => done(() => onConfirm(id)), () => done(onCancel), initialId)) this.phase = 'target';
+    if (this.host.targeting.enterFieldTargeting(isParty, revive, (id) => done(() => onConfirm(id), id), () => done(onCancel, null), initialId)) {
+      this.phase = 'target';
+      this.look();
+    }
+  }
+
+  /** The hero choosing faces what its cursor is on (a two-sided field). */
+  private look(): void {
+    const id = this.host.targeting.targetId;
+    if (this.phase === 'target' && this.hero && id) this.host.look?.(this.hero, id);
   }
 
   /** Show one side command in place of the list (confirm takes it; cancel or the other direction returns), or the list again. */

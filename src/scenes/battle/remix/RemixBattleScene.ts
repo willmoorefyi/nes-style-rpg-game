@@ -136,7 +136,7 @@ export class RemixBattleScene implements Scene {
     });
     this.menus = new RemixMenus({ machine: battle, config, spells: this.spells, events: deps.events, input: deps.input, commandWindow,
       listWindow: enemyWindow, display: this.display, targeting, activeHero: this.activeHero,
-      notice: (text) => { this.notice = text; this.showBanner(); } });
+      notice: (text) => { this.notice = text; this.showBanner(); }, look: (hero, target, last) => this.field.look(hero, target, last) });
     this.interludes = new RemixInterludes({ battle, display: this.display, events: deps.events, input: deps.input,
       setMessage: (text) => { this.phaseLine = text || null; this.showBanner(); }, music: (id) => { void deps.audio?.playMusic(id); } });
     this.gauges = new RemixGauges(this.display.partyPanel);

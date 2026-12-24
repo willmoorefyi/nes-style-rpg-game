@@ -353,7 +353,7 @@ Not a ruling, filed with these: the Order screen shows a hero's row as a word wi
 
 **Not built, seen and left**
 
-- A turn in Surrounded is a snap; the hero does not turn while the cursor is on an enemy, only when its action takes the stage.
+- A turn in Surrounded is a snap (kept: the user's answer of 2026-12-24 to factory bead tf-s2n, the cursor turn only). **Built since (tf-s2n):** while the player's target cursor is on an enemy the hero choosing faces that enemy's side (`RemixFieldView.look`, called by `RemixMenus` each frame of targeting with `BattleFieldTargeting.targetId`); a cancelled cursor turns it back to the side it faced, a chosen target keeps it. The hero keeps its place on screen: its step off the line (the active hero's `ACTIVE_STEP`) is mirrored with it about its x in line, which is the same in both spaces, so `ActiveHeroMarker` puts it back where it stood. A cursor on an ally, a Back Attack and a battle with no formation turn nobody. Test: `remixField.test.ts` ("the hero choosing faces the side of the enemy under the cursor").
 - Five heroes in one straight line overlap each other more than on the usual diagonal (the pitch is 82 px, a hero's cell 160).
 - (Closed by the follow-up below: the status icons' side, the target label on the enemy above, and the paths not looked at in the browser.)
 
