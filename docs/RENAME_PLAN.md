@@ -162,6 +162,13 @@ The environment variables of replacement row 5 were renamed in 14 files, with no
 - **Left as they are.** This plan (the inventory and the "old" column name the old variables). The two lock paths under `/tmp` are not renamed by this part: they are machine-wide and need a merge between batches (step 3's "what could break"), so they are their own task.
 - **The tools repo** (read only, for step 8). It uses none of the world-lock or yaml-cache names. The older repo variable is read, and wins over `TF_GAME_REPO` when set, in `tfconfig.py` (`game_repo`, and its header), `config.sh`, `factory/fconfig.py`, `hw/webui/classes/figs.py` and `hw/webui/classes/rodcheck2.py`; it is named in the comments or documents of `README.md` (two lines), `hw/handoff/explorer-drive-pipeline.md`, `msr/msr_batch.sh`, `msr/msr_kneel_fit.py`, `msr/msr_smooth.py`, `msr/msr_variants.py`, `packs/build_hero_jobs.py` and `packs/build_monster_jobs.py`. Until that step, a shell that still exports the older variable overrides what `build_jobs.py` sets.
 
+### Step 3 result, the lock files (2026-12-24)
+
+The two machine-wide lock paths of replacement row 5 were renamed: `POOL_LOCK` (`src/progression/questMutateLock.ts`) is `/tmp/tf-quest-mutate.lock` and `LOCK_PATH` (`assets-src/tools/terrain/region.py`) is `/tmp/tf-world-compile.lock`, with the 8 document lines that quote them (`docs/QUEST_PLAN.md`, `docs/WORLD_PLAN.md`, `docs/TEST_SPEED_PLAN.md`, `docs/agents/progression.md`): 10 lines in 6 files (the inventory's "7 files" counted one twice). The guard's allowlist was re-recorded.
+
+- **Left as they are.** This plan (the inventory and the "old" column name the old paths).
+- **At the merge.** It lands between batches with no quest `--mutate` or world compile running; an open branch merges mainline before its next such run (step 3's "what could break"). A stale file under the old name in `/tmp` is harmless.
+
 ### Step 4 result (2026-12-24)
 
 The 24 paths of replacement row 11 were renamed with `git mv` (the tests as `origX`, the facts folder's six prefixed files without the prefix), and 111 referring files were changed by substitution of the path names only (among them `tests/tiers.ts`, `scripts/play.sh` `QUEST_PATHS`, `scripts/verify.sh`, `AGENTS.md`, the guides and the allowlist's own keys). The allowlist went from 2,659 occurrences in 446 paths to 2,458 in 430.

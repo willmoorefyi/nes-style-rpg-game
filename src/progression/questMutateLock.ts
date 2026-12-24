@@ -1,5 +1,5 @@
 /**
- * One mutate pool per machine (docs/TEST_SPEED_PLAN.md 5.4, R3): the lock file `/tmp/ff-game-quest-mutate.lock`
+ * One mutate pool per machine (docs/TEST_SPEED_PLAN.md 5.4, R3): the lock file `/tmp/tf-quest-mutate.lock`
  * (shared by every worktree), created with `openSync(path, 'wx')` and holding `{pid, worktree, started}`. A pool that
  * finds it held waits, polling every 5 s, and prints once a minute who holds it. A lock whose pid is dead is stale and
  * is taken over under a second lock (`<lock>.takeover`, also `wx`), which re-reads the lock before removing it, so two
@@ -8,7 +8,7 @@
  */
 import { closeSync, openSync, readFileSync, statSync, unlinkSync, writeSync } from 'node:fs';
 
-export const POOL_LOCK = '/tmp/ff-game-quest-mutate.lock';
+export const POOL_LOCK = '/tmp/tf-quest-mutate.lock';
 
 interface Owner {
   pid: number;
