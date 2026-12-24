@@ -1,6 +1,6 @@
 # FF1 (NES) equipment vs this game: stats, equip classes, acquisition and power curve
 
-Generated 2026-11-27 (read-only research; nothing in the repo was changed). Companion files: `ff1_equipment_reference.yaml` (FF1 reference, 80 items) and `game_equipment.yaml` (this game's 56 equippable items with acquisition and the post-remap source). Name mapping reused from `ff1_shop_report.md` (`NES / remake`).
+Generated 2026-11-27 (read-only research; nothing in the repo was changed). Companion files: `equipment_reference.yaml` (FF1 reference, 80 items) and `game_equipment.yaml` (this game's 56 equippable items with acquisition and the post-remap source). Name mapping reused from `shop_report.md` (`NES / remake`).
 
 ## Summary
 

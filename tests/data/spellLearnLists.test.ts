@@ -13,7 +13,7 @@ import type { SpellData } from '../../src/types/index.js';
 import { loadRealRegistries } from '../helpers/realData.js';
 
 const SPELLS = parse(readFileSync('assets/data/spells.yaml', 'utf-8')) as SpellData[];
-const MANIFEST = parse(readFileSync('assets/data/ff1-manifest.yaml', 'utf-8')) as { spells: Array<{ game: string; learnBy: string[] }> };
+const MANIFEST = parse(readFileSync('assets/data/orig-manifest.yaml', 'utf-8')) as { spells: Array<{ game: string; learnBy: string[] }> };
 const KITS = parse(readFileSync('assets/data/kits.yaml', 'utf-8')) as Record<string, Record<string, { spells: string[] }>>;
 const spell = (id: string): SpellData => SPELLS.find((s) => s.id === id)!;
 const who = (cls: string, level = 50): Character => new Character({ name: 'X', classData: ClassRegistry.getClass(cls)!, level });

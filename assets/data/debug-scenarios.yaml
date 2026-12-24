@@ -4357,7 +4357,7 @@
   enemies: [goblin, goblin, wolf]
   background: assets/backgrounds/forest.webp
 
-# Pass EQ (docs/EQUIP_FF1_PLAN.md 9.4): the hands slot, the FF1 shops and worn-item spells. ?mute=1&scenario=eq_*
+# Pass EQ (docs/EQUIP_ORIG_PLAN.md 9.4): the hands slot, the FF1 shops and worn-item spells. ?mute=1&scenario=eq_*
 - id: eq_pravoka_armor
   name: EQ - Pravoka armour shop (Gloves, the fifth slot)
   mode: field

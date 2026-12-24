@@ -73,7 +73,7 @@ the grind for the stages whose routes move.
 average, and no battle at all on about 1 voyage in 5. You hit that case, so the rate works as designed.
 
 **Plan.** Raise the ship chance to 6/256 (user ruling 2026-11-30): about 3.1 sea battles on that voyage, and a calm crossing only about 1 in 25.
-This goes in `world_balance.py` (one constant), `ff1-travel.yaml` notes and the D-S2 note. Then re-fit the grind of the
+This goes in `world_balance.py` (one constant), `orig-travel.yaml` notes and the D-S2 note. Then re-fit the grind of the
 voyage stages (S2, S4, S10, S14, ...); under the standing rule, any guardrail that trips is logged and reported.
 
 ## 5 + 6. Beds are 1 cell; the sleeping prince does not lie in a bed
@@ -199,7 +199,7 @@ voyage stages (S2, S4, S10, S14, ...); under the standing rule, any guardrail th
   - Unlocked door rooms that FF1 has on maps we built: Marsh Cave B2/B3, Sea Shrine B1-B5, Sky Castle 1F-5F, Temple
     of the Past 1-5, and Cornelia/Elfheim castle side rooms.
 - **A room is placed only where our layout has a matching enclosed space.** If it would need a re-carve that changes
-  `ff1-travel.yaml` figures, those figures must stay in window: no chest removed, cells >= 0.8x.
+  `orig-travel.yaml` figures, those figures must stay in window: no chest removed, cells >= 0.8x.
 - **Gear check.** For every chest newly behind the Mystic Key, check `kitSources.test.ts` (`found` gear) and the curve.
   If a kit's `found` item moves behind the key before its stage has the key, take it out of that kit's `found` and log
   it.
@@ -345,7 +345,7 @@ Dwarves' forge, drafting room and store (homes, not FF1 rooms).
   `NpcPresence.ts` and the battle backdrop lookup to `BattleBackdrop.fieldBattleBackground`; `types/index.ts` 441
   (`RoomDef` lives in `types/rooms.ts`).
 - D-PT3R-15: the temple's four corner rooms (U1-U4) are built in R-D1 with its treasury (L1); the carve is unchanged,
-  so its `ff1-travel.yaml` figures are too. The treasury gate's line now says "the treasury" (was "the alcove").
+  so its `orig-travel.yaml` figures are too. The treasury gate's line now says "the treasury" (was "the alcove").
 - D-PT3R-16: `tests/data/piranha.test.ts` failed `tsc` on mainline (`x` possibly undefined, CG-10); fixed (`x?.id`) so
   `npm run build` passes.
 - D-PT3R-17: `rooms_bake.py` joins the compiler closure (`LAZY_IMPORTS`), so the world's `build.compiler` digest
@@ -544,17 +544,17 @@ not reduce land; the bays (R4) remove about 120 cells from 33,126.
 ### R5. Sea rate 6/256 (fix 11)
 - `world_balance.py`: the ship constant 3 -> 6.
 - The figures to update in the same commit:
-  - `ff1-travel.yaml`'s per-map chance notes, if they list it;
+  - `orig-travel.yaml`'s per-map chance notes, if they list it;
   - AGENTS.md's "by ship 3" / "3 for a `modes: [ship]` zone" lines;
-  - D-S2's note (`docs/STEPS_FF1_PLAN.md`, a dated amendment).
+  - D-S2's note (`docs/STEPS_ORIG_PLAN.md`, a dated amendment).
 - **Grind re-fit.**
   - Run `npm run grind-fit -- --estimate` with the trace. The stages refit are the ones whose witness has ship-mode
     steps; that list is printed and written into the plan's result.
   - Refit them with `--fit <those>`.
-- **The base stays.** `docs/steps_ff1_base.json` is the target (level and gold per boss), so the refit must bring every
+- **The base stays.** `docs/steps_orig_base.json` is the target (level and gold per boss), so the refit must bring every
   stage back within +-0.5 level / +-15 % gold. A stage that cannot (grind floor 1.0 already) is logged under the
   standing rule.
-- **Test.** `tests/data/encounterChance.test.ts` or the existing `ff1Travel.test.ts` asserts that every ship zone is 6.
+- **Test.** `tests/data/encounterChance.test.ts` or the existing `origTravel.test.ts` asserts that every ship zone is 6.
 
 ### R6. Beds and the prince (fix 9, S1)
 - **Script `assets-src/gen/bed_long.py`** (`--check` rebuilds byte for byte): reads `approved/interior/furniture.png`
@@ -594,7 +594,7 @@ not reduce land; the bays (R4) remove about 120 cells from 33,126.
 - No AI calls.
 
 ### R8. Integration (one batch, `int-pt3`)
-- AGENTS.md's six steps, plus `npm run travel` and `npm run grind-fit -- --check docs/steps_ff1_base.json`.
+- AGENTS.md's six steps, plus `npm run travel` and `npm run grind-fit -- --check docs/steps_orig_base.json`.
 - A browser pass over every R1-R6 preview, screenshots in `~/temp/ff-game/playtest2/`.
 - Then fast-forward `mainline`, switch the main checkout, and push.
 

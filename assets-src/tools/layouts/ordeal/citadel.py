@@ -10,7 +10,7 @@
   citadel-3f  the trial hall: the arrival in the east, the guardian (dragon_zombie) far to the west inside a ring of
               statues; its fall gives the ordeal seal (`ord_seal_won`) and opens the stair behind it down to 1F
 
-Pass S1 (S1-4d, docs/STEPS_FF1_PLAN.md 4.2): FF1's walk (the gate to the guardian 149-201 steps, the clear 251-339),
+Pass S1 (S1-4d, docs/STEPS_ORIG_PLAN.md 4.2): FF1's walk (the gate to the guardian 149-201 steps, the clear 251-339),
 chance 8/256: 1F's approach from the gate runs east under the court and climbs into the east hall (the old gate
 passage is the court's south porch); 2F's north hall and ring alcoves drawn in nearer the stairs; 3F's landing lies
 beyond an east gallery that doubles back to the hall. The throne arch, the guardian and the stair behind the dais stay

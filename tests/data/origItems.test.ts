@@ -1,5 +1,5 @@
 /**
- * Pass EQ (docs/EQUIP_FF1_PLAN.md D-EQ3 to D-EQ7, Appendix A): every gear item has FF1 NES stats (or its plan 3.3
+ * Pass EQ (docs/EQUIP_ORIG_PLAN.md D-EQ3 to D-EQ7, Appendix A): every gear item has FF1 NES stats (or its plan 3.3
  * retune), its NES price where a shop sells it, FF1's job list over the 12 classic classes, and FF1's effects. A copy
  * class equips exactly what its `copyOf` source equips (D-EQ4), so no copy id appears in any `usableBy`.
  */
@@ -10,7 +10,7 @@ import { Character } from '../../src/entities/Character.js';
 import { ClassRegistry } from '../../src/data/ClassRegistry.js';
 import type { CharacterClassData, ItemData } from '../../src/types/index.js';
 import { loadRealRegistries } from '../helpers/realData.js';
-import { GEAR } from './ff1Tables.js';
+import { GEAR } from './origTables.js';
 
 const ITEMS = parse(readFileSync('assets/data/items.yaml', 'utf-8')) as ItemData[];
 const CLASSES = parse(readFileSync('assets/data/classes.yaml', 'utf-8')) as CharacterClassData[];

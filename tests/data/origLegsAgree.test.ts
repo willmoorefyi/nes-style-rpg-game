@@ -1,5 +1,5 @@
 /**
- * The two leg measurers agree (docs/STEPS_FF1_PLAN.md 3.3): `world.py`'s `ff1_legs` on the world source and the
+ * The two leg measurers agree (docs/STEPS_ORIG_PLAN.md 3.3): `world.py`'s `ff1_legs` on the world source and the
  * verifier's `travelMeasure.legSteps` on the compiled world, within max(6, 5 %) steps. They differ only where the
  * compile adds what the source ground lacks (objects with `collide: alpha` block cells, the verifier steps across the
  * seam) and by a door cell at each end.

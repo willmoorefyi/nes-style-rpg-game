@@ -124,7 +124,7 @@
   `selftest_sites.py`), TS twin `tests/data/siteWorld.test.ts`. Other tests: `tests/data/sites.test.ts`,
   `siteTreasure.test.ts`, `siteFlagsItems.test.ts`, `siteTables.test.ts`, `worldPatchBeacon.test.ts`.
 - **Every site map**: `encounterChance` 8 (0 quiet), FF1's five-row table, `canSave`, no `camp`, an `exit`, its door
-  as the ground floor's first transition, an `ff1-travel.yaml` `exempt` row and `chances.maps` entry.
+  as the ground floor's first transition, an `orig-travel.yaml` `exempt` row and `chances.maps` entry.
 - **The CS-1 lessons' checks (CS-1L, plan 18 and 9.2a; run them in every wave).**
   - **L1** every interactive prop answers: `layouts/sites/site_props.json` gives each interactive prop kind (graves,
     coffins, levers, stones, plates, braziers, barrels, kegs, shelves, crates, doors, stands, altars, cages ...) one

@@ -1,5 +1,5 @@
 /**
- * Pass S1's odds and exploration mechanisms (docs/STEPS_FF1_PLAN.md D-S1, D-S5): `encounterChance` validation, the
+ * Pass S1's odds and exploration mechanisms (docs/STEPS_ORIG_PLAN.md D-S1, D-S5): `encounterChance` validation, the
  * curve's per-step fights for chance and legacy odds, and `exploreTour` (variant M) on the travel fixture.
  */
 import { describe, it, expect } from 'vitest';

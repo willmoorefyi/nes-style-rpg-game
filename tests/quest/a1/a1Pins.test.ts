@@ -26,7 +26,7 @@ const todayPatch = today.patches.find((p) => p.id === 'north_bridge')!;
 const footbridge: XY[] = [];
 for (let y = 99; y <= 122; y++) for (let x = 100; x <= 118; x++) if (tg[y][x] === '=') footbridge.push(pin([x, y]));
 const tombEnd = nw.road_check!.ends[0];
-/** Pass S1 (docs/STEPS_FF1_PLAN.md 5.3.3, D-S3: FF1's figures replace pass W's): the temple, Matoya and Pravoka moved to
+/** Pass S1 (docs/STEPS_ORIG_PLAN.md 5.3.3, D-S3: FF1's figures replace pass W's): the temple, Matoya and Pravoka moved to
  * FF1's offsets, each with its kept block (rel deltas from pass W's pins); everything else of act 1 stays. */
 const S1_MOVED: Record<string, XY> = { temple: [-9, -31], a1_matoya: [34, -10], a1_pravoka: [19, 0] };
 const DOOR_MAP: Record<string, string> = { 'temple-of-fiends': 'temple', 'matoya-cave': 'a1_matoya', pravoka: 'a1_pravoka' };

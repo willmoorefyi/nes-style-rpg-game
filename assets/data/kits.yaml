@@ -181,7 +181,7 @@ naked:
 # ═══ PASS W ANCHORS (docs/WORLD_PLAN.md 5.1, 5.5) ═══
 # W1-F owns every `w_*` town and stage kit; others send a kit change to the integrator.
 # === W1-F (pass W: owned by W1-F) ===
-# Pass EQ kits (docs/EQUIP_FF1_PLAN.md 6, D-EQ11): `gear` is what the party buys, the best shop gear sold up to
+# Pass EQ kits (docs/EQUIP_ORIG_PLAN.md 6, D-EQ11): `gear` is what the party buys, the best shop gear sold up to
 # the tier's town (every stage of a tier has the tier town's gear); `found` lists the chest items that beat it,
 # found on a map of the stage or an ancestor (copies counted), equipped after `gear` in their slot. The 4-member
 # price of `gear` (W / T / WM / BM) drives proofs (d) and (f). A clone row equals its `copyOf` source's row.

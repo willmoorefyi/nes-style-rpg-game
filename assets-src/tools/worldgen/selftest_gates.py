@@ -18,7 +18,7 @@ document), and every exported cut opens the leak its gate prevents.
   it (a stage's own entrances as starts) and fails the corrected prewalk with `S4 elf_elfheim` and a blocking cell;
 - `world.cuts`: each wall's cut opened to Water joins aldi and ocean; each barrier's opened to grass joins its seeds;
 - pass S1: `ff1_legs` fails an enforced leg outside its window; `approaches` fails a missed window, the wrong side and
-  a barrier that does not force the detour (checks 1, 3, 4 of STEPS_FF1_PLAN 5.3.5);
+  a barrier that does not force the detour (checks 1, 3, 4 of STEPS_ORIG_PLAN 5.3.5);
 - PT3 R2: a ford planted on dry grass (no water on either pair of flanks) fails `fords`; PT3 R3: a straight 2x20 rock
   rectangle fails `ranges` (`selftest_pt3.py`).
 """

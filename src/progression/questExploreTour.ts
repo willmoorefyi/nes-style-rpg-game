@@ -1,5 +1,5 @@
 /**
- * Exploration by the clear tour (pass S1, docs/STEPS_FF1_PLAN.md D-S5, variant M; user ruling 2026-11-28): for a map
+ * Exploration by the clear tour (pass S1, docs/STEPS_ORIG_PLAN.md D-S5, variant M; user ruling 2026-11-28): for a map
  * named by `quest.yaml`'s `exploreTour`, the curve model's one exploration is the tour over every chest, stair and boss
  * of each walkable section (from each of its entrances), not one pass over every walkable cell. The fights are the
  * per-step odds summed over the tour's cells. Map-local and static (terrain on foot, standing NPCs block, transitions

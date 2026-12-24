@@ -1,5 +1,5 @@
 /**
- * Pass EQ T1 (docs/EQUIP_FF1_PLAN.md D-EQ1, 8): the fifth slot on the Equip and Status screens and in the shop
+ * Pass EQ T1 (docs/EQUIP_ORIG_PLAN.md D-EQ1, 8): the fifth slot on the Equip and Status screens and in the shop
  * comparison. The hand items arrive with T2; until then a fixture pair of gloves stands in.
  */
 import { describe, it, expect } from 'vitest';
