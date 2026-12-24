@@ -62,6 +62,44 @@ describe('SNES-route music tracks (MUSIC_PLAN 5.6)', () => {
   });
 });
 
+describe('Music tranche 3, front of house (MUSIC_PLAN 4, 8): title, opening, menu, shop, inn', () => {
+  const report = scoreCheck();
+  const TRANCHE = ['title', 'opening', 'menu', 'shop', 'inn'];
+  const src = (file: string) => readFileSync(`assets-src/audio/${file}`, 'utf-8');
+
+  it.each(TRANCHE)('%s is on the SNES route (it sets max_voices), in the manifest and built', (id) => {
+    expect(Object.keys(report), id).toContain(id);
+    expect(report[id].problems).toEqual([]);
+    expect(Object.keys(manifest.music)).toContain(id);
+    expect(existsSync(pathOf(manifest.music[id]))).toBe(true);
+  });
+
+  it('the rows of the plan: tempo by length, the opening loops from the end of its four bars, the inn is a one-shot of about 7 s', () => {
+    expect(report.title.seconds).toBeCloseTo((24 * 4 * 60) / 76, 1);
+    expect(report.opening.loop_start).toBeCloseTo((4 * 4 * 60) / 92, 4);
+    expect(report.opening.seconds - report.opening.loop_start).toBeCloseTo((28 * 4 * 60) / 92, 1);
+    expect(report.menu.seconds).toBeCloseTo((20 * 4 * 60) / 80, 1);
+    expect(report.shop.seconds).toBeCloseTo((32 * 4 * 60) / 126, 1);
+    expect(report.inn.loop).toBe(false);
+    expect(report.inn.seconds).toBeGreaterThan(6);
+    expect(report.inn.seconds).toBeLessThan(8);
+    const opening = manifest.music.opening;
+    expect(typeof opening === 'string' ? 0 : opening.loopStart).toBe(report.opening.loop_start);
+  });
+
+  it('the old songs are kept in songs_legacy_front.py and are not registered', () => {
+    const legacy = src('songs_legacy_front.py');
+    for (const id of ['title', 'shop', 'opening', 'menu']) expect(legacy, id).toContain(`def ${id}() -> Song:`);
+    expect(legacy).not.toMatch(/^ALL = /m);
+    for (const use of ['songs_legacy_front.LEGACY', 'songs_legacy_front,', 'songs_legacy_front)']) expect(src('__init__.py')).not.toContain(use);
+  });
+
+  it('the menu and the title play the crystal figure of the plan (root, fifth, ninth, third), never a closed 1-2-3-5 run', () => {
+    expect(src('songs_front.py')).toContain('Held(Fig(CRYSTAL, step=0.5');
+    expect(src('songs_demo.py')).toContain('CRYSTAL = [(0, "r"), (0, "5"), (1, "2"), (1, "3"), (1, "5"), (2, "2"), (2, "3"), (2, "5"),');
+  });
+});
+
 describe('SNES-route voices (MUSIC_PLAN 5.1; assets-src/audio/check_voices.py)', () => {
   const voices = report<VoiceRow>('check_voices.py');
   const NEW = ['s_tremolo', 's_pipeorgan', 's_clarinet', 's_glock'];

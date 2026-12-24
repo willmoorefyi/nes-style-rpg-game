@@ -1,9 +1,11 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { InnScene, INN_FADE_FRAMES, INN_HOLD_FRAMES, INN_NOTICE_FRAMES } from '../../src/scenes/InnScene.js';
+import { InnScene, INN_FADE_FRAMES, INN_HOLD_FRAMES, INN_JINGLE_FRAMES, INN_NOTICE_FRAMES } from '../../src/scenes/InnScene.js';
+import { ExplorationScene } from '../../src/scenes/ExplorationScene.js';
+import { EventBus } from '../../src/core/EventBus.js';
 import type { Game } from '../../src/core/Game.js';
 import type { InputAction } from '../../src/core/InputManager.js';
 import type { ShopData } from '../../src/types/index.js';
-import { createMockGame } from '../helpers/testUtils.js';
+import { createMapData, createMockGame } from '../helpers/testUtils.js';
 import { tapInput, visibleLabels } from '../helpers/realData.js';
 import { Character } from '../../src/entities/Character.js';
 import { PartyManager } from '../../src/entities/PartyManager.js';
@@ -138,9 +140,91 @@ describe('IN-6: the inn scene', () => {
     expect(inn.phase).toBe('hold');
     expect(visibleLabels(inn.container)).toContain('Your party rests...');
     frames(inn, INN_HOLD_FRAMES);
+    expect(inn.phase).toBe('hold');                 // the jingle is still playing
+    frames(inn, INN_JINGLE_FRAMES - INN_HOLD_FRAMES);
     expect(inn.phase).toBe('fade_out');
     expect(game.scenes.pop).not.toHaveBeenCalled();
     frames(inn, INN_FADE_FRAMES + 5);
     expect(game.scenes.pop).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('Music tranche 3: the inn jingle (docs/MUSIC_PLAN.md 4)', () => {
+  const shop = { id: 'inn', type: 'inn', name: 'Inn', inventory: [], innPrice: 30 } as unknown as ShopData;
+  const hero = () => new Character({ name: 'Hero', classData: mockClass });
+
+  function innOn(base: ReturnType<typeof createMockGame>, gold: number) {
+    const input = tapInput();
+    const party = new PartyManager();
+    party.add(hero());
+    party.addGold(gold);
+    const game = { ...base, input, party };
+    const inn = new InnScene(game as unknown as Game, shop);
+    inn.enter();
+    const tap = (a: InputAction): void => input.tap(a, () => inn.update(1));
+    return { inn, tap, game };
+  }
+  const frames = (inn: InnScene, n: number): void => { for (let i = 0; i < n; i++) inn.update(1); };
+  const plays = (base: ReturnType<typeof createMockGame>) => base.audio.playMusic.mock.calls;
+
+  it('a rest plays `inn` once, as a one-shot, and holds the black screen for its length', () => {
+    const base = createMockGame();
+    const { inn, tap } = innOn(base, 100);
+    expect(plays(base)).toEqual([]);                // nothing at the question
+    tap('confirm');
+    expect(plays(base)).toEqual([['inn', false]]);
+    frames(inn, INN_FADE_FRAMES + INN_JINGLE_FRAMES - 1);
+    expect(inn.phase).toBe('hold');
+    frames(inn, 1);
+    expect(inn.phase).toBe('fade_out');
+    frames(inn, INN_FADE_FRAMES);
+    expect(base.scenes.pop).toHaveBeenCalledTimes(1);
+    expect(plays(base)).toEqual([['inn', false]]);  // once
+  });
+
+  it('the jingle is as long as the fade in and the hold together (7.2 s at 60 frames a second)', () => {
+    expect((INN_FADE_FRAMES + INN_JINGLE_FRAMES) / 60).toBeCloseTo(7.2, 0);
+  });
+
+  it('confirm cuts the rest short; no jingle on "No" or without the gold', () => {
+    const base = createMockGame();
+    const { inn, tap } = innOn(base, 100);
+    tap('confirm');
+    frames(inn, INN_FADE_FRAMES);
+    tap('confirm');
+    expect(inn.phase).toBe('fade_out');
+    const poor = createMockGame();
+    innOn(poor, 5).tap('confirm');
+    expect(plays(poor)).toEqual([]);
+    const no = createMockGame();
+    const declined = innOn(no, 100);
+    declined.tap('down');
+    declined.tap('confirm');
+    expect(no.scenes.pop).toHaveBeenCalledTimes(1);
+    expect(plays(no)).toEqual([]);
+  });
+
+  it('with audio off (?mute=1) nothing plays and the hold stays short', () => {
+    const base = createMockGame();
+    base.audio.isDisabled = true;
+    const { inn, tap } = innOn(base, 100);
+    tap('confirm');
+    frames(inn, INN_FADE_FRAMES + INN_HOLD_FRAMES);
+    expect(inn.phase).toBe('fade_out');
+    expect(plays(base)).toEqual([]);
+  });
+
+  it("the field's track comes back when the inn closes: shop, inn (once), shop", async () => {
+    const base = createMockGame(createMapData({ id: 'town-inn', width: 10, height: 10, music: 'shop' }));
+    const field = new ExplorationScene({ ...base, events: new EventBus(), currentMapId: 'town-inn', playerPosition: { x: 3, y: 4 } } as unknown as Game);
+    await field.enter();
+    expect(plays(base)).toEqual([['shop']]);
+    field.onPause();
+    const { inn, tap } = innOn(base, 100);
+    tap('confirm');
+    frames(inn, INN_FADE_FRAMES + INN_JINGLE_FRAMES + INN_FADE_FRAMES);
+    expect(base.scenes.pop).toHaveBeenCalledTimes(1);
+    field.onResume();                               // what the scene stack does on that pop
+    expect(plays(base)).toEqual([['shop'], ['inn', false], ['shop']]);
   });
 });

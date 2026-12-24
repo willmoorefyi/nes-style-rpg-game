@@ -32,7 +32,7 @@ The NES FF1 facts behind them are cited in the plan (DIS: Disch's disassembly; M
   `src/scenes/exploration/fieldMusic.ts` resolves it every free field frame.
   - The cutscene step `{type: music, track}` plays a track until the cutscene ends.
   - The field menu plays `menu`, and the end card plays `ending`.
-  - The 11 new songs are `assets-src/audio/songs_{travel,caves,halls,heights,story}.py`.
+  - The 11 new songs are `assets-src/audio/songs_{travel,caves,halls,heights,story}.py`. Since music tranche 3 (`docs/MUSIC_PLAN.md` 9) `menu` and `opening` are `songs_front.py` (with `title`), `shop` and the inn's jingle `inn` are `songs_rooms.py`; the old four are kept unregistered in `songs_legacy_front.py`.
 - **Piranha.** Bestiary 51 (NES CARIBE) is the user's own ChatGPT render since 2026-12-02 (EF-H:
   `gen/user_art/piranha/`, recipe in `gen/monster_user.yaml`, a small floating sheet, rig `anim/monsters/piranha.yaml`
   with `kneel: {source: ai}`, `monster_scale.yaml` `{scale: 2, tex: 2, smooth: [despur, edges]}`); the red_piranha
