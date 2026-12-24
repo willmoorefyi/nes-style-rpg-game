@@ -6060,8 +6060,9 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
-# Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2, E6 to E8): the dual, float and chain lines. `offhand` (debug only, no
-# equipment slot yet) is the item a `dual` class shows in its second hand once its moves land.
+# Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2, E6 to E8): the dual, float and chain lines. `offhand` (debug only: these
+# are Classic scenarios, and the off-hand slot is Remix's, see `remix_offhand`) is the item a `dual` class shows in its
+# second hand once its moves land.
 - id: ra_barbarian
   name: "RA3 - barbarian and berserker, their attack moves looping (every family; an off-hand item each)"
   party:
@@ -8233,3 +8234,54 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# Task T2 of docs/REMIX_ATTACK_OPEN_ISSUES.md 8: the off-hand slot of the two-weapon classes in Remix, with no debug
+# `offhand`: a second weapon in `equipment` is worn in the off-hand slot (the Equip screen's "Off hand" row). SKYC points
+# a sword and fires the worn flintlock, BLDN spins two swords, BLD2 a sword and its fan, BARB crosses a sword and an axe,
+# BERS holds an axe alone (an empty off fist).
+- id: remix_offhand
+  name: "T2 - Remix off-hand slot: blade dancers (two swords; sword + fan), barbarian (sword + axe), berserker (an axe alone), sky captain (sword + flintlock)"
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: blade_dancer, name: BLDN, level: 30, equipment: [long_sword, long_sword, cloth], spells: [] }
+    - { class: blade_dancer, name: BLD2, level: 30, equipment: [long_sword, paper_fan, cloth], spells: [] }
+    - { class: barbarian, name: BARB, level: 20, equipment: [long_sword, hand_axe, wolf_pelt], spells: [] }
+    - { class: berserker, name: BERS, level: 30, equipment: [hand_axe, wolf_pelt], spells: [] }
+    - { class: sky_captain, name: SKYC, level: 30, equipment: [long_sword, flintlock, leather_armor], spells: [] }
+  items: { potion: 5, long_sword: 1, flintlock: 1, paper_fan: 1 }
+  gold: 100
+  enemies: [goblin, goblin]
+# Plan E13 of docs/REMIX_ATTACK_PLAN.md: the off hand's strike, against a foe no one strike fells. A Fight by SKYC
+# (sword and flintlock), BLDN (two swords) or BARB (sword and axe) shows two damage numbers, the second the off-hand
+# weapon's own strike at x0.75; BLD2 (a fan) and BERS (an empty off hand) show one.
+- id: remix_offhand_strike
+  name: "E13 - Remix off-hand strike: two numbers a Fight for SKYC, BLDN and BARB; one for BLD2 (fan) and BERS (empty off hand)"
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: blade_dancer, name: BLDN, level: 30, equipment: [long_sword, long_sword, cloth], spells: [] }
+    - { class: blade_dancer, name: BLD2, level: 30, equipment: [long_sword, paper_fan, cloth], spells: [] }
+    - { class: barbarian, name: BARB, level: 20, equipment: [long_sword, hand_axe, wolf_pelt], spells: [] }
+    - { class: berserker, name: BERS, level: 30, equipment: [hand_axe, wolf_pelt], spells: [] }
+    - { class: sky_captain, name: SKYC, level: 30, equipment: [long_sword, flintlock, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [gravemaw]
+# The off hand in the prompts (the follow-up to T2): buy a weapon at the Cornelia counter, or confirm one in the Item
+# menu: a two-weapon class with its main hand filled is asked "Which hand?"; the knight is not.
+- id: remix_offhand_shop
+  name: "T2 - Remix off hand in the shop's Equip-now prompt and the Item menu's quick equip (Which hand?)"
+  mode: field
+  gameMode: remix
+  map: cornelia-weapon-shop
+  spawn: [2, 6]
+  facing: up
+  party:
+    - { class: blade_dancer, name: BLDN, level: 30, equipment: [short_sword, cloth], spells: [] }
+    - { class: barbarian, name: BARB, level: 20, equipment: [hand_axe, wolf_pelt], spells: [] }
+    - { class: berserker, name: BERS, level: 30, equipment: [hand_axe, wolf_pelt], spells: [] }
+    - { class: sky_captain, name: SKYC, level: 30, equipment: [long_sword, leather_armor], spells: [] }
+    - { class: knight, name: KNGT, level: 30, equipment: [short_sword, chain_mail], spells: [] }
+  items: { potion: 2, long_sword: 2, flintlock: 1, hammer: 1 }
+  gold: 9000
+  enemies: []

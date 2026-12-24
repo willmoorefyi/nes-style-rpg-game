@@ -1377,11 +1377,11 @@
      "z": "back"
     },
     "longgun": {
-     "angle": 359.75,
-     "rod_length": 54.4,
-     "frac": 0.513,
-     "rel": -45.45,
-     "z": "front"
+     "angle": 45.2,
+     "rel": 0.0,
+     "rod_length": null,
+     "frac": null,
+     "as": "sword"
     }
    },
    "fit": {

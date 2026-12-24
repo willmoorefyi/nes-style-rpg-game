@@ -42,7 +42,8 @@ export function aliasedRunFrames(cycles: CyclesData): number {
   return Math.max(1, Math.round(cycles.walk * cycles.runFromWalk));
 }
 
-function walkFrames(poses: readonly string[]): string[] | null {
+/** The walk keys of a sheet in cycle order (four keys, else walk_a, READY, walk_b, READY); null without walk keys. */
+export function walkFrames(poses: readonly string[]): string[] | null {
   const four = KEYS.map((k) => `walk_${k}`);
   if (four.every((f) => poses.includes(f))) return four;
   const two = ['walk_a', 'ready', 'walk_b', 'ready'];

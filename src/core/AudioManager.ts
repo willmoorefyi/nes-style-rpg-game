@@ -1,5 +1,13 @@
+/** A music track with a loop start (pass MU, docs/MUSIC_PLAN.md 5.4): the file plays from 0 once, then loops from `loopStart`. */
+export interface MusicEntry {
+  path: string;
+  /** Seconds into the file the loop returns to (the end of the track's introduction); absent or 0 = the whole file loops. */
+  loopStart?: number;
+}
+
 export interface AudioManifest {
-  music: Record<string, string>;
+  /** A plain path (the whole file loops) or a `MusicEntry`; the audio build writes the latter for a song with `intro_bars`. */
+  music: Record<string, string | MusicEntry>;
   sfx: Record<string, string>;
 }
 
@@ -76,7 +84,8 @@ export class AudioManager {
     if (this.disabled) return;
     // the latest request wins, even when an earlier one's file finishes loading later
     if ((this.requestedTrack ?? this.currentMusic?.trackId) === trackId) return;
-    const path = this.manifest?.music[trackId];
+    const entry = this.manifest?.music[trackId];
+    const path = typeof entry === 'string' ? entry : entry?.path;
     if (!path) {
       console.warn(`Unknown music track: ${trackId}`);
       return;
@@ -94,6 +103,12 @@ export class AudioManager {
     const gain = ctx.createGain();
     source.buffer = buffer;
     source.loop = loop;
+    const loopStart = typeof entry === 'object' ? entry.loopStart ?? 0 : 0;
+    if (loop && loopStart > 0 && loopStart < buffer.duration) {
+      // the introduction plays once: the source starts at 0 and loops between loopStart and the end
+      source.loopStart = loopStart;
+      source.loopEnd = buffer.duration;
+    }
     source.connect(gain);
     gain.connect(ctx.destination);
     gain.gain.value = this.muted ? 0 : this.musicVolume;
