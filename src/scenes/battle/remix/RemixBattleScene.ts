@@ -74,11 +74,18 @@ export class RemixBattleScene implements Scene {
 
   constructor(private readonly deps: BattleSceneDeps, private readonly config: Config) {
     this.spells = config.spells ?? [];
-    this.battle = new RemixBattleMachine({ ...config, spells: this.spells }, readAtbRules(config.atb), config.rng);
+    this.battle = new RemixBattleMachine({ ...config, spells: this.spells, dualFight: (i) => this.dualFight(i) }, readAtbRules(config.atb), config.rng);
     config.enemies.forEach((data, i) => {   // a debug scenario's action pattern, as the classic scene attaches it
       const actions = config.enemyAi?.[data.id];
       if (actions?.length) this.battle.setEnemyAI(i, new BossAI({ actions }, this.spells));
     });
+  }
+
+  /** Plan E13: member i's Fight plays a `place: dual` move (the off hand strikes). A member whose move is not known
+   *  (no motion data loaded) counts as dual, so the numbers never depend on the art. */
+  private dualFight(i: number): boolean {
+    const move = this.display?.party?.moveOf(i);
+    return !move || move.move.place === 'dual';
   }
 
   enter(): void {

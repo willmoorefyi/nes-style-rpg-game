@@ -171,8 +171,11 @@ describe('the shop\'s "Equip it now?" (Remix)', () => {
     expect(bestHandIndex(strong, item(better[1]), hands)).toBe(1);
     strong.equip('shield', item('flintlock'));
     expect(bestHandIndex(strong, item(better[1]), hands)).toBe(2);
-    // the member cursor is unchanged: the gain of the item's own slot
-    expect(bestTakerIndex(item(better[0]), [strong, weak])).toBe(1);
+    // the member cursor: the largest gain of each member's first open hand. Plan E13: the second weapon strikes, so
+    // the strong one's off hand (its only open hand for a copy of its main weapon) gains too
+    const gains = [compareEquip(strong, item(better[0]), 'shield').diff, compareEquip(weak, item(better[0]), 'weapon').diff];
+    expect(gains.every((g) => g > 0)).toBe(true);
+    expect(bestTakerIndex(item(better[0]), [strong, weak])).toBe(gains[0] >= gains[1] ? 0 : 1);
     expect(bestTakerIndex(item(better[1]), [strong])).toBe(1);
   });
 
@@ -201,7 +204,8 @@ describe('the shop\'s "Equip it now?" (Remix)', () => {
     const off = compareEquip(dancer, item('long_sword'), 'shield');
     expect(off.defDiff).toBe(-item('war_fan').stats!.defense!);
     expect(compareEquip(dancer, item('long_sword'), 'weapon').defDiff).toBeUndefined();
-    expect(p.labels[1].label).toBe(`Off hand   ATK ${off.now}→${off.next}  0  DEF ${off.defDiff}`);
+    expect(off.diff).toBeGreaterThan(0);   // plan E13: the second sword strikes
+    expect(p.labels[1].label).toBe(`Off hand   ATK ${off.now}→${off.next}  +${off.diff}  DEF ${off.defDiff}`);
     toRow(1); tap('confirm');
     expect(worn(dancer)).toEqual(['short_sword', 'long_sword']);
     expect(inventory.getQuantity('war_fan')).toBe(1);
