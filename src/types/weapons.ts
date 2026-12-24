@@ -140,8 +140,9 @@ export interface TwoStickData {
   tuck?: { frames: string[]; classes: Record<string, { hold: number; pit: [number, number]; stick: [number, number]; a: number }> };
   /** RA-I-222: a headed chain weapon (a flail) on a move's keys but its hit key (chainSwing.ts): the head points the
    *  way the handle did `lag` angle steps ago, pulled down by `sag` (a share of that unit vector), on `chain` px of
-   *  links; a handle that turned less than `minTurn` steps since the frame before lets it hang. */
-  swing?: { lag: number; sag: number; chain: number; minTurn: number };
+   *  links; a handle that turned less than `minTurn` steps since the frame before lets it hang. `heads`: per sheet
+   *  class, per move frame, the hand-set angle index the head points from the handle's tip instead (24 = down). */
+  swing?: { lag: number; sag: number; chain: number; minTurn: number; heads?: Record<string, Record<string, number>> };
 }
 
 /** `weapon-motion.yaml` `carryGrip` (D-HW39, the hammer carry, user ruling 2026-12-13). */

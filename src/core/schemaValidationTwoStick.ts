@@ -26,6 +26,10 @@ export function validateTwoStick(t: unknown, need: (ok: boolean, msg: string) =>
   need(sw === undefined || (isObj(sw) && isNum(sw.lag) && sw.lag >= 0 && sw.lag <= 16 && isNum(sw.sag) && sw.sag >= 0
     && isNum(sw.chain) && sw.chain >= 1 && isNum(sw.minTurn) && sw.minTurn >= 1),
     'twoStick.swing: expected {lag (0-16 angle steps), sag (>= 0), chain (px >= 1), minTurn (steps >= 1)}');
+  const heads = isObj(sw) ? sw.heads : undefined;
+  need(heads === undefined || (isObj(heads) && Object.values(heads).every((row) => isObj(row)
+    && Object.entries(row).every(([f, a]) => /^mv_\w+_[kb]\d+$/.test(f) && Number.isInteger(a) && (a as number) >= 0 && (a as number) < 32))),
+    'twoStick.swing.heads: expected {class: {move frame (mv_<move>_k<n> | _b<n>): angle index 0-31}}');
   if (tt.tuck === undefined) return;
   need(isObj(tt.tuck), 'twoStick.tuck: expected an object');
   const k = tt.tuck as Record<string, unknown>;
