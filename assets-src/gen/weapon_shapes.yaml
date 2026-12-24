@@ -305,6 +305,11 @@ shapes:
     sheet: w4
   masters_kit:
     box: MASTERS KIT
+    dot_grow: 6
+    scale: 0.42
+    sheet: w29c
+  masters_kit_w29:
+    box: MASTERS KIT
     scale: 0.354
     sheet: w29
   matchlock:
@@ -363,6 +368,11 @@ shapes:
     box: MYTHRIL SWORD
     sheet: w5
   mythril_tools:
+    box: MYTHRIL TOOLS
+    dot_grow: 6
+    scale: 0.42
+    sheet: w29c
+  mythril_tools_w29:
     box: MYTHRIL TOOLS
     scale: 0.354
     sheet: w29
@@ -532,6 +542,11 @@ shapes:
     scale: 1
     sheet: w25
   tool_roll:
+    box: TOOL ROLL
+    dot_grow: 6
+    scale: 0.42
+    sheet: w29c
+  tool_roll_w29:
     box: TOOL ROLL
     scale: 0.326
     sheet: w29
@@ -1643,6 +1658,39 @@ sheets:
       sheet: w29b
     sha256: f5304e5831b1173b98c3108a7a4a8637c3c0cd404a4232e53af2028a95502d85
     tool: Gemini (web, pass RW)
+  w29c:
+    file: user_art/weapons/w29c.png
+    layout:
+      boxes:
+        MASTERS KIT:
+        - 96
+        - 736
+        - 608
+        - 967
+        MYTHRIL TOOLS:
+        - 96
+        - 403
+        - 608
+        - 621
+        TOOL ROLL:
+        - 96
+        - 70
+        - 608
+        - 288
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - TOOL ROLL
+        - 24
+      - - MYTHRIL TOOLS
+        - 24
+      - - MASTERS KIT
+        - 24
+      sheet: w29c
+    sha256: 359a25c9cbe5290ba0694ece1b88dd0d06df4cce8b5b8388914d2f4af37df8e5
+    tool: Gemini (web, RA-I-225)
   w3:
     file: user_art/weapons/w3.png
     layout:

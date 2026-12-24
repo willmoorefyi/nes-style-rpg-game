@@ -1643,6 +1643,8 @@ The user reviews one page per class, never every frame. Each step must pass befo
   - **Redos** go on their own sheet id holding only the redone boxes (w6b: dragon, rune, vorpal, bane; w8b: the
     hammer), so accepted shapes are never re-cut; `record` keeps a shape row's extra keys (`scale`, `grip_dx`).
     `grip_dx: 2` on dragon_sword moves the fist's point 2 px towards the pommel (its grip dot was drawn mid-handle).
+    `dot_grow: 6` on the three kit tools (sheet w29c, RA-I-225) widens the in-painted grip dot by 6 sheet px: that
+    render's dot has a blurred teal rim that the cyan test leaves on the handle.
   - **Tools.** Guides and layouts: the tools repo's `hw/wlayout.py`. Renders, prompts and layouts:
     `$TF_WIP_DIR/packs/hw-weapons/`. Review page: `$TF_WIP_DIR/review/hw/weapons/index.html`.
   - **Checks.** `weapon_cut.py check` and `selftest`, the 12 `hero_hw.py check`, `hero_hw_frames.py check` (the
