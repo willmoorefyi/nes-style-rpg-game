@@ -17,7 +17,7 @@ GAP-11 to GAP-13.
 | 2 | P1 Region G5 | G5 for Q2-Q8 is `npm run quest -- --mutate --stage <S>` for each of the tranche's stages. The 2.1 consumption rule also applies to assumed grants. In `--stage` mode, proof (b) removes each assumed grant from the start state in turn (5.1, 5.2, G5) |
 | 3 | P1 Originality metric | The floor-count / boss-floor item is dropped, so the classic floor counts may stay. Originality is judged by layout topology: the stair graph, the branch count, the boss-room position, the floor shape, and the design note. The compass item is information only (4.6) |
 | 4 | P1 Basins | Membership is computed with every patch on. A new check: FIRE's inner water joins EARTH's only when `strait_thaw` is on. Q1-0 pre-seeds both seeds, `outer` in S2 and `inner` in S10 (3.5, 4.1) |
-| 5 | P2 The lock | Only the top-level CLI takes it. `--check-determinism` children skip it through `FFG_WORLD_LOCK_HELD=1`. The wait times out after 30 min, fails loudly and exits 3 (3.5) |
+| 5 | P2 The lock | Only the top-level CLI takes it. `--check-determinism` children skip it through `TF_WORLD_LOCK_HELD=1`. The wait times out after 30 min, fails loudly and exits 3 (3.5) |
 | 6 | P2 `--region` values for the other boxes | `collide: alpha` footprints, `art_coverage` and the `above` nulls outside the rasterised set are copied from the existing compiled `overworld.yaml`, and the job fails if they are stale. The selftest compares the region YAML with the full-compile YAML (3.5, 4.3) |
 | 7 | P2 Opening patches in mutation | An opening patch (`canal`, `strait_thaw`, `wnd_calm`, `north_bridge`) is mutated by forcing it on from the start. Proof (e) must fail for `strait_thaw` and for `wnd_calm` when each is forced on (5.4) |
 | 8 | P2 An 8 h session | W1 starts with the work that decides the risks: Q1-0, then Q1b's locality selftest and memory probe. At the end of the session every W1 tranche commits its work in progress with a result draft. The tonight scope is narrowed and stated (4.0a) |
@@ -29,7 +29,7 @@ GAP-11 to GAP-13.
 | # | Finding | Resolution |
 |---|---|---|
 | 1 | P0 One RNG sequence across the whole map, so one edit changes every chunk | Q1b seeds every RNG per chunk from the map id and the chunk's column and row (`build_map.py:303-311, :627`, `terrain/peaks.py`, `terrain/outline.py`). A `--selftest` locality case edits box X and checks byte-equality outside X's chunks; it is a Q1b done-when. Every act-1 chunk changes once, in Q1b, which is accepted (3.5, 3.6, 4.3) |
-| 2 | P1 Memory (3.08 GB measured for 72x72; the world would need about 21-25 GB) | Measured figures are in 3.6. A world-compile lock (`/tmp/ff-game-world-compile.lock`, `fcntl.flock`) serialises compiles across worktrees. `build_map.py overworld --region <r>` compiles only the owned chunks plus a 1-chunk ring (about 7 GB). Full-world compiles are for Q1b and the integrator only (3.5, 4.3, G2) |
+| 2 | P1 Memory (3.08 GB measured for 72x72; the world would need about 21-25 GB) | Measured figures are in 3.6. A world-compile lock (`/tmp/tf-world-compile.lock`, `fcntl.flock`) serialises compiles across worktrees. `build_map.py overworld --region <r>` compiles only the owned chunks plus a 1-chunk ring (about 7 GB). Full-world compiles are for Q1b and the integrator only (3.5, 4.3, G2) |
 | 3 | P1 Per-region checks | `RegionOut.checks` (`road_check`, `river_check`, `unreachable_ok`, `min_blob`, `warp_leaves`) runs per region on the box. Q1b proves it on 2 stub regions, each with roads (3.5, 4.3) |
 | 4 | P1 Shared field semantics | Q1-0 declares `src/systems/fieldRules.ts` (`canEnter`, `canLand`, `dockFor`, `npcOutcome`, `patchedTerrain`). Q1a implements it, and `ExplorationScene` calls it. Q1d imports only it. Static NPC cells block movement in the model (4.1, 5.1) |
 | 5 | P1 Assume-mode start state | Each stage has an `entry` `{map, x, y, mode, vehicles}`. A synthetic grant fires only once its `requires` hold (2.4, 5.1) |
@@ -470,8 +470,8 @@ danger, not a skip (risk R5).
   - **Selftest.** It compiles a synthetic map in full and by region, and requires the two `overworld.yaml` files to
     be equal.
 - **The compile lock.** Only the top-level `build_map.py` CLI takes it, for any `overworld` compile, full or
-  `--region`. It is an exclusive `fcntl.flock("/tmp/ff-game-world-compile.lock")`.
-  - **Children:** the `--check-determinism` subprocesses run with `FFG_WORLD_LOCK_HELD=1` and skip it, so the check
+  `--region`. It is an exclusive `fcntl.flock("/tmp/tf-world-compile.lock")`.
+  - **Children:** the `--check-determinism` subprocesses run with `TF_WORLD_LOCK_HELD=1` and skip it, so the check
     can't deadlock on its own lock.
   - **Waiting:** a waiter prints `waiting for the world-compile lock` and polls. After 30 min it fails loudly
     (`world-compile lock timeout after 30 min; holder pid <n>`) and exits 3.

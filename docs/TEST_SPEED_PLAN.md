@@ -13,7 +13,7 @@ their defaults, amended by those fixes; R13-R15 are new. Changes:
    run's 8 GB heap, and G1 records every job's peak heap. LIMIT is the `maxStates` cap (`questChecks.ts:82`), not
    heap exhaustion, so it does not depend on the heap. See 5.5 and R3.
 3. R5: a run whose `--root` is not the bundle's source root neither reads nor writes the cache. See 4.4.
-4. Memory across processes: a pool lock shared by all worktrees (`/tmp/ff-game-quest-mutate.lock`), 4 workers by
+4. Memory across processes: a pool lock shared by all worktrees (`/tmp/tf-quest-mutate.lock`), 4 workers by
    default inside vitest, `test:full`'s peak on a cache miss, and a table of what may run beside what on the 48 GB
    machine. See 5.4.
 5. The tests: a temporary repository-layout fixture written from the mini world, so the loads go through
@@ -388,14 +388,14 @@ option `shuffleSeed` (tests only) randomises the queue to prove it (8).
 - The world tier's `NODE_OPTIONS=--max-old-space-size=8192` stays for main and for questGraph.
 - **The pool lock** (`questMutatePool.ts`, like `world_lock`): one pool at a time on the machine, across all
   worktrees.
-  - It is the lock file `/tmp/ff-game-quest-mutate.lock`, created with `openSync(path, 'wx')` and holding
+  - It is the lock file `/tmp/tf-quest-mutate.lock`, created with `openSync(path, 'wx')` and holding
     `{pid, worktree, started}`. A lock whose pid is no longer alive (`process.kill(pid, 0)` throws ESRCH) is stale
     and is taken over.
   - A pool that finds the lock held waits, polling every 5 s. Once a minute it prints `mutate pool: waiting for
     the pool lock (pid <pid>, <worktree>, since <time>)`.
   - It is released on exit, on error and on signal.
   - `--jobs 1` (in-process) does not take the lock: that is today's single process.
-  - `QUEST_MUTATE_LOCK_HELD=1` is the parent-held escape, like `FFG_WORLD_LOCK_HELD`.
+  - `QUEST_MUTATE_LOCK_HELD=1` is the parent-held escape, like `TF_WORLD_LOCK_HELD`.
 - **`test:full` on a cache miss**, measured in TS-C (G2):
   - expected peak about 15 GB: the world tier's mutate main 0.3 GB, 4 workers at 2 GB or less each, and questGraph
     about 4 GB, beside the fast tier's workers (`test:full`'s 6.9 GB max RSS today is one process);
@@ -481,7 +481,7 @@ the world-compile lock like today. The new logic lives in `assets-src/tools/det_
 5. **Two compiles at once** (ruling R8: in parallel by default, `--serial` to run them in turn).
    - This extends the existing region path in `build_map.py:1303-1335`: `check_determinism(ids, seeds, region,
      src_dir)` runs `hash_run(ids, ..., seed, region, src_dir)`, which runs the child `build_map.py --hash
-     [--region r]` with a clean env of `PYTHONHASHSEED` and `FFG_WORLD_LOCK_HELD=1`.
+     [--region r]` with a clean env of `PYTHONHASHSEED` and `TF_WORLD_LOCK_HELD=1`.
    - The new `--rects <json file>` option of `--hash` passes explicit rects instead of a region's raster, through
      the same `compile_map(src, kit, raster=rects)`. With `--per-chunk <json list>`, the child also prints, for
      each listed chunk, the sha256 of its `below` and `above` slices and of its collision cells, next to

@@ -29,7 +29,7 @@ from terrain import region as R
 
 FULL_ABOVE = 120                      # R12: painted chunks (ring included) at which the full check runs
 SEEDS = ("1", "3")
-INJECT_ENV = "FFG_DET_SELFTEST_SEEDED"   # test only: the --hash child paints a seed-dependent pixel (step 6's case)
+INJECT_ENV = "TF_DET_SELFTEST_SEEDED"   # test only: the --hash child paints a seed-dependent pixel (step 6's case)
 CHUNK_FILE = re.compile(r"(below|above)_(\d+)_(\d+)\.png$")
 
 
@@ -121,7 +121,7 @@ def _file_hash(path: Path, channels: int) -> str | None:
 
 def _spawn(BM, src_file: str, rects_file: str, chunks_file: str, seed: str) -> subprocess.Popen:
     cmd = BM.hash_cmd([], src_file, False) + ["--rects", rects_file, "--per-chunk", chunks_file]
-    env = {"PYTHONHASHSEED": seed, "FFG_WORLD_LOCK_HELD": "1"}
+    env = {"PYTHONHASHSEED": seed, "TF_WORLD_LOCK_HELD": "1"}
     if os.environ.get(INJECT_ENV):
         env[INJECT_ENV] = os.environ[INJECT_ENV]
     return subprocess.Popen(cmd, env=env, cwd=BM.ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
