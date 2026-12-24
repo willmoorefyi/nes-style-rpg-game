@@ -5,7 +5,7 @@
  * hand. It only shrinks: a step of the pass lowers it as it cleans, and tests/data/renameGuard.test.ts fails on a
  * count above or below the tree's.
  *
- * Now: 2062 occurrences in 426 paths.
+ * Now: 2060 occurrences in 424 paths.
  */
 export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   '.claude/agents/sprite-reviewer.md': 1,
@@ -13,8 +13,6 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'ASSET_RESEARCH.md': 7,
   'README.md': 5,
   'assets-src/audio/__init__.py': 1,
-  'assets-src/audio/songs_caves.py': 1,
-  'assets-src/audio/songs_halls.py': 1,
   'assets-src/audio/songs_heights.py': 1,
   'assets-src/audio/songs_story.py': 1,
   'assets-src/backgrounds/hd/README.md': 1,

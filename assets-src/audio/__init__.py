@@ -21,8 +21,7 @@ Layout
                     Section / Track, theory_report() and render_song()
     songs_field.py  the note notation and the scales the songs share
     songs_depths.py, songs_lairs.py   music tranche 6 on the SNES route: dungeon, cave; volcano, temple
-    songs_legacy_depths.py, songs_caves.py, songs_halls.py   the songs of before tranche 6, kept and unregistered:
-                    the old dungeon (and LEGACY, the four together); the old cave and volcano; the old temple
+    songs_legacy_depths.py  the dungeon, cave, volcano and temple songs of before tranche 6, kept and unregistered
     songs_towns.py, songs_outlands.py, songs_court.py   music tranche 4 on the SNES route: town, town_elf;
                     town_blight, town_far; castle (songs_legacy_towns.py keeps the old town and castle, unregistered)
     songs_fight.py, songs_outcome.py   music tranche 1 on the SNES route: battle, battle_remix, boss; victory,

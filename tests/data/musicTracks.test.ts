@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 interface Row { ok: boolean; problems: string[]; voices: number; seconds: number; loop: boolean; loop_start: number; bpm: number; key: string }
 interface VoiceRow { ok: boolean; problems: string[]; worst_cents?: number; lanes?: number }
@@ -259,14 +259,16 @@ describe('Music tranche 6, the depths (MUSIC_PLAN 4, 8, 15): dungeon, cave, volc
     }
   });
 
-  it('the old songs are kept (songs_legacy_depths.py, with songs_caves.py and songs_halls.py) and are not registered', () => {
-    const homes: Record<string, string> = { dungeon: 'songs_legacy_depths.py', cave: 'songs_caves.py', volcano: 'songs_caves.py', temple: 'songs_halls.py' };
-    for (const id of TRANCHE) expect(src(homes[id]), id).toContain(`def ${id}() -> Song:`);
-    for (const file of new Set(Object.values(homes))) expect(src(file), file).not.toMatch(/^ALL = /m);
-    expect(src('songs_legacy_depths.py')).toContain('LEGACY = dict(dungeon=dungeon, **songs_caves.LEGACY, **songs_halls.LEGACY)');
-    for (const mod of ['songs_legacy_depths', 'songs_caves', 'songs_halls']) {
-      for (const use of [`${mod}.LEGACY`, `${mod}.ALL`, `${mod},`, `${mod})`]) expect(src('__init__.py'), use).not.toContain(use);
+  it('the old songs are kept in songs_legacy_depths.py and are not registered (the tranche-6 tidy moved the old cave, volcano and temple there)', () => {
+    const legacy = src('songs_legacy_depths.py');
+    for (const id of TRANCHE) expect(legacy, id).toContain(`def ${id}() -> Song:`);
+    expect(legacy).not.toMatch(/^ALL = /m);
+    expect(legacy).toContain('LEGACY = dict(dungeon=dungeon, cave=cave, volcano=volcano, temple=temple)');
+    for (const gone of ['songs_caves', 'songs_halls']) {
+      expect(existsSync(`assets-src/audio/${gone}.py`), gone).toBe(false);
+      for (const file of readdirSync('assets-src/audio').filter((f) => f.endsWith('.py'))) expect(src(file), `${file} uses ${gone}`).not.toContain(gone);
     }
+    for (const use of ['songs_legacy_depths.LEGACY', 'songs_legacy_depths,', 'songs_legacy_depths)']) expect(src('__init__.py')).not.toContain(use);
     expect(src('songs_field.py')).not.toContain('def dungeon');
   });
 
