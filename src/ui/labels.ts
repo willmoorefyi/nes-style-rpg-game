@@ -8,3 +8,8 @@ export const SLOT_LABELS: Readonly<Record<EquipmentSlot, string>> = {
   helmet: 'Helmet',
   hands: 'Hands',
 };
+
+/** A slot's name for a member: a two-weapon class's shield slot is its off hand (Remix, task T2). */
+export function slotLabel(c: { offhandFamilies?: unknown }, slot: EquipmentSlot): string {
+  return slot === 'shield' && c.offhandFamilies ? 'Off hand' : SLOT_LABELS[slot];
+}

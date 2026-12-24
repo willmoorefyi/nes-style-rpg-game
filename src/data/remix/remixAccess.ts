@@ -6,18 +6,18 @@
  */
 import type { CharacterClassData, ItemData } from '../../types/index.js';
 import type { WeaponRule } from '../../types/classic.js';
-import type { RemixAccess, RemixAccessRow, RemixRetune } from '../../types/remix.js';
+import type { RemixAccess, RemixAccessRow, RemixOffhandRow, RemixRetune } from '../../types/remix.js';
 import { withFamily } from './remixFamilies.js';
 
 /** The class ids a row of access.yaml names: both classes of its `lines`, the promoted class of its `promoted`. */
-export function classesOf(row: RemixAccessRow | undefined, access: RemixAccess): string[] {
+export function classesOf(row: RemixAccessRow | RemixOffhandRow | undefined, access: RemixAccess): string[] {
   if (!row) return [];
   const pair = (line: string): [string, string] => {
     const p = access.lines[line];
     if (!p) throw new Error(`remix/access.yaml: unknown line ${line}`);
     return p;
   };
-  if (row.all) return Object.keys(access.lines).filter((l) => !row.except?.includes(l)).flatMap(pair);
+  if ('all' in row && row.all) return Object.keys(access.lines).filter((l) => !row.except?.includes(l)).flatMap(pair);
   return [...(row.lines ?? []).flatMap(pair), ...(row.promoted ?? []).map((l) => pair(l)[1])];
 }
 
@@ -81,12 +81,33 @@ export function remixClasses(classes: readonly CharacterClassData[], access: Rem
       rules.set(id, own);
     }
   }
+  const off = offhandFamilies(access);
   const out = new Map<string, CharacterClassData>();
   for (const c of classes) {
     const unarm = c.unarmedMartial && !keep.has(c.id);
     const weaponRules = rules.get(c.id);
     const magic = remixMagic(c, access);
-    if (unarm || weaponRules || magic) out.set(c.id, { ...c, ...(unarm ? { unarmedMartial: false } : {}), ...(weaponRules ? { weaponRules } : {}), ...magic });
+    const offhand = off.get(c.id);
+    if (unarm || weaponRules || magic || offhand) {
+      out.set(c.id, { ...c, ...(unarm ? { unarmedMartial: false } : {}), ...(weaponRules ? { weaponRules } : {}), ...magic,
+        ...(offhand ? { offhandFamilies: offhand } : {}) });
+    }
+  }
+  return out;
+}
+
+/** Task T2: class id -> the weapon families of its off-hand slot (access.yaml `offhand`; a later row adds to an earlier). */
+export function offhandFamilies(access: RemixAccess): Map<string, readonly string[] | 'all'> {
+  const out = new Map<string, readonly string[] | 'all'>();
+  for (const row of access.offhand ?? []) {
+    if (row.families !== 'all') {
+      const unknown = row.families.find((f) => !access.families[f]);
+      if (unknown) throw new Error(`remix/access.yaml offhand: unknown family ${unknown}`);
+    }
+    for (const id of classesOf(row, access)) {
+      const had = out.get(id);
+      out.set(id, row.families === 'all' || had === 'all' ? 'all' : [...new Set([...(had ?? []), ...row.families])]);
+    }
   }
   return out;
 }
