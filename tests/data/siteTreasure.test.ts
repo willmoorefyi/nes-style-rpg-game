@@ -78,7 +78,7 @@ describe('the treasure bands (plan 5)', () => {
         if ([...ITEMS.keys()].filter((i) => gearTier(i) === t).length < 3) widened.add(t);
       }
     }
-    // Onrac's weapon and armour shops are closed (FF1 has none) and Lufenia sells no gear; Gaia's 3 are enough
+    // Onrac's weapon and armour shops are closed (the original has none) and Lufenia sells no gear; Gaia's 3 are enough
     expect([...widened].sort()).toEqual([5, 7]);
   });
 

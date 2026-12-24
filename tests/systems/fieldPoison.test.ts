@@ -1,5 +1,5 @@
 /**
- * Pass CG-6 (docs/CLASSIC_GAPS_PLAN.md 9; NES FF1, DIS bank_0F `MapPoisonDamage`): a poisoned member loses 1 HP per
+ * Pass CG-6 (docs/CLASSIC_GAPS_PLAN.md 9; the NES original, DIS bank_0F `MapPoisonDamage`): a poisoned member loses 1 HP per
  * completed step, never below 1; on every standard map, and on the world map only on foot.
  */
 import { beforeAll, describe, expect, it } from 'vitest';

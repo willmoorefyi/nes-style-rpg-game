@@ -1,6 +1,6 @@
 /**
- * FF1 (NES) experience table: total XP needed to reach each level (fix plan T4 §2.2, EB-3).
- * Values past Lv30 may be off by one; FF1 adds about 32,800 per level there.
+ * The original (NES) experience table: total XP needed to reach each level (fix plan T4 §2.2, EB-3).
+ * Values past Lv30 may be off by one; the original adds about 32,800 per level there.
  */
 export const MAX_LEVEL = 50;
 

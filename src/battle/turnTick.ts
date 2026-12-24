@@ -1,6 +1,6 @@
 /**
  * One actor's turn around its status tick (re-test A): the start-of-turn tick (sleep, stun, stone, fear) decides
- * whether the actor acts, the action runs, and poison hurts at the END of the turn (FF-style), so an action's numbers
+ * whether the actor acts, the action runs, and poison hurts at the END of the turn (console-RPG style), so an action's numbers
  * are real (a poisoned White Mage's HEAL heals what it says) and the poison line follows them. Pure (no PixiJS).
  */
 import { endTurn, startTurn, statusList, type PresentHold, type TickSubject } from './StatusTick.js';

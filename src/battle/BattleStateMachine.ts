@@ -416,7 +416,7 @@ export class BattleStateMachine implements BattleView {
         this.messages.push({ text: 'Cannot escape!' });
         return;
       }
-      // FF1: the acting member's luck and level decide (enemies never run)
+      // The original: the acting member's luck and level decide (enemies never run)
       const runner = this.getPartyMember(cmd.actorId);
       const chance = this.boosts.alwaysEscape || runAlwaysSucceeds(this.opening, this.turnNumber) ? 1   // Escape boost / CG-4
         : runner ? calculateRunChance(runner.stats.luck, runner.level, this.livingEnemies.length) : 0;
@@ -466,7 +466,7 @@ export class BattleStateMachine implements BattleView {
       this.messages.push({ text: 'Invalid target.' });
       return;
     }
-    const user = this.getPartyMember(cmd.actorId);   // pass CG-1: MUTE blocks Item (NES FF1)
+    const user = this.getPartyMember(cmd.actorId);   // pass CG-1: MUTE blocks Item (the NES original)
     if (user?.statusTracker.has('silence')) return void this.messages.push({ text: `${user.name} is silenced!` });
     const result = ItemEffects.applyItemEffect(cmd.itemId, target, this.inventory);
     // battle lines end in "!" (B4): "W.MAG recovers 30 HP!", "FGHTR is revived!"

@@ -155,14 +155,14 @@ describe('W4: route encounters (overworld rate {10, 22})', () => {
     expect(trips.filter((n) => n >= 1).length / trips.length).toBeGreaterThanOrEqual(0.45);
   });
 
-  it('S gate -> temple: 2.0-3.2 battles per trip (pass S1: FF1\'s 68-step walk at 10/256, measured 2.61; NW 1.0-1.7)', () => {
+  it('S gate -> temple: 2.0-3.2 battles per trip (pass S1: the original\'s 68-step walk at 10/256, measured 2.61; NW 1.0-1.7)', () => {
     const m = mean(battlesPerTrip(OVERWORLD, route(OVERWORLD, entrance('cornelia'), [temple.x, temple.y])));
     expect(m).toBeGreaterThanOrEqual(2.0);
     expect(m).toBeLessThanOrEqual(3.2);
   });
 });
 
-describe('B9: temple routes (pass S1: FF1\'s temple at chance 8/256)', () => {
+describe('B9: temple routes (pass S1: the original\'s temple at chance 8/256)', () => {
   const entry = TEMPLE.entrances!.entry as Cell;
   const garland = TEMPLE.npcs!.find((n) => n.id === 'garland')!;
   const front: Cell = [garland.x, garland.y + 1];

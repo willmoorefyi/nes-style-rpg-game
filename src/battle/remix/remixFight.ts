@@ -19,7 +19,7 @@ import type { StrikeMods } from './remixAbilityState.js';
 import { armourMet, remixHeal, remixPhysical, remixSpellDamage } from './remixDamage.js';
 
 /** Step B3b: the piece's family is good against the target's type (a bow against a swift foe): its aim is raised by
- *  the strong bonus's hit, for the land roll only (no extra hit and no attack: the FF1 bonus doubled an early bow). */
+ *  the strong bonus's hit, for the land roll only (no extra hit and no attack: the original's bonus doubled an early bow). */
 export function typeAim(actor: Character, target: EnemyInstance): number {
   const vs = actor.getEquipped('weapon')?.bonusVsType;
   return vs && vs === target.data.remixType ? STRONG_HIT : 0;

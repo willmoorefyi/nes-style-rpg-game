@@ -99,7 +99,7 @@ export function createMapData(overrides: Partial<MapData> = {}): MapData {
   };
 }
 /**
- * Shared synthetic class (FF1-style combat fields included, so battle maths tests don't depend on
+ * Shared synthetic class (classic-style combat fields included, so battle maths tests don't depend on
  * classes.yaml). Defaults to a Warrior-like class; `overrides` replace whole fields.
  */
 export function testClass(id = 'warrior', overrides: Partial<CharacterClassData> = {}): CharacterClassData {
@@ -117,7 +117,7 @@ export function testClass(id = 'warrior', overrides: Partial<CharacterClassData>
   };
 }
 
-/** The first rows of FF1's White/Black Mage charge table (fix plan T4 §1.4): Lv1 [2], Lv2 [3], Lv3 [3,1]... */
+/** The first rows of the original's White/Black Mage charge table (fix plan T4 §1.4): Lv1 [2], Lv2 [3], Lv3 [3,1]... */
 export const TEST_MAGE_CHARGES: Array<[number, number[]]> = [
   [1, [2]], [2, [3]], [3, [3, 1]], [4, [4, 2]], [5, [4, 2, 1]], [6, [5, 3, 2]], [7, [5, 3, 2, 1]],
 ];
@@ -135,7 +135,7 @@ export function testMageClass(id = 'black_mage', overrides: Partial<CharacterCla
   });
 }
 
-/** Shared synthetic enemy (an FF1 IMP-like Goblin by default); `stats` merges with the defaults. */
+/** Shared synthetic enemy (a Goblin like the original's IMP by default); `stats` merges with the defaults. */
 export function testEnemy(overrides: Partial<Omit<EnemyData, 'stats'>> & { stats?: Partial<EnemyData['stats']> } = {}): EnemyData {
   const { stats, ...rest } = overrides;
   return {

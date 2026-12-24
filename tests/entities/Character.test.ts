@@ -61,7 +61,7 @@ describe('Character', () => {
     const char = new Character({ name: 'Hero', classData: mockWarriorClass });
     char.equip('weapon', mockSword);
     char.equip('armor', mockArmor);
-    expect(char.stats.attack).toBe(5 + 14); // FF1 partyAttack: ⌊strength / 2⌋ + weapon
+    expect(char.stats.attack).toBe(5 + 14); // The original's partyAttack: ⌊strength / 2⌋ + weapon
     expect(char.stats.defense).toBe(15); // armor
   });
 
@@ -102,7 +102,7 @@ describe('Character', () => {
     expect(char.level).toBe(1);
   });
 
-  it('follows the FF1 XP table: 39 is Lv1, 40 Lv2, 196 Lv3, 547 Lv4 (EB-3)', () => {
+  it('follows the original\'s XP table: 39 is Lv1, 40 Lv2, 196 Lv3, 547 Lv4 (EB-3)', () => {
     const at = (xp: number) => new Character({ name: 'Hero', classData: mockWarriorClass }).addXp(xp);
     const levelAt = (xp: number) => {
       const c = new Character({ name: 'Hero', classData: mockWarriorClass });

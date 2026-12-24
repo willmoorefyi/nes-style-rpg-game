@@ -1,5 +1,5 @@
 /**
- * `assets/data/orig-travel.yaml` (docs/STEPS_ORIG_PLAN.md 3.1): the FF1 travel and encounter targets, and the check of
+ * `assets/data/orig-travel.yaml` (docs/STEPS_ORIG_PLAN.md 3.1): the original's travel and encounter targets, and the check of
  * one run's figures against them (rows for the report and the test).
  */
 import { readFileSync } from 'node:fs';
@@ -45,7 +45,7 @@ export function travelRows(ctx: QuestContext, t: TravelTargets, only?: Set<strin
     const detour = f.steps && f.manhattan ? (f.steps / f.manhattan).toFixed(2) : '-';
     rows.push({ kind: 'leg', id: leg.id, orig: leg.orig, window: w, value: f.steps, ok: !!exempt || inWindow(f.steps, w),
       enforce: leg.enforce && !exempt, exempt, battles: f.battles,
-      detail: `modes ${JSON.stringify(f.byMode)} detour ${detour} (FF1 ${leg.origDetour ?? '-'}) side ${f.side ?? '-'} (FF1 ${leg.origSide ?? '-'})` });
+      detail: `modes ${JSON.stringify(f.byMode)} detour ${detour} (the original ${leg.origDetour ?? '-'}) side ${f.side ?? '-'} (the original ${leg.origSide ?? '-'})` });
   }
   for (const d of t.dungeons) {
     if (only && !only.has(d.id)) continue;

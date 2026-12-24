@@ -1,7 +1,7 @@
 /**
- * Pass EQ 7.3 (docs/EQUIP_ORIG_PLAN.md): FF1 item use. A worn item with a `battleSpell` is listed in the battle Item
+ * Pass EQ 7.3 (docs/EQUIP_ORIG_PLAN.md): the original's item use. A worn item with a `battleSpell` is listed in the battle Item
  * command as "<name> (worn)" (even with no consumable in the bag), and its use casts the spell for free: no charge,
- * the item stays worn. Pass CG-1 (NES FF1, MECH): silence stops it. An item in the bag but not worn is not listed.
+ * the item stays worn. Pass CG-1 (the NES original, MECH): silence stops it. An item in the bag but not worn is not listed.
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';

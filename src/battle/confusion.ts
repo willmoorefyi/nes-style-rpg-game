@@ -1,5 +1,5 @@
 /**
- * Pass CG-9 (docs/CLASSIC_GAPS_PLAN.md 10; NES FF1, DIS bank_0C, facts §3): CONF's confusion. A confused enemy recovers
+ * Pass CG-9 (docs/CLASSIC_GAPS_PLAN.md 10; the NES original, DIS bank_0C, facts §3): CONF's confusion. A confused enemy recovers
  * with 25 % when its turn comes up ("came to its senses"); otherwise it casts FIRE on a random monster of its own side,
  * itself included. Sleep and paralysis come first (the status tick skips such a turn). Heroes are never confused on
  * the NES (no enemy inflicts it). The NES hang when the last enemy fells itself is not copied (D-CG13): the battle's

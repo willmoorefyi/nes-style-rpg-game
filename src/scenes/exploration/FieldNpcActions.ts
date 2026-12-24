@@ -157,7 +157,7 @@ export class FieldNpcActions {
   }
 
   /**
-   * pass CG-2: a monster-in-a-box. Opening starts the guard fight (run allowed, as FF1's); the victory sets the
+   * pass CG-2: a monster-in-a-box. Opening starts the guard fight (run allowed, as the original's); the victory sets the
    * guard flag (`BattleTrigger`'s boss-flag path) and the loot is granted at once, its line queued behind any
    * level-up lines. An escape or a defeat leaves the chest closed; once the guard flag is set it never re-fights.
    */

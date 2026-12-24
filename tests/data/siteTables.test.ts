@@ -2,7 +2,7 @@
  * Pass CS (docs/CLASSIC_SITES_PLAN.md D-CS8, 6): every enemy of a site map's table is one its band already fights
  * (the tables of the band's stages and the stages before them: their maps' tables and their world zones, plus the
  * world map's default table; decision CS-L3 of the implementation log, `layouts/sites/site_tables.band_pool`), or a
- * `tableExceptions` entry of its site with a reason. Each site table has FF1's five rows (3, 2, 2, 2, 1).
+ * `tableExceptions` entry of its site with a reason. Each site table has the original's five rows (3, 2, 2, 2, 1).
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';

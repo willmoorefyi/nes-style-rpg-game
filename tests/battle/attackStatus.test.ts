@@ -1,5 +1,5 @@
 /**
- * Pass CG-3 (docs/CLASSIC_GAPS_PLAN.md 6; NES FF1, DIS bank_0C `DoPhysicalAttack`): an enemy's `attackStatus` touch
+ * Pass CG-3 (docs/CLASSIC_GAPS_PLAN.md 6; the NES original, DIS bank_0C `DoPhysicalAttack`): an enemy's `attackStatus` touch
  * lands per connecting hit with chance max(1, 100 - magic defence) out of rand[0, 200] (200 never); a protected hero
  * (Ribbon, Aegis, ProRing, D-CG3) is missed; sleep / stun / stone cost the hero's turn; a death touch slays.
  */

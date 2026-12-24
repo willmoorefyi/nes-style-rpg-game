@@ -9,8 +9,8 @@
  * wins about two in three, Lv3 is comfortable; at Lv1 he is a wall (FB-2 reverses U-1's "Lv1 about one in three").
  * Turn order is agility × a random factor (B7). Party: Warrior / Thief / White Mage / Black Mage.
  *
- * Pass S1 (S1-5, docs/STEPS_ORIG_PLAN.md "S1-5 result"): pass EQ's FF1 gear (no Wooden Shield, no Caps in Cornelia)
- * left the INTENT bounds below their pre-EQ targets; his HP 360 -> 305 (FF1's Garland has 106) restores them, the
+ * Pass S1 (S1-5, docs/STEPS_ORIG_PLAN.md "S1-5 result"): pass EQ's gear of the original (no Wooden Shield, no Caps in Cornelia)
+ * left the INTENT bounds below their pre-EQ targets; his HP 360 -> 305 (the original's Garland has 106) restores them, the
  * attack and hits unchanged. "S1-5" values are measured at 305 HP.
  *
  * Measured values (400 seeds; mage survival 4000 rolls) are in brackets as "new" (360 HP / 0.75, the play-test

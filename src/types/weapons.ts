@@ -5,7 +5,7 @@
 import type { WeaponHandsData } from './weaponHands.js';
 import type { ClassMoves, PlacesData, ProjectilesData } from './attackMoves.js';
 
-/** FF1's families, then Remix's (P6), then pass RA's 13 (docs/REMIX_ATTACK_PLAN.md 3). */
+/** The original's families, then Remix's (P6), then pass RA's 13 (docs/REMIX_ATTACK_PLAN.md 3). */
 export const WEAPON_FAMILIES = ['sword', 'katana', 'great_sword', 'rapier', 'knife', 'axe', 'hammer', 'staff',
   'nunchaku', 'claw', 'spear', 'bow', 'gun', 'instrument', 'tome', 'tool',
   'polearm', 'crossbow', 'pistol', 'whip', 'flail', 'mace', 'kusarigama', 'scythe', 'chakram', 'fan', 'harpoon',

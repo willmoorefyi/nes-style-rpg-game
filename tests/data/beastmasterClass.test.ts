@@ -82,7 +82,7 @@ describe('pass CB: beastmaster / summoner are a shallow copy of monk / master', 
 
   it('a summoner with its gear survives a save round trip', () => {
     const c = new Character({ name: 'ENH', classData: ClassRegistry.getClass('summoner')!, level: 30 });
-    const sword = ItemRegistry.getItem('iron_nunchaku')!;   // pass EQ: Cat Claw is FF1's (Kn Ni RW BW)
+    const sword = ItemRegistry.getItem('iron_nunchaku')!;   // pass EQ: Cat Claw is the original's (Kn Ni RW BW)
     expect(c.canEquip(sword)).toBe(true);
     c.equip('weapon', sword);
     const back = Character.fromJSON(JSON.parse(JSON.stringify(c.toJSON())))!;
