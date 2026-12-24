@@ -52,7 +52,7 @@ shapes:
     sheet: w15
   chain_whip_rest:
     box: CHAIN WHIP REST
-    scale: 0.775
+    scale: 1.3
     sheet: w31
   chain_whip_wind:
     box: CHAIN WHIP WIND
@@ -103,7 +103,7 @@ shapes:
     sheet: w15
   dragon_whisker_rest:
     box: DRAGON WHISKER REST
-    scale: 0.775
+    scale: 1.3
     sheet: w31
   dragon_whisker_wind:
     box: DRAGON WHISKER WIND
@@ -135,7 +135,7 @@ shapes:
     sheet: w15
   fire_lash_rest:
     box: FIRE LASH REST
-    scale: 0.775
+    scale: 1.3
     sheet: w31
   fire_lash_wind:
     box: FIRE LASH WIND
@@ -254,7 +254,7 @@ shapes:
     sheet: w15
   leather_whip_rest:
     box: LEATHER WHIP REST
-    scale: 0.775
+    scale: 1.3
     sheet: w31
   leather_whip_wind:
     box: LEATHER WHIP WIND
@@ -514,7 +514,7 @@ shapes:
     sheet: w15
   thorn_whip_rest:
     box: THORN WHIP REST
-    scale: 0.775
+    scale: 1.3
     sheet: w31
   thorn_whip_wind:
     box: THORN WHIP WIND
