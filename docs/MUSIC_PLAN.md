@@ -183,8 +183,8 @@ The track list (section 4) names the motif of every track. The rule of thumb: th
 | `cave` | live, **built** (tranche 6) | Cave | 76 dotted, 6/8 | E minor (Dorian) | Flute, late entry; harp ostinato; music-box drips | Harp is the bass; none | Crystal figure in the minor | 63 |
 | `volcano` | live, **built** (tranche 6) | Dungeon (fire, earth) | 120, 4/4 | D minor | Brass in octaves; string ostinato | Slap pedal; toms and timpani | Fiend motif's rhythm | 64 |
 | `temple` | live, **built** (tranche 6) | Sacred place, fallen | 76, 4/4 | D minor | Organ and choir; tolling music box low | Organ pedal; timpani, sparse | Fiend motif in full, slow | 76 |
-| `sky` | live | Dungeon (the Sky Castle) | 100, 4/4 | A Lydian | Music box and organ arpeggios; strings | Fretless; soft kit | Crystal figure, mechanical (staccato) | 67 |
-| `past` | live | Final dungeon | 88, 4/4 | B minor | Choir and organ; strings; horn | Organ pedal; timpani | Main theme in the minor against the fiend motif | 76 |
+| `sky` | live, **built** (tranche 7) | Dungeon (the Sky Castle) | 100, 4/4 | A Lydian | Music box and organ arpeggios; strings | Fretless; soft kit | Crystal figure, mechanical (staccato) | 67, whole file |
+| `past` | live, **built** (tranche 7) | Final dungeon | 88, 4/4 | B minor | Choir and organ; strings; horn | Organ pedal; timpani | Main theme in the minor against the fiend motif | 76, whole file |
 | `site_grave` | new, **built** (tranche 8) | Site: crypts, barrows, the haunted castle | 80, 3/4 | G minor | Pipe organ and pizzicato; choir | Pizzicato bass; none | Loss motif; fiend tritone | 63, whole file |
 | `site_wild` | new, **built** (tranche 8) | Site: woods, mires, oases, eyries | 108 dotted, 6/8 | E Dorian | Flute and oboe in dialogue; harp | Fretless root and fifth; three hand drums (the kit's toms) | Party motif, modal | 62, whole file |
 | `site_works` | new, **built** (tranche 8) | Site: mines, mills, towers, vaults, wrecks | 120, 4/4 | B minor | Pizzicato and music-box machine figure; low oboe | Slap, 2-bar ostinato; closed hat, rim | Crystal figure's rhythm, broken | 64, whole file |
@@ -199,7 +199,7 @@ The track list (section 4) names the motif of every track. The rule of thumb: th
 | `chaos_final` | new, **built** (tranche 2) | Final boss, last form (the Last Horizon and its Core) | 172, 4/4 with 7/8 turns | E minor to E major | Full: organ, choir, trumpet, strings | Sixteenth ostinato; double-time kit | Fiend ostinato under the main theme, which breaks through in the major at the end of the loop; party motif | 123, intro 8 bars |
 | `victory` | live, **built** (tranche 1) | Victory fanfare | 138, 4/4 | C major | Brass in thirds; strings; harp run | Timpani, snare roll | Party motif, twice, to a held chord | 9, one-shot |
 | `gameover` | live, **built** (tranche 1) | Game over | 60, 4/4 | A minor, open ending | Piano; strings | Held bass | Loss motif | 14, one-shot |
-| `ending` | live | Ending | 80 to 96, 4/4 | G major (through E minor, C) | Flute, piano, strings, brass, choir in turn | Enters late; timpani, crash | Loss motif resolved; party motif; crystal figure; main theme in full, last | 150, plays through and loops |
+| `ending` | live, **built** (tranche 7) | Ending | 80 to 92 by section (was 80 to 96), 4/4 | G major (through E minor, C) | Piano, flute, strings, horn, trumpet, choir in turn; music box close | Enters late; timpani, crash | Loss motif resolved; party motif; crystal figure; main theme in full, last | 148, plays through and loops |
 
 Wiring the new ids needs small engine and data changes, each named in its tranche (section 8): `BattleTrigger` choosing `fiend` or `chaos` by the boss, the `music` step in the Chaos interludes, `RemixBattleScene`'s default, rows of `music-map.yaml` for the towns and the site maps, a jingle in `InnScene`, a key-item jingle at the pickup. Until a tranche lands, its ids are not in the manifest and nothing changes.
 
@@ -240,6 +240,8 @@ A song that sets `max_voices=8` fails to build when more than eight notes are he
 ### 5.4 The score format (built: `music.py`'s DSL, `Song.intro_bars`)
 
 A track is one Python function returning a `Song` in a `songs_*.py` module under `assets-src/audio/`: tempo, bar length, scale, a `Track` list (instrument, pan, gain, bus), and `Section`s, each with a chord string and a part per track. Melodies are note strings (`"B5:4. A5:8 G5:4 D6:4"`); accompaniments are generators that follow the chords (`Pad`, `Arp`, `Bass`, `Stab`, `Drums`, and `Fig` for a written broken-chord figure such as the crystal figure). The theory check refuses a melody note outside the scale and the chord unless it is marked `!`. A new SNES-route song spreads `SNES = dict(band_limit=16000.0, max_voices=8)` into its `Song`. Modules stay small: one to three songs each.
+
+**A tempo per section** (built by tranche 7 for the ending's medley). A `Section` may set `bpm`; a section that does not keeps the song's. The tempo steps at the section's first beat (no ritardando), and a note keeps the tempo of the beat it starts on. A song in which no section sets one is timed by the same arithmetic as before (`Song.beat_clock`), so every older track builds to the bytes it had.
 
 **Loop points.** A track loops whole unless its song sets `intro_bars` (built by the engine tranche, task 0 of section 8). A whole-file loop is rendered circularly: tails wrap round the end, and the length is a multiple of 256 samples so the Vorbis decoder adds no gap. With `intro_bars = n` the first n bars are heard once and the track loops from their end:
 
@@ -329,7 +331,7 @@ Each is its own task, labelled for the user's sign-off, with a reference page th
 | 4 | Towns and castle (built 2026-12-24, for sign-off) | `town`, `town_elf`, `town_blight`, `town_far`, `castle` |
 | 5 | Travel (built 2026-12-24, section 10) | `overworld`, `ship`, `airship`, `keyitem` |
 | 6 | Depths (built 2026-12-24, section 15) | `dungeon`, `cave`, `volcano`, `temple` |
-| 7 | Heights and the end | `sky`, `past`, `ending` |
+| 7 | Heights and the end (built 2026-12-24, section 16) | `sky`, `past`, `ending` |
 | 8 | Sites (built 2026-12-24, section 13) | `site_grave`, `site_wild`, `site_works` |
 | 9 | Story cues (built 2026-12-24, section 14) | `sad`, `tension`, `crystal` |
 
@@ -522,7 +524,7 @@ Decisions of the build:
 - **The music box of `crystal` keeps exact time** (`humanize=0`): jittered early, its first note wrapped to the file's last samples and the seam measured 0.94 of an ordinary step after encoding (the limit is 1); on the beat it is 0.06.
 - **Levels after measuring** (per-track energy before the effects): the piano's left hand of `sad` raised 3 dB (it sat at -30 dB); the ostinato of `tension` lowered 3 dB (it was the loudest part) and its timpani raised 3 dB.
 
-**Where the cues play.** A cutscene's `music` step (`assets/data/cutscenes.yaml`) starts the cue, and the cue is held for as long as the cutscene runs: `FieldMusic` keeps it over the map load of the scene's own `warp` (`elf_o_crown_taken` and `ert_lich_falls` warp before their last line; a map load resets and resolves the map's track, which would otherwise have brought the dungeon's track back under the fade). The cue is not restarted by the warp (the audio manager keeps a track that is already playing); after a battle inside a cutscene it starts again. The field's track comes back on the first free frame after the cutscene ends (`FieldMusic.ts`; the scene tells it whether a cutscene runs). A cutscene with no cue holds nothing, so its warp plays the new map's track as before. Seven cutscenes changed:
+**Where the cues play.** A cutscene's `music` step (`assets/data/cutscenes.yaml`) starts the cue, and the cue is held for as long as the cutscene runs: `FieldMusic` keeps it over the map load of the scene's own `warp` (`elf_o_crown_taken` and `ert_lich_falls` warp before their last line; a map load resets and resolves the map's track, which would otherwise have brought the dungeon's track back under the fade). The cue is not restarted by the warp (the audio manager keeps a track that is already playing); after a battle inside a cutscene it starts again. The field's track comes back on the first free frame after the cutscene ends (`FieldMusic.ts`; the scene tells it whether a cutscene runs). A cutscene with no cue holds nothing, so its warp plays the new map's track as before. Eight cutscenes have a cue (seven of the tranche, and the `opening` since the follow-up of 2026-12-24, below):
 
 | Cutscene | Cue, and the line it stands before | Why |
 |----------|------------------------------------|-----|
@@ -533,12 +535,28 @@ Decisions of the build:
 | `wat_drowned_falls` | `sad`, "The king folds down"; then `crystal`, "Behind the throne the dark crystal takes the light" | A death ("I only wanted them to be safe"), then the water crystal's light. |
 | `wnd_seraph_falls` | `crystal`, "The cloudy crystal on the altar shivers" | The wind crystal clears. |
 | `pst_time_gate` | `crystal`, "Four small lights" | The four crystals' light opens the time gate. |
+| `opening` | `sad`, "The world is veiled in darkness" | The world's decay, told before the game begins. Played by `OpeningSequence`, not the field (below). |
 
-Not given a cue, and why: the `opening` (its host, the party-creation scene's `OpeningSequence`, has no `music` hook; the title track plays through it); the `ending` (its card plays `ending`; tranche 7's); the four rematches and the Death Eye in the past (two lines each, between two fights); the keeper's last line of `pst_time_gate` (a cue for one line); the other boss falls (no death is mourned in them). A boss's own words before a fight are an NPC's dialog, not a cutscene, so `tension` has one use today.
+Not given a cue, and why: the `ending` (its card plays `ending`; tranche 7's); the four rematches and the Death Eye in the past (two lines each, between two fights); the keeper's last line of `pst_time_gate` (a cue for one line); the other boss falls (no death is mourned in them).
+
+**The opening (follow-up, 2026-12-24).** The `opening` cutscene is played by the party-creation scene's `OpeningSequence`, whose step runner now has a `music` hook: `OpeningSequence.play(flags, party, reword, audio)` plays a `music` step's track through the audio host it is given (the game's `AudioManager`; a failing track is logged and the opening goes on). The sequence does not stop or restore anything at its end: the cue runs over the last fade to black, and the exploration scene's enter starts the field's track (Cornelia's `town`), which replaces it. Its one step is `sad`, before the first line; the title track plays up to it.
+
+**A boss's words before its fight (follow-up, 2026-12-24).** These are not a cutscene: they are the dialog of the boss's NPC, and then the `message` of the scripted encounter its talk starts. A scripted encounter has the optional field `preBattleMusic` (a track of the manifest; `ScriptedEncounter`, `src/types/map.ts`, set in the map's layout script). The track starts when the talk to the encounter's `npc` opens its dialog, if the fight is due (`src/scenes/exploration/preBattleCue.ts`), and is asked for again when the encounter's `message` shows (a fight stepped onto has only the message; the audio manager keeps a track that is already playing). The battle's music ends it, and the field's track comes back when the scene resumes after the battle. It needs a `message`: an encounter without one starts its battle at once.
+
+| Map | Boss (the encounter's first enemy) | Lines under `tension` |
+|-----|------------------------------------|------------------------|
+| `temple-of-fiends` | Garland (`garland`; three cells, the middle one his NPC's) | "Garland: You dare follow me here?", "No one will take the princess from me!", then "I, Garland, will knock you all down!" (stepped onto beside him: the last line only) |
+| `cavern-earth-b5` | The Rime Sovereign (`lich`), the earth fiend | His NPC's dialog, then "The Sovereign stands, and the cavern walls bulge" |
+| `gurgu-b5` | The Ashen Queen (`ashen_queen`), the fire fiend | Her NPC's dialog ("I am the fire now"), then "She rises, and keeps rising" |
+| `sea-shrine-b5` | The Drowned Sovereign (`drowned_sovereign`), the water fiend | His NPC's dialog, then "The king lifts his head" |
+| `sky-castle-5f` | The Hollow Seraph (`hollow_seraph`), the wind fiend | Her NPC's dialog, then "The plates snap together" |
+| `past-chaos` | Chaos (`chaos`) | "A robed figure sits", "Chaos: The fiends fed me", then "The crown of flame climbs" |
+
+No other fight has the field: the four rematches and the Death Eye in the past (as their cutscenes: short, between fights), the mid-bosses and the Classic sites' bosses. Giving one a cue is one key in its layout script. With these, `tension` has seven uses (the six bosses and `elf_o_crown_taken`).
 
 **The field.** No map is a crystal's chamber: each crystal stands on its fiend's floor, which keeps its dungeon's track. The one sacred map of the main quest is Cornelia's wayside shrine (`cornelia-house-shrine`, no encounters, a priest and a save point): a row of `music-map.yaml` gives it `crystal`, before the town rows. The three Classic sites named shrines (the Ember, Frost and Pearl Shrines) are dungeons with encounters and bosses and belong to tranche 8's site rows; they were left alone.
 
-Tests: `tests/scenes/fieldMusic.test.ts` (a cue, then a map load, then still the cue and not restarted; the field's track after the scene; a cutscene without a cue holds nothing), `tests/data/storyCues.test.ts` (the three tracks at their rows; every cutscene `music` step names a manifest track; the table above, step by step; each of those scenes played through the real step runner and `FieldMusic`, every line after a cue heard under it, over the warp too; no other cutscene has a `music` step; the shrine's row), `tests/data/musicMap.test.ts` (Cornelia's other maps keep `town`).
+Tests: `tests/scenes/fieldMusic.test.ts` (a cue, then a map load, then still the cue and not restarted; the field's track after the scene; a cutscene without a cue holds nothing), `tests/data/storyCues.test.ts` (the three tracks at their rows; every cutscene `music` step names a manifest track; the table above, step by step; each of those scenes played through the real step runner and `FieldMusic`, every line after a cue heard under it, over the warp too; no other cutscene has a `music` step; the shrine's row; every `preBattleMusic` of a map names a manifest track and has a message; the six bosses of the table above have `tension` and no other fight a cue), `tests/data/musicMap.test.ts` (Cornelia's other maps keep `town`), `tests/scenes/OpeningSequence.test.ts` (a `music` step reaches the hook in order with the lines; the real opening plays `sad` once through a mock audio host and stops nothing), `tests/scenes/ExplorationScene.test.ts` (the cue starts as the boss NPC's dialog opens and nothing else plays before the battle; no cue without the field or once the boss is beaten).
 
 Check results (`check_tracks.py sad tension crystal --built --twice`): all three pass; peak -3.0, -2.9, -3.0 dBFS; RMS -17.7, -19.1, -17.5 dBFS; seam jump 0.25, 0.17, 0.06 of an ordinary step; energy above 16.5 kHz under -87 dB; two builds byte-identical. No other `.ogg` changed. As in section 6, the composer cannot hear: the tunes are the user's call at sign-off.
 
@@ -566,3 +584,42 @@ Decisions of the build:
 - **The cave is silent of its flute for 24 bars in a row** across the loop point (19 s of 63): the type's "enters late and leaves early", taken literally. If it reads as empty, the fix is the flute's close over all sixteen bars.
 
 Check results (`check_tracks.py dungeon cave volcano temple --built --twice`): all four pass; peak -2.6, -3.0, -3.0, -3.0 dBFS (the dungeon's is 0.1 dB inside the -2.5 rule); RMS -17.2, -16.3, -15.5, -16.6 dBFS; seam jump 0.10, 0.12, 0.07, 0.23 of an ordinary step; energy above 16.5 kHz under -99 dB; two builds byte-identical. No other `.ogg` changed. As in section 6, the composer cannot hear: the tunes are the user's call at sign-off.
+
+---
+
+## 16. Tranche 7 as built: heights and the end (2026-12-24)
+
+Three tracks on the SNES route, in `assets-src/audio/songs_heights.py` (`sky`, `past`) and `songs_finale.py` (`ending`). The three songs these ids played before are kept, unregistered, in `songs_legacy_heights.py` (`LEGACY`, never built); `songs_story.py`, which held only the old ending, is gone. All three loop whole.
+
+| Id | BPM, key | Form | Voices | Length | What it is |
+|----|----------|------|--------|--------|------------|
+| `sky` | 100, A Lydian | Machine 4, A 8, B 8, A' 8 | 8 | 67.2 s, whole file | A music box plays the crystal figure in sixteenths with half gates (staccato) and starts alone; a drawbar organ ticks a broken chord in staccato eighths from bar 3. The Lydian fourth is the B major chord over the tonic pedal (`B/A`), every second bar. The strings sing a long line over it (A), a second strain over F# minor, E and B (B), and the line again with a second string voice a third below (A'). Fretless bass in octaves; kick, off-beat hat and a rim on two and four, never two at once. |
+| `past` | 88, B minor | Ground 4, A 8, B 8, A' 8 | 7 | 76.4 s, whole file | The organ pedal plays the fiend motif in full (B, up to F, down to E, then C, D, B) as a two-bar ground, alone at first under the choir's open fifths. The choir sings the main theme in the minor, degree for degree (D C# B, up to F#), over it: the theme's held sixth lands on the motif's C (a C major chord, the Phrygian second), and its last note on the same C before the ground falls home. In the middle the ground moves to E and then to F#, and the horn breaks the theme's cell off twice, the second time a step higher with the strings an octave above, over tremolo strings. The choir and the strings return with the theme in octaves over a horn line. Pitched timpani on the ground's first and last notes. |
+| `ending` | 80 to 92 by section, G major | 8 sections, 52 bars (below) | 8 | 148.5 s, whole file | A medley; it plays through, then loops. |
+
+The ending's sections:
+
+| # | Bars | BPM | Key | What plays |
+|---|------|-----|-----|------------|
+| 1 | 8 | 80 | E minor | A piano alone on the loss motif (G F#, up to B, then A G, down to E), twice, with its own broken chords; it hangs on the dominant. |
+| 2 | 8 | 80 | E minor to G major | The flute takes the motif, then answers it in the major (B A, up to D, then C B, down to G): the step down now leads home. Strings come in under it; a cadence in G. |
+| 3 | 8 | 88 | C major | The party motif in sequence on the strings (on C, A minor, F, G) over the harp's crystal figure and the choir; the bass enters here; a horn leads the turn to D. |
+| 4 | 4 | 80 | G major | The crystal figure alone with the choir, as the title opens. |
+| 5 | 8 | 92 | G major | The main theme on flute and strings in octaves over the title's horn line, a walking bass and a soft march. |
+| 6 | 8 | 88 | G major | The main theme in full: trumpet and strings in octaves, horn, choir, walking bass, pitched timpani, a crash on each half and a snare roll between them. |
+| 7 | 8 | 80 | G major | The party motif on the music box (the title's close), then the theme's cell at half speed on the piano and a held G major chord. |
+
+Decisions of the build:
+
+- **The ending changes tempo by section**, as the task allowed: `Section.bpm` (5.4). The tempos are 80, 88 and 92, not the row's "80 to 96": the full statement is broader (88) than the one before it (92), so the top of the range is not used. The row now says 80 to 92.
+- **The ending is 148.5 s**, the row's "about 150": 52 bars. The row now says 148.
+- **The main theme is the last tune, not the last sound**: the close after it (section 7) is the party motif on the music box and then the theme's own first cell, so the last notes heard are still the theme's.
+- **The ending's checked scale is G major and C major together** (a song has one scale): section 3 has F, the others F#.
+- **The trumpet plays the theme an octave under the written line** in section 6 (its top note would be G6); the strings have the written octave above it.
+- **The loss motif resolved** is the motif's two bars moved from E minor to G major, note for note by degree. In the minor the step down does not reach the tonic; in the major the same shape ends on it.
+- **`past` keeps the ground on the tonic through both statements of the theme** and harmonises round it (`Em/B`, `D7/C`, `Cmaj7`, `A/E`): the theme does not bend to the motif, nor the motif to the theme. The ground's F natural against the B minor chord is meant.
+- **The Sky Castle's intro comes round again** (the whole file loops): the four bars of the machine alone are the breath between passes, as the title's harp is.
+- **Levels set after measuring** (`render_song(stems=...)`): the sky's organ up 3 dB (it sat 7 dB under the music box it partners), the pedal of `past` down 1 dB (it was the loudest part) and its tremolo strings up 2.5 dB, the ending's kit up 4 dB (its crash and roll were 20 dB under the tune).
+- **Nothing in the game changed**: the ids, the manifest entries (plain paths: no loop start) and `music-map.yaml` are as they were.
+
+Check results (`check_tracks.py sky past ending --built --twice`): all three pass; peak -2.9, -2.9, -3.0 dBFS; RMS -18.1, -17.1, -17.7 dBFS; seam jump 0.07, 0.49, 0.03 of an ordinary step; energy above 16.5 kHz under -90 dB; two builds byte-identical. No other `.ogg` changed; `menu`, `opening`, `battle` and `keyitem` were rebuilt after the tempo change to the bytes they had. As in section 6, the composer cannot hear: the tunes are the user's call at sign-off.

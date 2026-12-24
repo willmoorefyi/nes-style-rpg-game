@@ -73,6 +73,7 @@ scriptedEncounters:
   isBoss: true
   postVictoryCutscene: ending
   message: The crown of flame climbs from its head to the ceiling, and the robed shape rises after it, growing until the sanctum is too small to hold it.
+  preBattleMusic: tension
 inspect:
 - x: 14
   y: 11

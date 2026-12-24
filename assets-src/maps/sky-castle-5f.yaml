@@ -241,6 +241,7 @@ scriptedEncounters:
   flag: WIND_CRYSTAL_LIT
   isBoss: true
   postVictoryCutscene: wnd_seraph_falls
+  preBattleMusic: tension
   message: The plates snap together into a shell with four blades of light for wings, and the crystal coughs out one hard gust that spins into
     a whirlwind at her side.
 ambient:
