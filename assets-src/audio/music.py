@@ -278,6 +278,16 @@ class Drums:
         return out
 
 
+def _snes_kit() -> dict:
+    from .snes_kit import KIT
+    return KIT
+
+
+# The percussion lane tables by a Track's `inst`: "drums" is the synthesised kit of the live tracks, "kit" the
+# one-shot samples of the SNES route (snes_kit.py; MUSIC_PLAN 5.1).  Each gives {lane: (fn, pan, gain)}.
+KITS = {"drums": lambda: I.DRUMS, "kit": _snes_kit}
+
+
 # --------------------------------------------------------------------------- song structure
 @dataclass
 class Track:
@@ -319,6 +329,9 @@ class Song:
     eq_high: float = 3.0
     drive: float = 0.7
     motif: str = ""
+    band_limit: float = 0.0         # Hz; 16000 = the 32 kHz console's output band (docs/MUSIC_PLAN.md 5.1); 0 = off
+    max_voices: int = 0             # the most notes that may sound at once (8 on the console); 0 = unchecked
+    intro_bars: int = 0             # bars played once before the loop: the track loops from their end (MUSIC_PLAN 5.4)
 
     # -- timeline -------------------------------------------------------------------------
     @property
@@ -331,6 +344,19 @@ class Song:
         if self.loop:                      # multiple of 256 -> Vorbis decodes sample-exact
             return int(round(n / 256.0)) * 256
         return int(round(n))
+
+    @property
+    def loop_start_sample(self) -> int:
+        """The sample the loop returns to: the end of the introduction (0 = the whole file loops)."""
+        if not (self.loop and self.intro_bars):
+            return 0
+        assert 0 < self.intro_bars < sum(s.bars for s in self.sections), f"{self.name}: intro_bars past the song"
+        return int(round(self.intro_bars * self.bar_beats * 60.0 / self.bpm * SR))
+
+    @property
+    def loop_start(self) -> float:
+        """The loop start in seconds, as the manifest and AudioManager carry it (0.0 = none)."""
+        return round(self.loop_start_sample / SR, 6)
 
     def events(self):
         """Yield (track, abs_beat_start, Ev, section_index) for every event."""
@@ -388,64 +414,20 @@ def theory_report(song: Song):
     return bad, (strong_ok / strong if strong else float("nan"))
 
 
+def voice_report(song: Song):
+    """(peak, beat): the most notes held at once by their written gates (a chord counts each note, a drum hit one),
+    and the beat where it happens.  The console has eight channels (docs/MUSIC_PLAN.md 5.3)."""
+    marks = []
+    for tr, t, e, _ in song.events():
+        marks.append((round(t, 6), 1, len(e.notes)))
+        marks.append((round(t + e.dur * (1.0 if tr.inst in KITS else tr.gate), 6), 0, -len(e.notes)))
+    peak, at, cur = 0, 0.0, 0
+    for t, _, d in sorted(marks):
+        cur += d
+        if cur > peak:
+            peak, at = cur, t
+    return peak, at
+
+
 # --------------------------------------------------------------------------- rendering
-def render_song(song: Song, rng_seed: int = 7, stems: dict | None = None) -> np.ndarray:
-    """Render to a stereo float array (2, n_samples), processed and normalised.
-    If `stems` is a dict it is filled with per-track pre-fx RMS (dB re full scale, before master gain)."""
-    energy: dict = {}
-    S.reseed(1987)
-    rng = np.random.default_rng(rng_seed)
-    n = song.n_samples
-    pad = 0 if song.loop else int(4.0 * SR)
-    wrap = song.loop
-    buses = {"fx": S.Bus(n + pad, wrap), "dry": S.Bus(n + pad, wrap)}
-    sec_per_beat = 60.0 / song.bpm
-    cache: dict = {}
-    level = {}
-    for si, sec in enumerate(song.sections):
-        level[si] = sec.levels
-
-    def voice(tr: Track, midi: float, gate_s: float):
-        key = (tr.name, midi, round(gate_s, 3))
-        if key not in cache:
-            fn = I.INSTRUMENTS[tr.inst]
-            cache[key] = fn(S.hz(midi), gate_s, **tr.kw)
-        return cache[key]
-
-    drum_cache = {}
-    for tr, t, e, si in song.events():
-        gain = tr.gain * level[si].get(tr.name, 1.0)
-        jitter = 0.0 if tr.inst == "drums" or tr.humanize == 0 else rng.uniform(-tr.humanize, tr.humanize)
-        start = int(round((t * sec_per_beat + jitter) * SR))
-        if tr.inst == "drums":
-            lane = e.notes[0]
-            fn, lpan, lg = I.DRUMS[lane]
-            if lane not in drum_cache:
-                drum_cache[lane] = fn(**tr.kw) if lane == "T" else fn()
-            buses[tr.bus].add(start, drum_cache[lane], tr.pan + lpan, gain * lg * e.vel)
-            energy[tr.name] = energy.get(tr.name, 0.0) + float(np.sum(drum_cache[lane] ** 2)) * (gain * lg * e.vel) ** 2
-            continue
-        vel = e.vel * (1.0 + rng.uniform(-0.05, 0.05))
-        gate_s = max(0.04, e.dur * sec_per_beat * tr.gate)
-        for m in e.notes:
-            sig = voice(tr, m, gate_s)
-            g = gain * vel / (len(e.notes) ** 0.5)
-            buses[tr.bus].add(start, sig, tr.pan, g)
-            energy[tr.name] = energy.get(tr.name, 0.0) + float(np.sum(sig ** 2)) * g * g
-
-    if stems is not None:
-        stems.update({k: 10 * np.log10(v / n + 1e-18) for k, v in energy.items()})
-    fx = buses["fx"].buf
-    dry = buses["dry"].buf
-    fx = S.echo(fx, **song.echo)
-    fx = S.reverb(fx, **song.reverb)
-    dry = S.reverb(dry, wet=song.reverb["wet"] * 0.7, rt60=song.reverb["rt60"])
-    mix = fx + dry
-    mix = S.dc_highpass(mix)
-    mix = S.tilt_eq(mix, song.eq_low, song.eq_high)
-    mix = mix[:, :n]
-    mix = S.soft_clip(mix, song.drive)
-    if not song.loop:
-        mix = S.fade_in(mix, 0.002)
-        mix = S.fade_out(mix, song.fade_out if song.fade_out else 0.35)
-    return S.normalize(mix, song.peak_db)
+from .music_render import render_song  # noqa: E402,F401  (the renderer is its own module; importers keep `music.render_song`)
