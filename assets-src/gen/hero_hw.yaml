@@ -589,6 +589,7 @@ apothecary:
   form: newclass
   grips:   # hand-set: READY read behind, the four walk keys in front: one layer through the walk (ruling R24)
     ready: {z: front}
+    mv_lob_k2: {z: front}   # the arm is out in front at head height: read behind, the flask sat under the fist and only its tip showed (RA-I-227)
   groups: [knife]
   hand_colours:
   - [239, 198, 156]
@@ -8718,6 +8719,7 @@ plague_doctor:
   grips:   # hand-set: READY and WALK_A read behind, the other walk keys in front: one layer through the walk (ruling R24)
     ready: {z: front}
     walk_a: {z: front}
+    mv_lob_k2: {z: front}   # as the apothecary's: read behind, the flask sat under the fist and only its tip showed (RA-I-227)
   types_z: {pole: {ready: front}}   # the kept staff copy's READY with the knife rod's
   types: {pole: {walk_a: sword, walk_b: sword, walk_c: sword, walk_d: sword}}   # hand-set (`sword` names the base rod's drawing): sheet W's pole copy runs level through the fist and far out both sides of the figure, so its figures do not register on the base (IoU 0.50-0.56); the copy lies on the base rod's own line, so the base grip stands for the staff on the walk
   groups: [knife, nunchaku, pole]

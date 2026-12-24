@@ -95,8 +95,8 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "paladin": "dd76cac9d5e2acdd24d5bf2843b013767a6826709b418fc5e44d01ba9c38c99b",
                             "clockmaker": "e9b94dc046fa7cd6b8b53b3b15688ab2c5747f0e9db9027984f87c11d6cbb5ba",
                             "chronomancer": "53acbed2fb0ed0d7a97f7901d46e057010ba9f98a4123866975da3727ed97c0b",
-                            "apothecary": "525f94bf2e93d138ccd8bd428b12d22f5c5d4e4d3ca90b560672fa4774b11252",
-                            "plague_doctor": "0bef5507eda55c5d94d633398263668215142ce8c9ad20cbba480657e4656d6d",
+                            "apothecary": "a57eb3852263b52f89927fa85f9cada7347adad2bf4a2e777ba419a4ba19f22a",   # RA-I-227: the lob key 2 in front
+                            "plague_doctor": "6df19f41913dea70e561047bfedfc482a3fb2b265a4822799499cec75879d5ba",   # RA-I-227: the lob key 2 in front
                             "shaman": "5d0c6195928499adb0a2ef1ebcd4626950a078f28efea1731128351ec094ed4a",
                             "bard": "f4795b63dbb99aa9e6c7dc89ca3798c28f3948a030f62d50025a819594be8810",
                             "druid": "e807db8eb273f51a44e9bf2e0f6b52d51c411d5bf696c82a5d13c66b612c33cc",

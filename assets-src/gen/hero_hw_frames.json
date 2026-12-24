@@ -2545,14 +2545,14 @@
    "id": "ra-sr-android"
   },
   "apothecary": {
-   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "4157c625d12273392d5ba8c0fd053d142a64d28b",
    "frames": {
     "atk_follow": "e6f82f54.711da1fc.-",
-    "atk_mid": "5cb789c3.711da1fc.2c1b066e",
+    "atk_mid": "5cb789c3.bf9d381c.1b1826d0",
     "atk_wind1": "81d61458.dfaf869b.c2d720a5",
     "atk_wind2": "d8a4ecf3.6cb4180a.44ea5d53",
-    "attack": "d6f6ed30.711da1fc.36d4051d",
+    "attack": "d6f6ed30.17c289f4.e014b972",
     "cast": "7aaf0ea3.711da1fc.2e851fee",
     "cast_gather": "2f7b278e.b5c76334.bb34dec7",
     "cast_release": "18c71ab2.711da1fc.ba8b42dd",
@@ -2575,10 +2575,10 @@
     "mv_flick_k2": "81017540.711da1fc.0cec7559",
     "mv_flick_k3": "655eb760.711da1fc.164a7aea",
     "mv_lob_b1": "81d61458.dfaf869b.c2d720a5",
-    "mv_lob_b2": "5cb789c3.711da1fc.2c1b066e",
+    "mv_lob_b2": "5cb789c3.bf9d381c.1b1826d0",
     "mv_lob_b3": "3beb2f28.711da1fc.-",
     "mv_lob_k1": "d8a4ecf3.6cb4180a.44ea5d53",
-    "mv_lob_k2": "d6f6ed30.711da1fc.36d4051d",
+    "mv_lob_k2": "d6f6ed30.17c289f4.e014b972",
     "mv_lob_k3": "e6f82f54.711da1fc.-",
     "offhand": "e4cde592.711da1fc.113694d0",
     "ready": "daff3e62.41ef03cd.373ea7db",
@@ -2590,8 +2590,8 @@
     "walk_c": "e76b4f0b.711da1fc.9da82666",
     "walk_d": "3a7a40ee.69015914.7297c5a5"
    },
-   "hold": "f09dd1dbd71ea4fcd0d633a929f6eb4e8c1cc4a4",
-   "id": "ra-rd-apothecary"
+   "hold": "8818cee2a63175d7f0934f91340e11d3d2f4bf82",
+   "id": "ra-i227-apothecary"
   },
   "arquebusier": {
    "doc": "docs/REMIX_GEAR_PLAN.md",
@@ -4348,14 +4348,14 @@
    "id": "ra-rd-paladin"
   },
   "plague_doctor": {
-   "doc": "shared-rod import (ruling 2026-12-21)",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "f97ab6d1a9cf3e1424f593f7af4c2444c5c361d9",
    "frames": {
     "atk_follow": "33a9d499.711da1fc.-",
-    "atk_mid": "ba563e0c.711da1fc.7c4c5e7e",
+    "atk_mid": "ba563e0c.e74c5d6b.071a4534",
     "atk_wind1": "a739b16c.bbf283ca.003072eb",
     "atk_wind2": "b7c13df6.ed09d8bd.2bee9991",
-    "attack": "65c48ccc.711da1fc.69eda7c7",
+    "attack": "65c48ccc.766f5829.8083067d",
     "cast": "94693263.711da1fc.ab8a8190",
     "cast_gather": "bee47252.0e52e145.2dd8a261",
     "cast_release": "f8434ac0.711da1fc.f4f51f02",
@@ -4390,10 +4390,10 @@
     "mv_flick_k2": "89e68cfb.711da1fc.938f2c63",
     "mv_flick_k3": "0144c71c.711da1fc.f91755cf",
     "mv_lob_b1": "a739b16c.bbf283ca.003072eb",
-    "mv_lob_b2": "ba563e0c.711da1fc.7c4c5e7e",
+    "mv_lob_b2": "ba563e0c.e74c5d6b.071a4534",
     "mv_lob_b3": "37b0e4cd.711da1fc.-",
     "mv_lob_k1": "b7c13df6.ed09d8bd.2bee9991",
-    "mv_lob_k2": "65c48ccc.711da1fc.69eda7c7",
+    "mv_lob_k2": "65c48ccc.766f5829.8083067d",
     "mv_lob_k3": "33a9d499.711da1fc.-",
     "offhand": "c9b36cd5.711da1fc.c56ca305",
     "ready": "307dc7b4.8ba10d42.9b5e5849",
@@ -4405,8 +4405,8 @@
     "walk_c": "6c442438.13f7d661.6b05b911",
     "walk_d": "e9692bae.ff87a372.7d820d59"
    },
-   "hold": "3cdee7d387939c2c2be496ecffe573d1d2ff27cf",
-   "id": "ra-sr-plague_doctor"
+   "hold": "648c05a2d390ccbe30152d237c3236807c15dba9",
+   "id": "ra-i227-plague_doctor"
   },
   "ranger": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
