@@ -5514,16 +5514,17 @@ inquisitor:
   fallback_group: sword
   form: newclass
   types_z:   # hand-set (RA5 import), as the witch hunter's: each key's copies on the layer of the fist the sheet drew
-    knife: {ready: front, cast: front, kneel: front, mv_fire_k2: front, mv_fire_k3: front, mv_overhead_k1: front, walk_c: front, walk_d: front}
-    sword: {kneel: front, walk_c: front, walk_d: front}
-    nunchaku: {ready: front, kneel: front, walk_c: front, walk_d: front, ready_gauge: front, offhand: front}   # the last two: the short handle lay wholly behind the hat (weapon lint H9)
+    knife: {ready: front, cast: front, kneel: front, mv_fire_k2: front, mv_fire_k3: front, mv_overhead_k1: front}
+    sword: {kneel: front}
+    nunchaku: {ready: front, kneel: front, ready_gauge: front, offhand: front}   # the last two: the short handle lay wholly behind the hat (weapon lint H9)
   grips:   # hand-set (RA5 import): as the witch hunter's: the forward fist on the fire's three keys
     mv_fire_k1: {known: [307, 343]}
     mv_fire_k2: {known: [947, 353]}
     mv_fire_k3: {known: [1647, 282]}
-    walk_a: {at: [33.5, 47.0], angle: 329.6, lock: true}   # hand-marked (ruling 2026-12-22, in place of a redraw): WALK_A's rod drawing has three fists and its rod ends 5 px ahead of the belt fist the body-only copy keeps; the grip on that fist, the rod's own angle
     mv_lash_k2: {z: front}   # the lash's contact key: the short handle, read behind, lay wholly under the fist and the arm
-    walk_c: {z: front}   # the walk carries the rod at the hip in front of the coat on all four frames (two were read behind)
+    walk_a: {z: front}   # one layer through the walk (ruling R24): READY holds the rod in front, and the W2 redraw's rod, in the far fist ahead of the hip on all four keys, was read behind
+    walk_b: {z: front}
+    walk_c: {z: front}
     walk_d: {z: front}
   groups: [longgun, knife, nunchaku, sword]
   hand_colours:
@@ -5672,15 +5673,9 @@ inquisitor:
   - bare:
       file: user_art/inquisitor/hw/hw-inquisitor-w-bare.png
       keys: [WALK_A, WALK_B, WALK_C, WALK_D]
-      sha256: 775bada03c74b0d700e34b4f2656d7b55c5384a9d0d5b94590c9a2d541514f41
-    copies: [knife, nunchaku, sword]
+      sha256: a0cb90a9518b5859cb908da3f05711b657342de5406662ce0c6c7fc3c0527ae8
     file: user_art/inquisitor/hw/hw-inquisitor-w.png
-    job: w
-    key_copies:
-      WALK_A: [knife, sword, nunchaku]
-      WALK_B: [knife, sword, nunchaku]
-      WALK_C: [knife, sword, nunchaku]
-      WALK_D: [knife, sword, nunchaku]
+    job: w   # hand-set (redraw W2, the user's ruling A6 of 2026-12-23: one weapon hand through the walk): the far hand holds the rod on all four keys; the redrawn sheet has no knife, sword or handle copies (`copies`, `key_copies` and `rods` taken off this row): on its four keys the three groups take the long-gun rod's grips
     layout:
       boxes:
         WALK_A: [6, 6, 506, 506]
@@ -5694,13 +5689,9 @@ inquisitor:
       scale: 4.0
     marker: rod
     rod_angles: {WALK_A: 330.6, WALK_B: 330.9, WALK_C: 330.8, WALK_D: 330.6}
-    rods:
-      knife: {file: user_art/inquisitor/hw/hw-inquisitor-w-rod_knife.png, sha256: 2a402c40402f42dc1c0b3928c3c91bfda660aa7c75cd14b23a999e3d0a9ea45e}
-      nunchaku: {file: user_art/inquisitor/hw/hw-inquisitor-w-rod_nunchaku.png, sha256: 96f6c1bc347b6ba67485b4cebee7bce02e47d27d5020c1c3bfa0db7742ceb267}
-      sword: {file: user_art/inquisitor/hw/hw-inquisitor-w-rod_sword.png, sha256: 260fb535c47646810da53b8d26d36e447c9aacd93cba64a79bbe3aa18ed7943a}
-    sha256: 3f891c468f55bbb940e1353e183f303dde475f84faeb0d0735fa4f4960353bca
+    sha256: 837d898bce95e7d01f25870327e24336997f5fab64b314baa39ae1e402099bdd
     sheet: W
-    tool: ChatGPT (user Drive pipeline)
+    tool: Gemini (web UI; factory render requests of bead tf-5s2)
   scheme: rod
   sheets: [A, C, D, W]
 knight:

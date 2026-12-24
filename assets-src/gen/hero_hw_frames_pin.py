@@ -80,7 +80,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "aeronaut": "0269d02bdb4e148f098a5bc33f3739d6cf99746f3669f2ec32889725db3fb07c",
                             "sky_captain": "a4a0d948285433fecab6a7412f0fe9703db6d698581a009b38e04909c059ce90",
                             "witch_hunter": "af55e0af99ad0096d00e156ce70852833644046c35495b0afc828f3685c3f7d6",
-                            "inquisitor": "dbb9ad3001830623ad41aef90d55409fc4edec2276878fca1c8bd7b0762ab45f",
+                            "inquisitor": "a74e73abf2c5fc4385e7516f860f022d9defc01e0a1925cafed47283624807a3",
                             "dancer_hero": "727e0f6100a90426194cd23920a7ac4972e39c7ab6ab0e3c434274a025fd6848",
                             "blade_dancer": "8403987c8433511ebd04c23fcc659250c66d04680ee12556fbe189442be7c232",
                             "diver": "f846ab59fea82e5fd5a9eb7a4132c7f206507bf8f7c8c1684b4599cf50244723",
