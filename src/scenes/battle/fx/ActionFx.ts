@@ -17,6 +17,7 @@ import { effectIdFor, type FxEffect } from './fxDefs.js';
 import { FxBatch, ScreenTint } from './fxRender.js';
 import type { FxSource } from './fxSource.js';
 import { heroBounds, heroLocalBounds } from '../heroBody.js';
+import { restOffsetIn } from '../restOffset.js';
 import type { ActionFx, ActionFxContext, FxCueId, FxCuePoint } from './index.js';
 import { isEnemyId } from '../../../battle/battleIds.js';
 
@@ -89,7 +90,8 @@ export class BattleActionFx implements ActionFx {
     const batch = new FxBatch(this.source.atlas);
     this.layers.fx.spell.addChild(batch.container);
     const rng = seededRng(this.seed++);
-    // the target's box is measured when its effect starts (a stepping caster or a shaking enemy has settled)
+    // the target's box is measured when its effect starts (a stepping caster or a shaking enemy has settled;
+    // an enemy still in its attack motion is measured at its resting place, restOffset.ts)
     const build = (): Emitter => createEmitter(e, { geom: { target: place ? place() : this.box(sprite), actor, screenTop: this.screenTop() }, rng,
       frameCount: (k) => this.source.atlas.frameCount(k), landed: opts.landed, flashes: opts.flashes });
     const tint = opts.flashes ? new ScreenTint(this.source.atlas.color(`${e.glyph}.${e.ramp}`)) : null;
@@ -150,7 +152,8 @@ export class BattleActionFx implements ActionFx {
     if (c) return bodyBox(c.effectBox());             // a colossus: its synthetic body box at the core (layer space)
     const b = heroBounds(sprite);                   // pass CL: an oversize hero's body box
     const tl = this.layers.fx.spell.toLocal({ x: b.x, y: b.y });
-    return bodyBox({ x: tl.x, y: tl.y, width: b.width, height: b.height });
+    const away = restOffsetIn(sprite, this.layers.fx.spell);   // mid-attack (Remix: still running home): its resting place
+    return bodyBox({ x: tl.x - away.dx, y: tl.y - away.dy, width: b.width, height: b.height });
   }
 
   /** A point of a sprite (fractions of its local bounds) as an empty box in the effect layer's space: every anchor of
