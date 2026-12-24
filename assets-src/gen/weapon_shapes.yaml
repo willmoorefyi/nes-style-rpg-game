@@ -10,7 +10,7 @@ shapes:
     sheet: w13
   arquebus:
     box: ARQUEBUS
-    scale: 0.752
+    scale: 1.039
     sheet: w14
   artemis_bow:
     box: ARTEMIS BOW
@@ -40,7 +40,7 @@ shapes:
     sheet: w16
   blunderbuss:
     box: BLUNDERBUSS
-    scale: 0.833
+    scale: 1.251
     sheet: w14
   bronze_sword:
     box: BRONZE SWORD
@@ -282,7 +282,7 @@ shapes:
     sheet: w12c
   long_rifle:
     box: LONG RIFLE
-    scale: 0.746
+    scale: 0.875
     sheet: w14
   long_sword:
     box: LONG SWORD
@@ -309,7 +309,7 @@ shapes:
     sheet: w29
   matchlock:
     box: MATCHLOCK
-    scale: 0.73
+    scale: 1.096
     sheet: w14
   moonring:
     box: MOONRING
@@ -351,7 +351,7 @@ shapes:
     sheet: w16
   mythril_musket:
     box: MYTHRIL MUSKET
-    scale: 0.769
+    scale: 0.987
     sheet: w14
   mythril_rapier:
     box: MYTHRIL RAPIER
