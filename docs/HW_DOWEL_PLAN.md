@@ -91,7 +91,7 @@ hides little of the body, so removing it costs few pixels.
 
 ### 2.2 Packs (`assets-src/gen/hwd/build_jobs.py`, new)
 - **Reused from `terminal-fantasy-tools/packs/build_hero_jobs.py`:** only `LOOK`, `PAIRS`, `KEYS`, `NO_SHIELD`,
-  `A_JOBS`, `labelled`, `palette_hex` and `font`. It is imported with `FF_REPO` set to this worktree before the
+  `A_JOBS`, `labelled`, `palette_hex` and `font`. It is imported with `TF_GAME_REPO` set to this worktree before the
   import, because the module fixes `REPO` when it loads.
 - **New code:**
   - `hw_keys(cls)`: loads `approved/<cls>/hw/battle.{png,json}`, the HW sheet that all 12 classes have, and cuts out

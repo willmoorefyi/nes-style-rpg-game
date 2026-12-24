@@ -18,6 +18,7 @@ import { glintTip } from './glintPoint.js';
 import { readPixels, type Pixels } from './fx/texturePixels.js';
 import { kneelSinkPx } from './enemyOffsets.js';
 import { heroBounds } from './heroBody.js';
+import { EnemyDrawOrder } from './enemyDrawOrder.js';
 import { setRestOffset } from './restOffset.js';
 
 /** The heavy attack's red pulse during its held telegraph (actorTint `pulse`), on for 4 frames, off for 4; an enemy's
@@ -55,11 +56,10 @@ export class AiEnemyView {
   private frames: (MonsterFrames | null)[] = [];
   private base: { x: number; y: number }[] = [];
   private boxes: EnemyBox[] = [];
-  private raised = -1;
+  /** D5 / D5': which enemy sprite is drawn on top during its attack. */
+  private readonly order: EnemyDrawOrder;
   /** F8: the refused-formation warning was logged (once per view). */
   private warned = false;
-  /** D5': the child slots the enemy sprites held before a travelling attacker was put on top (null: D5 or none). */
-  private homeSlots: number[] | null = null;
   /** The sprites of the last update, so a pose cue can name the sprite it belongs to. */
   private sprites: Container[] = [];
   /** Releases of the atlas pages this view's frames come from (dropped on rebuild and `release`). */
@@ -74,6 +74,7 @@ export class AiEnemyView {
 
   constructor(private readonly enemies: EnemyData[], private readonly art: MonsterArtSource = battleArt) {
     this.poses = new EnemyActorPoses(enemies.length);
+    this.order = new EnemyDrawOrder((i) => this.poses.attackKind(i));
     this.poses.onCue = (i, cue) => {
       const sprite = this.sprites[i];
       if (!sprite) return;
@@ -203,60 +204,6 @@ export class AiEnemyView {
       const pulse = hold !== null && Math.floor(hold / 4) % 2 === 0 ? pulseTintOf(this.enemies[i]) : null;
       if (tintOf(sprite, 'pulse') !== pulse) setTint(sprite, 'pulse', pulse);
     }
-    const lunging = sprites.findIndex((_, i) => this.poses.isLunging(i));
-    if (lunging >= 0 && (lunging !== this.raised || this.isOnTopNow(lunging, sprites))) {
-      if (this.raised >= 0 && lunging !== this.raised) this.restoreOrder(sprites);
-      this.raise(lunging, sprites);
-    } else if (lunging < 0 && this.raised >= 0) {
-      this.restoreOrder(sprites);
-    }
-  }
-
-  /** A travelling attacker that is not (any longer, e.g. after a sprite swap) the top child of its parent. */
-  private isOnTopNow(i: number, sprites: Container[]): boolean {
-    const s = sprites[i];
-    return this.homeSlots !== null && !!s?.parent && s.parent.getChildIndex(s) !== s.parent.children.length - 1;
-  }
-
-  /** D5': a travelling (melee) attacker becomes the top child of its parent, above every actor (the effects and the
-   *  message window are in later layers). D5: an in-place attacker takes the highest enemy slot only. */
-  raise(i: number, sprites: Container[]): void {
-    this.raised = i;
-    const s = sprites[i];
-    const parent = s?.parent;
-    if (parent && this.poses.attackKind(i) !== 'inplace' && this.poses.attackKind(i) !== null) {
-      this.homeSlots ??= sprites.filter((e) => e?.parent === parent).map((e) => parent.getChildIndex(e)).sort((a, b) => a - b);
-      parent.setChildIndex(s, parent.children.length - 1);
-      return;
-    }
-    this.reorder(sprites, (a, b) => (a === i ? 1 : b === i ? -1 : a - b));
-  }
-
-  /** Put the enemy sprites back in enemy-index order: into the slots they held before a D5' raise, else inside the
-   *  child slots they occupy. A two-sided field (Surrounded) keeps its enemies under two parents: the slots are those
-   *  of the raised sprite's own parent, and each parent's sprites are ordered among themselves. */
-  restoreOrder(sprites: Container[]): void {
-    const home = sprites[this.raised]?.parent;
-    this.raised = -1;
-    const slots = this.homeSlots;
-    this.homeSlots = null;
-    if (slots && home) {
-      const idx = sprites.map((_, i) => i).filter((i) => sprites[i]?.parent === home);
-      for (const i of idx) home.removeChild(sprites[i]);
-      idx.forEach((e, k) => home.addChildAt(sprites[e], Math.min(slots[k] ?? home.children.length, home.children.length)));
-    }
-    this.reorder(sprites, (a, b) => a - b);
-  }
-
-  private reorder(sprites: Container[], cmp: (a: number, b: number) => number): void {
-    const parents = new Set(sprites.map((s) => s?.parent).filter((p): p is Container => !!p));
-    for (const parent of parents) {
-      const idx = sprites.map((_, i) => i).filter((i) => sprites[i]?.parent === parent);
-      const slots = idx.map((i) => parent.getChildIndex(sprites[i])).sort((a, b) => a - b);
-      const want = [...idx].sort(cmp);
-      if (want.every((e, k) => parent.getChildIndex(sprites[e]) === slots[k])) continue;
-      for (const i of idx) parent.removeChild(sprites[i]);
-      want.forEach((e, k) => parent.addChildAt(sprites[e], slots[k]));
-    }
+    this.order.update(sprites.findIndex((_, i) => this.poses.isLunging(i)), sprites);
   }
 }

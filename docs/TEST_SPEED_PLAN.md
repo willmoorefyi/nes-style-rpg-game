@@ -395,7 +395,7 @@ option `shuffleSeed` (tests only) randomises the queue to prove it (8).
     the pool lock (pid <pid>, <worktree>, since <time>)`.
   - It is released on exit, on error and on signal.
   - `--jobs 1` (in-process) does not take the lock: that is today's single process.
-  - `QUEST_MUTATE_LOCK_HELD=1` is the parent-held escape, like `FFG_WORLD_LOCK_HELD`.
+  - `QUEST_MUTATE_LOCK_HELD=1` is the parent-held escape, like `TF_WORLD_LOCK_HELD`.
 - **`test:full` on a cache miss**, measured in TS-C (G2):
   - expected peak about 15 GB: the world tier's mutate main 0.3 GB, 4 workers at 2 GB or less each, and questGraph
     about 4 GB, beside the fast tier's workers (`test:full`'s 6.9 GB max RSS today is one process);
@@ -481,7 +481,7 @@ the world-compile lock like today. The new logic lives in `assets-src/tools/det_
 5. **Two compiles at once** (ruling R8: in parallel by default, `--serial` to run them in turn).
    - This extends the existing region path in `build_map.py:1303-1335`: `check_determinism(ids, seeds, region,
      src_dir)` runs `hash_run(ids, ..., seed, region, src_dir)`, which runs the child `build_map.py --hash
-     [--region r]` with a clean env of `PYTHONHASHSEED` and `FFG_WORLD_LOCK_HELD=1`.
+     [--region r]` with a clean env of `PYTHONHASHSEED` and `TF_WORLD_LOCK_HELD=1`.
    - The new `--rects <json file>` option of `--hash` passes explicit rects instead of a region's raster, through
      the same `compile_map(src, kit, raster=rects)`. With `--per-chunk <json list>`, the child also prints, for
      each listed chunk, the sha256 of its `below` and `above` slices and of its collision cells, next to
