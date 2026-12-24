@@ -203,7 +203,7 @@ fc.boss({"id": "past_chaos", "sprite": "king", "tint": "#5b3d84", "x": 14, "y": 
                     "Very well. I will make a meal of the ones who did it."]},
         ["chaos"], "CHAOS_DEFEATED", "ending",
         "The crown of flame climbs from its head to the ceiling, and the robed shape rises after it, growing until "
-        "the sanctum is too small to hold it.")
+        "the sanctum is too small to hold it.", music="tension")
 fc.write_past("Chaos's Shrine: a processional to a blank wall; side aisles climb to the sanctum where Chaos waits.",
               {"arrival": [20, 26], "boss": [14, 7]}, table=[], bg="rim")
 print("past-temple-4, past-temple-5, past-chaos written")

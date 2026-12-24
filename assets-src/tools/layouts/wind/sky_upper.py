@@ -167,7 +167,7 @@ f5.look(12, 11, "The floor ends in a rent open to the sky. Only a ribbon of ligh
         "altar, and something hangs in the air at its far end.")
 f5.encounters_.append({
     "x": 12, "y": 8, "npc": "hollow_seraph", "enemyIds": ["hollow_seraph", "air_elemental"],
-    "flag": WON, "isBoss": True, "postVictoryCutscene": "wnd_seraph_falls",
+    "flag": WON, "isBoss": True, "postVictoryCutscene": "wnd_seraph_falls", "preBattleMusic": "tension",
     "message": "The plates snap together into a shell with four blades of light for wings, and the crystal coughs out "
                "one hard gust that spins into a whirlwind at her side."})
 f5.write_sky("Sky Castle 5F: the seraph's spire; she waits due north of the stair, over a light-bridge before the "

@@ -156,6 +156,7 @@ scriptedEncounters:
   flag: GARLAND_DEFEATED
   isBoss: true
   message: 'Garland: I, Garland, will knock you all down!'
+  preBattleMusic: tension
   postVictoryCutscene: garland_defeated
   x: 20
   y: 25
@@ -163,6 +164,7 @@ scriptedEncounters:
   flag: GARLAND_DEFEATED
   isBoss: true
   message: 'Garland: I, Garland, will knock you all down!'
+  preBattleMusic: tension
   postVictoryCutscene: garland_defeated
   x: 22
   y: 25
@@ -171,6 +173,7 @@ scriptedEncounters:
   flag: GARLAND_DEFEATED
   isBoss: true
   message: 'Garland: I, Garland, will knock you all down!'
+  preBattleMusic: tension
   postVictoryCutscene: garland_defeated
   x: 23
   y: 25

@@ -145,7 +145,7 @@ def b5() -> Floor:
                    "dialog": ["A pale shade of the king kneels at the altar, his hands on a dull grey crystal."]})
     r.encounters_.append({"x": LICH[0], "y": LICH[1], "npc": "ert_d_lich",
                           "enemyIds": ["lich", "earth_elemental", "earth_elemental"], "flag": "EARTH_CAVE_COMPLETE",
-                          "isBoss": True, "postVictoryCutscene": "ert_lich_falls",
+                          "isBoss": True, "postVictoryCutscene": "ert_lich_falls", "preBattleMusic": "tension",
                           "message": "The Sovereign stands, and the cavern walls bulge: two shapes of living rock tear "
                                      "free to stand at his side."})
     # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U16): the original's door rooms, unlocked

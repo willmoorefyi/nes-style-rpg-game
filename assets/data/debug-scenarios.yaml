@@ -8122,6 +8122,30 @@
   gold: 100
   enemies: [ogre, ogre, ogre, wolf, wolf]
   boosts: { alwaysEscape: true }
+# The FIR2 report of 2026-12-24 (an enemy the spell kills got no flames): one caster, so the only menu is its own and
+# a capture script needs no turn order; FIR2 kills the two wolves and leaves the three ogres standing. In a normal
+# formation and Surrounded.
+- id: remix_fir2_five
+  name: R5 - Remix, one black mage and FIR2 on five enemies, two of which it kills (the effect on every target)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: black_mage, name: BLM, level: 50, equipment: [small_knife, robe], spells: [{ id: fir2, level: 3 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre, ogre, wolf, wolf]
+  boosts: { alwaysEscape: true }
+- id: remix_fir2_surrounded
+  name: R5 - Remix, Surrounded, one black mage and FIR2 on five enemies on both sides, two of which it kills
+  mode: battle
+  gameMode: remix
+  formation: surrounded
+  party:
+    - { class: black_mage, name: BLM, level: 50, equipment: [small_knife, robe], spells: [{ id: fir2, level: 3 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre, ogre, wolf, wolf]
+  boosts: { alwaysEscape: true }
 # Abilities step A1 (docs/REMIX_ABILITIES_PLAN.md 3): Defend is the right key and Row the left on the command menu; the
 # hunter's bow staggers a gargoyle (swift): its slot on the timeline moves back.
 - id: remix_defend_battle

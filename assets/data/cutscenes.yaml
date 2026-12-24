@@ -17,6 +17,9 @@
       dim: 0.35
     - type: fade_in
       duration: 800
+    # the cue runs on to the end of the opening; the field's track replaces it when the exploration scene enters
+    - type: music
+      track: sad
     - type: dialog
       text: "The world is veiled in darkness. The winds stop, the seas rage, and the earth decays."
     - type: dialog
