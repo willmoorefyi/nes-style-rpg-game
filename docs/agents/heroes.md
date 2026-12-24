@@ -17,6 +17,8 @@ Stage-table rows for hero sheets (the full table: `art-pipeline.md`). The kneel 
 
 ### Sprite review files (user ruling 2026-12-12)
 
+**A hero move captured in the running game (bead tf-8ci, 2026-12-24).** To compare a move's composed review frames with the game: open the class's fight scenario with the battle dev clock, `?mute=1&scenario=ra_<class>_fight&slow=6` (`src/scenes/battle/battleDevClock.ts`), give the other heroes a potion and the one under review an attack, and take screen shots through the move (`fshot`, 1920x1080). The game draws heroes at 2x, so a 4x view is the screen crop doubled (nearest). At `slow=6` consecutive shots are about 3.4 game frames apart: READY and every key of a move are hit, the 4-frame bridges are not (use `&battleStep=1` and `.` for those). The next hero in the line is drawn in front and covers the right boot: a pixel comparison with a composed frame differs there and nowhere else when the game agrees. First use: the instrument's hold of RA-I-223 (BARD3's mandolin, VIRT3's silver harp), captures under `$TF_WIP_DIR/review/factory/refs/tf-xk6/built/browser/`.
+
 
 **Render acceptance rules (user rulings 2026-12-16, restated 2026-12-21).** They decide what a render, an import and a review may call a defect; the full list is the tools repo's `hw/webui/newclass/ACCEPTANCE.md`.
 
