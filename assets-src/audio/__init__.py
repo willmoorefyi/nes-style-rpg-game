@@ -23,6 +23,9 @@ Layout
     sfx.py          the seven sound effects
     verify.py       ffprobe + numeric analysis (peak/RMS/silence/spectral balance/loop seam)
     build_audio.py  CLI
+    snes_voices.py  the SNES route (docs/MUSIC_PLAN.md 5): sampled-style voices "s_strings", "s_harp", ...
+    songs_demo.py   demo_battle, demo_town, demo_title: the plan's proof tracks (DEMO_NAMES, in no manifest)
+    check_tracks.py the track check: voices, length, theory; --built seam / clipping / band; --twice byte-stable
 
 How looping works
     Looping tracks are rendered *circularly*: note tails wrap around the buffer end and the echo /
@@ -52,12 +55,15 @@ from pathlib import Path
 
 import numpy as np
 
-__all__ = ["build", "MUSIC_NAMES", "SFX_NAMES"]
+__all__ = ["build", "MUSIC_NAMES", "DEMO_NAMES", "SFX_NAMES"]
 
 MUSIC_NAMES = ["title", "overworld", "town", "shop", "dungeon", "battle", "boss", "victory", "gameover",
                # pass CG-5: the NES-equivalent roles the game lacked (docs/CLASSIC_GAPS_PLAN.md 8)
                "ship", "airship", "menu", "cave", "volcano", "castle", "temple", "sky", "past", "opening",
                "ending"]
+# docs/MUSIC_PLAN.md 7: the three proof tracks of the SNES-style route.  Built beside the live tracks but in no
+# manifest: the game never loads them.
+DEMO_NAMES = ["demo_battle", "demo_town", "demo_title"]
 SFX_NAMES = ["cursor-move", "cursor-select", "cursor-cancel", "battle-hit", "battle-miss", "battle-victory",
              "spell-cast"]
 
@@ -73,8 +79,10 @@ def _write_wav(path: Path, x: np.ndarray) -> None:
 
 def _encode(wav: Path, ogg: Path) -> None:
     ogg.parent.mkdir(parents=True, exist_ok=True)
+    # bitexact: a fixed Ogg stream serial and no encoder tag, so two builds give the same bytes (MUSIC_PLAN 5.5)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-c:a", "vorbis", "-strict", "-2",
-                    "-q:a", "5", "-ar", "44100", "-ac", "2", str(ogg)], check=True)
+                    "-q:a", "5", "-ar", "44100", "-ac", "2", "-fflags", "+bitexact", "-flags:a", "+bitexact",
+                    "-map_metadata", "-1", str(ogg)], check=True)
 
 
 def _encode_calibrated(x: np.ndarray, target_db: float, wav: Path, ogg: Path) -> None:
@@ -91,18 +99,22 @@ def _encode_calibrated(x: np.ndarray, target_db: float, wav: Path, ogg: Path) ->
 
 
 def song_registry() -> dict:
-    from . import songs_caves, songs_field, songs_fight, songs_halls, songs_heights, songs_story, songs_travel
+    from . import (songs_caves, songs_demo, songs_field, songs_fight, songs_halls, songs_heights, songs_story,
+                   songs_travel)
     return {**songs_field.ALL, **songs_fight.ALL, **songs_travel.ALL, **songs_caves.ALL, **songs_halls.ALL,
-            **songs_heights.ALL, **songs_story.ALL}
+            **songs_heights.ALL, **songs_story.ALL, **songs_demo.ALL}
 
 
 def render_music(name: str) -> tuple[np.ndarray, bool]:
     """Returns (stereo float array, is_loop)."""
-    from .music import render_song, theory_report
+    from .music import render_song, theory_report, voice_report
     song = song_registry()[name]()
     bad, _ = theory_report(song)
     if bad:
         raise ValueError("music-theory check failed:\n  " + "\n  ".join(bad))
+    peak, at = voice_report(song)
+    if song.max_voices and peak > song.max_voices:
+        raise ValueError(f"{name}: {peak} notes at once at beat {at:g}, the limit is {song.max_voices}")
     return render_song(song), song.loop
 
 
@@ -112,7 +124,7 @@ def build(out_root, only=None, verbose: bool = False) -> None:
     out_root = Path(out_root)
     wanted = set(only) if only else None
     with tempfile.TemporaryDirectory() as tmp:
-        for name in MUSIC_NAMES:
+        for name in MUSIC_NAMES + DEMO_NAMES:
             if wanted and name not in wanted:
                 continue
             x, _ = render_music(name)

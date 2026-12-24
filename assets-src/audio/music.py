@@ -319,6 +319,8 @@ class Song:
     eq_high: float = 3.0
     drive: float = 0.7
     motif: str = ""
+    band_limit: float = 0.0         # Hz; 16000 = the 32 kHz console's output band (docs/MUSIC_PLAN.md 5.1); 0 = off
+    max_voices: int = 0             # the most notes that may sound at once (8 on the console); 0 = unchecked
 
     # -- timeline -------------------------------------------------------------------------
     @property
@@ -388,6 +390,21 @@ def theory_report(song: Song):
     return bad, (strong_ok / strong if strong else float("nan"))
 
 
+def voice_report(song: Song):
+    """(peak, beat): the most notes held at once by their written gates (a chord counts each note, a drum hit one),
+    and the beat where it happens.  The console has eight channels (docs/MUSIC_PLAN.md 5.3)."""
+    marks = []
+    for tr, t, e, _ in song.events():
+        marks.append((round(t, 6), 1, len(e.notes)))
+        marks.append((round(t + e.dur * (1.0 if tr.inst == "drums" else tr.gate), 6), 0, -len(e.notes)))
+    peak, at, cur = 0, 0.0, 0
+    for t, _, d in sorted(marks):
+        cur += d
+        if cur > peak:
+            peak, at = cur, t
+    return peak, at
+
+
 # --------------------------------------------------------------------------- rendering
 def render_song(song: Song, rng_seed: int = 7, stems: dict | None = None) -> np.ndarray:
     """Render to a stereo float array (2, n_samples), processed and normalised.
@@ -444,6 +461,9 @@ def render_song(song: Song, rng_seed: int = 7, stems: dict | None = None) -> np.
     mix = S.dc_highpass(mix)
     mix = S.tilt_eq(mix, song.eq_low, song.eq_high)
     mix = mix[:, :n]
+    if song.band_limit:
+        from .snes_voices import band_limit
+        mix = band_limit(mix, song.band_limit)
     mix = S.soft_clip(mix, song.drive)
     if not song.loop:
         mix = S.fade_in(mix, 0.002)

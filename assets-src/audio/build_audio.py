@@ -32,7 +32,7 @@ def main() -> int:
         return 0
 
     from audio.music import theory_report
-    names = [(n, "music") for n in audio.MUSIC_NAMES] + [(n, "sfx") for n in audio.SFX_NAMES]
+    names = [(n, "music") for n in audio.MUSIC_NAMES + audio.DEMO_NAMES] + [(n, "sfx") for n in audio.SFX_NAMES]
     print(verify.HEADER)
     reg = audio.song_registry()
     notes = []
