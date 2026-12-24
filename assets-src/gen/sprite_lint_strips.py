@@ -53,11 +53,37 @@ def write_strip(path: Path, sid: str, frames: dict[str, np.ndarray], sequences: 
     return path
 
 
+def dir_id(d: Path) -> str:
+    """The id of a sheet directory with no `character`: its path under `approved/` (`warrior/hw`, the allow list's
+    key), else its name. A bare `hw` for every class made several HW sheets of one run share one result."""
+    parts = d.resolve().parts
+    if "approved" in parts:
+        i = len(parts) - 1 - parts[::-1].index("approved")
+        if i + 1 < len(parts):
+            return "/".join(parts[i + 1:])
+    return d.name
+
+
+def unique_id(sid: str, taken) -> str:
+    """`sid`, or `sid@2`, `sid@3` ... when a sheet of this run already has it (results are keyed by the id)."""
+    n, out = 1, sid
+    while out in taken:
+        n += 1
+        out = f"{sid}@{n}"
+    return out
+
+
+def strip_path(root: Path, sid: str) -> Path:
+    """The strip file of a sheet id: flat in `root`, a directory id's `/` written `_` (`warrior_hw.png`)."""
+    return root / f"{sid.replace('/', '_')}.png"
+
+
 def read_sheet_dir(d: Path) -> tuple[str, dict[str, np.ndarray], bool]:
-    """(id, {frame: native RGBA}, floating) from an approved sheet directory: every `<sheet>.json` with `grid`,
+    """(id, {frame: native RGBA}, floating) from an approved sheet directory (the id: its sheets' `character`, else
+    `dir_id`): every `<sheet>.json` with `grid`,
     `layout` and `poses` (and a single-cell `kneel.png` / `battle_kneel.png`) next to its PNG."""
     frames: dict[str, np.ndarray] = {}
-    floating, sid = False, d.name
+    floating, sid = False, dir_id(d)
     for js in sorted(d.glob("*.json")):
         meta = json.loads(js.read_text())
         png = js.with_suffix(".png")
