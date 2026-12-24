@@ -9,7 +9,10 @@ import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { trackFor, type MusicTable } from '../../src/scenes/exploration/fieldMusic.js';
+import { FieldMusic, trackFor, type MusicTable } from '../../src/scenes/exploration/fieldMusic.js';
+import { CutsceneManager, type CutsceneStep } from '../../src/systems/CutsceneManager.js';
+import { GameFlags } from '../../src/core/GameFlags.js';
+import { Inventory } from '../../src/entities/Inventory.js';
 
 interface Row { ok: boolean; problems: string[]; voices: number; seconds: number; loop: boolean; loop_start: number; bpm: number; key: string }
 interface Step { type: string; track?: string; text?: string; flag?: string; item?: string }
@@ -82,6 +85,42 @@ describe('Music tranche 9: where the cues play (MUSIC_PLAN 14)', () => {
       if (line) expect(next.text ?? '', id).toMatch(line);
       else expect(at[n], id).toBe(0);
     });
+  });
+
+  // The scene played through the real step runner and the field's resolver. The host keeps a track that is already
+  // playing (as AudioManager.playMusic does) and a `warp` loads its map as ExplorationScene does (reset, then frame).
+  it.each(TABLE)('%s: every line after a cue is heard under it, over the scene\'s warp too, and no cue starts twice', async (id, cues) => {
+    const table = parse(readFileSync('assets/data/music-map.yaml', 'utf-8')) as MusicTable;
+    const state = { running: true, current: 'dungeon' };
+    const started: string[] = [];
+    const heard: Array<[string, string]> = [];
+    const fm = new FieldMusic({
+      play: (t) => { if (t !== state.current) { state.current = t; started.push(t); } },
+      inScene: () => state.running, loadYaml: async <T>() => table as unknown as T,
+    });
+    await fm.init();
+    let warps = 0;
+    const bag = new Inventory();
+    bag.add('crown');                                 // elf_o_crown_taken takes it
+    await new CutsceneManager({
+      showDialog: async (text) => { heard.push([state.current, text]); },
+      flags: new GameFlags(), party: [], inventory: bag,
+      music: (t) => fm.override(t),
+      warp: async (w) => { warps++; fm.reset(); fm.frame(w.map, 'walking', 'dungeon'); },
+    }).play(script(id) as CutsceneStep[]);
+    expect(started, id).toEqual(cues.map(([track]) => track));
+    let want: string | null = null;
+    let n = 0;
+    for (const [track, text] of heard) {
+      if (n < cues.length && (cues[n][1] === null || cues[n][1]!.test(text))) want = cues[n++][0];
+      if (want) expect(track, `${id}: "${text}"`).toBe(want);
+    }
+    expect(n, id).toBe(cues.length);
+    if (id === 'elf_o_crown_taken' || id === 'ert_lich_falls') expect(warps, id).toBe(1);
+    // the scene over, the first free frame brings the field's track back
+    state.running = false;
+    fm.frame('cavern-earth-b5', 'walking', 'dungeon');
+    expect(state.current, id).toBe('volcano');
   });
 
   it('no other cutscene has a music step, and each cue is played by at least one', () => {
