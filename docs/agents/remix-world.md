@@ -133,6 +133,18 @@ Results and the decisions log: `docs/REMIX_BATTLE_SYSTEM_PLAN.md` (section 13); 
 - After a change to the rows' or stagger's numbers: `ATB_REPORT=1 npx vitest run tests/balance/remixAtb.test.ts tests/balance/remixRows.test.ts`, then re-baseline. Unit tests: `tests/battle/remix/remixRows.test.ts`, `tests/scenes/battle/remix/remixRowView.test.ts`.
 - Scenario: `remix_rows_battle`.
 
+## The formations' views: a Back Attack mirrored, Surrounded two-sided (ruling R5, 2026-12-24)
+
+The result and the decisions log: `docs/REMIX_BATTLE_SYSTEM_PLAN.md` section 15.
+
+- **The mirrored group** (`src/scenes/battle/fieldMirror.ts`). An actor that stands on the right of the screen is a child of `mirrorOf(layers.actors)`, a group flipped about the screen's middle. Inside it the actor keeps a normal battle's coordinates, so every motion (a lunge, an enemy's travel, the row step, the active step, the run) is written once and runs toward the enemies on either side. A battle with no formation and a Flank never make the group.
+- **Drawing for an actor on another layer.** Use the actor's own space and `layerFor(sprite, layer)` (the layer's mirrored group: a flash, a slash, a projectile, the run's dust), or the actor's box on screen, `screenRect(sprite)` / `onScreen(sprite, box)`, on an unmirrored layer (anything with text: a number, the target label, an arrow, an outline). Never read `sprite.x` or `heroRect` of an actor to place something on another layer without one of the two. `heroBounds` is global and is right as it is (the spell and status effects use it). A reach between two actors is measured with `boundsFor(actor, target)`.
+- **Who stands where** (`src/scenes/battle/remix/remixField.ts`, `RemixFieldView`): a Back Attack puts every actor in the group; Surrounded puts the right side's enemies in it and a hero whenever it faces right (`aim`, called by the stage through `StageHost.onStage` before an action is measured). The rows of a Back Attack need nothing: `remixRowView.ts` reads `BattleRows.hero`, which is the swapped row.
+- **The two-sided layout** (`src/rendering/EnemyLayoutSides.ts`): `splitSides` (widest first, to the narrower side; one enemy: the left alone), each side packed by `computeEnemyLayoutAi(boxes, SIDE_AREA)`. `AiEnemyView.layout` (set through `BattleDisplayManager.enemyLayout`) replaces the usual layout. Fit tests: `tests/rendering/EnemyLayoutSides.test.ts`.
+- **The cursor** (`src/scenes/battle/targetSides.ts`, `BattleFieldTargeting.sides`): up and down run down the left side, then the right; left and right cross to the nearest in height.
+- A debug scenario opens in a formation with `formation: back | surrounded | flank`. Scenarios: `remix_back_attack`, `remix_surrounded`, `remix_surrounded_nine`.
+- Tests: `tests/battle/remix/remixBackAttack.test.ts` (the reversed rows through the machine), `tests/scenes/battle/remix/remixField.test.ts` (the positions), `tests/scenes/battle/fieldMirror.test.ts`.
+
 ## The ATB battle, step B5: the heroes' side and heals (2026-12-22)
 
 Plan, results and the decisions log: `docs/REMIX_HEROES_SIDE_PLAN.md` (section 11).

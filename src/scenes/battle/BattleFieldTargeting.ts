@@ -6,6 +6,7 @@ import type { Character } from '../../entities/Character.js';
 import { mostHurtIndex } from '../../entities/partyTargets.js';
 import { NES_FONT } from '../../ui/NESFont.js';
 import { PANEL_FONT } from './BattleSceneTypes.js';
+import { glyphWidth } from './battleMessageUtils.js';
 import { iconsFor, tagsFor, type StatusVisuals } from './fx/statusRules.js';
 import { enemyIconRowTop } from './fx/statusIcons.js';
 import { headOf } from './fx/texturePixels.js';
@@ -182,7 +183,7 @@ export class BattleFieldTargeting {
     const iconTop = iconsFor(statuses, visuals).length > 0 ? this.iconRowTop(sprite) : Infinity;
     const labelY = Math.max(labelFloor(sprite), Math.min(Math.round(arrow.y - 10), Math.floor(iconTop - 4 - PANEL_FONT)));
     arrow.y = labelY + 10;
-    label.position.set(Math.round(flipped ? arrow.x - 8 - label.width : arrow.x + 24), labelY);
+    label.position.set(Math.round(flipped ? arrow.x - 8 - label.text.length * glyphWidth(PANEL_FONT) : arrow.x + 24), labelY);
     this.mainContainer.addChild(label);
     plateColossusLabel(label, sprite);   // C6-8: a dark plate on a colossus
     this.targetLabel = label;

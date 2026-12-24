@@ -255,7 +255,9 @@ Stagger, as the share of the enemies' actions it takes (party R with a bow, spar
 9. **Layout**: rear columns first (furthest from the party). A formation that needs a worse pass for two lines, or cannot fit them, is laid out as one line; a formation with no rear enemy is laid out exactly as before (the golden layouts are unchanged).
 10. The log writes a Row action as `NAME ROW rear`; a stagger adds ` STG`.
 
-**Not built**: the mirrored view of a Back Attack and the two-sided view of Surrounded (the banner line and the rules only); the step between the rows is a snap, not an animation; the Order screen shows the row as a word, with no picture.
+**Not built**: the step between the rows is a snap, not an animation; the Order screen shows the row as a word, with no picture.
+
+The mirrored view of a Back Attack and the two-sided view of Surrounded were built on 2026-12-24 (section 15).
 
 Scenario `remix_rows_battle`.
 
@@ -293,4 +295,41 @@ Invariants over the 800 runs: the forms come in chain order, each change is foll
 
 - The turn-based Remix path (the classic scene with Remix records, `damageScale`, `tests/helpers/remixFights.ts`' turn-based reference) now runs only when `atb.yaml` fails to load. Its removal is a cleanup of its own, with the abilities pass.
 - Showstopper against the forms; a new form's pace is tested only through the real records (all four are bosses of one tempo).
+
+## 15. The formations' views: ruling R5 and its result (2026-12-24)
+
+**The ruling** (user, R5 of 2026-12-24, with the note of 2026-12-23). A Back Attack and a Surrounded fight must look like what they are, not like any fight under a banner line. In a Back Attack the party fights reversed and its rows are reversed too: a hero whose set row is the rear stands and counts as the front for that battle, a front-set hero as the rear; the field is mirrored. In a Surrounded fight the party stands in the middle in one line (there are no rows) with enemies on both sides. A battle with no formation and a Flank look as they did.
+
+**Step 1: the reversed rows through the machine.** `tests/battle/remix/remixBackAttack.test.ts` runs Back Attacks through `RemixBattleMachine` with the real data and a constant random source, so two battles that differ only in the formation or in one hero's set row roll the same strike. It proves: a front-set melee hero strikes at the rear factor and a rear-set one at the front factor; a bow and a spell are unchanged; on a covered enemy of the rear the front-set hero meets the stacking floor and the rear-set hero the one half; a front-set hero takes the rear's share of an enemy's strike (x0.7) and a rear-set hero the full strike; the enemies pick rear-set heroes about twice as often (30 seeds); the Row command changes the chosen row, says the row fought from, and the next strike follows. **Every part of the rule was live: no rule was changed.**
+
+**Built**
+
+- **The mirrored group** (`src/scenes/battle/fieldMirror.ts`): a child of the actors layer flipped about the screen's middle. An actor in it keeps a normal battle's coordinates and is drawn facing the other way, so the lunges, the enemies' travel, the row step, the active hero's step and the run are the code of a normal battle. What is drawn for such an actor elsewhere goes to that layer's own mirrored group (the slash, the hit and element flashes, a move's projectile and tether, the run's dust) or is placed by the actor's box on screen (the damage numbers, the target arrow, outline and label, the active hero's arrow), so no text is ever flipped. The spell and status effects already read global bounds.
+- **Back Attack** (`src/scenes/battle/remix/remixField.ts`): every actor stands in the group. The party is on the left facing right, the enemies on the right facing left, at the mirror image of a normal battle's places. The rows are the swapped ones (`remixRowView.ts` reads `BattleRows.hero`): the rear-set heroes stand nearest the enemies, the front-set 96 px behind them.
+- **Surrounded**: the party stands in one straight line on the screen's middle (x 960), no hero behind another. The enemies are split over the two sides (`src/rendering/EnemyLayoutSides.ts`); the right side's stand in the mirrored group. A hero faces a side by standing in the plain layer or in the group, at the same place.
+- **The cursor** (`src/scenes/battle/targetSides.ts`): in a Surrounded fight up and down run down the left side and then the right (wrapping), left and right cross to the enemy of the other side nearest in height. In a Back Attack it moves as ever; its arrow and label sit at the enemy's mirrored shoulder, the label to the arrow's left.
+- **Scenarios**: `remix_back_attack`, `remix_surrounded`, `remix_surrounded_nine` (a debug scenario's `formation` key).
+
+**Decisions log**
+
+1. **One mechanism for both formations**: the mirrored group, not a flip of each sprite. A flip of each sprite would have needed a direction in every motion (the lunge styles, the moves, the thrown weapons, the weapon overlays, the enemies' travel); the group needs none.
+2. **The bottom strip does not move** (the enemy list on the left, the commands, the party panel with its gauges on the right) and neither does the timeline or the log: they are the player's fixed instruments, as in the SNES games. "Follow the mirror" is read as: they stay right for the mirrored field (the panel's rows are the party's order, the gauges and the timeline name the same actors). A mirrored strip is option B of the sign-off reference.
+3. **The backdrop is not mirrored.**
+4. **The Surrounded split**: the enemies are dealt from the widest to the narrowest, each to the side that is narrower so far (the left on a tie), so the sides weigh about the same. **One enemy stands on the left alone** (its usual side) and the whole party faces it.
+5. **A side's area** is x 80 to 820 (the usual area is 80 to 1340), 60 px short of the heroes' cells. Within it a side is packed by the usual four passes, so a crowded side is drawn smaller by the usual rules; nine small enemies stand at full size (two columns a side).
+6. **The facing rule in Surrounded**: at the start the heroes face the two sides in turn (slot 0 left, slot 1 right, and so on); a hero turns to the enemy it acts on, and to an enemy that strikes it alone (it must: the enemy's run ends on it); a spell on the whole party turns nobody; a hero whose side has no enemy left turns to the other side when the next action takes the stage; to run, all turn left and run off the right edge. A turn is a snap, not an animation.
+7. **Enemy rows still count in Surrounded** (an enemy of the rear is covered while an enemy of the front stands, on whichever side): the rule is the formation's, not the side's. On each side the rear line stands furthest from the party.
+8. The Back Attack's run goes off the left edge (away from the enemies).
+
+**Tests**: `tests/battle/remix/remixBackAttack.test.ts` (8), `tests/scenes/battle/remix/remixField.test.ts` (14: the positions of both formations, the facing rule, the cursor, and that a battle with no formation and a Flank make no group and stand in their old places), `tests/scenes/battle/fieldMirror.test.ts` (8), `tests/rendering/EnemyLayoutSides.test.ts` (8: the split, one enemy, nine of each small size, the huge sizes, the rear line), `tests/systems/debugScenarioFormation.test.ts` (3). The golden layouts and every earlier battle test are unchanged.
+
+**Browser** (headless, `?mute=1`; the captures are in the sign-off reference of tf-074): `remix_back_attack` (the start, a target cursor, a hero's melee run and its number, the run), `remix_surrounded` (the start, the cursor crossed to the right side, a gun shot to the right), `remix_surrounded_nine` (enemies striking from both sides).
+
+**Not built, seen and left**
+
+- A turn in Surrounded is a snap; the hero does not turn while the cursor is on an enemy, only when its action takes the stage.
+- Five heroes in one straight line overlap each other more than on the usual diagonal (the pitch is 82 px, a hero's cell 160).
+- A hero's status icons sit beside its head on the screen's right in every formation, so in a Back Attack they are on the enemies' side.
+- A mirrored enemy's target label can cross the enemy above it (the label is to the arrow's left there).
+- Not looked at in the browser: a spell on all enemies of both sides, a thrown weapon (chakram) and a class with attack moves in a mirrored fight, Surrounded's run, a fight whose art arrives late (the Back Attack's run was looked at: the party runs off the left edge, its dust behind it). The tests cover the projectile's layer and the reach only in units.
 
