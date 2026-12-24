@@ -5,7 +5,9 @@
  * the built atlas: the frame's over cell holds body px at every named point, and every front row of the frame draws it.
  */
 import { describe, expect, it } from 'vitest';
+import { execFile } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { promisify } from 'node:util';
 import { parse } from 'yaml';
 import type { PagedBattleMeta } from '../../src/rendering/battleAtlasPages.js';
 import { readRgbaPng, type RgbaImage } from '../helpers/pngAlpha.js';
@@ -53,6 +55,17 @@ function overNear(s: Sheet, i: number, cx: number, cy: number, r: number): numbe
 }
 
 describe('RA-I-229: the named fists of the over band', () => {
+  it('hero_hw_over selftest passes', async () => {
+    let out = '';
+    try {
+      out = (await promisify(execFile)('python3', ['-I', 'assets-src/gen/hero_hw_over.py'], { encoding: 'utf-8' })).stdout;
+    } catch (e) {
+      const x = e as { code?: number | string; stdout?: string; stderr?: string };
+      throw new Error(`hero_hw_over.py failed (exit ${String(x.code)})\n${x.stdout ?? ''}\n${x.stderr ?? ''}`);
+    }
+    expect(out.trim()).toBe('hero_hw_over: selftest OK');
+  }, 60_000);
+
   it('names the rifleman\'s rear hand on every key of the kneeling shot', () => {
     for (const k of ['mv_kneel_fire_k1', 'mv_kneel_fire_k2', 'mv_kneel_fire_k3']) {
       expect(named.rifleman[k]?.also?.length, k).toBeGreaterThan(0);
