@@ -389,6 +389,7 @@ scriptedEncounters:
   flag: EARTH_CAVE_COMPLETE
   isBoss: true
   postVictoryCutscene: ert_lich_falls
+  preBattleMusic: tension
   message: 'The Sovereign stands, and the cavern walls bulge: two shapes of living rock tear free to stand at his side.'
 ambient:
 - {kind: flame, x: 26, y: 8, ox: 0, oy: 0, style: purple, glow: 30, requiredFlag: EARTH_CRYSTAL_LIT}

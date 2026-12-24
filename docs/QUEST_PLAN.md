@@ -17,7 +17,7 @@ GAP-11 to GAP-13.
 | 2 | P1 Region G5 | G5 for Q2-Q8 is `npm run quest -- --mutate --stage <S>` for each of the tranche's stages. The 2.1 consumption rule also applies to assumed grants. In `--stage` mode, proof (b) removes each assumed grant from the start state in turn (5.1, 5.2, G5) |
 | 3 | P1 Originality metric | The floor-count / boss-floor item is dropped, so the classic floor counts may stay. Originality is judged by layout topology: the stair graph, the branch count, the boss-room position, the floor shape, and the design note. The compass item is information only (4.6) |
 | 4 | P1 Basins | Membership is computed with every patch on. A new check: FIRE's inner water joins EARTH's only when `strait_thaw` is on. Q1-0 pre-seeds both seeds, `outer` in S2 and `inner` in S10 (3.5, 4.1) |
-| 5 | P2 The lock | Only the top-level CLI takes it. `--check-determinism` children skip it through `FFG_WORLD_LOCK_HELD=1`. The wait times out after 30 min, fails loudly and exits 3 (3.5) |
+| 5 | P2 The lock | Only the top-level CLI takes it. `--check-determinism` children skip it through `TF_WORLD_LOCK_HELD=1`. The wait times out after 30 min, fails loudly and exits 3 (3.5) |
 | 6 | P2 `--region` values for the other boxes | `collide: alpha` footprints, `art_coverage` and the `above` nulls outside the rasterised set are copied from the existing compiled `overworld.yaml`, and the job fails if they are stale. The selftest compares the region YAML with the full-compile YAML (3.5, 4.3) |
 | 7 | P2 Opening patches in mutation | An opening patch (`canal`, `strait_thaw`, `wnd_calm`, `north_bridge`) is mutated by forcing it on from the start. Proof (e) must fail for `strait_thaw` and for `wnd_calm` when each is forced on (5.4) |
 | 8 | P2 An 8 h session | W1 starts with the work that decides the risks: Q1-0, then Q1b's locality selftest and memory probe. At the end of the session every W1 tranche commits its work in progress with a result draft. The tonight scope is narrowed and stated (4.0a) |
@@ -471,7 +471,7 @@ danger, not a skip (risk R5).
     be equal.
 - **The compile lock.** Only the top-level `build_map.py` CLI takes it, for any `overworld` compile, full or
   `--region`. It is an exclusive `fcntl.flock("/tmp/tf-world-compile.lock")`.
-  - **Children:** the `--check-determinism` subprocesses run with `FFG_WORLD_LOCK_HELD=1` and skip it, so the check
+  - **Children:** the `--check-determinism` subprocesses run with `TF_WORLD_LOCK_HELD=1` and skip it, so the check
     can't deadlock on its own lock.
   - **Waiting:** a waiter prints `waiting for the world-compile lock` and polls. After 30 min it fails loudly
     (`world-compile lock timeout after 30 min; holder pid <n>`) and exits 3.

@@ -110,6 +110,7 @@ def main() -> None:
     f.keep([KING, *COIL])
     f.encounters_.append({"x": KING[0], "y": KING[1], "npc": "wat_d_sovereign", "enemyIds": ["drowned_sovereign"],
                           "flag": DONE, "isBoss": True, "postVictoryCutscene": "wat_drowned_falls",
+                          "preBattleMusic": "tension",
                           "message": "The king lifts his head. \"You came down through my sea. Then you know it is "
                                      "calm. Stay, and you will never be afraid of a storm again.\""})
     print(f.write_shrine("b5", "Sea Shrine B5: the drowned throne; the throne room lies north of the south "
