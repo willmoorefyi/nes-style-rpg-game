@@ -33,6 +33,8 @@ export interface RemixItemFields {
   /** Pass RE1: what a worn piece adds (a wired trait): max HP, agility, evade, magic defence; hit%, crit and attack
    *  (an armour piece's, added to the weapon's). */
   bonus?: RemixBonus;
+  /** The tomes' trait: the wearer's own damage and heal spells are this many percent stronger (remixPotency.ts). */
+  potency?: number;
   /** Pass RE1, ammunition: the weapon families it works with (its bonus, element and bonusVsFamily count only then). */
   ammoFor?: string[];
   /** Pass RE1, weapons: a status the hit may leave (chance out of 100), the share of damage healed, absorb ignored,

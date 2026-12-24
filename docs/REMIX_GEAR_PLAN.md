@@ -668,3 +668,30 @@ Built as planned, with these differences and calls (mine, for the user's eye):
 - **Known weak spots:** the harps' strings were lost at the atlas's size (fixed 2026-12-24, RA-I-223: the silver harp and the siren's lyre are cut from sheet `w28c`, two bold white strings each at the atlas's size where the render draws four; the old rows are `silver_harp_w28` and `sirens_lyre_w28` in `weapon_shapes.yaml`, retired, not deleted; the mandolin stays on `w28`); the fishing harpoon's shaft is one pixel wide; the tools are cut small (scale 0.33 to 0.35). (The tools were redrawn on 2026-12-24, RA-I-225: sheet `w29c`, scale 0.42, 27 px long and 5 to 12 px thick; the w29 rows are `*_w29` in `weapon_shapes.yaml`.)
 - **Tomes redrawn (RA-I-226, 2026-12-24, factory bead tf-7ul).** The Primer, Grimoire and Lufenian Codex are cut from sheet `w28b` (Gemini web; `w28` stays tracked for the instruments, its tome boxes unused): a flat side view with a cream page edge along the top, the cover (red-brown, purple, sky blue), a darker spine band and a clasp, star or seal. The render was the page's JPEG resized to the guide size, so its cyan grip dot has a soft teal fringe: a shape row's `dot_grow: <render px>` (`weapon_cut.py` `cut_shape`) widens the in-painted area by that much, the grip point staying the dot's centre (3 for the Primer, 5 for the other two). It is the muskets' `dot_halo` (RA-I-228) without the foreground mask; the two were written in parallel and the tomes keep theirs so that the signed-off frames stay px-identical (re-cut with `dot_halo: 5` the Codex's page edge loses its cream). The tomes are 15 x 11 to 17 x 13 px (were 16 x 12 to 18 x 14), the grip within 1 px; every other weapon's frames are px-identical; `hero_hw_frames.json` `weapons.files` re-pinned. Known weak spot: the Grimoire's star is three to four px and reads as a glint, and the spine band is one to two px.
 - Scenarios: `remix_weapons_rw_a`, `remix_weapons_rw_b`. Captures: `$TF_WIP_DIR/review/rw-weapons/moves/`.
+
+## 15. The off-hand traits (factory bead tf-wre, 2026-12-24)
+
+Nine off-hand records carried `pending: trait` (the card shows the trait's words and nothing reads them). Three are wired; **six are left**.
+
+**Wired: the tomes.** A new item field `potency` (percent): the wearer's own damage spells on a Remix enemy and heal spells (in battle and on the field) are that much stronger (`src/battle/remix/remixPotency.ts`, read by `remixSpellOn` and `remixHealOf`). The roll is the same; the factor comes after it; a cast from a worn item (`viaItem`) gains nothing, and a spell on an immune target stays at 0. The Codex's "resists status" is the existing `resist: [status]` (the protection category of sleep, paralysis, blind, silence, fear, confuse and Slow, for spells and for an enemy's touch), nothing new. The help line says `Spells +N%` and `Resists status`. Numbers are starting values (decided by the worker, not measured against the AB bands: the kit harness's mages may now pick a tome).
+
+| Piece | Stage | Wired as | Sold at |
+|---|---|---|---|
+| Primer | 2 | `potency: 10` | Pravoka armour |
+| Grimoire | 5 | `potency: 15` | Crescent Lake armour |
+| Lufenian Codex | 7 | `potency: 20`, `resist: [status]` | Onrac and Gaia armour |
+
+No monster drops a tome yet (the no-dropper pin of `tests/data/remixWorld.test.ts` is re-baselined with them). Tests: `tests/battle/remix/remixTomes.test.ts`.
+
+**Left pending (6), and why.** A pending piece stays in no shop, chest or drop.
+
+| Piece | Trait | Why it waits |
+|---|---|---|
+| Mandolin | Songs stronger | The bard line has no song ability: `abilities.yaml` covers the twelve classes of the first abilities pass (`docs/REMIX_ABILITIES_PLAN.md`), and the bard is not one of them. |
+| Silver Harp | Songs stronger, magic defence up | The same. Its magic defence half could be a `bonus: {magicDefense}` today, but the piece would then be sold with a card that promises stronger songs; it is wired whole with the songs. |
+| Siren's Lyre | Songs stronger and last longer | The same; "last longer" needs a song's duration. |
+| Tool Roll | Devices and remedies stronger | The tinker's devices, the clockmaker's and the apothecary's remedies (Mix) are abilities that do not exist yet (section 7: "the tinker's Tools ... and the apothecary's Mix stay abilities"). "Remedies" is not read as the party's potions: that would be a new rule, not this trait. |
+| Mythril Tools | Devices and remedies stronger | The same. |
+| Master's Kit | Stronger, and shorter cooldowns | The same; the cooldowns are those devices' (the items' cooldowns are party-wide by item id, `remixCooldowns.ts`, and belong to no wearer). |
+
+When a song, device or remedy ability lands, its pass gives the instrument or kit a field in the tomes' way (a number on the record, read by the ability), removes the mark, sells the piece and lowers the pin of `tests/data/remixWorld.test.ts` (6).

@@ -16,7 +16,7 @@ Remix is an overlay. No layout script, generated map or compiled map is edited f
 
 | File | Holds | Edited |
 |------|-------|--------|
-| `items.yaml` | The 143 Remix records: `stage` (G1 to G8), `family` or `line`, `price`, a weapon's own `hit` and `crit`; optional `weight`, `resist`, `plural`, `article`, `pending`. | by hand |
+| `items.yaml` | The 143 Remix records: `stage` (G1 to G8), `family` or `line`, `price`, a weapon's own `hit` and `crit`; optional `weight`, `resist`, `potency`, `plural`, `article`, `pending`. | by hand |
 | `access.yaml` | Who equips what, classic gear included: class lines, weapon families, armour lines, `classic` (a classic armour piece's line), `unarmed`, `retune`. | by hand |
 | `shops.yaml` | The Remix shop records: the classic stock in its order, then the town's stage. | by hand |
 | `treasure-rules.yaml` | The seed, the dungeon groups (maps shallow to deep) with their stage, `unique` and `fixed` (item -> group and chest flag), `keep`. | by hand |
@@ -29,7 +29,7 @@ Remix is an overlay. No layout script, generated map or compiled map is edited f
 - **Class records are read after the mode is applied.** The mode select applies it before party creation opens; a save load before the party is rebuilt. `getClass`, `getAll` and `getAllClasses` all go through the overlay.
 - **Chests.** A chest changes only if it held a consumable; a unique may take a gold chest. Beyond the authored rows only chests of a consumable a shop sells change, at most half of a group's (one at least). Never a gear or key chest, a guarded or `showIf` chest, or a chest whose classic item an NPC of its map names.
 - **Uniques.** Each in the chest its rule names, on the deeper half of its dungeon where that half has a usable chest; never sold or dropped; not in the sell list; "the" in its pickup line.
-- **Pending.** A record with `pending` (an off-hand piece with no stat) is in no shop, chest or drop. Every other item is sold or unique.
+- **Pending.** A record with `pending` (an off-hand piece with no stat) is in no shop, chest or drop. Every other item is sold or unique. Six are left (the instruments and the kits, which wait for song, device and remedy abilities); the tomes are wired by `potency` (`docs/REMIX_GEAR_PLAN.md` 15).
 - **Classic.** With the mode Classic no Remix id resolves, a classic item and class are the classic objects, the four Remix-only shops are closed. A new classic file that imports a Remix module must be listed in `remixIsolation.test.ts`.
 
 ## Adding things
