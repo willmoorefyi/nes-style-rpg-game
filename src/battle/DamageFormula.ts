@@ -1,6 +1,6 @@
 import { magicElementMultiplier, type ElementalProfile, type ElementRelation, type ElementType } from './Elements.js';
 
-/** The original (NES) battle formulas. Every roll goes through the injected `rng` (0 ≤ rng() < 1). */
+/** The NES original's battle formulas. Every roll goes through the injected `rng` (0 ≤ rng() < 1). */
 
 /** Base of the physical hit roll: chance = (168 + hit% − evade) / 200. */
 const PHYSICAL_HIT_BASE = 168;
@@ -84,7 +84,7 @@ export function physicalAttack(
 
 /**
  * True when a spell connects / a status spell lands: (base + accuracy − magic defence) / 200. The base is 148;
- * the original's raises it to 188 against an element the target is weak to and sets it to 0 against one it resists.
+ * the original raises it to 188 against an element the target is weak to and sets it to 0 against one it resists.
  */
 export function statusHits(accuracy: number, magicDefense: number, rng: () => number = Math.random,
   relation: ElementRelation = 'normal'): boolean {
