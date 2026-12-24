@@ -80,6 +80,97 @@ describe('SNES-route music tracks (MUSIC_PLAN 5.6)', () => {
   });
 });
 
+describe('Music tranche 3, front of house (MUSIC_PLAN 4, 8): title, opening, menu, shop, inn', () => {
+  const report = scoreCheck();
+  const TRANCHE = ['title', 'opening', 'menu', 'shop', 'inn'];
+  const src = (file: string) => readFileSync(`assets-src/audio/${file}`, 'utf-8');
+
+  it.each(TRANCHE)('%s is on the SNES route (it sets max_voices), in the manifest and built', (id) => {
+    expect(Object.keys(report), id).toContain(id);
+    expect(report[id].problems).toEqual([]);
+    expect(Object.keys(manifest.music)).toContain(id);
+    expect(existsSync(pathOf(manifest.music[id]))).toBe(true);
+  });
+
+  it('the rows of the plan: tempo by length, the opening loops from the end of its four bars, the inn is a one-shot of about 7 s', () => {
+    expect(report.title.seconds).toBeCloseTo((24 * 4 * 60) / 76, 1);
+    expect(report.opening.loop_start).toBeCloseTo((4 * 4 * 60) / 92, 4);
+    expect(report.opening.seconds - report.opening.loop_start).toBeCloseTo((28 * 4 * 60) / 92, 1);
+    expect(report.menu.seconds).toBeCloseTo((20 * 4 * 60) / 80, 1);
+    expect(report.shop.seconds).toBeCloseTo((32 * 4 * 60) / 126, 1);
+    expect(report.inn.loop).toBe(false);
+    expect(report.inn.seconds).toBeGreaterThan(6);
+    expect(report.inn.seconds).toBeLessThan(8);
+    const opening = manifest.music.opening;
+    expect(typeof opening === 'string' ? 0 : opening.loopStart).toBe(report.opening.loop_start);
+  });
+
+  it('the old songs are kept in songs_legacy_front.py and are not registered', () => {
+    const legacy = src('songs_legacy_front.py');
+    for (const id of ['title', 'shop', 'opening', 'menu']) expect(legacy, id).toContain(`def ${id}() -> Song:`);
+    expect(legacy).not.toMatch(/^ALL = /m);
+    for (const use of ['songs_legacy_front.LEGACY', 'songs_legacy_front,', 'songs_legacy_front)']) expect(src('__init__.py')).not.toContain(use);
+  });
+
+  it('the menu and the title play the crystal figure of the plan (root, fifth, ninth, third), never a closed 1-2-3-5 run', () => {
+    expect(src('songs_front.py')).toContain('Held(Fig(CRYSTAL, step=0.5');
+    expect(src('songs_demo.py')).toContain('CRYSTAL = [(0, "r"), (0, "5"), (1, "2"), (1, "3"), (1, "5"), (2, "2"), (2, "3"), (2, "5"),');
+  });
+});
+
+describe('Music tranche 5, travel (MUSIC_PLAN 4, 8, 10): overworld, ship, airship, keyitem', () => {
+  const report = scoreCheck();
+  const TRANCHE = ['overworld', 'ship', 'airship', 'keyitem'];
+  const src = (file: string) => readFileSync(`assets-src/audio/${file}`, 'utf-8');
+  const loopStart = (id: string) => { const e = manifest.music[id]; return typeof e === 'string' ? 0 : e.loopStart; };
+
+  it.each(TRANCHE)('%s is on the SNES route (it sets max_voices), in the manifest and built', (id) => {
+    expect(Object.keys(report), id).toContain(id);
+    expect(report[id].problems).toEqual([]);
+    expect(Object.keys(manifest.music)).toContain(id);
+    expect(existsSync(pathOf(manifest.music[id]))).toBe(true);
+  });
+
+  it('the rows of the plan: tempo by length, the loops of 86, 71 and 63 s, the introductions of 2 and 4 bars', () => {
+    expect(report.overworld.loop_start).toBeCloseTo((2 * 4 * 60) / 112, 4);
+    expect(report.overworld.seconds - report.overworld.loop_start).toBeCloseTo((40 * 4 * 60) / 112, 1);   // 85.7 s
+    expect(report.ship.loop_start).toBe(0);
+    expect(report.ship.seconds).toBeCloseTo((64 * 2 * 60) / 108, 1);          // 6/8: two dotted beats a bar, 71.1 s
+    expect(report.airship.loop_start).toBeCloseTo((4 * 4 * 60) / 152, 4);
+    expect(report.airship.seconds - report.airship.loop_start).toBeCloseTo((40 * 4 * 60) / 152, 1);       // 63.2 s
+    for (const id of ['overworld', 'airship']) expect(loopStart(id), id).toBe(report[id].loop_start);
+    expect(loopStart('ship')).toBe(0);
+  });
+
+  it('keyitem is a one-shot of about 3 s, and the field waits for it that long and a breath', () => {
+    expect(report.keyitem.loop).toBe(false);
+    expect(report.keyitem.seconds).toBeGreaterThan(2.7);
+    expect(report.keyitem.seconds).toBeLessThan(3.3);
+    const watch = readFileSync('src/scenes/exploration/keyItemWatch.ts', 'utf-8');
+    const ms = Number(/KEY_ITEM_JINGLE_MS = (\d+);/.exec(watch)?.[1]);
+    expect(ms).toBeGreaterThanOrEqual(report.keyitem.seconds * 1000);
+    expect(ms - report.keyitem.seconds * 1000).toBeLessThan(400);
+    expect(watch).toContain("KEY_ITEM_JINGLE = 'keyitem'");
+  });
+
+  it('the old songs are kept in songs_legacy_travel.py and are not registered', () => {
+    const legacy = src('songs_legacy_travel.py');
+    for (const id of ['overworld', 'ship', 'airship']) expect(legacy, id).toContain(`def ${id}() -> Song:`);
+    expect(legacy).not.toMatch(/^ALL = /m);
+    for (const use of ['songs_legacy_travel.LEGACY', 'songs_legacy_travel,', 'songs_legacy_travel)']) expect(src('__init__.py')).not.toContain(use);
+    expect(src('songs_field.py')).not.toContain('def overworld');
+  });
+
+  it('the songs quote the plan: the main theme of songs_front.py, the party motif in sequence and as the ostinato', () => {
+    const travel = src('songs_travel.py');
+    expect(travel).toContain('from .songs_front import THEME_1, THEME_2');
+    expect(travel).toContain('(P(THEME_1) + P(THEME_2)).transpose(-3)');                    // the airship: the theme on E
+    expect(travel).toContain('"A5:8 B5:8 E6:4 C6:2  F5:8 G5:8 C6:4 A5:2  G5:8 A5:8 D6:4 B5:2  C6:8 D6:8 G6:4 E6:2"');   // 1 2 5 3 on Am, F, G, C
+    expect(travel).toContain('PHRASE = "F#5:4 E5:8 D5:4 A5:8  D6:2 C#6:8 B5:8  A5:4 G5:8 F#5:4 E5:8  "');             // the theme's bars 5 to 8 in 6/8
+    expect(src('songs_jingles.py')).toContain('lead=P("C5:8 D5:8 G5:4 E5:2")');             // the party motif itself
+  });
+});
+
 describe('SNES-route voices (MUSIC_PLAN 5.1; assets-src/audio/check_voices.py)', () => {
   const voices = report<VoiceRow>('check_voices.py');
   const NEW = ['s_tremolo', 's_pipeorgan', 's_clarinet', 's_glock'];

@@ -165,20 +165,20 @@ The track list (section 4) names the motif of every track. The rule of thumb: th
 
 | Id | Status | Type | BPM, metre | Key | Lead / backing | Bass and drums | Motif | Len, loop |
 |----|--------|------|-----------|-----|----------------|----------------|-------|-----------|
-| `title` | live, **demo** `demo_title` | Title, prelude | 76, 4/4 | G major | Harp alone; flute, then strings with horn; music box close; choir and string pad | Held fretless; none | Crystal figure; main theme in full; party motif (close) | 76, whole file |
-| `opening` | live | Opening (the bridge) | 92, 4/4 | D major | Trumpet and strings in octaves; horn counter; harp | Walking bass; snare march, timpani | Main theme in full, as an anthem | 70, intro 4 bars |
-| `overworld` | live | Overworld | 112, 4/4 | C major, B section in A minor | Strings melody, horn answers, flute doubling; harp figure | Root-fifth fretless; soft snare march | Main theme varied (A); party motif in sequence (B) | 86, intro 2 bars |
-| `ship` | live | Ship | 108 dotted, 6/8 | D major (Mixolydian turns) | Horn melody, strings; harp waves | Rocking root-fifth; snare rolls, crash | Main theme, second phrase | 71 |
-| `airship` | live | Airship | 152, 4/4 | E major, lift to F# | Trumpet lead; sixteenth string ostinato; brass stabs | Driving slap eighths; full kit | Party motif (ostinato rhythm); main theme, triumphant | 63, intro 4 bars |
+| `title` | live, **built** (tranche 3; **demo** `demo_title`) | Title, prelude | 76, 4/4 | G major | Harp alone; flute, then strings with horn; music box close; choir and string pad | Held fretless; none | Crystal figure; main theme in full; party motif (close) | 76, whole file |
+| `opening` | live, **built** (tranche 3) | Opening (the bridge) | 92, 4/4 | D major | Trumpet and strings in octaves; horn counter; harp | Walking bass; snare march, timpani | Main theme in full, as an anthem | 73, intro 4 bars |
+| `overworld` | live, **built** (tranche 5) | Overworld | 112, 4/4 | C major, B section in A minor | Strings melody, horn answers, flute doubling; harp figure | Root-fifth fretless, walking in quarters; soft snare march | Main theme varied (A); party motif in sequence (B) | 86, intro 2 bars |
+| `ship` | live, **built** (tranche 5) | Ship | 108 dotted, 6/8 | D major (Mixolydian turns) | Horn melody, strings; harp waves | Rocking root-fifth; snare rolls, crash | Main theme, second phrase | 71, whole file |
+| `airship` | live, **built** (tranche 5) | Airship | 152, 4/4 | E major, lift to F# | Trumpet lead; sixteenth string ostinato; brass stabs | Driving slap eighths; full kit | Party motif (ostinato rhythm); main theme, triumphant | 63, intro 4 bars |
 | `town` | live, built (tranche 4); **demo** `demo_town` | Town (Cornelia, Pravoka) | 104, 4/4 | F major | Oboe tune, flute answer and descant; pizzicato off-beats, harp, string pad | Stepping fretless; shaker and soft kick (the sampled kit) | Party motif (bar 1); main theme cell (close) | 65, whole file |
 | `town_elf` | live, built (tranche 4) | Town (Elfheim) | 88, 3/4 | E major (Lydian touches) | Flute over harp; music box octave; choir pad | Held fretless; none | Crystal figure, fragments | 65 |
 | `town_blight` | live, built (tranche 4) | Town (Melmond, blighted) | 72, 4/4 | D minor | Oboe and piano; strings in the second half | Descending fretless; none | Loss motif; town tune's head in the minor | 67 |
 | `town_far` | live, built (tranche 4) | Town (Crescent Lake, Onrac, Gaia, Lufenia) | 96 dotted, 6/8 | Bb major | Flute tune; pizzicato, harp | Rocking fretless; hand drum (two toms), shaker (the kit's closed hat) | Party motif, inverted | 62 |
 | `castle` | live, built (tranche 4) | Castle | 84, 4/4 | Bb major | Brass processional; strings counter; harp | Walking bass; timpani, snare ruffs | Main theme, bars 5 to 8, broadened | 69 |
-| `shop` | live | Shop | 126 swung, 4/4 | C major | Pizzicato and oboe; music box | Slap two-beat; rim (closed hat), shaker | Party motif's rhythm only | 61 |
-| `inn` | new | Inn jingle | 80, 4/4 | F major | Music box and harp; string pad | None | Party motif as a cadence | 7, one-shot |
-| `menu` | live | Menu | 80, 4/4 | Eb major | Harp; choir pad; music box | Held bass; none | Crystal figure, half speed | 60 |
-| `keyitem` | new | Key-item fanfare | 132, 4/4 | C major | Brass in thirds; harp run | Timpani | Party motif | 3, one-shot |
+| `shop` | live, **built** (tranche 3) | Shop | 126 swung, 4/4 | C major | Pizzicato and oboe; music box | Slap two-beat; rim (closed hat), shaker | Party motif's rhythm only | 61 |
+| `inn` | live, **built** (tranche 3) | Inn jingle | 80, 4/4 | F major | Music box and harp; string pad | None | Party motif as a cadence | 7, one-shot |
+| `menu` | live, **built** (tranche 3) | Menu | 80, 4/4 | Eb major | Harp; choir pad; music box | Held bass; none | Crystal figure, half speed | 60 |
+| `keyitem` | live, **built** (tranche 5) | Key-item fanfare | 132, 4/4 | C major | Brass in thirds; harp run | Timpani | Party motif | 3, one-shot |
 | `dungeon` | live | Dungeon | 92, 4/4 | C minor (Phrygian second) | Oboe line; tremolo strings; pizzicato | Fretless ostinato, 2 bars; low tom | Fiend motif, first bar only, in the ostinato | 63 |
 | `cave` | live | Cave | 76 dotted, 6/8 | E minor (Dorian) | Flute, late entry; harp ostinato; music-box drips | Harp is the bass; none | Crystal figure in the minor | 63 |
 | `volcano` | live | Dungeon (fire, earth) | 120, 4/4 | D minor | Brass in octaves; string ostinato | Slap pedal; toms and timpani | Fiend motif's rhythm | 64 |
@@ -325,10 +325,61 @@ Each is its own task, labelled for the user's sign-off, with a reference page th
 | 0 | Engine (built 2026-12-24) | `loopStart` (manifest, `AudioManager`, renderer), `listen.py`, the kit as samples, the missing patches |
 | 1 | Battle set | `battle`, `battle_remix`, `boss`, `victory`, `gameover` |
 | 2 | The great foes | `fiend`, `chaos`, `chaos_final` |
-| 3 | Front of house | `title`, `opening`, `menu`, `shop`, `inn` |
+| 3 | Front of house (built 2026-12-24, section 9) | `title`, `opening`, `menu`, `shop`, `inn` |
 | 4 | Towns and castle (built 2026-12-24, for sign-off) | `town`, `town_elf`, `town_blight`, `town_far`, `castle` |
-| 5 | Travel | `overworld`, `ship`, `airship`, `keyitem` |
+| 5 | Travel (built 2026-12-24, section 10) | `overworld`, `ship`, `airship`, `keyitem` |
 | 6 | Depths | `dungeon`, `cave`, `volcano`, `temple` |
 | 7 | Heights and the end | `sky`, `past`, `ending` |
 | 8 | Sites | `site_grave`, `site_wild`, `site_works` |
 | 9 | Story cues | `sad`, `tension`, `crystal` |
+
+---
+
+## 9. Tranche 3 as built: front of house (2026-12-24)
+
+Five tracks on the SNES route, in `assets-src/audio/songs_front.py` (`title`, `opening`, `menu`) and `songs_rooms.py` (`shop`, `inn`). The four songs these ids played before are kept, unregistered, in `songs_legacy_front.py` (`LEGACY`, never built). `inn` is new: in `MUSIC_NAMES` and the manifest, a one-shot.
+
+| Id | BPM, key | Form | Voices | Length | What it is |
+|----|----------|------|--------|--------|------------|
+| `title` | 76, G major | Harp 4, theme 8, theme 8, close 4 | 7 | 75.8 s, whole file | `demo_title` under the live id, unchanged: no change was asked for on the plan's task. |
+| `opening` | 92, D major | Intro 4 (once), A 8, B 8, A' 8, turn 4 | 8 | 83.5 s, loop 73.0 s from 10.43 s | The main theme as a march: trumpet over a horn line, the strings' middle on the theme's cell in B minor, trumpet and strings in octaves, the cell falling by step to the dominant. Snare (the sampled kit), pitched timpani (`s_timpani` on root and fifth), walking fretless, harp. |
+| `menu` | 80, Eb major | A 8, B 8, close 4 | 6 | 60.0 s, whole file | The crystal figure in eighths, two bars a chord (`Held(Fig(CRYSTAL, step=0.5))`), held bass, choir; a music box in long notes from bar 9. |
+| `shop` | 126 swung, C major | A 8, A' 8, B 8, A'' 8 | 6 | 61.0 s, whole file | Oboe tune on the party motif's rhythm (not its notes), slap bass on one and three, pizzicato on two and four, swung closed hat and rim; the music box doubles, then leads the middle. |
+| `inn` | 80, F major | 2 bars and a tail | 5 | 7.2 s, one-shot | The party motif twice as ii7 - V7 - I (G A D Bb, then F G C A) on the music box, harp and string pad. |
+
+Decisions of the build:
+
+- **The opening's loop is 28 bars (73.0 s), not the row's 70**: the theme is eight bars, so the forms that fit are 24 bars (62.6 s) or 28. The row now says 73.
+- **The inn's jingle is two bars**, not the "3 to 4" of 1.3: at 80 the row's 7 s is two bars and a tail.
+- **Two generators the DSL lacked**, each in the module that uses it: `Held` (`songs_front.py`: a chord written over several bars is one chord held that long, for a figure, a pad or a bass; the chord string cannot write more than six beats) and `Swing` (`songs_rooms.py`: percussion at any beat position; `Drums` has four even steps a beat).
+- **No chord of the menu has a ninth outside the key**: the crystal figure plays the chord's ninth, so the mediant (G minor in Eb) is not used.
+- **No slash chord under a walking bass** (`opening`): `Bass` counts its third and fifth from the bass note, which under `D/F#` is not the chord's.
+- **The snare only ghosts the downbeat in `opening`**: a full stick attack on the loop point measured 0.99 of an ordinary step after encoding (the limit is 1); ghosted it is 0.47.
+- **The inn's rest lasts as long as the jingle.** `InnScene` plays `inn` once (`playMusic('inn', false)`) as the screen fades, and holds the black screen `INN_JINGLE_FRAMES` (400 frames; 7 s with the fade) instead of 60; confirm still skips. With audio off (`?mute=1`) nothing plays and the hold is the old 60 frames. The field's track comes back when the scene pops (`ExplorationScene.onResume`). Tests: `tests/scenes/InnScene.test.ts`, `tests/data/musicTracks.test.ts`.
+
+Check results (`check_tracks.py title opening menu shop inn --built --twice`): all five pass; peak -3.1 to -2.9 dBFS; RMS -17.5, -17.5, -18.2, -19.9, -18.2 dBFS; seam jump 0.11, 0.47 (entry 0.73), 0.07, 0.30 of an ordinary step; energy above 16.5 kHz under -72 dB; two builds byte-identical. No other `.ogg` changed. As in section 6, the composer cannot hear: the tunes are the user's call at sign-off.
+
+---
+
+## 10. Tranche 5 as built: travel (2026-12-24)
+
+Four tracks on the SNES route, in `assets-src/audio/songs_travel.py` (`overworld`, `ship`, `airship`) and `songs_jingles.py` (`keyitem`). The three songs these ids played before are kept, unregistered, in `songs_legacy_travel.py` (`LEGACY`, never built). `keyitem` is new: in `MUSIC_NAMES` and the manifest, a one-shot.
+
+| Id | BPM, key | Form | Voices | Length | What it is |
+|----|----------|------|--------|--------|------------|
+| `overworld` | 112, C major | Intro 2 (once), A 16, B 16, A' 8 | 8 | 90.0 s, loop 85.7 s from 4.29 s | The main theme varied on the strings: the cell (E D C, up to G) is kept, its landings turn upward, its second half moves the cell to F, Bb and A minor; a horn answers in every fourth bar. The middle is the party motif in sequence in A minor (on Am, F, G, C) on the flute, then on the strings under a flute descant, and a walk back to the dominant. The reprise is the theme's eight bars with the flute an octave above. Fretless bass walking root, fifth and octave in quarters, harp figure, a ghosted snare march. |
+| `ship` | 108 dotted, 6/8, D major | A 16, B 8, A' 16, B 8, A'' 16 | 8 | 71.1 s, whole file | The theme's second phrase (its bars 5 to 8) in 6/8 on the horn, an octave under the written line; the answer turns Mixolydian (the cell on C major). The strings lead a broad middle and end it on a rising arpeggio; in the last A horn and strings sing the phrase in octaves. Rocking root and fifth, a harp in waves, a snare roll every eighth bar and a crash where each reprise begins. |
+| `airship` | 152, E major, lifting to F# | Intro 4 (once), A 16, B 8, A' 16 in F# | 8 | 69.5 s, loop 63.2 s from 6.32 s | A string ostinato in sixteenths whose pitch changes in the party motif's rhythm, on its degrees (1 2 5 3 of each chord), starts alone. The trumpet states the theme's eight bars and a second strain of its cell rising by leaps; the strings lead a middle that climbs to C# major; the theme returns a tone higher with the strings an octave below and turns home through A and B7. Slap bass in eighths, brass stabs off the beat, the full sampled kit. |
+| `keyitem` | 132, C major | 1 bar and a tail | 4 | 3.0 s, one-shot | The party motif once (C D G E) as IV - V - I: trumpet over a second brass voice a third below, a harp run in sixteenths, pitched timpani on the dominant and home. |
+
+Decisions of the build:
+
+- **The ship is written as 3/4 at 162**, the way the engine writes 6/8 (an eighth is `:8`, a dotted quarter `:4.`): 64 bars of two dotted beats at 108.
+- **The horn sings an octave under the row's "melody" register.** Written in the fifth octave the phrase sat above a horn's range; it is played from F#4, and the strings double it an octave above in the last A.
+- **The airship's scale check is E major and F# major together** (a song has one scale): a note of either key passes in either half. Its top note is F#6 (the theme's octave leap after the lift); the second strain was kept under that.
+- **The airship's ostinato is its own small generator** (`Ostinato`, in `songs_travel.py`): `Fig` plays one degree a step and has no accents.
+- **No loop point carries a hard stick attack**: the snare only ghosts the downbeat in `overworld` and `ship`; the airship's loop point has the crash and kick, as the battle demo's has.
+- **Two parts raised after measuring**: the airship's ostinato sat at -30 dB before the effects (it is the track's signature: +3 dB), the ship's snare at -32 dB (+2 dB).
+- **The key-item fanfare is played by the field's music resolver, which watches the bag** (`src/scenes/exploration/keyItemWatch.ts`, `fieldMusic.ts`'s `tick`). A key item arrives by a chest, an NPC's gift or trade, a cutscene's `give_item` or a guarded chest after its fight; one look at the bag every field frame covers them all, and the files of those routes (two of them at their line ceilings) are untouched. The first look at a bag only notes it, so a load is not a pickup. The fanfare plays once (`playMusic('keyitem', false)`); the field's track waits `KEY_ITEM_JINGLE_MS` (3.2 s) and then returns: under the dialog if it is still open (the interrupted track, which may be a cutscene's), else on the next free frame. The track starts again from its beginning, as after a battle. A cutscene's `music` step ends the wait. With audio off nothing plays. Tests: `tests/scenes/keyItemJingle.test.ts`, `tests/data/musicTracks.test.ts`.
+
+Check results (`check_tracks.py overworld ship airship keyitem --built --twice`): all four pass; peak -3.1 to -2.9 dBFS; RMS -16.6, -17.0, -17.2, -15.2 dBFS; seam jump 0.48 (entry 0.84), 0.26, 0.59 (entry 0.70) of an ordinary step; energy above 16.5 kHz under -80 dB; two builds byte-identical. No other `.ogg` changed. As in section 6, the composer cannot hear: the tunes are the user's call at sign-off.

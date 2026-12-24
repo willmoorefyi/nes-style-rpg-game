@@ -338,33 +338,37 @@ def erase(rgb: np.ndarray, fg: np.ndarray, rod: np.ndarray, k: float) -> tuple[n
     H, W = rod.shape
     filled = np.zeros_like(rod)
     lim = int(math.ceil(FILL_SPAN * k)) + 1
-    for y, x in zip(*np.nonzero(rod)):
-        best = None
-        for dy, dx in ((0, 1), (1, 0), (1, 1), (1, -1)):
-            ends = []
-            for sg in (-1, 1):
-                for s in range(1, lim):
-                    yy, xx = y + sg * dy * s, x + sg * dx * s
-                    if not (0 <= yy < H and 0 <= xx < W):
-                        ends.append(None)
-                        break
-                    if not rod[yy, xx]:
-                        ends.append((yy, xx, s))
-                        break
-                else:
-                    ends.append(None)
-            if None in ends:
-                continue
-            span = ends[0][2] + ends[1][2]
-            if best is None or span < best[0]:
-                best = (span, ends[0][:2], ends[1][:2])
-        if best is None:
-            continue
-        _s, a, b = best
-        if body[a] and body[b]:
-            ca, cb = rgb[a].astype(int), rgb[b].astype(int)
-            out[y, x] = ca if np.abs(ca - cb).sum() < 24 or ca.sum() <= cb.sum() else cb
-            filled[y, x] = True
+    ys, xs = np.nonzero(rod)
+    n = len(ys)
+    # every rod px at once (a per-px walk took seconds a render): per direction, the first non-rod px each way
+    best = np.full(n, 2 * lim, np.int64)           # the shortest crossing so far (the first direction wins a tie)
+    ends = np.zeros((2, 2, n), np.int64)           # [end, y / x] of that crossing
+    for dy, dx in ((0, 1), (1, 0), (1, 1), (1, -1)):
+        dist = np.zeros((2, n), np.int64)          # 0: no end this way (the canvas edge, or rod past the span)
+        for i, sg in enumerate((-1, 1)):
+            live = np.arange(n)
+            for s in range(1, lim):
+                if not len(live):
+                    break
+                yy, xx = ys[live] + sg * dy * s, xs[live] + sg * dx * s
+                inside = (yy >= 0) & (yy < H) & (xx >= 0) & (xx < W)
+                on = np.zeros(len(live), bool)
+                on[inside] = rod[yy[inside], xx[inside]]
+                dist[i, live[inside & ~on]] = s
+                live = live[on]
+        span = dist[0] + dist[1]
+        take = (dist[0] > 0) & (dist[1] > 0) & (span < best)
+        best[take] = span[take]
+        for i, sg in enumerate((-1, 1)):
+            ends[i, 0, take] = ys[take] + sg * dy * dist[i, take]
+            ends[i, 1, take] = xs[take] + sg * dx * dist[i, take]
+    got = best < 2 * lim
+    (ay, ax), (by, bx) = ends[0], ends[1]
+    got[got] = body[ay[got], ax[got]] & body[by[got], bx[got]]
+    ca, cb = rgb[ay[got], ax[got]].astype(int), rgb[by[got], bx[got]].astype(int)
+    use_a = (np.abs(ca - cb).sum(axis=1) < 24) | (ca.sum(axis=1) <= cb.sum(axis=1))
+    out[ys[got], xs[got]] = np.where(use_a[:, None], ca, cb)
+    filled[ys[got], xs[got]] = True
     out[rod & ~filled] = KEY
     return out, filled
 

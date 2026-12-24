@@ -2453,7 +2453,7 @@
    "id": "ra-rd-abyssal_knight"
   },
   "aeronaut": {
-   "doc": "docs/REMIX_GEAR_PLAN.md",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "acfe93820a6e40e2f9636ba5c4e654b96d7f9c4d",
    "frames": {
     "atk_follow": "cfd84933.6be9605e.54c79d92",
@@ -2498,8 +2498,8 @@
     "walk_c": "c29c815e.711da1fc.2490d31d",
     "walk_d": "09cbbdd4.711da1fc.ac62cc56"
    },
-   "hold": "00eab48d78ac8bd45332a7704857f6275e9d3acf",
-   "id": "ra-rg-merge-aeronaut"
+   "hold": "3dec39953aee82f3f94fb15abc379e8490d5fa06",
+   "id": "ra-i-229-aeronaut"
   },
   "android": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
@@ -3702,7 +3702,7 @@
    "id": "ra-f2-gravity_adept-d2"
   },
   "hunter": {
-   "doc": "docs/REMIX_GEAR_PLAN.md",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "a586b91c8a38793f85be7f30078223e8cd454c96",
    "frames": {
     "atk_follow": "bf05cafb.711da1fc.66df1428",
@@ -3747,8 +3747,8 @@
     "walk_c": "0a3b12d4.711da1fc.2a2da39d",
     "walk_d": "87c616b6.711da1fc.1b6ea463"
    },
-   "hold": "7c4e032e0364fa7f9d6ee40da44cce3d449e4a6e",
-   "id": "ra-rg-merge-hunter"
+   "hold": "5c51830237c2cbbd5c27bbb45417a6780ec6b0f8",
+   "id": "ra-i-229-hunter"
   },
   "inquisitor": {
    "doc": "docs/REMIX_GEAR_PLAN.md",
@@ -4409,7 +4409,7 @@
    "id": "ra-sr-plague_doctor"
   },
   "ranger": {
-   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "f7ff804860cb49daf0efe50c280ecace546a46e4",
    "frames": {
     "atk_follow": "04bafe4a.711da1fc.a8c5d6c7",
@@ -4460,8 +4460,8 @@
     "walk_c": "7ef9384f.711da1fc.8d417e46",
     "walk_d": "4dbad652.711da1fc.1c87e755"
    },
-   "hold": "672b5be1187941aedc608cfe42957bb505e830c9",
-   "id": "ra-rd-ranger"
+   "hold": "0122e5ebd37353e95afb1b12ae777d02b936958a",
+   "id": "ra-i-229-ranger"
   },
   "red_mage": {
    "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (third review, bare copies batch 3)",
