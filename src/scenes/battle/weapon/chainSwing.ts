@@ -4,6 +4,8 @@
  * key and bridge the handle follows the hand and the head swings on its link: it trails the handle's turn since the
  * frame before (in play order; READY before the first), pulled down a little by its weight, and never passes the
  * floor. A handle that has hardly turned lets the head hang (twoStick.ts `twoStickLayout`, as at rest).
+ * Follow-up (factory bead tf-9cb): the off hand's flail of a dual move (`place: off`) swings the same way at the off
+ * grip, and each hand is taut on its own hit key only (the move's effect with that `hand`).
  * Data: weapon-motion.yaml `twoStick.swing`. Native px of the hero's cell, 32-angle indices (0 = screen-left, 8 = up).
  */
 import { MOVE_FRAME, moveFrames, type AttackMove } from '../../../types/attackMoves.js';
@@ -17,15 +19,24 @@ import { classOfSheet } from './weaponProfiles.js';
 const HALF = WEAPON_ANGLES / 2;
 const wrap = (a: number): number => ((a % WEAPON_ANGLES) + WEAPON_ANGLES) % WEAPON_ANGLES;
 
+/** The key a hand's weapon is taut on: the key of the step of the move's effect with that `hand`, else of the
+ *  move's hit step (a move whose effects name no hand, or not this one). */
+export function tautKey(move: AttackMove, hand: 'main' | 'off' = 'main'): number {
+  const own = move.effects.find((e) => e.hand === hand)?.step;
+  const step = typeof own === 'number' ? Math.max(1, Math.min(move.sequence.length, own)) : hitStep(move);
+  return move.sequence[step - 1].key;
+}
+
 /** The frame shown before swing frame `frame` of class `cls` (READY before the move's first), or null: `frame` is
- *  no move frame of the class, or it is the move's hit key (the weapon is taut there). */
-export function swingFrom(motion: Pick<WeaponMotionData, 'attackMoves'> | null | undefined, cls: string, frame: string): string | null {
+ *  no move frame of the class, or it is the hit key of `hand` (the weapon is taut there). */
+export function swingFrom(motion: Pick<WeaponMotionData, 'attackMoves'> | null | undefined, cls: string, frame: string,
+  hand: 'main' | 'off' = 'main'): string | null {
   const m = MOVE_FRAME.exec(frame);
   const moves = motion?.attackMoves;
   const row = moves && Object.prototype.hasOwnProperty.call(moves, cls) ? moves[cls] : undefined;
   const move: AttackMove | undefined = m && row && Object.prototype.hasOwnProperty.call(row.moves, m[1]) ? row.moves[m[1]] : undefined;
   if (!m || !move) return null;
-  if (m[2] === 'k' && Number(m[3]) === move.sequence[hitStep(move) - 1].key) return null;
+  if (m[2] === 'k' && Number(m[3]) === tautKey(move, hand)) return null;
   const order = moveFrames(m[1], moveKeyCount(move));
   const i = order.indexOf(frame);
   return i < 0 ? null : i === 0 ? 'ready' : order[i - 1];
@@ -67,12 +78,16 @@ export function chainSwingLayout(cfg: TwoStickData, g: Grip, before: Pick<Grip, 
   return { held: { x: g.x, y: g.y, a, angle: a * ANGLE_STEP, z: g.z }, links, linkZ: g.z, second: { a: wrap(d + HALF), end, z: g.z }, tuck: false };
 }
 
+/** The hand a weapon drawn at `place` is in (its own hit key is the taut one). */
+export const handOf = (place: WeaponPlace): 'main' | 'off' => (place === 'off' ? 'off' : 'main');
+
 /** The pieces of the chain weapon `h` holds at `place` on frame `name` (grip `g`, animation `anim`): swung on a
- *  move's frame when it has a head, else hanging or tucked (twoStick.ts). */
+ *  move's frame when it has a head, else hanging or tucked (twoStick.ts). The off hand never tucks (the tuck rows
+ *  are the main hand's points). */
 export function chainLayout(h: Held, place: WeaponPlace, anim: string | undefined, cfg: TwoStickData, name: string, g: Grip,
   stick: StickArt, floor: number | undefined): TwoStickLayout {
   const cls = classOfSheet(h.hero.id);
-  const from = stick.head ? swingFrom(h.art.motion, cls, name) : null;
+  const from = stick.head ? swingFrom(h.art.motion, cls, name, handOf(place)) : null;
   const before = from ? placedGrip(h, from, anim, place).grip : null;
-  return (before ? chainSwingLayout(cfg, g, before, stick, floor) : null) ?? twoStickLayout(cfg, cls, name, g, stick, floor);
+  return (before ? chainSwingLayout(cfg, g, before, stick, floor) : null) ?? twoStickLayout(place === 'off' ? { ...cfg, tuck: undefined } : cfg, cls, name, g, stick, floor);
 }

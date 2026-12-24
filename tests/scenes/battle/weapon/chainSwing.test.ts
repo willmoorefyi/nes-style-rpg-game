@@ -3,6 +3,7 @@
  * only; on every other key and bridge the handle follows the hand and the head swings on its link, trailing the
  * handle's turn, off the handle's line and never under the floor. The maths (chainSwing.ts), the data
  * (weapon-motion.yaml `twoStick.swing`, the six classes' moves, the committed atlases) and the view.
+ * Follow-up (factory bead tf-9cb): the off hand's flail of a dual move swings too, taut on its own hit key only.
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -10,7 +11,7 @@ import { parse } from 'yaml';
 import { Container, Sprite, Texture } from 'pixi.js';
 import { WeaponArt, type WeaponAtlasMeta } from '../../../../src/rendering/WeaponArt.js';
 import { HeroWeaponView } from '../../../../src/scenes/battle/weapon/HeroWeaponView.js';
-import { chainSwingLayout, swingFrom, turnOf } from '../../../../src/scenes/battle/weapon/chainSwing.js';
+import { chainSwingLayout, swingFrom, tautKey, turnOf } from '../../../../src/scenes/battle/weapon/chainSwing.js';
 import { stickDir } from '../../../../src/scenes/battle/weapon/twoStick.js';
 import { angleIndex, type Grip } from '../../../../src/scenes/battle/weapon/gripPlacement.js';
 import { validateWeaponMotion } from '../../../../src/core/schemaValidationWeaponMotion.js';
@@ -21,7 +22,7 @@ import type { ItemData } from '../../../../src/types/index.js';
 const items = parse(readFileSync('assets/data/remix/items.yaml', 'utf8')) as ItemData[];
 const item = (id: string) => items.find((i) => i.id === id)!;
 const META = JSON.parse(readFileSync('assets/sprites/weapons-ai.json', 'utf8')) as WeaponAtlasMeta;
-const HEROES = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as { sheets: Record<string, { grips?: Record<string, Grip>; footRow?: number }> };
+const HEROES = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as { sheets: Record<string, { grips?: Record<string, Grip & { off?: Grip }>; footRow?: number }> };
 const M = motion();
 const cfg = M.twoStick!;
 const FLAIL = { reach: 15.5, length: 22, head: { length: 9 } };
@@ -180,34 +181,90 @@ describe('RA-I-222: the view', () => {
     expect(view.sticks.layout!.second.a).toBe(8);
   });
 
-  it('an off-hand flail (a barbarian\'s `cross`) stays the taut whole flail on every move frame: no swing is drawn off the held place', () => {
+  function dualArt() {
     const art = new WeaponArt();
     art.setData(META, blankPage(META.page.w * 2, META.page.h * 2), M);
+    return art;
+  }
+  function dualHero(cls: string, id: string) {
     const base = hwSheet();
-    const grips = HEROES.sheets['barbarian@hw'].grips!;
-    const frames = moveFrames('cross', 6);
-    const hero = { ...base, id: 'barbarian@hw', poses: [...base.poses, ...frames],
+    const grips = HEROES.sheets[`${cls}@hw`].grips!;
+    const frames = moveFrames(id, 6);
+    return { ...base, id: `${cls}@hw`, poses: [...base.poses, ...frames],
       grips: { ...base.grips, ...Object.fromEntries(['ready', ...frames].map((n) => [n, grips[n]])) } };
+  }
+  function dual(cls: string, id: string) {
+    const art = dualArt();
+    const grips = HEROES.sheets[`${cls}@hw`].grips!;
+    const frames = moveFrames(id, 6);
+    const hero = dualHero(cls, id);
+    const layer = new Container();
     const body = new Sprite(Texture.EMPTY);
-    new Container().addChild(body);
+    layer.addChild(body);
     const wf = art.frames(item('morning_star'))!;
     const off = new HeroWeaponView(body, hero, art);
     off.setWeapon(item('morning_star'), undefined, { place: 'off' });
     const main = new HeroWeaponView(body, hero, art);
     main.setWeapon(item('morning_star'));
-    let shown = 0;
-    for (const f of frames) {
+    return { frames, grips, wf, off, main, layer, art, hero, anim: `attack_mv_${id}` };
+  }
+
+  it('each hand of a dual move is taut on its own hit key (pure)', () => {
+    const move = M.attackMoves!.barbarian.moves.cross;
+    expect(tautKey(move)).toBe(2);
+    expect(tautKey(move, 'off')).toBe(4);
+    expect(tautKey(M.attackMoves!.cleric.moves.lash, 'off')).toBe(2);        // no effect names the hand: the hit step
+    for (const f of moveFrames('cross', 6)) {
       expect(swingFrom(M, 'barbarian', f) === null, f).toBe(f === 'mv_cross_k2');
-      off.show(f, false, 'attack_mv_cross');
-      if (!off.weapon.visible) continue;                                     // a frame with no `off` grip
-      shown++;
-      expect(wf.drawn!.textures, f).toContain(off.weapon.texture);
-      expect(off.sticks.layout, f).toBeNull();
-      expect(off.boxAt(f, 'attack_mv_cross'), f).toEqual(off.box);
-      // the main hand of the same sheet swings on the same frame (but its hit key)
-      main.show(f, false, 'attack_mv_cross');
-      expect(wf.drawn!.textures.includes(main.weapon.texture), f).toBe(f === 'mv_cross_k2');
+      expect(swingFrom(M, 'barbarian', f, 'off') === null, f).toBe(f === 'mv_cross_k4');
     }
-    expect(shown).toBeGreaterThanOrEqual(6);
+    expect(swingFrom(M, 'barbarian', 'mv_cross_k4', 'main')).toBe('mv_cross_b3');
+    expect(swingFrom(M, 'barbarian', 'mv_cross_k2', 'off')).toBe('mv_cross_k1');
+  });
+
+  // factory bead tf-9cb, the follow-up of RA-I-222
+  it.each([['barbarian', 'cross'], ['berserker', 'leap_cross']])('an off-hand flail (%s `%s`): handle at the off grip and a swung head off its hit key, taut on key 4 only; the main hand unchanged', (cls, id) => {
+    const { frames, grips, wf, off, main, layer, anim } = dual(cls, id);
+    let swung = 0;
+    for (const f of frames) {
+      off.show(f, false, anim);
+      expect(off.weapon.visible, f).toBe(true);
+      const lay = off.sticks.layout;
+      if (f === `mv_${id}_k4`) {                                             // the off hand's own hit key
+        expect(lay, f).toBeNull();
+        expect(wf.drawn!.textures, f).toContain(off.weapon.texture);
+        expect(layer.children, f).not.toContain(off.sticks.second);
+      } else {
+        expect(lay, f).not.toBeNull();
+        const g = grips[f].off!;
+        expect(lay!.held, f).toMatchObject({ x: g.x, y: g.y, a: angleIndex(g) });   // the handle follows the off grip
+        expect(off.weapon.texture, f).toBe(wf.textures[lay!.held.a!]);       // the handle alone, not the taut flail
+        expect(wf.drawn!.textures, f).not.toContain(off.weapon.texture);
+        expect(off.sticks.second.texture, f).toBe(wf.twoStick!.head!.textures[lay!.second.a]);
+        expect(layer.children, f).toContain(off.sticks.second);
+        expect(lay!.tuck, f).toBe(false);
+        if (lay!.second.a !== 8) {                                           // 8: the off hand hardly turned, the head hangs
+          swung++;
+          expect(offLine(lay!.held, headEnd(lay!, wf.twoStick!.head!.length)), f).toBeGreaterThan(3);
+        }
+      }
+      // the main hand of the same sheet: taut on its own hit key only, as before
+      main.show(f, false, anim);
+      expect(wf.drawn!.textures.includes(main.weapon.texture), f).toBe(f === `mv_${id}_k2`);
+      expect(main.sticks.layout === null, f).toBe(f === `mv_${id}_k2`);
+    }
+    expect(swung).toBeGreaterThanOrEqual(4);
+  });
+
+  it('an off-hand flail at rest hangs its head from the off grip (no tuck), and a mounted flail stays whole on a move frame', () => {
+    const { wf, off, layer, art, hero } = dual('barbarian', 'cross');
+    off.show('ready', false);
+    expect(off.sticks.layout).toMatchObject({ tuck: false, second: { a: 8 } });
+    expect(off.weapon.texture).toBe(wf.textures[off.sticks.layout!.held.a!]);
+    const mount = new HeroWeaponView(layer.children[0] as Sprite, hero, art);
+    mount.setWeapon(item('morning_star'), undefined, { place: 'mount' });
+    mount.show('mv_cross_k1', false, 'attack_mv_cross');
+    expect(mount.sticks.layout).toBeNull();
+    expect(wf.drawn!.textures).toContain(mount.weapon.texture);
   });
 });
