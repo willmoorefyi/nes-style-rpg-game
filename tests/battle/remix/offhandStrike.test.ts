@@ -4,7 +4,7 @@
  * `rules.offhand.strike` of access.yaml; an empty off hand, a fan, a move that is not `dual` and Classic are unchanged.
  * Real data, injected RNG.
  */
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { fightAttack, offhandAttack, partyAttack, partyCrit, partyHitPercent, withEquipped } from '../../../src/battle/CombatStats.js';
@@ -22,6 +22,11 @@ import { logLine } from '../../../src/scenes/battle/remix/remixLog.js';
 import { actionInfo } from '../../../src/battle/remix/remixInfo.js';
 import { equipPreview } from '../../../src/scenes/EquipScene.js';
 import { compareEquip } from '../../../src/scenes/shopComparison.js';
+import { loadFightMoves, previewAttack } from '../../../src/scenes/fightPreview.js';
+import { handRows } from '../../../src/scenes/shop/equipHands.js';
+import { PartySpriteView } from '../../../src/scenes/battle/partySpriteView.js';
+import { weaponArt, type WeaponArt } from '../../../src/rendering/WeaponArt.js';
+import { MOTION } from '../../helpers/raIsolation.js';
 import type { ItemData } from '../../../src/types/index.js';
 import type { RemixAccess } from '../../../src/types/remix.js';
 import { SPELLS, enemyCopy } from '../../helpers/balanceData.js';
@@ -209,3 +214,93 @@ describe('plan E13: the previews outside battle', () => {
     expect(compareEquip(w, item('long_sword'), 'weapon').now).toBe(partyAttack(w));
   });
 });
+
+describe('the previews count the off hand only on a `place: dual` move (the follow-up to plan E13)', () => {
+  /** [class, main, second, the move, whether it is dual]. Access today gives the sky captain no knife and the blade
+   *  dancer no whip (access.yaml `families`; the move table is ahead of it), so those two are worn past the equip
+   *  rule (`worn`); the chakram (in no move: the fallback, the swoop) is what a sky captain can wear today on a held move. */
+  const CASES: [string, string, string, string, boolean][] = [
+    ['sky_captain', 'main_gauche', 'flintlock', 'swoop_cut', false],
+    ['blade_dancer', 'leather_whip', 'long_sword', 'ribbon_lash', false],
+    ['sky_captain', 'steel_chakram', 'flintlock', 'swoop_cut', false],
+    ['sky_captain', 'long_sword', 'flintlock', 'point_fire', true],
+    ['blade_dancer', 'long_sword', 'short_sword', 'double_spin', true],
+    ['barbarian', 'labrys', 'ogrekiller', '', true],
+  ];
+  const PAST_RULE = new Set(['main_gauche', 'leather_whip']);
+  /** `hero`, with a main weapon the class's access does not give yet put in its hand all the same. */
+  function worn(cls: string, gear: { weapon: string; shield?: string }): Character {
+    if (!PAST_RULE.has(gear.weapon)) return hero(cls, gear);
+    const c = hero(cls);
+    const rule = c.canEquipIn.bind(c);
+    expect(rule('weapon', item(gear.weapon)), `${cls} ${gear.weapon}: access gives it now, wear it by the rule`).toBe(false);
+    c.canEquipIn = () => true;
+    c.equip('weapon', item(gear.weapon));
+    c.canEquipIn = rule;
+    if (gear.shield) expect(c.equip('shield', item(gear.shield)), gear.shield).not.toBe(false);
+    return c;
+  }
+  const viewOf = (c: Character): PartySpriteView =>
+    new PartySpriteView([c], { motion: MOTION, load: () => Promise.resolve(), frames: () => null } as unknown as WeaponArt);
+  /** The battle's own answer, as `RemixBattleScene.dualFight` asks the view. */
+  function viewDual(c: Character): boolean {
+    const move = viewOf(c).moveOf(0);
+    return !move || move.move.place === 'dual';
+  }
+
+  it('the Equip screen\'s ATK is what the Fight deals: one strike on a held move, both hands on a dual one', () => {
+    for (const [cls, weapon, shield, moveId, dual] of CASES) {
+      const c = worn(cls, { weapon, shield });
+      if (moveId) expect(viewOf(c).moveOf(0)?.id, `${cls} ${weapon}`).toBe(moveId);
+      expect(viewDual(c), `${cls} ${weapon}`).toBe(dual);
+      // the Fight itself: as many damage events as hands that strike
+      const strikes = onFoe(fight(battle(c, { dualFight: () => viewDual(c) })));
+      expect(strikes, `${cls} ${weapon}`).toHaveLength(dual ? 2 : 1);
+      const atk = partyAttack(c) + (dual ? offhandAttack(c) : 0);
+      expect(offhandAttack(c), cls).toBeGreaterThan(0);
+      expect(previewAttack(c, MOTION), `${cls} ${weapon}`).toBe(atk);
+      expect(equipPreview(c, undefined, undefined, MOTION).split('\n')[0], `${cls} ${weapon}`).toBe(`ATK ${atk}`);
+      // taking the second weapon off changes nothing on a held move
+      const off = equipPreview(c, 'shield', null, MOTION).split('\n')[0];
+      expect(off, `${cls} ${weapon}`).toBe(dual ? `ATK ${atk} -> ${partyAttack(c)}  -${atk - partyAttack(c)}` : `ATK ${atk} -> ${atk}`);
+    }
+  });
+
+  it('the "Which hand?" rows: the off hand gains nothing behind a knife or a whip, and its strike behind a dual weapon', () => {
+    for (const [cls, weapon, shield, , dual] of CASES) {
+      const c = worn(cls, { weapon });
+      const cmp = compareEquip(c, item(shield), 'shield', MOTION);
+      expect(cmp, `${cls} ${weapon}`).toMatchObject({ label: 'ATK', now: partyAttack(c), diff: dual ? offhandAttack(worn(cls, { weapon, shield })) : 0 });
+    }
+    // the main hand's row: a knife taken in place of the sword stops the pistol's strike
+    const sky = hero('sky_captain', { weapon: 'long_sword', shield: 'flintlock' });
+    const knife = withEquipped(sky, 'weapon', item('main_gauche'));
+    expect(compareEquip(sky, item('main_gauche'), 'weapon', MOTION)).toMatchObject({ now: partyAttack(sky) + offhandAttack(sky), next: partyAttack(knife) });
+  });
+
+  it('the scenes read the loaded motion data; with none loaded every second weapon counts (as a headless battle)', async () => {
+    const sky = worn('sky_captain', { weapon: 'main_gauche', shield: 'flintlock' });
+    const before = { meta: weaponArt.meta, motion: weaponArt.motion };
+    try {
+      expect(weaponArt.motion).toBeNull();
+      expect(previewAttack(sky)).toBe(partyAttack(sky) + offhandAttack(sky));
+      // the field loads it only where a class has an off-hand strike (the Remix records)
+      const load = vi.spyOn(weaponArt, 'load').mockImplementation(() => { weaponArt.setData(null, null, MOTION); return Promise.resolve(); });
+      RemixWorld.apply('classic');
+      await loadFightMoves();
+      expect(load).not.toHaveBeenCalled();
+      RemixWorld.apply('remix');
+      await loadFightMoves();
+      expect(load).toHaveBeenCalledTimes(1);
+      load.mockRestore();
+      expect(previewAttack(sky)).toBe(partyAttack(sky));
+      expect(equipPreview(sky).split('\n')[0]).toBe(`ATK ${partyAttack(sky)}`);
+      const bare = worn('sky_captain', { weapon: 'main_gauche' });
+      expect(handRows(bare, item('flintlock'), ['shield'])[0]).toMatch(new RegExp(`ATK ${partyAttack(bare)}→${partyAttack(bare)}  0$`));
+    } finally {
+      weaponArt.motion = before.motion;
+      weaponArt.meta = before.meta;
+    }
+  });
+});
+
