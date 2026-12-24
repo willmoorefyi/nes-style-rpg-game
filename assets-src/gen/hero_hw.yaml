@@ -206,6 +206,7 @@ aeronaut:
   form: newclass
   grips:   # hand-set (RA5 import)
     ready: {z: back}   # one layer with the walk: the lead hand's weapon is behind the body
+    evade: {at: [30.5, 47.5], angle: 24.27, lock: true}   # hand-set (RA-I-043): the rod figure is 8 px off the bare figure and the grip was read on the thigh, so the fist held the blade's middle: the point is the bare copy's forward fist, the angle the rod's own
   types:   # hand-set (RA5 import): sheet D's knife copy drew another figure on these keys (IoU 0.39, 0.72): the sword rod's row stands
     knife: {evade: sword, offhand: sword}
     # RA-I-229 (2026-12-24): the body of the shot is the one-hand pistol pose, and the copy's level gun lay across the
@@ -3410,6 +3411,8 @@ cleric:
   base: sword
   fallback_group: sword
   form: newclass
+  grips:   # hand-set (RA-I-072): the rod drawing has a fist on the forearm that the bare copy does not, so the weapon stood over the forearm: the point is the bare copy's open casting hand
+    chant_b: {at: [9.5, 34.5], angle: 90.0, lock: true}
   types: {pole: {victory_b: sword}}   # hand-set (`sword` names the base rod's drawing): sheet A's pole copy on VICTORY_B is drawn 125 degrees off the base rod: the base rod's grip stands there
   groups: [sword, heavy, nunchaku, pole]
   hand_colours:
