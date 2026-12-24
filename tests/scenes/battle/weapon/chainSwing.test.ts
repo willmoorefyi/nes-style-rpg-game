@@ -179,4 +179,35 @@ describe('RA-I-222: the view', () => {
     view.show('ready', false);
     expect(view.sticks.layout!.second.a).toBe(8);
   });
+
+  it('an off-hand flail (a barbarian\'s `cross`) stays the taut whole flail on every move frame: no swing is drawn off the held place', () => {
+    const art = new WeaponArt();
+    art.setData(META, blankPage(META.page.w * 2, META.page.h * 2), M);
+    const base = hwSheet();
+    const grips = HEROES.sheets['barbarian@hw'].grips!;
+    const frames = moveFrames('cross', 6);
+    const hero = { ...base, id: 'barbarian@hw', poses: [...base.poses, ...frames],
+      grips: { ...base.grips, ...Object.fromEntries(['ready', ...frames].map((n) => [n, grips[n]])) } };
+    const body = new Sprite(Texture.EMPTY);
+    new Container().addChild(body);
+    const wf = art.frames(item('morning_star'))!;
+    const off = new HeroWeaponView(body, hero, art);
+    off.setWeapon(item('morning_star'), undefined, { place: 'off' });
+    const main = new HeroWeaponView(body, hero, art);
+    main.setWeapon(item('morning_star'));
+    let shown = 0;
+    for (const f of frames) {
+      expect(swingFrom(M, 'barbarian', f) === null, f).toBe(f === 'mv_cross_k2');
+      off.show(f, false, 'attack_mv_cross');
+      if (!off.weapon.visible) continue;                                     // a frame with no `off` grip
+      shown++;
+      expect(wf.drawn!.textures, f).toContain(off.weapon.texture);
+      expect(off.sticks.layout, f).toBeNull();
+      expect(off.boxAt(f, 'attack_mv_cross'), f).toEqual(off.box);
+      // the main hand of the same sheet swings on the same frame (but its hit key)
+      main.show(f, false, 'attack_mv_cross');
+      expect(wf.drawn!.textures.includes(main.weapon.texture), f).toBe(f === 'mv_cross_k2');
+    }
+    expect(shown).toBeGreaterThanOrEqual(6);
+  });
 });

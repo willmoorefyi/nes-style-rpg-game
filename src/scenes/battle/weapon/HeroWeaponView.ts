@@ -79,10 +79,11 @@ export class HeroWeaponView {
   private get where(): WeaponPlace { return this.style.place ?? 'held'; }
   /** Pass RW: a chain weapon with a head (a flail) is the whole weapon, its chain taut, on a strike frame (its
    *  `drawn` set), and handle, chain and hanging head on every other. RA-I-222: of a move's frames only the hit
-   *  key is taut; on the others the head swings (chainSwing.ts). */
+   *  key is taut; on the others the head swings (chainSwing.ts). The swung pieces are drawn in the held place only
+   *  (`show`), so an off-hand or mounted flail stays the taut whole sprite on every move frame. */
   private framesOf(item: ItemData, name = ''): WeaponFrames | null {
     const wf = this.art.frames(item);
-    const taut = !!wf?.twoStick?.head && strikeFrame(name) && !this.swingFrom(name);
+    const taut = !!wf?.twoStick?.head && strikeFrame(name) && !(this.where === 'held' && this.swingFrom(name));
     return this.style.overlay === 'drawn' || taut ? wf?.drawn ?? wf : wf;
   }
   /** RA-I-222: the frame before move frame `name` when the chain swings on it (null: no move frame, or its hit key). */
