@@ -46,6 +46,7 @@ function fight(cls: string, main: string, off: string | null, events: DamageEven
   const poses = { playHurt: () => reactions.push('hurt'), freezeDying: () => reactions.push('dying') };
   const display = {
     partySprites: [actor], enemySprites: [foe], party, holds: [], enemyView: { poses },
+    presented: { party: [{ hp: 1, statuses: [] }], enemies: [{ hp: o.enemyHp ?? 500, statuses: [] }] },
     rangedActor: () => false, isRising: () => false, setActorPose: vi.fn(), throwWeapon: vi.fn(), flashHurt: vi.fn(),
     updatePartyDisplay: vi.fn(), updateEnemySprites: vi.fn(), updatePartySprites: vi.fn(),
   };
