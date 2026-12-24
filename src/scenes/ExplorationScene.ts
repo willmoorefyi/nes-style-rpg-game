@@ -120,7 +120,7 @@ export class ExplorationScene implements Scene {
 
   constructor(game: Game) {
     this.game = game;
-    this.music = new FieldMusic({ play: (id) => game.audio.playMusic(id), playOnce: (id) => game.audio.playMusic(id, false), loadYaml: game.assets?.loadYaml?.bind(game.assets) });
+    this.music = new FieldMusic({ play: (id) => game.audio.playMusic(id), playOnce: (id) => game.audio.playMusic(id, false), loadYaml: game.assets?.loadYaml?.bind(game.assets), inScene: () => this.cutsceneRunning });
     this.camera = new Camera(this.worldContainer);
     this.mapTransition = new MapTransitionSystem(game.data);
     this.npcInteraction = new NPCInteractionSystem();

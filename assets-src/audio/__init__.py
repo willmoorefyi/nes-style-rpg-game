@@ -32,6 +32,7 @@ Layout
     songs_legacy_front.py   the title, shop, opening and menu songs of before tranche 3, kept and unregistered
     songs_travel.py, songs_jingles.py   music tranche 5 on the SNES route: overworld, ship, airship; keyitem (a one-shot)
     songs_legacy_travel.py  the overworld, ship and airship songs of before tranche 5, kept and unregistered
+    songs_cues.py   music tranche 9 on the SNES route, the story cues: sad, tension, crystal
     sfx.py          the seven sound effects
     verify.py       ffprobe + numeric analysis (peak/RMS/silence/spectral balance/loop seam)
     build_audio.py  CLI
@@ -93,7 +94,9 @@ MUSIC_NAMES = ["title", "overworld", "town", "shop", "dungeon", "battle", "boss"
                # music tranche 2 (docs/MUSIC_PLAN.md 8): the four fiends' battle and the Chaos fight's two tracks
                "fiend", "chaos", "chaos_final",
                # music tranche 8 (docs/MUSIC_PLAN.md 8, 13): the Classic sites by kind
-               "site_grave", "site_wild", "site_works"]
+               "site_grave", "site_wild", "site_works",
+               # music tranche 9 (docs/MUSIC_PLAN.md 14): the story cues of the cutscenes; crystal is also a shrine's track
+               "sad", "tension", "crystal"]
 # docs/MUSIC_PLAN.md 7: the three proof tracks of the SNES-style route.  Built beside the live tracks but in no
 # manifest: the game never loads them.
 DEMO_NAMES = ["demo_battle", "demo_town", "demo_title"]
@@ -136,12 +139,13 @@ def _encode_calibrated(x: np.ndarray, target_db: float, wav: Path, ogg: Path) ->
 
 
 def song_registry() -> dict:
+    from . import songs_cues
     from . import (songs_caves, songs_chaos, songs_court, songs_demo, songs_field, songs_fight, songs_foes, songs_front,
                    songs_halls, songs_heights, songs_jingles, songs_outcome, songs_outlands, songs_phrases, songs_rooms,
                    songs_sites, songs_story, songs_towns, songs_travel)
     return {**songs_field.ALL, **songs_fight.ALL, **songs_outcome.ALL, **songs_travel.ALL, **songs_caves.ALL, **songs_halls.ALL,
             **songs_heights.ALL, **songs_story.ALL, **songs_front.ALL, **songs_rooms.ALL, **songs_jingles.ALL,
-            **songs_towns.ALL, **songs_outlands.ALL, **songs_court.ALL, **songs_foes.ALL, **songs_chaos.ALL, **songs_sites.ALL,
+            **songs_towns.ALL, **songs_outlands.ALL, **songs_court.ALL, **songs_foes.ALL, **songs_chaos.ALL, **songs_sites.ALL, **songs_cues.ALL,
             **songs_demo.ALL, **songs_phrases.ALL}
 
 

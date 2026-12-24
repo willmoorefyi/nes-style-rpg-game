@@ -74,6 +74,53 @@ describe('CG-5: FieldMusic', () => {
     expect(play.mock.calls.filter((c) => c[0] === 'castle')).toHaveLength(3);
   });
 
+  // Music tranche 9 (docs/MUSIC_PLAN.md 14): a cutscene's cue outlives the cutscene's own warp. The host here keeps a
+  // track that is already playing, as AudioManager.playMusic does, so `started` is what the player hears begin.
+  const scene = () => {
+    const state = { running: false, current: '' };
+    const started: string[] = [];
+    const play = (id: string): void => { if (id !== state.current) { state.current = id; started.push(id); } };
+    const fm = new FieldMusic({ play, inScene: () => state.running, loadYaml: async <T>() => TABLE as unknown as T });
+    const loadMap = (map: string): void => { fm.reset(); fm.frame(map, 'walking', 'dungeon'); };   // ExplorationScene.playMapMusic
+    return { fm, state, started, loadMap };
+  };
+
+  it('a cue started in a cutscene survives the map load of its warp, unbroken, and ends with the cutscene', async () => {
+    const { fm, state, started, loadMap } = scene();
+    await fm.init();
+    fm.frame('cavern-earth-b5', 'walking', 'dungeon');
+    state.running = true;
+    fm.override('sad');
+    loadMap('cavern-earth-b5');                      // the scene's warp: the last line is still to come
+    loadMap('marsh-cave-b1');                        // and a warp to another map
+    expect(started).toEqual(['volcano', 'sad']);     // still the cue, not restarted
+    state.running = false;
+    fm.frame('marsh-cave-b1', 'walking', 'dungeon');
+    fm.frame('marsh-cave-b1', 'walking', 'dungeon');
+    expect(started).toEqual(['volcano', 'sad', 'dungeon']);
+  });
+
+  it('a held cue starts again after a battle inside the cutscene; a second cue replaces the first', async () => {
+    const { fm, state, started, loadMap } = scene();
+    await fm.init();
+    state.running = true;
+    fm.override('tension');
+    state.current = 'victory';                       // a battle played its own tracks
+    loadMap('elf-castle');                           // onResume: playMapMusic
+    fm.override('crystal');
+    loadMap('elf-castle');
+    expect(started).toEqual(['tension', 'tension', 'crystal']);
+  });
+
+  it('a cutscene with no cue holds nothing: its warp plays the new map\'s track', async () => {
+    const { fm, state, started, loadMap } = scene();
+    await fm.init();
+    fm.frame('cornelia', 'walking', 'town');
+    state.running = true;
+    loadMap('gurgu-b1');
+    expect(started).toEqual(['town', 'volcano']);
+  });
+
   it('without a loader (a test mock), each map plays its own track', async () => {
     const play = vi.fn().mockResolvedValue(undefined);
     const fm = new FieldMusic({ play });
