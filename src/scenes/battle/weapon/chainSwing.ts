@@ -4,6 +4,8 @@
  * key and bridge the handle follows the hand and the head swings on its link: it trails the handle's turn since the
  * frame before (in play order; READY before the first), pulled down a little by its weight, and never passes the
  * floor. A handle that has hardly turned lets the head hang (twoStick.ts `twoStickLayout`, as at rest).
+ * A frame of `swing.heads` (class, frame: angle index) has its head's direction hand-set instead: where the trailing
+ * head would lie lost over the body (the plague doctor's censer_swing key 1: it hangs between the legs).
  * Follow-up (factory bead tf-9cb): the off hand's flail of a dual move (`place: off`) swings the same way at the off
  * grip, and each hand is taut on its own hit key only (the move's effect with that `hand`).
  * Data: weapon-motion.yaml `twoStick.swing`. Native px of the hero's cell, 32-angle indices (0 = screen-left, 8 = up).
@@ -52,19 +54,27 @@ function indexOf(x: number, y: number): number {
   return wrap(Math.round((Math.atan2(-y, -x) * 180) / Math.PI / ANGLE_STEP));
 }
 
+/** The hand-set way the head points from the handle's tip on `frame` of class `cls` (`swing.heads`), or undefined. */
+export function headSet(cfg: TwoStickData, cls: string, frame: string): number | undefined {
+  const heads = cfg.swing?.heads;
+  const row = heads && Object.prototype.hasOwnProperty.call(heads, cls) ? heads[cls] : undefined;
+  return row && Object.prototype.hasOwnProperty.call(row, frame) ? wrap(row[frame]) : undefined;
+}
+
 /** The handle, links and swung head at grip `g`, the handle having been at `before` on the frame before; null when
- *  it has turned less than `swing.minTurn` steps (the head hangs) or the data has no `swing`. `floor`: the ground line. */
+ *  it has turned less than `swing.minTurn` steps (the head hangs) or the data has no `swing`. `floor`: the ground line.
+ *  `head`: the frame's hand-set direction (`headSet`), which replaces the trailing one, whatever the turn. */
 export function chainSwingLayout(cfg: TwoStickData, g: Grip, before: Pick<Grip, 'angle' | 'a'>, stick: StickArt,
-  floor: number | undefined): TwoStickLayout | null {
+  floor: number | undefined, head?: number): TwoStickLayout | null {
   const sw = cfg.swing;
   const a = angleIndex(g);
   const turn = turnOf(angleIndex(before), a);
-  if (!sw || Math.abs(turn) < sw.minTurn) return null;
+  if (!sw || (head === undefined && Math.abs(turn) < sw.minTurn)) return null;
   const [hx, hy] = stickDir(a);
   const tip: [number, number] = [g.x + hx * stick.reach, g.y + hy * stick.reach];
   // the head points the way the handle did `lag` steps ago, and sags by its weight
   const [tx, ty] = stickDir(a - Math.sign(turn) * sw.lag);
-  let d = indexOf(tx, ty + sw.sag);
+  let d = head ?? indexOf(tx, ty + sw.sag);
   const length = sw.chain + (stick.head?.length ?? stick.length);
   // past the floor: toward level, on the side it already leans (a head straight down goes forward, screen-left)
   const level = stickDir(d)[0] > 0 ? HALF : 0;
@@ -89,5 +99,6 @@ export function chainLayout(h: Held, place: WeaponPlace, anim: string | undefine
   const cls = classOfSheet(h.hero.id);
   const from = stick.head ? swingFrom(h.art.motion, cls, name, handOf(place)) : null;
   const before = from ? placedGrip(h, from, anim, place).grip : null;
-  return (before ? chainSwingLayout(cfg, g, before, stick, floor) : null) ?? twoStickLayout(place === 'off' ? { ...cfg, tuck: undefined } : cfg, cls, name, g, stick, floor);
+  const rest = place === 'off' ? { ...cfg, tuck: undefined } : cfg;
+  return (before ? chainSwingLayout(cfg, g, before, stick, floor, headSet(cfg, cls, name)) : null) ?? twoStickLayout(rest, cls, name, g, stick, floor);
 }

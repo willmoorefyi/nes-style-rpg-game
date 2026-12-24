@@ -16,6 +16,7 @@ Layout
     synth.py        oscillators (band-limited wavetables), ADSR, filters, circular echo/reverb, Bus
     instruments.py  voices: pulse lead, flute, FM bell/celesta, harp/guitar/pizz, bass, strings,
                     brass, wind + drum kit.  Register new voices in INSTRUMENTS.
+    music_render.py render_song(): the two spans of a song with intro_bars, the buses, echo, reverb, master
     music.py        the DSL (P("C5:4 E5:8 r:8"), Chord, Pad/Arp/Bass/Stab/Drums generators), Song /
                     Section / Track, theory_report() and render_song()
     songs_field.py  title, overworld, town, shop, dungeon
@@ -23,6 +24,13 @@ Layout
     sfx.py          the seven sound effects
     verify.py       ffprobe + numeric analysis (peak/RMS/silence/spectral balance/loop seam)
     build_audio.py  CLI
+    snes_voices.py  the SNES route (docs/MUSIC_PLAN.md 5): sampled-style voices "s_strings", "s_harp", ...
+    snes_kit.py     the SNES route's drum kit: one-shot samples through the same interpolator (Track inst "kit")
+    songs_demo.py   demo_battle, demo_town, demo_title: the plan's proof tracks (DEMO_NAMES, in no manifest)
+    songs_phrases.py  a few bars per new voice and for the sampled kit (PHRASE_NAMES: built only by name)
+    check_voices.py the tuning of every SNES patch across its zones, and the kit's one-shots
+    listen.py       the listening page of any ids, under $TF_WIP_DIR/review/music/
+    check_tracks.py the track check: voices, length, theory; --built seam / clipping / band; --twice byte-stable
 
 How looping works
     Looping tracks are rendered *circularly*: note tails wrap around the buffer end and the echo /
@@ -30,6 +38,10 @@ How looping works
     the tails of the start and there is no gap, click, or level step at the seam.  The length is
     forced to a multiple of 256 samples because ffmpeg's Vorbis encoder pads to that block size,
     and padding would otherwise leave a silent gap when the browser loops the buffer.
+    A song with ``intro_bars`` loops from the end of its introduction instead: the body is circular in itself
+    (tails wrap to the loop start), the build writes the loop start in seconds beside the track's path in the
+    manifest (``{"path": ..., "loopStart": s}``; a demo's goes to ``assets/audio/music/loop-starts.json``) and
+    ``AudioManager`` gives it to the looping source (music.render_song, docs/MUSIC_PLAN.md 5.4).
     ``victory`` and ``gameover`` are one-shots (AudioManager.playMusic(id, false)): they are
     rendered non-circularly with a ringing tail and end in a fade to silence.
 
@@ -45,6 +57,7 @@ How to add a track
 """
 from __future__ import annotations
 
+import json
 import subprocess
 import tempfile
 import wave
@@ -52,12 +65,19 @@ from pathlib import Path
 
 import numpy as np
 
-__all__ = ["build", "MUSIC_NAMES", "SFX_NAMES"]
+__all__ = ["build", "MUSIC_NAMES", "DEMO_NAMES", "PHRASE_NAMES", "SFX_NAMES"]
 
 MUSIC_NAMES = ["title", "overworld", "town", "shop", "dungeon", "battle", "boss", "victory", "gameover",
                # pass CG-5: the NES-equivalent roles the game lacked (docs/CLASSIC_GAPS_PLAN.md 8)
                "ship", "airship", "menu", "cave", "volcano", "castle", "temple", "sky", "past", "opening",
                "ending"]
+# docs/MUSIC_PLAN.md 7: the three proof tracks of the SNES-style route.  Built beside the live tracks but in no
+# manifest: the game never loads them.
+DEMO_NAMES = ["demo_battle", "demo_town", "demo_title"]
+# Test phrases of the new voices and the sampled kit (songs_phrases.py): built only when named in `only`.
+PHRASE_NAMES = ["phrase_tremolo", "phrase_pipeorgan", "phrase_clarinet", "phrase_glock", "phrase_kit", "phrase_kit_old"]
+# Where the build records the loop start of a track that is in no manifest (the demos): {id: seconds}.
+LOOP_SIDE_FILE = "loop-starts.json"
 SFX_NAMES = ["cursor-move", "cursor-select", "cursor-cancel", "battle-hit", "battle-miss", "battle-victory",
              "spell-cast"]
 
@@ -73,8 +93,10 @@ def _write_wav(path: Path, x: np.ndarray) -> None:
 
 def _encode(wav: Path, ogg: Path) -> None:
     ogg.parent.mkdir(parents=True, exist_ok=True)
+    # bitexact: a fixed Ogg stream serial and no encoder tag, so two builds give the same bytes (MUSIC_PLAN 5.5)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-c:a", "vorbis", "-strict", "-2",
-                    "-q:a", "5", "-ar", "44100", "-ac", "2", str(ogg)], check=True)
+                    "-q:a", "5", "-ar", "44100", "-ac", "2", "-fflags", "+bitexact", "-flags:a", "+bitexact",
+                    "-map_metadata", "-1", str(ogg)], check=True)
 
 
 def _encode_calibrated(x: np.ndarray, target_db: float, wav: Path, ogg: Path) -> None:
@@ -91,35 +113,76 @@ def _encode_calibrated(x: np.ndarray, target_db: float, wav: Path, ogg: Path) ->
 
 
 def song_registry() -> dict:
-    from . import songs_caves, songs_field, songs_fight, songs_halls, songs_heights, songs_story, songs_travel
+    from . import (songs_caves, songs_demo, songs_field, songs_fight, songs_halls, songs_heights, songs_phrases,
+                   songs_story, songs_travel)
     return {**songs_field.ALL, **songs_fight.ALL, **songs_travel.ALL, **songs_caves.ALL, **songs_halls.ALL,
-            **songs_heights.ALL, **songs_story.ALL}
+            **songs_heights.ALL, **songs_story.ALL, **songs_demo.ALL, **songs_phrases.ALL}
 
 
 def render_music(name: str) -> tuple[np.ndarray, bool]:
     """Returns (stereo float array, is_loop)."""
-    from .music import render_song, theory_report
+    from .music import render_song, theory_report, voice_report
     song = song_registry()[name]()
     bad, _ = theory_report(song)
     if bad:
         raise ValueError("music-theory check failed:\n  " + "\n  ".join(bad))
+    peak, at = voice_report(song)
+    if song.max_voices and peak > song.max_voices:
+        raise ValueError(f"{name}: {peak} notes at once at beat {at:g}, the limit is {song.max_voices}")
     return render_song(song), song.loop
 
 
+def _write_json(path: Path, data: dict) -> None:
+    text = json.dumps(data, indent=2) + "\n"
+    if not path.exists() or path.read_text() != text:
+        path.write_text(text)
+
+
+def record_loop_starts(out_root: Path, starts: dict) -> None:
+    """Write the loop starts of the tracks just built (docs/MUSIC_PLAN.md 5.4).  `starts` is {id: seconds}, 0.0 for
+    a track that loops whole.  A track of the manifest gets `{"path": ..., "loopStart": seconds}` in place of its
+    plain path (and the plain path back when its introduction is gone); any other track (a demo) is recorded in
+    LOOP_SIDE_FILE beside the music.  Neither file is touched when nothing in it changes."""
+    manifest_path = out_root / "data" / "audio-manifest.json"
+    side_path = out_root / "audio" / "music" / LOOP_SIDE_FILE
+    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else None
+    side = json.loads(side_path.read_text()) if side_path.exists() else {}
+    before = json.dumps([manifest, side], sort_keys=True)
+    for name, seconds in starts.items():
+        if manifest is not None and name in manifest["music"]:
+            entry = manifest["music"][name]
+            path = entry if isinstance(entry, str) else entry["path"]
+            manifest["music"][name] = dict(path=path, loopStart=seconds) if seconds else path
+        elif seconds:
+            side[name] = seconds
+        else:
+            side.pop(name, None)
+    if json.dumps([manifest, side], sort_keys=True) == before:
+        return
+    if manifest is not None:
+        _write_json(manifest_path, manifest)
+    if side or side_path.exists():
+        _write_json(side_path, dict(sorted(side.items())))
+
+
 def build(out_root, only=None, verbose: bool = False) -> None:
-    """Synthesize every manifest audio file into out_root/audio/{music,sfx}/NAME.ogg."""
+    """Synthesize every manifest audio file into out_root/audio/{music,sfx}/NAME.ogg (and the demo tracks; a test
+    phrase of PHRASE_NAMES only when `only` names it)."""
     from .sfx import render_sfx
     out_root = Path(out_root)
     wanted = set(only) if only else None
+    starts = {}
     with tempfile.TemporaryDirectory() as tmp:
-        for name in MUSIC_NAMES:
+        for name in MUSIC_NAMES + DEMO_NAMES + [p for p in PHRASE_NAMES if wanted and p in wanted]:
             if wanted and name not in wanted:
                 continue
             x, _ = render_music(name)
+            starts[name] = song_registry()[name]().loop_start
             wav = Path(tmp) / f"{name}.wav"
             _encode_calibrated(x, -3.0, wav, out_root / "audio" / "music" / f"{name}.ogg")
             if verbose:
-                print(f"music/{name}.ogg  {x.shape[1] / 44100:.1f}s")
+                print(f"music/{name}.ogg  {x.shape[1] / 44100:.1f}s" + (f"  loops from {starts[name]} s" if starts[name] else ""))
+        record_loop_starts(out_root, starts)
         for name in SFX_NAMES:
             if wanted and name not in wanted:
                 continue

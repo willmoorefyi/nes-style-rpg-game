@@ -11,7 +11,7 @@ import { parse } from 'yaml';
 import { Container, Sprite, Texture } from 'pixi.js';
 import { WeaponArt, type WeaponAtlasMeta } from '../../../../src/rendering/WeaponArt.js';
 import { HeroWeaponView } from '../../../../src/scenes/battle/weapon/HeroWeaponView.js';
-import { chainSwingLayout, swingFrom, tautKey, turnOf } from '../../../../src/scenes/battle/weapon/chainSwing.js';
+import { chainSwingLayout, headSet, swingFrom, tautKey, turnOf } from '../../../../src/scenes/battle/weapon/chainSwing.js';
 import { stickDir } from '../../../../src/scenes/battle/weapon/twoStick.js';
 import { angleIndex, type Grip } from '../../../../src/scenes/battle/weapon/gripPlacement.js';
 import { validateWeaponMotion } from '../../../../src/core/schemaValidationWeaponMotion.js';
@@ -97,7 +97,9 @@ describe('RA-I-222: the swung head (pure)', () => {
   it('the schema takes `swing` and refuses a bad one', () => {
     const raw = (): Record<string, unknown> => parse(readFileSync('assets/data/weapon-motion.yaml', 'utf8'));
     const bad = (swing: unknown) => () => { const d = raw(); (d.twoStick as Record<string, unknown>).swing = swing; validateWeaponMotion(d); };
-    expect(cfg.swing).toEqual({ lag: 6, sag: 0.5, chain: 6, minTurn: 2 });
+    expect(cfg.swing).toMatchObject({ lag: 6, sag: 0.5, chain: 6, minTurn: 2 });
+    expect(bad({ lag: 6, sag: 0.5, chain: 6, minTurn: 2, heads: { cleric: { mv_lash_k1: 32 } } })).toThrow(/swing.heads/);
+    expect(bad({ lag: 6, sag: 0.5, chain: 6, minTurn: 2, heads: { cleric: { ready: 4 } } })).toThrow(/swing.heads/);
     expect(bad({ lag: 40, sag: 0.5, chain: 6, minTurn: 2 })).toThrow(/twoStick.swing/);
     expect(bad({ lag: 6, sag: 0.5, chain: 6 })).toThrow(/twoStick.swing/);
   });
@@ -114,7 +116,7 @@ describe('RA-I-222: the six classes\' flail moves on their recorded grips', () =
       const from = swingFrom(M, cls, f);
       if (f === `mv_${id}_k2`) { expect(from).toBeNull(); continue; }
       const g = sheet.grips![f];
-      const lay = chainSwingLayout(cfg, g, sheet.grips![from!], stick, floor);
+      const lay = chainSwingLayout(cfg, g, sheet.grips![from!], stick, floor, headSet(cfg, cls, f));
       if (!lay) continue;                                                    // hardly turned: it hangs
       swung++;
       const end = headEnd(lay, stick.head.length);
@@ -123,6 +125,42 @@ describe('RA-I-222: the six classes\' flail moves on their recorded grips', () =
     }
     expect(swung).toBeGreaterThanOrEqual(2);                                 // the wind-up and the follow-through at least
   });
+});
+
+describe('tf-yp5: a hand-set head direction (`swing.heads`)', () => {
+  it('only the listed frame of the listed class is hand-set', () => {
+    expect(headSet(cfg, 'plague_doctor', 'mv_censer_swing_k1')).toBe(24);
+    expect(headSet(cfg, 'plague_doctor', 'mv_censer_swing_k3')).toBeUndefined();
+    expect(headSet(cfg, 'cleric', 'mv_lash_k1')).toBeUndefined();
+    expect(headSet({ ...cfg, swing: undefined }, 'plague_doctor', 'mv_censer_swing_k1')).toBeUndefined();
+  });
+
+  it('the set direction replaces the trailing one, even on a handle that hardly turned, and still keeps off the floor', () => {
+    const g = grip(30, 30, 0);
+    const lay = chainSwingLayout(cfg, g, grip(0, 0, 4), FLAIL, undefined, 24)!;
+    expect(lay.second.a).toBe(8);                                            // its chain end points up: it hangs straight down
+    expect(lay.second.end[0]).toBeCloseTo(30 - FLAIL.reach);
+    expect(lay.second.end[1]).toBeCloseTo(30 + cfg.swing!.chain);
+    expect(chainSwingLayout(cfg, g, grip(0, 0, 0), FLAIL, undefined, 24)).not.toBeNull();
+    const low = chainSwingLayout(cfg, grip(30, 70, 0), grip(0, 0, 4), FLAIL, 77, 24)!;
+    expect(headEnd(low, FLAIL.head.length)[1]).toBeLessThanOrEqual(77);
+  });
+
+  it.each(['threshing_flail', 'morning_star', 'mythril_flail', 'scorpion_tail', 'skullbreaker'])(
+    'the plague doctor\'s censer_swing key 1 with %s: the head hangs below the coat\'s hem, between the legs, above the floor', (id) => {
+      const sheet = HEROES.sheets['plague_doctor@hw'];
+      const floor = sheet.footRow! + 1;
+      const w = META.weapons[id].twoStick!;
+      const stick = { reach: w.reach, length: w.length, head: { length: w.headLength! } };
+      const g = sheet.grips!.mv_censer_swing_k1;
+      const lay = chainSwingLayout(cfg, g, sheet.grips!.mv_censer_swing_b1, stick, floor, headSet(cfg, 'plague_doctor', 'mv_censer_swing_k1'))!;
+      // the gap between the legs on that frame of the approved sheet: columns 32 to 48 are clear from row 66 down
+      // (the handle's tip is at row 61 to 63, under the coat's hem); a long head leans to stay off the floor
+      expect(lay.second.end[0]).toBeGreaterThan(32);
+      expect(lay.second.end[0]).toBeLessThan(48);
+      expect(lay.second.end[1]).toBeGreaterThanOrEqual(65);
+      expect(headEnd(lay, stick.head.length)[1]).toBeLessThanOrEqual(floor);
+    });
 });
 
 describe('RA-I-222: the view', () => {

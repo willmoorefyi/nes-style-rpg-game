@@ -37,17 +37,24 @@ def _sign(v: int) -> int:
     return (v > 0) - (v < 0)
 
 
-def swing_layout(cfg: dict, g: dict, before: dict, stick: dict, floor: float | None) -> dict | None:
-    """chainSwing.ts `chainSwingLayout`: the layout of a swung head, or None (the handle hardly turned: it hangs)."""
+def head_set(cfg: dict, cls: str, frame: str) -> int | None:
+    """chainSwing.ts `headSet`: the hand-set way the head points on `frame` of `cls` (`swing.heads`), or None."""
+    v = ((cfg.get("swing") or {}).get("heads") or {}).get(cls, {}).get(frame)
+    return None if v is None else v % ANGLES
+
+
+def swing_layout(cfg: dict, g: dict, before: dict, stick: dict, floor: float | None, head: int | None = None) -> dict | None:
+    """chainSwing.ts `chainSwingLayout`: the layout of a swung head, or None (the handle hardly turned: it hangs).
+    `head`: the frame's hand-set direction (`head_set`), which replaces the trailing one, whatever the turn."""
     sw = cfg.get("swing")
     a = index_of(g)
     turn = turn_of(index_of(before), a)
-    if not sw or abs(turn) < sw["minTurn"]:
+    if not sw or (head is None and abs(turn) < sw["minTurn"]):
         return None
     hx, hy = N.direction(a)
     tip = (g["x"] + hx * stick["reach"], g["y"] + hy * stick["reach"])
     tx, ty = N.direction(a - _sign(turn) * sw["lag"])
-    d = _round(math.degrees(math.atan2(-(ty + sw["sag"]), -tx)) / (360 / ANGLES)) % ANGLES
+    d = _round(math.degrees(math.atan2(-(ty + sw["sag"]), -tx)) / (360 / ANGLES)) % ANGLES if head is None else head
     length = sw["chain"] + stick.get("headLength", stick["length"])
     level = HALF if N.direction(d)[0] > 0 else 0
     for _ in range(HALF):
@@ -79,7 +86,7 @@ def layout(at, cls: str, frame: str, weapon: str, cfg: dict, mo: dict) -> dict |
     floor = HD.foot_row(at.a, at.entry(cls)) + 1
     prev = M.swing_from(mo, cls, frame)
     before = _grip(at, cls, prev, weapon) if prev and prev in at.entry(cls)["poses"] else None
-    lay = swing_layout(cfg, g, before, two, floor) if before else None
+    lay = swing_layout(cfg, g, before, two, floor, head_set(cfg, cls, frame)) if before else None
     row = {"x": g["x"], "y": g["y"], "a": index_of(g), "z": g["z"]}
     return lay or N.layout(cfg, cls, frame, row, {"reach": two["reach"], "length": two.get("headLength", two["length"])}, floor)
 

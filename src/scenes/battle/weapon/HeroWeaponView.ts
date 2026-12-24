@@ -34,6 +34,8 @@ export type WeaponOverlay = 'shown' | 'hidden' | 'drawn';
 export interface WeaponStyle { overlay?: WeaponOverlay; place?: WeaponPlace; named?: NamedStepFrame; bob?: { amplitude: number; period: number } }
 import { twoStickApplies } from './twoStick.js';
 import { chainLayout, handOf, swingFrom } from './chainSwing.js';
+import { tautRule } from './groundRule.js';
+import type { GroundRuleData } from '../../../types/weapons.js';
 import { TwoStickSprites } from './TwoStickSprites.js';
 
 export class HeroWeaponView {
@@ -83,8 +85,15 @@ export class HeroWeaponView {
    *  a flail in the off hand, taut on the off hand's own hit key), so a mounted flail stays the taut whole sprite. */
   private framesOf(item: ItemData, name = ''): WeaponFrames | null {
     const wf = this.art.frames(item);
-    const taut = !!wf?.twoStick?.head && strikeFrame(name) && !(this.chained(wf) && this.swingFrom(name));
-    return this.style.overlay === 'drawn' || taut ? wf?.drawn ?? wf : wf;
+    return this.style.overlay === 'drawn' || this.taut(wf, name) ? wf?.drawn ?? wf : wf;
+  }
+  private taut(wf: WeaponFrames | null, name: string): boolean {
+    return !!wf?.twoStick?.head && strikeFrame(name) && !(this.chained(wf) && !!this.swingFrom(name));
+  }
+  /** The ground rule on frame `name`: a taut flail's tolerates no dip (groundRule.ts `tautRule`). */
+  private ground(name: string): GroundRuleData | undefined {
+    const rule = this.art.motion?.groundRule;
+    return this.item && this.taut(this.art.frames(this.item), name) ? tautRule(rule) : rule;
   }
   /** RA-I-222: the frame before move frame `name` when the chain swings on it (null: no move frame, or its hit key). */
   private swingFrom(name: string): string | null { return swingFrom(this.art.motion, classOfSheet(this.hero.id), name, handOf(this.where)); }
@@ -155,7 +164,7 @@ export class HeroWeaponView {
     // RA3: a floating, mounted or off-hand weapon sits at its grip point and angle alone (no hold); the off hand's
     // is rested on the ground as the main hand's (heldPlacement.ts `placeApart`)
     const p = lay ? placeWeapon(lay.held, wf.frames, WEAPON_SCALE)
-      : this.where !== 'held' ? placeApart(this.held, name, g, wf.frames, this.where) : placeAngled(this.held, name, g, wf.frames, this.anim, this.hold);
+      : this.where !== 'held' ? placeApart(this.held, name, g, wf.frames, this.where) : placeAngled(this.held, name, g, wf.frames, this.anim, this.hold, this.ground(name));
     if (p) this.weapon.texture = (stone ? wf.stone : wf.textures)[p.index];
     return p;
   }
@@ -172,7 +181,7 @@ export class HeroWeaponView {
       return f ? placeNamed(g, f, WEAPON_SCALE).box : null;
     }
     if (this.where !== 'held') return placeApart(this.held, name, g, wf.frames, this.where)?.box ?? null;
-    return placeAngled(this.held, name, g, wf.frames, hg.anim, holdOf(hg))?.box ?? null;
+    return placeAngled(this.held, name, g, wf.frames, hg.anim, holdOf(hg), this.ground(name))?.box ?? null;
   }
 
   /** What the placement rules read (heldPlacement.ts): the sheet, the art, the weapon and its fallback hold group. */
