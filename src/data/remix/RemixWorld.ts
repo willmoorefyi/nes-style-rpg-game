@@ -14,6 +14,7 @@ import type { ItemData, MapNPC, ShopData, SpellData } from '../../types/index.js
 import { ClassRegistry } from '../ClassRegistry.js';
 import { classesOf, classicGear, lineOf, remixClasses, remixPotions } from './remixAccess.js';
 import { remixHealOf } from '../../battle/remix/remixFight.js';
+import { spellPotency } from '../../battle/remix/remixPotency.js';
 import type { Character } from '../../entities/Character.js';
 import { withFamily } from './remixFamilies.js';
 import { validateAbilities } from './remixAbilities.js';
@@ -47,6 +48,7 @@ function traitWords(item: ItemData): string[] {
   const out: string[] = [];
   if (item.battleSpell) out.push(`Use: ${item.battleSpell.toUpperCase()}`);
   for (const [key, word] of BONUS_WORDS) if (item.bonus?.[key]) out.push(`${word} +${item.bonus[key]}`);
+  if (item.potency) out.push(`Spells +${item.potency}%`);
   if (item.bonusVsFamily) out.push(`Strong vs ${item.bonusVsFamily}`);
   if (item.element) out.push(`${words(item.element)}`);
   if (item.onHit) out.push(`${words(item.onHit.status)} touch`);
@@ -68,7 +70,7 @@ function describe(item: ItemData): string {
   const s = item.stats;
   const nums = item.type === 'weapon'
     ? [`ATK ${s.attack ?? 0}`, `hit +${item.hit ?? 0}`, `crit ${item.crit ?? 0}`]
-    : [...(s.defense !== undefined || !item.bonus ? [`DEF ${s.defense ?? 0}`] : []), ...(item.weight ? [`evade -${item.weight}`] : [])];
+    : [...(s.defense !== undefined || !(item.bonus || item.potency) ? [`DEF ${s.defense ?? 0}`] : []), ...(item.weight ? [`evade -${item.weight}`] : [])];
   const head = words(String(item.type === 'weapon' ? item.family : item.line));
   return [head, ...(nums.length ? [nums.join(', ')] : []), ...traitWords(item)].join('. ') + '.';
 }
@@ -189,7 +191,7 @@ export class RemixWorld {
    *  intelligence); undefined in Classic. */
   static fieldHeal = (spell: SpellData, caster: Character, rng: () => number): number | undefined => {
     const battle = RemixWorld.rules?.battle;
-    return battle ? remixHealOf(battle, spell, caster.stats.intelligence, rng) : undefined;
+    return battle ? remixHealOf(battle, spell, caster.stats.intelligence, rng, spellPotency(caster)) : undefined;
   };
 
   static get atb(): AtbRules | null { return this.current === 'remix' ? this.atbRules : null; }

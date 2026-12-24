@@ -32,6 +32,7 @@ import { Staggers } from './remixStagger.js';
 import { actionInfo } from './remixInfo.js';
 import { enemyPace, heroPace } from './atbRules.js';
 import { remixHealOf, remixSpellOn, remixSpellOnHero } from './remixFight.js';
+import { spellPotency } from './remixPotency.js';
 import { applyOpening, endFirstStrike } from './remixOpening.js';
 import { BattleRows, formationOpening, type RemixBattleConfig } from './remixRows.js';
 import { playTurn, type QueueEntry, type StagedAction, type TurnHost, type TurnLog } from './remixTurn.js';
@@ -96,7 +97,7 @@ export class RemixBattleMachine implements BattleView {
       livingEnemies: () => this.livingEnemies, partyById: this.partyById, addDamageEvent: damage,
       enemySpellDamage: (cmd, spell, enemy) => (battle ? remixSpellOn(battle, cmd, spell, this.partyById.get(cmd.actorId), enemy, rng, say) : undefined),
       heroSpellDamage: (cmd, spell, hero, resisted) => (battle ? remixSpellOnHero(battle, spell, this.enemies.find((e) => e.id === cmd.actorId), hero, resisted, rng) : undefined),
-      healAmount: (cmd, spell) => (battle ? remixHealOf(battle, spell, cmd.viaItem ? battle.itemInt : this.partyById.get(cmd.actorId)?.stats.intelligence, rng) : undefined),
+      healAmount: (cmd, spell) => (battle ? remixHealOf(battle, spell, cmd.viaItem ? battle.itemInt : this.partyById.get(cmd.actorId)?.stats.intelligence, rng, spellPotency(this.partyById.get(cmd.actorId), cmd.viaItem)) : undefined),
       heroTaken: (hero) => this.marks.taken(partyId(this.party.indexOf(hero))) }, spells);
     this.host = {
       rules, rng, party: this.party, enemies: this.enemies, bossPatterns: config.bossPatterns ?? new Map(), log: this.log, turns: new Map(),

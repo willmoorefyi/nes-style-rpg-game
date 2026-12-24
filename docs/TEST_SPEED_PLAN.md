@@ -13,7 +13,7 @@ their defaults, amended by those fixes; R13-R15 are new. Changes:
    run's 8 GB heap, and G1 records every job's peak heap. LIMIT is the `maxStates` cap (`questChecks.ts:82`), not
    heap exhaustion, so it does not depend on the heap. See 5.5 and R3.
 3. R5: a run whose `--root` is not the bundle's source root neither reads nor writes the cache. See 4.4.
-4. Memory across processes: a pool lock shared by all worktrees (`/tmp/ff-game-quest-mutate.lock`), 4 workers by
+4. Memory across processes: a pool lock shared by all worktrees (`/tmp/tf-quest-mutate.lock`), 4 workers by
    default inside vitest, `test:full`'s peak on a cache miss, and a table of what may run beside what on the 48 GB
    machine. See 5.4.
 5. The tests: a temporary repository-layout fixture written from the mini world, so the loads go through
@@ -388,7 +388,7 @@ option `shuffleSeed` (tests only) randomises the queue to prove it (8).
 - The world tier's `NODE_OPTIONS=--max-old-space-size=8192` stays for main and for questGraph.
 - **The pool lock** (`questMutatePool.ts`, like `world_lock`): one pool at a time on the machine, across all
   worktrees.
-  - It is the lock file `/tmp/ff-game-quest-mutate.lock`, created with `openSync(path, 'wx')` and holding
+  - It is the lock file `/tmp/tf-quest-mutate.lock`, created with `openSync(path, 'wx')` and holding
     `{pid, worktree, started}`. A lock whose pid is no longer alive (`process.kill(pid, 0)` throws ESRCH) is stale
     and is taken over.
   - A pool that finds the lock held waits, polling every 5 s. Once a minute it prints `mutate pool: waiting for

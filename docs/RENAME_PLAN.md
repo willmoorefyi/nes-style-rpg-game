@@ -162,6 +162,13 @@ The environment variables of replacement row 5 were renamed in 14 files, with no
 - **Left as they are.** This plan (the inventory and the "old" column name the old variables). The two lock paths under `/tmp` are not renamed by this part: they are machine-wide and need a merge between batches (step 3's "what could break"), so they are their own task.
 - **The tools repo** (read only, for step 8). It uses none of the world-lock or yaml-cache names. The older repo variable is read, and wins over `TF_GAME_REPO` when set, in `tfconfig.py` (`game_repo`, and its header), `config.sh`, `factory/fconfig.py`, `hw/webui/classes/figs.py` and `hw/webui/classes/rodcheck2.py`; it is named in the comments or documents of `README.md` (two lines), `hw/handoff/explorer-drive-pipeline.md`, `msr/msr_batch.sh`, `msr/msr_kneel_fit.py`, `msr/msr_smooth.py`, `msr/msr_variants.py`, `packs/build_hero_jobs.py` and `packs/build_monster_jobs.py`. Until that step, a shell that still exports the older variable overrides what `build_jobs.py` sets.
 
+### Step 3 result, the lock files (2026-12-24)
+
+The two machine-wide lock paths of replacement row 5 were renamed: `POOL_LOCK` (`src/progression/questMutateLock.ts`) is `/tmp/tf-quest-mutate.lock` and `LOCK_PATH` (`assets-src/tools/terrain/region.py`) is `/tmp/tf-world-compile.lock`, with the 8 document lines that quote them (`docs/QUEST_PLAN.md`, `docs/WORLD_PLAN.md`, `docs/TEST_SPEED_PLAN.md`, `docs/agents/progression.md`): 10 lines in 6 files (the inventory's "7 files" counted one twice). The guard's allowlist was re-recorded.
+
+- **Left as they are.** This plan (the inventory and the "old" column name the old paths).
+- **At the merge.** It lands between batches with no quest `--mutate` or world compile running; an open branch merges mainline before its next such run (step 3's "what could break"). A stale file under the old name in `/tmp` is harmless.
+
 ### Step 4 result (2026-12-24)
 
 The 24 paths of replacement row 11 were renamed with `git mv` (the tests as `origX`, the facts folder's six prefixed files without the prefix), and 111 referring files were changed by substitution of the path names only (among them `tests/tiers.ts`, `scripts/play.sh` `QUEST_PATHS`, `scripts/verify.sh`, `AGENTS.md`, the guides and the allowlist's own keys). The allowlist went from 2,659 occurrences in 446 paths to 2,458 in 430.
@@ -173,6 +180,13 @@ The 24 paths of replacement row 11 were renamed with `git mv` (the tests as `ori
 ### Step 5 result (2026-12-24)
 
 Row 10 as written, in code, data and the documents that quote the names: the leg and dungeon field and its two companions, the three worldgen names (the bundle's two fields and the `orig_legs` check, whose report key follows), `ORIG_WALKS`, `ADDED_ENEMIES`. Also, not named in row 10: the manifest's row key and the same column of `tests/data/origTables.ts` (`orig`), the items list beside `ADDED_ENEMIES` (now `ADDED_GEAR`), the selftest's `orig_case`, and local variables and parameters of that name. The step was built on step 4's branch (it was not yet on mainline), so it merges after it. The storage keys and the package name are step 2's and are untouched. The tools repo's `research/steps/` scripts use keys of their own files with the old token (not the game's data): step 8.
+
+### Step 3b result (2026-12-24)
+
+The two machine-wide lock files of replacement row 5 are renamed, with no fallback to the old paths: `POOL_LOCK` of `src/progression/questMutateLock.ts` is `/tmp/tf-quest-mutate.lock` and `LOCK_PATH` of `assets-src/tools/terrain/region.py` is `/tmp/tf-world-compile.lock`. The documents that quote them follow (`docs/QUEST_PLAN.md`, `docs/TEST_SPEED_PLAN.md`, `docs/WORLD_PLAN.md`, `docs/agents/progression.md`); this plan keeps the old names as its inventory. The environment variables of the same row are the other half of step 3 (its own branch).
+
+- **The hazard, as planned.** Both locks are shared by every worktree of the machine: a checkout on the new name and one on the old do not exclude each other. The step merges between batches with no quest `--mutate` and no world compile running, and an open branch merges mainline before its next such run. Neither lock file existed in `/tmp` when the step was built.
+- **The tools repo** uses neither path (checked 2026-12-24).
 
 ## 7. What changes for a player and for the tools
 
