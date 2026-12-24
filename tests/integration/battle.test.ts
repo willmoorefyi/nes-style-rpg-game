@@ -132,7 +132,8 @@ describe('Battle Integration', () => {
 
   it('command selection: navigate menu and cancel target selection', () => {
     const hero = new Character({ name: 'Hero', classData: mockClassData });
-    const scene = new BattleScene(deps, createConfig([hero], [weakEnemy]));
+    // Seeded (2026-12-23): unseeded, the hero's misses ran past the 300-tick bound about once in 200 runs and failed the gate.
+    const scene = new BattleScene(deps, createConfig([hero], [weakEnemy], () => 0.01));
     scene.enter();
 
     const getState = () => scene.uiPhase;
