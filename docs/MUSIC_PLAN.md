@@ -88,8 +88,8 @@ Twenty tracks, all original, built by code (`assets-src/audio/songs_*.py`). They
 
 | Reuse found (code and data, 2026-12-24) | Where | Consequence |
 |------------------------------------------|-------|-------------|
-| Every boss plays `boss` | `src/systems/BattleTrigger.ts` sets `music: 'boss'` for any boss config | Garland, the four fiends, the 27 site bosses and every form of Chaos share one track. The form-change script has a `music` step (`assets/data/battle-interludes.yaml`) that no interlude uses. (Tranche 2 gave the fiends and Chaos their own tracks: section 11.) |
-| Remix battles play `battle` | `src/scenes/battle/remix/RemixBattleScene.ts` falls back to `battle` | The reimagined mode has no sound of its own. |
+| Every boss plays `boss` | `src/systems/BattleTrigger.ts` sets `music: 'boss'` for any boss config | Garland, the four fiends, the 27 site bosses and every form of Chaos share one track. The form-change script has a `music` step (`assets/data/battle-interludes.yaml`) that no interlude uses. (Tranche 2 gave the fiends and Chaos their own tracks: section 12.) |
+| Remix battles play `battle` | `src/scenes/battle/remix/RemixBattleScene.ts` falls back to `battle` | The reimagined mode has no sound of its own. (Tranche 1 gave it `battle_remix`.) |
 | The 28 Classic sites play `dungeon` | 130 compiled maps carry `music: dungeon`; `music-map.yaml` has no site rows | A crypt, a windmill works and a forest sound the same. |
 | Every town plays `town` | 80 town maps (Cornelia, Pravoka, Elfheim, Melmond, Crescent Lake, Onrac, Gaia, Lufenia) | The blighted town and the elf town share the cheerful tune. (Tranche 4 gave Elfheim, Melmond and the four far towns their own tracks.) |
 | Shops, inns and houses play `shop` | 51 maps | Acceptable; the inn's rest itself is silent (`InnScene` plays nothing). |
@@ -191,14 +191,14 @@ The track list (section 4) names the motif of every track. The rule of thumb: th
 | `crystal` | new | Sacred place (crystal chambers, shrines) | 60, 4/4 | C Lydian | Choir, harp, music box | Held bass; none | Crystal figure; main theme cell, augmented | 64 |
 | `sad` | new | Sad or tender scene | 66, 3/4 | A minor | Piano alone, then oboe and strings | Held bass; none | Loss motif | 65 |
 | `tension` | new | Tension | 100, 4/4 | C# pedal, chromatic | Tremolo strings, low piano | Timpani pulse | Fiend motif, first three notes, rising by semitones | 62 |
-| `battle` | live, **demo** `demo_battle` | Battle | 164, 4/4 | A minor | Trumpet lead, strings harmony; brass stabs; pizzicato figure in the bridge | Slap ostinato with a sixteenth pick-up; rock kit, fill every 4 bars | Main theme cell in the minor (A); party motif in sequence (bridge) | 64, intro 4 bars |
-| `battle_remix` | new | Battle (Remix mode) | 176, 4/4 | E minor | Organ lead, trumpet answers; string sixteenths | Slap in sixteenths; double-time kit | Party motif, syncopated | 60, intro 2 bars |
-| `boss` | live | Boss (Garland, site bosses) | 152, 4/4 | C minor | Brass octaves; tremolo strings | Galloping slap; timpani with the kick | Fiend motif, first bar, as the bass | 63, intro 4 bars |
+| `battle` | live, **built** (tranche 1); **demo** `demo_battle` | Battle | 164, 4/4 | A minor | Trumpet lead, strings harmony; brass stabs; pizzicato figure in the bridge | Slap ostinato with a sixteenth pick-up; rock kit (the sampled kit), fill every 4 bars | Main theme cell in the minor (A); party motif in sequence (bridge) | 64, intro 4 bars |
+| `battle_remix` | live, **built** (tranche 1) | Battle (Remix mode) | 176, 4/4 | E minor | Organ lead, trumpet answers; string sixteenths | Slap in sixteenths; double-time kit | Party motif, syncopated | 65, intro 2 bars |
+| `boss` | live, **built** (tranche 1) | Boss (Garland, site bosses) | 152, 4/4 | C minor | Brass octaves; tremolo strings | Galloping slap; timpani with the kick | Fiend motif, first bar, as the bass | 63, intro 4 bars |
 | `fiend` | new, **built** (tranche 2) | Boss (the four fiends and their rematches) | 150 dotted, 12/8 | D minor | Organ and brass; choir stabs | Fiend motif as an eighth-note ostinato; toms, timpani | Fiend motif in full; main theme cell, broken off | 64, intro 4 bars |
 | `chaos` | new, **built** (tranche 2) | Final boss, early forms (the Sovereign, the Orrery) | 132, 4/4 | G minor | Organ toccata opening; choir; brass | Organ pedal, then slap sixteenths; heavy kit | Fiend motif; loss motif (once, on the oboe) | 91, intro 8 bars |
 | `chaos_final` | new, **built** (tranche 2) | Final boss, last form (the Last Horizon and its Core) | 172, 4/4 with 7/8 turns | E minor to E major | Full: organ, choir, trumpet, strings | Sixteenth ostinato; double-time kit | Fiend ostinato under the main theme, which breaks through in the major at the end of the loop; party motif | 123, intro 8 bars |
-| `victory` | live | Victory fanfare | 138, 4/4 | C major | Brass in thirds; strings; harp run | Timpani, snare roll | Party motif, twice, to a held chord | 9, one-shot |
-| `gameover` | live | Game over | 60, 4/4 | A minor, open ending | Piano; strings | Held bass | Loss motif | 14, one-shot |
+| `victory` | live, **built** (tranche 1) | Victory fanfare | 138, 4/4 | C major | Brass in thirds; strings; harp run | Timpani, snare roll | Party motif, twice, to a held chord | 9, one-shot |
+| `gameover` | live, **built** (tranche 1) | Game over | 60, 4/4 | A minor, open ending | Piano; strings | Held bass | Loss motif | 14, one-shot |
 | `ending` | live | Ending | 80 to 96, 4/4 | G major (through E minor, C) | Flute, piano, strings, brass, choir in turn | Enters late; timpani, crash | Loss motif resolved; party motif; crystal figure; main theme in full, last | 150, plays through and loops |
 
 Wiring the new ids needs small engine and data changes, each named in its tranche (section 8): `BattleTrigger` choosing `fiend` or `chaos` by the boss, the `music` step in the Chaos interludes, `RemixBattleScene`'s default, rows of `music-map.yaml` for the towns and the site maps, a jingle in `InnScene`, a key-item jingle at the pickup. Until a tranche lands, its ids are not in the manifest and nothing changes.
@@ -323,8 +323,8 @@ Each is its own task, labelled for the user's sign-off, with a reference page th
 | # | Tranche | Tracks |
 |---|---------|--------|
 | 0 | Engine (built 2026-12-24) | `loopStart` (manifest, `AudioManager`, renderer), `listen.py`, the kit as samples, the missing patches |
-| 1 | Battle set | `battle`, `battle_remix`, `boss`, `victory`, `gameover` |
-| 2 | The great foes (built 2026-12-24, section 11) | `fiend`, `chaos`, `chaos_final` |
+| 1 | Battle set (built 2026-12-24, section 11) | `battle`, `battle_remix`, `boss`, `victory`, `gameover` |
+| 2 | The great foes (built 2026-12-24, section 12) | `fiend`, `chaos`, `chaos_final` |
 | 3 | Front of house (built 2026-12-24, section 9) | `title`, `opening`, `menu`, `shop`, `inn` |
 | 4 | Towns and castle (built 2026-12-24, for sign-off) | `town`, `town_elf`, `town_blight`, `town_far`, `castle` |
 | 5 | Travel (built 2026-12-24, section 10) | `overworld`, `ship`, `airship`, `keyitem` |
@@ -386,9 +386,36 @@ Check results (`check_tracks.py overworld ship airship keyitem --built --twice`)
 
 ---
 
-## 11. Tranche 2 as built: the great foes (2026-12-24)
+## 11. Tranche 1 as built: the battle set (2026-12-24)
 
-Three new tracks on the SNES route, in `assets-src/audio/songs_foes.py` (`fiend`, and the generators the three share) and `songs_chaos.py` (`chaos`, `chaos_final`). All three are new ids in `MUSIC_NAMES` and the manifest, each with a loop start; `boss` and every other `.ogg` are untouched.
+Five tracks on the SNES route, in `assets-src/audio/songs_fight.py` (`battle`, `battle_remix`, `boss`) and `songs_outcome.py` (`victory`, `gameover`). The four songs these ids played before are kept, unregistered, in `songs_legacy_fight.py` (`LEGACY`, never built). `battle_remix` is new: in `MUSIC_NAMES` and the manifest.
+
+| Id | BPM, key | Form | Voices | Length | What it is |
+|----|----------|------|--------|--------|------------|
+| `battle` | 164, A minor | Intro 4 (once), A 8, A' 8, B 8, bridge 8, break 4, A'' 8 | 8 | 70.2 s, loop 64.4 s from 5.85 s | `demo_battle` under the live id, note for note, its kit moved to the sampled one. No feedback on the demo was recorded on the plan's task (its sign-off was still open when this tranche was built), so nothing else changed. |
+| `battle_remix` | 176, E minor | Intro 2 (once), A 8, A' 8, B 8, C 8, A'' 8, B' 8 | 7 | 68.2 s, loop 65.5 s from 2.73 s | A drawbar organ leads on the party motif syncopated (E F# B G: the leap lands on the "and" of two, the third on the "and" of three), on E minor, G and C, each statement answered by a run; from the second time the trumpet answers with the motif in diminution. The trumpet sings a broad middle over the organ a third below; the organ climbs the motif by sequence over a thinned break (Em, G, Am, B); the head and the middle return. Strings and slap bass in sixteenths, the kit in double time (snare on every off-beat). |
+| `boss` | 152, C minor | Intro 4 (once), A 8, A' 8, B 8, bridge 8, A'' 8 | 8 | 69.5 s, loop 63.2 s from 6.32 s | The slap bass gallops the fiend motif's first bar (C, up to Gb, down to F) from the root of every chord (`FiendBass`). Trumpet and brass section carry the tune in octaves; tremolo strings (`s_tremolo`) hold the harmony and take a line a third below in the reprises. The bridge climbs by semitones from G to D, a bar a step, in the motif's dotted rhythm, over diminished chords and the Phrygian second. Timpani on C with the kick, toms in the bridge. |
+| `victory` | 138, C major | 4 bars and a tail | 7 | 9.0 s, one-shot | The party motif twice (C D G E on the tonic, F G C A on the subdominant) on the trumpet with a second brass voice a third below, a call on the dominant under a snare and timpani roll, a held C major chord with the third on top; a harp runs up through every bar, the strings hold the chords. |
+| `gameover` | 60, A minor | 3 bars and a tail | 6 | 14.0 s, one-shot | A piano alone states the loss motif over its own slow broken chords and a held bass; the strings come in under its second bar and answer with the motif's first half an octave lower, which hangs on the fifth over an open A (no third). |
+
+Decisions of the build:
+
+- **The Remix battle's loop is 48 bars (65.5 s), not the row's 60**: at 176 a bar is 1.36 s and 44 bars are 60.0 s to the sample, with no margin over the 60 s rule; the phrases are eight bars, so the next form is 48. The row now says 65.
+- **The A major in the Remix battle's fourth bar is outside E minor** (the Dorian sixth, C#): a deliberate colour, sung only as a chord tone.
+- **The fiend bass plays the tritone from every chord's root**, not only the tonic's: over G it is G, Db, C (the Phrygian second of the motif's own second bar). The bass is not a checked melody.
+- **No hat on a downbeat that carries the crash** (`battle_remix`, `boss`): in `boss` kick, timpani and crash are the kit's three voices there (the eighth voice would be a ninth); in `battle_remix` a hat on the loop point measured a seam jump of 0.79 of an ordinary step, without it 0.66.
+- **Levels set after measuring** (the per-track levels before the effects, `render_song(stems=...)`): the boss's kit came down 2 dB and its timpani is soft on beat three (two full timpani strokes a bar sat 6 dB over the tune), its tremolo pad down 2 dB; the Remix organ up 1 dB.
+- **The fanfare's roll is into the held chord**, in its third bar, not before the first chord as 1.3 describes the type: a victory's first note should sound at once.
+- **The victory is longer than before (9.0 s for 7.7 s) and the game over much longer (14.0 s for 7.8 s)**, as their rows ask. Nothing in the game waits for either: both screens take input while the one-shot plays.
+- **Remix battles play `battle_remix`** (`RemixBattleScene`'s default); a battle that names its track (every boss: `BattleTrigger` sets `boss`) keeps it, and the Classic battle scene still defaults to `battle`. Tests: `tests/scenes/battle/remix/RemixBattleScene.test.ts`, `tests/data/musicTracks.test.ts`.
+
+Check results (`check_tracks.py battle battle_remix boss victory gameover --built --twice`): all five pass; peak -3.0 to -2.8 dBFS; RMS -18.1, -17.3, -16.1, -16.2, -18.3 dBFS; seam jump 0.09 (entry 0.72), 0.66 (entry 0.43), 0.25 (entry 0.43) of an ordinary step; energy above 16.5 kHz under -80 dB; two builds byte-identical. No other `.ogg` changed. As in section 6, the composer cannot hear: the tunes are the user's call at sign-off.
+
+---
+
+## 12. Tranche 2 as built: the great foes (2026-12-24)
+
+Three new tracks on the SNES route, in `assets-src/audio/songs_foes.py` (`fiend`, and the generators the three share) and `songs_chaos.py` (`chaos`, `chaos_final`). All three are new ids in `MUSIC_NAMES` and the manifest, each with a loop start; `boss` (tranche 1's, section 11) and every other `.ogg` are untouched.
 
 | Id | BPM, key | Form | Voices | Length | What it is |
 |----|----------|------|--------|--------|------------|

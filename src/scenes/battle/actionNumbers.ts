@@ -42,7 +42,7 @@ export class ActionNumbers {
       if (!isEnemyId(evt.targetId) || evt.isHeal) continue;
       const sprite = this.display.enemySprites[parseInt(evt.targetId.split('_')[1], 10)];
       if (!sprite) continue;
-      this.effects.addFlash(slashEffect(colossusAt(sprite)?.slashBox() ?? heroRect(sprite)), 12);   // a colossus: at its melee point; a hero: its body (pass CL)
+      this.effects.addFlash(slashEffect(colossusAt(sprite)?.slashBox() ?? heroRect(sprite)), 12, undefined, sprite);   // a colossus: at its melee point; a hero: its body (pass CL)
     }
   }
 

@@ -487,6 +487,13 @@ describe('Active mode (docs/REMIX_ATB_CORE_PLAN.md 13.1)', () => {
   });
 });
 
+describe('music (music tranche 1, docs/MUSIC_PLAN.md 11)', () => {
+  it('a Remix battle plays battle_remix', () => {
+    const { deps } = setup(['goblin']);
+    expect(deps.audio?.playMusic).toHaveBeenCalledWith('battle_remix');
+  });
+});
+
 describe('step B3b: the enemy types on screen', () => {
   it('a type met for the first time is explained after the encounter line, before the gauges start', () => {
     const { scene, step } = setup(['shadow'], { typeHints: ['Plain steel passes through a spectral foe.'] });

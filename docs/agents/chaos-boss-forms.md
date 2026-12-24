@@ -34,7 +34,7 @@ one shared HP pool (**20000**, user ruling U-3, which overrides D-U3's 6000 and 
   `enemy.currentHp = n` (stress case: writing 1 at the command phase gives i1 at that round's start, i2 and the F3
   arrival after the first action, the crack at the next round start, then i3 and the F4 arrival, each once); (b)
   `setEnemyHp(enemy, n)` clamps at the current floor, so each nudge moves **one form**. Use (b) to step through the forms.
-- **Music (music tranche 2, `docs/MUSIC_PLAN.md` 11):** the fight's track is the records' `music` (`chaos` on F1 and F2,
+- **Music (music tranche 2, `docs/MUSIC_PLAN.md` 12):** the fight's track is the records' `music` (`chaos` on F1 and F2,
   `chaos_final` on F3 and F4; `src/systems/battleMusic.ts`). `chaos_i2` switches to `chaos_final` by a `music` step right
   after its swap; `chaos_i3` has none (F3 and F4 share the track). A form change to a record with another track needs that
   step (`tests/data/interludes.test.ts`).

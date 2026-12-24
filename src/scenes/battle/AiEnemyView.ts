@@ -3,7 +3,7 @@ import type { EnemyData } from '../../types/index.js';
 import { battleArt, monsterSpriteKey, type MonsterFrames } from '../../rendering/BattleArt.js';
 import { layoutSizeOfArt, travelTopOf } from '../../rendering/monsterAnchors.js';
 import { setMeleeEdge } from './meleeEdge.js';
-import { computeEnemyLayoutAi, formationFits, type EnemyBox } from '../../rendering/EnemyLayoutAi.js';
+import { computeEnemyLayoutAi, formationFits, type EnemyBox, type EnemyBoxInput } from '../../rendering/EnemyLayoutAi.js';
 import { atlasLayout, colossusOf, formationWarning } from './formationCheck.js';
 import { EnemyActorPoses } from './colossus/enemyActorView.js';
 import type { AttackPlan, Posture, PoseCue } from './EnemyPoseController.js';
@@ -43,6 +43,12 @@ export interface MonsterArtSource {
  * and is drawn as the top actor meanwhile (D5'), below every effect and the message window; an in-place (ranged) attack
  * is drawn above the other enemy sprites only (D5). A heavy attack pulses red in its hold and shakes the screen on contact.
  */
+/** A battle's own enemy layout: the boxes in enemy order, and whether the formation fits it (else it is warned of). */
+export interface EnemyFieldLayout {
+  boxes(inputs: EnemyBoxInput[]): EnemyBox[];
+  fits(inputs: EnemyBoxInput[]): boolean;
+}
+
 export class AiEnemyView {
   readonly poses: EnemyActorPoses;
   private frames: (MonsterFrames | null)[] = [];
@@ -62,6 +68,8 @@ export class AiEnemyView {
   onCue: ((i: number, cue: PoseCue, sprite: Container, at?: FxCuePoint) => void) | null = null;
   /** Reads a frame's pixels (the glint's walk down the weapon; tests inject the atlas PNG). */
   pixels: (t: Texture) => Pixels | null = readPixels;
+  /** R5: a layout of its own (a Surrounded fight's two sides) with its own fit check; null: the battle's usual one. */
+  layout: EnemyFieldLayout | null = null;
 
   constructor(private readonly enemies: EnemyData[], private readonly art: MonsterArtSource = battleArt) {
     this.poses = new EnemyActorPoses(enemies.length);
@@ -95,7 +103,9 @@ export class AiEnemyView {
     // the target's box in the actors layer's space (a running screen shake moves the layer, not the home positions);
     // toLocal reads the layer's current transform (its cached worldTransform lags a move made since the last render,
     // e.g. the bestiary's centring shift)
-    const corner = target.parent ? target.parent.toLocal({ x: t.x, y: t.y + t.height }) : { x: t.x, y: t.y + t.height };
+    const at = (x: number): { x: number; y: number } => (target.parent ? target.parent.toLocal({ x, y: t.y + t.height }) : { x, y: t.y + t.height });
+    const near = at(t.x), far = at(t.x + t.width);   // R5: in a mirrored group the box's left edge is the screen's right one
+    const corner = far.x < near.x ? far : near;
     const scale = f.scale * box.scaleFactor;
     return enemyReach({ opaqueRight: b.x + (f.opaqueRight ?? f.cell[0]) * scale, feetY: box.feetY,
       lunge: f.lungePx * box.scaleFactor, targetLeft: corner.x, targetFeetY: corner.y,
@@ -117,11 +127,11 @@ export class AiEnemyView {
     this.holds = holds;
     // a colossus form is placed by its ColossusView, never laid out or checked here (docs/CHAOS_FORMS_PLAN.md 4.2)
     const { inputs, boxesOf } = atlasLayout(this.enemies, this.frames);
-    if (!this.warned && inputs.length > 0 && !formationFits(inputs)) {
+    if (!this.warned && inputs.length > 0 && !(this.layout?.fits ?? formationFits)(inputs)) {
       this.warned = true;
       console.warn(formationWarning(this.enemies.map((e) => e.id)));
     }
-    const boxes = boxesOf(inputs.length > 0 ? computeEnemyLayoutAi(inputs) : []);
+    const boxes = boxesOf(inputs.length > 0 ? (this.layout?.boxes ?? computeEnemyLayoutAi)(inputs) : []);
     this.base = [];
     this.boxes = boxes;
     return this.enemies.map((e, i) => {
@@ -220,29 +230,30 @@ export class AiEnemyView {
   }
 
   /** Put the enemy sprites back in enemy-index order: into the slots they held before a D5' raise, else inside the
-   *  child slots they occupy. */
+   *  child slots they occupy. A two-sided field (Surrounded) keeps its enemies under two parents: the slots are those
+   *  of the raised sprite's own parent, and each parent's sprites are ordered among themselves. */
   restoreOrder(sprites: Container[]): void {
+    const home = sprites[this.raised]?.parent;
     this.raised = -1;
     const slots = this.homeSlots;
     this.homeSlots = null;
-    const parent = sprites.find((s) => s?.parent)?.parent;
-    if (slots && parent) {
-      const idx = sprites.map((_, i) => i).filter((i) => sprites[i]?.parent === parent);
-      for (const i of idx) parent.removeChild(sprites[i]);
-      idx.forEach((e, k) => parent.addChildAt(sprites[e], Math.min(slots[k] ?? parent.children.length, parent.children.length)));
-      return;
+    if (slots && home) {
+      const idx = sprites.map((_, i) => i).filter((i) => sprites[i]?.parent === home);
+      for (const i of idx) home.removeChild(sprites[i]);
+      idx.forEach((e, k) => home.addChildAt(sprites[e], Math.min(slots[k] ?? home.children.length, home.children.length)));
     }
     this.reorder(sprites, (a, b) => a - b);
   }
 
   private reorder(sprites: Container[], cmp: (a: number, b: number) => number): void {
-    const parent = sprites.find((s) => s?.parent)?.parent;
-    if (!parent) return;
-    const idx = sprites.map((_, i) => i).filter((i) => sprites[i]?.parent === parent);
-    const slots = idx.map((i) => parent.getChildIndex(sprites[i])).sort((a, b) => a - b);
-    const want = [...idx].sort(cmp);
-    if (want.every((e, k) => parent.getChildIndex(sprites[e]) === slots[k])) return;
-    for (const i of idx) parent.removeChild(sprites[i]);
-    want.forEach((e, k) => parent.addChildAt(sprites[e], slots[k]));
+    const parents = new Set(sprites.map((s) => s?.parent).filter((p): p is Container => !!p));
+    for (const parent of parents) {
+      const idx = sprites.map((_, i) => i).filter((i) => sprites[i]?.parent === parent);
+      const slots = idx.map((i) => parent.getChildIndex(sprites[i])).sort((a, b) => a - b);
+      const want = [...idx].sort(cmp);
+      if (want.every((e, k) => parent.getChildIndex(sprites[e]) === slots[k])) continue;
+      for (const i of idx) parent.removeChild(sprites[i]);
+      want.forEach((e, k) => parent.addChildAt(sprites[e], slots[k]));
+    }
   }
 }

@@ -34,6 +34,8 @@ export interface StageHost {
   statusFx: StatusFx;
   spells: readonly SpellData[];
   emit(event: ActionSound): void;
+  /** An action takes the stage, before anything of it is measured or moved (R5: the heroes turn to it). */
+  onStage?(info: NextActionInfo): void;
   /** The action is presented: its line goes to the log. */
   onPresent(info: NextActionInfo, result: ActionResult): void;
   /** Where a move draws its projectile and effects (none: a move shows the hero's frames only). */
@@ -78,6 +80,7 @@ export class RemixStage {
     this.finish();
     const { battle, display, spells } = this.host;
     const info = actionInfo(action, battle, spells);
+    this.host.onStage?.(info);
     const sprite = (id: string | undefined): Container | null => {
       const i = Number(id?.split('_')[1]);
       return (id?.startsWith('party_') ? display.partySprites[i] : id ? display.enemySprites[i] : null) ?? null;
