@@ -2,12 +2,13 @@
  * Music tranche 9, the story cues (docs/MUSIC_PLAN.md 4, 8, 14): `sad`, `tension` and `crystal` are SNES-route songs
  * at their rows' tempo, metre and key, built and in the manifest; every `music` step of a cutscene names a track of
  * the manifest; and the cues play where the plan's table says: a death, a threat before a fight, a crystal's
- * restoration, and the one sacred map. The decoded checks need ffmpeg: `check_tracks.py sad tension crystal --built
+ * restoration, and the one sacred map; the opening's cue and the bosses' `preBattleMusic` (tension under the words
+ * before the fight) are in the same table. The decoded checks need ffmpeg: `check_tracks.py sad tension crystal --built
  * --twice`.
  */
 import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'yaml';
 import { FieldMusic, trackFor, type MusicTable } from '../../src/scenes/exploration/fieldMusic.js';
 import { CutsceneManager, type CutsceneStep } from '../../src/systems/CutsceneManager.js';
@@ -66,6 +67,7 @@ describe('Music tranche 9: where the cues play (MUSIC_PLAN 14)', () => {
 
   // cutscene, the tracks of its music steps in order, and the words of the dialog line each one stands before
   const TABLE: Array<[string, Array<[string, RegExp | null]>]> = [
+    ['opening', [['sad', /veiled in darkness/]]],                         // played by OpeningSequence, not the field
     ['elf_o_crown_taken', [['tension', null]]],                          // before the crown is taken: the scene's first step
     ['ert_lich_falls', [['sad', /crown cracks/]]],
     ['ert_earth_crystal', [['crystal', /bound the earth's life/]]],
@@ -106,6 +108,7 @@ describe('Music tranche 9: where the cues play (MUSIC_PLAN 14)', () => {
       showDialog: async (text) => { heard.push([state.current, text]); },
       flags: new GameFlags(), party: [], inventory: bag,
       music: (t) => fm.override(t),
+      backdrop: async () => undefined,                // the opening's (its host is OpeningSequence, which shows them)
       warp: async (w) => { warps++; fm.reset(); fm.frame(w.map, 'walking', 'dungeon'); },
     }).play(script(id) as CutsceneStep[]);
     expect(started, id).toEqual(cues.map(([track]) => track));
@@ -128,6 +131,46 @@ describe('Music tranche 9: where the cues play (MUSIC_PLAN 14)', () => {
     expect(withMusic).toEqual(TABLE.map(([id]) => id).sort());
     const played = new Set(scripts.flatMap((s) => s.steps.filter((x) => x.type === 'music').map((x) => x.track)));
     for (const id of CUES) expect(played, id).toContain(id);
+  });
+
+  // A boss's words before its fight: the scripted encounter's `preBattleMusic` (its NPC's dialog, then its message).
+  interface Enc { enemyIds: string[]; npc?: string; message?: string; preBattleMusic?: string }
+  interface CompiledMap { id: string; npcs?: Array<{ id: string }>; scriptedEncounters?: Enc[] }
+  const mapFiles = ['assets/maps', 'assets/maps/ai'].flatMap((d) => readdirSync(d).filter((f) => f.endsWith('.yaml') && f !== 'index.yaml').map((f) => `${d}/${f}`));
+  // only the maps whose text names the field are parsed (the compiled maps are 230 MB)
+  const cued = mapFiles.flatMap((f) => {
+    const text = readFileSync(f, 'utf-8');
+    if (!text.includes('preBattleMusic')) return [];
+    const m = parse(text) as CompiledMap;
+    return (m.scriptedEncounters ?? []).filter((e) => e.preBattleMusic !== undefined).map((e) => ({ file: f, map: m, enc: e }));
+  });
+  // the map and the boss whose pre-fight lines play `tension`: Garland, the four fiends, Chaos
+  const BOSS_CUES: Array<[string, string]> = [
+    ['temple-of-fiends', 'garland'], ['cavern-earth-b5', 'lich'], ['gurgu-b5', 'ashen_queen'],
+    ['sea-shrine-b5', 'drowned_sovereign'], ['sky-castle-5f', 'hollow_seraph'], ['past-chaos', 'chaos'],
+  ];
+
+  it('every preBattleMusic of a map names a track of the manifest and stands on an encounter with lines to play under', () => {
+    expect(cued.length).toBeGreaterThan(0);
+    for (const { file, enc } of cued) {
+      expect(enc.preBattleMusic! in manifest.music, `${file}: ${enc.preBattleMusic}`).toBe(true);
+      expect(enc.message, file).toBeTruthy();
+    }
+  });
+
+  it('Garland, the four fiends and Chaos speak under tension, and no other fight has a cue', () => {
+    const maps = [...new Set(cued.filter(({ file }) => file.includes('/ai/')).map(({ map }) => map.id))].sort();
+    expect(maps).toEqual(BOSS_CUES.map(([id]) => id).sort());
+    for (const [id, boss] of BOSS_CUES) {
+      const m = parse(readFileSync(`assets/maps/ai/${id}.yaml`, 'utf-8')) as CompiledMap;
+      const fights = (m.scriptedEncounters ?? []).filter((e) => e.enemyIds[0] === boss);
+      expect(fights.length, id).toBeGreaterThan(0);
+      for (const e of fights) expect(e.preBattleMusic, id).toBe('tension');
+      // the fight a talk starts names an NPC of the map: its dialog is the first of the lines under the cue
+      const talked = fights.filter((e) => e.npc);
+      expect(talked.length, id).toBe(1);
+      expect((m.npcs ?? []).map((n) => n.id), id).toContain(talked[0].npc);
+    }
   });
 
   it('a crystal cue comes before the step that lights the crystal or opens the gate', () => {

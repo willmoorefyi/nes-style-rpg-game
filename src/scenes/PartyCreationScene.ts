@@ -234,7 +234,7 @@ export class PartyCreationScene implements Scene {
     this.game.party.addGold(STARTING_GOLD);
     // the opening plays from data (N2), then the party starts at the town's south gate
     this.phase = 'cutscene';
-    await this.opening.play(this.game.gameFlags, [...this.game.party.all], RemixWorld.reword);
+    await this.opening.play(this.game.gameFlags, [...this.game.party.all], RemixWorld.reword, this.game.audio);
     this.game.currentMapId = 'cornelia';
     this.game.pendingEntrance = 'south_gate';
     this.game.scenes.switchTo('exploration');

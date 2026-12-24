@@ -87,11 +87,12 @@ class Floor(ClassicFloor):
         for t in self.transitions[-2:]:
             t["requiredFlags"] = [flag]
 
-    def boss(self, npc: dict, enemies: list[str], flag: str, cutscene: str, message: str) -> None:
-        """The refight's NPC (hidden once beaten) and the battle its talk starts."""
+    def boss(self, npc: dict, enemies: list[str], flag: str, cutscene: str, message: str, music: str | None = None) -> None:
+        """The refight's NPC (hidden once beaten) and the battle its talk starts; `music` is its `preBattleMusic`."""
         self.npcs.append({**npc, "hideIf": flag})
         self.encounters_.append({"x": npc["x"], "y": npc["y"], "npc": npc["id"], "enemyIds": enemies, "flag": flag,
-                                 "isBoss": True, "postVictoryCutscene": cutscene, "message": message})
+                                 "isBoss": True, "postVictoryCutscene": cutscene, "message": message,
+                                 **({"preBattleMusic": music} if music else {})})
 
     def column(self, x: int, y: int) -> None:
         """A standing column of the temple, its foot on (x, y) (rule 9: a prop, never a one-cell wall)."""
