@@ -31,7 +31,7 @@ export class FormationPicture extends Container {
   private readonly slots = new Container({ label: 'formationSlots' });
   private rows: Row[] = [];
   private marks = new Graphics();
-  private cursor = -1;
+  private marked = -1;
 
   constructor(x: number, y: number, size: number) {
     super();
@@ -59,7 +59,7 @@ export class FormationPicture extends Container {
   heroX(i: number): number { return FRONT_X + (this.rows[i] === 'rear' ? REAR_DX : 0); }
 
   /** The hero the cursor's underline is under (-1 before the first show). */
-  get markedIndex(): number { return this.cursor; }
+  get markedIndex(): number { return this.marked; }
 
   /** Redraws the party; `cursor` is underlined, `picked` (the first of a swap) is marked. */
   show(entries: readonly FormationEntry[], cursor: number, picked = -1): void {
@@ -77,7 +77,7 @@ export class FormationPicture extends Container {
 
   /** Moves the marks alone (the cursor went up or down): `cursor` underlined in white, `picked` in yellow. */
   setCursor(cursor: number, picked = -1): void {
-    this.cursor = cursor;
+    this.marked = cursor;
     this.marks.clear();
     for (const i of new Set([cursor, picked])) {
       if (i < 0 || i >= this.rows.length) continue;
