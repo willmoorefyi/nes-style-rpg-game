@@ -19,10 +19,12 @@ Layout
     music_render.py render_song(): the two spans of a song with intro_bars, the buses, echo, reverb, master
     music.py        the DSL (P("C5:4 E5:8 r:8"), Chord, Pad/Arp/Bass/Stab/Drums generators), Song /
                     Section / Track, theory_report() and render_song()
-    songs_field.py  overworld, town, dungeon
+    songs_field.py  town, dungeon
     songs_fight.py  battle, boss, victory, gameover
     songs_front.py, songs_rooms.py   music tranche 3 on the SNES route: title, opening, menu; shop, inn (a one-shot)
     songs_legacy_front.py   the title, shop, opening and menu songs of before tranche 3, kept and unregistered
+    songs_travel.py, songs_jingles.py   music tranche 5 on the SNES route: overworld, ship, airship; keyitem (a one-shot)
+    songs_legacy_travel.py  the overworld, ship and airship songs of before tranche 5, kept and unregistered
     sfx.py          the seven sound effects
     verify.py       ffprobe + numeric analysis (peak/RMS/silence/spectral balance/loop seam)
     build_audio.py  CLI
@@ -44,7 +46,7 @@ How looping works
     (tails wrap to the loop start), the build writes the loop start in seconds beside the track's path in the
     manifest (``{"path": ..., "loopStart": s}``; a demo's goes to ``assets/audio/music/loop-starts.json``) and
     ``AudioManager`` gives it to the looping source (music.render_song, docs/MUSIC_PLAN.md 5.4).
-    ``victory``, ``gameover`` and ``inn`` are one-shots (AudioManager.playMusic(id, false)): they are
+    ``victory``, ``gameover``, ``inn`` and ``keyitem`` are one-shots (AudioManager.playMusic(id, false)): they are
     rendered non-circularly with a ringing tail and end in a fade to silence.
 
 How to add a track
@@ -74,7 +76,9 @@ MUSIC_NAMES = ["title", "overworld", "town", "shop", "dungeon", "battle", "boss"
                "ship", "airship", "menu", "cave", "volcano", "castle", "temple", "sky", "past", "opening",
                "ending",
                # music tranche 3 (docs/MUSIC_PLAN.md 8): the inn's jingle, a one-shot
-               "inn"]
+               "inn",
+               # music tranche 5: the key-item fanfare, a one-shot
+               "keyitem"]
 # docs/MUSIC_PLAN.md 7: the three proof tracks of the SNES-style route.  Built beside the live tracks but in no
 # manifest: the game never loads them.
 DEMO_NAMES = ["demo_battle", "demo_town", "demo_title"]
@@ -118,9 +122,9 @@ def _encode_calibrated(x: np.ndarray, target_db: float, wav: Path, ogg: Path) ->
 
 def song_registry() -> dict:
     from . import (songs_caves, songs_demo, songs_field, songs_fight, songs_front, songs_halls, songs_heights,
-                   songs_phrases, songs_rooms, songs_story, songs_travel)
+                   songs_jingles, songs_phrases, songs_rooms, songs_story, songs_travel)
     return {**songs_field.ALL, **songs_fight.ALL, **songs_travel.ALL, **songs_caves.ALL, **songs_halls.ALL,
-            **songs_heights.ALL, **songs_story.ALL, **songs_front.ALL, **songs_rooms.ALL, **songs_demo.ALL,
+            **songs_heights.ALL, **songs_story.ALL, **songs_front.ALL, **songs_rooms.ALL, **songs_jingles.ALL, **songs_demo.ALL,
             **songs_phrases.ALL}
 
 

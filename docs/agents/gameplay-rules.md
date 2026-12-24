@@ -32,7 +32,8 @@ The NES FF1 facts behind them are cited in the plan (DIS: Disch's disassembly; M
   `src/scenes/exploration/fieldMusic.ts` resolves it every free field frame.
   - The cutscene step `{type: music, track}` plays a track until the cutscene ends.
   - The field menu plays `menu`, and the end card plays `ending`.
-  - The 11 new songs are `assets-src/audio/songs_{travel,caves,halls,heights,story}.py`. Since music tranche 3 (`docs/MUSIC_PLAN.md` 9) `menu` and `opening` are `songs_front.py` (with `title`), `shop` and the inn's jingle `inn` are `songs_rooms.py`; the old four are kept unregistered in `songs_legacy_front.py`.
+  - A key item reaching the bag plays `keyitem` once (`fieldMusic.ts`'s `tick`, which watches the bag: `keyItemWatch.ts`); the field's track waits 3.2 s and returns, under the dialog if it is still open.
+  - The 11 new songs are `assets-src/audio/songs_{travel,caves,halls,heights,story}.py`. Since music tranche 3 (`docs/MUSIC_PLAN.md` 9) `menu` and `opening` are `songs_front.py` (with `title`), `shop` and the inn's jingle `inn` are `songs_rooms.py`; the old four are kept unregistered in `songs_legacy_front.py`. Since tranche 5 (`docs/MUSIC_PLAN.md` 10) `overworld`, `ship` and `airship` are the SNES-route songs of `songs_travel.py` (the old three unregistered in `songs_legacy_travel.py`), and `keyitem` (`songs_jingles.py`) is the key-item fanfare.
 - **Piranha.** Bestiary 51 (NES CARIBE) is the user's own ChatGPT render since 2026-12-02 (EF-H:
   `gen/user_art/piranha/`, recipe in `gen/monster_user.yaml`, a small floating sheet, rig `anim/monsters/piranha.yaml`
   with `kneel: {source: ai}`, `monster_scale.yaml` `{scale: 2, tex: 2, smooth: [despur, edges]}`); the red_piranha
