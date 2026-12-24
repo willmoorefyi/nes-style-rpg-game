@@ -34,7 +34,7 @@ export default defineConfig({
   test: {
     // TS2-1: the bare `yaml` import of the tests and the code they load is the parse cache (the real package beneath)
     alias: [{ find: /^yaml$/, replacement: fileURLToPath(new URL('./tests/helpers/yamlParseCache.ts', import.meta.url)) }],
-    env: { FF_YAML_CACHE_DIR: process.env.FF_YAML_CACHE_DIR ?? yamlCacheDir() },
+    env: { TF_YAML_CACHE_DIR: process.env.TF_YAML_CACHE_DIR ?? yamlCacheDir() },
     // per-file timings and the fast-tier guard (tests/timingReporter.ts; tiers: vitest.workspace.ts, tests/tiers.ts)
     reporters: ['default', './tests/timingReporter.ts'],
     // agent worktrees (.claude/worktrees/*) are full repo copies; their tests are not this checkout's

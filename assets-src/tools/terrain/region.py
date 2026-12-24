@@ -18,8 +18,8 @@ the regions of a map source, the build digests that make `--region` safe, and th
   compile.
 - **The world-compile lock.** One world compile at a time across all worktrees: an exclusive `fcntl.flock` on
   LOCK_PATH, taken by the top-level CLI for any compile of a map with regions (and `overworld`). A waiter prints
-  `waiting for the world-compile lock` and polls; after 30 min (`FFG_WORLD_LOCK_TIMEOUT` s) it prints
-  `world-compile lock timeout after 30 min; holder pid <n>` and exits 3. Children run with FFG_WORLD_LOCK_HELD=1
+  `waiting for the world-compile lock` and polls; after 30 min (`TF_WORLD_LOCK_TIMEOUT` s) it prints
+  `world-compile lock timeout after 30 min; holder pid <n>` and exits 3. Children run with TF_WORLD_LOCK_HELD=1
   and skip it (the determinism check's subprocesses).
 """
 from __future__ import annotations
@@ -40,7 +40,7 @@ from .region_chunks import (OBJ_REACH, PAINT_KEYS, RING_PAD, RegionError, change
                             chunked, painted)
 
 TOOLS = Path(__file__).resolve().parent.parent
-LOCK_PATH = Path("/tmp/ff-game-world-compile.lock")
+LOCK_PATH = Path("/tmp/tf-world-compile.lock")
 LOCK_TIMEOUT = 30 * 60
 WORLD_IDS = ("overworld",)                     # compiled under the lock even before they have regions
 
@@ -203,10 +203,10 @@ def check_base(base: dict | None, new: dict, region: str, wid: int, hgt: int) ->
 @contextmanager
 def world_lock():
     """The exclusive world-compile lock (see the module docstring)."""
-    if os.environ.get("FFG_WORLD_LOCK_HELD") == "1":
+    if os.environ.get("TF_WORLD_LOCK_HELD") == "1":
         yield
         return
-    timeout = float(os.environ.get("FFG_WORLD_LOCK_TIMEOUT", LOCK_TIMEOUT))
+    timeout = float(os.environ.get("TF_WORLD_LOCK_TIMEOUT", LOCK_TIMEOUT))
     fd = os.open(LOCK_PATH, os.O_RDWR | os.O_CREAT, 0o666)
     start, waiting = time.monotonic(), False
     try:
@@ -225,11 +225,11 @@ def world_lock():
                 time.sleep(min(2.0, max(0.05, timeout / 20)))
         os.ftruncate(fd, 0)
         os.pwrite(fd, f"{os.getpid()}\n".encode(), 0)
-        os.environ["FFG_WORLD_LOCK_HELD"] = "1"
+        os.environ["TF_WORLD_LOCK_HELD"] = "1"
         try:
             yield
         finally:
-            os.environ.pop("FFG_WORLD_LOCK_HELD", None)
+            os.environ.pop("TF_WORLD_LOCK_HELD", None)
             fcntl.flock(fd, fcntl.LOCK_UN)
     finally:
         os.close(fd)

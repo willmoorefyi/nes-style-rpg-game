@@ -673,7 +673,7 @@ Built as planned, with these differences and calls (mine, for the user's eye):
 
 The agent's calls, built; the traits, the numbers and the Spine's place wait for the user's ruling (the bead's reference), and this section is amended with it.
 
-- **Droppers.** Each of the four sold pieces has one, and the dropper test's exception is back to the four G1 pieces, the Ogrekiller and the Witchfire Bolts. Stages 1 to 4 had no monster without a drop, so two chains each move a piece one stage on, to a stage-5 monster that dropped nothing:
+- **Droppers.** Each of the four sold pieces has one, and the dropper test's exception is back to the four G1 pieces, the Ogrekiller and the Witchfire Bolts (and, since the tome wiring of the same day, the three tomes). Stages 1 to 4 had no monster without a drop, so two chains each move a piece one stage on, to a stage-5 monster that dropped nothing:
 
 | Monster (stage) | Dropped | Drops now |
 |-----------------|---------|-----------|
@@ -691,3 +691,30 @@ The agent's calls, built; the traits, the numbers and the Spine's place wait for
 - **Traits (proposal, built with fields the engine already reads).** Every harpoon is strong against aquatic foes (`bonusVsFamily: aquatic`; the Leviathan Spine had it). The flasks: Acid Flask `pierce: 5` (it passes 5 points of armour; the stage 2 and 3 monsters' median armour is 4 to 10), Fire Flask `element: fire` (as it was), Philosopher's Flask `pierce: 25` (stage 8's median armour is 28; the Estoc has 20 at stage 7). A true "lowers the target's armour" status is not in the engine; `pierce` is its wired neighbour. Attack, hit, crit and price are unchanged from 14.2.
 - **The Leviathan Spine's place (proposal, built).** No stage-8 dungeon is a sea place; the one sea-themed stage-8 room is the flooded nave of the Temple of the Past (`past-temple-3`, the Drowned Sovereign's floor). The Spine lies in its east chapel (`CHEST_PST_NAVE_CHAPEL_EAST`, an Ether in Classic). The nave is the group's third map of six, the shallow half by the placement rule, so `tests/data/remixWorld.test.ts` names the Spine beside the Drakescale Jerkin as an exception to "a unique lies deep". The Sky Castle's `CHEST_WND_D2_INSTRUMENT_B` holds its Phoenix Down again. Re-baselined pin: the 12 rare-consumable chests taken are 7 Ether, 2 Hi-Potion, 3 Phoenix Down (were 6, 2, 4).
 - **The fishing harpoon's shaft.** Raising its `scale` does not help: the shaft gains a second pixel only at scale 1.0, where the harpoon is 60 px long (the family's length is 44 to 50 px in the RA session's weapon brief). A redo sheet `w30b` is asked of the art director (pack `$TF_WIP_DIR/packs/hw-weapons/w30b`: a 46 x 8 px block, the shaft 4 px thick with its outline).
+
+## 15. The off-hand traits (factory bead tf-wre, 2026-12-24)
+
+Nine off-hand records carried `pending: trait` (the card shows the trait's words and nothing reads them). Three are wired; **six are left**.
+
+**Wired: the tomes.** A new item field `potency` (percent): the wearer's own damage spells on a Remix enemy and heal spells (in battle and on the field) are that much stronger (`src/battle/remix/remixPotency.ts`, read by `remixSpellOn` and `remixHealOf`). The roll is the same; the factor comes after it; a cast from a worn item (`viaItem`) gains nothing, and a spell on an immune target stays at 0. The Codex's "resists status" is the existing `resist: [status]` (the protection category of sleep, paralysis, blind, silence, fear, confuse and Slow, for spells and for an enemy's touch), nothing new. The help line says `Spells +N%` and `Resists status`. Numbers are starting values (decided by the worker, not measured against the AB bands: the kit harness's mages may now pick a tome).
+
+| Piece | Stage | Wired as | Sold at |
+|---|---|---|---|
+| Primer | 2 | `potency: 10` | Pravoka armour |
+| Grimoire | 5 | `potency: 15` | Crescent Lake armour |
+| Lufenian Codex | 7 | `potency: 20`, `resist: [status]` | Onrac and Gaia armour |
+
+No monster drops a tome yet (the no-dropper pin of `tests/data/remixWorld.test.ts` is re-baselined with them). Tests: `tests/battle/remix/remixTomes.test.ts`.
+
+**Left pending (6), and why.** A pending piece stays in no shop, chest or drop.
+
+| Piece | Trait | Why it waits |
+|---|---|---|
+| Mandolin | Songs stronger | The bard line has no song ability: `abilities.yaml` covers the twelve classes of the first abilities pass (`docs/REMIX_ABILITIES_PLAN.md`), and the bard is not one of them. |
+| Silver Harp | Songs stronger, magic defence up | The same. Its magic defence half could be a `bonus: {magicDefense}` today, but the piece would then be sold with a card that promises stronger songs; it is wired whole with the songs. |
+| Siren's Lyre | Songs stronger and last longer | The same; "last longer" needs a song's duration. |
+| Tool Roll | Devices and remedies stronger | The tinker's devices, the clockmaker's and the apothecary's remedies (Mix) are abilities that do not exist yet (section 7: "the tinker's Tools ... and the apothecary's Mix stay abilities"). "Remedies" is not read as the party's potions: that would be a new rule, not this trait. |
+| Mythril Tools | Devices and remedies stronger | The same. |
+| Master's Kit | Stronger, and shorter cooldowns | The same; the cooldowns are those devices' (the items' cooldowns are party-wide by item id, `remixCooldowns.ts`, and belong to no wearer). |
+
+When a song, device or remedy ability lands, its pass gives the instrument or kit a field in the tomes' way (a number on the record, read by the ability), removes the mark, sells the piece and lowers the pin of `tests/data/remixWorld.test.ts` (6).

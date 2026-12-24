@@ -43,7 +43,7 @@ Part of "The world (pass NW)" (`world.md` holds the geography, the composer and 
   suite: the integrator's, once per batch; parallel, `--jobs N` (default min(6, cores - 2); `--jobs 1` is the serial
   in-process reference), about 16 min at 6 workers and 11.6 GB; it reads and writes the mutation cache, `--cache
   use|refresh|off`, `--audit N|all`, and prints `mutate: N jobs on W workers, wall S s, cache <hit|stored|miss>
-  <fp12>`; one pool per machine (`/tmp/ff-game-quest-mutate.lock`); `QUEST_MUTATE_JOB_LOG=FILE` writes each job's
+  <fp12>`; one pool per machine (`/tmp/tf-quest-mutate.lock`); `QUEST_MUTATE_JOB_LOG=FILE` writes each job's
   wall time and peak heap; agents may run it when they edit a gate row or `nonLoadBearing`; its test,
   `tests/progression/questMutateWorld.test.ts`, is the heavy tier), `--stage S11` (from the stage's
   `entry`, with its ancestors' grants), `--only abc`, `--json FILE`, `--maps DIR` (a scratch compile's maps first),

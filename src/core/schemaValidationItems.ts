@@ -49,7 +49,7 @@ export function validateItemData(data: unknown): ItemData {
     (data.resist as unknown[]).forEach((e, i) => assertString(`ItemData.resist[${i}]`, e));
   }
   // pass RE1: the Remix trait fields
-  for (const k of ['drain', 'pierce']) if (data[k] !== undefined) assertNumber(`ItemData.${k}`, data[k]);
+  for (const k of ['drain', 'pierce', 'potency']) if (data[k] !== undefined) assertNumber(`ItemData.${k}`, data[k]);
   if (data.bonus !== undefined) {
     assertObject('ItemData.bonus', data.bonus);
     for (const [k, v] of Object.entries(data.bonus)) {
