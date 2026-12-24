@@ -8046,6 +8046,50 @@
   items: { potion: 5 }
   gold: 100
   enemies: [ogre, ogre_mage, ogre]
+# Ruling R5 of 2026-12-24 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 15): the two formations' own views, with the party and the
+# enemies of `remix_rows_battle`. `formation` opens the battle in that formation (back, surrounded, flank).
+- id: remix_back_attack
+  name: R5 - Remix, a Back Attack (the field mirrored; the rows swapped, so the three rear-set heroes stand nearest the enemies)
+  mode: battle
+  gameMode: remix
+  formation: back
+  party:
+    - { class: warrior, name: WAR, level: 14, equipment: [rapier, chain_mail], spells: [] }
+    - { class: arquebusier, name: ARQ, level: 14, equipment: [arquebus, leather_armor], spells: [] }
+    - { class: hunter, name: HNT, level: 14, equipment: [short_bow, leather_armor], spells: [] }
+    - { class: thief, name: THF, level: 14, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: black_mage, name: BLM, level: 14, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: ice, level: 2 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre_mage, ogre]
+- id: remix_surrounded
+  name: R5 - Remix, Surrounded (the party in one line in the middle, enemies on both sides; left and right move the cursor across)
+  mode: battle
+  gameMode: remix
+  formation: surrounded
+  party:
+    - { class: warrior, name: WAR, level: 14, equipment: [rapier, chain_mail], spells: [] }
+    - { class: arquebusier, name: ARQ, level: 14, equipment: [arquebus, leather_armor], spells: [] }
+    - { class: hunter, name: HNT, level: 14, equipment: [short_bow, leather_armor], spells: [] }
+    - { class: thief, name: THF, level: 14, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: black_mage, name: BLM, level: 14, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: ice, level: 2 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre_mage, ogre, wolf, wolf]
+- id: remix_surrounded_nine
+  name: R5 - Remix, Surrounded by nine (the largest formation, split over the two sides)
+  mode: battle
+  gameMode: remix
+  formation: surrounded
+  party:
+    - { class: warrior, name: WAR, level: 14, equipment: [rapier, chain_mail], spells: [] }
+    - { class: arquebusier, name: ARQ, level: 14, equipment: [arquebus, leather_armor], spells: [] }
+    - { class: hunter, name: HNT, level: 14, equipment: [short_bow, leather_armor], spells: [] }
+    - { class: thief, name: THF, level: 14, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: black_mage, name: BLM, level: 14, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: ice, level: 2 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin, goblin, goblin, goblin, wolf, wolf, wolf, wolf]
 # Abilities step A1 (docs/REMIX_ABILITIES_PLAN.md 3): Defend is the right key and Row the left on the command menu; the
 # hunter's bow staggers a gargoyle (swift): its slot on the timeline moves back.
 - id: remix_defend_battle

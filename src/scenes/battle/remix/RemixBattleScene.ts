@@ -33,6 +33,7 @@ import { HINT_FRAMES, RemixLog, logLine } from './remixLog.js';
 import { RemixMenus } from './remixMenus.js';
 import { RemixStage } from './remixStage.js';
 import { RemixRowView, rowViewHost } from './remixRowView.js';
+import { RemixFieldView } from './remixField.js';
 import { RemixInterludes } from './remixInterludes.js';
 import type { BattleMessage } from '../../../battle/ActionResolution.js';
 import type { RemixBattleConfig } from '../../../battle/remix/remixRows.js';
@@ -60,6 +61,7 @@ export class RemixBattleScene implements Scene {
   private runAway!: RunAwayView;
   private activeHero!: ActiveHeroMarker;
   private interludes!: RemixInterludes;
+  private field!: RemixFieldView;
   private rowView!: RemixRowView;
   private devClock: BattleDevClock | null = null;
   private phase: RemixPhase = 'intro';
@@ -106,22 +108,26 @@ export class RemixBattleScene implements Scene {
 
     this.display = new BattleDisplayManager(this.container, battle, config, enemyWindow);
     this.activeHero = new ActiveHeroMarker(this.layers.hud);
+    this.field = new RemixFieldView(config.formation, this.layers, this.display, battle);   // R5: a Back Attack mirrored, Surrounded two-sided
     const rowView = this.rowView = new RemixRowView(battle.rows, rowViewHost(this.display));
-    this.display.onSpriteSwap = (old, next) => { rowView.swapped(next); this.activeHero.replace(old, next); };
+    this.display.onSpriteSwap = (old, next) => { this.field.swapped(next); rowView.swapped(next); this.activeHero.replace(old, next); };
     this.display.createEnemySprites();
     this.display.createPartySprites();
     this.display.updatePartyDisplay();
+    this.field.arrange();
     rowView.sync();
     this.display.partyPanel.mark = (i) => battle.marks.tag(battle.getPartyId(i));
-    this.runAway = new RunAwayView(this.display, battle, this.layers.fx.spell);
+    this.runAway = new RunAwayView(this.display, battle, this.field.runLayer());
     const emit = (event: 'cursorMove' | 'cursorSelect' | 'cursorCancel' | 'battleHit' | 'battleMiss' | 'spellCast'): void => { deps.events.emit(event, {}); };
     const targeting = new BattleFieldTargeting(this.layers.hud, battle, this.display, deps.input, emit);
+    targeting.sides = this.field.targetSides;
     this.effects = new BattleEffects(this.container, () => this.display.enemySprites);
     const fx = createActionFx(this.layers, this.display);
     if (this.display.enemyView) this.display.enemyView.onCue = (_i, cue, sprite, at) => fx.playCue(cue === 'hold' ? 'glint' : 'impact_dust', sprite, at);
     this.stage = new RemixStage({
       battle, display: this.display, effects: this.effects, numbers: new ActionNumbers(battle, this.display, this.effects), fx,
       statusFx: createStatusFx(this.layers, this.display, battle), spells: this.spells, emit, layers: this.layers,
+      onStage: (info) => this.field.aim(info),
       onPresent: (info, result) => {
         rowView.sync(true);   // a Row command: the hero walks to its new row inside the action's stage time
         this.log.add(logLine(info, result.messages, this.log.widthPx));
@@ -227,6 +233,7 @@ export class RemixBattleScene implements Scene {
     this.display.updatePartyDisplay();
     this.display.updateEnemySprites(this.effects.dyingEnemies);
     this.display.updatePartySprites();
+    if (battle.outcome === 'escaped') this.field.gather();
     if (battle.outcome === 'escaped' && this.runAway.start()) { this.phase = 'escaping'; return; }
     if (battle.outcome === 'victory') {
       deps.events.emit('battleVictory', {});
@@ -273,6 +280,8 @@ export class RemixBattleScene implements Scene {
   get presenter(): RemixStage { return this.stage; }
   get partySprites(): readonly Container[] { return this.display.partySprites; }
   get partyPanel(): BattleDisplayManager['partyPanel'] { return this.display.partyPanel; }
+  get enemySprites(): readonly Container[] { return this.display.enemySprites; }
+  get fieldView(): RemixFieldView { return this.field; }
 
   onPause(): void {} onResume(): void {}
 

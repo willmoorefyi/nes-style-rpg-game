@@ -201,6 +201,30 @@ describe("AiEnemyView draw order while travelling (D5')", () => {
     expect(layers.actors.children).toEqual(before.map((c) => (c === before[1] ? next : c)));
   });
 
+  it('a two-sided field (Surrounded: enemies under two parents): a strike from either side restores each parent\'s own order', () => {
+    const { art } = fakeArt();
+    const view = new AiEnemyView(goblins(5).map((e) => ({ ...e, attack: 'melee' as const })), art);
+    const layers = BattleLayers.of(new Container());
+    const sprites = view.build();
+    const group = new Container();                    // the mirrored group: enemies 1 and 3 behind a wrapper and a hero
+    const hero = new Graphics().rect(0, 0, 160, 160).fill(0x4488ff), wrapper = new Container();
+    hero.position.set(1380, 271);
+    layers.actors.addChild(sprites[0], sprites[2], sprites[4], hero, group);
+    group.addChild(wrapper, sprites[1], sprites[3]);
+    const plain = layers.actors.children.slice(), mirrored = group.children.slice();
+    for (const attacker of [1, 0, 3, 4]) {
+      view.playAttack(attacker, hero);
+      view.update(1, sprites);
+      expect(view.poses.attackKind(attacker)).toBe('melee');
+      const parent = sprites[attacker].parent!;
+      expect(parent.children[parent.children.length - 1]).toBe(sprites[attacker]);
+      for (let t = 0; t < 200 && view.poses.isAttacking(attacker); t++) view.update(1, sprites);
+      view.update(1, sprites);
+      expect(layers.actors.children).toEqual(plain);
+      expect(group.children).toEqual(mirrored);
+    }
+  });
+
   it('a ranged attacker stays below the party sprites (D5: the highest enemy slot only)', () => {
     const { view, layers, sprites, hero } = layered(true);
     view.playAttack(0, hero);
