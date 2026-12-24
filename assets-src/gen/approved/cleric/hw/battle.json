@@ -1097,8 +1097,8 @@
   },
   "chant_b": {
    "at": [
-    18.76,
-    34.67
+    9.5,
+    34.5
    ],
    "angle": 90.0,
    "hand": "n",
@@ -1106,6 +1106,8 @@
    "residual": 0.546,
    "rod": true,
    "rod_length": 36.6,
+   "hand_marked": true,
+   "lock": true,
    "types": {
     "pole": {
      "angle": 90.0,
@@ -1116,8 +1118,15 @@
     }
    },
    "fit": {
-    "ok": false,
-    "why": "no glove within 4.0 px (nearest 5.3)"
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     9.5,
+     34.5
+    ],
+    "offset": 0.0,
+    "align": "locked",
+    "n": 0
    },
    "fist": []
   },
