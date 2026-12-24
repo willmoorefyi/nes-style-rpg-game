@@ -6,6 +6,18 @@
     },
     "battle": "assets/audio/music/battle.ogg",
     "boss": "assets/audio/music/boss.ogg",
+    "fiend": {
+      "path": "assets/audio/music/fiend.ogg",
+      "loopStart": 6.4
+    },
+    "chaos": {
+      "path": "assets/audio/music/chaos.ogg",
+      "loopStart": 14.545465
+    },
+    "chaos_final": {
+      "path": "assets/audio/music/chaos_final.ogg",
+      "loopStart": 11.162789
+    },
     "town": "assets/audio/music/town.ogg",
     "town_elf": "assets/audio/music/town_elf.ogg",
     "town_blight": "assets/audio/music/town_blight.ogg",

@@ -93,7 +93,7 @@ function validateSpecials(id: string, value: unknown): void {
   });
 }
 
-/** `num`, `tuned`, `rematchOf`, `description`, `protect`, `statusWeak`, `attackStatus`, `spells`, `ai`, `specials`, and
+/** `num`, `tuned`, `rematchOf`, `description`, `protect`, `statusWeak`, `attackStatus`, `spells`, `ai`, `specials`, `music`, and
  * the boss-form fields `formOf`, `colossus`, `colossusVariant`, `slam`. */
 export function validateEnemyRoster(data: Record<string, unknown>): void {
   const id = typeof data.id === 'string' ? data.id : '?';
@@ -124,6 +124,8 @@ export function validateEnemyRoster(data: Record<string, unknown>): void {
       if (typeof s !== 'string' || !/^[a-z0-9]+$/.test(s)) fail(id, `spells[${i}]`, 'a lowercase spell code', s);
     });
   }
+  // music tranche 2: the fight's own track; that the id is in audio-manifest.json is crossFileValidation.test.ts's
+  if (data.music !== undefined && (typeof data.music !== 'string' || !/^[a-z][a-z0-9_]*$/.test(data.music))) fail(id, 'music', 'a music track id', data.music);
   if (data.ai !== undefined) validateAi(id, data.ai, data.slam);
   validateForms(id, data);
   if (data.specials !== undefined) validateSpecials(id, data.specials);
