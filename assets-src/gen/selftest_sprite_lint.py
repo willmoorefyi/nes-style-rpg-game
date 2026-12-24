@@ -1,7 +1,8 @@
 """sprite_lint self-tests on synthetic figures: a clean attack sequence stays silent; a snapped pose (motion), a prop
 that changes sides (side), extra limbs (limbs, info), a stray band (strip) and a speck each fire their check; the
-approved-sheet reader slices a grid; two runs give the same flags; two HW sheet directories in one run keep distinct
-ids in the table, the JSON and the strip files.
+approved-sheet reader slices a grid; the allow list turns a listed error into a note and leaves an unlisted one;
+two runs give the same flags; two HW sheet directories in one run keep distinct ids in the table, the JSON and the
+strip files.
 
     python3 -I assets-src/gen/selftest_sprite_lint.py
 """
@@ -20,10 +21,11 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 if str(HERE.parent) not in sys.path:
     sys.path.insert(0, str(HERE.parent))
+from gen.sprite_lint_allow import ALLOW, apply_allow  # noqa: E402
 from gen.sprite_lint_atlas import sequences_of  # noqa: E402
 from gen.sprite_lint import main as lint_main  # noqa: E402
 from gen.sprite_lint_checks import Sheet, lint  # noqa: E402
-from gen.sprite_lint_strips import read_sheet_dir, write_strip  # noqa: E402
+from gen.sprite_lint_strips import dir_id, read_sheet_dir, write_strip  # noqa: E402
 
 H, W = 96, 120
 INK, BODY, SHADE, BLADE, BAND = (6, 4, 10, 255), (90, 140, 80, 255), (60, 100, 56, 255), (200, 210, 220, 255), (230, 120, 40, 255)
@@ -90,6 +92,21 @@ def main() -> int:
     speck[4, 4] = BODY
     r = lint(sheet(hurt=speck))
     expect("speck: strip (info) on hurt", ("hurt", "strip") in checks(r, ("info",)), r)
+    r = lint(sheet(attack=figure(blade="left"), atk_wind2=band))
+    rows = (("fx/hw", "attack", "side", "a test reason"), ("fx/hw", "hurt", "side", "gone"), ("other/hw", "atk_wind2", "strip", "x"))
+    unused = apply_allow("fx/hw", r, rows)
+    note = [x for x in r["attack"] if x["check"] == "side"][0]
+    expect("allow list: the listed error is a note with its reason",
+           (note["severity"], note["was"], note["allowed"]) == ("note", "error", "a test reason"), note)
+    expect("allow list: an unlisted error still fails", checks(r, ("error",)) == {("atk_wind2", "strip")}, r)
+    expect("allow list: a row that matches nothing is unused", unused == [rows[1]], unused)
+    r = lint(sheet(attack=figure(blade="left")))
+    apply_allow("fixture", r, rows)
+    expect("allow list: another sheet's row does not apply", ("attack", "side") in checks(r, ("error",)), r)
+    expect("allow list: key of approved/<class>/hw", dir_id(HERE / "approved" / "samurai" / "hw") == "samurai/hw"
+           and dir_id(Path("/x/fixture")) == "fixture", dir_id(HERE / "approved" / "samurai" / "hw"))
+    bad = [row for row in ALLOW if len(row) != 4 or not all(isinstance(v, str) and v.strip() for v in row)]
+    expect("allow list: every row has a sheet, frame, check and reason", not bad and len(set(r_[:3] for r_ in ALLOW)) == len(ALLOW), bad)
     again = lint(sheet(attack=figure(blade="left")))
     expect("deterministic", json.dumps(again) == json.dumps(lint(sheet(attack=figure(blade="left")))), again)
     with tempfile.TemporaryDirectory() as t:
