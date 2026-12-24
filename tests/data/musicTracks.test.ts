@@ -171,6 +171,68 @@ describe('Music tranche 5, travel (MUSIC_PLAN 4, 8, 10): overworld, ship, airshi
   });
 });
 
+describe('Music tranche 1, the battle set (MUSIC_PLAN 4, 8, 11): battle, battle_remix, boss, victory, gameover', () => {
+  const report = scoreCheck();
+  const TRANCHE = ['battle', 'battle_remix', 'boss', 'victory', 'gameover'];
+  const src = (file: string) => readFileSync(`assets-src/audio/${file}`, 'utf-8');
+  const loopStart = (id: string) => { const e = manifest.music[id]; return typeof e === 'string' ? 0 : e.loopStart; };
+
+  it.each(TRANCHE)('%s is on the SNES route (it sets max_voices), in the manifest and built', (id) => {
+    expect(Object.keys(report), id).toContain(id);
+    expect(report[id].problems).toEqual([]);
+    expect(Object.keys(manifest.music)).toContain(id);
+    expect(existsSync(pathOf(manifest.music[id]))).toBe(true);
+  });
+
+  it('the rows of the plan: tempo and key, the loops of 64, 65 and 63 s after introductions of 4, 2 and 4 bars', () => {
+    const rows: Array<[string, number, string, number, number]> = [   // id, bpm, key, bars of introduction, bars of loop
+      ['battle', 164, 'A minor', 4, 44], ['battle_remix', 176, 'E minor', 2, 48], ['boss', 152, 'C minor', 4, 40],
+    ];
+    for (const [id, bpm, key, intro, bars] of rows) {
+      expect(report[id].bpm, id).toBe(bpm);
+      expect(report[id].key, id).toContain(key);
+      expect(report[id].loop_start, id).toBeCloseTo((intro * 4 * 60) / bpm, 4);
+      expect(report[id].seconds - report[id].loop_start, id).toBeCloseTo((bars * 4 * 60) / bpm, 1);
+      expect(loopStart(id), id).toBe(report[id].loop_start);
+    }
+  });
+
+  it('victory and gameover are one-shots of about 9 and 14 s, in C major at 138 and A minor at 60', () => {
+    expect(report.victory.loop).toBe(false);
+    expect(report.victory.bpm).toBe(138);
+    expect(report.victory.key).toContain('C major');
+    expect(Math.abs(report.victory.seconds - 9)).toBeLessThan(0.5);
+    expect(report.gameover.loop).toBe(false);
+    expect(report.gameover.bpm).toBe(60);
+    expect(report.gameover.key).toContain('A minor');
+    expect(Math.abs(report.gameover.seconds - 14)).toBeLessThan(0.5);
+  });
+
+  it('the old songs are kept in songs_legacy_fight.py and are not registered', () => {
+    const legacy = src('songs_legacy_fight.py');
+    for (const id of ['battle', 'boss', 'victory', 'gameover']) expect(legacy, id).toContain(`def ${id}() -> Song:`);
+    expect(legacy).not.toMatch(/^ALL = /m);
+    for (const use of ['songs_legacy_fight.LEGACY', 'songs_legacy_fight,', 'songs_legacy_fight)']) expect(src('__init__.py')).not.toContain(use);
+  });
+
+  it('the songs quote the plan: the demo battle, the party motif (syncopated; twice in the fanfare), the fiend bass, the loss motif', () => {
+    const fight = src('songs_fight.py');
+    const outcome = src('songs_outcome.py');
+    expect(fight).toContain('demo = demo_battle()');                                        // battle: the demo, note for note
+    expect(fight).toContain('SYNC.format("E5", "F#5", "B5", "G5")');                         // 1 2 5 3 on E minor
+    expect(fight).toContain('BAR = ((0, .45, 0), (.5, .2, 0), (.75, .2, 0), (1, .45, 0), (1.5, .45, 6),');   // 1, the tritone, then 4
+    expect(outcome).toContain('MOTIF = P("C5:8 D5:8 G5:4 E5:2  F5:8 G5:8 C6:4 A5:2")');      // the party motif, twice
+    expect(outcome).toContain('piano=P("C5:4 B4:4 E5:2")');                                  // the loss motif (3.5)
+    expect(outcome).toContain('piano=P("D5:4 C5:4 A4:2")');
+  });
+
+  it('Remix battles play battle_remix unless the battle names a track (a boss)', () => {
+    const scene = readFileSync('src/scenes/battle/remix/RemixBattleScene.ts', 'utf-8');
+    expect(scene).toContain("playMusic(config.music ?? 'battle_remix')");
+    expect(readFileSync('src/scenes/BattleScene.ts', 'utf-8')).toContain("playMusic(this.config.music ?? 'battle')");
+  });
+});
+
 describe('SNES-route voices (MUSIC_PLAN 5.1; assets-src/audio/check_voices.py)', () => {
   const voices = report<VoiceRow>('check_voices.py');
   const NEW = ['s_tremolo', 's_pipeorgan', 's_clarinet', 's_glock'];

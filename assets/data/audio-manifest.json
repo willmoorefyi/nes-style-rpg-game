@@ -4,8 +4,18 @@
       "path": "assets/audio/music/overworld.ogg",
       "loopStart": 4.285714
     },
-    "battle": "assets/audio/music/battle.ogg",
-    "boss": "assets/audio/music/boss.ogg",
+    "battle": {
+      "path": "assets/audio/music/battle.ogg",
+      "loopStart": 5.853651
+    },
+    "battle_remix": {
+      "path": "assets/audio/music/battle_remix.ogg",
+      "loopStart": 2.727279
+    },
+    "boss": {
+      "path": "assets/audio/music/boss.ogg",
+      "loopStart": 6.315782
+    },
     "town": "assets/audio/music/town.ogg",
     "town_elf": "assets/audio/music/town_elf.ogg",
     "town_blight": "assets/audio/music/town_blight.ogg",

@@ -91,7 +91,7 @@ export class RemixBattleScene implements Scene {
 
   enter(): void {
     const { deps, config, battle } = this;
-    void deps.audio?.playMusic(config.music ?? 'battle');
+    void deps.audio?.playMusic(config.music ?? 'battle_remix');   // music tranche 1: Remix mode's own battle theme (a boss keeps its config's track)
     this.layers = BattleLayers.of(this.container);
     this.devClock = createBattleDevClock();
     drawBattleBackground(this.layers.bg, config.background);
