@@ -17,7 +17,7 @@ document), and every exported cut opens the leak its gate prevents.
 - prewalk's vacuity (rev 3.2, NW-0's `vacuity_demo`): Elfheim's gate ringed with rock passes prewalk as rev 3 worded
   it (a stage's own entrances as starts) and fails the corrected prewalk with `S4 elf_elfheim` and a blocking cell;
 - `world.cuts`: each wall's cut opened to Water joins aldi and ocean; each barrier's opened to grass joins its seeds;
-- pass S1: `ff1_legs` fails an enforced leg outside its window; `approaches` fails a missed window, the wrong side and
+- pass S1: `orig_legs` fails an enforced leg outside its window; `approaches` fails a missed window, the wrong side and
   a barrier that does not force the detour (checks 1, 3, 4 of STEPS_ORIG_PLAN 5.3.5);
 - PT3 R2: a ford planted on dry grass (no water on either pair of flanks) fails `fords`; PT3 R3: a straight 2x20 rock
   rectangle fails `ranges` (`selftest_pt3.py`).
@@ -238,8 +238,8 @@ def nw2_cases(g, meta, b, doc, ent_map, case) -> None:
          f"cut {len(r['cuts']['crescent_ring'])}")
     from worldgen.selftest_pt3 import pt3_cases  # PT3 R2 / R3: `fords`, `ranges`
     pt3_cases(g, meta, case)
-    from worldgen.selftest_route import approach_cases, ff1_case
-    ff1_case(g, meta, doc, case)
+    from worldgen.selftest_route import approach_cases, orig_case
+    orig_case(g, meta, doc, case)
     approach_cases(g, meta, b, doc, case)
 
 

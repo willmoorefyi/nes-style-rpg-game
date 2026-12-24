@@ -111,8 +111,8 @@ function estimate(variant: string): void {
   for (const leg of t.legs) {
     const r = LEG_REGION[leg.id];
     if (!r) continue;
-    const today = legSteps(ctx, leg).steps ?? leg.ff1;
-    sum[r] = [(sum[r]?.[0] ?? 0) + leg.ff1, (sum[r]?.[1] ?? 0) + today];
+    const today = legSteps(ctx, leg).steps ?? leg.orig;
+    sum[r] = [(sum[r]?.[0] ?? 0) + leg.orig, (sum[r]?.[1] ?? 0) + today];
   }
   const factor: Record<string, number> = { ordeal: 1 / 0.86, wind: 1 / 0.86 };
   for (const [r, [f, g]] of Object.entries(sum)) factor[r] = f / g;
@@ -125,8 +125,8 @@ function estimate(variant: string): void {
     if (d.id === 'earth_cave_vampire') continue;
     const f = dungeonFigures(ctx, d);
     for (const m of d.maps) {
-      dmap.set(m, { story: f.story ? d.ff1.story / f.story : 1, cells: f.cells ? d.ff1.cells / f.cells : 1,
-        clear: f.cells ? d.ff1.clear / f.cells : 1, todayCells: f.cells });
+      dmap.set(m, { story: f.story ? d.orig.story / f.story : 1, cells: f.cells ? d.orig.cells / f.cells : 1,
+        clear: f.cells ? d.orig.clear / f.cells : 1, todayCells: f.cells });
     }
   }
   const chance = (map: MapData): number | undefined => t.chances.maps[map.id];

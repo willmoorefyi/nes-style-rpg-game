@@ -23,7 +23,7 @@ export interface TravelTolerance {
 }
 
 export interface LegTarget {
-  id: string; from: string; to: string; modes: FieldMode[]; ff1: number; ff1Detour?: number; ff1Side?: string;
+  id: string; from: string; to: string; modes: FieldMode[]; orig: number; origDetour?: number; origSide?: string;
   /** Pass S1 (5.3.5 check 3): the game's own entry side where FF1's is unreachable (the record says why). */
   side?: string;
   /** The side on the compiled world where its objects turn the last steps (the source gate keeps `side`). */
@@ -41,9 +41,9 @@ export interface LegFigures {
 }
 
 /** The step window of an FF1 figure (plan 3.1: the ratio window, or ±shortSteps below shortBelow). */
-export function stepWindow(ff1: number, t: TravelTolerance): [number, number] {
-  if (ff1 < t.shortBelow) return [Math.max(0, ff1 - t.shortSteps), ff1 + t.shortSteps];
-  return [Math.round(ff1 * t.ratio[0]), Math.round(ff1 * t.ratio[1])];
+export function stepWindow(orig: number, t: TravelTolerance): [number, number] {
+  if (orig < t.shortBelow) return [Math.max(0, orig - t.shortSteps), orig + t.shortSteps];
+  return [Math.round(orig * t.ratio[0]), Math.round(orig * t.ratio[1])];
 }
 
 export const inWindow = (v: number | null, w: [number, number]): boolean => v !== null && v >= w[0] && v <= w[1];

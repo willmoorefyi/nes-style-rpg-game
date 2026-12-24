@@ -11,8 +11,8 @@ import { GEAR } from './origTables.js';
 import { siteBossNumbers } from '../helpers/siteBossNums.js';
 
 interface Row { game?: string | string[]; pending?: string; shared?: string; reason?: string }
-interface GearRow extends Row { ff1: string; nes: string; slot: string }
-interface SpellRow extends Row { ff1: string; level: number; school: 'white' | 'black'; learnBy: string[] }
+interface GearRow extends Row { orig: string; nes: string; slot: string }
+interface SpellRow extends Row { orig: string; level: number; school: 'white' | 'black'; learnBy: string[] }
 interface EnemyRow extends Row { num: number; name: string }
 interface MusicRow extends Row { nes: string; title: string; uses: string }
 interface Manifest {
@@ -26,7 +26,7 @@ const ITEMS = read<Array<{ id: string; type: string; slot?: string }>>('assets/d
 const SPELLS = read<Array<{ id: string; level: number; type: string }>>('assets/data/spells.yaml');
 const ENEMIES = read<Array<{ id: string; num?: number; formOf?: string; baseEnemy?: string }>>('assets/data/enemies.yaml');
 /** The enemies without a bestiary number: Chaos's form records. */
-const NON_FF1_ENEMIES = ['chaos_orrery', 'chaos_horizon', 'chaos_horizon_core'];
+const ADDED_ENEMIES = ['chaos_orrery', 'chaos_horizon', 'chaos_horizon_core'];
 /** Pass CS's site bosses (D-CS8), numbered after FF1's 128 (user ruling 2026-12-06; by build order since CS-4, CS-L68). */
 const SITE_BOSSES = ['grave_warden', 'fever_wight', 'deserter_mate', 'grey_alpha', 'barrow_king', 'moon_sentinel', 'broodmother',
   'gloam_gaoler', 'deep_delver', 'plague_magus', 'stonegaze', 'gravemaw', 'keelmaw', 'mistfang', 'cinderheart', 'rime_wyrm', 'tempest', 'old_talon',
@@ -37,11 +37,11 @@ const MUSIC = (JSON.parse(readFileSync('assets/data/audio-manifest.json', 'utf-8
 const PENDING_ALLOWED = new Set<string>([]);
 
 /** The game's gear without an FF1 counterpart (EQ 3.3 retunes and the kept extras). */
-const NON_FF1 = ['iron_sword', 'robe', 'rune_knife', 'dragon_claw'];
+const ADDED_GEAR = ['iron_sword', 'robe', 'rune_knife', 'dragon_claw'];
 
 const ids = (r: Row): string[] => (r.game === undefined ? [] : Array.isArray(r.game) ? r.game : [r.game]);
-const label = (r: Row & { ff1?: string; nes?: string; num?: number; name?: string }): string =>
-  String(r.ff1 ?? r.nes ?? `${r.num} ${r.name}`);
+const label = (r: Row & { orig?: string; nes?: string; num?: number; name?: string }): string =>
+  String(r.orig ?? r.nes ?? `${r.num} ${r.name}`);
 
 function present(rows: Row[], exists: (id: string) => boolean): void {
   for (const r of rows) {
@@ -89,7 +89,7 @@ describe('CG-0: every piece of NES FF1 content exists in the game', () => {
     return ENEMIES.find((e) => e.id === id)?.num === row.num;
   }));
   it('every enemy without an FF1 number is a listed non-FF1 record: a boss form (formOf) or a site boss (baseEnemy, 129 on) of an FF1 enemy', () => {
-    expect(ENEMIES.filter((e) => e.num === undefined).map((e) => e.id).sort()).toEqual([...NON_FF1_ENEMIES].sort());
+    expect(ENEMIES.filter((e) => e.num === undefined).map((e) => e.id).sort()).toEqual([...ADDED_ENEMIES].sort());
     expect(ENEMIES.filter((e) => (e.num ?? 0) > 128).map((e) => [e.id, e.num])).toEqual(
       SITE_BOSSES.map((id, i) => [id, siteBossNumbers(SITE_BOSSES.length, new Set(ENEMIES.map((e) => e.num ?? 0)))[i]]));
     for (const e of ENEMIES.filter((x) => x.baseEnemy)) {
@@ -99,16 +99,16 @@ describe('CG-0: every piece of NES FF1 content exists in the game', () => {
   });
   it('every FF1 music track is a track', () => present(M.music, (id) => id in MUSIC));
 
-  it('the mapped gear agrees with the EQ tables (origTables GEAR names the same ff1 key)', () => {
+  it('the mapped gear agrees with the EQ tables (origTables GEAR names the same orig key)', () => {
     for (const g of M.gear) {
-      for (const id of ids(g)) expect(GEAR.find((r) => r.id === id)?.ff1, `${id}`).toBe(g.ff1);
+      for (const id of ids(g)) expect(GEAR.find((r) => r.id === id)?.orig, `${id}`).toBe(g.orig);
     }
   });
 
   it('every gear item of the game is FF1 gear or a listed non-FF1 extra', () => {
     const mapped = new Set(M.gear.flatMap(ids));
     for (const it of ITEMS.filter((i) => i.type === 'weapon' || i.type === 'armor')) {
-      expect(mapped.has(it.id) || NON_FF1.includes(it.id), `${it.id}: map it in orig-manifest.yaml or list it in NON_FF1`).toBe(true);
+      expect(mapped.has(it.id) || ADDED_GEAR.includes(it.id), `${it.id}: map it in orig-manifest.yaml or list it in ADDED_GEAR`).toBe(true);
     }
   });
 

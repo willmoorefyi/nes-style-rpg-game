@@ -63,7 +63,7 @@ EARTH) are uniform 2-cell ribbons.
 Act 1's rectangles become polylines through the same corridors (Matoya's box becomes a horseshoe of cliffs open to the
 south). The flanks never cover the keep mask (roads, sites, doors, pins, corridors).
 
-**Gates that must hold.** Barrier cuts, `approaches` (each FF1 detour still forced), `ff1_legs` and travel windows,
+**Gates that must hold.** Barrier cuts, `approaches` (each FF1 detour still forced), `orig_legs` and travel windows,
 `prewalk`, act 1's walks, land in [33k, 40k], and G-NW1..3. Then the full recompile, the mutation suite and a re-fit of
 the grind for the stages whose routes move.
 
@@ -487,7 +487,7 @@ Dwarves' forge, drafting room and store (homes, not FF1 rooms).
 unaffected.
 
 **Margins.**
-- Walks: Pravoka -> Matoya is 100 (floor 92.65); Cornelia -> Matoya 86 (ceiling 95.45). Every `ff1_legs` and travel
+- Walks: Pravoka -> Matoya is 100 (floor 92.65); Cornelia -> Matoya 86 (ceiling 95.45). Every `orig_legs` and travel
   window is kept.
 - **Fallback when a window, approach or walk fails:** shrink the flanks to 0 along the failing route's cells in steps
   of 1 (spurs first), never the core, never moving a corridor. If it still fails, report it as a defect, never relax it.
@@ -504,7 +504,7 @@ not reduce land; the bays (R4) remove about 120 cells from 33,126.
   and is logged.
 
 **Tests.**
-- `world.py --check` must pass every line (`ranges`, `fords`, `approaches`, `ff1_legs`, `barriers`, `walks`, `act1`,
+- `world.py --check` must pass every line (`ranges`, `fords`, `approaches`, `orig_legs`, `barriers`, `walks`, `act1`,
   land, G-NW1..3).
 - `python3 -I assets-src/tools/worldgen/selftest.py`, `selftest_gates.py`, `selftest_route.py`.
 - `npm run travel`, `npm run quest -- --strict`, `tests/data/worldGates.test.ts`, `tests/quest/**`.
