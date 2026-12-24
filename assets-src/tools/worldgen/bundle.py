@@ -154,8 +154,8 @@ class Approach:
     start: str
     modes: tuple[str, ...]
     side: str
-    ff1_steps: int
-    ff1_detour: float
+    orig_steps: int
+    orig_detour: float
     barrier: tuple[str, ...] = ()
     about: str = ""
 

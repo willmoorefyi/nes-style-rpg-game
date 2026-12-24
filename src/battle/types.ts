@@ -32,6 +32,8 @@ export interface DamageEvent {
   isHeal: boolean;
   isCrit: boolean;
   spellElement?: string;
+  /** Plan E13: set on a two-weapon Fight's events (the strike that made it), so the view shows each on its hand's step. */
+  hand?: 'main' | 'off';
 }
 
 export interface QueuedAction {

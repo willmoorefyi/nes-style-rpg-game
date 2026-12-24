@@ -211,6 +211,56 @@ describe('a Surrounded fight', () => {
     expect(new Set(seen).size).toBe(FOES.length);          // down alone reaches every enemy
     expect(seen.map(side).join()).toMatch(/^(left,)+(right,?)+$/);
   });
+  it('the hero choosing faces the side of the enemy under the cursor and stays in place; a cancel turns it back, a choice keeps it', () => {
+    const { scene, step, until } = setup(FOES, 'surrounded');
+    const side = (i: number) => scene.fieldView.sideOf(i);
+    expect(until(() => scene.menu.state === 'command')).toBe(true);
+    const i = Number(scene.menu.heroId!.split('_')[1]);
+    const hero = scene.partySprites[i];
+    const own = scene.fieldView.facingOf(i), others = [0, 1, 2, 3, 4].filter((k) => k !== i);
+    const rest = others.map((k) => scene.fieldView.facingOf(k));
+    const stepped = left(hero);
+    const line = left(scene.partySprites[others[0]]);
+    expect(Math.abs(stepped - line)).toBe(ACTIVE_STEP);   // the active hero stands a step off the line
+    step(null, 12); step('confirm');
+    expect(scene.menu.state).toBe('target');
+    expect(scene.fieldView.facingOf(i)).toBe('left');      // the cursor opens on the left side's first enemy
+    for (const key of ['right', 'left', 'right'] as const) {
+      step(key);
+      expect(scene.fieldView.facingOf(i)).toBe(key);
+      expect(isMirrored(hero)).toBe(key === 'right');
+      expect(left(hero)).toBe(stepped);                    // turned in place, the step kept
+    }
+    for (let k = 0; k < FOES.length; k++) {                // down through every enemy: the hero faces each one's side
+      step('down');
+      const hud = scene.container.children.find((c) => c.label === 'hud')!;
+      const o = hud.children[hud.children.length - 1];
+      const foe = scene.enemySprites.findIndex((s) => left(s) === o.x && screenRect(s).y === o.y);
+      expect(scene.fieldView.facingOf(i)).toBe(side(foe));
+      expect(left(hero)).toBe(stepped);
+    }
+    expect(others.map((k) => scene.fieldView.facingOf(k))).toEqual(rest);   // nobody else turned
+    step('right'); step('cancel');
+    expect(scene.menu.state).toBe('command');
+    expect(scene.fieldView.facingOf(i)).toBe(own);         // cancelled: as it stood
+    expect(left(hero)).toBe(stepped);
+    step(null, 12); step('confirm'); step(own === 'left' ? 'right' : 'left'); step('confirm');
+    expect(scene.menu.state).not.toBe('target');
+    expect(scene.fieldView.facingOf(i)).not.toBe(own);     // chosen: it keeps facing its target
+    expect(until(() => left(hero) === line)).toBe(true);   // and it comes back to its place in line (its action may be on stage now)
+  });
+  it('a cursor on an ally turns nobody, and a Back Attack\'s cursor turns nobody', () => {
+    const { scene } = setup(FOES, 'surrounded');
+    const before = [0, 1, 2, 3, 4].map((k) => scene.fieldView.facingOf(k));
+    scene.fieldView.look('party_0', 'party_3');
+    scene.fieldView.look('party_0', null, true);
+    expect([0, 1, 2, 3, 4].map((k) => scene.fieldView.facingOf(k))).toEqual(before);
+    const back = setup(FOES, 'back');
+    const xsBefore = xs(back.scene.partySprites);
+    back.scene.fieldView.look('party_0', 'enemy_0');
+    expect(back.scene.partySprites.every(isMirrored)).toBe(true);
+    expect(xs(back.scene.partySprites)).toEqual(xsBefore);
+  });
   it('the line is drawn top to bottom whatever the heroes face: at the start, and after a turn to each side', () => {
     const { scene } = setup(FOES, 'surrounded');
     const actors = scene.partySprites.find((p) => !isMirrored(p))!.parent!;

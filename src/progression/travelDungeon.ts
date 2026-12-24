@@ -20,7 +20,7 @@ export interface DungeonTarget {
   maps: string[];
   start: { map: string; entrance: string };
   goal: { boss?: string; npc?: [string, string]; exit?: [string, string] };
-  ff1: { cells: number; chests: number; story: number; clear: number };
+  orig: { cells: number; chests: number; story: number; clear: number };
   enforce: boolean;
 }
 

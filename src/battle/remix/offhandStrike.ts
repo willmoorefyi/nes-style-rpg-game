@@ -25,13 +25,14 @@ export const offhandFactor = (hero: Character): number => hero.classData.offhand
 /**
  * A Fight's two strikes: `strike` runs once with the battle's own deps (the main hand) and, when `second` is given,
  * once with deps in which the hero is `second` (the off hand). The Fight missed only when every strike did: a strike's
- * own miss still says its line. Returns each strike's result.
+ * own miss still says its line. Each strike's damage events name its hand (`DamageEvent.hand`; a Fight of one strike
+ * names none), so the view presents each on its hand's step. Returns each strike's result.
  */
 export function strikeBoth<T>(deps: PhysicalHitDeps, heroId: string, second: Character | null, strike: (deps: PhysicalHitDeps, off: boolean) => T): T[] {
   if (!second) return [strike(deps, false)];
   let misses = 0;
-  const counted: PhysicalHitDeps = { ...deps, missed: () => { misses += 1; } };
-  const out = [strike(counted, false), strike({ ...counted, partyMember: (id) => (id === heroId ? second : deps.partyMember(id)) }, true)];
+  const by = (hand: 'main' | 'off'): PhysicalHitDeps => ({ ...deps, missed: () => { misses += 1; }, damage: (e) => deps.damage({ ...e, hand }) });
+  const out = [strike(by('main'), false), strike({ ...by('off'), partyMember: (id) => (id === heroId ? second : deps.partyMember(id)) }, true)];
   if (misses === out.length) deps.missed();
   return out;
 }

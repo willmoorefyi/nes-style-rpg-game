@@ -1,4 +1,4 @@
-"""Pass S1's `ff1_legs` check (docs/STEPS_ORIG_PLAN.md 3.3): each leg of `assets/data/orig-travel.yaml` walked on the
+"""Pass S1's `orig_legs` check (docs/STEPS_ORIG_PLAN.md 3.3): each leg of `assets/data/orig-travel.yaml` walked on the
 world source's ground (every patch on), the twin of the verifier's `travelMeasure.legSteps` on the compiled map.
 
 A leg starts on the origin entrance's arrival cell and ends on the door cell beside the target's arrival, in the
@@ -23,11 +23,11 @@ from .gates_canoe import D4
 TARGETS = Path(__file__).resolve().parents[3] / "assets" / "data" / "orig-travel.yaml"
 
 
-def window(ff1: int, tol: dict) -> tuple[int, int]:
+def window(orig: int, tol: dict) -> tuple[int, int]:
     """FF1's step window (the TS `stepWindow`): the ratio window, or +-shortSteps under shortBelow."""
-    if ff1 < tol["shortBelow"]:
-        return max(0, ff1 - tol["shortSteps"]), ff1 + tol["shortSteps"]
-    return round(ff1 * tol["ratio"][0]), round(ff1 * tol["ratio"][1])
+    if orig < tol["shortBelow"]:
+        return max(0, orig - tol["shortSteps"]), orig + tol["shortSteps"]
+    return round(orig * tol["ratio"][0]), round(orig * tol["ratio"][1])
 
 
 def leg_path(h, start, goal, modes, docks, ship_at, doors) -> list | None:
@@ -82,7 +82,7 @@ def leg_steps(h, start, goal, modes, docks, ship_at, doors) -> int | None:
     return len(p) - 1 if p else None
 
 
-def ff1_legs(g, meta, transitions, targets: dict | None = None) -> dict:
+def orig_legs(g, meta, transitions, targets: dict | None = None) -> dict:
     t = targets or yaml.safe_load(TARGETS.read_text())
     tol, ents = t["tolerance"], meta["entrances"]
     exempt = {e["leg"] for e in t.get("exceptions") or []}
@@ -95,12 +95,12 @@ def ff1_legs(g, meta, transitions, targets: dict | None = None) -> dict:
         goal = next((d for d in doors if b and abs(d[0] - b[0]) + abs(d[1] - b[1]) == 1), None)
         n = leg_steps(h, tuple(a), goal, set(leg["modes"]), set(docks.values()), docks.get(leg.get("ship")),
                       doors) if a and goal else None
-        lo, hi = window(leg["ff1"], tol)
+        lo, hi = window(leg["orig"], tol)
         ok = n is not None and lo <= n <= hi
         inside += ok
-        legs[leg["id"]] = {"steps": n, "window": [lo, hi], "ff1": leg["ff1"], "ok": ok, "exempt": leg["id"] in exempt}
+        legs[leg["id"]] = {"steps": n, "window": [lo, hi], "orig": leg["orig"], "ok": ok, "exempt": leg["id"] in exempt}
         if leg.get("enforce") and leg["id"] not in exempt and not ok:
-            why.append(f"leg {leg['id']}: {n} steps, window {lo}-{hi} (FF1 {leg['ff1']})")
+            why.append(f"leg {leg['id']}: {n} steps, window {lo}-{hi} (FF1 {leg['orig']})")
     note = (f"{len(legs)} legs, {inside} in window, {sum(1 for x in t['legs'] if x.get('enforce'))} enforced, "
             f"{len(exempt)} exempt")
     return {"ok": not why, "why": why, "note": note, "legs": legs}
