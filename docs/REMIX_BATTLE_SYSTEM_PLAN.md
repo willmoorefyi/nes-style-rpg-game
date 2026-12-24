@@ -255,7 +255,9 @@ Stagger, as the share of the enemies' actions it takes (party R with a bow, spar
 9. **Layout**: rear columns first (furthest from the party). A formation that needs a worse pass for two lines, or cannot fit them, is laid out as one line; a formation with no rear enemy is laid out exactly as before (the golden layouts are unchanged).
 10. The log writes a Row action as `NAME ROW rear`; a stagger adds ` STG`.
 
-**Not built**: the mirrored view of a Back Attack and the two-sided view of Surrounded (the banner line and the rules only); the step between the rows is a snap, not an animation; the Order screen shows the row as a word, with no picture. **Ruled 2026-12-24 (section 15): the two formation views and the animated step are to be built**, each as its own task; the Order screen's row picture is filed as a small task too.
+**Not built**: the mirrored view of a Back Attack and the two-sided view of Surrounded (the banner line and the rules only); the step between the rows is a snap, not an animation. **Ruled 2026-12-24 (section 15): the two formation views and the animated step are to be built**, each as its own task.
+
+**Built since (2026-12-24, factory bead tf-j7t): the Order screen's row picture.** Beside the list the Remix Order screen draws the formation (`src/scenes/fieldOrder/FormationPicture.ts`): each hero's battle sprite at half size in the party's order, in the Front column or the Rear one (the rear on the right, away from the enemies' side, as in battle), redrawn on a row change and on a swap; the cursor's hero is underlined, the first pick of a swap in yellow. The word stays in the list. Classic builds no picture. Scenario `remix_order` (field menu, Order); test: `tests/scenes/FieldOrderScene.test.ts`.
 
 Scenario `remix_rows_battle`.
 
