@@ -1,7 +1,7 @@
 import type { EncounterRate } from '../types/index.js';
 
 /**
- * The per-step battle probability of a map or zone (pass S1, docs/STEPS_FF1_PLAN.md 5.1, D-S1): FF1's chance out of
+ * The per-step battle probability of a map or zone (pass S1, docs/STEPS_ORIG_PLAN.md 5.1, D-S1): FF1's chance out of
  * 256 (`encounterChance`), else the legacy `encounterRate`'s 1 / mean steps (exactly the curve model's figure), else
  * the map's (for a zone) or the default rate's 1 / 25.
  */

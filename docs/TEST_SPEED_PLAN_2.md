@@ -187,7 +187,7 @@ load or connect, a broken save or load, a scene that throws.
   - `npm run quest -- --strict`, when the change since `git merge-base HEAD mainline` (committed, staged, unstaged or
     untracked) touches the quest paths.
 - **The quest paths:** `assets-src/maps/`, `assets/maps/`, `assets-src/tools/layouts/`, `assets/data/quest.yaml`,
-  `world-anchors.yaml`, `sites.yaml`, `ff1-travel.yaml`, `src/progression/` and `src/systems/fieldRules*`.
+  `world-anchors.yaml`, `sites.yaml`, `orig-travel.yaml`, `src/progression/` and `src/systems/fieldRules*`.
 - **Overrides.** `PLAY_QUEST=always|never` and `PLAY_BASE=<rev>`.
 - **Behaviour.** Every step runs, then a summary prints, and the exit is 1 on any failure. Extra arguments go to
   vitest (for example `-- --maxWorkers=2 --minWorkers=1`).
@@ -204,7 +204,7 @@ rules, the committed art's pixels, FF1 fidelity, and determinism.
   | `strict` | `quest --strict` |
   | `mutate` | `quest --strict --mutate --jobs 6` |
   | `reset` | `quest --strict --only c --from-reset` |
-  | `grind` | `grind-fit --check docs/steps_ff1_base.json` |
+  | `grind` | `grind-fit --check docs/steps_orig_base.json` |
   | `detfull` | `build_map.py --check-determinism overworld` |
   | `m7` | `mode7_atlas.py --check-determinism overworld` |
   | `layouts` | `run_layouts.py`, then `git diff --exit-code assets assets-src/maps` |

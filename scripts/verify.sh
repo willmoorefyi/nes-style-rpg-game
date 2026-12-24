@@ -50,7 +50,7 @@ run_check() {
     strict) npm run quest -- --strict --json "$out/strict.json" ;;
     mutate) QUEST_MUTATE_JOB_TIMEOUT_S=${QUEST_MUTATE_JOB_TIMEOUT_S:-3600} \
       npm run quest -- --strict --mutate --jobs "$jobs" --json "$out/mutate.json" ;;
-    grind) npm run grind-fit -- --check docs/steps_ff1_base.json ;;
+    grind) npm run grind-fit -- --check docs/steps_orig_base.json ;;
     detfull) python3 -I assets-src/tools/build_map.py --check-determinism overworld ;;
     m7) python3 -I assets-src/tools/mode7_atlas.py --check-determinism overworld ;;
     layouts) python3 -I assets-src/tools/layouts/run_layouts.py \

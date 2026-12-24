@@ -11,7 +11,7 @@ cavern-earth-b4..b5.yaml: the crystal undercroft of the Rime Sovereign's old for
                    hall in the north; the Sovereign sits at the top of a one-cell dais stair (rule 37: met single
                    file), and the dais behind him leads east to the crystal's altar
 
-Pass S1 (S1-4b, docs/STEPS_FF1_PLAN.md 4.2): the floors at FF1's size (B1-B5: cells >= 2,144, 28 chests, the mouth to
+Pass S1 (S1-4b, docs/STEPS_ORIG_PLAN.md 4.2): the floors at FF1's size (B1-B5: cells >= 2,144, 28 chests, the mouth to
 the Sovereign 368-498 steps, the clear 905-1,225), chance 8/256.
 
 Classic pass tranche B (CS-L240+): on ClassicFloor (cavern_common.Floor, place type `earth_deep`: no more `ar_ice`).

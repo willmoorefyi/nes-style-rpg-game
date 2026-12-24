@@ -1,6 +1,6 @@
 /**
- * Pass EQ (docs/EQUIP_FF1_PLAN.md Appendix A, 5, 4.2): the literal tables the EQ tests pin. Generated once from the
- * plan's spec (FF1 NES stats and jobs from docs/ff1-facts/ff1_equipment_reference.yaml); edit by hand from here on.
+ * Pass EQ (docs/EQUIP_ORIG_PLAN.md Appendix A, 5, 4.2): the literal tables the EQ tests pin. Generated once from the
+ * plan's spec (FF1 NES stats and jobs from docs/orig-facts/equipment_reference.yaml); edit by hand from here on.
  */
 
 /** Every gear item: FF1 NES stats (or the plan 3.3 retune), the shop price, FF1 jobs, FF1 effects. */
@@ -82,7 +82,7 @@ export const GEAR: readonly GearRow[] = [
   {'id': 'diamond_shield', 'ff1': 'opal_shield', 'defense': 16, 'weight': 0, 'price': 25000, 'usableBy': ['knight'], 'resist': ['lightning']},
   {'id': 'diamond_helm', 'ff1': 'opal_helmet', 'defense': 8, 'weight': 3, 'price': 20000, 'usableBy': ['knight']},
   {'id': 'excalibur', 'ff1': 'xcalber', 'attack': 45, 'hit': 35, 'crit': 39, 'price': 0, 'usableBy': ['knight'], 'bonusVsFamily': 'all'},
-  // pass CG-2: the NES gear the EQ pass left out (stats/jobs from ff1_equipment_reference; prices = NES, chest-only)
+  // pass CG-2: the NES gear the EQ pass left out (stats/jobs from equipment_reference; prices = NES, chest-only)
   {'id': 'were_sword', 'ff1': 'were_sword', 'attack': 18, 'hit': 15, 'crit': 26, 'price': 6000, 'usableBy': ['warrior', 'knight', 'ninja', 'red_mage', 'red_wizard'], 'bonusVsFamily': 'were'},
   {'id': 'rune_sword', 'ff1': 'rune_sword', 'attack': 18, 'hit': 15, 'crit': 27, 'price': 5000, 'usableBy': ['warrior', 'knight', 'thief', 'ninja', 'red_mage', 'red_wizard'], 'bonusVsFamily': 'magical'},
   {'id': 'dragon_sword', 'ff1': 'dragon_sword', 'attack': 19, 'hit': 15, 'crit': 22, 'price': 8000, 'usableBy': ['warrior', 'knight', 'thief', 'ninja', 'red_mage', 'red_wizard'], 'bonusVsFamily': 'dragon'},
@@ -145,7 +145,7 @@ export const SHOPS: Readonly<Record<string, readonly string[]>> = {
 
 export const CLOSED: readonly string[] = ['dwarf_item', 'melmond_item', 'onrac_weapon', 'onrac_armor'];
 
-/** The NES buy price of every item a shop sells (plan D-EQ7; ff1_shops_reference.yaml `nes_price`). */
+/** The NES buy price of every item a shop sells (plan D-EQ7; shops_reference.yaml `nes_price`). */
 export const NES_PRICE: Readonly<Record<string, number>> = {
   antidote: 75, buckler: 2500, cabin: 250, cap: 80, cat_claw: 65000, chain_mail: 80, cloth: 10,
   copper_bracelet: 1000, copper_gauntlet: 200, falchion: 450, gloves: 60, gold_armlet: 50000, great_helm: 450,

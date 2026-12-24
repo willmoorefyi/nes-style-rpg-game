@@ -1,5 +1,5 @@
 /**
- * Pass CG-0 (docs/CLASSIC_GAPS_PLAN.md 3): the canonical NES FF1 content, `assets/data/ff1-manifest.yaml`, checked
+ * Pass CG-0 (docs/CLASSIC_GAPS_PLAN.md 3): the canonical NES FF1 content, `assets/data/orig-manifest.yaml`, checked
  * against this game's data. Every FF1 equippable, consumable, key item, spell, bestiary enemy and music track must map
  * to a game id, or carry a `pending: CG-n` that names a tranche still allowed to be open. So absent FF1 content fails a
  * test (the audit's structural finding: nothing could fail on the missing Ribbon).
@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { GEAR } from './ff1Tables.js';
+import { GEAR } from './origTables.js';
 import { siteBossNumbers } from '../helpers/siteBossNums.js';
 
 interface Row { game?: string | string[]; pending?: string; shared?: string; reason?: string }
@@ -21,7 +21,7 @@ interface Manifest {
 }
 
 const read = <T>(f: string): T => parse(readFileSync(f, 'utf-8')) as T;
-const M = read<Manifest>('assets/data/ff1-manifest.yaml');
+const M = read<Manifest>('assets/data/orig-manifest.yaml');
 const ITEMS = read<Array<{ id: string; type: string; slot?: string }>>('assets/data/items.yaml');
 const SPELLS = read<Array<{ id: string; level: number; type: string }>>('assets/data/spells.yaml');
 const ENEMIES = read<Array<{ id: string; num?: number; formOf?: string; baseEnemy?: string }>>('assets/data/enemies.yaml');
@@ -99,7 +99,7 @@ describe('CG-0: every piece of NES FF1 content exists in the game', () => {
   });
   it('every FF1 music track is a track', () => present(M.music, (id) => id in MUSIC));
 
-  it('the mapped gear agrees with the EQ tables (ff1Tables GEAR names the same ff1 key)', () => {
+  it('the mapped gear agrees with the EQ tables (origTables GEAR names the same ff1 key)', () => {
     for (const g of M.gear) {
       for (const id of ids(g)) expect(GEAR.find((r) => r.id === id)?.ff1, `${id}`).toBe(g.ff1);
     }
@@ -108,7 +108,7 @@ describe('CG-0: every piece of NES FF1 content exists in the game', () => {
   it('every gear item of the game is FF1 gear or a listed non-FF1 extra', () => {
     const mapped = new Set(M.gear.flatMap(ids));
     for (const it of ITEMS.filter((i) => i.type === 'weapon' || i.type === 'armor')) {
-      expect(mapped.has(it.id) || NON_FF1.includes(it.id), `${it.id}: map it in ff1-manifest.yaml or list it in NON_FF1`).toBe(true);
+      expect(mapped.has(it.id) || NON_FF1.includes(it.id), `${it.id}: map it in orig-manifest.yaml or list it in NON_FF1`).toBe(true);
     }
   });
 

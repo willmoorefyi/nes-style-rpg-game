@@ -1,4 +1,4 @@
-"""Pass S1's world scale (docs/STEPS_FF1_PLAN.md 5.3.1 and its "S1-3 implementation note"): every non-act-1 region
+"""Pass S1's world scale (docs/STEPS_ORIG_PLAN.md 5.3.1 and its "S1-3 implementation note"): every non-act-1 region
 spec's Cornelia-relative geometry is scaled by `spec.GEOM_K` about Cornelia, once, when `world_specs.load()` builds
 the specs; the worldgen modules stay unchanged.
 

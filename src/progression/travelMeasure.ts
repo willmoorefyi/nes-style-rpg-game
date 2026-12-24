@@ -1,5 +1,5 @@
 /**
- * Travel measurement against FF1's figures (docs/STEPS_FF1_PLAN.md 3.2; pass S1). Pure: reads the compiled maps through
+ * Travel measurement against FF1's figures (docs/STEPS_ORIG_PLAN.md 3.2; pass S1). Pure: reads the compiled maps through
  * the verifier's model. A leg is the verifier's `route()` from the origin's world arrival to the target's door, in the
  * leg's modes, in the late state (the saturation closure's flags and items, the ship parked at the leg's dock); its
  * expected battles are the sum over stepped world cells of the cell's per-step chance times the mode multiplier.

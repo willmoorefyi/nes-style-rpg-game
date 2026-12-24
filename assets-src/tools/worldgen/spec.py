@@ -183,7 +183,7 @@ def a1_pin(today: Cell) -> Cell:
     return (today[0] + A1_DELTA[0], today[1] + A1_DELTA[1])
 
 
-# pass S1 (docs/STEPS_FF1_PLAN.md 5.3.1): the scale of every non-act-1 region's Cornelia-relative geometry, applied
+# pass S1 (docs/STEPS_ORIG_PLAN.md 5.3.1): the scale of every non-act-1 region's Cornelia-relative geometry, applied
 # once by `world_specs.load()` (`world_specs/scale.py`) and by the content-time `_k` callers; act 1 is never scaled
 GEOM_K = 1 / 0.86                            # D-S4: FF1's scale (pass NW drew the regions at 0.86)
 

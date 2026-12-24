@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { FULL_KIT, KITS, START_KIT, UPGRADED_PARTY, ZONE_TABLES, bossWinRate, floorRun, makeMember, makeParty } from '../helpers/balanceData.js';
 
 /**
- * The literals balanceData.ts held before F0, as pass EQ (docs/EQUIP_FF1_PLAN.md D-EQ12) changed them: FF1 Cornelia
+ * The literals balanceData.ts held before F0, as pass EQ (docs/EQUIP_ORIG_PLAN.md D-EQ12) changed them: FF1 Cornelia
  * sells no Wooden Shield and no Cap, so the Fighter starts without the shield and `full` keeps the temple chest's one
  * Cap on the Fighter as `found`.
  */

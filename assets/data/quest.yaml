@@ -12,7 +12,7 @@
 # world_api.BASIN_SEEDS, WORLD 3.4), nonLoadBearing ([{map, kind, at, reason}]), optional, milestones (an ordered
 # list of the stage's own flags).
 goal: CHAOS_DEFEATED
-# pass S1 (docs/STEPS_FF1_PLAN.md D-S5, variant M; user ruling 2026-11-28): the maps whose one exploration in the
+# pass S1 (docs/STEPS_ORIG_PLAN.md D-S5, variant M; user ruling 2026-11-28): the maps whose one exploration in the
 # curve model is their clear tour (every chest, stair and boss per section), not every walkable cell; S1-4a adds the
 # Marsh Cave, S1-4e the Waterfall cave and the Sea Shrine, S1-4f Mirage and the Sky Castle, S1-5 the Temple of the
 # Past's floors 2 and 5 (their S1-4g halls put Chaos's door at L41.8 when explored cell by cell; S1-5 decisions log)

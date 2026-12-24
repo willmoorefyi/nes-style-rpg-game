@@ -1,5 +1,5 @@
 /**
- * Pass EQ (docs/EQUIP_FF1_PLAN.md 4.2, D-EQ10): the chest swaps that give every item leaving the shops a source and put
+ * Pass EQ (docs/EQUIP_ORIG_PLAN.md 4.2, D-EQ10): the chest swaps that give every item leaving the shops a source and put
  * FF1's chest gauntlets and rings in their FF1 places. Each swapped chest has a new id, so a new flag: a save that
  * opened the old chest finds it closed again, with the new item.
  */

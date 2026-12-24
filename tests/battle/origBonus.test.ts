@@ -1,5 +1,5 @@
 /**
- * Pass EQ 7.1 (docs/EQUIP_FF1_PLAN.md): FF1's "strong against" bonus. A weapon that names the enemy's family (or `all`,
+ * Pass EQ 7.1 (docs/EQUIP_ORIG_PLAN.md): FF1's "strong against" bonus. A weapon that names the enemy's family (or `all`,
  * Excalibur), or whose element the enemy is weak to, attacks with attack +4 and hit% +40 (so more hits, 1 + hit%/32).
  * The game's old x1.5 family damage bonus is gone; the Mythril weapons no longer slay undead (FF1).
  */

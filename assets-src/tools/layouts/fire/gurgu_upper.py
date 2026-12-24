@@ -12,7 +12,7 @@ gurgu-b2.yaml.
             each with one ford of bare stone; the south reach's east stair goes on down to B3's north gallery, the
             west stair at the bend drops into B3's sealed forge; six blind side cuts and a notch, each with a chest
 
-Pass S1 (S1-4c, docs/STEPS_FF1_PLAN.md 4.2): the floors at FF1's size (B1-B5: cells >= 2,802, 33+ chests, the mouth to
+Pass S1 (S1-4c, docs/STEPS_ORIG_PLAN.md 4.2): the floors at FF1's size (B1-B5: cells >= 2,802, 33+ chests, the mouth to
 the queen 302-408 steps, the clear 929-1,257), chance 8/256; blind cuts end at the new chests (consumables only).
 
 Classic pass tranche C (CS-L261, CS-L262): ClassicFloor (gurgu_common.Floor); the north spurs start on row 3 (a wall

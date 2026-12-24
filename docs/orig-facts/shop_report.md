@@ -2,7 +2,7 @@
 
 Generated 2026-11-27 (read-only research). Reference = the NES North American release (1990); NES buy prices (equal to PS "Normal"). GBA/PSP/mobile/Pixel Remaster use lower "Easy" prices and different names; both names are shown as `NES / remake`.
 
-Files: `ff1_shops_reference.yaml` (FF1 reference), `game_shops.yaml` (this game's extraction: shops.yaml + items.yaml + spells.yaml, shop maps via `shopId`, chests via `chestItem`).
+Files: `shops_reference.yaml` (FF1 reference), `game_shops.yaml` (this game's extraction: shops.yaml + items.yaml + spells.yaml, shop maps via `shopId`, chests via `chestItem`).
 
 ## Summary
 

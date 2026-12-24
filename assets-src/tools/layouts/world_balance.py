@@ -1,4 +1,4 @@
-"""The world map's encounter chances (pass S1, docs/STEPS_FF1_PLAN.md D-S2, D-S6): FF1's per-step chance.
+"""The world map's encounter chances (pass S1, docs/STEPS_ORIG_PLAN.md D-S2, D-S6): FF1's per-step chance.
 
 Pass S1 retired NW-5's step-mean scaling (`STEP_FACTOR` and its `CAP`, fitted 0.67-2.25 per zone so each stage's walk
 earned pass W's xp): the world now rolls FF1's chances, out of 256 per counted step: 10 on foot and by canoe (every

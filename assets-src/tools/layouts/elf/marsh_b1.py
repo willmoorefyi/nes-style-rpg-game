@@ -6,7 +6,7 @@ A peat bog in a flooded cavern under the fens. Four mud banks stand in black wat
 west and east banks (each with a stair down to its own half of B2) and the north mound, the roof of the drowned
 barrow below. Single-plank boardwalks join them in one ring. Peat shoals spread off the banks; one joins the south
 bank to the west bank, a short cut that burns. Four dead-end boardwalks end at chests, a fifth at a rotten pier, a
-sixth at the sunken shrine isle. Pass S1 (S1-4a, docs/STEPS_FF1_PLAN.md 4.2): the three floors at FF1's size
+sixth at the sunken shrine isle. Pass S1 (S1-4a, docs/STEPS_ORIG_PLAN.md 4.2): the three floors at FF1's size
 (cells >= 2,910, 18 chests, entrance to the bier 140-190 steps, the clear 665-899), chance 8/256.
 """
 from __future__ import annotations

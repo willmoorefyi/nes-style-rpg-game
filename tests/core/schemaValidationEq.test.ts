@@ -1,4 +1,4 @@
-/** Pass EQ (docs/EQUIP_FF1_PLAN.md 8): the item and shop fields the pass adds are validated. */
+/** Pass EQ (docs/EQUIP_ORIG_PLAN.md 8): the item and shop fields the pass adds are validated. */
 import { describe, it, expect } from 'vitest';
 import { validateItemData } from '../../src/core/schemaValidation.js';
 

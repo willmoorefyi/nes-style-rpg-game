@@ -1,5 +1,5 @@
 /**
- * FF1 item use (pass EQ, docs/EQUIP_FF1_PLAN.md 7.3): a worn item with a `battleSpell` (the Zeus Gauntlet's LIT2, the
+ * FF1 item use (pass EQ, docs/EQUIP_ORIG_PLAN.md 7.3): a worn item with a `battleSpell` (the Zeus Gauntlet's LIT2, the
  * Defender's RUSE, the White Shirt's INV2 ...) casts its spell from the battle Item command, for free and as often as
  * wanted. The command is a `magic` command carrying `viaItem`; `SpellExecutor` asks this module whether the cast may go
  * ahead (silence and charges; an item cast ignores both but needs the item still worn) and how to announce it.

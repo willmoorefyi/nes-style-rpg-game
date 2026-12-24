@@ -1,7 +1,7 @@
 /**
- * Act 1's walks on the world source. Pass S1 (docs/STEPS_FF1_PLAN.md D-S3, ruled 2026-11-28): FF1's figures replace
+ * Act 1's walks on the world source. Pass S1 (docs/STEPS_ORIG_PLAN.md D-S3, ruled 2026-11-28): FF1's figures replace
  * NW-3's "within +-10 % of pass W" promise (pass W's 22 / 23 / 59 / 39, kept below as the record of the old world):
- * each of the four act-1 legs of `assets/data/ff1-travel.yaml` (from the arrival to the door beside the target's
+ * each of the four act-1 legs of `assets/data/orig-travel.yaml` (from the arrival to the door beside the target's
  * arrival, the bridge patch on) is inside its FF1 window, as `world.py`'s `walks` line (`FF1_WALKS`) checks.
  */
 import { describe, it, expect } from 'vitest';
@@ -18,7 +18,7 @@ function passW(s: Src): number[] {
 }
 
 interface Leg { id: string; from: string; to: string; ff1: number }
-const t = parse(readFileSync('assets/data/ff1-travel.yaml', 'utf-8')) as {
+const t = parse(readFileSync('assets/data/orig-travel.yaml', 'utf-8')) as {
   tolerance: { ratio: [number, number]; shortSteps: number; shortBelow: number }; legs: Leg[];
 };
 const ACT1 = ['cornelia-temple', 'cornelia-pravoka', 'cornelia-matoya', 'pravoka-matoya'];

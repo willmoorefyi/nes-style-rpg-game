@@ -1,4 +1,4 @@
-"""Pass S1's `ff1_legs` check (docs/STEPS_FF1_PLAN.md 3.3): each leg of `assets/data/ff1-travel.yaml` walked on the
+"""Pass S1's `ff1_legs` check (docs/STEPS_ORIG_PLAN.md 3.3): each leg of `assets/data/orig-travel.yaml` walked on the
 world source's ground (every patch on), the twin of the verifier's `travelMeasure.legSteps` on the compiled map.
 
 A leg starts on the origin entrance's arrival cell and ends on the door cell beside the target's arrival, in the
@@ -20,7 +20,7 @@ import yaml
 from .gates import walk, with_patches
 from .gates_canoe import D4
 
-TARGETS = Path(__file__).resolve().parents[3] / "assets" / "data" / "ff1-travel.yaml"
+TARGETS = Path(__file__).resolve().parents[3] / "assets" / "data" / "orig-travel.yaml"
 
 
 def window(ff1: int, tol: dict) -> tuple[int, int]:
