@@ -135,6 +135,12 @@ describe('plan E13: the Fight in the machine (every roll 0.3)', () => {
       expect(a.kind, cls).toBe('heroFight');
     }
   });
+  it('each strike\'s event names its hand (the view shows each on its hand\'s step); a one-weapon Fight\'s names none', () => {
+    const two = fight(battle(hero('barbarian', { weapon: 'labrys', shield: 'ogrekiller' })));
+    expect(two.damageEvents.map((e) => e.hand)).toEqual(['main', 'off']);
+    const one = fight(battle(hero('barbarian', { weapon: 'labrys' })));
+    expect(one.damageEvents.map((e) => e.hand)).toEqual([undefined]);
+  });
   it('the log line gives both strikes (`A + B`); a one-weapon Fight reads as before', () => {
     const two = battle(hero('barbarian', { weapon: 'labrys', shield: 'ogrekiller' }));
     const a = fight(two);
