@@ -111,10 +111,14 @@ export interface WeaponMotionData {
 /** One `sharedRod` row: `mid`, the fist's place along the weapon from its foot; `upright` / `level`, the animations
  *  whose frames stand the weapon up / point it at the enemy; `copy`, the families whose holders keep a drawn copy
  *  of the group on the non-attack sheets. Baked into `bladeHold.groups` by the importer; the engine reads the atlas. */
-export interface SharedRodRule { mid?: number; upright?: string[]; level?: string[]; copy?: WeaponFamily[]; guard?: SharedRodGuard }
+export interface SharedRodRule { mid?: number; upright?: string[]; level?: string[]; copy?: WeaponFamily[]; guard?: SharedRodGuard; turn?: SharedRodTurn }
 /** A row's `guard` (ruling 2026-12-22, the bard pair): on a class whose base group is one of `base`, the frames of
  *  each animation of `angles` hold the group's weapon at that 32-angle index instead of the base rod's angle. */
 export interface SharedRodGuard { base: HoldGroup[]; angles: Record<string, number> }
+/** A row's `turn` (the user's choice, 2026-12-23, RA-I-223: an instrument lies back across the body): on a class of
+ *  `classes` whose base group is the row's, the class's one rod is held at the 32-angle index given on the frames of
+ *  each animation of `angles` and on every frame of each attack move of `moves`, instead of the drawn angle. */
+export interface SharedRodTurn { classes: string[]; angles?: Record<string, number>; moves?: Record<string, number> }
 
 /** `weapon-motion.yaml` `cycles` (D-HW48; decision N5, user 2026-12-18): 60 fps frames each key of a cycle shows. */
 export interface CyclesData {
@@ -140,8 +144,9 @@ export interface TwoStickData {
   tuck?: { frames: string[]; classes: Record<string, { hold: number; pit: [number, number]; stick: [number, number]; a: number }> };
   /** RA-I-222: a headed chain weapon (a flail) on a move's keys but its hit key (chainSwing.ts): the head points the
    *  way the handle did `lag` angle steps ago, pulled down by `sag` (a share of that unit vector), on `chain` px of
-   *  links; a handle that turned less than `minTurn` steps since the frame before lets it hang. */
-  swing?: { lag: number; sag: number; chain: number; minTurn: number };
+   *  links; a handle that turned less than `minTurn` steps since the frame before lets it hang. `heads`: per sheet
+   *  class, per move frame, the hand-set angle index the head points from the handle's tip instead (24 = down). */
+  swing?: { lag: number; sag: number; chain: number; minTurn: number; heads?: Record<string, Record<string, number>> };
 }
 
 /** `weapon-motion.yaml` `carryGrip` (D-HW39, the hammer carry, user ruling 2026-12-13). */

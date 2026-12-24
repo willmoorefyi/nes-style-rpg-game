@@ -4,8 +4,13 @@
  * the exploration scene calls `frame` on every free field frame and a track plays only when the resolved id changes,
  * so a take-off, a landing, a mode set by a restore and a load in a vehicle all switch the music. A cutscene's `music`
  * step `override`s it; the next free frame brings the field track back.
+ *
+ * Music tranche 5 (docs/MUSIC_PLAN.md 10): the key-item fanfare. `tick` runs on every field frame, under a dialog and
+ * a cutscene too: when the bag has gained a key item it plays `keyitem` once, the field's track waits while it rings,
+ * and the track it interrupted comes back when it has rung out (under the dialog that is still open, if one is).
  */
 import type { FieldMode } from '../../types/index.js';
+import { KEY_ITEM_JINGLE, KEY_ITEM_JINGLE_MS, KeyItemWatch, type Bag } from './keyItemWatch.js';
 
 export interface MusicTable {
   vehicles: Partial<Record<FieldMode, string>>;
@@ -24,12 +29,20 @@ export function trackFor(table: MusicTable | null, mapId: string | null, mode: F
 
 export interface FieldMusicHost {
   play(id: string): Promise<void> | void;
+  /** Play a one-shot (the key-item fanfare); a host without it plays none. */
+  playOnce?: (id: string) => Promise<void> | void;
+  /** The clock the fanfare is timed by, in ms (default `performance.now`). */
+  now?: () => number;
   loadYaml?: <T>(path: string) => Promise<T>;
 }
 
 export class FieldMusic {
   private table: MusicTable | null = null;
   private last: string | null = null;
+  private readonly keyItems = new KeyItemWatch();
+  /** While the fanfare rings: when it ends (ms on the host's clock, else 0) and the track it interrupted. */
+  private ringUntil = 0;
+  private interrupted: string | null = null;
 
   constructor(private readonly host: FieldMusicHost) {}
 
@@ -45,6 +58,7 @@ export class FieldMusic {
 
   /** Play the resolved track if it is not the one playing. */
   frame(mapId: string | null, mode: FieldMode, mapMusic?: string): void {
+    if (this.ringing()) return;
     const id = trackFor(this.table, mapId, mode, mapMusic);
     if (id === this.last) return;
     this.last = id;
@@ -53,6 +67,7 @@ export class FieldMusic {
 
   /** A cutscene's track; the field's comes back on the next free frame. */
   override(id: string): void {
+    this.ringUntil = 0;
     this.last = id;
     Promise.resolve(this.host.play(id)).catch((e) => console.error(`Music ${id} failed:`, e));
   }
@@ -60,5 +75,33 @@ export class FieldMusic {
   /** Forget the last track (after a battle or a menu played its own). */
   reset(): void {
     this.last = null;
+  }
+
+  /** Every field frame: the fanfare when `bag` has gained a key item; the interrupted track once it has rung out. */
+  tick(bag: Bag): void {
+    if (this.keyItems.gained(bag)) this.jingle();
+    else if (this.ringUntil && !this.ringing() && this.interrupted) this.override(this.interrupted);
+  }
+
+  /** Play the fanfare once over whatever plays; `frame` holds the field's track back while it rings. */
+  private jingle(): void {
+    if (!this.host.playOnce) return;
+    if (!this.ringUntil) this.interrupted = this.last;
+    this.ringUntil = this.now() + KEY_ITEM_JINGLE_MS;
+    this.last = KEY_ITEM_JINGLE;
+    Promise.resolve(this.host.playOnce(KEY_ITEM_JINGLE)).catch((e) => console.error('Key-item fanfare failed:', e));
+  }
+
+  /** Whether the fanfare still rings; when its time is up the hold ends and the next `frame` plays the field's track. */
+  private ringing(): boolean {
+    if (!this.ringUntil) return false;
+    if (this.now() < this.ringUntil) return true;
+    this.ringUntil = 0;
+    this.last = null;
+    return false;
+  }
+
+  private now(): number {
+    return this.host.now ? this.host.now() : performance.now();
   }
 }

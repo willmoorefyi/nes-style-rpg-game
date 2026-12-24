@@ -20,6 +20,12 @@ export function sinkOf(y: number, f: WeaponFrame, footRow: number): number {
   return Math.round(y) + f[3] - (footRow + 1);
 }
 
+/** The rule of a taut chain (a flail's whole sprite on a move's hit key): no dip is tolerated. The 4 px a rigid
+ *  weapon may dip (the user, 2026-12-12) reads on a taut chain as a flail driven into the ground. */
+export function tautRule(rule: GroundRuleData | undefined): GroundRuleData | undefined {
+  return rule && { ...rule, tolerance: 0 };
+}
+
 /** `p` (body local px, `scale` per native px) rested on the ground, or `p` itself when it does not sink. */
 export function restOnGround(p: Placement, frames: readonly WeaponFrame[], scale: number, footRow: number,
   rule: GroundRuleData | undefined): Placement {

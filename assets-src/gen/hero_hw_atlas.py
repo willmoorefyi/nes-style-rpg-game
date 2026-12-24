@@ -137,6 +137,9 @@ def build(approved: Path) -> tuple[list[tuple[Image.Image, list[str]]], dict, li
             # D-HW42: a class imported with type rod copies: its holds are its grips'
             hold = HT.sheet_types(cls, names, frames, grips, meta.get("hand_colours"), log,
                                   base=(meta.get("rod_scheme") or {}).get("base", "sword"), scheme=meta.get("rod_scheme"))
+        if hold:
+            from gen import hero_hw_over as HOV       # RA-I-229: the fists the over band misses, named by data
+            HOV.apply(cls, names, frames, grips, hold, meta.get("hand_colours"), log)
         masks = hold[1] if hold else {}
         from gen import hero_hw_dual_over as DO
         offs = DO.masks(cls, names, frames, grips, meta.get("hand_colours"), log)   # a dual class's off fist patches
