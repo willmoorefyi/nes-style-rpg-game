@@ -444,7 +444,7 @@ Check results (`check_tracks.py fiend chaos chaos_final --built --twice`): all t
 
 ## 13. Tranche 6 as built: the depths (2026-12-24)
 
-Four tracks on the SNES route, in `assets-src/audio/songs_depths.py` (`dungeon`, `cave`) and `songs_lairs.py` (`volcano`, `temple`). The four songs these ids played before are kept, unregistered, in `songs_legacy_depths.py` (`LEGACY`, never built); `songs_caves.py` and `songs_halls.py` are gone, and `songs_field.py` now holds only the notation and the scales the songs share. No manifest entry and no map changed: every one loops whole.
+Four tracks on the SNES route, in `assets-src/audio/songs_depths.py` (`dungeon`, `cave`) and `songs_lairs.py` (`volcano`, `temple`). The four songs these ids played before are kept, unregistered and never built: the old dungeon in `songs_legacy_depths.py`, whose `LEGACY` names all four, and the old cave, volcano and temple where they were, in `songs_caves.py` and `songs_halls.py` (their `ALL` is now `LEGACY`; the two paths stay because pass RN's rename guard lists them, a file that goes is a change to its allowlist); and `songs_field.py` now holds only the notation and the scales the songs share. No manifest entry and no map changed: every one loops whole.
 
 | Id | BPM, key | Form | Voices | Length | What it is |
 |----|----------|------|--------|--------|------------|

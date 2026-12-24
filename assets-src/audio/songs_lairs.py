@@ -2,7 +2,7 @@
 
 Original compositions on the fiend motif (MUSIC_PLAN 3.3) on the SNES route: the sampled-style voices of
 snes_voices.py, eight notes at most at once, a 16 kHz band, the sampled kit.  The dungeon and the cave are
-songs_depths.py; the songs these ids played before are kept, unregistered, in songs_legacy_depths.py.  See
+songs_depths.py; the songs these ids played before are kept, unregistered, in songs_legacy_depths.py (its LEGACY).  See
 songs_field.py for the note notation.
 """
 from __future__ import annotations

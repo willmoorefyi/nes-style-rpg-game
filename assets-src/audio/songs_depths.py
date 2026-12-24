@@ -2,7 +2,7 @@
 
 Original compositions on the plan's motifs (MUSIC_PLAN 3) on the SNES route: the sampled-style voices of
 snes_voices.py, eight notes at most at once, a 16 kHz band.  The volcano and the temple are songs_lairs.py; the
-songs these ids played before are kept, unregistered, in songs_legacy_depths.py.  See songs_field.py for the note
+songs these ids played before are kept, unregistered, in songs_legacy_depths.py (its LEGACY).  See songs_field.py for the note
 notation.
 """
 from __future__ import annotations
