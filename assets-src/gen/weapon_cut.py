@@ -185,9 +185,11 @@ def _render(s: dict) -> np.ndarray:
     return C.render_rgb(Image.open(HERE / s["file"]))
 
 
-def cut_shape(rgb: np.ndarray, box, k: float, name: str, dot=None) -> tuple[np.ndarray, tuple[float, float]]:
+def cut_shape(rgb: np.ndarray, box, k: float, name: str, dot=None, grow: int = 0) -> tuple[np.ndarray, tuple[float, float]]:
     """(native RGBA of the shape, grip point in it) from its box of the sheet render. `dot` (a shape row's `dot`, sheet
-    px; pass RG): the grip point of a drawing whose render carries no cyan dot (the strung bows, sheet w12b)."""
+    px; pass RG): the grip point of a drawing whose render carries no cyan dot (the strung bows, sheet w12b). `grow` (a
+    shape row's `dot_grow`, render px; RA-I-226): the in-painted area is the cyan dot widened by that much, for a
+    render whose dot has a soft teal fringe (a resized JPEG, sheet w28b); the grip point stays the dot's centre."""
     from gen import hero_grip as G
     from gen import monster_sheet_cut as C
     from gen import pixelize as PX
@@ -199,6 +201,8 @@ def cut_shape(rgb: np.ndarray, box, k: float, name: str, dot=None) -> tuple[np.n
         raise SystemExit(f"weapon_cut: {name}: no cyan grip dot")
     ys, xs = np.nonzero(cy)
     dot = (float(xs.mean()), float(ys.mean())) if cy.any() else (float(dot[0]) - x0, float(dot[1]) - y0)
+    for _ in range(int(grow)):
+        cy = cy | G._ring(cy)
     ring = G._ring(cy) & fg & ~cy
     for _ in range(2):
         ring = G._ring(ring | cy) & fg & ~cy
@@ -310,7 +314,7 @@ def shapes() -> dict[str, tuple[np.ndarray, tuple[float, float]]]:
         rs = rgb.shape[1] / lay["canvas"][0]
         x0, y0, x1, y1 = lay["boxes"][row["box"]]
         box = (x0 * rs, y0 * rs, x1 * rs, y1 * rs)
-        out[name] = cut_shape(rgb, box, float(lay["guide_px_per_art_px"]) * rs / shape_scale(name, row), name, (row or {}).get("dot"))
+        out[name] = cut_shape(rgb, box, float(lay["guide_px_per_art_px"]) * rs / shape_scale(name, row), name, (row or {}).get("dot"), int((row or {}).get("dot_grow", 0)))
         if row.get("grip_dx"):                   # D-HW46: the drawn grip dot sits too far up the handle: the fist's
             out[name] = (out[name][0], (out[name][1][0] + float(row["grip_dx"]), out[name][1][1]))   # point moves (native px, + = to the butt)
     return out
@@ -580,6 +584,15 @@ def selftest() -> list[str]:
     except SystemExit as e:
         if "length: stafff names a shape that is not drawn" not in str(e):
             fails.append(f"length_shape: {e}")
+    # RA-I-226: `dot_grow` in-paints the soft fringe round the cyan dot too; the grip point does not move
+    sheet = np.full((48, 96, 3), (255, 0, 255), np.uint8)
+    sheet[8:40, 8:88] = (150, 60, 40)
+    sheet[26:40, 40:54] = (40, 170, 170)         # the fringe: off cyan, outside the marker's tolerance
+    sheet[29:37, 43:51] = (0, 255, 255)
+    teal = lambda im: bool(((im[..., 3] > 0) & (im[..., 2].astype(int) > im[..., 0].astype(int) + 40)).any())
+    (n0, g0), (n1, g1) = (cut_shape(sheet, (0, 0, 96, 48), 8.0, "selftest", None, grow) for grow in (0, 4))
+    if not teal(n0) or teal(n1) or abs(g0[0] - g1[0]) > 0.01:
+        fails.append(f"dot_grow: the fringe stays without it ({teal(n0)}), goes with it ({not teal(n1)}), grip x {g0[0]} / {g1[0]}")
     fails += WL.selftest() + WE.selftest()
     return fails
 
