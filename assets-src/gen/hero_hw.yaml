@@ -1774,6 +1774,7 @@ berserker:
       file: user_art/berserker/hw/hw-berserker-c-bare.png
       keys: [MV_LEAP_CROSS_K1, MV_LEAP_CROSS_K2, MV_LEAP_CROSS_K3, MV_LEAP_CROSS_K4, MV_LEAP_CROSS_K5, MV_LEAP_CROSS_K6]
       sha256: 0a822a19267c1b34db1509b033a2a8932f1d0d61728ab4081281893003c76f37
+      wide: true   # hand-set (factory task tf-kz2a): key 2's bare figure lies 14 px above the rod figure's at the class's size, past the 8 px search, and the sword sat 5 px under the fist
     copies: []
     file: user_art/berserker/hw/hw-berserker-c.png
     job: c
@@ -1795,6 +1796,7 @@ berserker:
       canvas: [1536, 1024]
       grips: {MV_LEAP_CROSS_K1: two_hand, MV_LEAP_CROSS_K2: two_hand, MV_LEAP_CROSS_K3: two_hand, MV_LEAP_CROSS_K4: two_hand,
         MV_LEAP_CROSS_K5: two_hand, MV_LEAP_CROSS_K6: two_hand}
+      key_scale: {MV_LEAP_CROSS_K1: 0.8, MV_LEAP_CROSS_K2: 0.8, MV_LEAP_CROSS_K3: 0.8, MV_LEAP_CROSS_K4: 0.8, MV_LEAP_CROSS_K5: 0.8, MV_LEAP_CROSS_K6: 0.8}   # hand-set (a factor under 1 sizes up; factory task tf-kz2a, 2026-12-24): sheet C drew the six figures a fifth smaller than sheet A's (the helmet's dome 11 px wide beside READY's 14): sized to the class's size, all six by one factor so no key pops
       keys: [MV_LEAP_CROSS_K1, MV_LEAP_CROSS_K2, MV_LEAP_CROSS_K3, MV_LEAP_CROSS_K4, MV_LEAP_CROSS_K5, MV_LEAP_CROSS_K6]
       model_heights: {MV_LEAP_CROSS_K1: 66, MV_LEAP_CROSS_K2: 60, MV_LEAP_CROSS_K3: 54, MV_LEAP_CROSS_K4: 54, MV_LEAP_CROSS_K5: 54,
         MV_LEAP_CROSS_K6: 54}
