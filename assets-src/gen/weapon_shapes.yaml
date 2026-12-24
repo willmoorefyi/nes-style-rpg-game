@@ -143,6 +143,12 @@ shapes:
     sheet: w32
   fishing_harpoon:
     box: FISHING HARPOON
+    dot_halo: 6
+    dot_rows: true
+    scale: 0.75
+    sheet: w30b
+  fishing_harpoon_w30:
+    box: FISHING HARPOON
     scale: 0.8
     sheet: w30
   flamberge:
@@ -1915,6 +1921,25 @@ sheets:
       sheet: w30
     sha256: 31c166b1b4abf6aaade0e7c86a329b5466d6b36f12967317ca9be38747c7dd79
     tool: Gemini (web, pass RW)
+  w30b:
+    file: user_art/weapons/w30b.png
+    layout:
+      boxes:
+        FISHING HARPOON:
+        - 40
+        - 30
+        - 600
+        - 210
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - FISHING HARPOON
+        - 46
+      sheet: w30b
+    sha256: 4690f193d32534228ffc329a85d9cc2242dcc30bf799e4106d58567d2c9adb0e
+    tool: Gemini (web, factory bead tf-n45)
   w31:
     file: user_art/weapons/w31.png
     layout:
