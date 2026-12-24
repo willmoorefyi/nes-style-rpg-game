@@ -1,5 +1,5 @@
 /**
- * The two leg measurers agree (docs/STEPS_ORIG_PLAN.md 3.3): `world.py`'s `ff1_legs` on the world source and the
+ * The two leg measurers agree (docs/STEPS_ORIG_PLAN.md 3.3): `world.py`'s `orig_legs` on the world source and the
  * verifier's `travelMeasure.legSteps` on the compiled world, within max(6, 5 %) steps. They differ only where the
  * compile adds what the source ground lacks (objects with `collide: alpha` block cells, the verifier steps across the
  * seam) and by a door cell at each end.
@@ -11,11 +11,11 @@ import { createQuestContext } from '../../src/progression/questProofs.js';
 import { legSteps } from '../../src/progression/travelMeasure.js';
 import { loadTravelTargets } from '../../src/progression/travelTargets.js';
 
-describe('ff1_legs (source) and legSteps (compiled) agree', () => {
+describe('orig_legs (source) and legSteps (compiled) agree', () => {
   it('every leg within max(6, 5 %) steps', () => {
     const code = 'import sys, json; sys.path.insert(0, "assets-src/tools/layouts"); sys.path.insert(0, "assets-src/tools"); '
       + 'import world; g, meta, b, doc, ch = world.build(); '
-      + 'print(json.dumps({k: v["steps"] for k, v in ch["ff1_legs"]["legs"].items()}))';
+      + 'print(json.dumps({k: v["steps"] for k, v in ch["orig_legs"]["legs"].items()}))';
     const py = JSON.parse(execFileSync('python3', ['-I', '-c', code], { encoding: 'utf-8', maxBuffer: 1 << 26 }).trim().split('\n').pop()!) as Record<string, number | null>;
     const root = process.cwd();
     const ctx = createQuestContext(loadQuestWorld({ root }));

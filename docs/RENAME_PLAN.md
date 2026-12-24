@@ -163,6 +163,10 @@ The 24 paths of replacement row 11 were renamed with `git mv` (the tests as `ori
 - **Test names in prose.** A test cited by its stem in a document (the chest, shop, manifest and item tables' tests) was renamed with its file.
 - **The tools repo** (read only, for step 8): `research/steps/stepsenv.py` (cites the steps plan), `research/steps/aggregate.py` and the measuring script beside it (their own work file, which carries the old prefix of the facts folder's dungeon file), and `msr/int.sh` (the grind-fit check's base file: it fails until it names `docs/steps_orig_base.json`).
 
+### Step 5 result (2026-12-24)
+
+Row 10 as written, in code, data and the documents that quote the names: the leg and dungeon field and its two companions, the three worldgen names (the bundle's two fields and the `orig_legs` check, whose report key follows), `ORIG_WALKS`, `ADDED_ENEMIES`. Also, not named in row 10: the manifest's row key and the same column of `tests/data/origTables.ts` (`orig`), the items list beside `ADDED_ENEMIES` (now `ADDED_GEAR`), the selftest's `orig_case`, and local variables and parameters of that name. The step was built on step 4's branch (it was not yet on mainline), so it merges after it. The storage keys and the package name are step 2's and are untouched. The tools repo's `research/steps/` scripts use keys of their own files with the old token (not the game's data): step 8.
+
 ## 7. What changes for a player and for the tools
 
 - The title screen, the browser tab and the canvas label read "Terminal Fantasy"; the title screen's subtitle reads "Beyond the Shell".

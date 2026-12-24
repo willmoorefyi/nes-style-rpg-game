@@ -24,10 +24,10 @@ describe('FF1 approaches on the compiled world', () => {
 
   it.each(legs.map((l) => [l.id, l]))('%s: in its window, entered from its side', (_id, leg) => {
     const f = legSteps(ctx, leg);
-    const [lo, hi] = stepWindow(leg.ff1, targets.tolerance);
+    const [lo, hi] = stepWindow(leg.orig, targets.tolerance);
     expect(f.steps, `${leg.id} steps`).not.toBeNull();
     expect(f.steps!).toBeGreaterThanOrEqual(lo);
     expect(f.steps!).toBeLessThanOrEqual(hi);
-    expect(f.side, `${leg.id} side`).toBe(leg.compiledSide ?? leg.side ?? leg.ff1Side);
+    expect(f.side, `${leg.id} side`).toBe(leg.compiledSide ?? leg.side ?? leg.origSide);
   });
 });

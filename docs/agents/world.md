@@ -42,7 +42,7 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
   by NW-3 from pass W's world) holds every act-1 site, door, gate, patch cell, spot, object, inspect cell and road
   point **Cornelia-relative** (world = CORNELIA_NW + rel; pass W's cell + (54, 44)), and `a1/world_a1_checks.py` its
   promises (the bridge the only way off the peninsula, the tomb only over the east footbridge, Pravoka's channel, 2
-  key-item gates, the walks at FF1's steps: `FF1_WALKS` 65 / 104 / 83 / 109 within 0.85-1.15x, measured 68 / 111 / 86 /
+  key-item gates, the walks at FF1's steps: `ORIG_WALKS` 65 / 104 / 83 / 109 within 0.85-1.15x, measured 68 / 111 / 86 /
   100 at S1-3, 68 / 105 / 88 / 102 at PT3-W; D-S3 replaced pass W's walks). Act 1's encounter tables stay in
   `overworld_zones.py` (the fields, the map default) and `a1/world_a1_zones.py`; its zones' cells are
   `a1/world_a1_nw.py`'s.
@@ -67,7 +67,7 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
   mode), `straits`, `prewalk` (S0-S14: every required entrance on foot from the stage's starts), `act1`, `walks`,
   `detours`, `pins`, `coverage` (every walkable / canoe cell in a zone of its owner region; act 1's fields are the map
   default), NW2's `canoe_gates`, `gorges`, `relations`, `duergar_south`, `hikes`, `dock_towns` and `taiga_share`
-  (below), pass S1's `ff1_legs` (each leg of `orig-travel.yaml` on the source's ground, `worldgen/gates_orig.py`) and
+  (below), pass S1's `orig_legs` (each leg of `orig-travel.yaml` on the source's ground, `worldgen/gates_orig.py`) and
   `approaches` (the route rules, below), PT3's `fords` (`worldgen/gates_fords.py`: every `=` cell has water on both flanks of its crossing, but the `world.fordExempt` cells (the act-1 bridge patch, jetty, footbridges, Pravoka's quay, the harbour piers of `meta["piers"]`); `hydro.crossing` bridges a river only where every flank is river, else the crossing is filled as grass, a `dry tail` ford cut; `tests/data/worldFords.test.ts`), PT3's `ranges` (`worldgen/gates_ranges.py`: over every range's cells, `meta["range_zone"]`, no straight `m` / non-`m` edge along a row or column over 8 cells (edges facing a pinned route's river exempt) and no range of one width over 10 cells; `tests/data/worldRanges.test.ts` checks act 1's mainland), PT3's `berths` (`worldgen/gates_berths.py`, below), then G-NW1 (no straight coast run over 6), G-NW2 (coast index >= 30), G-NW3 (no land-class run over 6 on a
   chunk line), land (in [33,000, 40,000] since pass S1, D-S11; 33,126 at S1-3; 33,005 at PT3-W, 5 above the floor), the
   exemptions (cap 600; 440 at S1-3, 465 at PT3-W) and the jogs. A failure names its rule, region and cells. Selftests:
