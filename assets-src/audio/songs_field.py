@@ -1,4 +1,4 @@
-"""Original compositions: overworld, town, dungeon (title and shop: songs_front.py, songs_rooms.py).
+"""Original compositions: town, dungeon (title and shop: songs_front.py, songs_rooms.py; overworld: songs_travel.py).
 
 Duration reminder for the note strings:  1 = whole (4 beats), 2 = half, 4 = quarter (1 beat),
 8 = eighth, 16 = sixteenth, "4." dotted, "8t" triplet.
@@ -14,53 +14,6 @@ PHRYGIAN = (0, 1, 3, 5, 7, 8, 10)
 
 def mode(root: int, steps) -> tuple:
     return tuple(sorted((root + s) % 12 for s in steps))
-
-
-# =========================================================================== OVERWORLD
-def overworld() -> Song:
-    """G mixolydian, 108 bpm, 4/4.  Motif: broken G triad rising then a stepwise answer.
-    Form: A (8)  B (8)  A' (8, harmonised)  B' (8, brass/pulse + flute), 32 bars ~71 s."""
-    scale = mode(7, (0, 2, 4, 5, 7, 9, 10))
-    sc = set(scale)
-    tracks = [
-        Track("lead", "pulse", dict(duty=0.25, a=0.006, d=0.12, s=0.7, r=0.1, cutoff=6500.0), pan=0.05,
-              gain=0.5, check=True),
-        Track("harm", "pulse", dict(duty=0.5, a=0.01, s=0.7, r=0.1, cutoff=3200.0), pan=-0.2, gain=0.4, check=True),
-        Track("flute", "flute", pan=0.25, gain=0.5, check=True),
-        Track("bells", "celesta", pan=0.35, gain=0.35, check=True),
-        Track("bass", "bass", dict(cutoff=1100.0), gain=0.5),
-        Track("gtr", "guitar", pan=-0.3, gain=0.38),
-        Track("pad", "strings", dict(a=0.4, r=0.6, cutoff=2000.0), gain=0.4),
-        Track("drums", "drums", dict(), bus="dry", gain=0.8),
-    ]
-    A_LEAD = P("G4:8 B4:8 D5:4 B4:8 D5:8 G5:4  C5:8 F5:8 A5:4 G5:8 F5:8 D5:4  "
-               "E5:4 G5:8 E5:8 C5:4 E5:4  D5:4. E5:8 F#5:4 A5:4  "
-               "G4:8 B4:8 D5:4 B4:8 D5:8 G5:4  A5:4 C6:4 A5:4 F5:4  "
-               "G5:4 E5:4 G5:4 C6:4  B5:4. A5:8 G5:2")
-    B_LEAD = P("B4:4. E5:8 G5:2  A5:4. G5:8 F5:2  E5:4. G5:8 C6:2  B5:4. A5:8 G5:2  "
-               "G5:4. B5:8 E6:2  D6:4. C6:8 A5:2  C6:4 B5:4 A5:4 E5:4  F#5:4 A5:4 D6:2")
-    B_FLUTE = P("G4:2 B4:2  A4:2 C5:2  G4:2 E5:2  D5:2 B4:2  B4:2 G5:2  F5:2 D5:2  E5:2 C5:2  A4:2 F#4:2")
-    walk_a = Bass([(0, .9, "r"), (1, .9, "3"), (2, .9, "5"), (3, .9, "6")], lo=36)
-    walk_b = Bass([(0, .9, "r"), (1, .9, "3"), (2, .9, "5"), (3, .9, "3")], lo=36)
-    gtr = Arp([0, 1, 2, 1, 3, 2, 1, 2], step=0.5, lo=55, span=6, vel=0.6)
-    pad = Pad(lo=55, count=3, vel=0.7)
-    d_main = dict(k="x.......x.x.....", s="....x.......x...", h="x.x.x.x.x.x.x.x.")
-    d_fill = dict(k="x.......x.......", s="....x.......xxxx", h="x.x.x.x.x.x.x.x.", **{"1": "..........x....."})
-    drums = Drums(d_main, fill=d_fill, fill_every=4)
-    drums_c = Drums(d_main, fill=d_fill, fill_every=4, crash_first=True)
-    A, B = "G:1 F:1 C:1 D:1 G:1 F:1 C:1 G:1", "Em:1 F:1 C:1 G:1 Em:1 F:1 Am:1 D:1"
-    secs = [
-        Section(8, A, dict(lead=A_LEAD, bass=walk_a, gtr=gtr, pad=pad, drums=drums)),
-        Section(8, B, dict(lead=B_LEAD, flute=B_FLUTE, bass=walk_b, gtr=gtr, pad=pad, drums=drums)),
-        Section(8, A, dict(lead=A_LEAD, harm=A_LEAD.shift_scale(-2, sc), bells=A_LEAD.transpose(12),
-                           bass=walk_a, gtr=gtr, pad=pad, drums=drums_c), levels={"pad": 1.2}),
-        Section(8, B, dict(lead=B_LEAD, harm=B_LEAD.shift_scale(-2, sc), flute=B_FLUTE.transpose(12),
-                           bells=B_LEAD.transpose(12), bass=walk_b, gtr=gtr, pad=pad, drums=drums_c),
-                levels={"pad": 1.3, "lead": 1.1}),
-    ]
-    return Song("overworld", 108, 4, "G mixolydian", scale, tracks, secs,
-                echo=dict(delays=(0.17, 0.21), fb=0.4, wet=0.3, damp=3400.0),
-                reverb=dict(wet=0.17, rt60=1.3), motif="G4-B4-D5 broken triad rising to G5")
 
 
 # =========================================================================== TOWN
@@ -142,4 +95,4 @@ def dungeon() -> Song:
                 reverb=dict(wet=0.3, rt60=2.4), motif="E-F rocking over a low drone")
 
 
-ALL = dict(overworld=overworld, town=town, dungeon=dungeon)
+ALL = dict(town=town, dungeon=dungeon)
