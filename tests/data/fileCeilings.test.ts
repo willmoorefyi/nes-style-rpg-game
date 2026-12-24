@@ -54,7 +54,7 @@ const NEW_FILES = [
   'src/battle/attackStatus.ts', 'src/battle/openingRound.ts', 'src/battle/confusion.ts', 'src/systems/fieldPoison.ts',
   'src/scenes/exploration/fieldMusic.ts', 'src/types/classic.ts', 'assets-src/audio/songs_travel.py',
   'assets-src/audio/songs_caves.py', 'assets-src/audio/songs_halls.py', 'assets-src/audio/songs_heights.py',
-  'assets-src/audio/songs_story.py',
+  'assets-src/audio/songs_finale.py',      // music tranche 7: the ending (songs_story.py held it before)
   // PT3-B0: castle.py's barracks and treasury dressing
   'assets-src/tools/layouts/castle_rooms.py',
   // PT3-R1: rooms with doors and the no-bounce gate refusal

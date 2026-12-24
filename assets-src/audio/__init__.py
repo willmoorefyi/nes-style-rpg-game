@@ -29,6 +29,9 @@ Layout
     songs_legacy_front.py   the title, shop, opening and menu songs of before tranche 3, kept and unregistered
     songs_travel.py, songs_jingles.py   music tranche 5 on the SNES route: overworld, ship, airship; keyitem (a one-shot)
     songs_legacy_travel.py  the overworld, ship and airship songs of before tranche 5, kept and unregistered
+    songs_heights.py, songs_finale.py   music tranche 7 on the SNES route: sky, past; ending (a medley with a tempo
+                    per section: Section.bpm)
+    songs_legacy_heights.py the sky, past and ending songs of before tranche 7, kept and unregistered
     sfx.py          the seven sound effects
     verify.py       ffprobe + numeric analysis (peak/RMS/silence/spectral balance/loop seam)
     build_audio.py  CLI
@@ -129,11 +132,11 @@ def _encode_calibrated(x: np.ndarray, target_db: float, wav: Path, ogg: Path) ->
 
 
 def song_registry() -> dict:
-    from . import (songs_caves, songs_court, songs_demo, songs_field, songs_fight, songs_front, songs_halls,
-                   songs_heights, songs_jingles, songs_outcome, songs_outlands, songs_phrases, songs_rooms, songs_story,
+    from . import (songs_caves, songs_court, songs_demo, songs_field, songs_fight, songs_finale, songs_front, songs_halls,
+                   songs_heights, songs_jingles, songs_outcome, songs_outlands, songs_phrases, songs_rooms,
                    songs_towns, songs_travel)
     return {**songs_field.ALL, **songs_fight.ALL, **songs_outcome.ALL, **songs_travel.ALL, **songs_caves.ALL, **songs_halls.ALL,
-            **songs_heights.ALL, **songs_story.ALL, **songs_front.ALL, **songs_rooms.ALL, **songs_jingles.ALL,
+            **songs_heights.ALL, **songs_finale.ALL, **songs_front.ALL, **songs_rooms.ALL, **songs_jingles.ALL,
             **songs_towns.ALL, **songs_outlands.ALL, **songs_court.ALL, **songs_demo.ALL, **songs_phrases.ALL}
 
 
