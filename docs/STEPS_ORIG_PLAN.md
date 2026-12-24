@@ -112,10 +112,10 @@ water is not crossed by the canoe ability).
 
 ### 3.3 Python twin for the world source: `worldgen/gates_orig.py`
 
-`world.py` prints a line `ff1_legs` (each leg's BFS steps on the source's ground with `gates.with_patches`, the docks
+`world.py` prints a line `orig_legs` (each leg's BFS steps on the source's ground with `gates.with_patches`, the docks
 rule) and fails on an enforced leg out of its window, so S1-3 iterates on the specs with `world.py --check` (seconds)
 and compiles once. `selftest_gates.py` gets a mutated-fixture case. `tests/data/origLegsAgree.test.ts` checks that
-`world.py --json`'s `ff1_legs` and `travelMeasure.legSteps` agree within max(6, 5 %) steps on the committed world (they differ
+`world.py --json`'s `orig_legs` and `travelMeasure.legSteps` agree within max(6, 5 %) steps on the committed world (they differ
 where the compile blocks cells the source ground leaves open, objects with `collide: alpha`, and where the verifier
 steps across the seam; measured at S1-0: at most 6 steps, Melmond - Crescent and Melmond - the giant).
 
@@ -172,7 +172,7 @@ on `--estimate` replaces these figures in S1-0.
 | crescent - ice | canoe+ship+walk | 229 | 195-263 | 124 |
 | onrac - waterfall | canoe+walk | 59 | 50-68 | 41 |
 
-The act-1 rows are `a1/world_a1_checks.py`'s `FF1_WALKS` (keys `cornelia south gate -> temple door`, `cornelia south
+The act-1 rows are `a1/world_a1_checks.py`'s `ORIG_WALKS` (keys `cornelia south gate -> temple door`, `cornelia south
 gate -> pravoka gate`, `cornelia south gate -> matoya door`, `pravoka gate -> matoya door`, measured with the bridge
 patch open), replacing `TODAY_WALKS`' bridge-relative keys.
 
@@ -326,7 +326,7 @@ written unwrapped, north of Cornelia). Targets = `CORNELIA_NW + ref` at s 1.0 (�
 | melmond | (-72, 4) | (-71, -2) | local move (+1, -6) | FF1 |
 | earth_cave | (-88, 24) | (-87, 25) | within ±3 | FF1 |
 | giant | (-92, 4) | (-110, 12) | local move (-18, +8) | FF1 (leg 0.39x today) |
-| sarda | (-109, 44) | (-109, 44) | keep (QW2; ruled again 2026-11-28) | the giant's local move carries its `extra` west entrance `ert_giant_west` (`earth.py:58`) and the tunnel `Corridor` (-88, 30); the west mouth lands at about (-87, 3) x k + (-18, 8) = (-119, 12), about 33 cells straight from Sarda, so the leg's window 37-49 is met by the cape's coast path (checked by `ff1_legs`) |
+| sarda | (-109, 44) | (-109, 44) | keep (QW2; ruled again 2026-11-28) | the giant's local move carries its `extra` west entrance `ert_giant_west` (`earth.py:58`) and the tunnel `Corridor` (-88, 30); the west mouth lands at about (-87, 3) x k + (-18, 8) = (-119, 12), about 33 cells straight from Sarda, so the leg's window 37-49 is met by the cape's coast path (checked by `orig_legs`) |
 | crescent | (68, 20) | (67, 56) | local move (-1, +36) | FF1 (FIRE re-layout: the ring, the lake and the dock move south) |
 | volcano | (36, 56) | (36, 43) | local move (0, -13) | FF1 (the Cinder Gorge is re-routed from the new lake) |
 | ice | (79, -55) | (79, -55) | keep | ruling D-NW2-5 (its leg takes FF1's steps through the Rime Gorge) |
@@ -351,7 +351,7 @@ stay; `distanceExempt` is empty.
 `TEMPLATE` is redrawn at FF1's offsets with FF1's topology: the temple north-west on Cornelia's own land (reachable
 without the bridge, as today), the bridge at about (0, -10), the mainland north of the sound with Matoya north-east
 and Pravoka east. The promises kept: the bridge the only way off Cornelia's land before `BRIDGE_BUILT`, the tomb only
-over the east footbridge, Pravoka's channel, the 2 key-item gates; `FF1_WALKS` (4.1) replaces `TODAY_WALKS` (D-S3).
+over the east footbridge, Pravoka's channel, the 2 key-item gates; `ORIG_WALKS` (4.1) replaces `TODAY_WALKS` (D-S3).
 Act 1's zones re-cover the new cells (`coverage` line). Act 1 is not scaled but borders scaled regions (FIRE's rock
 neck to Pravoka's range, the Aldi basin and its docks, the canal, the walls `W_*`): the redraw is drawn against the
 k-scaled neighbours, and its acceptance is `world.py`'s `walls`, `basins`, `barriers`, `docks`, `act1` and `prewalk`
@@ -359,7 +359,7 @@ lines passing together with `walks` and `approaches` (5.3.5).
 
 #### 5.3.4 Checks, spots, tests
 
-- Re-run and adjusted only where a constant encodes today's scale: `walks` (FF1_WALKS), `land` (D-S11), the hike /
+- Re-run and adjusted only where a constant encodes today's scale: `walks` (ORIG_WALKS), `land` (D-S11), the hike /
   gorge E formulas (5.2); unchanged: `detours`, K / U, `dock_towns` (12), `gorges` M 26 / N 12, the barriers and walls
   (their minimal cuts are re-measured, never weakened).
 - Spots move with their pins (tests read spots by name); scenarios use `spot:`.
@@ -382,11 +382,11 @@ north-sea voyage). Each rule below is recorded and gated, so the shortest path i
 
 ```python
 Approach(leg="elfheim-marsh", site="elf_marsh", start="elf_elfheim", modes=("walking",),
-         side="W", ff1_steps=102, ff1_detour=2.12, barrier=("elf_marsh_range",),
+         side="W", orig_steps=102, orig_detour=2.12, barrier=("elf_marsh_range",),
          about="round the mountains south of Elfland, entering the fens from the west")
 ```
 
-`start` / `site` are entrance names, `side` the compass side the path's last 8 steps come from, `ff1_detour` FF1's
+`start` / `site` are entrance names, `side` the compass side the path's last 8 steps come from, `orig_detour` FF1's
 steps over Manhattan distance (torus), and `barrier` the names of the spec's ridges, walls, rings, rivers or lakes that
 force the detour (impassable in the leg's modes: mountain, rock, water without the canoe; forest is walkable in both
 games, so it never counts as a barrier).
@@ -395,7 +395,7 @@ games, so it never counts as a barrier).
 `tests/progression/origApproaches.test.ts` on the compiled world):
 
 1. the shortest path in the leg's modes is within the leg's window (table 4.1);
-2. report only: its steps over the game's Manhattan distance, beside FF1's `ff1_detour` (Manhattan depends on where
+2. report only: its steps over the game's Manhattan distance, beside FF1's `orig_detour` (Manhattan depends on where
    the anchors sit, so a leg whose ends are off FF1's offsets, such as Crescent - Ice (the Ice Cavern kept by
    D-NW2-5) or the giant's west mouth - Sarda (Sarda kept), cannot match FF1's ratio and its window together; the
    window of check 1 is the gate);
@@ -526,7 +526,7 @@ or `nonLoadBearing`. `--from-reset`, `test:full` and the full world determinism 
 | **S1-0** Tools, base, feasibility | 3.1-3.4; `docs/steps_orig_base.json`; the feasibility fit (5.5) on `--estimate`, its table appended here; ends by collecting the rulings of section 10 | - | `origTravel.test.ts` fixture cases; `selftest_gates.py` ff1 case |
 | **S1-1** Encounter engine | 5.1; 5.2 types, validators, compiler pass-through; the grind cap removed (D-S12); the `exploreTour` mechanism, empty (D-S5: its type in `src/types/quest.ts`, its schema in `schemaValidationQuest.ts`, a list of map globs each matching a map); no data change | - | `EncounterSystem.test.ts` per-step cases; the countdown-coupled assertions (about 54 lines: `stepsRemaining`, `setRate`, `restart`) rewritten; gate: `quest --strict --json` byte-equal to S1-0's |
 | **S1-2** Act-1 interiors | Temple of Fiends (`layouts/a1/temple.py`), Matoya's cave; chances 8 / 0 | S0, S3 | both dungeons' `enforce: true` |
-| **S1-3** The world (one compile) | 5.3 (transform, anchors, act 1, checks, the route rules 5.3.5), world and town chances, canoe 1.0, `world_balance` retired, saves 5.7, every leg of 4.1 enforced; grind re-fit of every stage to ±0.5 | S0-S31 (route) | `ff1_legs`, `approaches` and `walks` enforced (fail on the base world); `origApproaches.test.ts`; `worldSteps.test.ts`; `origLegsAgree.test.ts` |
+| **S1-3** The world (one compile) | 5.3 (transform, anchors, act 1, checks, the route rules 5.3.5), world and town chances, canoe 1.0, `world_balance` retired, saves 5.7, every leg of 4.1 enforced; grind re-fit of every stage to ±0.5 | S0-S31 (route) | `orig_legs`, `approaches` and `walks` enforced (fail on the base world); `origApproaches.test.ts`; `worldSteps.test.ts`; `origLegsAgree.test.ts` |
 | **S1-4a** ELF | Western Keep (chance 0, story shortened at equal area), Marsh Cave B1-B3 (its maps into `exploreTour`) | S5, S6 | their `enforce` |
 | **S1-4b** EARTH | Cavern of Earth B1-B5, Giant's tunnel (+ table), Sage's cave (re-layout), Dwarf hall (re-layout, chests) | S10, S11, S12, S13 | idem |
 | **S1-4c** FIRE | Gurgu B1-B5, Ice Cavern B1-B3 | S15, S16 | idem |
@@ -555,7 +555,7 @@ stage (5.5 step 2); S1-5 does. The integrator merges each as a batch (or neighbo
 |---|---|---|
 | R1 | The balance cannot reach ±0.5 within grind >= 1.0 (phase 1 estimate: S6, S10, S14 short; S15+ surplus) | S1-0's carried feasibility fit on `--estimate` before any data change; the stop-and-rule options 5.5 (a)-(f) |
 | R2 | Act 1's redraw breaks play-tested act-1 content (scripted battles, spots, cutscene warps, the bridge cutscene) | names not cells everywhere (AGENTS rule); act-1 suites (`tests/quest/a1/`, the peninsula tests) in S1-3's touched tests; a browser walk of the act-1 previews (`act1_overworld`, the `r_*` field starts) with `?mute=1` |
-| R3 | The world compile fails late (determinism, seam, land band, art coverage, G-NW1 on clipped coasts) | `world.py --check` and `ff1_legs` first; the compile budget of 3 (section 6) |
+| R3 | The world compile fails late (determinism, seam, land band, art coverage, G-NW1 on clipped coasts) | `world.py --check` and `orig_legs` first; the compile budget of 3 (section 6) |
 | R4 | The countdown-coupled assertions and seeded suites change numbers | S1-1 rewrites them with scripted rngs; seeded bounds re-measured or kept (5.6) |
 | R5 | Per-step rolls feel streakier than the countdown (D-S10) | FF1's behaviour; the Encounters boost stays; O-6 if the user's play-test asks |
 | R6 | Saves land in the wrong place or with a stranded vehicle | 5.7's pure function and its tests; the integrator's `--from-reset` relocated saves |
@@ -568,7 +568,7 @@ stage (5.5 step 2); S1-5 does. The integrator merges each as a batch (or neighbo
 
 ## 8. Verification per success criterion
 
-- S-1: `npm run travel` all rows OK; `origTravel.test.ts` with every entry `enforce: true`; `world.py`'s `ff1_legs`.
+- S-1: `npm run travel` all rows OK; `origTravel.test.ts` with every entry `enforce: true`; `world.py`'s `orig_legs`.
 - S-2: `origTravel.test.ts`'s chance section; `EncounterSystem.test.ts`.
 - S-3: `npm run quest -- --strict`; `scripts/grind-fit.ts --check` (every point within ±0.5 of
   `docs/steps_orig_base.json`, gold within ±15 %); `tests/balance/**`.
@@ -607,7 +607,7 @@ stage (5.5 step 2); S1-5 does. The integrator merges each as a batch (or neighbo
    world-only, re-fitted in S1-3 and S1-5), the letters a-g, later stages only in S1-5.
 7. Gates (section 6): `--mutate` conditional, `--from-reset` the integrator's, no scratch compile (a budget of 3).
 
-Notes also taken: the exact legacy probability (5.1), the temple script (5.4), `FF1_WALKS` keys (4.1), the Dwarf hall
+Notes also taken: the exact legacy probability (5.1), the temple script (5.4), `ORIG_WALKS` keys (4.1), the Dwarf hall
 and the Sage's cave re-layouts and the Western Keep's shortened story (4.2, D-S3), the rulings gated at S1-0's end
 (10), `economy.test.ts` and ruled bounds (5.6), the TS / Python leg agreement test (3.3), end levels for boss-less
 stages (4.4), the Waterfall's unwrapped offset (5.3.2).
@@ -725,7 +725,7 @@ G-NW1 6, G-NW2 30.7, G-NW3 6 (NW-0's measure 6), exempt 444, every `world.py` li
 Cornelia's land west of a channel cut from the bridge bay to the north sea; Matoya (16, -45) in a cliff horseshoe
 behind the north shore ridge (its pass the junction of the three mainland ways), Pravoka (58, -10) on the Aldi's new
 north-east arm, W_east moved east to FIRE's coast (the outer fjord dropped), W_south carried north to the Aldi's south
-shore. `FF1_WALKS` replace `TODAY_WALKS` (the `walks` line).
+shore. `ORIG_WALKS` replace `TODAY_WALKS` (the `walks` line).
 
 **Legs** (`npm run travel`, compiled; window): cornelia-temple 68 (55-75), cornelia-pravoka 111 (88-120),
 cornelia-matoya 86 (71-95), pravoka-matoya 100 (93-125), pravoka-elfheim 147 (133-179), elfheim-marsh 103 (87-117),

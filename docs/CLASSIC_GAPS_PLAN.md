@@ -87,12 +87,12 @@ tranches are independent except that every one shrinks CG-0's pending list.
 §sources), and these lists:
 
 - `gear`: FF1's 80 equippables, 40 weapons and 40 armours, from facts §4 / §13 and the EQ reference yaml.
-  - Each row is `{ff1: <key>, nes: <NES name>, slot, game: <items.yaml id | [ids]>}`.
+  - Each row is `{orig: <key>, nes: <NES name>, slot, game: <items.yaml id | [ids]>}`.
   - A row may instead carry `pending: CG-n`.
 - `consumables`: Heal (`potion`), Pure (`antidote`), Soft, Tent, Cabin, House.
 - `keyItems`: the 17 FF1 key items, each mapped to the game's renamed id. The renames are noted, e.g. Floater ->
   `levistone`, Tail -> `ordeal_seal`.
-- `spells`: the 64 rows `{ff1, level, school, game, learnBy: [12 classic ids]}`, from facts §4. `learnBy` is filled
+- `spells`: the 64 rows `{orig, level, school, game, learnBy: [12 classic ids]}`, from facts §4. `learnBy` is filled
   now, but only CG-7 enforces it.
 - `enemies`: the 128 rows `{num, name (PR bestiary), nes, game: <enemies.yaml id> | pending}`, from facts §8. The
   game's re-themes are mapped, e.g. 49 Lich -> `lich` (Rime Sovereign) and 67 Marilith -> `ashen_queen`.
@@ -104,13 +104,13 @@ tranches are independent except that every one shrinks CG-0's pending list.
 
 1. The counts: 40 / 40 gear, 64 spells, 128 enemies with nums 1..128 unique, and every NES track of facts §9.
 2. Every `game` id exists in its file: `items.yaml`, `spells.yaml`, `enemies.yaml` or `audio-manifest.json` `music`.
-   An enemy's `num` equals its manifest row. Every gear `game` id's `GEAR` row in `origTables.ts` names this `ff1`
+   An enemy's `num` equals its manifest row. Every gear `game` id's `GEAR` row in `origTables.ts` names this `orig`
    key.
 3. **Absence fails.**
    - A row with neither `game` nor `pending` fails.
    - A `pending` value must be in the test's `PENDING_ALLOWED` set (CG-0: CG-2, CG-5, CG-10). Each tranche removes its
      id from that set, and CG-11 asserts the set is empty.
-4. The other direction: every items.yaml gear item maps to a manifest row or sits in `NON_FF1`, the list of the game's
+4. The other direction: every items.yaml gear item maps to a manifest row or sits in `ADDED_GEAR`, the list of the game's
    extra gear (`iron_sword`, `robe`, `rune_knife`, `dragon_claw`, the duplicates). So new gear needs a decision.
 
 The adopted `classic-gear/tests/data/ff1Classic.test.ts` (hard-coded lists) is folded into this data-driven test and

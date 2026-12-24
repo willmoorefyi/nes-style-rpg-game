@@ -1,5 +1,6 @@
 import { stepPoison } from '../systems/fieldPoison.js';
 import { FieldMusic } from './exploration/fieldMusic.js';
+import { playPreBattleCue } from './exploration/preBattleCue.js';
 import { Container } from 'pixi.js';
 import { fieldBattleBackground } from './exploration/BattleBackdrop.js';
 import { FieldRooms } from './exploration/FieldRooms.js';
@@ -473,7 +474,7 @@ export class ExplorationScene implements Scene {
       // the NPC turns to face the heroes and keeps facing them until the conversation box is dismissed
       npc.faceToward(this.player.gridX, this.player.gridY);
       this.talkingNpc = npc;
-      if (this.npcActions.talk(npc)) return;
+      if (this.npcActions.talk(npc)) { playPreBattleCue(this.currentMapData, npc.id, this.game, (t) => this.music.override(t)); return; }
     }
     if (wasMoving && !this.player.isMoving && this.currentMapData && !this.sites.rideDone()) {   // CS-3: a ride's end is FieldSites'
       // the field rules decide the step just taken: a gate, a transition, a scripted encounter (fieldRules.fieldStep)
@@ -520,11 +521,9 @@ export class ExplorationScene implements Scene {
       }, this.battleBackground());
     };
 
-    if (encounter.message) {
-      this.dialogManager.start([encounter.message], startBattle);
-    } else {
-      startBattle();
-    }
+    if (!encounter.message) return startBattle();
+    if (encounter.preBattleMusic) this.music.override(encounter.preBattleMusic);   // kept if the NPC's talk started it
+    this.dialogManager.start([encounter.message], startBattle);
   }
 
   exit(): void {

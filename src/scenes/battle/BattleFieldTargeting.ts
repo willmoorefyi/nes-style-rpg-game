@@ -69,6 +69,9 @@ export class BattleFieldTargeting {
     private readonly emit: (event: TargetingSound) => void = () => {},
   ) {}
 
+  /** The id under the cursor (null: no cursor is up). */
+  get targetId(): string | null { return this.active ? this.fieldTargetId : null; }
+
   /** Start choosing a target; the cursor starts on `initialId` when it is a valid target (B10), else on the first. */
   enterFieldTargeting(isParty: boolean, revive: boolean, onConfirm: (targetId: string) => void, onCancel: () => void,
     initialId?: string): boolean {

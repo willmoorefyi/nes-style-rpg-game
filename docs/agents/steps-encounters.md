@@ -31,11 +31,11 @@ end-of-pass findings report.
   (dungeons) and `travelTargets.ts`; `tests/progression/origTravel.test.ts` gates it. A dungeon edit keeps its figures
   in window (more area, longer story, no chest removed: D-S3).
 - **Route rules (D-S13, plan 5.3.5).** Each world leg (but the exempt one) is an `Approach` record in its region's
-  spec (`leg`, `site`, `start`, `modes`, `side`, `ff1_steps`, `ff1_detour`, `barrier`): `world.py`'s `approaches`
+  spec (`leg`, `site`, `start`, `modes`, `side`, `orig_steps`, `orig_detour`, `barrier`): `world.py`'s `approaches`
   line (`worldgen/gates_route.py`, selftest `selftest_route.py`) checks the shortest path is in its window, its last 8
   steps come from `side` and it is forced by the named impassable barrier; its TS twin
   `tests/progression/origApproaches.test.ts` checks the compiled world (`compiledSide` where the compiled objects turn
-  the last steps). `ff1_legs` (`worldgen/gates_orig.py`) and `travelMeasure.legSteps` agree within max(6, 5 %)
+  the last steps). `orig_legs` (`worldgen/gates_orig.py`) and `travelMeasure.legSteps` agree within max(6, 5 %)
   (`tests/data/origLegsAgree.test.ts`).
 - **The grind fit (`scripts/grind-fit.ts`).** `npm run grind-fit -- --check docs/steps_orig_base.json` (every stage
   within ±0.5 level of the base and ±15 % start gold; part of a tranche's gates), `--fit S5,S6` (each named stage's

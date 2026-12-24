@@ -19,7 +19,10 @@ Layout
     music_render.py render_song(): the two spans of a song with intro_bars, the buses, echo, reverb, master
     music.py        the DSL (P("C5:4 E5:8 r:8"), Chord, Pad/Arp/Bass/Stab/Drums generators), Song /
                     Section / Track, theory_report() and render_song()
-    songs_field.py  dungeon
+    songs_field.py  the note notation and the scales the songs share
+    songs_depths.py, songs_lairs.py   music tranche 6 on the SNES route: dungeon, cave; volcano, temple
+    songs_legacy_depths.py, songs_caves.py, songs_halls.py   the songs of before tranche 6, kept and unregistered:
+                    the old dungeon (and LEGACY, the four together); the old cave and volcano; the old temple
     songs_towns.py, songs_outlands.py, songs_court.py   music tranche 4 on the SNES route: town, town_elf;
                     town_blight, town_far; castle (songs_legacy_towns.py keeps the old town and castle, unregistered)
     songs_fight.py, songs_outcome.py   music tranche 1 on the SNES route: battle, battle_remix, boss; victory,
@@ -32,6 +35,9 @@ Layout
     songs_legacy_front.py   the title, shop, opening and menu songs of before tranche 3, kept and unregistered
     songs_travel.py, songs_jingles.py   music tranche 5 on the SNES route: overworld, ship, airship; keyitem (a one-shot)
     songs_legacy_travel.py  the overworld, ship and airship songs of before tranche 5, kept and unregistered
+    songs_heights.py, songs_finale.py   music tranche 7 on the SNES route: sky, past; ending (a medley with a tempo
+                    per section: Section.bpm)
+    songs_legacy_heights.py the sky, past and ending songs of before tranche 7, kept and unregistered
     songs_cues.py   music tranche 9 on the SNES route, the story cues: sad, tension, crystal
     sfx.py          the seven sound effects
     verify.py       ffprobe + numeric analysis (peak/RMS/silence/spectral balance/loop seam)
@@ -140,11 +146,11 @@ def _encode_calibrated(x: np.ndarray, target_db: float, wav: Path, ogg: Path) ->
 
 def song_registry() -> dict:
     from . import songs_cues
-    from . import (songs_caves, songs_chaos, songs_court, songs_demo, songs_field, songs_fight, songs_foes, songs_front,
-                   songs_halls, songs_heights, songs_jingles, songs_outcome, songs_outlands, songs_phrases, songs_rooms,
-                   songs_sites, songs_story, songs_towns, songs_travel)
-    return {**songs_field.ALL, **songs_fight.ALL, **songs_outcome.ALL, **songs_travel.ALL, **songs_caves.ALL, **songs_halls.ALL,
-            **songs_heights.ALL, **songs_story.ALL, **songs_front.ALL, **songs_rooms.ALL, **songs_jingles.ALL,
+    from . import (songs_chaos, songs_court, songs_demo, songs_depths, songs_fight, songs_finale, songs_foes, songs_front,
+                   songs_heights, songs_jingles, songs_lairs, songs_outcome, songs_outlands, songs_phrases, songs_rooms,
+                   songs_sites, songs_towns, songs_travel)
+    return {**songs_depths.ALL, **songs_fight.ALL, **songs_outcome.ALL, **songs_travel.ALL, **songs_lairs.ALL,
+            **songs_heights.ALL, **songs_finale.ALL, **songs_front.ALL, **songs_rooms.ALL, **songs_jingles.ALL,
             **songs_towns.ALL, **songs_outlands.ALL, **songs_court.ALL, **songs_foes.ALL, **songs_chaos.ALL, **songs_sites.ALL, **songs_cues.ALL,
             **songs_demo.ALL, **songs_phrases.ALL}
 

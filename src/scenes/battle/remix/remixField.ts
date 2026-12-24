@@ -10,6 +10,9 @@
  *   The facing rule: at the start the heroes face the two sides in turn (slot 0 left, slot 1 right, ...); a hero turns
  *   to the enemy it acts on, and to an enemy that strikes it alone; a hero whose side has no enemy left turns to the
  *   other side when the next action takes the stage. To run, all turn left (the run goes off the right edge).
+ *   While the player's target cursor is on an enemy, the hero choosing faces that enemy's side (`look`; the user's
+ *   answer of 2026-12-24: the cursor turn only, a turn stays a snap); a cancelled cursor turns it back. A turn keeps
+ *   the hero's place on screen: what it stands off its place in line (the active hero's step) is mirrored with it.
  * A battle with no formation, and a Flank, make no group and move nothing.
  */
 import type { Container } from 'pixi.js';
@@ -32,6 +35,10 @@ export class RemixFieldView {
   /** Surrounded: the side of each enemy (the layout's split) and the side each hero faces. */
   private sides: LayoutSide[] = [];
   private facing: LayoutSide[] = [];
+  /** Surrounded: each hero's x in line (the same on screen whichever side it faces). */
+  private home: number[] = [];
+  /** The hero the target cursor turned, and the side it faced before. */
+  private looked: { hero: number; side: LayoutSide } | null = null;
 
   constructor(private readonly formation: Formation | undefined, private readonly layers: BattleLayers,
     private readonly display: BattleDisplayManager, private readonly battle: Pick<BattleView, 'allEnemies' | 'allParty'>) {
@@ -63,7 +70,7 @@ export class RemixFieldView {
     if (formation === 'surrounded') {
       const sides = new Set(this.sides);
       this.facing = display.partySprites.map((_, i) => (sides.size < 2 ? this.sides[0] ?? 'left' : i % 2 === 0 ? 'left' : 'right'));
-      display.partySprites.forEach((s, i) => { s.x += this.lineDx(i); });
+      display.partySprites.forEach((s, i) => { s.x += this.lineDx(i); this.home[i] = s.x; });
     }
     display.partySprites.forEach((s, i) => this.turn(s, this.facingOf(i)));
   }
@@ -74,7 +81,7 @@ export class RemixFieldView {
     if (formation !== 'back' && formation !== 'surrounded') return;
     const hero = display.partySprites.indexOf(next), enemy = display.enemySprites.indexOf(next);
     if (enemy >= 0) this.place(next, this.sideOf(enemy));
-    if (hero >= 0 && formation === 'surrounded') next.x += this.lineDx(hero);
+    if (hero >= 0 && formation === 'surrounded') { next.x += this.lineDx(hero); this.home[hero] = next.x; }
   }
 
   /** An action takes the stage (nothing is in motion): the heroes turn as the facing rule has it. */
@@ -85,6 +92,19 @@ export class RemixFieldView {
     if (!targetId) return;
     if (isPartyId(actorId) && isEnemyId(targetId)) this.face(indexOf(actorId), this.sideOf(indexOf(targetId)));
     else if (isEnemyId(actorId) && isPartyId(targetId)) this.face(indexOf(targetId), this.sideOf(indexOf(actorId)));
+  }
+
+  /**
+   * The target cursor of the hero choosing (`heroId`) is on `targetId`: on an enemy the hero faces its side; on anything
+   * else (an ally, or null: the cursor was taken down) it faces the side it faced before the cursor. `last`: the cursor
+   * is gone (chosen or cancelled), so the facing it leaves is the hero's own.
+   */
+  look(heroId: string, targetId: string | null, last = false): void {
+    if (this.formation !== 'surrounded') return;
+    const hero = indexOf(heroId);
+    if (this.looked?.hero !== hero) this.looked = { hero, side: this.facingOf(hero) };
+    this.face(hero, targetId && isEnemyId(targetId) ? this.sideOf(indexOf(targetId)) : this.looked.side);
+    if (last) this.looked = null;
   }
 
   /** The party runs: every hero faces left, so the run goes off the right edge as in any battle. */
@@ -108,6 +128,8 @@ export class RemixFieldView {
     if (!sprite || this.facing[i] === side) return;
     this.facing[i] = side;
     this.turn(sprite, side);
+    const home = this.home[i];
+    if (home !== undefined) sprite.x = 2 * home - sprite.x;   // off its place in line (the active step): the same place on screen
   }
 
   /** A hero faces `side`: a Back Attack's stands in the group with every actor; a Surrounded one turns in place. */

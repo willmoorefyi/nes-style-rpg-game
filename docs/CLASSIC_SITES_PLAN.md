@@ -397,7 +397,7 @@ Totals at this draft: 85 maps (each floor is a map) and 249 chests. Totals are r
    least 12 steps from any hike site's own cell, and no landing meadow is added for them.
 6. **Checks to watch** (the real `world.py` lines): `world`, `basins`, `docks`, `walls`, `barriers`, `routes`, `north`,
    `landings`, `straits`, `prewalk`, `act1`, `walks`, `detours`, `pins`, `coverage`, `canoe_gates`, `gorges`, `relations`,
-   `duergar_south`, `hikes`, `dock_towns`, `taiga_share`, `ff1_legs`, `approaches`, `fords`, `ranges`, `berths`, G-NW1 to
+   `duergar_south`, `hikes`, `dock_towns`, `taiga_share`, `orig_legs`, `approaches`, `fords`, `ranges`, `berths`, G-NW1 to
    G-NW3, `land`, `exemptions`, `jogs` and `wrap`. Whether the causeway needs a `fordExempt` entry is settled in CS-1-W against `gates_fords.py`.
 7. **Compile.** `python3 -I assets-src/tools/layouts/world.py`, `python3 -I assets-src/tools/build_map.py overworld` (the
    world-compile lock, about 4 minutes and 15 GB), `build_map.py --check-determinism --changed overworld`,
