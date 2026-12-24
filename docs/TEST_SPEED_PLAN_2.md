@@ -107,8 +107,8 @@ What the gates cost now:
   - **Key.** `parse(text)` without options or reviver is keyed by sha256 over `ts2-1`, the `yaml` and V8 versions
     and the text.
   - **Value.** The v8-serialized result, written through a temp file and a rename to
-    `<git common dir>/ff-cache/yaml-parse/` (`FF_YAML_CACHE_DIR`), and memoised per worker (256 MB cap).
-  - **What bypasses it.** A text whose parse warns or fails parses live every time. `FF_YAML_CACHE=off` turns the
+    `<git common dir>/ff-cache/yaml-parse/` (`TF_YAML_CACHE_DIR`), and memoised per worker (256 MB cap).
+  - **What bypasses it.** A text whose parse warns or fails parses live every time. `TF_YAML_CACHE=off` turns the
     cache off. The game and the scripts are not touched.
   - Tests: `tests/helpers/yamlParseCache.test.ts`.
 - **TS2-2, the PNG reader.**
