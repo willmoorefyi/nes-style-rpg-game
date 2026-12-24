@@ -1,10 +1,11 @@
 import type { EquipmentSlot, ItemData } from '../types/index.js';
-import { fightAttack, partyAbsorb, partyHits, withEquipped, type MemberView } from '../battle/CombatStats.js';
+import { partyAbsorb, partyHits, withEquipped, type MemberView } from '../battle/CombatStats.js';
+import { fightMoves, previewAttack, type FightMoves } from './fightPreview.js';
 
 /** One member's before/after numbers for a piece of equipment in the shop. */
 export interface EquipComparison {
   label: 'ATK' | 'DEF';
-  /** The battle number now: `fightAttack` for a weapon (both hands of a two-weapon member), `partyAbsorb` for armour. */
+  /** The battle number now: `previewAttack` for a weapon (both hands of a two-weapon member on a dual move), `partyAbsorb` for armour. */
   now: number;
   /** The same number with the item equipped in `slot`. */
   next: number;
@@ -19,13 +20,13 @@ export interface EquipComparison {
 
 /**
  * The shop's comparison, on the battle formulas (FF1 `CombatStats`), so a Monk's unarmed attack and double hits, or
- * his absorb without body armour, are compared as they really fight.
+ * his absorb without body armour, are compared as they really fight. `motion`: the attack moves (the loaded data).
  */
-export function compareEquip(c: MemberView, item: ItemData, slot: EquipmentSlot): EquipComparison {
+export function compareEquip(c: MemberView, item: ItemData, slot: EquipmentSlot, motion: FightMoves = fightMoves()): EquipComparison {
   const after = withEquipped(c, slot, item);
   if (item.type === 'weapon') {
-    const now = fightAttack(c);   // plan E13: a second weapon's strike counts
-    const next = fightAttack(after);
+    const now = previewAttack(c, motion);   // plan E13: a second weapon's strike counts on a dual move
+    const next = previewAttack(after, motion);
     const cmp: EquipComparison = { label: 'ATK', now, next, diff: next - now, nowHits: partyHits(c), nextHits: partyHits(after) };
     const defDiff = slot === 'weapon' ? 0 : partyAbsorb(after) - partyAbsorb(c);
     return defDiff ? { ...cmp, defDiff } : cmp;

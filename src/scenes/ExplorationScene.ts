@@ -17,6 +17,7 @@ import { DialogBox } from '../ui/DialogBox.js';
 import { ErrorDisplay } from '../ui/ErrorDisplay.js';
 import { PlaceholderTextures } from '../rendering/PlaceholderTextures.js';
 import { battleArt } from '../rendering/BattleArt.js';
+import { loadFightMoves } from './fightPreview.js';
 import { MapLoader } from '../systems/MapLoader.js';
 import { DialogManager, DIALOG_CLOSE_HOLDOFF_FRAMES } from '../systems/DialogManager.js';
 import { BattleTrigger, type BattleEndData } from '../systems/BattleTrigger.js';
@@ -200,7 +201,7 @@ export class ExplorationScene implements Scene {
     this.resetForEnter();
     await this.placeholders.loadArt();
     await this.music.init();
-    await battleArt.load();
+    await Promise.all([battleArt.load(), loadFightMoves()]);   // the Equip and shop numbers read a Fight's move
     this.encounterSystem.start();
     // the saved / retried / scenario map, or a new game: Cornelia's south gate
     const mapId = this.game.currentMapId || 'cornelia';
