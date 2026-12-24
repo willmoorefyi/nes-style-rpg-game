@@ -12,7 +12,12 @@ import type { EnemyInstance } from '../types.js';
 
 /** How the battle was joined: Back Attack swaps the heroes' rows, Surrounded has none, Flank hurts the enemies more. */
 export type Formation = 'back' | 'surrounded' | 'flank';
-export type RemixBattleConfig = BattleConfig & { formation?: Formation };
+export type RemixBattleConfig = BattleConfig & {
+  formation?: Formation;
+  /** Plan E13 of docs/REMIX_ATTACK_PLAN.md: whether party member `index`'s Fight plays a `place: dual` move now (the
+   *  view knows the move its weapon resolves to). Absent (a headless battle): a second weapon always strikes. */
+  dualFight?: (index: number) => boolean;
+};
 
 /** The row a hero stands in when the player has not chosen: the rules' rear lines (by class id), else the front. */
 export function defaultRow(c: Character, rules: RemixRowRules | undefined): Row {

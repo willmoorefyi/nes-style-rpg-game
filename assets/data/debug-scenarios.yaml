@@ -8251,6 +8251,22 @@
   items: { potion: 5, long_sword: 1, flintlock: 1, paper_fan: 1 }
   gold: 100
   enemies: [goblin, goblin]
+# Plan E13 of docs/REMIX_ATTACK_PLAN.md: the off hand's strike, against a foe no one strike fells. A Fight by SKYC
+# (sword and flintlock), BLDN (two swords) or BARB (sword and axe) shows two damage numbers, the second the off-hand
+# weapon's own strike at x0.75; BLD2 (a fan) and BERS (an empty off hand) show one.
+- id: remix_offhand_strike
+  name: "E13 - Remix off-hand strike: two numbers a Fight for SKYC, BLDN and BARB; one for BLD2 (fan) and BERS (empty off hand)"
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: blade_dancer, name: BLDN, level: 30, equipment: [long_sword, long_sword, cloth], spells: [] }
+    - { class: blade_dancer, name: BLD2, level: 30, equipment: [long_sword, paper_fan, cloth], spells: [] }
+    - { class: barbarian, name: BARB, level: 20, equipment: [long_sword, hand_axe, wolf_pelt], spells: [] }
+    - { class: berserker, name: BERS, level: 30, equipment: [hand_axe, wolf_pelt], spells: [] }
+    - { class: sky_captain, name: SKYC, level: 30, equipment: [long_sword, flintlock, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [gravemaw]
 # The off hand in the prompts (the follow-up to T2): buy a weapon at the Cornelia counter, or confirm one in the Item
 # menu: a two-weapon class with its main hand filled is asked "Which hand?"; the knight is not.
 - id: remix_offhand_shop
