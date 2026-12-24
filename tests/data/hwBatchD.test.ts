@@ -44,6 +44,8 @@ const out: Record<string, string> = {};
 
 describe('pass HW P2 batch D: hand redraws', () => {
   // the six Python runs are independent: started together, so the file's time is about the slowest one
+  // (`hero_hw.py check black_wizard`). Measured 2026-12-24: 71 s alone, 106 to over 120 s inside the nightly verify
+  // run (three nightlies timed out at the old 120 s bound), so the bound is 300 s: 2.5 times the loaded time.
   beforeAll(async () => {
     const [redraw, frames, ...checks] = await Promise.all([
       run('assets-src/gen/hero_hw_redraw.py'),
@@ -53,7 +55,7 @@ describe('pass HW P2 batch D: hand redraws', () => {
     out.redraw = redraw;
     out.frames = frames;
     CLASSES.forEach((cls, i) => { out[cls] = checks[i]; });
-  }, 120_000);
+  }, 300_000);
   it('the redraw recipes rebuild their renders and the redrawn keys pass their acceptance', () => {
     expect(out.redraw).toContain('hero_hw_redraw_bounds selftest: OK');
     expect(out.redraw).toContain('hero_hw_redraw selftest: OK');
