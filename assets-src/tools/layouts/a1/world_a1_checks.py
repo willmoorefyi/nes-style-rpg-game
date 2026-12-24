@@ -13,7 +13,7 @@
 - every pin cell has its material (`pins`: the entrances walkable, the gap rows Water, the gate cells, the jetty and
   the footbridges bridge `=`, Pravoka's dock Water).
 `walks`: the four act-1 walks of FF1 (pass S1, D-S3: FF1's figures replace pass W's +-10 % promise), each within
-its window of `assets/data/ff1-travel.yaml` (`FF1_WALKS`: the walk from Cornelia's south-gate arrival, or Pravoka's
+its window of `assets/data/orig-travel.yaml` (`ORIG_WALKS`: the walk from Cornelia's south-gate arrival, or Pravoka's
 gate arrival, to the door beside the target's arrival, the bridge patch open), BFS on the new world.
 Cells come from `a1/world_a1_pins.py` (Cornelia-relative): world = `spec.world(rel)`.
 """
@@ -116,15 +116,15 @@ def act1(g: np.ndarray, meta: dict, trans: list[dict] | None = None, gates: list
 
 
 def walks(g: np.ndarray, meta: dict) -> dict:
-    from worldgen.gates_ff1 import TARGETS, window
+    from worldgen.gates_orig import TARGETS, window
     import yaml
     tol = yaml.safe_load(Path(TARGETS).read_text())["tolerance"]
     E = {e: W(c) for e, c in P.ENTRANCES.items()}
     h_on = with_patches(g, meta)
     out = {}
-    for n, (a, b, ff1) in P.FF1_WALKS.items():
+    for n, (a, b, orig) in P.ORIG_WALKS.items():
         d = int(bfs_dist(walk(h_on), [E[a]])[E[b][1], E[b][0]])
         steps = d + 1 if d >= 0 else None             # the arrival -> its door, one step
-        lo, hi = window(ff1, tol)
-        out[n] = {"ff1": ff1, "new": steps, "window": [lo, hi], "ok": steps is not None and lo <= steps <= hi}
+        lo, hi = window(orig, tol)
+        out[n] = {"orig": orig, "new": steps, "window": [lo, hi], "ok": steps is not None and lo <= steps <= hi}
     return {"ok": all(v["ok"] for v in out.values()), **out}

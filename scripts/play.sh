@@ -12,7 +12,7 @@
 set -u
 cd "$(dirname "$0")/.." || exit 2
 
-QUEST_PATHS='^(assets-src/maps/|assets/maps/|assets-src/tools/layouts/|assets/data/(quest|world-anchors|sites|ff1-travel)\.yaml$|src/progression/|src/systems/fieldRules)'
+QUEST_PATHS='^(assets-src/maps/|assets/maps/|assets-src/tools/layouts/|assets/data/(quest|world-anchors|sites|orig-travel)\.yaml$|src/progression/|src/systems/fieldRules)'
 
 summary=()
 failed=0

@@ -1,5 +1,5 @@
 /**
- * Pass EQ D-EQ11 (docs/EQUIP_FF1_PLAN.md 6): where every kit's gear comes from.
+ * Pass EQ D-EQ11 (docs/EQUIP_ORIG_PLAN.md 6): where every kit's gear comes from.
  * - A kit row is `{ gear, found?, spells }`. `gear` is what the party buys: for each slot, the best item by rank (weapons
  *   ATK, hit, crit; armour DEF, then the lower weight; then the id) the class may use among the gear the open shops
  *   sell up to the kit's tier town. A Monk / Master takes no weapon when 2 x the band's low level >= its ATK.

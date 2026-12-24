@@ -21,6 +21,14 @@ import { isEnemyId } from '../../battle/battleIds.js';
 /** C6-11 (D-C7-16): px between two numbers of one action that would meet, beyond the moved number's width. */
 export const NUMBER_SPREAD_GAP = 8;
 interface NumberBox { x: number; y: number; w: number }
+/** A number `spawn` put on screen: later numbers of the same action keep clear of it where it floats then. */
+export interface PlacedNumber { text: Container; w: number }
+export interface SpawnOptions {
+  /** Numbers of the same action already on screen (plan E13: the main hand's, when the off hand's land). */
+  beside?: readonly PlacedNumber[];
+  /** False: more of the action's damage is still to be shown, so a felled enemy plays its hurt pose, not the dying one. */
+  final?: boolean;
+}
 
 export class ActionNumbers {
   constructor(
@@ -46,22 +54,26 @@ export class ActionNumbers {
     }
   }
 
-  /** One action's numbers; a number whose box meets an earlier one of the same call moves aside (C6-11). */
-  spawn(damageEvents: DamageEvent[]): void {
-    const placed: NumberBox[] = [];
+  /** One action's numbers; a number whose box meets an earlier one of the same call (or of `beside`) moves aside
+   *  (C6-11). Returns the numbers it placed. */
+  spawn(damageEvents: readonly DamageEvent[], opts: SpawnOptions = {}): PlacedNumber[] {
+    const placed: NumberBox[] = (opts.beside ?? []).filter((n) => n.text.parent).map((n) => ({ x: n.text.x, y: n.text.y, w: n.w }));
+    const out: PlacedNumber[] = [];
     for (const evt of damageEvents) {
       const idx = parseInt(evt.targetId.split('_')[1], 10);
       const sprite: Container | undefined = isEnemyId(evt.targetId) ? this.display.enemySprites[idx] : this.display.partySprites[idx];
       if (!sprite) continue;
       if (evt.spellElement) this.effects.elementFlash(sprite, evt.spellElement);
       if (!evt.isHeal && evt.damage > 0 && !isEnemyId(evt.targetId)) this.display.flashHurt(idx);
-      if (!evt.isHeal && evt.damage > 0 && isEnemyId(evt.targetId)) this.reactEnemy(idx);
+      if (!evt.isHeal && evt.damage > 0 && isEnemyId(evt.targetId)) this.reactEnemy(idx, opts.final ?? true);
       const enemy = isEnemyId(evt.targetId);
       const label = floatLabel(evt);
       this.addFloat(label, floatKind(evt), sprite, enemy ? this.iconRowBottom(idx, sprite) : null);
       const text = this.effects.floatingTexts[this.effects.floatingTexts.length - 1]?.text;
-      if (text) placed.push(this.spread(text, label.length * FLOAT_FONT * 0.6, placed));
+      const w = label.length * FLOAT_FONT * 0.6;
+      if (text) { placed.push(this.spread(text, w, placed)); out.push({ text, w }); }
     }
+    return out;
   }
 
   /** Move `text` (width `w`) sideways by w + 8 px steps, right first, left once the right edge is passed, until it meets
@@ -94,9 +106,9 @@ export class ActionNumbers {
   }
 
   /** Preview pose art: a hit shows the hurt pose; a lethal hit holds it while the sprite fades out. */
-  private reactEnemy(idx: number): void {
+  private reactEnemy(idx: number, final: boolean): void {
     const view = this.display.enemyView;
     if (!view) return;
-    if ((this.battle.allEnemies[idx]?.currentHp ?? 0) <= 0) view.poses.freezeDying(idx); else view.poses.playHurt(idx);
+    if (final && (this.battle.allEnemies[idx]?.currentHp ?? 0) <= 0) view.poses.freezeDying(idx); else view.poses.playHurt(idx);
   }
 }

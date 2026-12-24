@@ -1,5 +1,5 @@
 /**
- * Pass EQ 7.2 (docs/EQUIP_FF1_PLAN.md): worn armour resists like FF1's. A worn item's `resist` makes the hero resist
+ * Pass EQ 7.2 (docs/EQUIP_ORIG_PLAN.md): worn armour resists like FF1's. A worn item's `resist` makes the hero resist
  * that element or protection category: the ProRing blocks death spells, the Aegis Shield stone, Dragon Armor fire / ice /
  * lightning damage. A hero's battle resistances (WALL's categories) now block the matching status spells too (R-1b).
  */

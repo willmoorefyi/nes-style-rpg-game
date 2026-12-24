@@ -179,10 +179,10 @@ The track list (section 4) names the motif of every track. The rule of thumb: th
 | `inn` | live, **built** (tranche 3) | Inn jingle | 80, 4/4 | F major | Music box and harp; string pad | None | Party motif as a cadence | 7, one-shot |
 | `menu` | live, **built** (tranche 3) | Menu | 80, 4/4 | Eb major | Harp; choir pad; music box | Held bass; none | Crystal figure, half speed | 60 |
 | `keyitem` | live, **built** (tranche 5) | Key-item fanfare | 132, 4/4 | C major | Brass in thirds; harp run | Timpani | Party motif | 3, one-shot |
-| `dungeon` | live | Dungeon | 92, 4/4 | C minor (Phrygian second) | Oboe line; tremolo strings; pizzicato | Fretless ostinato, 2 bars; low tom | Fiend motif, first bar only, in the ostinato | 63 |
-| `cave` | live | Cave | 76 dotted, 6/8 | E minor (Dorian) | Flute, late entry; harp ostinato; music-box drips | Harp is the bass; none | Crystal figure in the minor | 63 |
-| `volcano` | live | Dungeon (fire, earth) | 120, 4/4 | D minor | Brass in octaves; string ostinato | Slap pedal; toms and timpani | Fiend motif's rhythm | 64 |
-| `temple` | live | Sacred place, fallen | 76, 4/4 | D minor | Organ and choir; tolling music box low | Organ pedal; timpani, sparse | Fiend motif in full, slow | 76 |
+| `dungeon` | live, **built** (tranche 6) | Dungeon | 92, 4/4 | C minor (Phrygian second) | Oboe line; tremolo strings; pizzicato | Fretless ostinato, 2 bars; low tom | Fiend motif, first bar only, in the ostinato | 63 |
+| `cave` | live, **built** (tranche 6) | Cave | 76 dotted, 6/8 | E minor (Dorian) | Flute, late entry; harp ostinato; music-box drips | Harp is the bass; none | Crystal figure in the minor | 63 |
+| `volcano` | live, **built** (tranche 6) | Dungeon (fire, earth) | 120, 4/4 | D minor | Brass in octaves; string ostinato | Slap pedal; toms and timpani | Fiend motif's rhythm | 64 |
+| `temple` | live, **built** (tranche 6) | Sacred place, fallen | 76, 4/4 | D minor | Organ and choir; tolling music box low | Organ pedal; timpani, sparse | Fiend motif in full, slow | 76 |
 | `sky` | live, **built** (tranche 7) | Dungeon (the Sky Castle) | 100, 4/4 | A Lydian | Music box and organ arpeggios; strings | Fretless; soft kit | Crystal figure, mechanical (staccato) | 67, whole file |
 | `past` | live, **built** (tranche 7) | Final dungeon | 88, 4/4 | B minor | Choir and organ; strings; horn | Organ pedal; timpani | Main theme in the minor against the fiend motif | 76, whole file |
 | `site_grave` | new, **built** (tranche 8) | Site: crypts, barrows, the haunted castle | 80, 3/4 | G minor | Pipe organ and pizzicato; choir | Pizzicato bass; none | Loss motif; fiend tritone | 63, whole file |
@@ -330,8 +330,8 @@ Each is its own task, labelled for the user's sign-off, with a reference page th
 | 3 | Front of house (built 2026-12-24, section 9) | `title`, `opening`, `menu`, `shop`, `inn` |
 | 4 | Towns and castle (built 2026-12-24, for sign-off) | `town`, `town_elf`, `town_blight`, `town_far`, `castle` |
 | 5 | Travel (built 2026-12-24, section 10) | `overworld`, `ship`, `airship`, `keyitem` |
-| 6 | Depths | `dungeon`, `cave`, `volcano`, `temple` |
-| 7 | Heights and the end (built 2026-12-24, section 15) | `sky`, `past`, `ending` |
+| 6 | Depths (built 2026-12-24, section 15) | `dungeon`, `cave`, `volcano`, `temple` |
+| 7 | Heights and the end (built 2026-12-24, section 16) | `sky`, `past`, `ending` |
 | 8 | Sites (built 2026-12-24, section 13) | `site_grave`, `site_wild`, `site_works` |
 | 9 | Story cues (built 2026-12-24, section 14) | `sad`, `tension`, `crystal` |
 
@@ -546,7 +546,32 @@ Check results (`check_tracks.py sad tension crystal --built --twice`): all three
 
 ---
 
-## 15. Tranche 7 as built: heights and the end (2026-12-24)
+## 15. Tranche 6 as built: the depths (2026-12-24)
+
+Four tracks on the SNES route, in `assets-src/audio/songs_depths.py` (`dungeon`, `cave`) and `songs_lairs.py` (`volcano`, `temple`). The four songs these ids played before are kept, unregistered and never built: the old dungeon in `songs_legacy_depths.py`, whose `LEGACY` names all four, and the old cave, volcano and temple where they were, in `songs_caves.py` and `songs_halls.py` (their `ALL` is now `LEGACY`; the two paths stay because pass RN's rename guard lists them, a file that goes is a change to its allowlist); and `songs_field.py` now holds only the notation and the scales the songs share. No manifest entry and no map changed: every one loops whole.
+
+| Id | BPM, key | Form | Voices | Length | What it is |
+|----|----------|------|--------|--------|------------|
+| `dungeon` | 92, C minor (Phrygian second) | Ostinato 4, A 8, B 8, A' 4 | 6 | 62.6 s, whole file | A fretless bass repeats two bars: the fiend motif's first bar (C, up to Gb, down to F) and a bar that rocks on the fifth and the minor sixth and stops on the fifth. It is a pedal, the same under every chord. Tremolo strings hold two low notes, pizzicato plucks the off-beats, a low tom answers every second bar. The oboe enters late in each phrase and leaves early; its last phrase hangs on Db. |
+| `cave` | 76 dotted, 6/8, E minor (Dorian) | Harp 16, A 16, B 16, A' 16, close 16 | 3 | 63.2 s, whole file | The harp plays the crystal figure in the minor from the low E, two bars a chord (its first six notes rising, the same falling): it is the bass. A music box drips two or three high notes a chord. The flute enters after sixteen bars, sings two strains (the Dorian C# on the A major chord) and the first again, half of a falling close, and leaves the harp alone for the last eight bars and the first sixteen of the next pass. |
+| `volcano` | 120, D minor | Intro 4, A 8, B 8, A' 8, turn 4 | 6 | 64.0 s, whole file | Every bar of the brass tune is in the fiend motif's rhythm (a dotted quarter, an eighth, a half), two brass voices an octave apart; the timpani strikes the same three onsets and the toms fill the gaps. Slap bass on a D pedal (A under the dominant), strings in an eighth-note ostinato. In the middle the brass play the rhythm twice as long while the drums keep it; the reprise adds a third voice a third below; the turn climbs the rhythm over Dm, Eb, Dm, A. |
+| `temple` | 76, D minor | A 8, B 8, A' 8 | 7 | 75.8 s, whole file | A pipe organ states the fiend motif in full at half speed (D, Ab, G; Eb, F, D: four bars) in octaves over its own pedal, and the choir answers with a chant to a plagal close. The organ sings a middle strain over the choir; the motif returns under the chant. A music box tolls D low on the third beat of every second bar; a pitched timpani strikes the first bar of each four and rolls softly into the next. |
+
+Decisions of the build:
+
+- **The cave is written as 3/4 at 228**, the way the engine writes 6/8 (as the ship is): 80 bars of two dotted beats at 76.
+- **The crystal figure in 6/8 is twelve eighths over two bars** (`CRYSTAL_68`): root, fifth, ninth, third, fifth, ninth up, and from the third above back down. Sixteen notes do not fit a bar of six; the order of the plan's figure is kept, and it is still never the closed 1-2-3-5 run. No chord of the cave has a ninth outside E Dorian (so no F# minor and no C).
+- **The dungeon's ostinato is a written pedal, not a generated bass**: it does not follow the chords, and its Gb is outside the scale (the bass is not a checked melody). Its second bar is not the motif's second bar: the row says the first bar only.
+- **The volcano's brass are two voices of the brass section**, not trumpet over brass as in `boss`, so the two tracks do not share a lead colour.
+- **The volcano has no kick, snare or hat**: toms and timpani only, as its row says. The timpani is the kit's (on D throughout, also under the A pedal); the temple's is the pitched `s_timpani` (D, and A in the roll).
+- **Levels set after measuring** (`render_song(stems=...)`): the volcano's kit sat 4.6 dB over the tune and came down 5 dB with softer second and third timpani strokes; the dungeon's tom down 2.4 dB, its pizzicato up 1.7 dB, its bass down 1 dB (43 % of the mix's energy was under 250 Hz; now 39 %); the temple's pedal down 1.4 dB, its tolling box and timpani up 2 dB.
+- **The cave is silent of its flute for 24 bars in a row** across the loop point (19 s of 63): the type's "enters late and leaves early", taken literally. If it reads as empty, the fix is the flute's close over all sixteen bars.
+
+Check results (`check_tracks.py dungeon cave volcano temple --built --twice`): all four pass; peak -2.6, -3.0, -3.0, -3.0 dBFS (the dungeon's is 0.1 dB inside the -2.5 rule); RMS -17.2, -16.3, -15.5, -16.6 dBFS; seam jump 0.10, 0.12, 0.07, 0.23 of an ordinary step; energy above 16.5 kHz under -99 dB; two builds byte-identical. No other `.ogg` changed. As in section 6, the composer cannot hear: the tunes are the user's call at sign-off.
+
+---
+
+## 16. Tranche 7 as built: heights and the end (2026-12-24)
 
 Three tracks on the SNES route, in `assets-src/audio/songs_heights.py` (`sky`, `past`) and `songs_finale.py` (`ending`). The three songs these ids played before are kept, unregistered, in `songs_legacy_heights.py` (`LEGACY`, never built); `songs_story.py`, which held only the old ending, is gone. All three loop whole.
 

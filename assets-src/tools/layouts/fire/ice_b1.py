@@ -6,7 +6,7 @@ The mouth opens south (WORLD 4.4: below the cliff rows) into a hall of ice colum
 stands by his sledge. Two branches leave it: north, the cutters' road winds up to the stair chamber (the way down, cut
 into the ice) and its blind cutters' alcove, with a branch off the road down to the meltwater pool (a chest, a
 dead-end drain); west through a gully to the frozen fall's grotto (a chest, and a dead-end spur). Pass S1 (S1-4c,
-docs/STEPS_FF1_PLAN.md 4.2): the road at FF1's length (B1-B3: the mouth to the eye 236-320 steps, the clear 377-509,
+docs/STEPS_ORIG_PLAN.md 4.2): the road at FF1's length (B1-B3: the mouth to the eye 236-320 steps, the clear 377-509,
 14+ chests), chance 8/256; the chests sit close by the ways. Playtest fix 4 (CS-L191): B1's two sealed pockets moved
 down to B3, where B2's thin ice drops you (a fall through ice goes down, never up).
 """

@@ -1,5 +1,5 @@
 /**
- * Dungeon figures against FF1's (docs/STEPS_FF1_PLAN.md 3.2; pass S1): per map the walkable cells reachable from its
+ * Dungeon figures against FF1's (docs/STEPS_ORIG_PLAN.md 3.2; pass S1): per map the walkable cells reachable from its
  * arrivals, the story route (start to the goal through the dungeon's stairs) and the clear tour per section (the
  * arrival, the open cell of every chest, every stair and the goal) by nearest neighbour then 2-opt on BFS distances.
  * Every step is `fieldStep` in the late state (travelMeasure.lateState). Deterministic: ties by cell index.
@@ -20,7 +20,7 @@ export interface DungeonTarget {
   maps: string[];
   start: { map: string; entrance: string };
   goal: { boss?: string; npc?: [string, string]; exit?: [string, string] };
-  ff1: { cells: number; chests: number; story: number; clear: number };
+  orig: { cells: number; chests: number; story: number; clear: number };
   enforce: boolean;
 }
 

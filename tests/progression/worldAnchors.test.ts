@@ -1,6 +1,6 @@
 /**
  * NW-1 (docs/NATURAL_WORLD_PLAN.md 4.2, 2.2): the re-fitted anchors of the 256x256 world,
- * `assets/data/world-anchors.yaml` (committed source only). Pass S1 (docs/STEPS_FF1_PLAN.md 5.3.2): every target is
+ * `assets/data/world-anchors.yaml` (committed source only). Pass S1 (docs/STEPS_ORIG_PLAN.md 5.3.2): every target is
  * CORNELIA_NW (146, 155) + ref at s* 1.0, the refs FF1's offsets but the ruled ones; proof (g) passes at the targets
  * and at 20,000 random +-2 placements of the non-act-1 anchors (at most 0.05 % may fail).
  */
@@ -17,7 +17,7 @@ const S_STAR = 1.0;                   // pass S1 (D-S4): FF1's scale (NW: 0.86)
 const cellsOf = (geo: GeoData, move: (name: string, t: XY) => XY = (_n, t) => t): Map<string, XY> =>
   new Map(geo.anchors.map((a) => [a.name, move(a.name, a.target)]));
 
-/** Pass S1 (docs/STEPS_FF1_PLAN.md 5.3.2, D-S4): FF1's offsets; dwarf, ice, Sarda and Bahamut kept (rulings). */
+/** Pass S1 (docs/STEPS_ORIG_PLAN.md 5.3.2, D-S4): FF1's offsets; dwarf, ice, Sarda and Bahamut kept (rulings). */
 const S1_REFS: Record<string, XY> = {
   temple: [-22, -39], matoya: [16, -45], pravoka: [58, -12], keep: [-49, 24], elfheim: [-16, 60], marsh: [-50, 74],
   melmond: [-71, -2], earth_cave: [-87, 25], giant: [-110, 12], crescent: [67, 56], volcano: [36, 43],

@@ -108,8 +108,8 @@ pairs:
   - [pravoka, matoya]
 distanceExempt: []
 # 6.1 step 6: path length in the hop's mode (verifier BFS, docks included) <= factor x the Euclidean distance;
-# airship hops are straight lines and have no detour check. Pass S1 (docs/STEPS_FF1_PLAN.md 5.3.5): a pair with an FF1
-# approach rule (`Approach`, `world.py`'s `approaches`; its leg's window in assets/data/ff1-travel.yaml) is gated
+# airship hops are straight lines and have no detour check. Pass S1 (docs/STEPS_ORIG_PLAN.md 5.3.5): a pair with an FF1
+# approach rule (`Approach`, `world.py`'s `approaches`; its leg's window in assets/data/orig-travel.yaml) is gated
 # there instead (FF1's own detours run to 4.8x), so those pairs left this list
 detours:
   - {pair: [pravoka, dwarf], mode: ship+walking, factor: 2.5}

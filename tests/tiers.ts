@@ -105,7 +105,7 @@ export const VERIFY_GROUPS: ReadonlyArray<{ why: string; files: readonly string[
   {
     why: 'world-generation geography property',
     files: [
-      'tests/data/canoeGorges.test.ts', 'tests/data/dockTowns.test.ts', 'tests/data/ff1LegsAgree.test.ts',
+      'tests/data/canoeGorges.test.ts', 'tests/data/dockTowns.test.ts', 'tests/data/origLegsAgree.test.ts',
       'tests/data/harbours.test.ts', 'tests/data/northHikes.test.ts', 'tests/data/passWAnchors.test.ts',
       'tests/data/worldBridges.test.ts', 'tests/data/worldFords.test.ts', 'tests/data/worldGates.test.ts',
       'tests/data/worldRanges.test.ts', 'tests/data/worldSource.test.ts', 'tests/data/worldSpots.test.ts',
@@ -114,8 +114,8 @@ export const VERIFY_GROUPS: ReadonlyArray<{ why: string; files: readonly string[
   {
     why: 'FF1 fidelity table (content matches NES FF1)',
     files: [
-      'tests/data/cgChests.test.ts', 'tests/data/ff1Chests.test.ts', 'tests/data/ff1Manifest.test.ts',
-      'tests/data/ff1Shops.test.ts', 'tests/data/rosterStats.test.ts', 'tests/data/spellLearnLists.test.ts',
+      'tests/data/cgChests.test.ts', 'tests/data/origChests.test.ts', 'tests/data/origManifest.test.ts',
+      'tests/data/origShops.test.ts', 'tests/data/rosterStats.test.ts', 'tests/data/spellLearnLists.test.ts',
     ],
   },
   {

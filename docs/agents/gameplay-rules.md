@@ -6,10 +6,10 @@
 
 The NES FF1 facts behind them are cited in the plan (DIS: Disch's disassembly; MECH: the GameFAQs mechanics FAQ).
 
-- **The manifest.** `assets/data/ff1-manifest.yaml` lists FF1's content: the 80 gear, the consumables, the key items,
+- **The manifest.** `assets/data/orig-manifest.yaml` lists FF1's content: the 80 gear, the consumables, the key items,
   the 64 spells with their learn lists, the 128 bestiary enemies and the music tracks.
-  - Each row is mapped to a game id. `tests/data/ff1Manifest.test.ts` fails on any absent row.
-  - New gear without an FF1 counterpart goes in that test's `NON_FF1` list.
+  - Each row is mapped to a game id. `tests/data/origManifest.test.ts` fails on any absent row.
+  - New gear without an FF1 counterpart goes in that test's `ADDED_GEAR` list.
 - **Statuses after a battle.** Only dead, stone and poison leave a battle, one of them, by dead > stone > poison; a
   0-HP member counts as dead (`StatusTracker.leaveBattle`, called in `BattleStateMachine.finish` and on save load).
   - A mid-battle dispel (`clearBattleState`) leaves ailments alone.

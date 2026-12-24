@@ -1,8 +1,8 @@
-# FF1 travel and encounter targets (pass S1, docs/STEPS_FF1_PLAN.md 3.1). `enforce` turns true in the tranche
+# FF1 travel and encounter targets (pass S1, docs/STEPS_ORIG_PLAN.md 3.1). `enforce` turns true in the tranche
 # that brings an entry into its window. Steps: legs from the origin's world arrival to the target door; dungeons
 # from the start entrance to the goal (story) and the clear tour (every chest, stair and the goal).
-source: Derived in scratch (phase 1; its report and FF1 data are docs/ff1-facts/steps_report.md, ff1_dungeons.json) from the NES FF1 data published in github.com/Entroper/FF1Disassembly
-  and FF1Randomizer vanilla tables (FF1Lib/maps/default.json, Teleporters.cs, ItemLocations.cs). Only derived figures; docs/STEPS_FF1_PLAN.md
+source: Derived in scratch (phase 1; its report and FF1 data are docs/orig-facts/steps_report.md, dungeons.json) from the NES FF1 data published in github.com/Entroper/FF1Disassembly
+  and FF1Randomizer vanilla tables (FF1Lib/maps/default.json, Teleporters.cs, ItemLocations.cs). Only derived figures; docs/STEPS_ORIG_PLAN.md
   3.1.
 tolerance:
   ratio: [0.85, 1.15]
@@ -16,58 +16,58 @@ legs:
   from: cornelia
   to: temple
   modes: [walking]
-  ff1: 65
-  ff1Detour: 1.07
-  ff1Side: S
+  orig: 65
+  origDetour: 1.07
+  origSide: S
   enforce: true
 - id: cornelia-pravoka
   from: cornelia
   to: a1_pravoka
   modes: [walking]
-  ff1: 104
-  ff1Detour: 1.49
-  ff1Side: W
+  orig: 104
+  origDetour: 1.49
+  origSide: W
   enforce: true
 - id: cornelia-matoya
   from: cornelia
   to: a1_matoya
   modes: [walking]
-  ff1: 83
-  ff1Detour: 1.36
-  ff1Side: S
+  orig: 83
+  origDetour: 1.36
+  origSide: S
   enforce: true
 - id: pravoka-matoya
   from: a1_pravoka
   to: a1_matoya
   modes: [walking]
-  ff1: 109
-  ff1Detour: 1.45
-  ff1Side: S
+  orig: 109
+  origDetour: 1.45
+  origSide: S
   enforce: true
 - id: pravoka-elfheim
   from: a1_pravoka
   to: elf_elfheim
   modes: [ship, walking]
-  ff1: 156
-  ff1Detour: 1.07
-  ff1Side: N
+  orig: 156
+  origDetour: 1.07
+  origSide: N
   ship: a1_pravoka
   enforce: true
 - id: elfheim-marsh
   from: elf_elfheim
   to: elf_marsh
   modes: [walking]
-  ff1: 102
-  ff1Detour: 2.12
-  ff1Side: W
+  orig: 102
+  origDetour: 2.12
+  origSide: W
   enforce: true
 - id: elfheim-keep
   from: elf_elfheim
   to: elf_keep
   modes: [walking]
-  ff1: 77
-  ff1Detour: 1.12
-  ff1Side: S
+  orig: 77
+  origDetour: 1.12
+  origSide: S
   compiledSide: W    # pass S1: the source's ground enters from the south (world.py `approaches`); on the compiled
 #                    world the keep icon's collision turns the last steps along the moat row, from the west
   enforce: true
@@ -75,43 +75,43 @@ legs:
   from: elf_elfheim
   to: ert_dwarf
   modes: [ship, walking]
-  ff1: 155
-  ff1Detour: 1.5
-  ff1Side: E
+  orig: 155
+  origDetour: 1.5
+  origSide: E
   ship: elf_port
   enforce: true
 - id: dwarf-melmond
   from: ert_dwarf
   to: ert_melmond
   modes: [ship, walking]
-  ff1: 116
-  ff1Detour: 4.83
-  ff1Side: S
+  orig: 116
+  origDetour: 4.83
+  origSide: S
   ship: ert_dwarf
   enforce: true
 - id: melmond-earth_cave
   from: ert_melmond
   to: ert_earth_cave
   modes: [walking]
-  ff1: 67
-  ff1Detour: 1.56
-  ff1Side: W
+  orig: 67
+  origDetour: 1.56
+  origSide: W
   enforce: true
 - id: melmond-giant_east
   from: ert_melmond
   to: ert_giant
   modes: [walking]
-  ff1: 57
-  ff1Detour: 1.08
-  ff1Side: E
+  orig: 57
+  origDetour: 1.08
+  origSide: E
   enforce: true
 - id: giant_west-sarda
   from: ert_giant_west
   to: ert_sarda
   modes: [walking]
-  ff1: 43
-  ff1Detour: 2.87
-  ff1Side: E
+  orig: 43
+  origDetour: 2.87
+  origSide: E
   side: N            # pass S1 (5.3.5 check 3): the game's own side; Sarda's cave kept at its QW2 place (ruled 2026-11-28)
   compiledSide: W    # ... and on the compiled world the cave mouth's rock sends the last steps round from the west
   enforce: true
@@ -119,35 +119,35 @@ legs:
   from: ert_melmond
   to: fir_crescent
   modes: [ship, walking]
-  ff1: 214
-  ff1Detour: 1.22
-  ff1Side: W
+  orig: 214
+  origDetour: 1.22
+  origSide: W
   ship: ert_melmond
   enforce: false
 - id: crescent-volcano
   from: fir_crescent
   to: fir_volcano
   modes: [walking, canoe]
-  ff1: 118
-  ff1Detour: 2.68
-  ff1Side: N
+  orig: 118
+  origDetour: 2.68
+  origSide: N
   enforce: true
 - id: crescent-ice
   from: fir_crescent
   to: fir_ice
   modes: [walking, canoe, ship]
-  ff1: 229
-  ff1Detour: 4.02
-  ff1Side: S
+  orig: 229
+  origDetour: 4.02
+  origSide: S
   ship: fir_crescent
   enforce: true
 - id: onrac-waterfall
   from: wat_onrac
   to: wat_waterfall
   modes: [canoe, walking]
-  ff1: 59
-  ff1Detour: 1.69
-  ff1Side: S
+  orig: 59
+  origDetour: 1.69
+  origSide: S
   enforce: true
 exceptions:
 - {leg: melmond-crescent, ruling: '2026-11-28: the current Melmond - Crescent route is fine'}
@@ -156,102 +156,102 @@ dungeons:
   maps: [temple-of-fiends]
   start: {map: temple-of-fiends, entrance: entry}
   goal: {boss: temple-of-fiends}
-  ff1: {cells: 591, chests: 6, story: 8, clear: 184}
+  orig: {cells: 591, chests: 6, story: 8, clear: 184}
   enforce: true
 - id: matoya_cave
   maps: [matoya-cave]
   start: {map: matoya-cave, entrance: arrival}
   goal:
     npc: [matoya-cave, matoya]
-  ff1: {cells: 182, chests: 3, story: 22, clear: 34}
+  orig: {cells: 182, chests: 3, story: 22, clear: 34}
   enforce: true
 - id: western_keep
   maps: [western-keep-1f, western-keep-2f]
   start: {map: western-keep-1f, entrance: arrival}
   goal: {boss: western-keep-2f}
-  ff1: {cells: 511, chests: 3, story: 23, clear: 227}
+  orig: {cells: 511, chests: 3, story: 23, clear: 227}
   enforce: true    # S1-4a
 - id: marsh_cave
   maps: [marsh-cave-b1, marsh-cave-b2, marsh-cave-b3]
   start: {map: marsh-cave-b1, entrance: arrival}
   goal: {boss: marsh-cave-b3}
-  ff1: {cells: 3638, chests: 18, story: 165, clear: 782}
+  orig: {cells: 3638, chests: 18, story: 165, clear: 782}
   enforce: true    # S1-4a
 - id: dwarf_hall
   maps: [dwarf-hall]
   start: {map: dwarf-hall, entrance: arrival}
   goal:
     npc: [dwarf-hall, ert_nerrick]
-  ff1: {cells: 465, chests: 10, story: 69, clear: 127}
+  orig: {cells: 465, chests: 10, story: 69, clear: 127}
   enforce: true    # S1-4b
 - id: earth_cave_vampire
   maps: [cavern-earth-b1, cavern-earth-b2, cavern-earth-b3]
   start: {map: cavern-earth-b1, entrance: arrival}
   goal: {boss: cavern-earth-b3}
-  ff1: {cells: 1443, chests: 16, story: 235, clear: 752}
+  orig: {cells: 1443, chests: 16, story: 235, clear: 752}
   enforce: true    # S1-4b
 - id: earth_cave_lich
   maps: [cavern-earth-b1, cavern-earth-b2, cavern-earth-b3, cavern-earth-b4, cavern-earth-b5]
   start: {map: cavern-earth-b1, entrance: arrival}
   goal: {boss: cavern-earth-b5}
-  ff1: {cells: 2680, chests: 24, story: 433, clear: 1065}
+  orig: {cells: 2680, chests: 24, story: 433, clear: 1065}
   enforce: true    # S1-4b
 - id: giant_tunnel
   maps: [giant-tunnel]
   start: {map: giant-tunnel, entrance: arrival}
   goal:
     exit: [giant-tunnel, ert_giant_west]
-  ff1: {cells: 107, chests: 4, story: 31, clear: 66}
+  orig: {cells: 107, chests: 4, story: 31, clear: 66}
   enforce: true    # S1-4b
 - id: sage_cave
   maps: [sage-cave]
   start: {map: sage-cave, entrance: arrival}
   goal:
     npc: [sage-cave, ert_sarda]
-  ff1: {cells: 155, chests: 0, story: 48, clear: 48}
+  orig: {cells: 155, chests: 0, story: 48, clear: 48}
   enforce: true    # S1-4b
 - id: gurgu
   maps: [gurgu-b1, gurgu-b2, gurgu-b3, gurgu-b4, gurgu-b5]
   start: {map: gurgu-b1, entrance: arrival}
   goal: {boss: gurgu-b5}
-  ff1: {cells: 3502, chests: 37, story: 355, clear: 1093}
+  orig: {cells: 3502, chests: 37, story: 355, clear: 1093}
   enforce: true    # S1-4c
 - id: ice_cavern
   maps: [ice-cavern-b1, ice-cavern-b2, ice-cavern-b3]
   start: {map: ice-cavern-b1, entrance: arrival}
   goal: {boss: ice-cavern-b3}
-  ff1: {cells: 1271, chests: 16, story: 278, clear: 443}
+  orig: {cells: 1271, chests: 16, story: 278, clear: 443}
   enforce: true    # S1-4c
 - id: citadel
   maps: [citadel-1f, citadel-2f, citadel-3f]
   start: {map: citadel-1f, entrance: arrival}
   goal: {boss: citadel-3f}
-  ff1: {cells: 854, chests: 10, story: 175, clear: 295}
+  orig: {cells: 854, chests: 10, story: 175, clear: 295}
   enforce: true    # S1-4d
 - id: waterfall_cave
   maps: [waterfall-cave]
   start: {map: waterfall-cave, entrance: arrival}
   goal:
     npc: [waterfall-cave, automaton]
-  ff1: {cells: 1069, chests: 6, story: 169, clear: 172}
+  orig: {cells: 1069, chests: 6, story: 169, clear: 172}
   enforce: true    # S1-4e
 - id: sea_shrine
   maps: [sea-shrine-b1, sea-shrine-b2, sea-shrine-b3, sea-shrine-b4, sea-shrine-b5]
   start: {map: sea-shrine-b3, entrance: nave}
   goal: {boss: sea-shrine-b5}
-  ff1: {cells: 4197, chests: 32, story: 362, clear: 1159}
+  orig: {cells: 4197, chests: 32, story: 362, clear: 1159}
   enforce: true    # S1-4e
 - id: mirage_sky
   maps: [mirage-1f, mirage-2f, mirage-3f, sky-castle-1f, sky-castle-2f, sky-castle-3f, sky-castle-4f, sky-castle-5f]
   start: {map: mirage-1f, entrance: arrival}
   goal: {boss: sky-castle-5f}
-  ff1: {cells: 5144, chests: 52, story: 343, clear: 1078}
+  orig: {cells: 5144, chests: 52, story: 343, clear: 1078}
   enforce: true    # S1-4f
 - id: temple_of_the_past
   maps: [past-temple-1, past-temple-2, past-temple-3, past-temple-4, past-temple-5, past-chaos]
   start: {map: past-temple-1, entrance: arrival}
   goal: {boss: past-chaos}
-  ff1: {cells: 4695, chests: 7, story: 559, clear: 933}
+  orig: {cells: 4695, chests: 7, story: 559, clear: 933}
   enforce: true    # S1-4g
 exempt:
 - id: cardia_deep

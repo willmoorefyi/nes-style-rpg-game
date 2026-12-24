@@ -29,7 +29,7 @@ the classification rules of `docs/TEST_SPEED_PLAN_2.md` 6.2, as implemented in `
 | `quest/earth/ert_o_walk.test.ts` | 16.8 | fast | verify | region walk: a stage replays through the verifier (completability) |  |
 | `quest/water/wat_t_walk.test.ts` | 16.4 | fast | verify | region walk: a stage replays through the verifier (completability) |  |
 | `sites/cs27_barrens.test.ts` | 12.9 | fast | verify | per-site solver proof (npm run sites stays in the gate) |  |
-| `data/ff1LegsAgree.test.ts` | 12.8 | fast | verify | world-generation geography property |  |
+| `data/origLegsAgree.test.ts` | 12.8 | fast | verify | world-generation geography property |  |
 | `rendering/scholarArt.test.ts` | 12.5 | fast | verify | committed hero / monster art pixels |  |
 | `rendering/clockmakerArt.test.ts` | 11.9 | fast | verify | committed hero / monster art pixels |  |
 | `rendering/bardArt.test.ts` | 11.8 | fast | verify | committed hero / monster art pixels |  |
@@ -72,10 +72,10 @@ the classification rules of `docs/TEST_SPEED_PLAN_2.md` 6.2, as implemented in `
 | `progression/questSpots.test.ts` | 5.5 | fast | verify | quest verifier on the real world or its own machinery |  |
 | `rendering/monsterAnchors.test.ts` | 5.2 | fast | verify | committed hero / monster art pixels |  |
 | `progression/travelMatrix.test.ts` | 5.1 | fast | verify | quest verifier on the real world or its own machinery |  |
-| `progression/ff1Travel.test.ts` | 4.7 | fast | verify | quest verifier on the real world or its own machinery |  |
+| `progression/origTravel.test.ts` | 4.7 | fast | verify | quest verifier on the real world or its own machinery |  |
 | `scenes/bestiary/bestiaryHabitats.test.ts` | 3.6 | fast | verify | habitat lines over every compiled map (content) | judgement |
 | `rendering/dancerArt.test.ts` | 3.5 | fast | verify | committed hero / monster art pixels |  |
-| `progression/ff1Approaches.test.ts` | 3.4 | fast | verify | quest verifier on the real world or its own machinery |  |
+| `progression/origApproaches.test.ts` | 3.4 | fast | verify | quest verifier on the real world or its own machinery |  |
 | `progression/macroGeography.test.ts` | 3.3 | fast | verify | quest verifier on the real world or its own machinery |  |
 | `progression/resetStates.test.ts` | 3.2 | fast | verify | quest verifier on the real world or its own machinery |  |
 | `sites/cs09_deepmine.test.ts` | 3.0 | fast | verify | per-site solver proof (npm run sites stays in the gate) |  |
@@ -154,7 +154,7 @@ the classification rules of `docs/TEST_SPEED_PLAN_2.md` 6.2, as implemented in `
 | `quest/elf/elf_t_town.test.ts` | 0.6 | fast | verify | region walk: a stage replays through the verifier (completability) |  |
 | `quest/fire/fir_t_town.test.ts` | 0.6 | fast | verify | region walk: a stage replays through the verifier (completability) |  |
 | `data/dungeonNpcs.test.ts` | 0.5 | fast | verify | no NPC past a dungeon entry (design rule) | judgement |
-| `data/ff1Chests.test.ts` | 0.5 | fast | verify | FF1 fidelity table (content matches NES FF1) |  |
+| `data/origChests.test.ts` | 0.5 | fast | verify | FF1 fidelity table (content matches NES FF1) |  |
 | `data/gearBands.test.ts` | 0.5 | fast | verify | gear stat bands (balance) | judgement |
 | `data/mode7Atlas.test.ts` | 0.5 | fast | verify | a stale Mode 7 atlas draws an old world in flight (visual, not play) | judgement |
 | `data/siteCraft2.test.ts` | 0.5 | fast | verify | Classic-site construction / design rule |  |
@@ -230,8 +230,8 @@ the classification rules of `docs/TEST_SPEED_PLAN_2.md` 6.2, as implemented in `
 | `data/classFieldSheets.test.ts` | 0.1 | fast | verify | committed art / sheet property (pixels, palettes, cuts, sizes) |  |
 | `data/dwNpcArt.test.ts` | 0.1 | fast | verify | committed art / sheet property (pixels, palettes, cuts, sizes) |  |
 | `data/efSmoothRule.test.ts` | 0.1 | fast | verify | committed art / sheet property (pixels, palettes, cuts, sizes) |  |
-| `data/ff1Manifest.test.ts` | 0.1 | fast | verify | FF1 fidelity table (content matches NES FF1) |  |
-| `data/ff1Shops.test.ts` | 0.1 | fast | verify | FF1 fidelity table (content matches NES FF1) |  |
+| `data/origManifest.test.ts` | 0.1 | fast | verify | FF1 fidelity table (content matches NES FF1) |  |
+| `data/origShops.test.ts` | 0.1 | fast | verify | FF1 fidelity table (content matches NES FF1) |  |
 | `data/fxeHints.test.ts` | 0.1 | fast | verify | story / hint content rule |  |
 | `data/herbChainHints.test.ts` | 0.1 | fast | verify | story / hint content rule |  |
 | `data/heroProfiles.test.ts` | 0.1 | fast | verify | committed art / sheet property (pixels, palettes, cuts, sizes) |  |
@@ -366,7 +366,7 @@ the classification rules of `docs/TEST_SPEED_PLAN_2.md` 6.2, as implemented in `
 | `data/act1Flow.test.ts` | 0.4 | fast | play | act-1 story flags in order |  |
 | `data/castleLayout.test.ts` | 0.4 | fast | play | castle maps connect |  |
 | `data/chaosScenarios.test.ts` | 0.4 | fast | play | Chaos scenarios load |  |
-| `data/ff1Items.test.ts` | 0.4 | fast | play | item data valid |  |
+| `data/origItems.test.ts` | 0.4 | fast | play | item data valid |  |
 | `data/rooms.test.ts` | 0.4 | fast | play | room tables match the compiled maps |  |
 | `data/worldWrap.test.ts` | 0.4 | fast | play | the world map is wrapped (runtime reads it) |  |
 | `integration/battle.test.ts` | 0.4 | fast | play | unit / scene / system test of game code |  |
@@ -394,7 +394,7 @@ the classification rules of `docs/TEST_SPEED_PLAN_2.md` 6.2, as implemented in `
 | `battle/cgGear.test.ts` | 0.3 | fast | play | unit / scene / system test of game code |  |
 | `battle/classicStatus.test.ts` | 0.3 | fast | play | unit / scene / system test of game code |  |
 | `battle/confusion.test.ts` | 0.3 | fast | play | unit / scene / system test of game code |  |
-| `battle/ff1Bonus.test.ts` | 0.3 | fast | play | unit / scene / system test of game code |  |
+| `battle/origBonus.test.ts` | 0.3 | fast | play | unit / scene / system test of game code |  |
 | `battle/itemCast.test.ts` | 0.3 | fast | play | unit / scene / system test of game code |  |
 | `core/SceneManager.test.ts` | 0.3 | fast | play | unit / scene / system test of game code |  |
 | `core/schemaValidationFx.test.ts` | 0.3 | fast | play | unit / scene / system test of game code |  |

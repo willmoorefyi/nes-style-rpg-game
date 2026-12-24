@@ -233,7 +233,7 @@ describe('Music tranche 1, the battle set (MUSIC_PLAN 4, 8, 11): battle, battle_
   });
 });
 
-describe('Music tranche 7, heights and the end (MUSIC_PLAN 4, 8, 14): sky, past, ending', () => {
+describe('Music tranche 7, heights and the end (MUSIC_PLAN 4, 8, 16): sky, past, ending', () => {
   const report = scoreCheck();
   const TRANCHE = ['sky', 'past', 'ending'];
   const src = (file: string) => readFileSync(`assets-src/audio/${file}`, 'utf-8');
@@ -289,6 +289,54 @@ describe('Music tranche 7, heights and the end (MUSIC_PLAN 4, 8, 14): sky, past,
     expect(finale).toContain('Fig(CRYSTAL, step=0.25');
     // the main theme is the last tune of the medley: the full statement is the section before the close
     expect(finale.indexOf('lead=P(THEME_2).transpose(-12)')).toBeGreaterThan(finale.indexOf('strings=S3'));
+  });
+});
+
+describe('Music tranche 6, the depths (MUSIC_PLAN 4, 8, 15): dungeon, cave, volcano, temple', () => {
+  const report = scoreCheck();
+  const TRANCHE = ['dungeon', 'cave', 'volcano', 'temple'];
+  const src = (file: string) => readFileSync(`assets-src/audio/${file}`, 'utf-8');
+
+  it.each(TRANCHE)('%s is on the SNES route (it sets max_voices), in the manifest and built', (id) => {
+    expect(Object.keys(report), id).toContain(id);
+    expect(report[id].problems).toEqual([]);
+    expect(Object.keys(manifest.music)).toContain(id);
+    expect(existsSync(pathOf(manifest.music[id]))).toBe(true);
+  });
+
+  it('the rows of the plan: tempo and key, whole-file loops of 63, 63, 64 and 76 s', () => {
+    const rows: Array<[string, number, string, number, number]> = [   // id, bpm as written, key, bars, beats a bar
+      ['dungeon', 92, 'C minor', 24, 4], ['cave', 228, 'E minor', 80, 3],     // cave: 6/8, a dotted quarter = 76
+      ['volcano', 120, 'D minor', 32, 4], ['temple', 76, 'D minor', 24, 4],
+    ];
+    for (const [id, bpm, key, bars, beats] of rows) {
+      expect(report[id].bpm, id).toBe(bpm);
+      expect(report[id].key, id).toContain(key);
+      expect(report[id].loop_start, id).toBe(0);
+      expect(report[id].seconds, id).toBeCloseTo((bars * beats * 60) / bpm, 1);
+      expect(typeof manifest.music[id], id).toBe('string');             // no loop start: the whole file loops
+    }
+  });
+
+  it('the old songs are kept (songs_legacy_depths.py, with songs_caves.py and songs_halls.py) and are not registered', () => {
+    const homes: Record<string, string> = { dungeon: 'songs_legacy_depths.py', cave: 'songs_caves.py', volcano: 'songs_caves.py', temple: 'songs_halls.py' };
+    for (const id of TRANCHE) expect(src(homes[id]), id).toContain(`def ${id}() -> Song:`);
+    for (const file of new Set(Object.values(homes))) expect(src(file), file).not.toMatch(/^ALL = /m);
+    expect(src('songs_legacy_depths.py')).toContain('LEGACY = dict(dungeon=dungeon, **songs_caves.LEGACY, **songs_halls.LEGACY)');
+    for (const mod of ['songs_legacy_depths', 'songs_caves', 'songs_halls']) {
+      for (const use of [`${mod}.LEGACY`, `${mod}.ALL`, `${mod},`, `${mod})`]) expect(src('__init__.py'), use).not.toContain(use);
+    }
+    expect(src('songs_field.py')).not.toContain('def dungeon');
+  });
+
+  it('the songs quote the plan: the fiend motif (first bar in the ostinato, its rhythm, in full at half speed), the crystal figure in the minor', () => {
+    const depths = src('songs_depths.py');
+    const lairs = src('songs_lairs.py');
+    expect(depths).toContain('OSTINATO = P("C2:4. Gb2:8 F2:2  C2:4 G2:4 Ab2:4. G2:8")');          // 1, the tritone, 4; then no second bar of the motif
+    expect(depths).toContain('CRYSTAL_68 = [(0, "r"), (0, "5"), (1, "2"), (1, "3"), (1, "5"), (2, "2"),');   // root, fifth, ninth, third: never 1-2-3-5
+    expect(depths).toContain('scale = mode(4, DORIAN)');
+    expect(lairs).toContain('FIEND_BAR = "{}:4. {}:8 {}:2"');                                      // a dotted quarter, an eighth, a half
+    expect(lairs).toContain('UNMAKING = P("D3:2. Ab3!:4  G3:1  Eb3!:2. F3:4  D3:1")');             // 1 b5 4 | b2 b3 1 on D, twice as slow
   });
 });
 

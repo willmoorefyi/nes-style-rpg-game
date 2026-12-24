@@ -1,6 +1,6 @@
 /**
- * FF1 travel targets (docs/STEPS_FF1_PLAN.md 3.1-3.2, pass S1): the measurement on a hand-computed fixture, the tour
- * heuristic against brute force, and every `enforce: true` entry of assets/data/ff1-travel.yaml on the real world.
+ * FF1 travel targets (docs/STEPS_ORIG_PLAN.md 3.1-3.2, pass S1): the measurement on a hand-computed fixture, the tour
+ * heuristic against brute force, and every `enforce: true` entry of assets/data/orig-travel.yaml on the real world.
  */
 import { describe, it, expect } from 'vitest';
 import { loadFixture } from '../fixtures/quest/loadFixture.js';
@@ -17,7 +17,7 @@ describe('travel measurement on the fixture (hand-computed)', () => {
   const ctx = createQuestContext(loadFixture('travel'));
 
   it('a leg walks round the rock column: 19 steps, 18 world steps at 1/16 = 1.125 battles, Manhattan 10', () => {
-    const f = legSteps(ctx, { id: 'a-b', from: 'a', to: 'b', modes: ['walking'], ff1: 19, enforce: true });
+    const f = legSteps(ctx, { id: 'a-b', from: 'a', to: 'b', modes: ['walking'], orig: 19, enforce: true });
     expect(f.steps).toBe(19);
     expect(f.manhattan).toBe(10);
     expect(f.battles).toBeCloseTo(18 / 16, 9);
@@ -26,7 +26,7 @@ describe('travel measurement on the fixture (hand-computed)', () => {
   it('the dungeon: 93 cells, 2 chests, story 12 (0.3 battles), clear 17 + 5 = 22 (0.8 battles)', () => {
     const f = dungeonFigures(ctx, {
       id: 'site', maps: ['site', 'site2'], start: { map: 'site', entrance: 'in' }, goal: { boss: 'site2' },
-      ff1: { cells: 0, chests: 0, story: 0, clear: 0 }, enforce: true,
+      orig: { cells: 0, chests: 0, story: 0, clear: 0 }, enforce: true,
     });
     expect(f.cells).toBe(93);
     expect(f.chests).toBe(2);
@@ -70,7 +70,7 @@ describe('tour heuristic', () => {
   });
 });
 
-describe('ff1-travel.yaml on the real world', () => {
+describe('orig-travel.yaml on the real world', () => {
   const root = process.cwd();
   const targets = loadTravelTargets(root);
   const ctx = createQuestContext(loadQuestWorld({ root }));

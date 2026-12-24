@@ -1,4 +1,4 @@
-"""Music tranche 7, the end (docs/MUSIC_PLAN.md 4, 8, 15): ending.
+"""Music tranche 7, the end (docs/MUSIC_PLAN.md 4, 8, 16): ending.
 
 An original medley on the plan's motifs (MUSIC_PLAN 3) on the SNES route: the sampled-style voices of
 snes_voices.py, eight notes at most at once, a 16 kHz band.  Each section has its own tempo (`Section.bpm`).  The

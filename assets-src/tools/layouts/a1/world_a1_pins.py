@@ -106,8 +106,8 @@ A1_RANGES = {
     "a1_temple_hollow": [[(-16, -46.5), (-15.6, -42), (-16.4, -38), (-16, -34.5)]],
 }
 KEEP_RECTS = {"bridge": (-4, -22, 7, -13), "pravoka": (51, -16, 63, -6), "jetty": (-1, 3, 2, 11)}
-# pass S1 (D-S3): FF1's act-1 walks (assets/data/ff1-travel.yaml, table 4.1): (from, to, FF1 steps), arrival to door
-FF1_WALKS = {"cornelia south gate -> temple door": ("cornelia", "temple", 65), "cornelia south gate -> pravoka gate": ("cornelia", "a1_pravoka", 104), "cornelia south gate -> matoya door": ("cornelia", "a1_matoya", 83), "pravoka gate -> matoya door": ("a1_pravoka", "a1_matoya", 109)}
+# pass S1 (D-S3): FF1's act-1 walks (assets/data/orig-travel.yaml, table 4.1): (from, to, FF1 steps), arrival to door
+ORIG_WALKS = {"cornelia south gate -> temple door": ("cornelia", "temple", 65), "cornelia south gate -> pravoka gate": ("cornelia", "a1_pravoka", 104), "cornelia south gate -> matoya door": ("cornelia", "a1_matoya", 83), "pravoka gate -> matoya door": ("a1_pravoka", "a1_matoya", 109)}
 TEMPLATE = (
     "                           ooo                                                                           ",
     "                           oooo                                                                          ",

@@ -1,8 +1,8 @@
-"""Pass S1's `approaches` check (docs/STEPS_FF1_PLAN.md 5.3.5, D-S13): each `Approach` record of the merged spec,
-walked on the world source's ground (every patch on) as `ff1_legs` walks its leg (`gates_ff1.leg_path`):
+"""Pass S1's `approaches` check (docs/STEPS_ORIG_PLAN.md 5.3.5, D-S13): each `Approach` record of the merged spec,
+walked on the world source's ground (every patch on) as `orig_legs` walks its leg (`gates_orig.leg_path`):
 
-1. the shortest path in the leg's modes is within the leg's window (`assets/data/ff1-travel.yaml`);
-2. report only: its steps over the Manhattan distance between the two arrivals, beside FF1's `ff1_detour`;
+1. the shortest path in the leg's modes is within the leg's window (`assets/data/orig-travel.yaml`);
+2. report only: its steps over the Manhattan distance between the two arrivals, beside FF1's `orig_detour`;
 3. its last 8 steps come from `side` (the larger of the x and y displacement; `N` = moving south into the site);
 4. the barrier is load-bearing: with the cells of the named features (`barrier`) that block the leg's modes made
    grass, the shortest path is at most Manhattan + 0.5 x (steps - Manhattan). Skipped for a leg with the ship (its
@@ -22,7 +22,7 @@ import yaml
 
 from . import spec as S
 from .gates import walk, with_patches
-from .gates_ff1 import TARGETS, leg_path, window
+from .gates_orig import TARGETS, leg_path, window
 from .geom import disc, pline
 
 SIDE_STEPS = 8
@@ -87,22 +87,22 @@ def approaches(g, meta, b, transitions, targets: dict | None = None) -> dict:
     rows, why = {}, []
     for ap in b.approaches:
         leg = legs.get(ap.leg)
-        if leg is None or (leg["from"], leg["to"], sorted(leg["modes"]), leg["ff1"]) != \
-                (ap.start, ap.site, sorted(ap.modes), ap.ff1_steps):
-            why.append(f"approach {ap.leg}: does not match its ff1-travel.yaml leg")
+        if leg is None or (leg["from"], leg["to"], sorted(leg["modes"]), leg["orig"]) != \
+                (ap.start, ap.site, sorted(ap.modes), ap.orig_steps):
+            why.append(f"approach {ap.leg}: does not match its orig-travel.yaml leg")
             continue
         a, s = ents.get(ap.start), ents.get(ap.site)
         goal = next((d for d in doors if s and abs(d[0] - s[0]) + abs(d[1] - s[1]) == 1), None)
         args = (set(ap.modes), set(docks.values()), docks.get(leg.get("ship")), doors)
         path = leg_path(h, tuple(a), goal, *args) if a and goal else None
         n = len(path) - 1 if path else None
-        lo, hi = window(ap.ff1_steps, tol)
+        lo, hi = window(ap.orig_steps, tol)
         man = abs(s[0] - a[0]) + abs(s[1] - a[1]) if a and s else 0
         got = side(path)
         row = {"steps": n, "window": [lo, hi], "manhattan": man, "detour": round(n / man, 2) if n and man else None,
-               "ff1_detour": ap.ff1_detour, "side": got, "want_side": ap.side}
+               "orig_detour": ap.orig_detour, "side": got, "want_side": ap.side}
         if n is None or not lo <= n <= hi:
-            why.append(f"approach {ap.leg}: {n} steps, window {lo}-{hi} (FF1 {ap.ff1_steps})")
+            why.append(f"approach {ap.leg}: {n} steps, window {lo}-{hi} (FF1 {ap.orig_steps})")
         if got != ap.side:
             why.append(f"approach {ap.leg}: enters from {got}, not {ap.side}")
         if "ship" in ap.modes or not ap.barrier or hi <= 1.1 * man:

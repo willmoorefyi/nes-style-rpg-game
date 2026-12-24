@@ -72,7 +72,7 @@ describe('pickupText (U9)', () => {
         opal_armor: 'Opal Armor', opal_armlet: 'Opal Armlets', aegis_shield: 'Aegis Shields', opal_helm: 'Opal Helms',
         defender: 'Defenders', vorpal_sword: 'Vorpal Swords', dragon_claw: 'Dragon Claws', diamond_armor: 'Diamond Armor',
         diamond_armlet: 'Diamond Armlets', diamond_shield: 'Diamond Shields', diamond_helm: 'Diamond Helms',
-        // pass EQ (docs/EQUIP_FF1_PLAN.md 3.1): FF1's shop items and the hand slot
+        // pass EQ (docs/EQUIP_ORIG_PLAN.md 3.1): FF1's shop items and the hand slot
         large_dagger: 'Large Daggers', iron_staff: 'Iron Staffs', sabre: 'Sabres', long_sword: 'Long Swords',
         silver_axe: 'Silver Axes', copper_bracelet: 'Copper Bracelets', buckler: 'Bucklers', great_helm: 'Great Helms',
         gloves: 'Gloves', copper_gauntlet: 'Copper Gauntlets', iron_gauntlet: 'Iron Gauntlets',

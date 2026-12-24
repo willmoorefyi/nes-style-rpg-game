@@ -1,4 +1,4 @@
-"""Music tranche 7, heights (docs/MUSIC_PLAN.md 4, 8, 15): sky, past.
+"""Music tranche 7, heights (docs/MUSIC_PLAN.md 4, 8, 16): sky, past.
 
 Original compositions on the plan's motifs (MUSIC_PLAN 3) on the SNES route: the sampled-style voices of
 snes_voices.py, eight notes at most at once, a 16 kHz band.  The songs these ids played before are kept,

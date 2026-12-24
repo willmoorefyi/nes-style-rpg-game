@@ -1,337 +1,337 @@
 # The canonical NES FF1 content (pass CG, docs/CLASSIC_GAPS_PLAN.md 3): every equippable, consumable, key item,
-# spell, bestiary enemy and music track of FF1, mapped to this game's ids. tests/data/ff1Manifest.test.ts fails on any
+# spell, bestiary enemy and music track of FF1, mapped to this game's ids. tests/data/origManifest.test.ts fails on any
 # row with neither `game` nor an allowed `pending`, so absent FF1 content cannot go unnoticed.
-# Sources (each fact cited in docs/ff1-facts/ff1_facts.md):
+# Sources (each fact cited in docs/orig-facts/facts.md):
 #   MECH  GameFAQs NES FF1 mechanics FAQ 57009 (anomie, Paulygon): spells, learn lists, charges, item effects
 #   DIS   Entroper/FF1Disassembly (Disch): the music tracks (lut_VehicleMusic, lut_TilesetMusicTrack)
 #   FAN   finalfantasy.fandom.com "Bestiary (Final Fantasy)": the Pixel Remaster numbering 1..128
-#   REF   docs/ff1-facts/ff1_equipment_reference.yaml (fandom, StrategyWiki, RPGClassics): the 80 equippables
+#   REF   docs/orig-facts/equipment_reference.yaml (fandom, StrategyWiki, RPGClassics): the 80 equippables
 gear:
-- ff1: small_dagger
+- orig: small_dagger
   nes: Small Dagger
   slot: weapon
   game: small_knife
-- ff1: large_dagger
+- orig: large_dagger
   nes: Large Dagger
   slot: weapon
   game: large_dagger
-- ff1: silver_knife
+- orig: silver_knife
   nes: Silver Knife
   slot: weapon
   game: mythril_knife
-- ff1: catclaw
+- orig: catclaw
   nes: CatClaw
   slot: weapon
   game: cat_claw
-- ff1: rapier
+- orig: rapier
   nes: Rapier
   slot: weapon
   game: rapier
-- ff1: scimitar
+- orig: scimitar
   nes: Scimitar
   slot: weapon
   game: scimitar
-- ff1: sabre
+- orig: sabre
   nes: Sabre
   slot: weapon
   game: sabre
-- ff1: short_sword
+- orig: short_sword
   nes: Short Sword
   slot: weapon
   game: short_sword
-- ff1: falchon
+- orig: falchon
   nes: Falchon
   slot: weapon
   game: falchion
-- ff1: were_sword
+- orig: were_sword
   nes: Were Sword
   slot: weapon
   game: were_sword
-- ff1: rune_sword
+- orig: rune_sword
   nes: Rune Sword
   slot: weapon
   game: rune_sword
-- ff1: dragon_sword
+- orig: dragon_sword
   nes: Dragon Sword
   slot: weapon
   game: dragon_sword
-- ff1: coral_sword
+- orig: coral_sword
   nes: Coral Sword
   slot: weapon
   game: coral_sword
-- ff1: long_sword
+- orig: long_sword
   nes: Long Sword
   slot: weapon
   game: long_sword
-- ff1: giant_sword
+- orig: giant_sword
   nes: Giant Sword
   slot: weapon
   game: giant_sword
-- ff1: bane_sword
+- orig: bane_sword
   nes: Bane Sword
   slot: weapon
   game: bane_sword
-- ff1: silver_sword
+- orig: silver_sword
   nes: Silver Sword
   slot: weapon
   game: mythril_sword
-- ff1: vorpal
+- orig: vorpal
   nes: Vorpal
   slot: weapon
   game: vorpal_sword
-- ff1: flame_sword
+- orig: flame_sword
   nes: Flame Sword
   slot: weapon
   game: flame_sword
-- ff1: ice_sword
+- orig: ice_sword
   nes: Ice Sword
   slot: weapon
   game: ice_brand
-- ff1: defense
+- orig: defense
   nes: Defense
   slot: weapon
   game: defender
-- ff1: sun_sword
+- orig: sun_sword
   nes: Sun Sword
   slot: weapon
   game: sun_blade
-- ff1: katana
+- orig: katana
   nes: Katana
   slot: weapon
   game: katana
-- ff1: xcalber
+- orig: xcalber
   nes: Xcalber
   slot: weapon
   game: excalibur
-- ff1: masmune
+- orig: masmune
   nes: Masmune
   slot: weapon
   game: masamune
-- ff1: wooden_nunchuck
+- orig: wooden_nunchuck
   nes: Wooden Nunchuck
   slot: weapon
   game: wooden_nunchaku
-- ff1: iron_nunchuck
+- orig: iron_nunchuck
   nes: Iron Nunchuck
   slot: weapon
   game: iron_nunchaku
-- ff1: hand_axe
+- orig: hand_axe
   nes: Hand Axe
   slot: weapon
   game: hand_axe
-- ff1: great_axe
+- orig: great_axe
   nes: Great Axe
   slot: weapon
   game: great_axe
-- ff1: silver_axe
+- orig: silver_axe
   nes: Silver Axe
   slot: weapon
   game: silver_axe
-- ff1: light_axe
+- orig: light_axe
   nes: Light Axe
   slot: weapon
   game: light_axe
-- ff1: iron_hammer
+- orig: iron_hammer
   nes: Iron Hammer
   slot: weapon
   game: hammer
-- ff1: silver_hammer
+- orig: silver_hammer
   nes: Silver Hammer
   slot: weapon
   game: mythril_hammer
-- ff1: thors_hammer
+- orig: thors_hammer
   nes: Thor's Hammer
   slot: weapon
   game: thor_hammer
-- ff1: wooden_staff
+- orig: wooden_staff
   nes: Wooden Staff
   slot: weapon
   game: staff
-- ff1: power_staff
+- orig: power_staff
   nes: Power Staff
   slot: weapon
   game: power_staff
-- ff1: iron_staff
+- orig: iron_staff
   nes: Iron Staff
   slot: weapon
   game: iron_staff
-- ff1: heal_staff
+- orig: heal_staff
   nes: Heal Staff
   slot: weapon
   game: heal_staff
-- ff1: mage_staff
+- orig: mage_staff
   nes: Mage Staff
   slot: weapon
   game: mage_staff
-- ff1: wizard_staff
+- orig: wizard_staff
   nes: Wizard Staff
   slot: weapon
   game: wizard_staff
-- ff1: cloth
+- orig: cloth
   nes: Cloth
   slot: armor
   game: cloth
-- ff1: wooden_armor
+- orig: wooden_armor
   nes: Wooden Armor
   slot: armor
   game:
   - leather_armor
   - wooden_armor
-- ff1: chain_armor
+- orig: chain_armor
   nes: Chain Armor
   slot: armor
   game: chain_mail
-- ff1: iron_armor
+- orig: iron_armor
   nes: Iron Armor
   slot: armor
   game: iron_armor
-- ff1: steel_armor
+- orig: steel_armor
   nes: Steel Armor
   slot: armor
   game: mythril_armor
-- ff1: silver_armor
+- orig: silver_armor
   nes: Silver Armor
   slot: armor
   game: mythril_mail
-- ff1: flame_armor
+- orig: flame_armor
   nes: Flame Armor
   slot: armor
   game: flame_armor
-- ff1: ice_armor
+- orig: ice_armor
   nes: Ice Armor
   slot: armor
   game: ice_armor
-- ff1: opal_armor
+- orig: opal_armor
   nes: Opal Armor
   slot: armor
   game:
   - opal_armor
   - diamond_armor
-- ff1: dragon_armor
+- orig: dragon_armor
   nes: Dragon Armor
   slot: armor
   game: dragon_armor
-- ff1: white_shirt
+- orig: white_shirt
   nes: White Shirt
   slot: armor
   game: white_robe
-- ff1: black_shirt
+- orig: black_shirt
   nes: Black Shirt
   slot: armor
   game: black_robe
-- ff1: copper_bracelet
+- orig: copper_bracelet
   nes: Copper Bracelet
   slot: armor
   game: copper_bracelet
-- ff1: silver_bracelet
+- orig: silver_bracelet
   nes: Silver Bracelet
   slot: armor
   game: silver_armlet
-- ff1: gold_bracelet
+- orig: gold_bracelet
   nes: Gold Bracelet
   slot: armor
   game: gold_armlet
-- ff1: opal_bracelet
+- orig: opal_bracelet
   nes: Opal Bracelet
   slot: armor
   game:
   - opal_armlet
   - diamond_armlet
-- ff1: wooden_shield
+- orig: wooden_shield
   nes: Wooden Shield
   slot: shield
   game: wooden_shield
-- ff1: buckler
+- orig: buckler
   nes: Buckler
   slot: shield
   game: buckler
-- ff1: iron_shield
+- orig: iron_shield
   nes: Iron Shield
   slot: shield
   game: iron_shield
-- ff1: silver_shield
+- orig: silver_shield
   nes: Silver Shield
   slot: shield
   game: mythril_shield
-- ff1: flame_shield
+- orig: flame_shield
   nes: Flame Shield
   slot: shield
   game: flame_shield
-- ff1: ice_shield
+- orig: ice_shield
   nes: Ice Shield
   slot: shield
   game: ice_shield
-- ff1: opal_shield
+- orig: opal_shield
   nes: Opal Shield
   slot: shield
   game: diamond_shield
-- ff1: aegis_shield
+- orig: aegis_shield
   nes: Aegis Shield
   slot: shield
   game: aegis_shield
-- ff1: procape
+- orig: procape
   nes: ProCape
   slot: shield
   game: procape
-- ff1: cap
+- orig: cap
   nes: Cap
   slot: helmet
   game: cap
-- ff1: wooden_helmet
+- orig: wooden_helmet
   nes: Wooden Helmet
   slot: helmet
   game: iron_helm
-- ff1: iron_helmet
+- orig: iron_helmet
   nes: Iron Helmet
   slot: helmet
   game: great_helm
-- ff1: silver_helmet
+- orig: silver_helmet
   nes: Silver Helmet
   slot: helmet
   game: mythril_helm
-- ff1: opal_helmet
+- orig: opal_helmet
   nes: Opal Helmet
   slot: helmet
   game:
   - opal_helm
   - diamond_helm
-- ff1: heal_helmet
+- orig: heal_helmet
   nes: Heal Helmet
   slot: helmet
   game: heal_helmet
-- ff1: ribbon
+- orig: ribbon
   nes: Ribbon
   slot: helmet
   game: ribbon
-- ff1: gloves
+- orig: gloves
   nes: Gloves
   slot: hands
   game: gloves
-- ff1: copper_gauntlet
+- orig: copper_gauntlet
   nes: Copper Gauntlet
   slot: hands
   game: copper_gauntlet
-- ff1: iron_gauntlet
+- orig: iron_gauntlet
   nes: Iron Gauntlet
   slot: hands
   game: iron_gauntlet
-- ff1: silver_gauntlet
+- orig: silver_gauntlet
   nes: Silver Gauntlet
   slot: hands
   game: silver_gauntlet
-- ff1: zeus_gauntlet
+- orig: zeus_gauntlet
   nes: Zeus Gauntlet
   slot: hands
   game: zeus_gauntlet
-- ff1: power_gauntlet
+- orig: power_gauntlet
   nes: Power Gauntlet
   slot: hands
   game: power_gauntlet
-- ff1: opal_gauntlet
+- orig: opal_gauntlet
   nes: Opal Gauntlet
   slot: hands
   game: opal_gauntlet
-- ff1: proring
+- orig: proring
   nes: ProRing
   slot: hands
   game: pro_ring
@@ -384,7 +384,7 @@ keyItems:
 - nes: Canoe
   game: canoe
 spells:
-- ff1: CURE
+- orig: CURE
   level: 1
   school: white
   game: cure
@@ -394,14 +394,14 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: HARM
+- orig: HARM
   level: 1
   school: white
   game: harm
   learnBy:
   - white_mage
   - white_wizard
-- ff1: FOG
+- orig: FOG
   level: 1
   school: white
   game: fog
@@ -411,7 +411,7 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: RUSE
+- orig: RUSE
   level: 1
   school: white
   game: ruse
@@ -420,7 +420,7 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: FIRE
+- orig: FIRE
   level: 1
   school: black
   game: fire
@@ -430,7 +430,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: SLEP
+- orig: SLEP
   level: 1
   school: black
   game: slep
@@ -440,7 +440,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: LOCK
+- orig: LOCK
   level: 1
   school: black
   game: lock
@@ -450,7 +450,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: LIT
+- orig: LIT
   level: 1
   school: black
   game: lit
@@ -460,7 +460,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: LAMP
+- orig: LAMP
   level: 2
   school: white
   game: lamp
@@ -470,7 +470,7 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: MUTE
+- orig: MUTE
   level: 2
   school: white
   game: mute
@@ -480,7 +480,7 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: ALIT
+- orig: ALIT
   level: 2
   school: white
   game: alit
@@ -490,7 +490,7 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: INVS
+- orig: INVS
   level: 2
   school: white
   game: invs
@@ -500,7 +500,7 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: ICE
+- orig: ICE
   level: 2
   school: black
   game: ice
@@ -510,7 +510,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: DARK
+- orig: DARK
   level: 2
   school: black
   game: dark
@@ -520,7 +520,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: TMPR
+- orig: TMPR
   level: 2
   school: black
   game: tmpr
@@ -530,7 +530,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: SLOW
+- orig: SLOW
   level: 2
   school: black
   game: slow
@@ -540,7 +540,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: CUR2
+- orig: CUR2
   level: 3
   school: white
   game: cure2
@@ -550,14 +550,14 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: HRM2
+- orig: HRM2
   level: 3
   school: white
   game: hrm2
   learnBy:
   - white_mage
   - white_wizard
-- ff1: AFIR
+- orig: AFIR
   level: 3
   school: white
   game: afir
@@ -567,14 +567,14 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: HEAL
+- orig: HEAL
   level: 3
   school: white
   game: heal
   learnBy:
   - white_mage
   - white_wizard
-- ff1: FIR2
+- orig: FIR2
   level: 3
   school: black
   game: fir2
@@ -584,7 +584,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: HOLD
+- orig: HOLD
   level: 3
   school: black
   game: hold
@@ -594,7 +594,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: LIT2
+- orig: LIT2
   level: 3
   school: black
   game: lit2
@@ -604,7 +604,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: LOK2
+- orig: LOK2
   level: 3
   school: black
   game: lok2
@@ -614,7 +614,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: PURE
+- orig: PURE
   level: 4
   school: white
   game: pure
@@ -623,14 +623,14 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: FEAR
+- orig: FEAR
   level: 4
   school: white
   game: fear
   learnBy:
   - white_mage
   - white_wizard
-- ff1: AICE
+- orig: AICE
   level: 4
   school: white
   game: aice
@@ -639,7 +639,7 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: AMUT
+- orig: AMUT
   level: 4
   school: white
   game: amut
@@ -647,7 +647,7 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: SLP2
+- orig: SLP2
   level: 4
   school: black
   game: slp2
@@ -657,7 +657,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: FAST
+- orig: FAST
   level: 4
   school: black
   game: fast
@@ -667,7 +667,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: CONF
+- orig: CONF
   level: 4
   school: black
   game: conf
@@ -677,7 +677,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: ICE2
+- orig: ICE2
   level: 4
   school: black
   game: ice2
@@ -687,7 +687,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: CUR3
+- orig: CUR3
   level: 5
   school: white
   game: cure3
@@ -696,7 +696,7 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: LIFE
+- orig: LIFE
   level: 5
   school: white
   game: life
@@ -704,21 +704,21 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: HRM3
+- orig: HRM3
   level: 5
   school: white
   game: hrm3
   learnBy:
   - white_mage
   - white_wizard
-- ff1: HEL2
+- orig: HEL2
   level: 5
   school: white
   game: hel2
   learnBy:
   - white_mage
   - white_wizard
-- ff1: FIR3
+- orig: FIR3
   level: 5
   school: black
   game: fir3
@@ -727,7 +727,7 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: BANE
+- orig: BANE
   level: 5
   school: black
   game: bane
@@ -735,14 +735,14 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: WARP
+- orig: WARP
   level: 5
   school: black
   game: warp
   learnBy:
   - red_wizard
   - black_wizard
-- ff1: SLO2
+- orig: SLO2
   level: 5
   school: black
   game: slo2
@@ -751,21 +751,21 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: SOFT
+- orig: SOFT
   level: 6
   school: white
   game: soft
   learnBy:
   - white_mage
   - white_wizard
-- ff1: EXIT
+- orig: EXIT
   level: 6
   school: white
   game: exit
   learnBy:
   - red_wizard
   - white_wizard
-- ff1: FOG2
+- orig: FOG2
   level: 6
   school: white
   game: fog2
@@ -773,7 +773,7 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: INV2
+- orig: INV2
   level: 6
   school: white
   game: inv2
@@ -781,7 +781,7 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: LIT3
+- orig: LIT3
   level: 6
   school: black
   game: lit3
@@ -789,40 +789,40 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: RUB
+- orig: RUB
   level: 6
   school: black
   game: rub
   learnBy:
   - black_mage
   - black_wizard
-- ff1: QAKE
+- orig: QAKE
   level: 6
   school: black
   game: qake
   learnBy:
   - black_mage
   - black_wizard
-- ff1: STUN
+- orig: STUN
   level: 6
   school: black
   game: stun
   learnBy:
   - black_mage
   - black_wizard
-- ff1: CUR4
+- orig: CUR4
   level: 7
   school: white
   game: cur4
   learnBy:
   - white_wizard
-- ff1: HRM4
+- orig: HRM4
   level: 7
   school: white
   game: hrm4
   learnBy:
   - white_wizard
-- ff1: ARUB
+- orig: ARUB
   level: 7
   school: white
   game: arub
@@ -830,14 +830,14 @@ spells:
   - red_wizard
   - white_mage
   - white_wizard
-- ff1: HEL3
+- orig: HEL3
   level: 7
   school: white
   game: hel3
   learnBy:
   - white_mage
   - white_wizard
-- ff1: ICE3
+- orig: ICE3
   level: 7
   school: black
   game: ice3
@@ -845,68 +845,68 @@ spells:
   - red_wizard
   - black_mage
   - black_wizard
-- ff1: BRAK
+- orig: BRAK
   level: 7
   school: black
   game: brak
   learnBy:
   - black_wizard
-- ff1: SABR
+- orig: SABR
   level: 7
   school: black
   game: sabr
   learnBy:
   - black_wizard
-- ff1: BLND
+- orig: BLND
   level: 7
   school: black
   game: blnd
   learnBy:
   - black_mage
   - black_wizard
-- ff1: LIF2
+- orig: LIF2
   level: 8
   school: white
   game: lif2
   learnBy:
   - white_wizard
-- ff1: FADE
+- orig: FADE
   level: 8
   school: white
   game: fade
   learnBy:
   - white_wizard
-- ff1: WALL
+- orig: WALL
   level: 8
   school: white
   game: wall
   learnBy:
   - white_wizard
-- ff1: XFER
+- orig: XFER
   level: 8
   school: white
   game: xfer
   learnBy:
   - white_wizard
-- ff1: NUKE
+- orig: NUKE
   level: 8
   school: black
   game: nuke
   learnBy:
   - black_wizard
-- ff1: STOP
+- orig: STOP
   level: 8
   school: black
   game: stop
   learnBy:
   - black_wizard
-- ff1: ZAP!
+- orig: ZAP!
   level: 8
   school: black
   game: zap
   learnBy:
   - black_wizard
-- ff1: XXXX
+- orig: XXXX
   level: 8
   school: black
   game: xxxx
