@@ -22,5 +22,8 @@ export interface ClassicClassFields {
   /** Pass RE1 (Remix only, set by the class overlay): how this class handles a weapon family. `attack`, `hit`, `crit`
    *  multiply the weapon's own numbers (rounded down); `hitPercent` replaces the class's hit curve with that family. */
   weaponRules?: Record<string, WeaponRule>;
+  /** Task T2 (Remix records only; access.yaml `offhand`): the weapon families this class may hold as a second weapon
+   *  in the shield slot (`all`: every family). Absent: the slot takes no weapon. */
+  offhandFamilies?: readonly string[] | 'all';
 }
 export interface WeaponRule { attack?: number; hit?: number; crit?: number; hitPercent?: { base: number; growth: number } }

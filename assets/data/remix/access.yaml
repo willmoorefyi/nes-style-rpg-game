@@ -91,6 +91,15 @@ armour:
   circlet: {lines: [monk, white_mage, black_mage, dancer_hero, bard], promoted: []}
   bracers: {lines: [thief, monk, hunter, ronin, arquebusier, fencer, aeronaut, beastmaster, dancer_hero, shaman], promoted: []}
   ring: {all: true}
+# The off-hand slot (task T2 of docs/REMIX_ATTACK_OPEN_ISSUES.md 8; D-RG19, D-RA3): the classes that may hold a second
+# weapon in the shield slot (their Equip row reads "Off hand"), and its families (`all`: every family). The weapon must
+# be one the class may equip at all (`families` above). The barbarian line: any weapon (D-RG10). The blade dancer: a
+# second blade (its fan is an off-hand piece already, `armour.fan`; a knife joins when the dancer line may equip one,
+# task T1). The sky captain: the pistol fired from the other hand. Their base classes stay one-handed.
+offhand:
+  - {lines: [barbarian], families: all}
+  - {promoted: [dancer_hero], families: [sword, knife]}
+  - {promoted: [aeronaut], families: [pistol]}
 classic:
   cloth: {line: anyone}
   ribbon: {line: anyone}
