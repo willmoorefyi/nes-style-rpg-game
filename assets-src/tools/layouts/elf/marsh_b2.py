@@ -6,7 +6,7 @@ Two halves on one map with a rock spine between them; they are joined only throu
 West half: the arrival hall, a peat neck straight down to the fog-filled eel pool (or a boardwalk round by the east
 wall), and the stair down to B3 beside the pool. East half: the arrival room, a gallery north to the ledge, and the
 ledge's boardwalk west to where it has collapsed: the one-way pit to B3; the boat hall off the gallery. Seven
-chests, three in the west half and four in the east (pass S1, S1-4a: FF1's size).
+chests, three in the west half and four in the east (pass S1, S1-4a: the original's size).
 """
 from __future__ import annotations
 
@@ -91,12 +91,12 @@ def build() -> Floor:
         chest("b2_alcove", "mythril_helm", "a Mythril Helm", 4, 43),
         chest("b2_boat", "ether", "an Ether", 38, 21),
         chest("b2_sluice", "power_staff", "a Power Staff", 36, 37),
-        chest("b2_weir", "copper_bracelet", "a Copper Bracelet", 30, 41),    # pass S1 (S1-4a): FF1's size
+        chest("b2_weir", "copper_bracelet", "a Copper Bracelet", 30, 41),    # pass S1 (S1-4a): the original's size
         chest("b2_spur", "hi_potion", "a Hi-Potion", 48, 16),
         chest("b2_sump", "cap", "a Cap", 50, 43),
         # CS-L330 (classic playtest 2026-12-12, rule 44): the drowned scout is gone; no people past the entryway
     ]
-    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U10): FF1's door rooms, unlocked
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U10): the original's door rooms, unlocked
     f.room("eel_keepers", [(25, 12, 31, 20)], [(24, 15), (24, 16)])
     return f
 

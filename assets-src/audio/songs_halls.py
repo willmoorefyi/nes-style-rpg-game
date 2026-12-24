@@ -2,7 +2,7 @@
 Kept, unregistered (`LEGACY`, with songs_legacy_depths.py): nothing here is built; the live `temple` is
 songs_lairs.py.  See songs_field.py for notation.
 
-NES FF1 role (docs/CLASSIC_GAPS_PLAN.md 8): the temple theme (the Temple of Fiends and the Sea Shrine).  Original
+The NES original's role (docs/CLASSIC_GAPS_PLAN.md 8): the temple theme (the Temple of Fiends and the Sea Shrine).  Original
 music.  The castles' theme of that pass is songs_legacy_towns.py; the live `castle` is songs_court.py.
 """
 from __future__ import annotations

@@ -14,7 +14,7 @@ gurgu-b4.yaml, gurgu-b5.yaml.
             between four lava pools to the Ashen Queen, kneeling in a cleft before the crystal's sanctum; her fall (`fir_ashen_falls`)
             relights the fire crystal (FIRE_CRYSTAL_LIT); three alcoves and two gallery notches hold chests
 
-Pass S1 (S1-4c): FF1's size and chance (8/256), as gurgu_upper.py; the queen and her altar stay where they were.
+Pass S1 (S1-4c): the original's size and chance (8/256), as gurgu_upper.py; the queen and her altar stay where they were.
 
 Classic pass tranche C (CS-L261..CS-L264): ClassicFloor (gurgu_common.Floor). Every stair down is walked into from the
 south, so B3's and B4's stand one step north of their arrivals; B4's basalt pillars are drawn columns standing in the
@@ -80,7 +80,7 @@ b3.npcs += [
     chest("forge_pit", "opal_armlet", "an Opal Armlet", 2, 25),
     chest("gallery_east", "hi_potion", "a Hi-Potion", 39, 22),
     chest("gallery_west", "phoenix_down", "a Phoenix Down", 5, 33),
-    chest("gallery_north_cut", "potion", "a Potion", 29, 3),                # pass S1 (S1-4c): FF1's size, more chests
+    chest("gallery_north_cut", "potion", "a Potion", 29, 3),                # pass S1 (S1-4c): the original's size, more chests
     chest("gallery_first_east", "soft", "a Soft", 39, 11),
     chest("gallery_notch", "antidote", "an Antidote", 22, 28),
     chest("gallery_third_east", "ether", "an Ether", 39, 34),
@@ -157,13 +157,13 @@ b4.npcs += [
     chest("maze_doubling", "cabin", "a Cabin", 44, 20),
     chest("maze_alcove", "hi_potion", "a Hi-Potion", 2, 14),
     chest("lava_field", "opal_helm", "an Opal Helm", 22, 24),
-    chest("maze_north_west", "potion", "a Potion", 16, 3),                  # pass S1 (S1-4c): FF1's size, more chests
+    chest("maze_north_west", "potion", "a Potion", 16, 3),                  # pass S1 (S1-4c): the original's size, more chests
     chest("maze_east_notch", "soft", "a Soft", 50, 11),
     chest("maze_hall_notch", "phoenix_down", "a Phoenix Down", 50, 37),
     chest("lava_field_south", "hi_potion", "a Hi-Potion", 11, 35),
     chest("maze_north_east", "antidote", "an Antidote", 37, 3),
     chest("lava_field_east", "ether", "an Ether", 34, 11),
-    chest("maze_flame_shield", "flame_shield", "a Flame Shield", 31, 3),     # pass CG-2 (C5): FF1's Gurgu B4 Flame Shield
+    chest("maze_flame_shield", "flame_shield", "a Flame Shield", 31, 3),     # pass CG-2 (C5): the original's Gurgu B4 Flame Shield
 ]
 b4.write_gurgu("Gurgu Volcano B4: the basalt maze; the short way wades the lava field, the dry way winds round it.",
                {"arrival": [3, 5], "down": [43, 38]}, table=LOWER, bg="magma_temple")
@@ -220,10 +220,10 @@ for pid, x, y in [("fire_idol", 17, 2), ("fire_idol", 24, 11), ("brazier_tall", 
 b5.npcs += [
     chest("court_west", "opal_armor", "Opal Armor", 1, 25),
     chest("court_east", "hi_potion", "a Hi-Potion", 28, 25),
-    chest("court_north_east", "ether", "an Ether", 28, 13),                 # pass S1 (S1-4c): FF1's size, more chests
+    chest("court_north_east", "ether", "an Ether", 28, 13),                 # pass S1 (S1-4c): the original's size, more chests
     chest("court_gallery_notch", "potion", "a Potion", 26, 3),
     chest("court_gallery_west", "soft", "a Soft", 3, 8),
-    chest("court_flame_armor", "flame_armor", "Flame Armor", 1, 13),        # pass CG-2 (C6): FF1's Gurgu B5 Flame Armor
+    chest("court_flame_armor", "flame_armor", "Flame Armor", 1, 13),        # pass CG-2 (C6): the original's Gurgu B5 Flame Armor
     {"id": "ashen_queen", "sprite": "princess", "tint": "#b8573a", "x": 14, "y": 22, "hideIf": WON,
      "dialog": ["A woman in a scorched sun-priest's robe kneels in the cleft, her back to you. Ash settles on her "
                 "shoulders and does not melt.",

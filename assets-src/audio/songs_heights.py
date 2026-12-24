@@ -1,6 +1,6 @@
 """Original compositions (pass CG-5): sky, past.  See songs_field.py for notation.
 
-NES FF1 roles (docs/CLASSIC_GAPS_PLAN.md 8): the floating castle's theme (the Sky Castle) and the theme of the Temple of
+The NES original's roles (docs/CLASSIC_GAPS_PLAN.md 8): the floating castle's theme (the Sky Castle) and the theme of the Temple of
 Fiends of the past (the last dungeon).  Original music.
 """
 from __future__ import annotations

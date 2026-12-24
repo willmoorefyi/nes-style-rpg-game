@@ -65,14 +65,14 @@ f3.npcs += [
     chest("niche_north_west", "ether", "an Ether", 12, 3),
     chest("niche_north_east", "phoenix_down", "a Phoenix Down", 27, 3),
     chest("niche_east", "diamond_armlet", "a Diamond Armlet", 34, 11),
-    chest("copy_room_katana", "katana", "a Katana", 12, 24),                       # pass CG-2 (C19): FF1's Sky 3F
-    chest("instrument_cape", "procape", "a ProCape", 25, 24),   # pass CG-2 (C20): FF1's Sky 3F
+    chest("copy_room_katana", "katana", "a Katana", 12, 24),                       # pass CG-2 (C19): the original's Sky 3F
+    chest("instrument_cape", "procape", "a ProCape", 25, 24),   # pass CG-2 (C20): the original's Sky 3F
     chest("instrument_b", "phoenix_down", "a Phoenix Down", 25, 27),
     # CS-L330 (rule 44): the archivist is gone; the robots stay (the user's ruling)
     {"id": "wnd_ancient_archive", "sprite": "robot_ancient", "x": 30, "y": 19, "dialog": [   # AR-N3: flavour only
         "An old robot, green with age, stands in the corner of the hall. Its eyes brighten as you pass, then dim."]},
 ]
-# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U29, U30, U31): FF1's door rooms, unlocked
+# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U29, U30, U31): the original's door rooms, unlocked
 f3.room("sealed_vault", [(1, 22, 6, 27)], [(2, 21)])
 f3.room("copy_room", [(9, 23, 13, 27)], [(14, 25)])
 f3.room("instrument_room", [(24, 23, 32, 27)], [(23, 25)])
@@ -121,7 +121,7 @@ f4.npcs += [
     {"id": "wnd_ancient_stoker", "sprite": "robot_ancient", "x": 31, "y": 13, "dialog": [   # AR-N3: flavour only
         "The old robot tends the furnace with an empty shovel. It swings it to the fire, and lifts it again."]},
 ]
-# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U32): FF1's door rooms, unlocked
+# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U32): the original's door rooms, unlocked
 f4.room("boiler_room", [(24, 30, 40, 35)], [(30, 29), (31, 29)])
 f4.look(22, 7, "A piston lies snapped in two, its iron scored by something that walks on more feet than a man. The "
         "scoring runs on down the hall.")

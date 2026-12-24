@@ -46,8 +46,8 @@ ENGINE = [{"groups": [{"id": "soldier", "min": 1, "max": 2}], "weight": 20},
           {"groups": [{"id": "dark_fighter", "min": 1}, {"id": "soldier", "min": 0, "max": 1}], "weight": 9},
           {"groups": [{"id": "warmech", "min": 1}, {"id": "air_elemental", "min": 1}], "weight": 1}]
 ENGINE_ZONE = "wnd_d2_engine"
-CHANCE = 8                                     # pass S1 (S1-4f): FF1's dungeon chance, 8/256
-SPIRE_CHANCE = 24                              # FF1's Sky Castle 5F, 24/256 (D-S2)
+CHANCE = 8                                     # pass S1 (S1-4f): the original's dungeon chance, 8/256
+SPIRE_CHANCE = 24                              # The original's Sky Castle 5F, 24/256 (D-S2)
 
 
 SKY = "~"                                      # classic pass E (CS-L300): the open sky, sky_tech's fifth piece

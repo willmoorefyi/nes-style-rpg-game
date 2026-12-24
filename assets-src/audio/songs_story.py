@@ -1,6 +1,6 @@
 """Original compositions (pass CG-5): ending (the opening is songs_front.py since music tranche 3).  See songs_field.py for notation.
 
-NES FF1 roles (docs/CLASSIC_GAPS_PLAN.md 8): the opening theme (the bridge scene, when the journey begins) and the
+The NES original's roles (docs/CLASSIC_GAPS_PLAN.md 8): the opening theme (the bridge scene, when the journey begins) and the
 ending theme (the end card and the epilogue).  Original music; no NES melody is used.
 """
 from __future__ import annotations
