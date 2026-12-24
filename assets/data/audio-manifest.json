@@ -55,7 +55,10 @@
     },
     "ending": "assets/audio/music/ending.ogg",
     "inn": "assets/audio/music/inn.ogg",
-    "keyitem": "assets/audio/music/keyitem.ogg"
+    "keyitem": "assets/audio/music/keyitem.ogg",
+    "sad": "assets/audio/music/sad.ogg",
+    "tension": "assets/audio/music/tension.ogg",
+    "crystal": "assets/audio/music/crystal.ogg"
   },
   "sfx": {
     "cursor-move": "assets/audio/sfx/cursor-move.ogg",

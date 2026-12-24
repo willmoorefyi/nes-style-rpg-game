@@ -93,7 +93,7 @@ Twenty tracks, all original, built by code (`assets-src/audio/songs_*.py`). They
 | The 28 Classic sites play `dungeon` | 130 compiled maps carry `music: dungeon`; `music-map.yaml` has no site rows | A crypt, a windmill works and a forest sound the same. |
 | Every town plays `town` | 80 town maps (Cornelia, Pravoka, Elfheim, Melmond, Crescent Lake, Onrac, Gaia, Lufenia) | The blighted town and the elf town share the cheerful tune. (Tranche 4 gave Elfheim, Melmond and the four far towns their own tracks.) |
 | Shops, inns and houses play `shop` | 51 maps | Acceptable; the inn's rest itself is silent (`InnScene` plays nothing). |
-| Cutscenes | One `music` step in `cutscenes.yaml` (`opening` at the bridge) | No sad, tense or sacred cue exists to call. |
+| Cutscenes | One `music` step in `cutscenes.yaml` (`opening` at the bridge) | No sad, tense or sacred cue exists to call. (Tranche 9 built `sad`, `tension` and `crystal` and their `music` steps: section 13.) |
 | Jingles | Only `victory` and `gameover` | No inn jingle, no key-item fanfare. |
 
 ---
@@ -188,9 +188,9 @@ The track list (section 4) names the motif of every track. The rule of thumb: th
 | `site_grave` | new | Site: crypts, barrows, the haunted castle | 80, 3/4 | G minor | Organ and pizzicato; choir | Pizzicato bass; none | Loss motif; fiend tritone | 63 |
 | `site_wild` | new | Site: woods, mires, oases, eyries | 108 dotted, 6/8 | E Dorian | Flute and oboe in dialogue; harp | Fretless drone and fifth; toms | Party motif, modal | 60 |
 | `site_works` | new | Site: mines, mills, towers, vaults, wrecks | 120, 4/4 | B minor | Pizzicato and music-box machine figure; low oboe | Slap, 2-bar ostinato; closed hat, rim | Crystal figure's rhythm, broken | 64 |
-| `crystal` | new | Sacred place (crystal chambers, shrines) | 60, 4/4 | C Lydian | Choir, harp, music box | Held bass; none | Crystal figure; main theme cell, augmented | 64 |
-| `sad` | new | Sad or tender scene | 66, 3/4 | A minor | Piano alone, then oboe and strings | Held bass; none | Loss motif | 65 |
-| `tension` | new | Tension | 100, 4/4 | C# pedal, chromatic | Tremolo strings, low piano | Timpani pulse | Fiend motif, first three notes, rising by semitones | 62 |
+| `crystal` | new, **built** (tranche 9) | Sacred place (crystal chambers, shrines) | 60, 4/4 | C Lydian | Choir, harp, music box | Held bass; none | Crystal figure; main theme cell, augmented | 64 |
+| `sad` | new, **built** (tranche 9) | Sad or tender scene | 66, 3/4 | A minor | Piano alone, then oboe and strings | Held bass; none | Loss motif | 65 |
+| `tension` | new, **built** (tranche 9) | Tension | 100, 4/4 | C# pedal, chromatic | Tremolo strings, low piano | Timpani pulse | Fiend motif, first three notes, rising by semitones | 62 |
 | `battle` | live, **built** (tranche 1); **demo** `demo_battle` | Battle | 164, 4/4 | A minor | Trumpet lead, strings harmony; brass stabs; pizzicato figure in the bridge | Slap ostinato with a sixteenth pick-up; rock kit (the sampled kit), fill every 4 bars | Main theme cell in the minor (A); party motif in sequence (bridge) | 64, intro 4 bars |
 | `battle_remix` | live, **built** (tranche 1) | Battle (Remix mode) | 176, 4/4 | E minor | Organ lead, trumpet answers; string sixteenths | Slap in sixteenths; double-time kit | Party motif, syncopated | 65, intro 2 bars |
 | `boss` | live, **built** (tranche 1) | Boss (Garland, site bosses) | 152, 4/4 | C minor | Brass octaves; tremolo strings | Galloping slap; timpani with the kick | Fiend motif, first bar, as the bass | 63, intro 4 bars |
@@ -331,7 +331,7 @@ Each is its own task, labelled for the user's sign-off, with a reference page th
 | 6 | Depths | `dungeon`, `cave`, `volcano`, `temple` |
 | 7 | Heights and the end | `sky`, `past`, `ending` |
 | 8 | Sites | `site_grave`, `site_wild`, `site_works` |
-| 9 | Story cues | `sad`, `tension`, `crystal` |
+| 9 | Story cues (built 2026-12-24, section 13) | `sad`, `tension`, `crystal` |
 
 ---
 
@@ -439,3 +439,46 @@ Decisions of the build:
 **The Chaos fight changes track once, at the second interlude.** `chaos_i2` (the rings shatter and the Last Horizon rises) has a `music` step right after its `swap`, so `chaos_final` starts as the last body appears and runs through the Core (F3 and F4 are one body, from 0.40 of the pool to the end: about five of the fight's thirteen median rounds). The Core's own interlude (`chaos_i3`, at 0.15) does not restart it. A fight that starts on the last body (the `chaos_final` and `chaos_interlude_3` scenarios) opens on `chaos_final` by the record. A retry starts again at F1 on `chaos`. `tests/data/interludes.test.ts` holds the scripts and the records together: a form change to a record with another track has exactly that track's `music` step, and no other script has one. Tests: `tests/systems/battleMusic.test.ts`, `tests/data/interludes.test.ts`, `tests/core/enemyRosterValidation.test.ts`, `tests/data/musicTracks.test.ts`.
 
 Check results (`check_tracks.py fiend chaos chaos_final --built --twice`): all three pass; peak -2.9, -3.1, -3.1 dBFS; RMS -16.8, -17.8, -17.1 dBFS; seam jump 0.73 (entry 0.39), 0.21 (entry 0.58), 0.26 (entry 0.30) of an ordinary step (the fiend's loop point carries the kick and the crash, as the battle demo's and the airship's do); energy above 16.5 kHz under -78 dB; two builds byte-identical. No other `.ogg` changed. As in section 6, the composer cannot hear: the tunes are the user's call at sign-off.
+
+---
+
+## 13. Tranche 9 as built: the story cues (2026-12-24)
+
+Three new tracks on the SNES route, in `assets-src/audio/songs_cues.py`. All three are new ids in `MUSIC_NAMES` and the manifest, each looping whole; no other `.ogg` changed.
+
+| Id | BPM, key | Form | Voices | Length | What it is |
+|----|----------|------|--------|--------|------------|
+| `sad` | 66, 3/4, A minor | A 8, A' 8, B 8 | 6 | 65.5 s, whole file | A piano alone states the loss motif in 3/4 (after a breath, C B, up to E; D C, down to A), then a fourth up, hanging on the dominant, over its own broken chords and a left hand that steps down the scale (A G F E, D C B E). The oboe takes the motif over a string pad and a held fretless bass. In the third phrase the oboe sings a falling line with the strings a third and a sixth below, comes back to the motif and ends on the dominant's fifth, which hands back to the piano. No percussion. |
+| `tension` | 100, 4/4, a C# pedal | Pulse 2, six cells of 4 | 8 | 62.4 s, whole file | A timpani pulse in quarters on C# and a low piano ostinato in eighths (C# and its octave, the Phrygian D once a bar) run alone for two bars and never stop. Each cell of four bars: the low piano strikes the fiend motif's first three notes (1, up a tritone, down to 4) twice in the motif's dotted rhythm; from the second cell tremolo strings hold the same three notes, a bar, a bar and two bars. Every cell is a semitone higher (C#, D, Eb, E, F, F#) and a layer fuller: an open fifth under the first three, a diminished chord under the last three, the tremolo an octave up from the fourth, doubled by plain strings from the fifth, the piano in octaves and a timpani roll in the sixth. Then the loop drops back to the pulse. No tune, no kit. |
+| `crystal` | 60, 4/4, C Lydian | A 8, B 8 | 6 | 64.0 s, whole file | The harp plays the crystal figure in sixteenths, a bar a chord, over a choir pad and a held bass; the Lydian fourth is the D chord over the tonic. A music box sings the main theme's first cell at twice its length (E D, C, up to G), then a step higher on the supertonic, as the theme itself does (F# E, D, up to A), and comes down. In the second half the choir carries a slow line and the music box answers twice with the cell. The longest echo of the score (240 ms, feedback 0.5). |
+
+Decisions of the build:
+
+- **The loss motif in 3/4 is two quarters after a rest and a dotted half** (`r C B | E.`): 3.5 says the half notes become dotted halves over two bars; the quarters keep their length and the bar's first beat is a breath, so the sigh still falls on the weak beats.
+- **"Piano alone" is three piano voices** (the tune, the broken chords, the bass line as a left hand); the fretless bass enters with the oboe.
+- **The strings under the oboe are written, not shifted**: a diatonic third below would put G natural under the dominant's G#.
+- **The pedal of `tension` is C#2 on the timpani and the piano**, the lowest timpani note of the score (the opening's is G2); `check_voices.py` holds the patch in tune there.
+- **The cells of `tension` are marked chromatic as a whole** (the track is checked against C# Phrygian; every cell above the first leaves it). Its harmony is two chords only, the open fifth and the diminished triad on C#: the rise is in the lines, the pedal never moves.
+- **The loop of `tension` ends on its loudest bar and starts on its barest**: the drop is the loop's turn, as a tension cue is cut off by the fight or the scene's end more often than it loops.
+- **The music box of `crystal` keeps exact time** (`humanize=0`): jittered early, its first note wrapped to the file's last samples and the seam measured 0.94 of an ordinary step after encoding (the limit is 1); on the beat it is 0.06.
+- **Levels after measuring** (per-track energy before the effects): the piano's left hand of `sad` raised 3 dB (it sat at -30 dB); the ostinato of `tension` lowered 3 dB (it was the loudest part) and its timpani raised 3 dB.
+
+**Where the cues play.** A cutscene's `music` step (`assets/data/cutscenes.yaml`) starts the cue; the field's track comes back on the first free frame after the scene (`fieldMusic.ts`). Seven cutscenes changed:
+
+| Cutscene | Cue, and the line it stands before | Why |
+|----------|------------------------------------|-----|
+| `elf_o_crown_taken` | `tension`, the scene's first step | The false king takes the crown and stops being a man: the threat before the fight with Astos. |
+| `ert_lich_falls` | `sad`, "The Sovereign's crown cracks across" | A death: the Rime Sovereign asks whether his kingdom was still there. |
+| `ert_earth_crystal` | `crystal`, "Shade: I bound the earth's life into this stone" | The earth crystal takes back its light. |
+| `fir_ashen_falls` | `crystal`, "A thread of flame slips from the robe" | The fire crystal kindles (the Ashen Queen's fall, the line before, has no cue: the victory's silence holds). |
+| `wat_drowned_falls` | `sad`, "The king folds down"; then `crystal`, "Behind the throne the dark crystal takes the light" | A death ("I only wanted them to be safe"), then the water crystal's light. |
+| `wnd_seraph_falls` | `crystal`, "The cloudy crystal on the altar shivers" | The wind crystal clears. |
+| `pst_time_gate` | `crystal`, "Four small lights" | The four crystals' light opens the time gate. |
+
+Not given a cue, and why: the `opening` (its host, the party-creation scene's `OpeningSequence`, has no `music` hook; the title track plays through it); the `ending` (its card plays `ending`; tranche 7's); the four rematches and the Death Eye in the past (two lines each, between two fights); the keeper's last line of `pst_time_gate` (a cue for one line); the other boss falls (no death is mourned in them). A boss's own words before a fight are an NPC's dialog, not a cutscene, so `tension` has one use today.
+
+**The field.** No map is a crystal's chamber: each crystal stands on its fiend's floor, which keeps its dungeon's track. The one sacred map of the main quest is Cornelia's wayside shrine (`cornelia-house-shrine`, no encounters, a priest and a save point): a row of `music-map.yaml` gives it `crystal`, before the town rows. The three Classic sites named shrines (the Ember, Frost and Pearl Shrines) are dungeons with encounters and bosses and belong to tranche 8's site rows; they were left alone.
+
+Tests: `tests/data/storyCues.test.ts` (the three tracks at their rows; every cutscene `music` step names a manifest track; the table above, step by step; no other cutscene has a `music` step; the shrine's row), `tests/data/musicMap.test.ts` (Cornelia's other maps keep `town`).
+
+Check results (`check_tracks.py sad tension crystal --built --twice`): all three pass; peak -3.0, -2.9, -3.0 dBFS; RMS -17.7, -19.1, -17.5 dBFS; seam jump 0.25, 0.17, 0.06 of an ordinary step; energy above 16.5 kHz under -87 dB; two builds byte-identical. No other `.ogg` changed. As in section 6, the composer cannot hear: the tunes are the user's call at sign-off.

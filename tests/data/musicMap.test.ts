@@ -48,7 +48,8 @@ describe('CG-5: the music map', () => {
     const all = IDS.filter((id) => id === family || id.startsWith(`${family}-`));
     const castle = all.filter((id) => id.startsWith(`${family}-castle`));
     const shops = all.filter((id) => SHOP.test(id));
-    const town = all.filter((id) => !castle.includes(id) && !shops.includes(id));
+    // music tranche 9: Cornelia's wayside shrine is a sacred place and plays `crystal` (tests/data/storyCues.test.ts)
+    const town = all.filter((id) => !castle.includes(id) && !shops.includes(id) && id !== 'cornelia-house-shrine');
     expect(town).toContain(family);
     expect(town.length, 'houses').toBeGreaterThan(1);
     expect(tracksOf(town)).toEqual(new Set([track]));
