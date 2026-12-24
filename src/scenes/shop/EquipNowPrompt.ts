@@ -1,5 +1,5 @@
 import { BitmapText } from 'pixi.js';
-import type { ItemData } from '../../types/index.js';
+import type { EquipmentSlot, ItemData } from '../../types/index.js';
 import type { Character } from '../../entities/Character.js';
 import type { Inventory } from '../../entities/Inventory.js';
 import type { InputManager } from '../../core/InputManager.js';
@@ -9,6 +9,7 @@ import { Menu, type MenuItem } from '../../ui/Menu.js';
 import { nesStyle } from '../../ui/NESFont.js';
 import { equipFromBag, slotOf } from '../../entities/EquipmentRules.js';
 import { compareEquip } from '../shopComparison.js';
+import { HAND_BACK, WHICH_HAND_TITLE, bestHandIndex, comparisonText, handRows, handsFor, signedDiff } from './equipHands.js';
 import { LINE_HEIGHT, MENU_LINE_HEIGHT, WINDOW_PADDING } from '../../core/LayoutConstants.js';
 import { DETAIL_RECT } from './shopLayout.js';
 
@@ -44,20 +45,19 @@ export function equipPromptHeight(members: number): number {
   return 2 * WINDOW_PADDING + LINE_HEIGHT + 16 + (members + 1) * MENU_LINE_HEIGHT;
 }
 
-/** A member can take the item now: the class and slot fit, and they don't already wear one. */
+export { signedDiff };
+
+/**
+ * A member can take the item now: the class and slot fit, and they don't already wear one (a two-weapon class with
+ * one in the main hand can still take a second in the off hand: `handsFor`).
+ */
 export function canTakeNow(c: Character, item: ItemData): boolean {
-  const slot = slotOf(item);
-  return slot !== null && c.canEquipIn(slot, item) && c.getEquipped(slot)?.id !== item.id;
+  return handsFor(c, item).length > 0;
 }
 
 /** Whether buying `item` should offer "Equip it now?": it is gear and someone can take it. */
 export function offersEquipNow(item: ItemData, party: readonly Character[]): boolean {
   return party.some((c) => canTakeNow(c, item));
-}
-
-/** The signed change shown at the end of a row: "+4", "-4", "0" (as the comparison panel). */
-export function signedDiff(diff: number): string {
-  return diff > 0 ? `+${diff}` : diff < 0 ? `${diff}` : '0';
 }
 
 /**
@@ -66,13 +66,12 @@ export function signedDiff(diff: number): string {
  * downgrades anyone.
  */
 export function bestTakerIndex(item: ItemData, party: readonly Character[]): number {
-  const slot = slotOf(item);
   let best = party.length;
   let bestDiff = 0;
-  if (!slot) return best;
   party.forEach((c, i) => {
-    if (!canTakeNow(c, item)) return;
-    const diff = compareEquip(c, item, slot).diff;
+    const hands = handsFor(c, item);
+    if (hands.length === 0) return;
+    const diff = compareEquip(c, item, hands[0]).diff;
     if (diff > bestDiff) { best = i; bestDiff = diff; }
   });
   return best;
@@ -83,10 +82,14 @@ export function bestTakerIndex(item: ItemData, party: readonly Character[]): num
  * reads `FGHTR  ATK 19→15  -4`), the members who can't take it greyed, and "Not now" last. The cursor starts on
  * the biggest gain, or on "Not now" when nobody gains. A pick equips the copy from the bag (`equipFromBag`, the worn
  * item goes back to the bag); the prompt repeats while bought copies remain and another member can take one.
+ *
+ * Remix: a two-weapon class with its main hand filled is asked "Which hand?" (`equipHands.ts`): a row per hand with
+ * its own comparison, and "Back" (as cancel) to the members.
  */
 export class EquipNowPrompt extends Window {
   private menu!: Menu;
   private rows: MenuItem[] = [];
+  private readonly title: BitmapText;
   private copies: number;
   private done = false;
 
@@ -96,9 +99,9 @@ export class EquipNowPrompt extends Window {
       height: equipPromptHeight(prompt.party.length),
     });
     this.copies = prompt.copies;
-    const title = new BitmapText({ text: prompt.title ?? EQUIP_NOW_TITLE, style: nesStyle() });
-    title.position.set(this.contentX, this.contentY);
-    this.addChild(title);
+    this.title = new BitmapText({ text: '', style: nesStyle() });
+    this.title.position.set(this.contentX, this.contentY);
+    this.addChild(this.title);
     this.build();
   }
 
@@ -119,36 +122,56 @@ export class EquipNowPrompt extends Window {
     if (!this.done) this.menu.update(input);
   }
 
+  /** The member rows. */
   private build(): void {
-    if (this.menu) this.removeChild(this.menu);
     const { item, party } = this.prompt;
     const slot = slotOf(item);
     const nameWidth = Math.max(0, ...party.map((c) => c.name.length));
     this.rows = party.map((c, i) => {
       const name = c.name.padEnd(nameWidth);
       if (!slot || !c.canEquipIn(slot, item)) return { label: `${name}  can't equip`, value: String(i), enabled: false };
-      if (!canTakeNow(c, item)) return { label: `${name}  equipped`, value: String(i), enabled: false };
-      const cmp = compareEquip(c, item, slot);
-      return { label: `${name}  ${cmp.label} ${cmp.now}→${cmp.next}  ${signedDiff(cmp.diff)}`, value: String(i) };
+      const hands = handsFor(c, item);
+      if (hands.length === 0) return { label: `${name}  equipped`, value: String(i), enabled: false };
+      return { label: `${name}  ${comparisonText(compareEquip(c, item, hands[0]))}`, value: String(i) };
     });
     this.rows.push({ label: this.prompt.lastRow ?? NOT_NOW, value: '' });
+    this.showMenu(this.prompt.title ?? EQUIP_NOW_TITLE, bestTakerIndex(item, party), (v) => this.pickMember(v), () => this.finish());
+  }
+
+  /** "Which hand?" for a member with more than one (Remix: a two-weapon class with its main hand filled). */
+  private buildHands(member: Character, hands: readonly EquipmentSlot[]): void {
+    const { item } = this.prompt;
+    this.rows = handRows(member, item, hands).map((label, i) => ({ label, value: String(i) }));
+    this.rows.push({ label: HAND_BACK, value: '' });
+    const pick = (v: string): void => { if (v === '') this.build(); else this.equip(member, hands[Number(v)]); };
+    this.showMenu(WHICH_HAND_TITLE, bestHandIndex(member, item, hands), pick, () => this.build());
+  }
+
+  private showMenu(title: string, initialIndex: number, onPick: (value: string) => void, onCancel: () => void): void {
+    if (this.menu) this.removeChild(this.menu);
+    this.title.text = title;
     this.menu = new Menu({
       items: this.rows,
       x: this.contentX,
       y: this.contentY + LINE_HEIGHT + 16,
-      initialIndex: bestTakerIndex(item, party),
+      initialIndex,
       eventBus: this.prompt.eventBus,
-      onSelect: (row) => this.pick(row.value),
-      onCancel: () => this.finish(),
+      onSelect: (row) => onPick(row.value),
+      onCancel,
     });
     this.addChild(this.menu);
   }
 
-  private pick(value: string): void {
+  private pickMember(value: string): void {
+    const member = value === '' ? undefined : this.prompt.party[Number(value)];
+    const hands = member ? handsFor(member, this.prompt.item) : [];
+    if (!member || hands.length === 0) { this.finish(); return; }
+    if (hands.length > 1) this.buildHands(member, hands);
+    else this.equip(member, hands[0]);
+  }
+
+  private equip(member: Character, slot: EquipmentSlot): void {
     const { item, party, inventory } = this.prompt;
-    const member = value === '' ? undefined : party[Number(value)];
-    const slot = slotOf(item);
-    if (!member || !slot) { this.finish(); return; }
     const result = equipFromBag(member, slot, item, inventory);
     if (!result.ok) { this.finish(result.message); return; }
     this.copies--;
