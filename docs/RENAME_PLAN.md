@@ -1,6 +1,6 @@
 # Rename plan: the game becomes "Terminal Fantasy" (pass RN)
 
-Status: **plan only, awaiting the user's approval and answers to the scope questions (section 4).** Nothing is renamed by this document. The user's request of 2026-12-23: rename the game "Terminal Fantasy" and scrub every reference to "Final Fantasy".
+Status: **approved by the user on 2026-12-24, with every recommendation of section 4 and one change (the title screen's subtitle, section 4 "Rulings").** Nothing is renamed by this document; the steps of section 5 are filed as factory tasks. The user's request of 2026-12-23: rename the game "Terminal Fantasy" and scrub every reference to "Final Fantasy".
 
 Counts were measured on 2026-12-24 with `git grep -I` over the 12,819 tracked files of this repo (about 5,800 of them text). They are "lines / files". The render cache `assets-src/gen/cache/` (hash file names that happen to contain `ff1`) and `package-lock.json` are left out unless said. A step re-measures before it starts; the guard test (section 6) is the real count from then on.
 
@@ -67,7 +67,7 @@ Not checked: the list of worktrees (`git worktree list` was refused in the sandb
 
 | # | Kind | Old | New | How |
 |---|------|-----|-----|-----|
-| 1 | Title screen | `FINAL FANTASY` | `TERMINAL FANTASY` (the subtitle "Warriors of Light" stays, question 2) | Mechanical (1 line, plus `tests/scenes/TitleScene.test.ts` if it reads the text) |
+| 1 | Title screen | `FINAL FANTASY` | `TERMINAL FANTASY`, and the subtitle `Warriors of Light` becomes `Beyond the Shell` (the user's ruling, 2026-12-24; only the title screen's subtitle: the phrase stays in dialog and data, question 2) | Mechanical (2 lines, plus `tests/scenes/TitleScene.test.ts` if it reads the text) |
 | 2 | HTML title, `aria-label` | `FF1-Style RPG`, `FF1-Style RPG Game` | `Terminal Fantasy`, `Terminal Fantasy game` | Mechanical |
 | 3 | Package name | `ff1-rpg` | `terminal-fantasy` | Mechanical (`npm install` rewrites the lock file's two lines) |
 | 4 | Storage keys | `ff1_save_`, `ff.settings`, `ff1_controlsSeen`, `ff1_trace`, `ff.debug.sandbox` | `tf.save.`, `tf.settings`, `tf.controlsSeen`, `tf.trace`, `tf.debug.sandbox` | Mechanical in source; the 23 tests that write the literal import the exported constant instead |
@@ -84,7 +84,22 @@ Not checked: the list of worktrees (`git worktree list` was refused in the sandb
 | 15 | launchd agents | `dev.ffgame.factory`, `dev.ffgame.factory-site`, `dev.ffgame.verify` | `dev.terminalfantasy.factory`, `dev.terminalfantasy.factory-site`, `dev.terminalfantasy.verify` | Tools repo: three labels, then uninstall and install |
 | 16 | The tools repo | defaults `personal/ff-game`, `FF_REPO`, `research/steps/ff1_*.py`, the prompt style "like Final Fantasy VI" | `personal/terminal-fantasy`, removed, `orig_*.py`, "like 16-bit console RPGs" | Its own task in the tools repo; `deprecated/` (107 files) is parked material and is left or deleted, not edited |
 
-## 4. Scope questions (the user decides; each has a recommendation)
+## 4. Scope questions (answered 2026-12-24)
+
+### Rulings
+
+The user approved the plan as written on 2026-12-24 and took option A of every question below:
+
+| Question | Ruling |
+|----------|--------|
+| 1. Citing the original | A: "the original" everywhere; the real title, URLs and outside tools' names only in the bibliography (`docs/orig-facts/`, the header of `orig-manifest.yaml`) |
+| 2. Classic proper names | A: out of scope, they stay. **One change, the user's note:** the title screen's subtitle "Warriors of Light" becomes "Beyond the Shell"; the rest is kept (the phrase elsewhere in dialog, data and documents is not touched) |
+| 3. Folder and remote | A: the folder becomes `~/personal/terminal-fantasy` as the last step, by the user with the factory stopped; the remote is left |
+| 4. Git history | A: not rewritten |
+| 5. `~/temp/ff-game` | A: left everywhere; the guard exempts this one pattern |
+| 6. The token for `ff1` | A: `orig` |
+
+The questions as they were asked:
 
 1. **May the original game still be cited as a design reference?** A: yes, in a neutral form ("the original") everywhere, and its real title, URLs and the names of outside tools survive only in the bibliography (`docs/orig-facts/`, 8 files, and the header of `orig-manifest.yaml`), which is the guard's one permanent exemption. B: scrub the bibliography too (the facts lose their sources and URLs). C: scrub only what a player or a tool sees (title, HTML title, package, keys, file names) and leave `FF1` in documents and comments. **Recommend A**: the design work stays traceable to its sources and the words are gone from everything else.
 2. **Classic proper names in content** (towns, bosses, spells, classes, "Warriors of Light"). A: out of scope, as the standing rule says (classic names and lines are not defects). B: in scope, as a separate later pass with its own plan (hundreds of files: maps, quest data, dialog, tests, art ids). **Recommend A**.
@@ -99,9 +114,9 @@ Each step is one branch that passes `npm run play` by itself, lowers the guard's
 
 | Step | What | Size | Mechanical? | What could break |
 |------|------|------|-------------|------------------|
-| 0 | The user answers section 4. This document is updated with the rulings | 1 | n/a | Nothing |
+| 0 | The user answers section 4. This document is updated with the rulings (**done 2026-12-24**) | 1 | n/a | Nothing |
 | 1 | **The guard** (section 6): `tests/data/renameGuard.test.ts` and its allowlist, recorded from the tree as it is. Nothing is renamed | 2 new | Yes | Nothing: the allowlist starts at today's counts. Every branch open at that time that adds a new occurrence fails the gate after it merges mainline in; that is the point |
-| 2 | **What a player or a browser sees**: the title, the HTML title, the `aria-label`, the package name, `README.md`'s first screen, the five storage keys (tests import the constants) | about 35 (5 source, 23 tests, `index.html`, `package.json`, the lock file, README, 2 guides) | Yes | Existing saves, the settings, the "controls seen" flag and the debug sandbox's last configuration are lost once (saves are not preserved yet, so no migration is written). Browser scripts in documents that seed `ff1_save_0` are updated in step 7 |
+| 2 | **What a player or a browser sees**: the title and its new subtitle "Beyond the Shell", the HTML title, the `aria-label`, the package name, `README.md`'s first screen, the five storage keys (tests import the constants) | about 35 (5 source, 23 tests, `index.html`, `package.json`, the lock file, README, 2 guides) | Yes | Existing saves, the settings, the "controls seen" flag and the debug sandbox's last configuration are lost once (saves are not preserved yet, so no migration is written). Browser scripts in documents that seed `ff1_save_0` are updated in step 7 |
 | 3 | **Environment variables**: `FFG_*`, `FF_YAML_CACHE*`, `FF_REPO` | about 14 | Yes | A shell or a tools-repo script that still exports the old name is silently ignored. The tools repo is searched for each name first; its change lands in the same window (step 8) |
 | 4 | **File and folder names** (the 24 paths of row 11) and every reference to them | about 24 renamed, about 107 edited | Yes | `tests/tiers.ts` lists four of the tests (a missed name moves a verify test into the `play` project: the file-budget guard shows it); `scripts/play.sh` `QUEST_PATHS` (a miss stops the quest step running on a travel-data change); `scripts/verify.sh` and the nightly (`steps_ff1_base.json`); the tools repo's `research/steps/stepsenv.py` and `msr/int.sh`. Run `npm run travel` and `npm run grind-fit -- --check` on this step as well as the gate. Open branches that touch these files conflict: merge this step between batches |
 | 5 | **Identifiers and data keys** (row 10): the travel leg and dungeon field, its YAML keys, the worldgen Python, `tests/data/origTables.ts` | about 40 | Yes | The YAML keys and the TypeScript field must change together (schema validation and `npm run travel` fail loudly if not). Touches `src/progression/**`, so the gate runs `quest --strict` |
@@ -132,7 +147,7 @@ Total in this repo: about 600 files touched, 24 renamed, 2 new, no behaviour cha
 
 ## 7. What changes for a player and for the tools
 
-- The title screen, the browser tab and the canvas label read "Terminal Fantasy".
+- The title screen, the browser tab and the canvas label read "Terminal Fantasy"; the title screen's subtitle reads "Beyond the Shell".
 - Saves, settings and the "controls seen" flag made before step 2 are not read afterwards (new keys, no migration: saves are not preserved yet).
 - `TF_GAME_REPO`, `TF_WIP_DIR` and the npm script names do not change. `npm run grind-fit -- --check` takes the renamed base file.
 - Nothing in the game's rules, data values, maps or art changes.
