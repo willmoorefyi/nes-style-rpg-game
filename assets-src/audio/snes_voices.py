@@ -48,6 +48,8 @@ class Patch:
     scoop_t: float = 0.04
     thump: float = 0.0                # level of the attack transient (chiff, bow, hammer, slap)
     thump_hz: tuple = (800.0, 5000.0)
+    trem: float = 0.0                 # tremolo depth (0..1): the bow's fast re-strokes, a driver effect like vibrato
+    trem_rate: float = 13.0
     gain: float = 1.0
 
 
@@ -168,6 +170,8 @@ def voice(name: str):
             m = 1.0 - np.exp(-t / max(p.xfade, 1e-3))
             sig = sig * (1.0 - m) + _play(soft, pos) * m
         sig = sig * envelope(n, dur, p)
+        if p.trem:
+            sig = sig * (1.0 - p.trem * (0.5 - 0.5 * np.cos(TWO_PI * p.trem_rate * t)) ** 2)
         if p.thump:
             th = _thump(name)
             k = min(len(th), n)
@@ -214,6 +218,20 @@ PATCHES = {
     "choir": Patch(lambda k, f: k ** -1.2 * (0.25 + _bump(f, 650, 180) + 0.8 * _bump(f, 1100, 220)
                                               + 0.5 * _bump(f, 2700, 350)),
                    cycles=128, detune=((-1, 0.8), (1, 0.8)), a=0.22, d=0.2, s=0.9, r=0.5, vib=0.004, vib_rate=4.8),
+    # the patches of the engine tranche (MUSIC_PLAN 8, task 0)
+    "tremolo": Patch(lambda k, f: k ** -1.0 * (1 + 1.8 * _bump(f, 2800, 900)) * _roll(f, 5600), cycles=128,
+                     detune=((-1, 0.8), (1, 0.8)), a=0.05, d=0.2, s=0.9, r=0.22, trem=0.72, trem_rate=13.0,
+                     thump=0.06, thump_hz=(1500.0, 6000.0)),
+    "pipeorgan": Patch(lambda k, f: np.select([k == 1, k == 2, k == 3, k == 4, k == 5, k == 6, k == 8, k == 12, k == 16],
+                                              [1, .9, .45, .7, .2, .35, .45, .2, .15], 0) * _roll(f, 6000),
+                       cycles=128, detune=((1, 0.3),), a=0.035, d=0.05, s=1.0, r=0.16, thump=0.2,
+                       thump_hz=(1100.0, 5200.0)),
+    "clarinet": Patch(lambda k, f: np.where(k % 2 == 1, k ** -1.15, 0.07 * k ** -1.0) * (1 + _bump(f, 1500, 600))
+                      * _roll(f, 3600), a=0.045, d=0.1, s=0.88, r=0.11, vib=0.003, vib_rate=5.0, vib_delay=0.3,
+                      thump=0.03, thump_hz=(900.0, 3000.0), gain=0.9),
+    "glock": Patch(None, ratios=((1.0, 1.0), (2.75, 0.5), (5.375, 0.22), (8.875, 0.1)),
+                   soft=lambda k, f: (k == 1) * 1.0, xfade=0.12, cycles=8, a=0.001, d=0.02, s=1.0, fall=0.45, r=0.3,
+                   thump=0.07, thump_hz=(3000.0, 9000.0), gain=0.85),
     # plucked and struck: a bright loop that fades into a dull one, under a falling envelope
     "harp": Patch(lambda k, f: k ** -1.0, soft=lambda k, f: k ** -1.6, xfade=0.35, a=0.002, d=0.02, s=1.0, fall=0.85,
                   r=0.28, thump=0.05, thump_hz=(1500.0, 5000.0)),

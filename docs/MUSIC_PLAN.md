@@ -161,7 +161,7 @@ The track list (section 4) names the motif of every track. The rule of thumb: th
 
 ## 4. The track list
 
-35 tracks: the 20 live ids (to be recomposed on the SNES route, one tranche at a time, each on the user's sign-off) and 15 new ids for the gaps of section 2. "Len" is the planned length of the looped body in seconds; every loop is 60 s or more; one-shots are marked. Loop point: the whole file loops today (the last bar hands back to bar 1, and an introduction is written so that it works as the turn-around); tracks marked "intro" want the `loopStart` of 5.4 once the engine has it. Tracks marked **demo** are built (section 7).
+35 tracks: the 20 live ids (to be recomposed on the SNES route, one tranche at a time, each on the user's sign-off) and 15 new ids for the gaps of section 2. "Len" is the planned length of the looped body in seconds; every loop is 60 s or more; one-shots are marked. Loop point: a track marked "whole file" loops whole (the last bar hands back to bar 1); a track marked "intro" sets `intro_bars` and loops from the end of its introduction (the `loopStart` of 5.4, built by the engine tranche), and its "Len" is the loop without the introduction. Tracks marked **demo** are built (section 7).
 
 | Id | Status | Type | BPM, metre | Key | Lead / backing | Bass and drums | Motif | Len, loop |
 |----|--------|------|-----------|-----|----------------|----------------|-------|-----------|
@@ -191,7 +191,7 @@ The track list (section 4) names the motif of every track. The rule of thumb: th
 | `crystal` | new | Sacred place (crystal chambers, shrines) | 60, 4/4 | C Lydian | Choir, harp, music box | Held bass; none | Crystal figure; main theme cell, augmented | 64 |
 | `sad` | new | Sad or tender scene | 66, 3/4 | A minor | Piano alone, then oboe and strings | Held bass; none | Loss motif | 65 |
 | `tension` | new | Tension | 100, 4/4 | C# pedal, chromatic | Tremolo strings, low piano | Timpani pulse | Fiend motif, first three notes, rising by semitones | 62 |
-| `battle` | live, **demo** `demo_battle` | Battle | 164, 4/4 | A minor | Trumpet lead, strings harmony; brass stabs; pizzicato figure in the bridge | Slap ostinato with a sixteenth pick-up; rock kit, fill every 4 bars | Main theme cell in the minor (A); party motif in sequence (bridge) | 64, whole file |
+| `battle` | live, **demo** `demo_battle` | Battle | 164, 4/4 | A minor | Trumpet lead, strings harmony; brass stabs; pizzicato figure in the bridge | Slap ostinato with a sixteenth pick-up; rock kit, fill every 4 bars | Main theme cell in the minor (A); party motif in sequence (bridge) | 64, intro 4 bars |
 | `battle_remix` | new | Battle (Remix mode) | 176, 4/4 | E minor | Organ lead, trumpet answers; string sixteenths | Slap in sixteenths; double-time kit | Party motif, syncopated | 60, intro 2 bars |
 | `boss` | live | Boss (Garland, site bosses) | 152, 4/4 | C minor | Brass octaves; tremolo strings | Galloping slap; timpani with the kick | Fiend motif, first bar, as the bass | 63, intro 4 bars |
 | `fiend` | new | Boss (the four fiends) | 150 dotted, 12/8 | D minor | Organ and brass; choir stabs | Fiend motif as an eighth-note ostinato; toms, timpani | Fiend motif in full; main theme cell, broken off | 64, intro 4 bars |
@@ -218,7 +218,11 @@ No recorded sample enters the repository. A voice is built the way a cartridge's
 - **Plucked and struck voices** (harp, pizzicato, piano, music box, timpani, slap bass) cross-fade from a bright loop to a dull one under the falling envelope; inharmonic ones (music box, timpani) place partials at fractional ratios in an 8-period loop.
 - **Attack transients** (chiff, bow, hammer, slap, timpani thump) are a fixed 50 ms burst per patch.
 
-Fifteen patches are registered as instruments `s_<name>`: `strings, brass, trumpet, horn, flute, oboe, organ, choir, harp, pizz, piano, musicbox, timpani, slap, fretless`. The drum kit is the existing one (`instruments.DRUMS`), dulled by the output band. To grow: a tremolo-strings patch, a pipe-organ patch with a chiff, a clarinet, a glockenspiel, hand percussion (tambourine, rim), and a kit rebuilt as one-shot samples through the same interpolator.
+Fifteen patches are registered as instruments `s_<name>`: `strings, brass, trumpet, horn, flute, oboe, organ, choir, harp, pizz, piano, musicbox, timpani, slap, fretless`. The engine tranche (section 8, task 0) added four more: `s_tremolo` (the string ensemble under a 13 Hz bow tremolo, a driver effect like vibrato: `Patch.trem`), `s_pipeorgan` (a principal chorus with a mixture and a chiff, no vibrato), `s_clarinet` (odd harmonics, a dark low register) and `s_glock` (a struck bar: partials at 1, 2.75, 5.375 and 8.875, a fast fall).
+
+**The kit** (`assets-src/audio/snes_kit.py`). A track whose instrument is `kit` plays one-shot samples: each drum is built once at the notional 32 kHz (sines and shaped noise, seeded by its name), and played from its start to its end through the same Gaussian interpolator at a pitch ratio, as a cartridge's kit was. The three toms are one tom sample at three pitches; the timpani lane takes its pitch from the track. The lanes keep the letters of the old kit (`k s h H 1 2 3 T C`), so a `Drums` pattern plays on either, and add the hand percussion: `t` tambourine, `r` rim. The live tracks and the three demos stay on the synthesised kit (`drums`, `instruments.DRUMS`); a tranche moves its tracks to `kit` when it writes them.
+
+**Checks and test phrases.** `python3 -I assets-src/audio/check_voices.py` plays every patch on notes a fourth apart across its zones and fails one that sounds more than 6 cents from the pitch asked for (the one-sided chorus of brass, horn and pipe organ sits 2 to 4 cents sharp by design), and checks that the kit's one-shots end in silence and build the same twice; it runs in the play gate (`tests/data/musicTracks.test.ts`). `songs_phrases.py` holds a few bars for each new voice and for the kit (`phrase_tremolo`, `phrase_pipeorgan`, `phrase_clarinet`, `phrase_glock`, `phrase_kit`, and `phrase_kit_old`, the same beat on the old kit): they are built only by name, never into `assets/`, and `listen.py` plays them.
 
 ### 5.2 The mix: the console's output (built: `Song.band_limit`, the echo of `synth.echo`)
 
@@ -233,11 +237,16 @@ To grow: the 8-tap echo filter as its own stage, per-track echo sends as a level
 
 A song that sets `max_voices=8` fails to build when more than eight notes are held at once by their written gates (a chord counts each note, a drum hit one). The arranger's budget is written in the song: 1 lead + 1 harmony + 2 stab voices + 1 bass + 3 kit voices is a full battle bar. Release tails and the echo are not counted (the console's release also rang on while the sequence moved on, but only until the same channel's next key-on: ours may overlap by the release time, a known liberty).
 
-### 5.4 The score format (built: `music.py`'s DSL; to grow: `loopStart`)
+### 5.4 The score format (built: `music.py`'s DSL, `Song.intro_bars`)
 
 A track is one Python function returning a `Song` in a `songs_*.py` module under `assets-src/audio/`: tempo, bar length, scale, a `Track` list (instrument, pan, gain, bus), and `Section`s, each with a chord string and a part per track. Melodies are note strings (`"B5:4. A5:8 G5:4 D6:4"`); accompaniments are generators that follow the chords (`Pad`, `Arp`, `Bass`, `Stab`, `Drums`, and `Fig` for a written broken-chord figure such as the crystal figure). The theory check refuses a melody note outside the scale and the chord unless it is marked `!`. A new SNES-route song spreads `SNES = dict(band_limit=16000.0, max_voices=8)` into its `Song`. Modules stay small: one to three songs each.
 
-**Loop points.** Today the game loops the whole buffer, and the renderer makes that seamless (tails wrap round the end; the length is a multiple of 256 samples so the Vorbis decoder adds no gap). That forces every introduction to be heard again on each loop. The engine tranche (section 8, task 0) adds an optional `loopStart` in seconds beside a track in the manifest, which `AudioManager` passes to the buffer source, and a `Song.intro_bars` from which the build writes it; the renderer then wraps tails to the loop start instead of to zero.
+**Loop points.** A track loops whole unless its song sets `intro_bars` (built by the engine tranche, task 0 of section 8). A whole-file loop is rendered circularly: tails wrap round the end, and the length is a multiple of 256 samples so the Vorbis decoder adds no gap. With `intro_bars = n` the first n bars are heard once and the track loops from their end:
+
+- **The renderer** (`music_render.render_song`) renders two spans. The body, from the loop start to the end, is circular in itself: its note tails, echo and reverb wrap to the loop start, not to zero, so the jump from the last sample to the loop start is as clean as a whole-file loop's. The introduction is rendered straight, and its last 30 ms cross-fade into the body's own last 30 ms, so the first pass enters the loop exactly as every later pass does. What the introduction would still ring after the loop start is dropped: the tail of the body's last bar stands in its place, as on every later pass. (One buffer cannot hold both; this choice keeps the seam that is heard on every loop exact.)
+- **The build** writes the loop start in seconds beside the track: a manifest entry becomes `{"path": "...", "loopStart": 5.853651}` in place of the plain path (a plain path stays valid and means the whole file loops). A track that is in no manifest (a demo) is recorded in `assets/audio/music/loop-starts.json`.
+- **The game** (`AudioManager.playMusic`) starts the source at 0 and sets the looping buffer source's `loopStart` and `loopEnd` (the end of the buffer) from the entry; a one-shot ignores it.
+- **The check** (`check_tracks.py --built`) measures the seam from the last sample to the loop start, that the recorded loop start is the score's, and that the step where the introduction enters the loop is an ordinary one. The 60 s rule counts the loop without its introduction.
 
 ### 5.5 Determinism (built)
 
@@ -250,18 +259,20 @@ A track is one Python function returning a `Song` in a `songs_*.py` module under
 | Check | Where | Rule |
 |-------|-------|------|
 | Voices | score, in the play gate | At most `max_voices` (8) notes at once. |
-| Length | score, in the play gate | A loop is 60 s or more and a multiple of 256 samples. |
+| Length | score, in the play gate | A loop (the file less its introduction) is 60 s or more; the file is a multiple of 256 samples. |
 | Theory | score, in the play gate and at build | No unmarked melody note outside scale and chord. |
 | File | `--built` | The decoded length is the score's, to 50 ms. |
 | Clipping | `--built` | Decoded peak under -2.5 dBFS. |
-| Loop seam | `--built` | The jump across the loop point is smaller than the track's own ordinary sample steps, and the last 10 ms are within 18 dB of the median level (no hole). |
+| Loop seam | `--built` | The jump across the loop point (from the last sample to sample 0, or to the loop start of a song with `intro_bars`) is smaller than the track's own ordinary sample steps, and the last 10 ms are within 18 dB of the median level (no hole). |
+| Loop start | `--built` | The loop start the build recorded (manifest or `loop-starts.json`) is the score's; the step where the introduction enters the loop is under twice an ordinary one. |
+| Voices in tune | `check_voices.py`, in the play gate | Every patch within 6 cents across its zones; the kit's one-shots end in silence and build the same twice. |
 | Band | `--built` | Less than -50 dB of the energy above 16.5 kHz. |
 | Loudness | `--built` | RMS between -21 and -14 dBFS. |
 | Stable | `--twice` | Two builds give the same bytes, and the committed file's. |
 
 `python3 -I assets-src/audio/check_tracks.py [ids] --built --twice` is run by whoever builds a track (it needs ffmpeg; about a minute for three tracks). The vitest file runs the score part for every song that sets `max_voices` and asserts that no `demo_` id is in the manifest.
 
-**Listening.** Numbers cannot say whether a tune is good. Every tranche is labelled for sign-off and its reference page plays each new track beside the one it replaces (an `<audio controls>` line per file, the `.ogg` copied beside `ref.md`), as this pass's page does. The engine tranche adds `assets-src/audio/listen.py`, which writes the same page for any set of ids to `$TF_WIP_DIR/review/music/` with each track's row of the track list and its check results.
+**Listening.** Numbers cannot say whether a tune is good. Every tranche is labelled for sign-off and its reference page plays each new track beside the one it replaces (an `<audio controls>` line per file, the `.ogg` copied beside `ref.md`), as this pass's page does. `python3 -I assets-src/audio/listen.py ids... [--name folder] [--twice] [--without-loop-start]` (built by the engine tranche) writes that page for any set of ids to `$TF_WIP_DIR/review/music/<folder>/`: each track's `.ogg` copied beside an `index.html` with an `<audio controls loop>` player, its row of the track list, its check results, and the live track it replaces as mainline has it. A track with a loop start also gets what the game plays (the introduction once, the loop twice: a browser's loop button can only repeat a whole file) and a short clip across the seam; `--without-loop-start` adds the same song built to loop whole, for comparison. `index.md` beside it is the same page in the markdown of a sign-off reference, to paste into `ref.md`. Test phrases are built straight into the folder.
 
 ---
 
@@ -279,11 +290,15 @@ Built by the audio stage beside the live tracks, in no manifest (`audio.DEMO_NAM
 
 | File | Would replace | BPM, key | Form | Voices | Length | What it shows |
 |------|---------------|----------|------|--------|--------|---------------|
-| `assets/audio/music/demo_battle.ogg` | `battle` | 164, A minor | Intro 4, A 8, A' 8, B 8, bridge 8, A'' 8 | 8 | 64.4 s | Slap ostinato, brass stabs, trumpet lead, kit; the main theme's cell in the minor and the party motif in the bridge. |
+| `assets/audio/music/demo_battle.ogg` | `battle` | 164, A minor | Intro 4 (once), then the loop: A 8, A' 8, B 8, bridge 8, break 4, A'' 8 | 8 | 70.2 s, loop 64.4 s from 5.85 s | Slap ostinato, brass stabs, trumpet lead, kit; the main theme's cell in the minor and the party motif in the bridge. |
 | `assets/audio/music/demo_town.ogg` | `town` | 104, F major | A 8, B 8, A' 8, close 4 | 8 | 64.6 s | Oboe and flute, off-beat pizzicato, harp, stepping fretless bass; opens on the party motif. |
 | `assets/audio/music/demo_title.ogg` | `title` | 76, G major | Harp 4, theme 8, theme 8, close 4 | 7 | 75.8 s | The crystal figure alone, the main theme on flute and then strings over a horn line, the party motif on the music box. |
 
 Check results at the build of 2026-12-24 (`check_tracks.py --built --twice`): all three pass; peak -3.0 dBFS; RMS -18.6, -16.6, -17.5 dBFS; seam jump 0.19, 0.55, 0.11 of an ordinary step; energy above 16.5 kHz under -80 dB; two builds byte-identical.
+
+---
+
+**The loop start, proved on `demo_battle`** (engine tranche, 2026-12-24). The battle demo now sets `intro_bars=4`: its introduction plays once and the track loops from 5.853651 s (`loop-starts.json`; no demo is in the manifest, so `tests/core/AudioManagerLoop.test.ts` plays it through an entry made from that file). So that the loop alone still runs 60 s, the introduction's own four bars come back once inside the loop as a break before the reprise (48 bars in all). Check results at that build: seam jump 0.19 of an ordinary step, entry into the loop 0.57, RMS -19.0 dBFS, two builds byte-identical; `demo_town` and `demo_title` rebuilt to the same bytes as before.
 
 ---
 
@@ -293,7 +308,7 @@ Each is its own task, labelled for the user's sign-off, with a reference page th
 
 | # | Tranche | Tracks |
 |---|---------|--------|
-| 0 | Engine | `loopStart` (manifest, `AudioManager`, renderer), `listen.py`, the kit as samples, the missing patches |
+| 0 | Engine (built 2026-12-24) | `loopStart` (manifest, `AudioManager`, renderer), `listen.py`, the kit as samples, the missing patches |
 | 1 | Battle set | `battle`, `battle_remix`, `boss`, `victory`, `gameover` |
 | 2 | The great foes | `fiend`, `chaos`, `chaos_final` |
 | 3 | Front of house | `title`, `opening`, `menu`, `shop`, `inn` |

@@ -42,7 +42,10 @@ CRYSTAL = [(0, "r"), (0, "5"), (1, "2"), (1, "3"), (1, "5"), (2, "2"), (2, "3"),
 def demo_battle() -> Song:
     """A minor, 164 bpm, 4/4.  Slap-bass ostinato with a sixteenth pick-up, brass stabs, trumpet lead on the main
     theme's first cell in minor (C-B-A, up to E); the bridge turns to C major on the party motif.
-    Form: intro 4, A 8, A' 8, B 8, C 8, A'' 8 = 44 bars, 64.4 s."""
+    Form: intro 4, A 8, A' 8, B 8, C 8, break 4, A'' 8 = 48 bars, 70.2 s.  The four bars of the introduction play
+    once (`intro_bars`); the loop is the 44 bars after them, 64.4 s.  The break is the introduction's own four bars
+    (bass, stabs, kit), back as a breath before the reprise: without it the loop alone would be 58.5 s, under the
+    plan's 60 (engine tranche, 2026-12-24)."""
     scale = mode(9, NAT_MINOR)
     sc = set(scale)
     tracks = [
@@ -86,13 +89,14 @@ def demo_battle() -> Song:
         Section(8, B_CH, dict(lead=B_LEAD, harm=B_LEAD.transpose(-12), bass=ost, stab=stab, drums=drums),
                 levels={"harm": 1.25}),
         Section(8, C_CH, dict(lead=C_LEAD, pad=Pad(lo=55, count=2, vel=0.75), arp=arp, bass=run, drums=drums)),
+        Section(4, I_CH, dict(bass=ost, stab=stab, drums=d_in), levels={"stab": 0.8}),
         Section(8, A_CH, dict(lead=A_LEAD, harm=A_HARM, bass=ost, stab=stab, drums=drums),
                 levels={"lead": 1.08, "harm": 1.15}),
     ]
     return Song("demo_battle", 164, 4, "A minor", scale, tracks, secs,
                 echo=dict(delays=(0.128, 0.128), fb=0.3, wet=0.22, damp=3600.0),
                 reverb=dict(wet=0.07, rt60=0.8), drive=0.9,
-                motif="main theme cell in minor (A); party motif (C section)", **SNES)
+                motif="main theme cell in minor (A); party motif (C section)", intro_bars=4, **SNES)
 
 
 # =========================================================================== DEMO TOWN

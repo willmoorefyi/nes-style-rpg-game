@@ -32,7 +32,7 @@ def main() -> int:
         return 0
 
     from audio.music import theory_report
-    names = [(n, "music") for n in audio.MUSIC_NAMES + audio.DEMO_NAMES] + [(n, "sfx") for n in audio.SFX_NAMES]
+    names = [(n, "music") for n in audio.MUSIC_NAMES + audio.DEMO_NAMES + audio.PHRASE_NAMES] + [(n, "sfx") for n in audio.SFX_NAMES]
     print(verify.HEADER)
     reg = audio.song_registry()
     notes = []
@@ -42,8 +42,10 @@ def main() -> int:
         path = out / "audio" / kind / f"{name}.ogg"
         pr = verify.probe(path)
         x = verify.decode_ogg(path)
-        loop = kind == "music" and name not in ("victory", "gameover")
-        a = verify.analyze(x, loop)
+        if not path.exists():                  # a test phrase that was not asked for
+            continue
+        loop = kind == "music" and reg[name]().loop
+        a = verify.analyze(x, loop, reg[name]().loop_start_sample if kind == "music" else 0)
         print(verify.row(f"{kind}/{name}", pr, a, loop))
         if kind == "music":
             bad, ratio = theory_report(reg[name]())
