@@ -25,6 +25,7 @@ const META = JSON.parse(readFileSync('assets/sprites/battle-fx.json', 'utf-8')) 
 const DATA = toFxData(validateSpellEffects(yaml('spell-effects.yaml')));
 const FIR2: NextActionInfo = { actorId: 'party_0', actorName: 'BLM', actionType: 'magic', targetId: 'enemy_0', targetName: 'Ogre A',
   spellId: 'fir2', spellName: 'FIR2' };
+const BREATH: NextActionInfo = { actorId: 'enemy_0', actorName: 'Red Dragon', actionType: 'fight', targetId: 'party_0', targetName: 'BLM' };
 
 function source(): FxSource {
   const s = new FxSource();
@@ -41,11 +42,12 @@ function body(layers: BattleLayers, x: number, y: number): Container {
   return g;
 }
 
-/** Every sprite FIR2 draws on `target` over its first 12 frames, as "frame:x,y" (a fresh fx: the same seed each time). */
-function drawnOn(layers: BattleLayers, target: Container): string[] {
+/** Every sprite an action (FIR2 unless given) draws on `target` over its first 12 frames, as "frame:x,y" (a fresh fx:
+ *  the same seed each time). */
+function drawnOn(layers: BattleLayers, target: Container, info: NextActionInfo = FIR2, actor: Container | null = null): string[] {
   const fx = new BattleActionFx(layers, source());
-  fx.play(FIR2, { done: true, messages: [], damageEvents: [], missed: false },
-    { targetIds: ['enemy_0'], targets: [target], actor: null, diff: [] });
+  fx.play(info, { done: true, messages: [], damageEvents: [], missed: false },
+    { targetIds: [info.targetId ?? 'enemy_0'], targets: [target], actor, diff: [] });
   const out: string[] = [];
   for (let t = 0; t < 12; t++) {
     for (const batch of layers.fx.spell.children) {
@@ -70,6 +72,24 @@ describe('an effect on an enemy in its attack motion', () => {
     // the guard of the test itself: without the recorded motion the effect is where the sprite stands
     const unrecorded = BattleLayers.of(new Container());
     expect(drawnOn(unrecorded, body(unrecorded, 200 + 430, 300 - 24))).not.toEqual(home);
+  });
+
+  it('an actor-anchored effect (a ranged enemy\'s breath) leaves the actor where it is drawn, lunged', () => {
+    // the Red Dragon starts fire_breath at the contact frame of its in-place attack, still lunged: the cone's mouth
+    // is on the sprite on screen, so a recorded displacement of the actor changes nothing (Classic and Remix)
+    const breath = (dx: number): string[] => {
+      const layers = BattleLayers.of(new Container());
+      const dragon = body(layers, 200 + dx, 300);
+      return drawnOn(layers, body(layers, 900, 320), BREATH, dragon);
+    };
+    const lunged = breath(18);
+    expect(lunged.length).toBeGreaterThan(0);
+    const layers = BattleLayers.of(new Container());
+    const dragon = body(layers, 218, 300);
+    setRestOffset(dragon, { dx: 18, dy: 0 });
+    expect(drawnOn(layers, body(layers, 900, 320), BREATH, dragon)).toEqual(lunged);
+    // the guard of the test itself: the cone does depend on where the actor is measured
+    expect(breath(0)).not.toEqual(lunged);
   });
 
   it('a mirrored group (Surrounded): the displacement is read through the parent\'s flip', () => {

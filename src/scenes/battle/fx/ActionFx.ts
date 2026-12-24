@@ -66,7 +66,7 @@ export class BattleActionFx implements ActionFx {
   play(info: NextActionInfo, result: ActionResult, ctx: ActionFxContext): number {
     const e = this.effectFor(info, result);
     if (!e || ctx.targets.length === 0) return 0;
-    const actor = ctx.actor ? this.box(ctx.actor) : null;
+    const actor = ctx.actor ? this.box(ctx.actor, false) : null;   // the actor where it is drawn: a ranged attacker breathes from its lunge
     ctx.targets.forEach((sprite, k) => {
       const id = ctx.targetIds[k];
       const landed = !!e.status && ctx.diff.some((d) => d.id === id && (d.added as readonly string[]).includes(e.status!));
@@ -146,13 +146,14 @@ export class BattleActionFx implements ActionFx {
     r.tint?.set(frame.screen);
   }
 
-  /** The body inside a sprite's bounds (bodyBox), in the effect layer's space. */
-  private box(sprite: Container): FxBox {
+  /** The body inside a sprite's bounds (bodyBox), in the effect layer's space. `atRest` (a target, a label): without
+   *  the displacement of an attack motion; an actor is measured where it is drawn (its mouth is on the lunged sprite). */
+  private box(sprite: Container, atRest = true): FxBox {
     const c = colossusAt(sprite);
     if (c) return bodyBox(c.effectBox());             // a colossus: its synthetic body box at the core (layer space)
     const b = heroBounds(sprite);                   // pass CL: an oversize hero's body box
     const tl = this.layers.fx.spell.toLocal({ x: b.x, y: b.y });
-    const away = restOffsetIn(sprite, this.layers.fx.spell);   // mid-attack (Remix: still running home): its resting place
+    const away = atRest ? restOffsetIn(sprite, this.layers.fx.spell) : { dx: 0, dy: 0 };   // mid-attack (Remix: still running home): its resting place
     return bodyBox({ x: tl.x - away.dx, y: tl.y - away.dy, width: b.width, height: b.height });
   }
 
