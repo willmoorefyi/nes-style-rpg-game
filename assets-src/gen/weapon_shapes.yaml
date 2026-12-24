@@ -485,8 +485,14 @@ shapes:
     sheet: w8
   silver_harp:
     box: SILVER HARP
+    sheet: w28c
+  silver_harp_w28:
+    box: SILVER HARP
     sheet: w28
   sirens_lyre:
+    box: SIRENS LYRE
+    sheet: w28c
+  sirens_lyre_w28:
     box: SIRENS LYRE
     sheet: w28
   skullbreaker:
@@ -1624,6 +1630,32 @@ sheets:
       sheet: w28
     sha256: aab7fd4a99be32116148178f6759a48f0ecf724b0517b36a6ae379fd2bbeb334
     tool: Gemini (web, pass RW)
+  w28c:
+    file: user_art/weapons/w28c.png
+    layout:
+      boxes:
+        SILVER HARP:
+        - 40
+        - 30
+        - 600
+        - 210
+        SIRENS LYRE:
+        - 40
+        - 220
+        - 600
+        - 400
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - SILVER HARP
+        - 26
+      - - SIRENS LYRE
+        - 28
+      sheet: w28c
+    sha256: e8f9ca7220823056f43ed0ed7c6ce925fb02ceb0404d1e1c46e67aad3c8cc82b
+    tool: Gemini (web, RA-I-223, 2026-12-24)
   w29:
     file: user_art/weapons/w29.png
     layout:

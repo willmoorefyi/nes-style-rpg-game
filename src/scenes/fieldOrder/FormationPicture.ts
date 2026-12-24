@@ -30,6 +30,8 @@ export class FormationPicture extends Container {
   private readonly window: Window;
   private readonly slots = new Container({ label: 'formationSlots' });
   private rows: Row[] = [];
+  private marks = new Graphics();
+  private cursor = -1;
 
   constructor(x: number, y: number, size: number) {
     super();
@@ -56,21 +58,31 @@ export class FormationPicture extends Container {
   /** The left edge of hero i's box in the picture (window content px). */
   heroX(i: number): number { return FRONT_X + (this.rows[i] === 'rear' ? REAR_DX : 0); }
 
+  /** The hero the cursor's underline is under (-1 before the first show). */
+  get markedIndex(): number { return this.cursor; }
+
   /** Redraws the party; `cursor` is underlined, `picked` (the first of a swap) is marked. */
   show(entries: readonly FormationEntry[], cursor: number, picked = -1): void {
     for (const child of this.slots.removeChildren()) child.destroy();
     this.rows = entries.map((e) => e.row);
     entries.forEach(({ hero }, i) => {
-      const x = this.heroX(i), top = i * SLOT_PITCH;
-      const pic = heroPicture(hero, i, x, top + HERO_BOX);
+      const pic = heroPicture(hero, i, this.heroX(i), i * SLOT_PITCH + HERO_BOX);
       pic.label = 'hero';
       this.slots.addChild(pic);
-      if (i === cursor || i === picked) {
-        const mark = new Graphics();
-        mark.rect(x + 8, top + HERO_BOX + 2, HERO_BOX - 16, 4).fill(i === picked ? 0xffff44 : 0xffffff);
-        this.slots.addChild(mark);
-      }
     });
+    this.marks = new Graphics({ label: 'marks' });
+    this.slots.addChild(this.marks);
+    this.setCursor(cursor, picked);
+  }
+
+  /** Moves the marks alone (the cursor went up or down): `cursor` underlined in white, `picked` in yellow. */
+  setCursor(cursor: number, picked = -1): void {
+    this.cursor = cursor;
+    this.marks.clear();
+    for (const i of new Set([cursor, picked])) {
+      if (i < 0 || i >= this.rows.length) continue;
+      this.marks.rect(this.heroX(i) + 8, i * SLOT_PITCH + HERO_BOX + 2, HERO_BOX - 16, 4).fill(i === picked ? 0xffff44 : 0xffffff);
+    }
   }
 }
 

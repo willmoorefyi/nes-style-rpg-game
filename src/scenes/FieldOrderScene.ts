@@ -104,7 +104,10 @@ export class FieldOrderScene implements Scene {
       this.buildMenu(this.menu.selectedIndex);
       return;
     }
+    const before = this.menu.selectedIndex;
     this.menu.update(input);
+    // up / down moves the list's arrow without a rebuild: the picture's underline follows it
+    if (this.picture && this.menu.selectedIndex !== before) this.picture.setCursor(this.menu.selectedIndex, this.firstIdx);
   }
 
   onPause(): void {}

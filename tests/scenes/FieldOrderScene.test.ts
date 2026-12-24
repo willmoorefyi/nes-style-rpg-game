@@ -81,6 +81,26 @@ describe('step B4: battle rows on the Order screen', () => {
       expect(drawnX().slice(0, 2)).toEqual([FRONT_X, FRONT_X + REAR_DX]);
     } finally { RemixWorld.apply('classic'); }
   });
+  it('Remix: the picture underline follows the cursor up and down, and through a pick', async () => {
+    await installRemix();
+    try {
+      const { scene, tap } = open();
+      const picture = scene.formation!;
+      expect(picture.markedIndex).toBe(0);
+      tap('down');
+      expect(picture.markedIndex).toBe(1);
+      tap('down');
+      expect(picture.markedIndex).toBe(2);
+      tap('up');
+      expect(picture.markedIndex).toBe(1);
+      tap('confirm');                     // the first pick: a rebuild, the underline stays
+      tap('down');
+      expect(picture.markedIndex).toBe(2);
+      expect(picture.markedIndex).toBe(scene.cursorIndex);
+      const marks = picture.getChildByLabel('marks', true)!;
+      expect(marks.getLocalBounds().minY).toBeGreaterThan(92);   // the marks drawn: under hero 1 (picked) and hero 2, none under hero 0
+    } finally { RemixWorld.apply('classic'); }
+  });
   it('Remix: left or right moves the hero under the cursor to the other row and keeps the cursor', async () => {
     await installRemix();
     try {

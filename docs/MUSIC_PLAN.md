@@ -91,7 +91,7 @@ Twenty tracks, all original, built by code (`assets-src/audio/songs_*.py`). They
 | Every boss plays `boss` | `src/systems/BattleTrigger.ts` sets `music: 'boss'` for any boss config | Garland, the four fiends, the 27 site bosses and every form of Chaos share one track. The form-change script has a `music` step (`assets/data/battle-interludes.yaml`) that no interlude uses. |
 | Remix battles play `battle` | `src/scenes/battle/remix/RemixBattleScene.ts` falls back to `battle` | The reimagined mode has no sound of its own. |
 | The 28 Classic sites play `dungeon` | 130 compiled maps carry `music: dungeon`; `music-map.yaml` has no site rows | A crypt, a windmill works and a forest sound the same. |
-| Every town plays `town` | 80 town maps (Cornelia, Pravoka, Elfheim, Melmond, Crescent Lake, Onrac, Gaia, Lufenia) | The blighted town and the elf town share the cheerful tune. |
+| Every town plays `town` | 80 town maps (Cornelia, Pravoka, Elfheim, Melmond, Crescent Lake, Onrac, Gaia, Lufenia) | The blighted town and the elf town share the cheerful tune. (Tranche 4 gave Elfheim, Melmond and the four far towns their own tracks.) |
 | Shops, inns and houses play `shop` | 51 maps | Acceptable; the inn's rest itself is silent (`InnScene` plays nothing). |
 | Cutscenes | One `music` step in `cutscenes.yaml` (`opening` at the bridge) | No sad, tense or sacred cue exists to call. |
 | Jingles | Only `victory` and `gameover` | No inn jingle, no key-item fanfare. |
@@ -170,11 +170,11 @@ The track list (section 4) names the motif of every track. The rule of thumb: th
 | `overworld` | live, **built** (tranche 5) | Overworld | 112, 4/4 | C major, B section in A minor | Strings melody, horn answers, flute doubling; harp figure | Root-fifth fretless, walking in quarters; soft snare march | Main theme varied (A); party motif in sequence (B) | 86, intro 2 bars |
 | `ship` | live, **built** (tranche 5) | Ship | 108 dotted, 6/8 | D major (Mixolydian turns) | Horn melody, strings; harp waves | Rocking root-fifth; snare rolls, crash | Main theme, second phrase | 71, whole file |
 | `airship` | live, **built** (tranche 5) | Airship | 152, 4/4 | E major, lift to F# | Trumpet lead; sixteenth string ostinato; brass stabs | Driving slap eighths; full kit | Party motif (ostinato rhythm); main theme, triumphant | 63, intro 4 bars |
-| `town` | live, **demo** `demo_town` | Town | 104, 4/4 | F major | Oboe tune, flute answer and descant; pizzicato off-beats, harp, string pad | Stepping fretless; shaker and soft kick | Party motif (bar 1); main theme cell (close) | 65, whole file |
-| `town_elf` | new | Town (Elfheim) | 88, 3/4 | E major (Lydian touches) | Flute over harp; music box octave; choir pad | Held fretless; none | Crystal figure, fragments | 65 |
-| `town_blight` | new | Town (Melmond, blighted) | 72, 4/4 | D minor | Oboe and piano; strings in the second half | Descending fretless; none | Loss motif; town tune's head in the minor | 67 |
-| `town_far` | new | Town (Crescent Lake, Onrac, Gaia, Lufenia) | 96 dotted, 6/8 | Bb major | Flute tune; pizzicato, harp | Fretless; hand drum (toms), shaker | Party motif, inverted | 60 |
-| `castle` | live | Castle | 84, 4/4 | Bb major | Brass processional; strings counter; harp | Walking bass; timpani, snare ruffs | Main theme, bars 5 to 8, broadened | 69 |
+| `town` | live, built (tranche 4); **demo** `demo_town` | Town (Cornelia, Pravoka) | 104, 4/4 | F major | Oboe tune, flute answer and descant; pizzicato off-beats, harp, string pad | Stepping fretless; shaker and soft kick (the sampled kit) | Party motif (bar 1); main theme cell (close) | 65, whole file |
+| `town_elf` | live, built (tranche 4) | Town (Elfheim) | 88, 3/4 | E major (Lydian touches) | Flute over harp; music box octave; choir pad | Held fretless; none | Crystal figure, fragments | 65 |
+| `town_blight` | live, built (tranche 4) | Town (Melmond, blighted) | 72, 4/4 | D minor | Oboe and piano; strings in the second half | Descending fretless; none | Loss motif; town tune's head in the minor | 67 |
+| `town_far` | live, built (tranche 4) | Town (Crescent Lake, Onrac, Gaia, Lufenia) | 96 dotted, 6/8 | Bb major | Flute tune; pizzicato, harp | Rocking fretless; hand drum (two toms), shaker (the kit's closed hat) | Party motif, inverted | 62 |
+| `castle` | live, built (tranche 4) | Castle | 84, 4/4 | Bb major | Brass processional; strings counter; harp | Walking bass; timpani, snare ruffs | Main theme, bars 5 to 8, broadened | 69 |
 | `shop` | live, **built** (tranche 3) | Shop | 126 swung, 4/4 | C major | Pizzicato and oboe; music box | Slap two-beat; rim (closed hat), shaker | Party motif's rhythm only | 61 |
 | `inn` | live, **built** (tranche 3) | Inn jingle | 80, 4/4 | F major | Music box and harp; string pad | None | Party motif as a cadence | 7, one-shot |
 | `menu` | live, **built** (tranche 3) | Menu | 80, 4/4 | Eb major | Harp; choir pad; music box | Held bass; none | Crystal figure, half speed | 60 |
@@ -302,6 +302,20 @@ Check results at the build of 2026-12-24 (`check_tracks.py --built --twice`): al
 
 ---
 
+**Tranche 4, towns and castle** (2026-12-24, for sign-off). Five tracks on the SNES route, each looping whole:
+
+| Id | Module | Form | Voices | Length | Notes |
+|----|--------|------|--------|--------|-------|
+| `town` | `songs_towns.py` | A 8, B 8, A' 8, close 4 | 8 | 64.6 s | `demo_town` note for note, its shaker and kick on the sampled kit. No feedback on the demo was recorded at its sign-off, so nothing else changed. |
+| `town_elf` | `songs_towns.py` | Harp 4, A 8, B 8, A' 8, close 4 (3/4) | 6 | 65.5 s | Flute over the harp's crystal-figure fragments (its first five notes rising, and the same falling from the top); the Lydian fourth is the F# chord over the tonic pedal; the music box doubles the reprise an octave up and closes alone. |
+| `town_blight` | `songs_outlands.py` | A 8, A' 8, close 4 | 5 | 66.7 s | The oboe states the loss motif over the piano's broken chords and a bass stepping down D C Bb A G F E; strings and the town tune's head in the minor in the second half; the piano closes alone on the loss motif. |
+| `town_far` | `songs_outlands.py` | A 8, A' 8, B 8, B' 8, A 8, A' 8, turn 2 (6/8) | 7 | 62.5 s | The flute opens on the party motif upside down (5 4, down to 1, up to 3). 50 bars, not 48: 48 bars are 60.0 s to the sample, with no margin over the 60 s rule. |
+| `castle` | `songs_court.py` | A 8, B 8, A' 8 | 7 | 68.6 s | The brass carry bars 5 to 8 of the main theme at twice their length; root-position chords throughout, because the walking bass's third and fifth are counted from the bass note of a slash chord. |
+
+Check results at that build (`check_tracks.py --built --twice`): all five pass; peak -2.9 to -3.1 dBFS; RMS -16.6, -15.7, -16.1, -16.5, -16.5 dBFS; seam jump 0.25, 0.06, 0.20, 0.22, 0.95 of an ordinary step (the castle's first sample carries a timpani and a snare stroke: inside the rule, with little margin); two builds byte-identical; `demo_town` rebuilt to its committed bytes. The old `town` and `castle` functions are kept, unregistered, in `songs_legacy_towns.py`. Field wiring: rows of `music-map.yaml` by map family (`elfheim*` to `town_elf`, `melmond*` to `town_blight`, `crescent*`, `onrac*`, `gaia*` and `lufenia*` to `town_far`), after four rows that keep a town's shops and inn on `shop`; Cornelia and Pravoka keep their maps' own `town`; the castles' rows come first and are unchanged (`tests/data/musicMap.test.ts`). The composer cannot hear: taste is the user's call at sign-off.
+
+---
+
 ## 8. The tranches
 
 Each is its own task, labelled for the user's sign-off, with a reference page that plays every new track beside the one it replaces. None waits on another; task 0 is the engine work the later ones profit from but do not need.
@@ -312,7 +326,7 @@ Each is its own task, labelled for the user's sign-off, with a reference page th
 | 1 | Battle set | `battle`, `battle_remix`, `boss`, `victory`, `gameover` |
 | 2 | The great foes | `fiend`, `chaos`, `chaos_final` |
 | 3 | Front of house (built 2026-12-24, section 9) | `title`, `opening`, `menu`, `shop`, `inn` |
-| 4 | Towns and castle | `town`, `town_elf`, `town_blight`, `town_far`, `castle` |
+| 4 | Towns and castle (built 2026-12-24, for sign-off) | `town`, `town_elf`, `town_blight`, `town_far`, `castle` |
 | 5 | Travel (built 2026-12-24, section 10) | `overworld`, `ship`, `airship`, `keyitem` |
 | 6 | Depths | `dungeon`, `cave`, `volcano`, `temple` |
 | 7 | Heights and the end | `sky`, `past`, `ending` |
