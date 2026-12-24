@@ -158,7 +158,9 @@ def cases() -> dict:
     frames = {f"{cls}/{f}": M.swing_from(mo, cls, f) for cls, row in (mo.get("attackMoves") or {}).items()
               for mid, mv in row["moves"].items() for f in M.play_frames(mid, M.key_count(mv))}
     return {"swingFrom": frames, "hitStep": {f"{c}/{i}": M.hit_step(m) for c, r in mo["attackMoves"].items() for i, m in r["moves"].items()},
-            "swing": [CH.swing_layout(cfg, g, b, STICK, FLOOR) for g, b in SWING_CASES]}
+            "swing": [CH.swing_layout(cfg, g, b, STICK, FLOOR) for g, b in SWING_CASES],
+            "headSet": {k: CH.head_set(cfg, *k.split("/")) for k in frames},
+            "swingSet": [CH.swing_layout(cfg, g, b, STICK, FLOOR, 24) for g, b in SWING_CASES]}
 
 
 if __name__ == "__main__":

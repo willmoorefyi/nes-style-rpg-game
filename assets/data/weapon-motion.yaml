@@ -187,7 +187,17 @@ twoStick:
   # hit key only; on the other keys and bridges the head trails the handle's turn since the frame before: it points
   # the way the handle did `lag` angle steps (of 32) ago, pulled down by `sag`, on `chain` px of links; a handle
   # that turned less than `minTurn` steps lets the head hang as at rest. Never below the ground line.
-  swing: {lag: 6, sag: 0.5, chain: 6, minTurn: 2}
+  # `heads` (factory bead tf-yp5, 2026-12-24): per sheet class, per move frame, the hand-set angle index (of 32;
+  # 24 = straight down) the head points from the handle's tip, in place of the trailing one. The plague doctor's
+  # wind-up holds the handle back and down across the dark coat, and the trailing head lay over the coat's hem:
+  # straight down it hangs with its chain in the gap between the legs.
+  swing:
+    lag: 6
+    sag: 0.5
+    chain: 6
+    minTurn: 2
+    heads:
+      plague_doctor: {mv_censer_swing_k1: 24}
   tuck:
     frames: [ready, idle_b]
     classes:

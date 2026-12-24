@@ -7,7 +7,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { chainSwingLayout, swingFrom } from '../../src/scenes/battle/weapon/chainSwing.js';
+import { chainSwingLayout, headSet, swingFrom } from '../../src/scenes/battle/weapon/chainSwing.js';
 import type { Grip } from '../../src/scenes/battle/weapon/gripPlacement.js';
 import { hitStep } from '../../src/data/attackMoves.js';
 import { motion as loadMotion } from '../helpers/hwFixtures.js';
@@ -16,7 +16,7 @@ const motion = loadMotion();
 const py = (...args: string[]): string => execFileSync('python3', ['-I', ...args], { encoding: 'utf8', maxBuffer: 1 << 26 });
 
 interface Layout { held: { a: number; x: number; y: number; z: string }; links: [number, number][]; linkZ: string; second: { a: number; end: [number, number]; z: string }; tuck: boolean }
-interface Cases { swingFrom: Record<string, string | null>; hitStep: Record<string, number>; swing: (Layout | null)[] }
+interface Cases { swingFrom: Record<string, string | null>; hitStep: Record<string, number>; swing: (Layout | null)[]; headSet: Record<string, number | null>; swingSet: (Layout | null)[] }
 
 // hero_hw_moves_selftest.py SWING_CASES, STICK, FLOOR
 const SWING: [Grip, Pick<Grip, 'angle' | 'a'>][] = [
@@ -48,10 +48,15 @@ describe('RA-I-118: the review pages play a move as the game does', () => {
       expect(n, key).toBe(hitStep(motion.attackMoves![cls].moves[id]));
     }
     const cfg = motion.twoStick!;
+    // tf-yp5: the hand-set head directions (`swing.heads`), and a layout with one (24: straight down)
+    for (const key of frames) {
+      const [cls, frame] = key.split('/');
+      expect(twin.headSet[key] ?? undefined, key).toBe(headSet(cfg, cls, frame));
+    }
+    expect(twin.headSet['plague_doctor/mv_censer_swing_k1']).toBe(24);
     let swung = 0;
-    SWING.forEach(([g, before], i) => {
-      const want = chainSwingLayout(cfg, g, before, STICK, FLOOR);
-      const got = twin.swing[i];
+    [...SWING.map((c, i) => [c, twin.swing[i], undefined] as const), ...SWING.map((c, i) => [c, twin.swingSet[i], 24] as const)].forEach(([[g, before], got, set], i) => {
+      const want = chainSwingLayout(cfg, g, before, STICK, FLOOR, set);
       if (!want) { expect(got, `case ${i}`).toBeNull(); return; }
       swung++;
       expect(got, `case ${i}`).not.toBeNull();
@@ -65,6 +70,6 @@ describe('RA-I-118: the review pages play a move as the game does', () => {
         expect(y).toBeCloseTo(wy, 6);
       });
     });
-    expect(swung).toBeGreaterThanOrEqual(4);   // the cases swing (one hardly turns: the head hangs)
+    expect(swung).toBeGreaterThanOrEqual(10);   // the cases swing (one hardly turns: the head hangs)
   });
 });
