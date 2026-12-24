@@ -6,6 +6,11 @@ import { Menu, type MenuItem } from '../ui/Menu.js';
 import { SCREEN_MARGIN } from '../core/LayoutConstants.js';
 import { RemixWorld } from '../data/remix/RemixWorld.js';
 import { defaultRow } from '../battle/remix/remixRows.js';
+import { FormationPicture } from './fieldOrder/FormationPicture.js';
+
+const WINDOW_WIDTH = 500;
+/** The gap between the list and the Remix formation picture. */
+const PICTURE_GAP = 24;
 
 type Phase = 'selectFirst' | 'selectSecond';
 
@@ -16,18 +21,32 @@ export class FieldOrderScene implements Scene {
   private menu!: Menu;
   private phase: Phase = 'selectFirst';
   private firstIdx = -1;
+  /** Remix only: the picture of who stands in the front and who in the rear. */
+  private picture: FormationPicture | null = null;
 
   constructor(game: Game) {
     this.game = game;
-    this.window = new Window({ x: SCREEN_MARGIN, y: SCREEN_MARGIN, width: 500, height: 300 });
+    this.window = new Window({ x: SCREEN_MARGIN, y: SCREEN_MARGIN, width: WINDOW_WIDTH, height: 300 });
     this.container.addChild(this.window);
   }
 
   enter(): void {
     this.phase = 'selectFirst';
     this.firstIdx = -1;
+    if (this.picture) {
+      this.container.removeChild(this.picture);
+      this.picture.destroy({ children: true });
+      this.picture = null;
+    }
+    if (RemixWorld.rules?.battle?.rows) {   // Classic has no rows: its screen is the list alone
+      this.picture = new FormationPicture(SCREEN_MARGIN + WINDOW_WIDTH + PICTURE_GAP, SCREEN_MARGIN, this.game.party.all.length);
+      this.container.addChild(this.picture);
+    }
     this.buildMenu(0);
   }
+
+  /** The Remix formation picture; null in Classic. */
+  get formation(): FormationPicture | null { return this.picture; }
 
   /** The cursor's row. */
   get cursorIndex(): number { return this.menu.selectedIndex; }
@@ -49,6 +68,7 @@ export class FieldOrderScene implements Scene {
       onCancel: () => this.onCancel(),
     });
     this.window.addChild(this.menu);
+    if (rows) this.picture?.show(this.game.party.all.map((hero) => ({ hero, row: defaultRow(hero, rows) })), cursor, this.firstIdx);
   }
 
   private onSelect(idx: number): void {
@@ -84,7 +104,10 @@ export class FieldOrderScene implements Scene {
       this.buildMenu(this.menu.selectedIndex);
       return;
     }
+    const before = this.menu.selectedIndex;
     this.menu.update(input);
+    // up / down moves the list's arrow without a rebuild: the picture's underline follows it
+    if (this.picture && this.menu.selectedIndex !== before) this.picture.setCursor(this.menu.selectedIndex, this.firstIdx);
   }
 
   onPause(): void {}

@@ -169,6 +169,9 @@ rules:
   enemyDamage: 1.15
   # a poisoned enemy loses the lesser of 5 % of its HP and this each turn (user, 2026-12-21: small late on)
   enemyPoisonCap: 25
+  # Plan E13 of docs/REMIX_ATTACK_PLAN.md (D-RX36): a Fight on a `place: dual` move with a weapon in the off-hand slot
+  # strikes a second time with that weapon's own numbers; `strike` is the factor on the second strike's damage
+  offhand: {strike: 0.75}
   # REMIX_MODE_PLAN 4.11: the two intro lines that count the heroes (there are four orbs and five heroes)
   text:
     - ["four Warriors of Light", "Warriors of Light"]
