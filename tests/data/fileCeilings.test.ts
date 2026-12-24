@@ -53,7 +53,7 @@ const NEW_FILES = [
   // pass CG: the classic rules' modules and the new songs
   'src/battle/attackStatus.ts', 'src/battle/openingRound.ts', 'src/battle/confusion.ts', 'src/systems/fieldPoison.ts',
   'src/scenes/exploration/fieldMusic.ts', 'src/types/classic.ts', 'assets-src/audio/songs_travel.py',
-  'assets-src/audio/songs_caves.py', 'assets-src/audio/songs_halls.py', 'assets-src/audio/songs_heights.py',
+  'assets-src/audio/songs_depths.py', 'assets-src/audio/songs_lairs.py', 'assets-src/audio/songs_heights.py',   // music tranche 6: the depths (they were songs_caves.py, songs_halls.py)
   'assets-src/audio/songs_story.py',
   // PT3-B0: castle.py's barracks and treasury dressing
   'assets-src/tools/layouts/castle_rooms.py',
