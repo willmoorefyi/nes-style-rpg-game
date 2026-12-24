@@ -28,6 +28,8 @@ export class BattleDisplayManager {
   /** The party's sprites, poses and (pass HW) weapon overlay. */
   readonly party: PartySpriteView;
   get partySprites(): Container[] { return this.party.sprites; }
+  /** R5: the enemies' layout when it is not the usual one (set before `createEnemySprites`; AiEnemyView.layout). */
+  enemyLayout: AiEnemyView['layout'] = null;
   /** Called after late art replaced a sprite in place (the active-hero marker moves to the new one). */
   onSpriteSwap: ((old: Container, next: Container) => void) | null = null;
   private poseOverride = new Map<number, BattlePose>();
@@ -91,6 +93,7 @@ export class BattleDisplayManager {
 
   createEnemySprites(): void {
     this.enemyView = new AiEnemyView(this.battle.allEnemies.map(e => e.data));
+    this.enemyView.layout = this.enemyLayout;
     for (const sprite of this.enemyView.build()) {
       this.layers.actors.addChild(sprite);
       this.enemySprites.push(sprite);

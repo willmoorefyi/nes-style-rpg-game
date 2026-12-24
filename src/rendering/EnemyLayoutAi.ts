@@ -53,7 +53,7 @@ export const ENEMY_AREA = { x0: 80, x1: 1340, y0: 200, y1: 745 } as const;
 /** A titan (chaos, 600 px box) fights alone in a taller area (docs/REDESIGN_PLAN.md 4.2): its top stays under the
  *  message window (TRAVEL_CLEAR_Y 124). */
 export const TITAN_AREA = { x0: 80, x1: 1340, y0: 140, y1: 745 } as const;
-type Area = { readonly x0: number; readonly x1: number; readonly y0: number; readonly y1: number };
+export type Area = { readonly x0: number; readonly x1: number; readonly y0: number; readonly y1: number };
 /** Battle plain feet rule (docs/ART_BATTLE_PLAN.md); B13: the lowest feet stop 35 px above the bottom strip (y 780). */
 export const STAGE_FEET = { min: 360, max: 745 } as const;
 const COLUMN_GAP = 24;
@@ -129,8 +129,8 @@ function columns(boxes: EnemyBoxInput[], p: Packing, lines = true): Column[] {
 }
 
 /** The layout and the pass (1-4) it took. */
-function layout(boxes: EnemyBoxInput[]): { out: EnemyBox[]; pass: number } {
-  const area: Area = boxes.some((b) => b.size === 'titan') ? TITAN_AREA : ENEMY_AREA;
+function layout(boxes: EnemyBoxInput[], within?: Area): { out: EnemyBox[]; pass: number } {
+  const area: Area = within ?? (boxes.some((b) => b.size === 'titan') ? TITAN_AREA : ENEMY_AREA);
   const areaW = area.x1 - area.x0;
   const areaH = area.y1 - area.y0;
   const width = (cs: Column[], p: Packing) => cs.reduce((s, c) => s + c.w, 0)
@@ -180,8 +180,9 @@ function layout(boxes: EnemyBoxInput[]): { out: EnemyBox[]; pass: number } {
   return { out, pass: pass + 1 };
 }
 
-export function computeEnemyLayoutAi(boxes: EnemyBoxInput[]): EnemyBox[] {
-  return layout(boxes).out;
+/** `within` (R5: one side of a Surrounded fight, EnemyLayoutSides.ts): the area to pack into; default the battle's own. */
+export function computeEnemyLayoutAi(boxes: EnemyBoxInput[], within?: Area): EnemyBox[] {
+  return layout(boxes, within).out;
 }
 
 /** The pass (1-4) a formation's layout takes (EF-A5's per-sheet pass report). */
@@ -197,13 +198,13 @@ export const MAX_LAYOUT = 9;
  * rect (the box's opaque extent, its full height less a boss's `oy0`) inside its area and no two overlapping. Refused: a titan with any
  * other enemy (it fights alone), and a formation with a scale-3 sheet that only fits at pass 4 (screen scale 1).
  */
-export function formationFits(sizes: EnemyBoxInput[]): boolean {
+export function formationFits(sizes: EnemyBoxInput[], within?: Area): boolean {
   if (sizes.length === 0 || sizes.length > MAX_LAYOUT) return false;
   const titan = sizes.some((b) => b.size === 'titan');
   if (titan && sizes.length > 1) return false;
-  const { out, pass } = layout(sizes);
+  const { out, pass } = layout(sizes, within);
   if (pass === PASSES.length && sizes.some((b) => sheetScale(b) === 3)) return false;
-  const area: Area = titan ? TITAN_AREA : ENEMY_AREA;
+  const area: Area = within ?? (titan ? TITAN_AREA : ENEMY_AREA);
   const rs = out.map((b, i) => {
     const [l, r] = extent(sizes[i], b.scaleFactor);
     return { l: b.x - b.w / 2 + l, r: b.x - b.w / 2 + r, t: b.feetY - b.h + (sizes[i].oy0 ?? 0) * b.scaleFactor, btm: b.feetY };

@@ -27,6 +27,7 @@ import type { BattleLayers } from '../BattleLayers.js';
 import type { BattleEffects } from '../BattleEffects.js';
 import type { PartySpriteView } from '../partySpriteView.js';
 import { heroRect } from '../heroBody.js';
+import { layerFor } from '../fieldMirror.js';
 import { keyPose, movePostPlayed, moveStepAt } from './moveChoreography.js';
 import type { BattlePose } from '../../../rendering/CharacterAtlas.js';
 import { landEffect, targetBox } from './moveHits.js';
@@ -119,8 +120,9 @@ export class MoveStage {
     const frames = weapon ? this.display.party?.weaponFrames(r.i) ?? null : null;
     const sprite = buildProjectile(p.sprite, data, frames);
     const line = p.tether ? new Graphics() : null;
-    if (line) { line.label = 'projectile.tether'; this.layers.fx.spell.addChild(line); }
-    this.layers.fx.spell.addChild(sprite);
+    const layer = layerFor(r.actor, this.layers.fx.spell);   // R5: a mirrored hero's shot flies in its own space
+    if (line) { line.label = 'projectile.tether'; layer.addChild(line); }
+    layer.addChild(sprite);
     r.flight = { shot: sprite, line, frames, from, to, t: 0, back: false, home: { x: r.actor.x, y: r.actor.y }, blink: !!p.blink };
     r.away = p.sprite === WEAPON_SPRITE;
     this.place(r, r.flight);

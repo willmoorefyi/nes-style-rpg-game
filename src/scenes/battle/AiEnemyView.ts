@@ -3,7 +3,7 @@ import type { EnemyData } from '../../types/index.js';
 import { battleArt, monsterSpriteKey, type MonsterFrames } from '../../rendering/BattleArt.js';
 import { layoutSizeOfArt, travelTopOf } from '../../rendering/monsterAnchors.js';
 import { setMeleeEdge } from './meleeEdge.js';
-import { computeEnemyLayoutAi, formationFits, type EnemyBox } from '../../rendering/EnemyLayoutAi.js';
+import { computeEnemyLayoutAi, formationFits, type EnemyBox, type EnemyBoxInput } from '../../rendering/EnemyLayoutAi.js';
 import { atlasLayout, colossusOf, formationWarning } from './formationCheck.js';
 import { EnemyActorPoses } from './colossus/enemyActorView.js';
 import type { AttackPlan, Posture, PoseCue } from './EnemyPoseController.js';
@@ -62,6 +62,8 @@ export class AiEnemyView {
   onCue: ((i: number, cue: PoseCue, sprite: Container, at?: FxCuePoint) => void) | null = null;
   /** Reads a frame's pixels (the glint's walk down the weapon; tests inject the atlas PNG). */
   pixels: (t: Texture) => Pixels | null = readPixels;
+  /** R5: a layout of its own (a Surrounded fight's two sides; it does its own fit check); null: the battle's usual one. */
+  layout: ((inputs: EnemyBoxInput[]) => EnemyBox[]) | null = null;
 
   constructor(private readonly enemies: EnemyData[], private readonly art: MonsterArtSource = battleArt) {
     this.poses = new EnemyActorPoses(enemies.length);
@@ -95,7 +97,9 @@ export class AiEnemyView {
     // the target's box in the actors layer's space (a running screen shake moves the layer, not the home positions);
     // toLocal reads the layer's current transform (its cached worldTransform lags a move made since the last render,
     // e.g. the bestiary's centring shift)
-    const corner = target.parent ? target.parent.toLocal({ x: t.x, y: t.y + t.height }) : { x: t.x, y: t.y + t.height };
+    const at = (x: number): { x: number; y: number } => (target.parent ? target.parent.toLocal({ x, y: t.y + t.height }) : { x, y: t.y + t.height });
+    const near = at(t.x), far = at(t.x + t.width);   // R5: in a mirrored group the box's left edge is the screen's right one
+    const corner = far.x < near.x ? far : near;
     const scale = f.scale * box.scaleFactor;
     return enemyReach({ opaqueRight: b.x + (f.opaqueRight ?? f.cell[0]) * scale, feetY: box.feetY,
       lunge: f.lungePx * box.scaleFactor, targetLeft: corner.x, targetFeetY: corner.y,
@@ -117,11 +121,11 @@ export class AiEnemyView {
     this.holds = holds;
     // a colossus form is placed by its ColossusView, never laid out or checked here (docs/CHAOS_FORMS_PLAN.md 4.2)
     const { inputs, boxesOf } = atlasLayout(this.enemies, this.frames);
-    if (!this.warned && inputs.length > 0 && !formationFits(inputs)) {
+    if (!this.warned && !this.layout && inputs.length > 0 && !formationFits(inputs)) {
       this.warned = true;
       console.warn(formationWarning(this.enemies.map((e) => e.id)));
     }
-    const boxes = boxesOf(inputs.length > 0 ? computeEnemyLayoutAi(inputs) : []);
+    const boxes = boxesOf(inputs.length > 0 ? (this.layout ?? computeEnemyLayoutAi)(inputs) : []);
     this.base = [];
     this.boxes = boxes;
     return this.enemies.map((e, i) => {
