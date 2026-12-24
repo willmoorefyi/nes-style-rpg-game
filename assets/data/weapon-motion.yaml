@@ -1631,8 +1631,15 @@ holdGroups:
 # `object` group: an instrument held as it is drawn), a weapon of this group takes the fencer's guard instead of the
 # base rod's angle: `angles`, per animation, the 32-angle index its frames hold the weapon at (0: at the enemy, 8:
 # straight up; the fencer's READY is 4, its walk 29; a later animation wins a frame two of them play). The
-# instrument itself keeps the drawn hold; a staff stands upright by its own row.
+# instrument itself is held by its own row's `turn`; a staff stands upright by its own row.
+# `turn` (the user's choice, 2026-12-23, RA-I-223: an instrument is turned round in the fist, not redrawn): on a
+# class of `classes` whose base group is this row's, the class's one rod is held at the 32-angle index given on the
+# frames of `angles`' animations and on every frame (keys and bridges) of `moves`' attack moves, in place of the
+# drawn angle. 16 is level, away from the enemy; 24 straight down: at 19 or 20 the instrument's neck stays in the
+# front fist and its body lies back and down across the chest and belly, under the strumming hand. The walk, DEFEND,
+# the victory poses and the kneel keep the drawn carry.
 sharedRod:
+  object: {turn: {classes: [bard, virtuoso], angles: {idle: 20}, moves: {strum: 19, windmill_strum: 19}}}
   pole: {mid: 0.45, upright: [idle, walk, walk4], copy: [staff]}
   heavy: {mid: 0.2, guard: &guard {base: [object], angles: {walk: 29, walk4: 29, idle: 4}}}
   sword: {guard: *guard}
@@ -2531,7 +2538,8 @@ attackMoves:
         effects: [{step: 2, effect: whip}]
         place: held
   # The bard pair on the shared rod (one object rod: the instrument held by its neck; no copies). The strum (the
-  # virtuoso's windmill strum) in place with an instrument, a blunt hit at the target; the flourish cut on a dash
+  # virtuoso's windmill strum) in place with an instrument, a blunt hit at the target (on READY and the strum's
+  # frames the instrument lies back across the body: `sharedRod.object.turn`); the flourish cut on a dash
   # with a rapier or a knife. Any other weapon and bare hands play the flourish cut on the fencing group's grips.
   bard:
     fallback: flourish_cut

@@ -111,10 +111,14 @@ export interface WeaponMotionData {
 /** One `sharedRod` row: `mid`, the fist's place along the weapon from its foot; `upright` / `level`, the animations
  *  whose frames stand the weapon up / point it at the enemy; `copy`, the families whose holders keep a drawn copy
  *  of the group on the non-attack sheets. Baked into `bladeHold.groups` by the importer; the engine reads the atlas. */
-export interface SharedRodRule { mid?: number; upright?: string[]; level?: string[]; copy?: WeaponFamily[]; guard?: SharedRodGuard }
+export interface SharedRodRule { mid?: number; upright?: string[]; level?: string[]; copy?: WeaponFamily[]; guard?: SharedRodGuard; turn?: SharedRodTurn }
 /** A row's `guard` (ruling 2026-12-22, the bard pair): on a class whose base group is one of `base`, the frames of
  *  each animation of `angles` hold the group's weapon at that 32-angle index instead of the base rod's angle. */
 export interface SharedRodGuard { base: HoldGroup[]; angles: Record<string, number> }
+/** A row's `turn` (the user's choice, 2026-12-23, RA-I-223: an instrument lies back across the body): on a class of
+ *  `classes` whose base group is the row's, the class's one rod is held at the 32-angle index given on the frames of
+ *  each animation of `angles` and on every frame of each attack move of `moves`, instead of the drawn angle. */
+export interface SharedRodTurn { classes: string[]; angles?: Record<string, number>; moves?: Record<string, number> }
 
 /** `weapon-motion.yaml` `cycles` (D-HW48; decision N5, user 2026-12-18): 60 fps frames each key of a cycle shows. */
 export interface CyclesData {
