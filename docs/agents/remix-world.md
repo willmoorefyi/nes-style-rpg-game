@@ -214,3 +214,4 @@ Plan and result: `docs/REMIX_GEAR_PLAN.md` section 14 (14.6 is what was built).
 - `gen/weapons.yaml` row kinds: `drawn: <shape>` (a bow's drawn set, shown on a step with `overlay: drawn`), `named: {rest, wind}` (a whip), `chain: {handle: [x0, x1], head: [x0, x1]}` (a flail: handle, link, hanging head; the whole flail on a strike frame).
 - A weapon-art change re-records `weapons.files` and its `why` in `gen/hero_hw_frames.json` (`tests/data/hwBatchD.test.ts`, verify tier) and may move `tests/fixtures/ra/liveFights.json`.
 - Scenarios: `remix_weapons_rw_a`, `remix_weapons_rw_b`.
+- A whip's coiled `rest` frame (RA-I-221, 2026-12-23): the `<whip>_rest` rows of `gen/weapon_shapes.yaml` are cut at `scale: 1.3` (a named frame is never rotated, so the scale alone sets its size: 16 to 18 px wide, 29 px tall). At 0.775 the coil was 11 x 18 px and did not read as a whip.
