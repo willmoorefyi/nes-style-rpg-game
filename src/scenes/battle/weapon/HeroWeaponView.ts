@@ -32,7 +32,8 @@ export type WeaponOverlay = 'shown' | 'hidden' | 'drawn';
  *  `overlay: named` step shows (an item without named frames: its normal sprite); `bob`: the float place's slow
  *  rise and fall outside a move (native px, frames a cycle). */
 export interface WeaponStyle { overlay?: WeaponOverlay; place?: WeaponPlace; named?: NamedStepFrame; bob?: { amplitude: number; period: number } }
-import { twoStickApplies, twoStickLayout } from './twoStick.js';
+import { twoStickApplies } from './twoStick.js';
+import { chainLayout, swingFrom } from './chainSwing.js';
 import { TwoStickSprites } from './TwoStickSprites.js';
 
 export class HeroWeaponView {
@@ -77,12 +78,16 @@ export class HeroWeaponView {
   private get drawnItem(): ItemData | null { return this.style.overlay === 'hidden' ? null : this.item; }
   private get where(): WeaponPlace { return this.style.place ?? 'held'; }
   /** Pass RW: a chain weapon with a head (a flail) is the whole weapon, its chain taut, on a strike frame (its
-   *  `drawn` set), and handle, chain and hanging head on every other. */
+   *  `drawn` set), and handle, chain and hanging head on every other. RA-I-222: of a move's frames only the hit
+   *  key is taut; on the others the head swings (chainSwing.ts). The swung pieces are drawn in the held place only
+   *  (`show`), so an off-hand or mounted flail stays the taut whole sprite on every move frame. */
   private framesOf(item: ItemData, name = ''): WeaponFrames | null {
     const wf = this.art.frames(item);
-    const taut = !!wf?.twoStick?.head && strikeFrame(name);
+    const taut = !!wf?.twoStick?.head && strikeFrame(name) && !(this.where === 'held' && this.swingFrom(name));
     return this.style.overlay === 'drawn' || taut ? wf?.drawn ?? wf : wf;
   }
+  /** RA-I-222: the frame before move frame `name` when the chain swings on it (null: no move frame, or its hit key). */
+  private swingFrom(name: string): string | null { return swingFrom(this.art.motion, classOfSheet(this.hero.id), name); }
   /** Pass RW: a weapon with named frames and no chain (a whip) shows them at rest and on a move's named steps; on a
    *  weapon profile's attack it is its own turned sprite. The nunchaku (a chain weapon) is always its named frames. */
   private usesNamed(wf: WeaponFrames, name: string): boolean {
@@ -107,7 +112,7 @@ export class HeroWeaponView {
     const floor = this.hero.footRow === undefined ? undefined : this.hero.footRow + 1;   // the soles' bottom edge
     // E8: a chain weapon is handle, chain and head on every frame but a `named` step (and the nunchaku's flail keys)
     this.sticks.show(two && wf?.twoStick && g && !named && this.where === 'held' && twoStickApplies(two, item?.family, name)
-      ? twoStickLayout(two, classOfSheet(this.hero.id), name, g, wf.twoStick, floor) : null, wf, stone, WEAPON_SCALE);
+      ? chainLayout(this.held, this.where, this.anim, two, name, g, wf.twoStick, floor) : null, wf, stone, WEAPON_SCALE);
     this.placed = wf && g ? this.placeAt(name, g, wf, stone, 0) : null;
     this.weapon.visible = !!this.placed;
     // The z-order is the placement's (a hold override may change it, D-HW35), not only the recorded grip's.
