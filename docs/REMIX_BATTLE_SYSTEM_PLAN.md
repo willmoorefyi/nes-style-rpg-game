@@ -316,7 +316,7 @@ Not a ruling, filed with these: the Order screen shows a hero's row as a word wi
 
 ## 16. The balance pass with parties that use items (2026-12-24)
 
-The user's ruling of 2026-12-23: the earlier reading of a party without healers (abilities plan, section 15, findings 2 and 3: "potions add nothing measurable") is not trusted, since such a party would use its items. This pass gives the harness a bag and measures every stage again. No game number changed in this pass: the changes it proposes are the user's to pick (the end of this section).
+The user's ruling of 2026-12-23: the earlier reading of a party without healers (abilities plan, section 15, findings 2 and 3: "potions add nothing measurable") is not trusted, since such a party would use its items. This pass gives the harness a bag and measures every stage again. The measurements below were taken before any game number changed; the user then ruled on the two proposals, and the late bosses were refitted ("The user's ruling and the boss refit", the end of this section, which has the numbers that now stand).
 
 **Built (tests only)**
 
@@ -423,7 +423,7 @@ The thresholds matter little: 35 / 20 %, 40 / 0 %, 50 / 30 % and 60 / 40 % (no h
 
 The pins of the abilities tests moved though they still give the party potions only: the shared item step now also gives a potion to a hero under 30 % while a healer lives (before, never beside a healer).
 
-**Proposed to the user** (not applied; scratch sims with the numbers changed in memory, 200 seeds, Ashen Queen / Tusk King / Lord Nocturne)
+**Proposed to the user** (scratch sims with the numbers changed in memory, 200 seeds, Ashen Queen / Tusk King / Lord Nocturne)
 
 | Option | Party S, bag | Party R, bag | Party N, bag | Party S, no Phoenix Down | Party R, no Phoenix Down |
 |---|---|---|---|---|---|
@@ -436,10 +436,66 @@ The Tusk King answers to attack, not to HP (98 % under B, 93 % under C). C is th
 
 The plain Potion: at a share of 0.45 (now 0.3) potions alone lift party R by 6 at Lich, 6 at the Tusk King and 11 at Lord Nocturne (69, 89.5, 76.5 %) and party S by 0 to 4.5; with the whole bag the gain is 0 to 7 points. With option C and a 0.45 Potion together: party S 94.5 / 93 / 92, party R 73 / 85 / 77.5, party N 80.5 / 80.5 / 75 (bag); Astos 86 / 85.5 / 94.5 and Lich 79 / 79.5 / 92 (S / R / N).
 
+**The user's ruling and the boss refit (2026-12-24)**
+
+The user answered `1C 2A`: the late bosses take option C, and the plain Potion stays at 30 % ("the Potion is a field item; in a boss fight the Hi-Potion and the Phoenix Down carry a party"). Applied in `assets/data/remix/access.yaml`:
+
+| Table | Stage 5 | Stage 6 | Stage 7 | Stage 8 |
+|---|---|---|---|---|
+| `bossHp` | 4.8 to 5.4 | 3.1 to 3.6 | 3.1 to 3.6 | 3.1 to 3.6 |
+| `bossAttack` (x1.12) | 2.5 to 2.8 | 3.0 to 3.36 | 3.4 to 3.81 | 6.2 to 6.94 |
+| `bossSpell` (x1.12) | 1.5 to 1.68 | 2.4 to 2.69 | 3.0 to 3.36 | 2.5 to 2.8 |
+
+Chaos is held where it was fitted, as at the raise of 2026-12-23: the forms' own factors (`OWN` in `assets-src/tools/remix_enemy_types.py`) are 0.646 / 0.67 / 0.536 (HP / attack / spell; were 0.75 / 0.75 / 0.6), each moved against its stage 8 table. The Chaos fight measures 93.25 % typical and 84.75 % aggressive (93 and 84.25 before; the pins are unchanged). The stage 8 rematch bosses (`lich_2`, `death_eye`, `ashen_queen_2`, `drowned_sovereign_2`, `hollow_seraph_2`) have no factor of their own and take the refit; no reference fight measures them.
+
+The reference bosses after the refit (in the game's files now; `skilled`, 200 seeds, the stage's bag; items as Potion / Hi-Potion / Ether / Phoenix Down a fight). Stages 1 to 4 and the random fights of every stage are as in the tables above (the refit touches bosses of stages 5 to 8 only; re-run and unchanged).
+
+| Boss | Party S: win, s, items | Party R: win, s, items | Party N: win, s, items |
+|---|---|---|---|
+| the Ashen Queen and a fire lizard, G5 | 92.5 % (was 95), 46 s, 1.4 / 1.7 / 0.2 / 0.6 | 73 % (87.5), 32 s, 0.5 / 1.1 / 0 / 1.0 | 80.5 % (89), 29 s, 0.2 / 0.9 / 0.1 / 1.0 |
+| the Tusk King and two sabertooths, G8 | 93 % (99), 57 s, 0.8 / 1.5 / 0.4 / 0.6 | 79.5 % (97.5), 59 s, 2.4 / 2.4 / 0.1 / 1.4 | 78.5 % (96), 50 s, 2.2 / 2.3 / 0.2 / 1.2 |
+| Lord Nocturne and two bloodbones, G8 | 90 % (97), 60 s, 1.0 / 1.7 / 0.5 / 0.8 | 68 % (90.5), 65 s, 2.7 / 2.6 / 0.3 / 1.5 | 68.5 % (88), 52 s, 2.4 / 2.5 / 0.2 / 1.4 |
+
+They are the numbers the proposal's scratch sims gave for option C. Party S stands at 90 to 93 %, the top of its band or just over it; the parties without a healer at 68 to 80.5 %. The stage 8 fights now run 50 to 65 s (the A3 fit asked for 35 to 55 s): the longest single fight is 93 s (the Ashen Queen, party S).
+
+Pins re-baselined at the refit (guardrails; old is the value with the bag before the refit):
+
+| Test | Pin | Old | New |
+|---|---|---|---|
+| `remixAtb` reference fights, party S | win %: Ashen Queen, Tusk King, Lord Nocturne | 95, 99, 97 | 92.5, 93, 90 |
+| | seconds | 41, 48, 53 | 46, 57, 60 |
+| `remixAtb` reference fights, party R | win % | 87.5, 97.5, 90.5 | 73, 79.5, 68 |
+| | seconds | 30, 50, 56 | 32, 59, 65 |
+| `remixAtb` reference fights, party N | win % | 89, 96, 88 | 80.5, 78.5, 68.5 |
+| | seconds | 28, 44, 46 | 29, 50, 52 |
+| `remixAbilities` Defend (2 potions): Ashen Queen | without, with | 85.5, 81.5 | 77.5, 73 |
+| `remixAbilities` sustain: Ashen Queen | heals and 5 potions, no heal and 99 | 84.5, 33.5 | 78, 18 |
+| Tusk King | | 89.5, 48 | 72.5, 13.5 |
+| Lord Nocturne | | 83, 27.5 | 68.5, 6.5 |
+| `remixAbilities` abilities off / on: Ashen Queen | win off, on; seconds off, on | 82, 86; 43.8, 40.1 | 71, 82; 48.2, 44.4 |
+| Tusk King | | 83.5, 93; 58.2, 48.4 | 60, 72; 67.7, 53.5 |
+| Lord Nocturne | | 76, 80.5; 64.7, 51.8 | 49.5, 64.5; 74, 57.8 |
+| `remixAbilities` a line at a time: Break and Shout | Tusk King, Lord Nocturne | 85.5, 77 | 65.5, 50 |
+| with Sentinel | | 85, 77.5 | 65, 50 |
+| with Rage | | 87, 78.5 | 65, 56.5 |
+| with Focus | | 88.5, 81 | 66.5, 53 |
+| with Focus and Burst | | 89.5, 84.5 | 69, 62.5 |
+| the line band's ceiling | points | +12 | +13 (Focus and Burst measure +12.5 at Lord Nocturne) |
+| `remixReference` (turn-based, shares `bossHp`): Ashen Queen | win % S, R; rounds | 36.3, 77.3; 5, 5 | 24.7, 64.7; 7, 6 |
+| Tusk King | rounds S, R | 7, 7 | 10, 9 |
+| Lord Nocturne | rounds S, R | 8, 7 | 10, 9 |
+
+The abilities tests give party S five plain potions and no bag, so their win rates fell further than the reference fights' (49.5 to 71 % with the abilities off): against the harder bosses the abilities are worth more (+11, +12 and +15 points; the band is -7 to +15, and Lord Nocturne sits on its ceiling).
+
+**Open with the user: selling Hi-Potions.** The user's note on the ruling: no shop sells the Hi-Potion, gold is functionally without end late in the game, so plan a way to sell Hi-Potions that is not straightforward and is a gold sink. Facts: a Hi-Potion's price is 150 G and nothing sells it; Remix item shops sell Potion, Antidote, Soft, Tent, Cabin, House and Ether; about 40 Hi-Potions lie in chests, and Steal takes them from stage 5 enemies; the grind model's gold earned by the start of a quest stage (`docs/steps_ff1_base.json`, before spending) is about 45,000 G at S7, 120,000 G at S12, 580,000 G at S17 and 1.5 million G at the end. The options put to the user are in the factory reference of task tf-jy2; the ruling and the build are recorded here when given.
+
 **Decisions log**
 
 1. Party N is party S with a second warrior for the white mage (the abilities plan's 12.14 wording), so that the pair S and N differ by the healer alone.
 2. The stock is a guess, written down in `STAGE_STOCK`; the result is sensitive to the Phoenix Downs (one a fight is enough), not to the count of Potions.
 3. The abilities band's floor (off to on) is relaxed from -5 to -7 points: Lich measures -6 with the item step (was -4.5). A guardrail.
 4. The aggressive Chaos policy measures 84.25 %, a point under the mode plan's band; pinned.
+6. Chaos does not take the refit: its own factors are moved against stage 8's three tables (the precedent of 2026-12-23, and `docs/agents/remix-world.md`: "a Chaos change of `bossHp[8]` needs `OWN`'s `hp` moved against it"). The proposal's sims did not measure Chaos; applied to it the refit gave 86.5 % typical and 64.5 % aggressive.
+7. The x1.12 factors are written to two decimals (3.36, 3.81, 6.94, 2.69): the reference fights measure what the sims gave.
+8. The line band's ceiling (a line at a time) is relaxed from +12 to +13 points. A guardrail.
 5. Not measured: attrition over a dungeon (the bag is full at every fight), stages 6 and 7 bosses (no reference fight there), a bag with Antidotes and Softs (no policy uses them), a player who saves the bag for the boss's last phase.

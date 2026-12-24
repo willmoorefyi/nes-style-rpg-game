@@ -238,10 +238,12 @@ rules:
       wardScale: 1
       landFloor: 0.5
       enemyAttack: {1: 1.0, 2: 1.5, 3: 1.35, 4: 1.2, 5: 1.5, 6: 2.2, 7: 1.45, 8: 2.3}
+      # bossAttack and bossSpell of stages 5 to 8 are x1.12 since the balance pass with items (the user's ruling of
+      # 2026-12-24, docs/REMIX_BATTLE_SYSTEM_PLAN.md 16): a party that carries a bag won the late bosses 95 to 99 %
       potions: {potion: 0.3, hi_potion: 0.6}
       enemySpell: {1: 1.0, 2: 1.0, 3: 0.6, 4: 0.8, 5: 1.0, 6: 1.75, 7: 2.4, 8: 1.5}
-      bossAttack: {1: 1.6, 2: 1.5, 3: 2.6, 4: 3.6, 5: 2.5, 6: 3.0, 7: 3.4, 8: 6.2}
-      bossSpell: {1: 1.0, 2: 1.0, 3: 1.4, 4: 2.0, 5: 1.5, 6: 2.4, 7: 3.0, 8: 2.5}
+      bossAttack: {1: 1.6, 2: 1.5, 3: 2.6, 4: 3.6, 5: 2.8, 6: 3.36, 7: 3.81, 8: 6.94}
+      bossSpell: {1: 1.0, 2: 1.0, 3: 1.4, 4: 2.0, 5: 1.68, 6: 2.69, 7: 3.36, 8: 2.8}
       healPower: {cure2: 23, cure3: 40, hel2: 16, hel3: 22}
     bonusVsType: {bow: swift}      # a bow's aim is +40 hit against a swift foe (the land roll only)
     # abilities step A1: Defend. taken: damage from strikes and spells until the gauge next fills; gauge: that fill's start
@@ -268,7 +270,8 @@ rules:
     # boss HP by stage: refitted at abilities step A3 under the `skilled` policy (mages cast their strongest spells from
     # MP): party S wins a reference boss 75 to 90 % of the time in 35 to 55 s (stages 6 and 7 follow stage 8)
     # Stages 5 to 8 raised 2026-12-23 (the user's ruling: harder bosses) once parties S and R had their abilities.
-    bossHp: {1: 1.5, 2: 1.5, 3: 3.0, 4: 3.0, 5: 4.8, 6: 3.1, 7: 3.1, 8: 3.1}
+    # Stages 5 to 8 raised again 2026-12-24 (4.8 to 5.4, 3.1 to 3.6: the balance pass with parties that use items).
+    bossHp: {1: 1.5, 2: 1.5, 3: 3.0, 4: 3.0, 5: 5.4, 6: 3.6, 7: 3.6, 8: 3.6}
     spellPower: {fire: 16, lit: 16, ice: 40, fir2: 22, lit2: 22, ice2: 26, fir3: 42}   # one scale cannot serve both ends: the first spells need more
     # stat: what the attack adds (absent: strength); pierce: the share of armour passed; recovery: the factor on the
     # next fill; reload: the fill after a shot, in fills of a hero of the piece's stage; reach: ranged strikes ignore rows

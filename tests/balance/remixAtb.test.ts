@@ -110,13 +110,16 @@ const ATB_FIGHTS: Array<{ win: [number, number, number]; seconds: [number, numbe
   // re-baselined at abilities step A3 (the `skilled` policy; boss HP refitted to it), A4a (Break and Shout in the policy)
   // A4b (Rage, Focus, Burst, Sentinel, Cover) and A5 (party R: Steal, Assassinate, Aim, Barrage, Steady); boss HP of
   // stages 5 to 8 raised 2026-12-23; A5b: fire rounds.
-  // Re-baselined at the balance pass of 2026-12-24 (plan section 15): the parties carry the stage's bag and use it
+  // Re-baselined at the balance pass of 2026-12-24 (plan section 16): the parties carry the stage's bag and use it
   // (before: 5 potions, drunk only when no healer lived), and party N joins. Before, S / R: 99.5 / 100, 100 / 100,
   // 84.5 / 84.5, 100 / 98.5, 75 / 65.5, 84 / 65, 90 / 75.5, 81 / 65 % in 29 / 26, 23 / 17, 33 / 26, 15 / 16, 38 / 38,
   // 35 / 27, 47 / 48, 50 / 53 s.
   { win: [100, 100, 100], seconds: [30, 27, 23] }, { win: [100, 100, 100], seconds: [23, 17, 19] }, { win: [86.5, 83.5, 93], seconds: [39, 28, 31] },
-  { win: [100, 97.5, 100], seconds: [16, 19, 17] }, { win: [75.5, 72.5, 90], seconds: [43, 41, 37] }, { win: [95, 87.5, 89], seconds: [41, 30, 28] },
-  { win: [99, 97.5, 96], seconds: [48, 50, 44] }, { win: [97, 90.5, 88], seconds: [53, 56, 46] },
+  // The last three re-baselined at the boss refit of 2026-12-24 (the user's ruling on that pass: `bossHp` 5.4 at stage 5
+  // and 3.6 at stages 6 to 8, `bossAttack` and `bossSpell` x1.12 at stages 5 to 8). With the bag and before the refit,
+  // S / R / N: 95 / 87.5 / 89, 99 / 97.5 / 96, 97 / 90.5 / 88 % in 41 / 30 / 28, 48 / 50 / 44, 53 / 56 / 46 s.
+  { win: [100, 97.5, 100], seconds: [16, 19, 17] }, { win: [75.5, 72.5, 90], seconds: [43, 41, 37] }, { win: [92.5, 73, 80.5], seconds: [46, 32, 29] },
+  { win: [93, 79.5, 78.5], seconds: [57, 59, 50] }, { win: [90, 68, 68.5], seconds: [60, 65, 52] },
 ];
 describe('the reference fights on ATB with the bag of the stage, beside the turn-based reference (guardrails)', () => {
   REFERENCE_FIGHTS.forEach((f, i) => (['S', 'R', 'N'] as const).forEach((which, w) => {
@@ -142,7 +145,7 @@ describe('the reference fights on ATB with the bag of the stage, beside the turn
   }));
 });
 
-/** The balance pass of 2026-12-24 (plan section 15): [stage, then win % / median seconds / item uses a fight for parties
+/** The balance pass of 2026-12-24 (plan section 16): [stage, then win % / median seconds / item uses a fight for parties
  *  S, R and N] against four random enemies of the stage, `sensible`, the stage's bag. */
 const EVERY_STAGE: Array<[Stage, ...number[]]> = [
   [1, 99.5, 19.7, 0.19, 100, 17.2, 0.54, 100, 17.4, 0.57],

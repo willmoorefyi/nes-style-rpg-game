@@ -1,6 +1,6 @@
 /**
  * The balance harness's item step (tests/helpers/remixItems.ts; the balance pass of 2026-12-24,
- * docs/REMIX_BATTLE_SYSTEM_PLAN.md 15): the policies use the bag. Real data, tame enemies.
+ * docs/REMIX_BATTLE_SYSTEM_PLAN.md 16): the policies use the bag. Real data, tame enemies.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { BattleCommand } from '../../../src/battle/BattleCommands.js';
