@@ -167,6 +167,14 @@ The 24 paths of replacement row 11 were renamed with `git mv` (the tests as `ori
 
 Row 10 as written, in code, data and the documents that quote the names: the leg and dungeon field and its two companions, the three worldgen names (the bundle's two fields and the `orig_legs` check, whose report key follows), `ORIG_WALKS`, `ADDED_ENEMIES`. Also, not named in row 10: the manifest's row key and the same column of `tests/data/origTables.ts` (`orig`), the items list beside `ADDED_ENEMIES` (now `ADDED_GEAR`), the selftest's `orig_case`, and local variables and parameters of that name. The step was built on step 4's branch (it was not yet on mainline), so it merges after it. The storage keys and the package name are step 2's and are untouched. The tools repo's `research/steps/` scripts use keys of their own files with the old token (not the game's data): step 8.
 
+### Step 6 result (2026-12-24)
+
+Rows 7 to 9, 12 and 17's citations, in `src/`, `tests/`, `assets-src/` and the comments of `assets/data/`: 292 files in two commits (source and tests; tools and data), by a scripted substitution on the guard's hit lines, then a read of every changed line. The allowlist went from 2,458 occurrences in 430 paths to 1,262 in 139.
+
+- **Grammar.** An adjectival use takes the possessive ("the original's hit multiplier"), a noun after a determiner is turned round ("every weapon of the original", "a counterpart in the original"), a sentence start is capitalised, and a title in single quotes escapes the apostrophe. A long line was not re-wrapped.
+- **Not only comments and titles.** The token also stood in prose strings, which the guard counts, so they changed with it: the detail text of `travelTargets.ts`'s check, a group's reason in `tests/tiers.ts`, the failure messages of worldgen's `gates_orig.py` and `gates_route.py`, an `Approach` note of `world_specs/earth.py`, the Temple of Fiends' header note (`a1/temple.py` and its generated source), five debug-scenario names, two `reason` texts of `quest.yaml`, one `via` text of `world-anchors.yaml` and the `source` text of `orig-travel.yaml` (now a pointer to the bibliography). No test reads any of them. Checked by comparing the token streams of every changed TypeScript and Python file and the parsed data of every changed YAML file.
+- **Left in these folders** (79 lines): steps 2 and 3 were not on mainline when this step was built, so the storage keys and the tests that write them (48 lines), the title and the `aria-label`, the environment variables and the two lock paths (27 lines) are theirs; the folder name in one prompt pack is step 9's; the three bibliography lines of `orig-manifest.yaml`'s header stay for good.
+
 ## 7. What changes for a player and for the tools
 
 - The title screen, the browser tab and the canvas label read "Terminal Fantasy"; the title screen's subtitle reads "Beyond the Shell".
