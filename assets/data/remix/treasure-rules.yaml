@@ -89,7 +89,9 @@ unique:
   artemis_bow: {group: cs22, chest: CHEST_CS22_STAIR_FOOT}   # wnd-cairnmoor-b3, was antidote
   soul_scythe: {group: cs22, chest: CHEST_CS22_OSSUARY_EAST}   # wnd-cairnmoor-b2, was potion
   # Pass RW (docs/REMIX_GEAR_PLAN.md 14.2): the G8 harpoon and flask
-  leviathan_spine: {group: sky-castle, chest: CHEST_WND_D2_INSTRUMENT_B}
+  # Bead tf-n45 (2026-12-24): the Leviathan Spine lies in the flooded nave of the Temple of the Past, the one
+  # sea-themed stage-8 place. It is the group's third map of six (the shallow half): no sea-themed place has a deep chest.
+  leviathan_spine: {group: past-temple, chest: CHEST_PST_NAVE_CHAPEL_EAST}
   philosophers_flask: {group: sky-castle, chest: CHEST_WND_D2_NICHE_NORTH_WEST}
 fixed:
   kusarigama: {group: citadel, chest: CHEST_ORD_O_CISTERN}   # citadel-1f, was cabin

@@ -668,3 +668,26 @@ Built as planned, with these differences and calls (mine, for the user's eye):
 - **Known weak spots:** the harps' strings were lost at the atlas's size (fixed 2026-12-24, RA-I-223: the silver harp and the siren's lyre are cut from sheet `w28c`, two bold white strings each at the atlas's size where the render draws four; the old rows are `silver_harp_w28` and `sirens_lyre_w28` in `weapon_shapes.yaml`, retired, not deleted; the mandolin stays on `w28`); the fishing harpoon's shaft is one pixel wide; the tools are cut small (scale 0.33 to 0.35). (The tools were redrawn on 2026-12-24, RA-I-225: sheet `w29c`, scale 0.42, 27 px long and 5 to 12 px thick; the w29 rows are `*_w29` in `weapon_shapes.yaml`.)
 - **Tomes redrawn (RA-I-226, 2026-12-24, factory bead tf-7ul).** The Primer, Grimoire and Lufenian Codex are cut from sheet `w28b` (Gemini web; `w28` stays tracked for the instruments, its tome boxes unused): a flat side view with a cream page edge along the top, the cover (red-brown, purple, sky blue), a darker spine band and a clasp, star or seal. The render was the page's JPEG resized to the guide size, so its cyan grip dot has a soft teal fringe: a shape row's `dot_grow: <render px>` (`weapon_cut.py` `cut_shape`) widens the in-painted area by that much, the grip point staying the dot's centre (3 for the Primer, 5 for the other two). It is the muskets' `dot_halo` (RA-I-228) without the foreground mask; the two were written in parallel and the tomes keep theirs so that the signed-off frames stay px-identical (re-cut with `dot_halo: 5` the Codex's page edge loses its cream). The tomes are 15 x 11 to 17 x 13 px (were 16 x 12 to 18 x 14), the grip within 1 px; every other weapon's frames are px-identical; `hero_hw_frames.json` `weapons.files` re-pinned. Known weak spot: the Grimoire's star is three to four px and reads as a glint, and the spine band is one to two px.
 - Scenarios: `remix_weapons_rw_a`, `remix_weapons_rw_b`. Captures: `$TF_WIP_DIR/review/rw-weapons/moves/`.
+
+### 14.7 The harpoons and flasks finished (factory bead tf-n45, 2026-12-24)
+
+The agent's calls, built; the traits, the numbers and the Spine's place wait for the user's ruling (the bead's reference), and this section is amended with it.
+
+- **Droppers.** Each of the four sold pieces has one, and the dropper test's exception is back to the four G1 pieces, the Ogrekiller and the Witchfire Bolts. Stages 1 to 4 had no monster without a drop, so two chains each move a piece one stage on, to a stage-5 monster that dropped nothing:
+
+| Monster (stage) | Dropped | Drops now |
+|-----------------|---------|-----------|
+| Shark (2) | Headband | Fishing Harpoon |
+| Sahagin Chief (2) | Threshing Flail | Headband |
+| Ogre (3) | Bear Hide | Threshing Flail |
+| Anaconda (4) | Tricorne | Bear Hide |
+| Weretiger (5) | nothing | Tricorne |
+| Green Slime (3) | Duster | Acid Flask |
+| Ochre Jelly (4) | Shinobi Garb | Duster |
+| Wyvern (5) | nothing | Shinobi Garb |
+| Hellhound (5) | nothing | Fire Flask |
+| White Shark (6) | nothing | Whaler's Harpoon |
+
+- **Traits (proposal, built with fields the engine already reads).** Every harpoon is strong against aquatic foes (`bonusVsFamily: aquatic`; the Leviathan Spine had it). The flasks: Acid Flask `pierce: 5` (it passes 5 points of armour; the stage 2 and 3 monsters' median armour is 4 to 10), Fire Flask `element: fire` (as it was), Philosopher's Flask `pierce: 25` (stage 8's median armour is 28; the Estoc has 20 at stage 7). A true "lowers the target's armour" status is not in the engine; `pierce` is its wired neighbour. Attack, hit, crit and price are unchanged from 14.2.
+- **The Leviathan Spine's place (proposal, built).** No stage-8 dungeon is a sea place; the one sea-themed stage-8 room is the flooded nave of the Temple of the Past (`past-temple-3`, the Drowned Sovereign's floor). The Spine lies in its east chapel (`CHEST_PST_NAVE_CHAPEL_EAST`, an Ether in Classic). The nave is the group's third map of six, the shallow half by the placement rule, so `tests/data/remixWorld.test.ts` names the Spine beside the Drakescale Jerkin as an exception to "a unique lies deep". The Sky Castle's `CHEST_WND_D2_INSTRUMENT_B` holds its Phoenix Down again. Re-baselined pin: the 12 rare-consumable chests taken are 7 Ether, 2 Hi-Potion, 3 Phoenix Down (were 6, 2, 4).
+- **The fishing harpoon's shaft.** Raising its `scale` does not help: the shaft gains a second pixel only at scale 1.0, where the harpoon is 60 px long (the family's length is 44 to 50 px in the RA session's weapon brief). A redo sheet `w30b` is asked of the art director (pack `$TF_WIP_DIR/packs/hw-weapons/w30b`: a 46 x 8 px block, the shaft 4 px thick with its outline).

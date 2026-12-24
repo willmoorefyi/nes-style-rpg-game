@@ -58,13 +58,13 @@ chests:
   CHEST_CS21_SHELLS: {item: killer_bow}                       # wat-lagoon, was potion
   CHEST_CS26_YARD: {item: ogrekiller}                         # wat-hrimfell-1, was soft
   CHEST_CS26_STAIR: {item: reapers_scythe}                    # wat-hrimfell-2, was cabin
-  CHEST_WND_D2_INSTRUMENT_B: {item: leviathan_spine}          # sky-castle-3f, was phoenix_down
   CHEST_WND_D2_NICHE_NORTH_WEST: {item: philosophers_flask}   # sky-castle-3f, was ether
   CHEST_WND_D2_BAY_SOUTH_EAST: {item: gungnir}                # sky-castle-4f, was cabin
   CHEST_WND_D2_BOILER_A: {item: rising_sun}                   # sky-castle-4f, was hi_potion
   CHEST_WND_D2_BOILER_B: {item: kaiser_knuckles}              # sky-castle-4f, was ether
   CHEST_WND_D2_BOILER_C: {item: prism_raiment}                # sky-castle-4f, was phoenix_down
   CHEST_WND_D2_ALCOVE_EAST: {item: seraphs_mace}              # sky-castle-5f, was ether
+  CHEST_PST_NAVE_CHAPEL_EAST: {item: leviathan_spine}         # past-temple-3, was ether
   CHEST_PST_EYES_CHAMBER: {item: orochi}                      # past-temple-5, was ether
   CHEST_PST_EYES_COLONNADE: {item: judgement_staff}           # past-temple-5, was hi_potion
   CHEST_PST_EYES_HALL: {item: tempest_hakama}                 # past-temple-5, was phoenix_down

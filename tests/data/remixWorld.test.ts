@@ -114,11 +114,11 @@ describe('pass RP: the Remix treasure', () => {
     expect(treasure.CHEST_WND_D2_ADAMANT).toBeUndefined();
   });
 
-  it('RP2 F4: a chest of a consumable no shop sells changes only under an authored placement: 12 of them (6 Ether, 2 Hi-Potion, 4 Phoenix Down; pass RW took an Ether and a Phoenix Down of the Sky Castle for its two uniques)', () => {
+  it('RP2 F4: a chest of a consumable no shop sells changes only under an authored placement: 12 of them (7 Ether, 2 Hi-Potion, 3 Phoenix Down; pass RW took an Ether of the Sky Castle and, since bead tf-n45, an Ether of the flooded nave for its two uniques)', () => {
     const rare = Object.entries(treasure).filter(([flag]) => kind(flag) === 'rare');
     for (const [flag, row] of rare) expect(authored.get(row.item)?.chest, flag).toBe(flag);
     const lost = (id: string) => rare.filter(([flag]) => chests.get(flag)!.item === id).length;
-    expect([lost('ether'), lost('hi_potion'), lost('phoenix_down')]).toEqual([6, 2, 4]);
+    expect([lost('ether'), lost('hi_potion'), lost('phoenix_down')]).toEqual([7, 2, 3]);
     // a poison dungeon keeps an antidote chest, and no villager's promise is broken
     expect(rules.groups.find((g) => g.id === 'marsh-cave')!.maps.some((m) =>
       [...chests.entries()].some(([flag, c]) => c.map === m && c.item === 'antidote' && !treasure[flag]))).toBe(true);
@@ -152,6 +152,7 @@ describe('pass RP: the Remix treasure', () => {
       const deep = maps.slice(Math.floor(maps.length / 2));
       const usable = [...chests.entries()].some(([flag, c]) => deep.includes(c.map) && !c.guard && !c.showIf && kind(flag) !== 'other');
       if (item === 'drakescale_jerkin') continue;   // RP3: the sixth armour top; no deep chest of a G8 site was left
+      if (item === 'leviathan_spine') continue;     // bead tf-n45: the flooded nave (past-temple-3) is the one sea-themed G8 place
       if (usable) expect(deep, `${item} at ${chests.get(row.chest)!.map}`).toContain(chests.get(row.chest)!.map);
     }
   });
@@ -235,10 +236,10 @@ describe('pass RP: the Remix drops', () => {
     }
   });
 
-  it('every sold piece has a dropper but four G1 pieces, the Ogrekiller, the Witchfire Bolts and the four sold harpoons and flasks (more pieces than monsters at G1 and at G7; pass RW: these have no dropper yet; logged)', () => {
+  it('every sold piece has a dropper but four G1 pieces, the Ogrekiller and the Witchfire Bolts (more pieces than monsters at G1 and at G7; bead tf-n45 gave the four sold harpoons and flasks theirs; logged)', () => {
     const dropped = new Set(Object.values(drops.drops));
     const none = remix.filter((i) => sold.has(i.id) && !dropped.has(i.id)).map((i) => i.id);
-    expect(none.sort()).toEqual(['acid_flask', 'fire_flask', 'fishing_harpoon', 'motley', 'ogrekiller', 'oilskin_coat', 'paper_fan', 'training_gi', 'whalers_harpoon', 'witchfire_bolts']);
+    expect(none.sort()).toEqual(['motley', 'ogrekiller', 'oilskin_coat', 'paper_fan', 'training_gi', 'witchfire_bolts']);
     expect(Object.values(drops.drops).some((i) => remixById.get(i)!.type === 'armor')).toBe(true);
   });
 });
