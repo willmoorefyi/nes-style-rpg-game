@@ -1,0 +1,320 @@
+# Music plan (pass MU): an original soundtrack in the SNES JRPG style
+
+The user's request of 2026-12-23: comprehensive music for the game, inspired by the classic SNES Japanese RPGs. First a specification of how that music works (the hardware's sound, and the conventions of each kind of track), then new music of our own in that style. This document is the specification, the motif plan, the track list and the production route. Three demo tracks (section 7) prove the route through the real pipeline; the rest of the soundtrack is built by the tranche tasks of section 8.
+
+**The originality rule.** Everything here describes conventions in words. Games are named only as style references. No melody, bass line or chord progression that identifies an existing piece may be copied: every theme, motif and figure in sections 3 and 4 is ours, and a tranche that finds one of its lines falling into a known tune changes the line. The one deliberate near-miss is called out where it matters (the crystal figure of 3.4 is built so that it is *not* the famous closed 1-2-3-5 harp run).
+
+Where things are: the generator is `assets-src/audio/` (the audio stage of `assets-src/build_assets.py`), the built tracks are `assets/audio/music/*.ogg` (never hand-edited), the ids the game loads are `assets/data/audio-manifest.json`, the field's choice of track is `assets/data/music-map.yaml`.
+
+---
+
+## 1. The SNES sound
+
+### 1.1 The hardware's character
+
+The console's sound unit is a sample player, not a synthesiser, and its limits are the style.
+
+| Property | What it is | What it does to the music |
+|----------|------------|---------------------------|
+| Eight voices | Eight channels, one note each. | Arrangements are counted: a three-note string pad is three channels. A typical layout is 1 lead, 1 counter or harmony, 2 chord voices, 1 bass, 2 to 3 percussion. Composers thin the chords (root and third, or open fifths) and let the echo imply the rest. |
+| Short looped samples | About 64 KB holds every sample, the sequence and the echo buffer. An instrument is a short attack followed by a loop of a few waveform periods, compressed 4-bit. | Timbres are static after the attack: a string does not swell in brightness, it only gets louder or softer. One sample is stretched over an octave or more, so instruments change colour between registers (thin and nasal high, dull low). |
+| Gaussian interpolation | A 4-point Gaussian filter resamples each voice. | A soft, slightly muffled top end; nothing sparkles above about 10 kHz. This is most of the "warm blanket" people hear. |
+| 32 kHz output | 16 kHz bandwidth. | No air band. Cymbals and hi-hats are short and dull. |
+| Echo | One shared delay line (16 ms steps up to 240 ms) with feedback and an 8-tap filter; each voice chooses whether it feeds it. | The signature space of the system: a medium slap-back with darkening repeats stands in for reverb. Slow pieces use long delay and high feedback; battle music uses a short one, and bass and kick are usually kept out of it. |
+| Envelopes | Key-on, key-off, with a hardware attack / decay / sustain / release per voice. | Clear, slightly stepped note shapes; plucked sounds are a looped sample under a falling envelope. |
+| Vibrato, tremolo, pitch slides | Done by the sequence driver, not the hardware. | Leads get a delayed vibrato after a held note's start; brass and basses often scoop into the pitch. |
+| Noise and pitch modulation | A noise generator can replace a voice's sample. | Wind, surf, some hi-hats. |
+
+The typical sample set of a 16-bit JRPG, and how each is used:
+
+| Sample | Role |
+|--------|------|
+| Strings (ensemble, with the chorus baked into the loop) | Pads, sustained melody, tremolo tension, fast ostinatos in battle. |
+| Brass section and solo trumpet | Battle and castle melody, stabs, fanfares. |
+| French horn | Warm counter-lines, overworld answers. |
+| Flute | Town and overworld melody, prelude and sad scenes. The breath is in the loop. |
+| Oboe | Pastoral and sad leads; nasal, cuts through with one voice. |
+| Harp | Arpeggios (preludes, sacred places, menus), glissando flourishes. |
+| Pizzicato strings | Off-beat chords in towns and shops, walking figures. |
+| Timpani | Cadences, boss and castle downbeats, rolls into a section. |
+| Slap bass | Battle and boss ostinatos; the percussive front gives drive without a drum voice. |
+| Fretless bass | Towns, overworld, dungeon lines; slides into notes. |
+| Organ (pipe or drawbar) | Final bosses, temples, toccata introductions; rock organ in later battle themes. |
+| Choir pad ("aah") | Sacred places, final dungeons, endings. |
+| Music box / celesta / glockenspiel | Inn jingle, sad scenes, sparkle on a melody's octave. |
+| Piano | Sad and tender scenes, endings. |
+| Drum kit (kick, snare, closed and open hat, toms, crash) | Battle, boss, airship; light or absent elsewhere. |
+
+### 1.2 What makes it read as "SNES JRPG" (the short list)
+
+1. **Melody first.** One singable lead line, in clear four- or eight-bar phrases, that the player can hum after one loop.
+2. **A counter-line instead of thick chords.** With eight voices the second idea is a line (horn under strings, flute over oboe), not a block chord.
+3. **The bass is a part.** Ostinatos in battle, stepwise descending lines under towns and themes, slides on the fretless.
+4. **Echo as the room.** A shared delay with darkening repeats, long for slow pieces, short for fast ones.
+5. **Orchestral colours with a rhythm section.** Strings, brass and woodwind over slap bass and kit in battle; no electric guitar wall.
+6. **Loops with a turn.** An introduction (often not repeated), then A and B sections of 8 or 16 bars, the last bar handing back to the loop point through the dominant.
+7. **Leitmotifs.** A main theme that returns in the title, the overworld and the ending, and short motifs for the party and the antagonist that other tracks quote.
+
+### 1.3 Conventions by music type
+
+Tempo is in quarter-note beats per minute unless a dotted beat is named. "Loop" is the length of the looped body the genre usually has; ours run 60 s or more (section 5.6).
+
+| Type | Tempo, metre | Key and mode habits | Lead and backing | Bass and drums | Form and loop | What makes it read as the type |
+|------|--------------|---------------------|------------------|----------------|---------------|-------------------------------|
+| Overworld | 100 to 126, 4/4 (sometimes a broad 3/4) | Major, or minor that turns to the relative major in the B section; IV and bVII colour | Strings or flute melody, horn or trumpet answer, harp or string figure | Walking or root-fifth bass on the fretless; snare march figure or no kit at all | Intro 2 to 4 bars; A 16, B 16; 60 to 90 s | A long-breathed, optimistic tune over steady forward motion: the feeling of distance. Quotes the main theme. |
+| Town | 92 to 120, 4/4 or 3/4 | Major; sub-dominant leaning, a touch of the secondary dominant | Oboe, flute or acoustic guitar tune; pizzicato off-beats, harp arpeggios, a soft pad | Fretless bass stepping down a scale; shaker or tambourine, light kick | A 8, B 8, A' 8; 50 to 70 s | Lilt and warmth: pizzicato on the off-beat, a woodwind tune with dotted rhythms, nothing loud. |
+| Castle | 76 to 96, 4/4 | Major (Bb, Eb, D: brass keys); plagal and deceptive cadences | Brass or strings in a processional melody; harp; strings below | Half-note or walking bass; timpani on the cadence, snare ruffs | A 8, B 8, A' 8; 60 to 80 s | Stately dotted rhythm, trumpet and timpani, a hymn-like bass. |
+| Dungeon and cave | 70 to 100, 4/4 or 6/8 | Minor, Phrygian or Dorian; pedal points; chromatic neighbour notes | A sparse line on oboe, flute or low strings; an ostinato on harp, pizzicato or bass | The ostinato *is* the bass, two or four bars long; little or no percussion, perhaps a low tom | Ostinato 2 to 4 bars under 8-bar phrases; 50 to 70 s | Repetition and space: a short figure that never resolves, long echo, a melody that enters late and leaves early. Caves are wetter and slower, with harp or music-box drips. |
+| Battle | 150 to 180, 4/4 | Minor (A, E, D, C); the dominant major chord for bite; a turn to the relative major in the bridge | Trumpet or strings lead; brass stabs; fast string or organ figure | Slap-bass ostinato in eighths and sixteenths with octave jumps; kick and snare on a driving rock pattern, hat in eighths or sixteenths, a fill every four bars | Intro 2 to 4 bars (a bass run or a stab figure, often not looped); A 8, A' 8, B 8, bridge 8; 45 to 65 s | The bass ostinato starts before anything else; syncopated brass stabs; a lead that begins on short repeated notes and opens into long ones. |
+| Boss | 150 to 170, 4/4 (or a gallop in 12/8) | Minor with chromatic and diminished colour; tritone steps in the bass; fewer major chords than the battle theme | Brass in octaves, organ, tremolo strings | Galloping bass (eighth and two sixteenths); timpani with the kick; heavier toms | Intro 4; A 8, B 8, chromatic bridge 8; 50 to 70 s | Heavier and darker than the battle theme at about the same speed: low brass, tremolo, a chromatic line, the antagonist's motif. |
+| Final boss | 130 to 180, often changing; 4/4 with odd bars | Minor to a late major breakthrough; organ-fugue harmony, pedal points, modulations by thirds | Pipe organ, choir, full brass and strings; the main theme against the antagonist's motif | Sixteenth ostinato, double-time kit; a slow, heavy introduction | Long: introduction, several sections, 90 to 180 s loop | Scale. An organ or choir opening, several movements, every motif of the score returning, the hero's theme breaking through near the end of the loop. |
+| Victory fanfare | 130 to 150, 4/4 | Major | Brass in thirds, strings; a held chord | Timpani and snare roll into the first chord | A fanfare of 2 to 4 bars (played once), then a short, lighter vamp | Brass arpeggio up to a held major chord. Ours is a one-shot built on the party motif. |
+| Game over | 56 to 72, free 4/4 | Minor, ending on an open or unresolved chord | Piano, music box or strings | None, or a single low string | 8 to 12 bars, played once or looped softly | Slow falling line, bare texture, no drums. Ours quotes the loss motif. |
+| Title and prelude | 66 to 84, 4/4 | Major with added ninths; a diatonic progression that rises or falls by step | Harp arpeggio alone, then a flute or string melody, then choir or horn | None at first; a held bass enters with the melody; no kit | Harp alone 4 to 8 bars; theme 8 + 8; 60 to 90 s | The arpeggiated harp crossing three octaves in even sixteenths, a long melody above it entering late. Ours uses the crystal figure and then states the main theme. |
+| Shop | 110 to 132, 4/4, often swung | Major; II7 and V7 turns | Pizzicato, clarinet-like oboe, music box | Slap or walking bass, two-beat feel; rim or shaker | A 8, B 8; 40 to 60 s | Bounce and brevity: a comic two-beat with off-beat pizzicato. |
+| Inn jingle | 72 to 88, 4/4 | Major, a full cadence | Music box and harp, a soft pad | None | 3 to 4 bars, 6 to 8 s, played once | A lullaby cadence that is over before the screen fades back. |
+| Ship | 96 to 120, 6/8 or a swaying 4/4 | Major; Mixolydian touches | Horn and strings melody, harp or string waves in arpeggios | Root and fifth in a rocking figure; snare rolls, a crash on the swell | A 16, B 8; 60 to 80 s | A rocking accompaniment and a broad, confident tune: the first vehicle. |
+| Airship | 138 to 160, 4/4 | Major (E, A, D); rising sequences, key lifts | Trumpet or strings lead over a fast string or harp ostinato | Driving eighths on the bass; full kit, bright hat | Intro 4; A 16, B 8; 50 to 70 s | Speed and height: a sixteenth-note ostinato, a rising melody with wide leaps, the main theme at its most triumphant. |
+| Sad or tender scene | 56 to 76, 3/4 or 4/4 | Minor, or major with the minor sub-dominant; descending bass | Piano, music box or oboe; strings enter in the second phrase | Held bass, no kit | A 8, A' 8 with strings; 50 to 70 s | One instrument alone, then strings: a sighing figure that falls by step. Ours is the loss motif. |
+| Tension | 90 to 120, 4/4 or free | Chromatic, diminished, whole-tone; a pedal | Tremolo strings, low piano or bass ostinato, timpani | Timpani pulse or heartbeat kick; no hat | 4-bar cell, building; 30 to 60 s | A pulse and a pedal, rising by semitones, no tune to speak of. |
+| Sacred place | 54 to 72, 4/4 or 3/4 | Major or Lydian, or Dorian for an older, colder place; plagal cadences | Choir pad, harp, music box; organ for a temple | Held bass or none | A 8, B 8; 60 to 80 s | Stillness: slow harmony, choir, a harp figure, the longest echo of the score. |
+| Ending | 72 to 96, with tempo and key changes | Major; begins quietly on a motif, ends on the full main theme | Everything in turn: piano or flute, strings, brass, choir | Enters late; timpani and cymbal on the final statement | A medley: 2 to 4 minutes | Every motif returning and resolving; the main theme in full orchestration last. |
+
+---
+
+## 2. Where the game stands
+
+Twenty tracks, all original, built by code (`assets-src/audio/songs_*.py`). They are tuneful and loop cleanly, but their sound is of an earlier machine: pulse-wave leads, detuned saw "strings", FM bells. No track shares a theme with another, most are 48 to 70 s, and the game reuses them widely:
+
+| Reuse found (code and data, 2026-12-24) | Where | Consequence |
+|------------------------------------------|-------|-------------|
+| Every boss plays `boss` | `src/systems/BattleTrigger.ts` sets `music: 'boss'` for any boss config | Garland, the four fiends, the 27 site bosses and every form of Chaos share one track. The form-change script has a `music` step (`assets/data/battle-interludes.yaml`) that no interlude uses. |
+| Remix battles play `battle` | `src/scenes/battle/remix/RemixBattleScene.ts` falls back to `battle` | The reimagined mode has no sound of its own. |
+| The 28 Classic sites play `dungeon` | 130 compiled maps carry `music: dungeon`; `music-map.yaml` has no site rows | A crypt, a windmill works and a forest sound the same. |
+| Every town plays `town` | 80 town maps (Cornelia, Pravoka, Elfheim, Melmond, Crescent Lake, Onrac, Gaia, Lufenia) | The blighted town and the elf town share the cheerful tune. |
+| Shops, inns and houses play `shop` | 51 maps | Acceptable; the inn's rest itself is silent (`InnScene` plays nothing). |
+| Cutscenes | One `music` step in `cutscenes.yaml` (`opening` at the bridge) | No sad, tense or sacred cue exists to call. |
+| Jingles | Only `victory` and `gameover` | No inn jingle, no key-item fanfare. |
+
+---
+
+## 3. Our leitmotifs
+
+Five ideas, all original. Notation is the generator's: `C5:4` is a quarter note on C5, `:8` an eighth, `:2` a half, `:1` a whole, `4.` dotted, `r` a rest; bars are separated by two spaces here and by `|` in prose. Degrees are given so that any track can take a motif into its own key.
+
+### 3.1 The main theme, "The Road of Light" (the world and the journey)
+
+G major, 4/4, eight bars. Its first cell is **3 2 1, up to 5** (`B A G, D`): a step down to the tonic and a leap of a fifth away from it, in a dotted rhythm.
+
+```
+B5:4. A5:8 G5:4 D6:4   E6:2. D6:8 B5:8   C6:4. B5:8 A5:4 E6:4   D6:2. r:4
+B5:4. A5:8 G5:4 D6:4   G6:2. F#6:8 E6:8  D6:4 C6:8 B5:8 A5:4. G5:8   G5:1
+```
+
+Harmony: `G | C | Am | Dsus4 D | G | Em C | G/D D7 | G`. Bars 1 and 2 are the cell and its landing on the sixth degree; bars 3 and 4 repeat it a step higher over the supertonic (`C B A, E`) and rest on the dominant; bars 5 to 8 take the cell up to the octave and walk home.
+
+### 3.2 The party motif, "Four Lights" (the four warriors)
+
+Four notes, one each: **1 2 5 3**, two eighths, a quarter and a half.
+
+```
+C5:8 D5:8 G5:4 E5:2
+```
+
+It is a pick-up and a landing, so it sits at the head of a phrase (the town tune), in sequence (the battle bridge: on C, G, A minor, E minor), or alone as a fanfare (victory, the key-item jingle, the inn cadence). On a minor chord the last note is the minor third (`D E A F`).
+
+### 3.3 The fiend motif, "The Unmaking" (the fiends and Chaos)
+
+Low brass or organ in octaves, 4/4, two bars: **1, up a tritone to b5, down to 4 | b2, b3, 1**.
+
+```
+E3:4. Bb3:8 A3:2   F3:4. G3:8 E3:2
+```
+
+The tritone leap that sinks instead of resolving upward, then the Phrygian second closing in on the tonic from above. The dotted rhythm is the main theme's own, turned to a march. As a bass ostinato it is played in even eighths (`E E Bb A | F F G E`).
+
+### 3.4 The crystal figure (the crystals, sacred places, the prelude)
+
+A harp figure in even sixteenths, one bar per chord: from the root, **1 5 9 3 5 9 3 5** rising through three octaves, then **1 5 3 9 5 3 9 5** back down. On G:
+
+```
+G2 D3 A3 B3 D4 A4 B4 D5   G5 D5 B4 A4 D4 B3 A3 D3      (sixteen sixteenths)
+```
+
+An open add-nine chord laid out in fifths and seconds. It must never be played as a closed 1-2-3-5 run repeated up the octaves: that is another game's prelude. On a minor chord the third is minor; on a suspended chord it is the fourth. In the generator it is `Fig(CRYSTAL)` in `songs_demo.py`.
+
+### 3.5 The loss motif (a death, a ruined town, the game over)
+
+Slow, in the minor, two bars: **b3 2, up to 5 | 4 b3, down to 1**.
+
+```
+C5:4 B4:4 E5:2   D5:4 C5:4 A4:2
+```
+
+It is the main theme's cell in the minor with the tonic taken out: the step down no longer reaches home, the leap to the fifth hangs, and the tonic is found only at the end, low. In 3/4 the half notes become dotted halves over two bars.
+
+### 3.6 Which track quotes what
+
+The track list (section 4) names the motif of every track. The rule of thumb: the main theme belongs to the title, the opening, the overworld, the airship and the ending in full, and to others as its first cell only; the party motif marks anything the party does (battle bridge, victory, town, inn, key item); the fiend motif marks the antagonists and their places and never appears in a major key; the crystal figure marks the sacred and the menu; the loss motif is reserved (game over, the blighted town, the sad cue, the graves, and once in the Chaos fight).
+
+---
+
+## 4. The track list
+
+35 tracks: the 20 live ids (to be recomposed on the SNES route, one tranche at a time, each on the user's sign-off) and 15 new ids for the gaps of section 2. "Len" is the planned length of the looped body in seconds; every loop is 60 s or more; one-shots are marked. Loop point: a track marked "whole file" loops whole (the last bar hands back to bar 1); a track marked "intro" sets `intro_bars` and loops from the end of its introduction (the `loopStart` of 5.4, built by the engine tranche), and its "Len" is the loop without the introduction. Tracks marked **demo** are built (section 7).
+
+| Id | Status | Type | BPM, metre | Key | Lead / backing | Bass and drums | Motif | Len, loop |
+|----|--------|------|-----------|-----|----------------|----------------|-------|-----------|
+| `title` | live, **demo** `demo_title` | Title, prelude | 76, 4/4 | G major | Harp alone; flute, then strings with horn; music box close; choir and string pad | Held fretless; none | Crystal figure; main theme in full; party motif (close) | 76, whole file |
+| `opening` | live | Opening (the bridge) | 92, 4/4 | D major | Trumpet and strings in octaves; horn counter; harp | Walking bass; snare march, timpani | Main theme in full, as an anthem | 70, intro 4 bars |
+| `overworld` | live | Overworld | 112, 4/4 | C major, B section in A minor | Strings melody, horn answers, flute doubling; harp figure | Root-fifth fretless; soft snare march | Main theme varied (A); party motif in sequence (B) | 86, intro 2 bars |
+| `ship` | live | Ship | 108 dotted, 6/8 | D major (Mixolydian turns) | Horn melody, strings; harp waves | Rocking root-fifth; snare rolls, crash | Main theme, second phrase | 71 |
+| `airship` | live | Airship | 152, 4/4 | E major, lift to F# | Trumpet lead; sixteenth string ostinato; brass stabs | Driving slap eighths; full kit | Party motif (ostinato rhythm); main theme, triumphant | 63, intro 4 bars |
+| `town` | live, **demo** `demo_town` | Town | 104, 4/4 | F major | Oboe tune, flute answer and descant; pizzicato off-beats, harp, string pad | Stepping fretless; shaker and soft kick | Party motif (bar 1); main theme cell (close) | 65, whole file |
+| `town_elf` | new | Town (Elfheim) | 88, 3/4 | E major (Lydian touches) | Flute over harp; music box octave; choir pad | Held fretless; none | Crystal figure, fragments | 65 |
+| `town_blight` | new | Town (Melmond, blighted) | 72, 4/4 | D minor | Oboe and piano; strings in the second half | Descending fretless; none | Loss motif; town tune's head in the minor | 67 |
+| `town_far` | new | Town (Crescent Lake, Onrac, Gaia, Lufenia) | 96 dotted, 6/8 | Bb major | Flute tune; pizzicato, harp | Fretless; hand drum (toms), shaker | Party motif, inverted | 60 |
+| `castle` | live | Castle | 84, 4/4 | Bb major | Brass processional; strings counter; harp | Walking bass; timpani, snare ruffs | Main theme, bars 5 to 8, broadened | 69 |
+| `shop` | live | Shop | 126 swung, 4/4 | C major | Pizzicato and oboe; music box | Slap two-beat; rim (closed hat), shaker | Party motif's rhythm only | 61 |
+| `inn` | new | Inn jingle | 80, 4/4 | F major | Music box and harp; string pad | None | Party motif as a cadence | 7, one-shot |
+| `menu` | live | Menu | 80, 4/4 | Eb major | Harp; choir pad; music box | Held bass; none | Crystal figure, half speed | 60 |
+| `keyitem` | new | Key-item fanfare | 132, 4/4 | C major | Brass in thirds; harp run | Timpani | Party motif | 3, one-shot |
+| `dungeon` | live | Dungeon | 92, 4/4 | C minor (Phrygian second) | Oboe line; tremolo strings; pizzicato | Fretless ostinato, 2 bars; low tom | Fiend motif, first bar only, in the ostinato | 63 |
+| `cave` | live | Cave | 76 dotted, 6/8 | E minor (Dorian) | Flute, late entry; harp ostinato; music-box drips | Harp is the bass; none | Crystal figure in the minor | 63 |
+| `volcano` | live | Dungeon (fire, earth) | 120, 4/4 | D minor | Brass in octaves; string ostinato | Slap pedal; toms and timpani | Fiend motif's rhythm | 64 |
+| `temple` | live | Sacred place, fallen | 76, 4/4 | D minor | Organ and choir; tolling music box low | Organ pedal; timpani, sparse | Fiend motif in full, slow | 76 |
+| `sky` | live | Dungeon (the Sky Castle) | 100, 4/4 | A Lydian | Music box and organ arpeggios; strings | Fretless; soft kit | Crystal figure, mechanical (staccato) | 67 |
+| `past` | live | Final dungeon | 88, 4/4 | B minor | Choir and organ; strings; horn | Organ pedal; timpani | Main theme in the minor against the fiend motif | 76 |
+| `site_grave` | new | Site: crypts, barrows, the haunted castle | 80, 3/4 | G minor | Organ and pizzicato; choir | Pizzicato bass; none | Loss motif; fiend tritone | 63 |
+| `site_wild` | new | Site: woods, mires, oases, eyries | 108 dotted, 6/8 | E Dorian | Flute and oboe in dialogue; harp | Fretless drone and fifth; toms | Party motif, modal | 60 |
+| `site_works` | new | Site: mines, mills, towers, vaults, wrecks | 120, 4/4 | B minor | Pizzicato and music-box machine figure; low oboe | Slap, 2-bar ostinato; closed hat, rim | Crystal figure's rhythm, broken | 64 |
+| `crystal` | new | Sacred place (crystal chambers, shrines) | 60, 4/4 | C Lydian | Choir, harp, music box | Held bass; none | Crystal figure; main theme cell, augmented | 64 |
+| `sad` | new | Sad or tender scene | 66, 3/4 | A minor | Piano alone, then oboe and strings | Held bass; none | Loss motif | 65 |
+| `tension` | new | Tension | 100, 4/4 | C# pedal, chromatic | Tremolo strings, low piano | Timpani pulse | Fiend motif, first three notes, rising by semitones | 62 |
+| `battle` | live, **demo** `demo_battle` | Battle | 164, 4/4 | A minor | Trumpet lead, strings harmony; brass stabs; pizzicato figure in the bridge | Slap ostinato with a sixteenth pick-up; rock kit, fill every 4 bars | Main theme cell in the minor (A); party motif in sequence (bridge) | 64, intro 4 bars |
+| `battle_remix` | new | Battle (Remix mode) | 176, 4/4 | E minor | Organ lead, trumpet answers; string sixteenths | Slap in sixteenths; double-time kit | Party motif, syncopated | 60, intro 2 bars |
+| `boss` | live | Boss (Garland, site bosses) | 152, 4/4 | C minor | Brass octaves; tremolo strings | Galloping slap; timpani with the kick | Fiend motif, first bar, as the bass | 63, intro 4 bars |
+| `fiend` | new | Boss (the four fiends) | 150 dotted, 12/8 | D minor | Organ and brass; choir stabs | Fiend motif as an eighth-note ostinato; toms, timpani | Fiend motif in full; main theme cell, broken off | 64, intro 4 bars |
+| `chaos` | new | Final boss, early forms | 132, 4/4 | G minor | Organ toccata opening; choir; brass | Organ pedal, then slap sixteenths; heavy kit | Fiend motif; loss motif (once, on the oboe) | 90, intro 8 bars |
+| `chaos_final` | new | Final boss, last form | 172, 4/4 with 7/8 turns | E minor to E major | Full: organ, choir, trumpet, strings | Sixteenth ostinato; double-time kit | Fiend ostinato under the main theme, which breaks through in the major at the end of the loop; party motif | 120, intro 8 bars |
+| `victory` | live | Victory fanfare | 138, 4/4 | C major | Brass in thirds; strings; harp run | Timpani, snare roll | Party motif, twice, to a held chord | 9, one-shot |
+| `gameover` | live | Game over | 60, 4/4 | A minor, open ending | Piano; strings | Held bass | Loss motif | 14, one-shot |
+| `ending` | live | Ending | 80 to 96, 4/4 | G major (through E minor, C) | Flute, piano, strings, brass, choir in turn | Enters late; timpani, crash | Loss motif resolved; party motif; crystal figure; main theme in full, last | 150, plays through and loops |
+
+Wiring the new ids needs small engine and data changes, each named in its tranche (section 8): `BattleTrigger` choosing `fiend` or `chaos` by the boss, the `music` step in the Chaos interludes, `RemixBattleScene`'s default, rows of `music-map.yaml` for the towns and the site maps, a jingle in `InnScene`, a key-item jingle at the pickup. Until a tranche lands, its ids are not in the manifest and nothing changes.
+
+---
+
+## 5. The production route
+
+### 5.1 The voices: samples built in code (built: `assets-src/audio/snes_voices.py`)
+
+No recorded sample enters the repository. A voice is built the way a cartridge's was laid out, by numpy alone:
+
+- **One looped sample per octave zone**, made from a harmonic recipe (a spectrum with formants) by inverse FFT, at a notional 32 kHz, band-limited so that no partial passes 14.5 kHz at the top of its zone. Zones split at F#, so an instrument changes colour between registers as the originals did.
+- **The ensemble is in the loop.** Strings, choir, brass and horn loops are 128 periods long and hold copies of the spectrum at 127/128 and 129/128 of the pitch: an exact, periodic chorus whose beat rate rises with the note, as a stretched ensemble sample's does. The flute's loop is 32 periods with a breath of band-passed noise baked in.
+- **Playback** steps through the loop at the note's pitch with a 4-point Gaussian interpolator (the soft top end), with driver-style delayed vibrato and pitch scoops.
+- **Envelope**: linear attack, exponential decay to a sustain level that may itself fall (plucked and struck voices), exponential release from key-off. Every voice respects its gate: one note is one channel.
+- **Plucked and struck voices** (harp, pizzicato, piano, music box, timpani, slap bass) cross-fade from a bright loop to a dull one under the falling envelope; inharmonic ones (music box, timpani) place partials at fractional ratios in an 8-period loop.
+- **Attack transients** (chiff, bow, hammer, slap, timpani thump) are a fixed 50 ms burst per patch.
+
+Fifteen patches are registered as instruments `s_<name>`: `strings, brass, trumpet, horn, flute, oboe, organ, choir, harp, pizz, piano, musicbox, timpani, slap, fretless`. The engine tranche (section 8, task 0) added four more: `s_tremolo` (the string ensemble under a 13 Hz bow tremolo, a driver effect like vibrato: `Patch.trem`), `s_pipeorgan` (a principal chorus with a mixture and a chiff, no vibrato), `s_clarinet` (odd harmonics, a dark low register) and `s_glock` (a struck bar: partials at 1, 2.75, 5.375 and 8.875, a fast fall).
+
+**The kit** (`assets-src/audio/snes_kit.py`). A track whose instrument is `kit` plays one-shot samples: each drum is built once at the notional 32 kHz (sines and shaped noise, seeded by its name), and played from its start to its end through the same Gaussian interpolator at a pitch ratio, as a cartridge's kit was. The three toms are one tom sample at three pitches; the timpani lane takes its pitch from the track. The lanes keep the letters of the old kit (`k s h H 1 2 3 T C`), so a `Drums` pattern plays on either, and add the hand percussion: `t` tambourine, `r` rim. The live tracks and the three demos stay on the synthesised kit (`drums`, `instruments.DRUMS`); a tranche moves its tracks to `kit` when it writes them.
+
+**Checks and test phrases.** `python3 -I assets-src/audio/check_voices.py` plays every patch on notes a fourth apart across its zones and fails one that sounds more than 6 cents from the pitch asked for (the one-sided chorus of brass, horn and pipe organ sits 2 to 4 cents sharp by design), and checks that the kit's one-shots end in silence and build the same twice; it runs in the play gate (`tests/data/musicTracks.test.ts`). `songs_phrases.py` holds a few bars for each new voice and for the kit (`phrase_tremolo`, `phrase_pipeorgan`, `phrase_clarinet`, `phrase_glock`, `phrase_kit`, and `phrase_kit_old`, the same beat on the old kit): they are built only by name, never into `assets/`, and `listen.py` plays them.
+
+### 5.2 The mix: the console's output (built: `Song.band_limit`, the echo of `synth.echo`)
+
+- **Band**: the mix is cut at 16 kHz (`band_limit=16000`), the Nyquist of 32 kHz output. The file itself stays 44.1 kHz stereo Ogg Vorbis, as the game's loader expects.
+- **Echo**: one delay for both channels, in 16 ms steps (demos: 128 ms battle, 176 ms town, 240 ms prelude), feedback 0.3 to 0.5, repeats low-passed. Drums go to the dry bus. A light reverb (wet 0.07 to 0.2) stays under the echo: a liberty, kept small.
+- **Stereo**: voices are mono and panned; width comes from placing the parts, not from stereo samples.
+- **Loudness target**: decoded peak -3.0 dBFS (the encoder is calibrated to it, as today), RMS between -21 and -14 dBFS (the live tracks sit at -19 to -16), so a track change in play is not a jump.
+
+To grow: the 8-tap echo filter as its own stage, per-track echo sends as a level, not a bus choice.
+
+### 5.3 The limits: eight voices (built: `Song.max_voices`, `music.voice_report`)
+
+A song that sets `max_voices=8` fails to build when more than eight notes are held at once by their written gates (a chord counts each note, a drum hit one). The arranger's budget is written in the song: 1 lead + 1 harmony + 2 stab voices + 1 bass + 3 kit voices is a full battle bar. Release tails and the echo are not counted (the console's release also rang on while the sequence moved on, but only until the same channel's next key-on: ours may overlap by the release time, a known liberty).
+
+### 5.4 The score format (built: `music.py`'s DSL, `Song.intro_bars`)
+
+A track is one Python function returning a `Song` in a `songs_*.py` module under `assets-src/audio/`: tempo, bar length, scale, a `Track` list (instrument, pan, gain, bus), and `Section`s, each with a chord string and a part per track. Melodies are note strings (`"B5:4. A5:8 G5:4 D6:4"`); accompaniments are generators that follow the chords (`Pad`, `Arp`, `Bass`, `Stab`, `Drums`, and `Fig` for a written broken-chord figure such as the crystal figure). The theory check refuses a melody note outside the scale and the chord unless it is marked `!`. A new SNES-route song spreads `SNES = dict(band_limit=16000.0, max_voices=8)` into its `Song`. Modules stay small: one to three songs each.
+
+**Loop points.** A track loops whole unless its song sets `intro_bars` (built by the engine tranche, task 0 of section 8). A whole-file loop is rendered circularly: tails wrap round the end, and the length is a multiple of 256 samples so the Vorbis decoder adds no gap. With `intro_bars = n` the first n bars are heard once and the track loops from their end:
+
+- **The renderer** (`music_render.render_song`) renders two spans. The body, from the loop start to the end, is circular in itself: its note tails, echo and reverb wrap to the loop start, not to zero, so the jump from the last sample to the loop start is as clean as a whole-file loop's. The introduction is rendered straight, and its last 30 ms cross-fade into the body's own last 30 ms, so the first pass enters the loop exactly as every later pass does. What the introduction would still ring after the loop start is dropped: the tail of the body's last bar stands in its place, as on every later pass. (One buffer cannot hold both; this choice keeps the seam that is heard on every loop exact.)
+- **The build** writes the loop start in seconds beside the track: a manifest entry becomes `{"path": "...", "loopStart": 5.853651}` in place of the plain path (a plain path stays valid and means the whole file loops). A track that is in no manifest (a demo) is recorded in `assets/audio/music/loop-starts.json`.
+- **The game** (`AudioManager.playMusic`) starts the source at 0 and sets the looping buffer source's `loopStart` and `loopEnd` (the end of the buffer) from the entry; a one-shot ignores it.
+- **The check** (`check_tracks.py --built`) measures the seam from the last sample to the loop start, that the recorded loop start is the score's, and that the step where the introduction enters the loop is an ordinary one. The 60 s rule counts the loop without its introduction.
+
+### 5.5 Determinism (built)
+
+- All randomness is seeded: the sample tables and transients by the patch name (CRC32, not Python's salted `hash`), humanised timing by a fixed seed per render.
+- The encoder call is bit-exact (`-fflags +bitexact`, no encoder tag, no metadata): before this pass two builds of one track differed in 404 bytes (the Ogg stream serial), now they are identical. `check_tracks.py --twice` builds each track twice and compares the bytes with each other and with the committed file.
+- **A limit to know**: byte-stability holds for one ffmpeg version. The 20 live `.ogg` files were encoded by an earlier ffmpeg; a rebuild today decodes to different samples than the committed files (the renders are equal, the Vorbis encoder is not). So a tranche rebuilds **only its own ids** (`build_audio.py --only a,b,c`), never the whole audio stage, and the nightly should not assert bytes across machines; the score check (5.6) is the portable one.
+
+### 5.6 How a track is checked (built: `assets-src/audio/check_tracks.py`, `tests/data/musicTracks.test.ts`)
+
+| Check | Where | Rule |
+|-------|-------|------|
+| Voices | score, in the play gate | At most `max_voices` (8) notes at once. |
+| Length | score, in the play gate | A loop (the file less its introduction) is 60 s or more; the file is a multiple of 256 samples. |
+| Theory | score, in the play gate and at build | No unmarked melody note outside scale and chord. |
+| File | `--built` | The decoded length is the score's, to 50 ms. |
+| Clipping | `--built` | Decoded peak under -2.5 dBFS. |
+| Loop seam | `--built` | The jump across the loop point (from the last sample to sample 0, or to the loop start of a song with `intro_bars`) is smaller than the track's own ordinary sample steps, and the last 10 ms are within 18 dB of the median level (no hole). |
+| Loop start | `--built` | The loop start the build recorded (manifest or `loop-starts.json`) is the score's; the step where the introduction enters the loop is under twice an ordinary one. |
+| Voices in tune | `check_voices.py`, in the play gate | Every patch within 6 cents across its zones; the kit's one-shots end in silence and build the same twice. |
+| Band | `--built` | Less than -50 dB of the energy above 16.5 kHz. |
+| Loudness | `--built` | RMS between -21 and -14 dBFS. |
+| Stable | `--twice` | Two builds give the same bytes, and the committed file's. |
+
+`python3 -I assets-src/audio/check_tracks.py [ids] --built --twice` is run by whoever builds a track (it needs ffmpeg; about a minute for three tracks). The vitest file runs the score part for every song that sets `max_voices` and asserts that no `demo_` id is in the manifest.
+
+**Listening.** Numbers cannot say whether a tune is good. Every tranche is labelled for sign-off and its reference page plays each new track beside the one it replaces (an `<audio controls>` line per file, the `.ogg` copied beside `ref.md`), as this pass's page does. `python3 -I assets-src/audio/listen.py ids... [--name folder] [--twice] [--without-loop-start]` (built by the engine tranche) writes that page for any set of ids to `$TF_WIP_DIR/review/music/<folder>/`: each track's `.ogg` copied beside an `index.html` with an `<audio controls loop>` player, its row of the track list, its check results, and the live track it replaces as mainline has it. A track with a loop start also gets what the game plays (the introduction once, the loop twice: a browser's loop button can only repeat a whole file) and a short clip across the seam; `--without-loop-start` adds the same song built to loop whole, for comparison. `index.md` beside it is the same page in the markdown of a sign-off reference, to paste into `ref.md`. Test phrases are built straight into the folder.
+
+---
+
+## 6. Rulings and limits of this pass
+
+- No melody, bass line or progression of an existing piece (the originality rule above). The plan's motifs are the only shared material.
+- Live tracks are replaced only by a tranche, on the user's sign-off, never as a side effect: this pass changed no live `.ogg` and no manifest entry.
+- The composer of this pass cannot hear. The demos were written from the conventions of section 1 and checked by measurement (pitch of every patch across its zones, per-track levels, spectrum, seam, loudness). Taste is the user's call at sign-off.
+
+---
+
+## 7. The proof: three demo tracks
+
+Built by the audio stage beside the live tracks, in no manifest (`audio.DEMO_NAMES`, `assets-src/audio/songs_demo.py`):
+
+| File | Would replace | BPM, key | Form | Voices | Length | What it shows |
+|------|---------------|----------|------|--------|--------|---------------|
+| `assets/audio/music/demo_battle.ogg` | `battle` | 164, A minor | Intro 4 (once), then the loop: A 8, A' 8, B 8, bridge 8, break 4, A'' 8 | 8 | 70.2 s, loop 64.4 s from 5.85 s | Slap ostinato, brass stabs, trumpet lead, kit; the main theme's cell in the minor and the party motif in the bridge. |
+| `assets/audio/music/demo_town.ogg` | `town` | 104, F major | A 8, B 8, A' 8, close 4 | 8 | 64.6 s | Oboe and flute, off-beat pizzicato, harp, stepping fretless bass; opens on the party motif. |
+| `assets/audio/music/demo_title.ogg` | `title` | 76, G major | Harp 4, theme 8, theme 8, close 4 | 7 | 75.8 s | The crystal figure alone, the main theme on flute and then strings over a horn line, the party motif on the music box. |
+
+Check results at the build of 2026-12-24 (`check_tracks.py --built --twice`): all three pass; peak -3.0 dBFS; RMS -18.6, -16.6, -17.5 dBFS; seam jump 0.19, 0.55, 0.11 of an ordinary step; energy above 16.5 kHz under -80 dB; two builds byte-identical.
+
+---
+
+**The loop start, proved on `demo_battle`** (engine tranche, 2026-12-24). The battle demo now sets `intro_bars=4`: its introduction plays once and the track loops from 5.853651 s (`loop-starts.json`; no demo is in the manifest, so `tests/core/AudioManagerLoop.test.ts` plays it through an entry made from that file). So that the loop alone still runs 60 s, the introduction's own four bars come back once inside the loop as a break before the reprise (48 bars in all). Check results at that build: seam jump 0.19 of an ordinary step, entry into the loop 0.57, RMS -19.0 dBFS, two builds byte-identical; `demo_town` and `demo_title` rebuilt to the same bytes as before.
+
+---
+
+## 8. The tranches
+
+Each is its own task, labelled for the user's sign-off, with a reference page that plays every new track beside the one it replaces. None waits on another; task 0 is the engine work the later ones profit from but do not need.
+
+| # | Tranche | Tracks |
+|---|---------|--------|
+| 0 | Engine (built 2026-12-24) | `loopStart` (manifest, `AudioManager`, renderer), `listen.py`, the kit as samples, the missing patches |
+| 1 | Battle set | `battle`, `battle_remix`, `boss`, `victory`, `gameover` |
+| 2 | The great foes | `fiend`, `chaos`, `chaos_final` |
+| 3 | Front of house | `title`, `opening`, `menu`, `shop`, `inn` |
+| 4 | Towns and castle | `town`, `town_elf`, `town_blight`, `town_far`, `castle` |
+| 5 | Travel | `overworld`, `ship`, `airship`, `keyitem` |
+| 6 | Depths | `dungeon`, `cave`, `volcano`, `temple` |
+| 7 | Heights and the end | `sky`, `past`, `ending` |
+| 8 | Sites | `site_grave`, `site_wild`, `site_works` |
+| 9 | Story cues | `sad`, `tension`, `crystal` |
