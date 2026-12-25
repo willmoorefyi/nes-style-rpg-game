@@ -78,7 +78,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "fencer": "6831d7b75ff4656d53d23592cd7aec5c51a7c60c8245e41fdefa2183bcfd5fb0",
                             "duelist": "2f716e613cca5d818d053a060caff449d0934479b987066bc72fc941cee9d579",
                             "aeronaut": "e5272362cde8fb5bf14991a8758be8a9d90fbe86d0e38c593d4101fead8f2f5f",   # tf-k5ii: the shot's key 1 in front (the pistol in the raised fist)
-                            "sky_captain": "a4a0d948285433fecab6a7412f0fe9703db6d698581a009b38e04909c059ce90",
+                            "sky_captain": "c08e55e8450f9c837884ab50a86215ad86155966793128bed0f6ed2415af9253",   # tf-0cx: KNEEL redrawn with one rod in each fist (the key and its three derived frames gain an off grip; kneel_in1 in front)
                             "witch_hunter": "af55e0af99ad0096d00e156ce70852833644046c35495b0afc828f3685c3f7d6",
                             "inquisitor": "4ec238a5a74c3a12c3b352cf8a27eb5d9d13e5cbdd5f6a35a37f89c5d746dd3f",   # tf-t01g: the lash's key 2 handle row in front, with the fist
                             "dancer_hero": "727e0f6100a90426194cd23920a7ac4972e39c7ab6ab0e3c434274a025fd6848",
