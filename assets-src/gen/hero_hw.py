@@ -490,7 +490,7 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
                 skip = {tuple(c) for c in o_b.get("palette_skip") or []}
                 pal_b = np.array([c for c in pal if tuple(int(v) for v in c) not in skip], np.uint8) if skip else pal
                 fb = _main_piece(C.native(rgb_b, m, kb, pal_b))
-                bare_rep[x.lower()] = HB.swap(cls, x.lower(), figs, fb, grips, rec["hand_colours"], log,
+                bare_rep[x.lower()] = HB.swap(cls, x.lower(), figs, fb, grips, HB.check_colours(rec), log,
                                               wide=HB.wide_key(rec, o_b, x))
                 heights[x.lower()] = P.opaque_height(fb)
     for n in rec.get("mirror") or []:
