@@ -6228,7 +6228,6 @@ landsknecht:
   grips:   # hand-set (shared-rod import): one rod stands for every group, so a layer read from the long pole rod hides a short weapon
     walk_a: {z: back}           # the stride keys read in front, READY and the passing keys behind: one layer through the walk (ruling R24)
     walk_c: {z: back}
-    victory_b: {z: front}       # the rod lies back across the chest: read behind, a sword showed 2-7 % (weapon lint H9)
     kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest; it keeps READY's angle
   groups: [pole, heavy]
   hand_colours:

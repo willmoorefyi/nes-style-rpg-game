@@ -479,10 +479,14 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
     layers = {name: r["layer"] for name, r in shared.items() if r.get("layer")} if base != "mount" else {}
     if layers:
         # RA-I-102: a short derived group goes in front where the base rod is behind and the weapon would be hidden
+        from gen import hero_hw as HW
         from gen import hero_hw_newlayer as NL
         for n in sorted(NL.apply(cls, rows, frames, grips, layers, own, NL.walk_frames(), log)):
             if n not in masks:
-                m = _over(frames[n], grips[n], hand_cols)
+                # the base grip is behind, so the importer cut no fist for it: the fist is cut here as a front grip's
+                # (hero_hw_over.frame_mask does the same for a named fist), else the short weapon lies over the hand
+                gf = {**grips[n], "z": "front"}
+                m = _over(frames[n], {**gf, "fist": HW.fist_patch(frames[n], gf)}, hand_cols)
                 if m.any():
                     masks[n] = m
             for name in layers:

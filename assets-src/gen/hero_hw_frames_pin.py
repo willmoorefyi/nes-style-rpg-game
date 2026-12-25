@@ -85,7 +85,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "blade_dancer": "8403987c8433511ebd04c23fcc659250c66d04680ee12556fbe189442be7c232",
                             "diver": "f846ab59fea82e5fd5a9eb7a4132c7f206507bf8f7c8c1684b4599cf50244723",
                             "abyssal_knight": "2f6cf327a979dcc5a776fa39d88261a38ad5aff1b01accc7b641f5a389bcb14e",
-                            "landsknecht": "72854b640f134df71a9633e8a614390dbddc187e7c376bba8d3c332b8a64265a",
+                            "landsknecht": "2ccd0a601cb6eeacbdccaf8c376274f4590634261d46727a902d4239008c785a",   # RA-I-102: VICTORY_B behind as drawn (hand-set dropped)
                             "dragoon": "61cb6924401b97a01bf075cd75c2f0e04e7b597ee6b1f9e24d93b9a92054c4e2",
                             "shieldmaiden": "f8411d87bbc8055eebd8c25507079471548ddd5d9fd2571daf973d494f92cfe2",
                             "valkyrie": "c1e06041ead5105b746efa4e28b1118e87e0c85e414ecfce6c97a225822e33cf",
