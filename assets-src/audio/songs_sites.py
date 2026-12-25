@@ -8,9 +8,8 @@ section 13 and the rows of assets/data/music-map.yaml.  See songs_field.py for t
 from __future__ import annotations
 
 from .music import Arp, Bass, Drums, Ev, P, Pad, Section, Song, Stab, Track
-from .songs_caves import DORIAN
 from .songs_demo import SNES
-from .songs_field import NAT_MINOR, mode
+from .songs_field import DORIAN, NAT_MINOR, mode
 from .songs_front import Held
 
 

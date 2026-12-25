@@ -77,7 +77,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "samurai": "5f2174e073393c18b0b9939c6178686a23a5d2ec497652cdc03b5e4b847d974e",
                             "fencer": "6831d7b75ff4656d53d23592cd7aec5c51a7c60c8245e41fdefa2183bcfd5fb0",
                             "duelist": "2f716e613cca5d818d053a060caff449d0934479b987066bc72fc941cee9d579",
-                            "aeronaut": "d23bf99fe72455bfb3a8e1c1d73472a86f89c2133618e269ffde2a3733289c9d",   # RA-I-110: EVADE laid by the wide bare search, the grip in the fist
+                            "aeronaut": "b4889b3c19960016087f09075013dd2612ab2c09076b0da0e4ae2f7f699c04e5",   # RA-I-043: EVADE's grip on the bare fist
                             "sky_captain": "a4a0d948285433fecab6a7412f0fe9703db6d698581a009b38e04909c059ce90",
                             "witch_hunter": "af55e0af99ad0096d00e156ce70852833644046c35495b0afc828f3685c3f7d6",
                             "inquisitor": "a74e73abf2c5fc4385e7516f860f022d9defc01e0a1925cafed47283624807a3",
@@ -91,7 +91,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "valkyrie": "c1e06041ead5105b746efa4e28b1118e87e0c85e414ecfce6c97a225822e33cf",
                             "tinker": "e93c26f09150d7735eba56a85233a3ca4e06576204caa2e7bb46cd0313101655",
                             "machinist": "3d527632a4fe98089d597fd08be7bfc66ba5ae26c201a0794a6f4790d3abb85c",
-                            "cleric": "d65497bb0229e0e3fb85a53c0257520f5ab96301c007a8543ef9e04bdab527f2",
+                            "cleric": "0d62b9c9ff89e66322536deed034a4b1bbf457acd677de2bf21b49ccfba7abdf",   # RA-I-072: CHANT_B's grip on the casting hand
                             "paladin": "dd76cac9d5e2acdd24d5bf2843b013767a6826709b418fc5e44d01ba9c38c99b",
                             "clockmaker": "e9b94dc046fa7cd6b8b53b3b15688ab2c5747f0e9db9027984f87c11d6cbb5ba",
                             "chronomancer": "53acbed2fb0ed0d7a97f7901d46e057010ba9f98a4123866975da3727ed97c0b",

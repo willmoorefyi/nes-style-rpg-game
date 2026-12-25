@@ -3,7 +3,9 @@
  * nothing shows its ability where Magic stands; with two or more the row is the class's verb (`rules.battle.
  * abilityVerbs`, else "Skill") and opens their list in the command window. A passive ability has no row. A row the
  * hero cannot use now is grey and says why (`Break 2T`: its own turns left; `Burst -`: nothing to spend; `Focus 3/3`: the bank is full).
+ * `take` runs the row once it is chosen: the list, an ability's own choices (step A5b), the target cursor, the command.
  */
+import type { BattleCommand } from '../../../battle/BattleCommands.js';
 import type { RemixBattleMachine } from '../../../battle/remix/RemixBattleMachine.js';
 import type { Character } from '../../../entities/Character.js';
 import type { EventBus } from '../../../core/EventBus.js';
@@ -34,6 +36,17 @@ export function abilityVerb(machine: RemixBattleMachine, classId: string): strin
 /** A choice's row name where its id is too long for the row beside the cost. */
 const CHOICE_NAMES: Record<string, string> = { lightning: 'Thunder' };
 
+/** What the ability rows need of the command menu that shows them (remixMenus.ts). */
+export interface AbilityFlowHost {
+  machine: RemixBattleMachine;
+  /** Show or hide the root rows. */
+  rootVisible(on: boolean): void;
+  setState(state: 'command' | 'ability_ui'): void;
+  /** The target cursor on the enemies. */
+  aimEnemy(onConfirm: (targetId: string) => void, onCancel: () => void): void;
+  submit(command: BattleCommand): void;
+}
+
 export class AbilityMenu {
   private menu: Menu | null = null;
 
@@ -56,6 +69,37 @@ export class AbilityMenu {
     this.close();
     this.menu = new Menu({ items: rows, x: this.x, y: this.y, eventBus: this.events, onSelect: (item) => onPick(item.value), onCancel });
     this.window.addChild(this.menu);
+  }
+
+  /** The hero took its ability row: one ability is the row itself; two or more open their list. */
+  take(h: AbilityFlowHost, id: string, abilities: readonly RemixAbility[]): void {
+    if (abilities.length === 1) this.use(h, id, abilities, abilities[0], () => { h.rootVisible(true); h.setState('command'); });
+    else this.showList(h, id, abilities);
+  }
+
+  /** The ability list in place of the root rows; cancel returns to them. */
+  private showList(h: AbilityFlowHost, id: string, abilities: readonly RemixAbility[]): void {
+    const back = (): void => { this.close(); h.rootVisible(true); h.setState('command'); };
+    h.rootVisible(false);
+    this.open(h.machine, id, abilities, (a) => {
+      if (this.menu) this.menu.visible = false;
+      this.use(h, id, abilities, a, () => { if (this.menu) this.menu.visible = true; h.setState('ability_ui'); });
+    }, back);
+    h.setState('ability_ui');
+  }
+
+  private use(h: AbilityFlowHost, id: string, abilities: readonly RemixAbility[], ability: RemixAbility, onCancel: () => void): void {
+    if (ability.choices) {   // step A5b: the ability's own list (Rounds); cancel returns to where it was opened from
+      const actor = h.machine.allParty[Number(id.split('_')[1])], from = this.isOpen;
+      h.rootVisible(false);
+      this.openChoices(h.machine, id, actor, ability, (abilityChoice) => h.submit({ type: 'ability', actorId: id, abilityId: ability.id, abilityChoice }),
+        () => { this.close(); if (from) this.showList(h, id, abilities); else onCancel(); });
+      h.setState('ability_ui');
+      return;
+    }
+    if (ability.target !== 'enemy') return h.submit({ type: 'ability', actorId: id, abilityId: ability.id });
+    h.rootVisible(false);
+    h.aimEnemy((targetId) => h.submit({ type: 'ability', actorId: id, abilityId: ability.id, targetId }), onCancel);
   }
 
   update(input: InputManager): void { this.menu?.update(input); }
