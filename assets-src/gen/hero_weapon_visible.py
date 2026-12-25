@@ -13,6 +13,9 @@ grip: the hand covers the hilt there) and, for a weapon behind the body, not on 
 silhouette (there the weapon's dark outline merges into the body's own outline). Before, a katana showing a 2-3 px hilt
 nub counted 19 px (the white mage's slash_wind) and a nunchaku showing a few grey px 18 (the ninja's victory), over
 MIN_PX, so both passed; and a 12 px floor let a long weapon vanish but for 7 % of it (MIN_PART).
+A class with attack moves (pass RA; hero_weapon_moves_visible.py, factory task tf-85ju): the weapon is held as the game
+holds it there (a family no move lists by the class's fallback group's rows, on every frame) and the frames of the move
+it plays are judged too, in each step's weapon state.
 Exempt: a planted hold, a `drop` grip and a stowed frame (no grip). A staff on `defend` / `offhand` may be half hidden
 (the user accepts it) but not fully: there the share is held to STAFF_GUARD_SHARE.
 """
@@ -28,7 +31,9 @@ import numpy as np
 import yaml
 
 from gen import hero_hw_hold as HD
+from gen import hero_hw_moves_draw as MD
 from gen import hero_hw_poses as HP
+from gen import hero_weapon_moves_visible as MV
 from gen.hero_hw_rows import class_row, equip_class
 
 DATA = Path(__file__).resolve().parent.parent.parent / "assets" / "data"
@@ -80,18 +85,24 @@ def kit(cls: str, atlas_weapons: dict) -> list[tuple[str, str]]:
     return out
 
 
-def visible(at: HP.HoldAtlas, cls: str, frame: str, weapon: str, anim: str) -> tuple[int, int] | None:
-    """(visible px, weapon px) of `weapon` on `frame` inside `anim`, or None when exempt (no grip, drop, planted)."""
+def visible(at: HP.HoldAtlas, cls: str, frame: str, weapon: str, anim: str | None, via: dict | None = None,
+            style: dict | None = None) -> tuple[int, int] | None:
+    """(visible px, weapon px) of `weapon` on `frame` inside `anim`, or None when exempt (no grip, drop, planted).
+    Pass RA: `via`, the fallback hold group it is held by (hero_weapon_moves_visible.via_of); `style`, a move step's
+    weapon state (the sprite the game shows there: hero_hw_moves.styled_entry; None when it hides the weapon)."""
     g, _patch, a = at.grip(cls, frame, anim)
     if not g or g.get("drop"):
         return None
     if HD.hold_for(at.hold, at.families, cls, frame, weapon, a):
         return None                                       # a planted hold (idleHold): placed upright on purpose
-    was, at.anim = at.anim, anim
+    was, at.anim, at.via = (at.anim, at.via), anim, via
     try:
-        body, _fist, g2, w = at._layers(cls, frame, weapon)
+        with MD.held(at, cls, frame, weapon, style) as shown:
+            if shown is None:
+                return None
+            body, _fist, g2, w = at._layers(cls, frame, weapon)
     finally:
-        at.anim = was
+        at.anim, at.via = was
     if not w:
         return None
     wim, (wx, wy) = w
@@ -131,86 +142,61 @@ def hidden(vis: int, tot: int, guard: bool = False) -> bool:
     return (share < MIN_SHARE and vis < MIN_PX) or share < MIN_PART
 
 
+def _flag(at, cls: str, res: dict, f: str, weapon: str, fam: str, where: str, anim: str | None, via, style=None) -> None:
+    v = visible(at, cls, f, weapon, anim, via, style)
+    if v is None:
+        return
+    vis, tot = v
+    if hidden(vis, tot, fam == "staff" and f in STAFF_GUARD):
+        res.setdefault(f, []).append({"check": "visible", "sev": "error", "msg":
+            f"{weapon} in {where}: {vis} of {tot} px ({vis / tot:.0%}) show outside the body (H9: a carried "
+            f"weapon never disappears; its hand or its layer is wrong)"})
+
+
 def check_class(cls: str, at: HP.HoldAtlas | None = None) -> dict[str, list[dict]]:
-    """{frame: [flag]}: V1 errors of class `cls` (every weapon shape, every animation it plays, every frame)."""
+    """{frame: [flag]}: V1 errors of class `cls` (every weapon shape, every animation it plays, every frame).
+    A class with attack moves (hero_weapon_moves_visible.py): every weapon is held as the game holds it (the
+    fallback group's rows for a family no move lists), and the frames of the move it plays are judged too, with the
+    weapons of the class's kit and the first weapon of each family its moves list."""
     at = at or HP.HoldAtlas()
     motion = yaml.safe_load((DATA / "weapon-motion.yaml").read_text())
     hands = motion["weaponHands"]
-    if ((motion.get("attackMoves") or {}).get(cls) or {}).get("rest") == "hidden":
-        return {}       # pass RA4 (the ronin line): the weapon is sheathed, not drawn, on every frame outside a move
+    row = (motion.get("attackMoves") or {}).get(cls)
+    rest = (row or {}).get("rest") != "hidden"   # pass RA4 (the ronin line): sheathed, not drawn, outside a move
     e = at.entry(cls)
     poses = e["poses"]
     res: dict[str, list[dict]] = {}
-    for weapon, fam in kit(cls, at.w["weapons"]):
-        attack = attack_of(motion, cls, fam, poses)
-        for anim, frames in hands["animations"].items():
+    weapons = kit(cls, at.w["weapons"])
+    if row:
+        weapons += MV.listed(row, at.families, at.w["weapons"], {at.w["weapons"][w]["shape"] for w, _ in weapons})
+    for weapon, fam in weapons:
+        via = MV.via_of(row, fam)
+        # a two-piece weapon (two sticks or a handle, a chain and a head: hero_hw_chain) is drawn piece by piece and
+        # the count reads its whole sprite: judged as before the fallback group was modelled (its own table, the
+        # rest frames) when a move lists it, and not at all on a move's frames or on the fallback group's rows
+        two = bool(row) and "twoStick" in at.w["weapons"][weapon]
+        if two and via["only"]:
+            continue
+        via = None if two else via
+        by = f" on the {row['fallbackGroup']} group's rows" if via and via["only"] else ""
+        mid = MV.resolve(row, fam)[0] if row else None
+        # a class whose sheet draws the move's keys plays them for every Fight: no profile or core attack is shown
+        attack = None if row and f"mv_{mid}_k1" in poses else attack_of(motion, cls, fam, poses)
+        for anim, frames in hands["animations"].items() if rest else ():
             if anim not in (class_row(hands["classes"], cls) or {}):     # D-HW48: own row, else copyOf's
                 continue
             if anim.startswith("attack_") and anim != attack:
                 continue                                   # another family's attack: never shown with this weapon
             for f in frames:
-                v = visible(at, cls, f, weapon, anim)
-                if v is None:
-                    continue
-                vis, tot = v
-                share = vis / tot
-                guard = fam == "staff" and f in STAFF_GUARD
-                if hidden(vis, tot, guard):
-                    res.setdefault(f, []).append({"check": "visible", "sev": "error", "msg":
-                        f"{weapon} in {anim}: {vis} of {tot} px ({share:.0%}) show outside the body (H9: a carried "
-                        f"weapon never disappears; its hand or its layer is wrong)"})
+                _flag(at, cls, res, f, weapon, fam, anim + by, anim, via)
+        for f, style in MV.cases(row, fam, poses) if row and not two else ():
+            _flag(at, cls, res, f, weapon, fam, f"the fallback move {mid}{by}" if by else f"the move {mid}", None, via, style)
     return res
 
 
-# The two real cases the check missed before the hw-weapons-v4 fix round (pass 1, white_mage-1 and ninja-1), as their
-# grips were then: (class, frame, weapon, animation, the override of that frame then, or None for none). Both showed a
-# weapon that had all but vanished, yet counted 19 and 18 px (the rim and the hilt under the fist), over MIN_PX.
-MISSED = (
-    ("white_mage", "slash_wind", "masamune", "attack_slash", {"at": [27, 39]}),   # a 2-3 px hilt nub behind the hood
-    ("ninja", "victory", "wooden_nunchaku", "victory", None),                      # a few grey px behind the raised fist
-)
-
-
 def selftest() -> int:
-    """V1 fails the MISSED cases as they were, and the hidden() rule itself: 0 when it holds, else 1."""
-    errs = []
-    at = HP.HoldAtlas()
-    # HW-S WP5: the missed cases are placements of the weapon hand rules as they were in pass 1. A sheet's blade hold
-    # (the atlas entry's `bladeHold`) now places a sword or katana whatever weaponHands says, so the old override
-    # could not be rebuilt through it: the hold is taken off this in-memory copy of the atlas (no file is touched)
-    # D-HW42b: a class since imported anew from rod copies (its sheet's holds are its drawn rods': no sword table) has
-    # other art than in pass 1; its case is history
-    rod = {k[:-3] for k, e in at.a["sheets"].items() if k.endswith("@hw") and (e.get("bladeHold") or {}).get("families") == []}
-    for entry in at.a["sheets"].values():
-        entry.pop("bladeHold", None)
-    for cls, frame, weapon, anim, then in MISSED:
-        if cls in rod:
-            continue
-        spec = at.hands["classes"][cls][anim]
-        frames = spec.setdefault("frames", {})
-        now = frames.get(frame)
-        if then is None:
-            frames.pop(frame, None)
-        else:
-            frames[frame] = then
-        try:
-            v = visible(at, cls, frame, weapon, anim)
-        finally:
-            if now is None:
-                frames.pop(frame, None)
-            else:
-                frames[frame] = now
-        if v is None or not hidden(*v):
-            errs.append(f"{cls} {frame} {weapon}: as in pass 1 it shows {v} px and is not flagged")
-    for vis, tot, guard, want in ((5, 183, False, True), (18, 183, False, True), (12, 65, False, False),
-                                  (20, 183, False, False), (11, 65, False, True), (30, 351, False, True),
-                                  (20, 186, True, False), (18, 186, True, True)):
-        if hidden(vis, tot, guard) != want:
-            errs.append(f"hidden({vis}, {tot}, {guard}) is {not want}")
-    for e in errs:
-        print("FAIL", e)
-    print(f"hero_weapon_visible selftest: {len(MISSED)} missed cases, {len(errs)} failures")
-    return 1 if errs else 0
+    from gen.hero_weapon_visible_selftest import run
+    return run()
 
 
 if __name__ == "__main__":
