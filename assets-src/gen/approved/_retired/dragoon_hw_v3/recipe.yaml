@@ -1,0 +1,161 @@
+dragoon:
+  base: pole
+  fallback_group: heavy
+  form: newclass
+  grips:   # hand-set (shared-rod import): one rod stands for every group, so a layer read from the long pole rod hides a short weapon
+    walk_c: {z: back}           # one stride key read in front, the rest of the walk behind: one layer through the walk (ruling R24)
+    mv_plunge_k1: {z: front}    # the leap: both fists over the head, the rod down across the helm. Kept (tf-vcd9): the plunge is the fallback move, so a knife or a claw plays it on the heavy group's rows, which no layer rule lifts; read behind, they vanished
+    kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest; it keeps READY's angle
+  types_z:   # hand-set (factory task tf-dhbq), as the landsknecht's: the heavy group also holds every weapon outside the plunge's families (the fallback group); behind the helm as the pole is drawn, a knife, a sword or a claw showed 0-10 % (weapon lint H9). The pole stays behind the head as drawn
+    heavy: {victory_b: front}
+  groups: [pole, heavy]
+  hand_colours:
+  - [66, 49, 49]
+  - [57, 74, 82]
+  - [90, 115, 123]
+  - [123, 148, 156]
+  moves: [plunge]
+  palette:
+  - [6, 4, 10]
+  - [57, 74, 82]
+  - [107, 82, 57]
+  - [239, 222, 198]
+  - [140, 107, 74]
+  - [165, 132, 90]
+  - [231, 189, 148]
+  - [107, 90, 82]
+  - [74, 90, 107]
+  - [66, 49, 49]
+  - [82, 74, 66]
+  - [123, 148, 156]
+  - [181, 189, 181]
+  - [198, 156, 115]
+  - [90, 115, 123]
+  - [99, 33, 90]
+  renders:
+  - bare:
+      file: user_art/dragoon/hw/hw-dragoon-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: ef99058a9cdb92438fd41004f6801ca039dc199c96889ab7c946743f12441ad8
+    copies: []
+    file: user_art/dragoon/hw/hw-dragoon-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      key_scale: {CAST: 1.04, VICTORY: 1.04, VICTORY_B: 1.04}   # hand-set: at the landsknecht's size the raised fist and the helm's horns leave the cell's top
+      model_heights: {CAST: 74, DEFEND: 64, DOWN: 28, HURT: 65, KNEEL: 58, READY: 70, READY_GAUGE: 67, VICTORY: 75, VICTORY_B: 74}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 315.0, DEFEND: 329.3, DOWN: 8.6, KNEEL: 270.1, READY: 44.9, READY_GAUGE: 134.5, VICTORY: 90.0, VICTORY_B: 161.1}
+    sha256: 8a4ac2851d2edcd3bdca67b7b480fa01b79870de5acdac103a33a5d96ca347ed
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/dragoon/hw/hw-dragoon-c-bare.png
+      keys: [MV_PLUNGE_K1, MV_PLUNGE_K2, MV_PLUNGE_K3]
+      sha256: 88c6392edffe3e2f75724b53340c4bf9c016c469a27366be5f380fe321dcf4c2
+    copies: []
+    file: user_art/dragoon/hw/hw-dragoon-c.png
+    job: c
+    key_copies:
+      MV_PLUNGE_K1: []
+      MV_PLUNGE_K2: []
+      MV_PLUNGE_K3: []
+    layout:
+      boxes:
+        MV_PLUNGE_K1: [6, 134, 506, 634]
+        MV_PLUNGE_K2: [518, 134, 1018, 634]
+        MV_PLUNGE_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_PLUNGE_K1: two_hand, MV_PLUNGE_K2: two_hand, MV_PLUNGE_K3: two_hand}
+      keys: [MV_PLUNGE_K1, MV_PLUNGE_K2, MV_PLUNGE_K3]
+      key_scale: {MV_PLUNGE_K1: 1.04}   # hand-set: the leap's raised fists leave the cell's top
+      model_heights: {MV_PLUNGE_K1: 66, MV_PLUNGE_K2: 60, MV_PLUNGE_K3: 54}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_PLUNGE_K1: 129.9, MV_PLUNGE_K2: 325.7, MV_PLUNGE_K3: 330.8}
+    sha256: 23a5930a024c14264751ae495a2fd17abc04a2183b33a20bb0d6f40930921bc0
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/dragoon/hw/hw-dragoon-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 707f093a67c0516708e6bb517a48c544365ebb3195385f8a0b40edac56d51efd
+    copies: []
+    file: user_art/dragoon/hw/hw-dragoon-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 72, EVADE: 72, ITEM: 71, OFFHAND: 66}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 75.9, EVADE: 25.5, ITEM: 270.1, OFFHAND: 45.5}
+    sha256: 73693878c7e0d30c15b96f32f09a52027b0228fb9c51da9a40a4fa8058004ab6
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/dragoon/hw/hw-dragoon-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 5b7dee5342bac7d12b0a7d83a269550b96dfb735817c40d4304a6b97dda8a71d
+    copies: []
+    file: user_art/dragoon/hw/hw-dragoon-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 69, WALK_B: 71, WALK_C: 68, WALK_D: 72}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 332.2, WALK_B: 331.8, WALK_C: 332.1, WALK_D: 331.7}
+    sha256: ab9417502e49a103cb67415833605c0fb78e55a8b428c386a951e1e2a54f8ecd
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]

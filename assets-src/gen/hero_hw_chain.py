@@ -53,7 +53,7 @@ def swing_layout(cfg: dict, g: dict, before: dict, stick: dict, floor: float | N
         return None
     hx, hy = N.direction(a)
     tip = (g["x"] + hx * stick["reach"], g["y"] + hy * stick["reach"])
-    tx, ty = N.direction(a - _sign(turn) * sw["lag"])
+    tx, ty = N.direction(a - _sign(turn) * sw["lag"] + (HALF if stick["reach"] < 0 else 0))   # a chain at the butt
     d = _round(math.degrees(math.atan2(-(ty + sw["sag"]), -tx)) / (360 / ANGLES)) % ANGLES if head is None else head
     length = sw["chain"] + stick.get("headLength", stick["length"])
     level = HALF if N.direction(d)[0] > 0 else 0
@@ -76,7 +76,7 @@ def _grip(at, cls: str, frame: str, weapon: str) -> dict | None:
 
 
 def layout(at, cls: str, frame: str, weapon: str, cfg: dict, mo: dict) -> dict | None:
-    """chainSwing.ts `chainLayout` for a headed weapon: swung on a move's frame, else hanging (or tucked)."""
+    """chainSwing.ts `chainLayout` for a headed weapon: swung on a move's frame, else hanging (never tucked)."""
     from gen import hero_hw_hold as HD
     from gen import hero_hw_moves as M
     g = _grip(at, cls, frame, weapon)
@@ -88,7 +88,7 @@ def layout(at, cls: str, frame: str, weapon: str, cfg: dict, mo: dict) -> dict |
     before = _grip(at, cls, prev, weapon) if prev and prev in at.entry(cls)["poses"] else None
     lay = swing_layout(cfg, g, before, two, floor, head_set(cfg, cls, frame)) if before else None
     row = {"x": g["x"], "y": g["y"], "a": index_of(g), "z": g["z"]}
-    return lay or N.layout(cfg, cls, frame, row, {"reach": two["reach"], "length": two.get("headLength", two["length"])}, floor)
+    return lay or N.layout({**cfg, "tuck": None}, cls, frame, row, {"reach": two["reach"], "length": two.get("headLength", two["length"])}, floor)
 
 
 def pieces(at, cls: str, frame: str, weapon: str, family: str | None = None) -> list | None:

@@ -567,6 +567,27 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
             if z == "front" and n in masks:
                 row["over"] = True
             log.append(f"{cls}/{n}: {name}: held {z} (the recipe's `types_z`; the base rod's layer is {grips[n]['z']})")
+    # factory task tf-mjaj: the recipe's `types_grip` on a derived group: its row's angle (degrees), and its point
+    # where the fist is off the base grip, on a key whose base rod lies where a weapon in front must not (the
+    # lance pair's VICTORY_B: the pole over the shoulder behind the head; in front along it a weapon crossed the face)
+    for name, keys in sorted(((scheme or {}).get("group_grip") or {}).items()):
+        for n, o in sorted(keys.items()):
+            if name not in shared or n not in rows[name] or (name, n) in own or not set(o) <= {"angle", "at"} or "angle" not in o:
+                raise SystemExit(f"hero_hw_types: {cls}: `types_grip` {name}.{n}: {o}: not a derived group's row (or not {{angle, at}})")
+            row = rows[name][n]
+            row["a"] = angle_index(float(o["angle"]))
+            if "at" in o:
+                row["x"], row["y"] = (round(float(v), 2) for v in o["at"])
+            if row["z"] == "front":
+                # the fist is cut again on the row's own point and line (the mask of the frame was cut on the base
+                # grip's): added to the frame's mask, which the other groups' rows keep
+                gf = {**grips[n], "z": "front", "at": [row["x"], row["y"]], "angle": float(o["angle"])}
+                gf.pop("second", None)
+                m = _over(frames[n], {**gf, "fist": HW_fist(frames[n], gf)}, hand_cols)
+                if m.any():
+                    masks[n] = m | masks[n] if n in masks else m
+                    row["over"] = True
+            log.append(f"{cls}/{n}: {name}: held at {o} (the recipe's `types_grip`; the base grip is {grips[n]['at']} at {grips[n]['angle']} deg)")
     missing = [n for n in names if n in grips and "drop" not in grips[n] and any(n not in r for r in rows.values())]
     if missing:
         raise SystemExit(f"hero_hw_types: {cls}: frames without a row for every group: {missing}")

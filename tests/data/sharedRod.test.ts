@@ -14,7 +14,11 @@ import { LIVE_CLASSES } from '../helpers/raLiveFights.js';
 
 const ATLAS = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as
   { sheets: Record<string, { bladeHold?: BladeHold }> };
-interface Scheme { base: string; shared?: boolean; copied?: string[]; group_z?: Record<string, Record<string, 'front' | 'back'>> }
+interface Scheme {
+  base: string; shared?: boolean; copied?: string[];
+  group_z?: Record<string, Record<string, 'front' | 'back'>>;
+  group_grip?: Record<string, Record<string, { angle: number; at?: [number, number] }>>;
+}
 const schemeOf = (cls: string): Scheme | undefined => {
   const p = `assets-src/gen/approved/${cls}/hw/battle.json`;
   return existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as { rod_scheme?: Scheme }).rod_scheme : undefined;
@@ -130,7 +134,11 @@ describe('the shared rod: the atlas is the base rod plus the rule', () => {
           }
           if (lifted) expect(held, `${g.name} ${f}`).toBe(true);
           const { over, ...placed } = rest as typeof rest & { over?: boolean };
-          expect(placed, `${g.name} ${f}`).toEqual({ x: b.x, y: b.y, z: set ?? (lifted ? 'front' : b.z), a: turned.get(f) ?? b.a });
+          // a hand-set angle and point (the recipe's `types_grip`, factory task tf-mjaj): that group's row alone
+          const grip = scheme.group_grip?.[g.name]?.[f];
+          const at = grip?.at ?? [b.x, b.y];
+          const a = grip ? (Math.round(grip.angle / 11.25) % 32 + 32) % 32 : turned.get(f) ?? b.a;
+          expect(placed, `${g.name} ${f}`).toEqual({ x: at[0], y: at[1], z: set ?? (lifted ? 'front' : b.z), a });
           if (!lifted && set === undefined) expect(over, `${g.name} ${f} over`).toBe(b.over ? true : undefined);
         }
       }

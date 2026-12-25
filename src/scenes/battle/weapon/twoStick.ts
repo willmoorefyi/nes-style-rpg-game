@@ -21,7 +21,8 @@ import { classRow } from '../../../data/classRows.js';
 import { ANGLE_STEP, WEAPON_ANGLES, angleIndex, namedFrame, type Grip, type WeaponFrame } from './gripPlacement.js';
 
 /** The art's measures: the fist's distance to the stick's chain end, and the stick's whole length. Pass RA E8:
- *  `head`, the far piece's length when it is not a second stick (a flail's ball), for the floor rule. */
+ *  `head`, the far piece's length when it is not a second stick (a flail's ball), for the floor rule. A negative
+ *  `reach`: the chain leaves the butt, behind the fist (the kusarigama's sickle is the handle). */
 export interface StickArt { reach: number; length: number; head?: { length: number } }
 
 export interface TwoStickLayout {
@@ -80,8 +81,11 @@ export function twoStickLayout(cfg: TwoStickData, cls: string, frame: string, g:
     second = { a: ((tuck.a % WEAPON_ANGLES) + WEAPON_ANGLES) % WEAPON_ANGLES, end: [tuck.stick[0], tuck.stick[1]], z: 'back' };
   } else {
     const h = cfg.hang;
-    // raised: clear of the fist; pointing back (screen-right): past the tip on that side; else forward of the tip
-    const x = dy < -RAISED ? Math.min(tip[0] - h.forward, g.x - h.clear) : dx > RAISED ? tip[0] + h.forward : tip[0] - h.forward;
+    // raised: clear of the fist; pointing back (screen-right): past the tip on that side; else forward of the tip.
+    // A chain at the butt (a negative reach: the kusarigama, factory bead tf-cmc) always hangs clear of the fist,
+    // forward of it: the butt lies by the body, and under or behind it the weight would be lost
+    const x = stick.reach < 0 || dy < -RAISED ? Math.min(tip[0] - h.forward, g.x - h.clear)
+      : dx > RAISED ? tip[0] + h.forward : tip[0] - h.forward;
     pit = [x, tip[1] + h.drop];
     second = { a: hangAngle(pit[1], stick.head?.length ?? stick.length, floor), end: pit, z };
   }

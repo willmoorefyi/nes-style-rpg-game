@@ -104,13 +104,15 @@ def derived(scheme: dict) -> set[str]:
 def shared_scheme(rec: dict) -> dict:
     """The scheme fields of a shared-rod class (recipe `shared_rod: true`, the ruling of 2026-12-21): `shared` and
     `copied`, the groups one of its sheets has a recorded copy of (the others are the base rod plus the rule), and
-    `group_z`, the recipe's `types_z` rows of the groups with no copy (factory task tf-dhbq)."""
+    `group_z`, the recipe's `types_z` rows of the groups with no copy (factory task tf-dhbq), and `group_grip`, its
+    `types_grip` rows (factory task tf-mjaj: a derived group's own angle, and point, on a key)."""
     if not rec.get("shared_rod"):
         return {}
     copied = sorted({g for r in rec["renders"] for g in (r.get("rods") or {})})
     # `types_z` of a group with no recorded copy: the derived group's own layer on a key (hero_hw_types.sheet_types)
     gz = {g: dict(ks) for g, ks in (rec.get("types_z") or {}).items() if g not in copied}
-    return {"shared": True, "copied": copied, **({"group_z": gz} if gz else {})}
+    gg = {g: {k: dict(v) for k, v in ks.items()} for g, ks in (rec.get("types_grip") or {}).items()}
+    return {"shared": True, "copied": copied, **({"group_z": gz} if gz else {}), **({"group_grip": gg} if gg else {})}
 
 
 def chain_class(cls: str) -> bool:
@@ -266,6 +268,15 @@ def selftest() -> list[str]:
     by = {g["name"]: {n: r["z"] for n, r in g["frames"].items()} for g in hold["groups"]}
     if by["heavy"] != {"cast": "front", "defend": "back"} or by["pole"]["cast"] != "back":
         bad.append(f"sheet_types: `group_z` holds the heavy group in front on the key, the pole as drawn ({by})")
+    # factory task tf-mjaj: the recipe's `types_grip` turns (and moves) that group's row alone
+    rec["types_grip"] = {"heavy": {"cast": {"angle": 78.75, "at": [29.5, 28.0]}}}
+    if shared_scheme(rec).get("group_grip") != rec["types_grip"]:
+        bad.append(f"shared_scheme: `types_grip` is the scheme's `group_grip` ({shared_scheme(rec)})")
+    hold, _m = HT.sheet_types("t", list(lg), {n: body for n in lg}, lg, None, [], base="pole",
+                              scheme={**lay, "group_grip": rec["types_grip"]})
+    by = {g["name"]: {k: g["frames"]["cast"][k] for k in ("x", "y", "a")} for g in hold["groups"]}
+    if by["heavy"] != {"x": 29.5, "y": 28.0, "a": 7} or by["pole"] != {"x": 56.0, "y": 40.0, "a": 0}:
+        bad.append(f"sheet_types: `group_grip` turns and moves the heavy group's row on the key, the pole as drawn ({by})")
     from gen import hero_hw_newlayer as NL
     bad += NL.selftest()
     if not chain_class("ninja") or chain_class("thief") or chain_class("ranger") != chain_class("ninja"):
