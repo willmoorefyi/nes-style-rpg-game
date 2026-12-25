@@ -3,18 +3,19 @@
  * FX-C). Two parts:
  *
  * - a trace of scene changes, unhandled errors and page unloads, OFF by default (`?trace=1` in the URL or
- *   `localStorage.ff1_trace = '1'`); lines go to `console.info` and to `window.__trace`;
+ *   `localStorage['tf.trace'] = '1'`); lines go to `console.info` and to `window.__trace`;
  * - WebGL context loss and a halted game loop, always on: both show a message over the canvas instead of leaving a black
  *   or frozen screen with nothing said.
  *
  * Everything takes its DOM pieces as parameters, so the logic runs under the node test environment.
  */
+import { TRACE_KEY } from './storageKeys.js';
 
 /** The search string or storage says the trace is wanted. */
 export function traceEnabled(search: string, storage?: { getItem(key: string): string | null } | null): boolean {
   if (/[?&]trace=1(?:&|$)/.test(search)) return true;
   try {
-    return storage?.getItem('ff1_trace') === '1';
+    return storage?.getItem(TRACE_KEY) === '1';
   } catch (e) {
     console.warn('Trace flag unreadable:', e);
     return false;

@@ -19,12 +19,13 @@ import { EventBus } from '../../src/core/EventBus.js';
 import { TerrainType, type MapData } from '../../src/types/index.js';
 import type { Game } from '../../src/core/Game.js';
 import { createMockGame, createMapData } from '../helpers/testUtils.js';
+import { CONTROLS_SEEN_KEY } from '../../src/core/storageKeys.js';
 
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 async function fieldAt(map: MapData, x: number, y: number) {
   vi.stubGlobal('localStorage', {
-    getItem: (k: string) => (k === 'ff1_controlsSeen' ? 'true' : null), setItem: () => {}, removeItem: () => {},
+    getItem: (k: string) => (k === CONTROLS_SEEN_KEY ? 'true' : null), setItem: () => {}, removeItem: () => {},
   });
   const game = { ...createMockGame(map), events: new EventBus() };
   game.currentMapId = map.id;

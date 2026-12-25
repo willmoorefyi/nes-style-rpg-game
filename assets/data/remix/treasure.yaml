@@ -58,7 +58,6 @@ chests:
   CHEST_CS21_SHELLS: {item: killer_bow}                       # wat-lagoon, was potion
   CHEST_CS26_YARD: {item: ogrekiller}                         # wat-hrimfell-1, was soft
   CHEST_CS26_STAIR: {item: reapers_scythe}                    # wat-hrimfell-2, was cabin
-  CHEST_WND_D2_INSTRUMENT_B: {item: leviathan_spine}          # sky-castle-3f, was phoenix_down
   CHEST_WND_D2_NICHE_NORTH_WEST: {item: philosophers_flask}   # sky-castle-3f, was ether
   CHEST_WND_D2_BAY_SOUTH_EAST: {item: gungnir}                # sky-castle-4f, was cabin
   CHEST_WND_D2_BOILER_A: {item: rising_sun}                   # sky-castle-4f, was hi_potion
@@ -86,6 +85,7 @@ chests:
   CHEST_CS25_MIRROR_B_EAST: {item: assassins_dagger}          # wnd-nocturne-4f, was 6525 G
   CHEST_CS25_MIRROR_B_WEST: {item: joyeuse}                   # wnd-nocturne-4f, was 3590 G
   CHEST_CS25_NAVE_WEST: {item: skullbreaker}                  # wnd-nocturne-5f, was 6395 G
+  CHEST_CS27_ISLAND: {item: leviathan_spine}                  # wnd-tusk-barrens, was 6990 G
   CHEST_CS27_GALLERY_EAST: {item: labrys}                     # wnd-tusk-cave-b2, was 8820 G
   CHEST_CS27_GALLERY_WEST: {item: dragon_whisker}             # wnd-tusk-cave-b2, was 5460 G
 unique:

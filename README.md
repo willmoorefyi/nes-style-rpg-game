@@ -1,14 +1,8 @@
-```
- _____ _____ _        ____  ____   ____
-|  ___|  ___/ |      |  _ \|  _ \ / ___|
-| |_  | |_ | |______| |_) | |_) | |  _
-|  _| |  _|| |______|  _ <|  __/| |_| |
-|_|   |_|  |_|      |_| \_\_|    \____|
-```
+# ⚔️ Terminal Fantasy
 
-# ⚔️ FF1-Style NES RPG
+*Beyond the Shell*
 
-A faithful homage to *Final Fantasy I* (1987), built from scratch with PixiJS and TypeScript. Four Warriors of Light, darkened crystals, elemental fiends, and a world to save — all rendered at authentic NES resolution (256×240) with turn-based combat, a spell charge system, and data-driven content you can mod with YAML files.
+A homage to the 8-bit console role-playing games of 1987, built from scratch with PixiJS and TypeScript. Four Warriors of Light, darkened crystals, elemental fiends, and a world to save — all rendered at authentic NES resolution (256×240) with turn-based combat, a spell charge system, and data-driven content you can mod with YAML files.
 
 **PixiJS 8** · **TypeScript 5.3** · **Vite 5** · **Vitest** · **Web Audio API**
 

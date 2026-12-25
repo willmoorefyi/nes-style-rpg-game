@@ -1969,7 +1969,14 @@
   ],
   "fallback_group": "sword",
   "shared": true,
-  "copied": []
+  "copied": [],
+  "group_grip": {
+   "pole": {
+    "mv_salute_sweep_b1": {
+     "angle": 90.0
+    }
+   }
+  }
  },
  "moves": [
   "salute_sweep"

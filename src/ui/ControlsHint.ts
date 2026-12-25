@@ -1,8 +1,9 @@
 import { Container, Graphics, BitmapText } from 'pixi.js';
 import { nesStyle } from './NESFont.js';
 import { GAME_WIDTH, GAME_HEIGHT } from '../core/LayoutConstants.js';
+import { CONTROLS_SEEN_KEY } from '../core/storageKeys.js';
 
-const STORAGE_KEY = 'ff1_controlsSeen';
+const STORAGE_KEY = CONTROLS_SEEN_KEY;
 const AUTO_DISMISS_MS = 5000;
 const FRAME_RATE = 60;
 

@@ -13,6 +13,7 @@ import type { MapData } from '../../src/types/index.js';
 import { DialogManager } from '../../src/systems/DialogManager.js';
 import { InputManager } from '../../src/core/InputManager.js';
 import { loadRealRegistries } from '../helpers/realData.js';
+import { CONTROLS_SEEN_KEY } from '../../src/core/storageKeys.js';
 
 describe('ExplorationScene', () => {
   let game: MockGame;
@@ -147,7 +148,7 @@ describe('MS-8: canCamp', () => {
 /** A field on `map` at (x, y) with real events; the controls hint was seen, so input counts from the first frame. */
 async function fieldAt(map: MapData, x: number, y: number) {
   vi.stubGlobal('localStorage', {
-    getItem: (k: string) => (k === 'ff1_controlsSeen' ? 'true' : null), setItem: () => {}, removeItem: () => {},
+    getItem: (k: string) => (k === CONTROLS_SEEN_KEY ? 'true' : null), setItem: () => {}, removeItem: () => {},
   });
   const game = { ...createMockGame(map), events: new EventBus() };
   game.currentMapId = map.id;
@@ -434,7 +435,7 @@ describe('U12: mashing confirm after a dialog closes does not talk again', () =>
     const map = createMapData({ id: 'hall', width: 10, height: 10,
       npcs: [{ id: 'king', x: 3, y: 3, sprite: 'king', dialog: ['Thank you.'] }] });
     vi.stubGlobal('localStorage', {
-      getItem: (k: string) => (k === 'ff1_controlsSeen' ? 'true' : null), setItem: () => {}, removeItem: () => {},
+      getItem: (k: string) => (k === CONTROLS_SEEN_KEY ? 'true' : null), setItem: () => {}, removeItem: () => {},
     });
     const game = { ...createMockGame(map), events: new EventBus(), input, currentMapId: 'hall', playerPosition: { x: 3, y: 2 } };
     const scene = new ExplorationScene(game as unknown as Game);

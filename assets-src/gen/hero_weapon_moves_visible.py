@@ -13,9 +13,8 @@ dragoon's knife went behind the helm on the plunge's key 1 (its fallback group i
 The frames judged are the ones the game shows (moveChoreography.ts): the bridge in `mv_<id>_b1` in the class's `rest`
 state, then each step's key in the step's own state. Left out: a `hidden` state (nothing is drawn), every step from
 the one a weapon's own sprite leaves the hand on (it flies; a fallback has no projectile), and a frame the sheet does
-not draw. The off-hand weapon of a `place: dual` move is not judged, and a two-piece weapon (a nunchaku, a flail:
-the game draws its sticks, chain and head apart, hero_hw_chain.py) is judged neither on a move's frames nor on the
-fallback group's rows: the count reads the whole sprite, which there called five clearly drawn weapons hidden.
+not draw. The off-hand weapon of a `place: dual` move is not judged. A two-piece weapon (a nunchaku, a flail) is
+judged on the same frames as any other, counted from the pieces the game draws (hero_hw_chain.pieces).
 """
 from __future__ import annotations
 

@@ -7,6 +7,9 @@ abyssal_knight:
     ready_gauge: {z: front}   # the fist is raised beside the helm: read behind, a sword or a claw vanished behind the helm (weapon lint H9)
     ready: {z: back}          # READY read the rod in front, the walk behind: one layer through the walk (weaponHandsWalk, ruling R24)
     kneel_in1: {z: front}     # the first kneel bridge takes READY's layer: behind, a sword vanished behind the folding body (weapon lint H9)
+    victory_b: {at: [24.0, 39.8], angle: 161.56, lock: true}   # hand-set (tf-47s7, the user's review of 2026-12-25): the reader took the rod's break behind the chest for the fist's, so the grip stood on the breastplate 8.5 px from the drawn fist and a short weapon came out of the shoulder under a patch of chest armour; the point is the drawn fist on the rod's own line, the angle the rod's
+  types_grip:   # hand-set (tf-47s7): the heavy group keeps the point the user passed on 2026-12-25 (its shaft behind the shoulder, the hammer's head and the blade past it); at the fist, 8.5 px back along the line, the helm hid half of the hammer's head
+    heavy: {victory_b: {angle: 161.56, at: [32.11, 37.08]}}
   groups: [pole, fist, heavy, knife]
   hand_colours:
   - [148, 115, 82]
@@ -4420,6 +4423,8 @@ dragoon:
     kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest; it keeps READY's angle
   types_z:   # hand-set (factory task tf-dhbq), as the landsknecht's: the heavy group also holds every weapon outside the plunge's families (the fallback group); behind the helm as the pole is drawn, a knife, a sword or a claw showed 0-10 % (weapon lint H9). The pole stays behind the head as drawn
     heavy: {victory_b: front}
+  types_grip:   # hand-set (factory task tf-mjaj): in front along the pole's line (over the shoulder, behind the head) the heavy group's weapon lay across the face; it is raised in the fist, a little forward of upright, and its point is on the fist (the pole's grip was read 4 px toward the chin). The pole is as drawn
+    heavy: {victory_b: {angle: 78.75, at: [29.5, 28.0]}}
   groups: [pole, heavy]
   hand_colours:
   - [66, 49, 49]
@@ -5529,7 +5534,8 @@ inquisitor:
   types_z:   # hand-set (RA5 import), as the witch hunter's: each key's copies on the layer of the fist the sheet drew
     knife: {ready: front, cast: front, kneel: front, mv_fire_k2: front, mv_fire_k3: front, mv_overhead_k1: front}
     sword: {kneel: front}
-    nunchaku: {ready: front, kneel: front, ready_gauge: front, offhand: front}   # the last two: the short handle lay wholly behind the hat (weapon lint H9)
+    nunchaku: {ready: front, kneel: front, ready_gauge: front, offhand: front,   # the last two: the short handle lay wholly behind the hat (weapon lint H9)
+      mv_lash_k2: front}   # tf-t01g, 2026-12-24: the key's rod drawing is the handle group's own (`key_groups`), read behind; it follows the fist, as the base grip's hand-set below
   grips:   # hand-set (RA5 import): as the witch hunter's: the forward fist on the fire's three keys
     mv_fire_k1: {known: [307, 343]}
     mv_fire_k2: {known: [947, 353]}
@@ -6240,6 +6246,8 @@ landsknecht:
     kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest; it keeps READY's angle
   types_z:   # hand-set (factory task tf-dhbq): the heavy group also holds every weapon outside the thrust's families (the fallback group); behind the body as the pole is drawn, a knife or a sword showed 0-7 % (weapon lint H9). The pole stays behind the head as drawn
     heavy: {victory_b: front}
+  types_grip:   # hand-set (factory task tf-mjaj): in front along the pole's line (over the shoulder, behind the head) the heavy group's weapon lay across the face; it is raised in the fist, a little forward of upright. The pole is as drawn
+    heavy: {victory_b: {angle: 78.75}}
   groups: [pole, heavy]
   hand_colours:
   - [239, 181, 148]
@@ -7638,6 +7646,8 @@ mystic_warrior:
   - [115, 82, 74]
   - [49, 33, 66]
   moves: [salute_sweep]
+  types_grip:   # hand-set (factory task tf-99cy): READY stands a spear upright by the pole rule and the salute's key 1 is upright as drawn; the bridge between them carried the sword rod's 56 degrees, so the spear tipped over and back for four frames. The pole's row on the bridge takes key 1's angle; the sword is as carried
+    pole: {mv_salute_sweep_b1: {angle: 90.0}}
   palette:
   - [57, 66, 99]
   - [49, 33, 66]
@@ -10409,8 +10419,11 @@ rifleman:
   sheets: [A, C, D, W]
   types_z:
     # hand-set: the knife copies' layers on the same keys, in front as the base rod's
-    knife: {evade: front, mv_cut_k1: front, mv_cut_k2: front, mv_cut_k3: front, mv_kneel_fire_k1: front, mv_kneel_fire_k2: front,
-      mv_kneel_fire_k3: front, walk_a: front, walk_c: front}
+    # factory task tf-riim (2026-12-24, H9): KNEEL and OFFHAND too. The knife fist is drawn in front of the figure on both
+    # (on the front knee; before the pack's ring, where the knife copy is drawn over the ring), and the knife group's
+    # rows hold every weapon no move lists: behind the body a nunchaku's sticks were hidden. The long gun stays behind.
+    knife: {evade: front, kneel: front, mv_cut_k1: front, mv_cut_k2: front, mv_cut_k3: front, mv_kneel_fire_k1: front,
+      mv_kneel_fire_k2: front, mv_kneel_fire_k3: front, offhand: front, walk_a: front, walk_c: front}
 ronin:
   base: sword
   fallback_group: sword

@@ -5,6 +5,7 @@ import {
 } from '../../src/core/diagnostics.js';
 import { SceneManager } from '../../src/core/SceneManager.js';
 import type { Scene } from '../../src/types/index.js';
+import { TRACE_KEY } from '../../src/core/storageKeys.js';
 
 class Target {
   private handlers = new Map<string, Array<(e: unknown) => void>>();
@@ -26,7 +27,7 @@ describe('trace flag', () => {
     expect(traceEnabled('?mute=1&trace=1', null)).toBe(true);
     expect(traceEnabled('?trace=1', null)).toBe(true);
     expect(traceEnabled('?trace=10', null)).toBe(false);
-    expect(traceEnabled('', { getItem: (k) => (k === 'ff1_trace' ? '1' : null) })).toBe(true);
+    expect(traceEnabled('', { getItem: (k) => (k === TRACE_KEY ? '1' : null) })).toBe(true);
   });
 
   it('a storage that throws is reported, not swallowed', () => {

@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { ControlsHint } from '../../src/ui/ControlsHint.js';
+import { CONTROLS_SEEN_KEY } from '../../src/core/storageKeys.js';
 
 const localStorageMock = (() => {
   let store: Record<string, string> = {};
@@ -37,7 +38,7 @@ describe('ControlsHint', () => {
   it('stores controlsSeen in localStorage after dismiss', () => {
     const hint = new ControlsHint();
     hint.update(mockInput('confirm'));
-    expect(localStorageMock.getItem('ff1_controlsSeen')).toBe('true');
+    expect(localStorageMock.getItem(CONTROLS_SEEN_KEY)).toBe('true');
   });
 
   it('auto-dismisses after timer expires', () => {
@@ -48,14 +49,14 @@ describe('ControlsHint', () => {
   });
 
   it('starts dismissed if already seen', () => {
-    localStorageMock.setItem('ff1_controlsSeen', 'true');
+    localStorageMock.setItem(CONTROLS_SEEN_KEY, 'true');
     const hint = new ControlsHint();
     expect(hint.isDismissed).toBe(true);
     expect(hint.container.visible).toBe(false);
   });
 
   it('hasBeenSeen returns true when flag is set', () => {
-    localStorageMock.setItem('ff1_controlsSeen', 'true');
+    localStorageMock.setItem(CONTROLS_SEEN_KEY, 'true');
     expect(ControlsHint.hasBeenSeen()).toBe(true);
   });
 

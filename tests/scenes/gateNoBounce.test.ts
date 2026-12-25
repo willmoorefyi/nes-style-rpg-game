@@ -10,8 +10,9 @@ import { gateRefusal } from '../../src/systems/fieldRules.js';
 import type { Game } from '../../src/core/Game.js';
 import type { KeyItemGate, MapData } from '../../src/types/index.js';
 import { createMockGame, createMapData } from '../helpers/testUtils.js';
+import { CONTROLS_SEEN_KEY } from '../../src/core/storageKeys.js';
 
-const store: Record<string, string> = { ff1_controlsSeen: 'true' };
+const store: Record<string, string> = { [CONTROLS_SEEN_KEY]: 'true' };
 vi.stubGlobal('localStorage', {
   getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => { store[k] = v; },
   removeItem: (k: string) => { delete store[k]; }, clear: () => {},

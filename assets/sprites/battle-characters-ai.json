@@ -36195,13 +36195,13 @@
           "align": "rod"
         },
         "victory_b": {
-          "x": 32.11,
-          "y": 37.08,
+          "x": 24.0,
+          "y": 39.8,
           "angle": 161.56,
           "a": 14,
           "z": "back",
           "hand": "n",
-          "align": "rod"
+          "align": "locked"
         },
         "defend": {
           "x": 44.77,
@@ -36623,8 +36623,8 @@
                 "over": true
               },
               "victory_b": {
-                "x": 32.11,
-                "y": 37.08,
+                "x": 24.0,
+                "y": 39.8,
                 "a": 14,
                 "z": "front",
                 "over": true
@@ -36918,8 +36918,8 @@
                 "over": true
               },
               "victory_b": {
-                "x": 32.11,
-                "y": 37.08,
+                "x": 24.0,
+                "y": 39.8,
                 "a": 14,
                 "z": "front",
                 "over": true
@@ -37208,8 +37208,8 @@
                 "over": true
               },
               "victory_b": {
-                "x": 32.11,
-                "y": 37.08,
+                "x": 24.0,
+                "y": 39.8,
                 "a": 14,
                 "z": "front",
                 "over": true
@@ -37799,8 +37799,8 @@
                 "mid": 0.3
               },
               "victory_b": {
-                "x": 32.11,
-                "y": 37.08,
+                "x": 24.0,
+                "y": 39.8,
                 "a": 14,
                 "z": "back",
                 "mid": 0.25
@@ -38118,8 +38118,8 @@
                 "over": true
               },
               "victory_b": {
-                "x": 32.11,
-                "y": 37.08,
+                "x": 24.0,
+                "y": 39.8,
                 "a": 14,
                 "z": "front",
                 "over": true
@@ -77635,9 +77635,9 @@
                 "z": "back"
               },
               "victory_b": {
-                "x": 33.41,
-                "y": 26.74,
-                "a": 14,
+                "x": 29.5,
+                "y": 28.0,
+                "a": 7,
                 "z": "front",
                 "over": true
               },
@@ -92538,7 +92538,8 @@
                 "x": 6.75,
                 "y": 31.77,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_lash_k3": {
                 "x": 18.12,
@@ -92649,7 +92650,8 @@
                 "x": 7.95,
                 "y": 32.05,
                 "a": 30,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_lash_b3": {
                 "x": 18.12,
@@ -94108,7 +94110,7 @@
               "victory_b": {
                 "x": 28.59,
                 "y": 28.18,
-                "a": 14,
+                "a": 7,
                 "z": "front",
                 "over": true
               },
@@ -100277,7 +100279,7 @@
               "mv_salute_sweep_b1": {
                 "x": 18.47,
                 "y": 38.16,
-                "a": 5,
+                "a": 8,
                 "z": "back"
               },
               "mv_salute_sweep_b2": {
@@ -112218,7 +112220,8 @@
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "ready_gauge": {
                 "x": 17.33,
@@ -112272,7 +112275,8 @@
                 "x": 54.67,
                 "y": 36.1,
                 "a": 4,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "chant_b": {
                 "x": 29.78,
@@ -112319,19 +112323,22 @@
                 "x": 16.61,
                 "y": 18.69,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k2": {
                 "x": 5.5,
                 "y": 37.29,
                 "a": 0,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k3": {
                 "x": 21.36,
                 "y": 56.94,
                 "a": 29,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "idle_b": {
                 "x": 25.48,
@@ -112372,13 +112379,15 @@
                 "x": 47.83,
                 "y": 66.25,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "kneel_b": {
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_kneel_fire_b1": {
                 "x": 23.62,
@@ -112412,13 +112421,15 @@
                 "x": 7.83,
                 "y": 38.83,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_b3": {
                 "x": 22.0,
                 "y": 54.67,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "attack": {
                 "x": 13.84,
@@ -112492,7 +112503,8 @@
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "ready_gauge": {
                 "x": 17.33,
@@ -112546,7 +112558,8 @@
                 "x": 54.67,
                 "y": 36.1,
                 "a": 4,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "chant_b": {
                 "x": 29.78,
@@ -112593,19 +112606,22 @@
                 "x": 16.61,
                 "y": 18.69,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k2": {
                 "x": 5.5,
                 "y": 37.29,
                 "a": 0,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k3": {
                 "x": 21.36,
                 "y": 56.94,
                 "a": 29,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "idle_b": {
                 "x": 25.48,
@@ -112646,13 +112662,15 @@
                 "x": 47.83,
                 "y": 66.25,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "kneel_b": {
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_kneel_fire_b1": {
                 "x": 23.62,
@@ -112686,13 +112704,15 @@
                 "x": 7.83,
                 "y": 38.83,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_b3": {
                 "x": 22.0,
                 "y": 54.67,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "attack": {
                 "x": 13.84,
@@ -112761,7 +112781,8 @@
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "ready_gauge": {
                 "x": 17.33,
@@ -112815,7 +112836,8 @@
                 "x": 54.67,
                 "y": 36.1,
                 "a": 4,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "chant_b": {
                 "x": 29.78,
@@ -112862,19 +112884,22 @@
                 "x": 16.61,
                 "y": 18.69,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k2": {
                 "x": 5.5,
                 "y": 37.29,
                 "a": 0,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k3": {
                 "x": 21.36,
                 "y": 56.94,
                 "a": 29,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "idle_b": {
                 "x": 25.48,
@@ -112915,13 +112940,15 @@
                 "x": 47.83,
                 "y": 66.25,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "kneel_b": {
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_kneel_fire_b1": {
                 "x": 23.62,
@@ -112955,13 +112982,15 @@
                 "x": 7.83,
                 "y": 38.83,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_b3": {
                 "x": 22.0,
                 "y": 54.67,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "attack": {
                 "x": 13.84,
@@ -113033,7 +113062,8 @@
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "ready_gauge": {
                 "x": 17.33,
@@ -113087,7 +113117,8 @@
                 "x": 54.67,
                 "y": 36.1,
                 "a": 4,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "chant_b": {
                 "x": 29.78,
@@ -113134,19 +113165,22 @@
                 "x": 16.61,
                 "y": 18.69,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k2": {
                 "x": 5.5,
                 "y": 37.29,
                 "a": 0,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k3": {
                 "x": 21.36,
                 "y": 56.94,
                 "a": 29,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "idle_b": {
                 "x": 25.48,
@@ -113187,13 +113221,15 @@
                 "x": 47.83,
                 "y": 66.25,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "kneel_b": {
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_kneel_fire_b1": {
                 "x": 23.62,
@@ -113227,13 +113263,15 @@
                 "x": 7.83,
                 "y": 38.83,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_b3": {
                 "x": 22.0,
                 "y": 54.67,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "attack": {
                 "x": 13.84,
@@ -113305,7 +113343,8 @@
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "ready_gauge": {
                 "x": 17.33,
@@ -113359,7 +113398,8 @@
                 "x": 54.67,
                 "y": 36.1,
                 "a": 4,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "chant_b": {
                 "x": 29.78,
@@ -113406,19 +113446,22 @@
                 "x": 16.61,
                 "y": 18.69,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k2": {
                 "x": 5.5,
                 "y": 37.29,
                 "a": 0,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k3": {
                 "x": 21.36,
                 "y": 56.94,
                 "a": 29,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "idle_b": {
                 "x": 25.48,
@@ -113459,13 +113502,15 @@
                 "x": 47.83,
                 "y": 66.25,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "kneel_b": {
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_kneel_fire_b1": {
                 "x": 23.62,
@@ -113499,13 +113544,15 @@
                 "x": 7.83,
                 "y": 38.83,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_b3": {
                 "x": 22.0,
                 "y": 54.67,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "attack": {
                 "x": 13.84,
@@ -113577,7 +113624,8 @@
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "ready_gauge": {
                 "x": 17.33,
@@ -113631,7 +113679,8 @@
                 "x": 54.67,
                 "y": 36.1,
                 "a": 4,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "chant_b": {
                 "x": 29.78,
@@ -113678,19 +113727,22 @@
                 "x": 16.61,
                 "y": 18.69,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k2": {
                 "x": 5.5,
                 "y": 37.29,
                 "a": 0,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k3": {
                 "x": 21.36,
                 "y": 56.94,
                 "a": 29,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "idle_b": {
                 "x": 25.48,
@@ -113731,13 +113783,15 @@
                 "x": 47.83,
                 "y": 66.25,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "kneel_b": {
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_kneel_fire_b1": {
                 "x": 23.62,
@@ -113771,13 +113825,15 @@
                 "x": 7.83,
                 "y": 38.83,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_b3": {
                 "x": 22.0,
                 "y": 54.67,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "attack": {
                 "x": 13.84,
@@ -114162,7 +114218,8 @@
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "ready_gauge": {
                 "x": 17.33,
@@ -114216,7 +114273,8 @@
                 "x": 54.67,
                 "y": 36.1,
                 "a": 4,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "chant_b": {
                 "x": 29.78,
@@ -114263,19 +114321,22 @@
                 "x": 16.61,
                 "y": 18.69,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k2": {
                 "x": 5.5,
                 "y": 37.29,
                 "a": 0,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k3": {
                 "x": 21.36,
                 "y": 56.94,
                 "a": 29,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "idle_b": {
                 "x": 25.48,
@@ -114316,13 +114377,15 @@
                 "x": 47.83,
                 "y": 66.25,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "kneel_b": {
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_kneel_fire_b1": {
                 "x": 23.62,
@@ -114356,13 +114419,15 @@
                 "x": 7.83,
                 "y": 38.83,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_b3": {
                 "x": 22.0,
                 "y": 54.67,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "attack": {
                 "x": 13.84,

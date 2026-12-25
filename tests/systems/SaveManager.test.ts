@@ -5,6 +5,7 @@ import { Inventory } from '../../src/entities/Inventory.js';
 import { GameFlags } from '../../src/core/GameFlags.js';
 import { Character } from '../../src/entities/Character.js';
 import type { CharacterClassData } from '../../src/types/index.js';
+import { saveKey } from '../../src/core/storageKeys.js';
 
 const mockClassData: CharacterClassData = {
   id: 'warrior',
@@ -113,8 +114,8 @@ describe('SaveManager', () => {
     SaveManager.save(0, party, new Inventory(), new GameFlags(), 'cornelia-castle-2f', { x: 1, y: 1 }, 60, 'Throne Room');
     SaveManager.save(2, party, new Inventory(), new GameFlags(), 'cornelia-castle-2f', { x: 1, y: 1 }, 60);
 
-    expect(JSON.parse(localStorageMock.getItem('ff1_save_0')!).location).toBe('Throne Room');
-    expect(JSON.parse(localStorageMock.getItem('ff1_save_0')!).version).toBe(6);
+    expect(JSON.parse(localStorageMock.getItem(saveKey(0))!).location).toBe('Throne Room');
+    expect(JSON.parse(localStorageMock.getItem(saveKey(0))!).version).toBe(6);
     const slots = SaveManager.getSaveSlots();
     expect(slots[0]!.location).toBe('Throne Room');
     expect(slots[2]!.location).toBe('Cornelia Castle 2F');
@@ -148,7 +149,7 @@ describe('SaveManager', () => {
   });
 
   it('handles corrupted save data gracefully', () => {
-    localStorageMock.setItem('ff1_save_0', 'not valid json');
+    localStorageMock.setItem(saveKey(0), 'not valid json');
     expect(SaveManager.load(0)).toBeNull();
     
     const slots = SaveManager.getSaveSlots();
