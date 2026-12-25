@@ -41,7 +41,7 @@ describe('WAT-O: the waterfall cave', () => {
     expect(chests.map((c) => c.chestItem).sort()).toEqual(['cabin', 'ether', 'hi_potion', 'hi_potion', 'phoenix_down', 'ribbon', 'rune_knife']);
   });
 
-  it('rolls FF1\'s dungeon chance 8/256 on the Onrac coast\'s roster (pass S1-4e, D-S2)', () => {
+  it('rolls the original\'s dungeon chance 8/256 on the Onrac coast\'s roster (pass S1-4e, D-S2)', () => {
     expect(cave.encounterChance).toBe(8);
     expect((cave.encounters ?? []).length).toBeGreaterThan(0);
   });

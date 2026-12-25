@@ -3,7 +3,7 @@
  * view's announcement ("THF attacks Goblin!") and the attack's result, and split HEAL's result lines.
  * Re-test A: pass F only moved the lines; the damage was still applied before the action, so a poisoned White Mage
  * at full HP "recovered 9 HP" from HEAL and then "took 9 poison damage", and her HP never changed. Poison now hurts at
- * the END of the turn (FF-style): the action's numbers are real and the poison line and damage follow them. Lethal
+ * the END of the turn (console-RPG style): the action's numbers are real and the poison line and damage follow them. Lethal
  * poison no longer costs the turn: the actor acts, then falls. A lost turn (sleep) shows its line, then the poison.
  */
 import { describe, it, expect, beforeAll } from 'vitest';

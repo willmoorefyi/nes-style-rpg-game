@@ -49,7 +49,7 @@ LOWER = [{"groups": [{"id": "horned_devil", "min": 2, "max": 4}], "weight": 3},
          {"groups": [{"id": "dragon", "min": 1}], "weight": 1}]
 
 
-CHANCE = 8                                   # pass S1 (S1-4c): FF1's dungeon chance, 8/256
+CHANCE = 8                                   # pass S1 (S1-4c): the original's dungeon chance, 8/256
 
 
 class Floor(ClassicFloor):

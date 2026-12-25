@@ -17,6 +17,9 @@
       dim: 0.35
     - type: fade_in
       duration: 800
+    # the cue runs on to the end of the opening; the field's track replaces it when the exploration scene enters
+    - type: music
+      track: sad
     - type: dialog
       text: "The world is veiled in darkness. The winds stop, the seas rage, and the earth decays."
     - type: dialog
@@ -85,7 +88,7 @@
 # princess's lute: the hammers ring over a fade, then BRIDGE_BUILT (the patch north_bridge lays the deck over the gap).
 - id: a1_bridge_finished
   steps:
-    - type: music          # pass CG-5: FF1's opening theme plays at the bridge, as the journey begins
+    - type: music          # pass CG-5: the original's opening theme plays at the bridge, as the journey begins
       track: opening
     - type: dialog
       text: "Foreman: Right, lads, the King's warriors are here! Last span, and lively!"
@@ -162,6 +165,8 @@
 # and shows Astos on the same cell (the warp reloads the floor so he stands there), whom the party then talks to.
 - id: elf_o_crown_taken
   steps:
+    - type: music          # music tranche 9: the false king takes the crown; the fight with Astos follows
+      track: tension
     - type: take_item
       item: crown
     - type: dialog
@@ -396,6 +401,8 @@
 # script sets it too). The warp reloads the floor, so his shade (showIf EARTH_CAVE_COMPLETE) kneels at the altar.
 - id: ert_lich_falls
   steps:
+    - type: music          # music tranche 9: the Rime Sovereign dies remembering his kingdom
+      track: sad
     - type: dialog
       text: "The Sovereign's crown cracks across. Frost pours off his plate like smoke and sinks into the floor."
     - type: set_flag
@@ -415,6 +422,8 @@
 # S13: the shade at the altar (cavern-earth-b5, npc ert_d_altar_shade) gives the stolen warmth back to the crystal.
 - id: ert_earth_crystal
   steps:
+    - type: music          # music tranche 9: the earth crystal takes back its light
+      track: crystal
     - type: dialog
       text: "Shade: I bound the earth's life into this stone so that my walls would never fall. Take it back to the land."
     - type: fade_out
@@ -489,6 +498,8 @@
   steps:
     - type: dialog
       text: "The queen's six arms fold in like a burnt-out wick. Her coil crumbles, and the robe falls empty on the ash."
+    - type: music          # music tranche 9: the fire crystal kindles
+      track: crystal
     - type: dialog
       text: "A thread of flame slips from the robe, crosses the court, and runs into the dull crystal on the altar."
     - type: fade_out
@@ -605,12 +616,16 @@
 # (the slab, for Dr. Unne in Melmond, S25) is the party's.
 - id: wat_drowned_falls
   steps:
+    - type: music          # music tranche 9: the Drowned Sovereign dies; he only wanted them safe
+      track: sad
     - type: dialog
       text: "The king folds down onto the steps of his throne. The current in his robes slows, and stops."
     - type: dialog
       text: "\"I only wanted them to be safe,\" he says, to no one you can see. Then there is only water where he sat."
     - type: set_flag
       flag: WATER_CRYSTAL_LIT
+    - type: music          # music tranche 9: the water crystal is lit
+      track: crystal
     - type: dialog
       text: "Behind the throne the dark crystal takes the light, and burns a clear sea-blue. Far above, the tide turns."
     - type: give_item
@@ -704,6 +719,8 @@
   steps:
     - type: dialog
       text: "The brass plates come apart one by one and ring on the floor like dropped bells. The ticking inside stops."
+    - type: music          # music tranche 9: the wind crystal clears
+      track: crystal
     - type: dialog
       text: "The cloudy crystal on the altar shivers. A crack of light runs down it, and the air in the spire leans."
     - type: fade_out
@@ -724,6 +741,8 @@
   steps:
     - type: dialog
       text: "You play the princess's song. The keeper listens with his eyes shut, and the notes do not fade: they stay in the air, ringing."
+    - type: music          # music tranche 9: the four crystals' light opens the time gate
+      track: crystal
     - type: dialog
       text: "Four small lights, earth-brown, flame-red, sea-blue and storm-white, gather on the frets and spill onto the worn ring in the floor."
     - type: fade_out

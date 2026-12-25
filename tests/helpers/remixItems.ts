@@ -1,5 +1,5 @@
 /**
- * Consumables in the Remix balance harness (the balance pass of 2026-12-24, docs/REMIX_BATTLE_SYSTEM_PLAN.md 16): the
+ * Consumables in the Remix balance harness (the balance pass of 2026-12-24, docs/REMIX_BATTLE_SYSTEM_PLAN.md 17): the
  * stock a party plausibly carries into a fight at each gear stage, and the item step every ATB policy shares. The
  * step respects the cooldowns of abilities step A3 (`machine.itemReadyIn`) and the units other queued commands hold
  * (`machine.freeItems`).
@@ -36,7 +36,7 @@ export interface ItemPlan {
   /** A mage that cannot pay for its strongest damage or healing spell drinks an Ether. */
   ether: boolean;
 }
-/** Fitted on the reference bosses (plan section 16): the thresholds that won most for parties S, R and N together. */
+/** Fitted on the reference bosses (plan section 17): the thresholds that won most for parties S, R and N together. */
 export const ITEM_PLAN: ItemPlan = { alone: 0.5, healer: 0.3, revive: true, ether: true };
 
 const CASTS = SPELLS.filter((s) => s.effect === 'damage' || s.effect === 'damage_holy' || s.effect === 'heal');

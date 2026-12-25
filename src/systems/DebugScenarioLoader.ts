@@ -1,5 +1,6 @@
 import type { Game } from '../core/Game.js';
 import type { GameMode } from '../types/remix.js';
+import type { Formation } from '../battle/remix/remixRows.js';
 import { BattleTrigger, type BattleEndData } from './BattleTrigger.js';
 import type { EnemyAiPatterns } from '../scenes/battle/BattleSceneTypes.js';
 import type { StatusEffect } from '../battle/StatusEffects.js';
@@ -51,6 +52,16 @@ export interface DebugScenario {
   heroAnim?: HeroAnimMode;
   /** Pass RP: the scenario runs in this game mode (default: `?gamemode=`, else classic). */
   gameMode?: GameMode;
+  /** Ruling R5: a Remix battle scenario opens in this formation (`back`, `surrounded`, `flank`); an unknown one is logged. */
+  formation?: Formation;
+}
+
+const FORMATIONS: readonly Formation[] = ['back', 'surrounded', 'flank'];
+/** The scenario's formation when it names a known one (an unknown one logs `console.error` and is dropped). */
+export function formationOf(scenario: Pick<DebugScenario, 'id' | 'formation'>): Formation | undefined {
+  if (scenario.formation === undefined || FORMATIONS.includes(scenario.formation)) return scenario.formation;
+  console.error(`debug scenario ${scenario.id}: unknown formation ${String(scenario.formation)}`);
+  return undefined;
 }
 
 /** Choose a scenario by `?scenario=<id>` (dev URLs); falls back to the first scenario. */
@@ -183,7 +194,7 @@ export class DebugScenarioLoader {
     try {
       const enemyHp = enemyHpOf(scenario);
       await trigger.triggerBattle(scenario.enemies, undefined, scenario.background, scenario.enemyAi,
-        enemyStatusOf(scenario), enemyHp ? { enemyHp } : {});
+        enemyStatusOf(scenario), { ...(enemyHp ? { enemyHp } : {}), ...(formationOf(scenario) ? { formation: formationOf(scenario) } : {}) });
     } catch (e) {
       events.off('battleEnd', onEnd);
       throw e;

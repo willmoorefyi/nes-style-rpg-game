@@ -17,14 +17,14 @@ beforeAll(loadRealRegistries);
 
 const spell = (id: string): SpellData => SpellRegistry.getSpell(id)!;
 
-describe('spellPrice (FF1 prices by spell level)', () => {
+describe('spellPrice (the original\'s prices by spell level)', () => {
   it('LIT costs 100, ICE 400, FIR2 1500', () => {
     expect(spellPrice(spell('lit'))).toBe(100);
     expect(spellPrice(spell('ice'))).toBe(400);
     expect(spellPrice(spell('fir2'))).toBe(1500);
   });
 
-  it('follows the FF1 table for every spell level', () => {
+  it('follows the original\'s table for every spell level', () => {
     expect(SPELL_PRICE_BY_LEVEL).toEqual([100, 400, 1500, 4000, 8000, 20000, 45000, 60000]);
     expect(spellPrice({ ...spell('fire'), level: 8, price: undefined })).toBe(60000);
   });
@@ -36,7 +36,7 @@ describe('spellPrice (FF1 prices by spell level)', () => {
 });
 
 describe('MagicShopScene prices', () => {
-  it('lists Elfheim\'s black magic at the FF1 prices', () => {
+  it('lists Elfheim\'s black magic at the original\'s prices', () => {
     const game = {
       input: { isJustPressed: vi.fn(() => false), isPressed: vi.fn(() => false) },
       events: { on: vi.fn(), off: vi.fn(), emit: vi.fn() },
@@ -47,7 +47,7 @@ describe('MagicShopScene prices', () => {
     scene.enter();
     const labels = visibleLabels(scene.container);
     // columns: `Name  L1  100G` (E2)
-    // pass EQ: FF1's Elfland sells L3 and L4 black magic
+    // pass EQ: the original's Elfland sells L3 and L4 black magic
     expect(labels.some((l) => /^SLP2 +L4 +4000G$/.test(l))).toBe(true);
     expect(labels.some((l) => /^FIR2 +L3 +1500G$/.test(l))).toBe(true);
   });
@@ -112,7 +112,7 @@ describe('E4: learning a spell takes a spell and a member, with no slot step', (
     const wmag = new Character({ name: 'W.MAG', classData: ClassRegistry.getClass('white_mage')! });
     wmag.learnSpell('cure', 1);
     const rmag = new Character({ name: 'R.MAG', classData: ClassRegistry.getClass('red_mage')! });
-    for (const id of ['cure', 'fire', 'lit']) rmag.learnSpell(id, 1);   // pass CG-7: three of FF1's Red Mage L1 spells
+    for (const id of ['cure', 'fire', 'lit']) rmag.learnSpell(id, 1);   // pass CG-7: three of the original's Red Mage L1 spells
     const fghtr = new Character({ name: 'FGHTR', classData: ClassRegistry.getClass('warrior')! });
     for (const c of [wmag, rmag, fghtr]) party.add(c);
     party.addGold(3000);
@@ -136,7 +136,7 @@ describe('E4: learning a spell takes a spell and a member, with no slot step', (
     tap('down'); // HARM
     tap('confirm');
     expect(scene.phase).toBe('character');
-    // pass CG-7: FF1's HARM is the White Mage's and Wizard's only, so the R.MAG is not offered
+    // pass CG-7: the original's HARM is the White Mage's and Wizard's only, so the R.MAG is not offered
     expect(scene.menuItems.map((m) => m.enabled)).toEqual([true]); // W.MAG
     expect(scene.menuItems[0].label).toMatch(/^W\.MAG +L1 1\/3$/);
     tap('confirm'); // W.MAG
@@ -149,7 +149,7 @@ describe('E4: learning a spell takes a spell and a member, with no slot step', (
   it('a disabled (full) member cannot be chosen', () => {
     const { scene, tap, party, rmag } = open();
     tap('down');
-    tap('down'); // FOG (pass CG-7: FF1's RUSE is no Red Mage spell)
+    tap('down'); // FOG (pass CG-7: the original's RUSE is no Red Mage spell)
     tap('confirm');
     expect(scene.menuItems[1]).toEqual({ label: expect.stringMatching(/^R\.MAG +L1 3\/3 +\(full\)$/), enabled: false });
     tap('down'); // R.MAG (full)

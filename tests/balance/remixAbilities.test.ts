@@ -73,7 +73,7 @@ describe('Defend is neither a trap nor the best plan (abilities step A1)', () =>
 const SUSTAIN: Array<[string, number, number]> = [
   // re-baselined at the balance pass of 2026-12-24 (the item step); was 81.5 / 70.5, 76.5 / 52.5, 83.5 / 34.5, 87 / 41,
   // 86.5 / 27. Potions only, as before: with the stage's whole bag (Hi-Potions, Phoenix Downs) a party without a
-  // healer stands beside party S (plan section 16 of REMIX_BATTLE_SYSTEM_PLAN.md).
+  // healer stands beside party S (plan section 17 of REMIX_BATTLE_SYSTEM_PLAN.md).
   ['astos', 81, 70.5],
   ['lich', 76, 56],
   // the last three at the boss refit of 2026-12-24 (was 84.5 / 33.5, 89.5 / 48, 83 / 27.5)
@@ -89,7 +89,7 @@ describe('items alone do not replace a healer (abilities step A3, the mode plan 
       if (process.env.ATB_REPORT) console.log('sustain', boss, a, b);
       expect(Math.abs(a - healer)).toBeLessThanOrEqual(4);
       expect(Math.abs(b - items)).toBeLessThanOrEqual(4);
-      // the plan asked for 15 points; Astos (stage 3: CURE and CUR2 are small beside his blows) gives 11.5 (logged, section 16)
+      // the plan asked for 15 points; Astos (stage 3: CURE and CUR2 are small beside his blows) gives 11.5 (logged, section 17)
       expect(a - b).toBeGreaterThanOrEqual(8);
     });
   }
@@ -99,7 +99,7 @@ describe('items alone do not replace a healer (abilities step A3, the mode plan 
 const ABILITIES: Array<[string, string, number, number, number, number]> = [
   // re-baselined at the balance pass of 2026-12-24 (the item step); was 79.5 / 75 / 40.2 / 38.5, 78.5 / 84 / 40.8 / 35.4,
   // 84 / 90 / 56.1 / 47.3, 78 / 81 / 61.7 / 50.1. Lich: the abilities cost 6 points (was 4.5), so the band's floor is
-  // relaxed from -5 to -7 (a guardrail; logged in the plan's section 16)
+  // relaxed from -5 to -7 (a guardrail; logged in the plan's section 17)
   ['lich', 'Break, Shout, Focus', 76, 70, 41.7, 40.8],
   // the last three at the boss refit of 2026-12-24 (was 82 / 86 / 43.8 / 40.1, 83.5 / 93 / 58.2 / 48.4,
   // 76 / 80.5 / 64.7 / 51.8): against harder bosses the abilities are worth more (+11, +12, +15 points)
@@ -129,7 +129,7 @@ describe('party S\'s abilities pay for their turn (abilities steps A4a, A4b; ban
 const ALONE: Array<[AbilityEffect[], number, number]> = [
   // re-baselined at the balance pass of 2026-12-24 (the item step); was 79 / 77, 80.5 / 77.5, 84 / 75, 83.5 / 78.5, 85 / 80.5
   // and at the boss refit of 2026-12-24: was 85.5 / 77, 85 / 77.5, 87 / 78.5, 88.5 / 81, 89.5 / 84.5. Focus and Burst
-  // are worth 12.5 points at Lord Nocturne, so the band's ceiling is relaxed from +12 to +13 (a guardrail; plan section 16)
+  // are worth 12.5 points at Lord Nocturne, so the band's ceiling is relaxed from +12 to +13 (a guardrail; plan section 17)
   [[], 65.5, 50],
   [['sentinel'], 65, 50],
   [['rage'], 65, 56.5],

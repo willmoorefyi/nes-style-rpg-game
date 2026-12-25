@@ -39,7 +39,7 @@ const MEASURED: Array<[ChaosPolicy, number, number, number]> = [
   // The boss refit of 2026-12-24 (stage 8's `bossHp` 3.6, `bossAttack` and `bossSpell` x1.12) does not reach Chaos: the
   // forms' own factors moved against it (remix_enemy_types.py OWN)
   ['typical', 93, 58, 87],
-  // a point under the plan's [85, 98] band: the policy heals at 30 % only and opens the bag late (logged, plan section 16)
+  // a point under the plan's [85, 98] band: the policy heals at 30 % only and opens the bag late (logged, plan section 17)
   ['aggressive', 84.25, 59, 90],
 ];
 

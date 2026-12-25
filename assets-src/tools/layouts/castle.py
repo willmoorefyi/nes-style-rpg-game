@@ -9,7 +9,7 @@ Four floors joined by stairs:
   cornelia-castle-cellar  B1  storerooms and wine cellar under the treasury
 
 CA-3 (won't fix, T6 decision 1): the 1F stairs leave at the hall's north end and 2F is entered at the throne room's
-foot, as in FF1; 2F's north end is the dais and the throne, so the stairs cannot line up without rebuilding 2F.
+foot, as in the original; 2F's north end is the dais and the throne, so the stairs cannot line up without rebuilding 2F.
 """
 from __future__ import annotations
 
@@ -276,7 +276,7 @@ f2.npcs += [QUEEN,                        # LANDMARKS: Queen Jane beside the Kin
     {"id": "chapel_priest", "sprite": "mage", "x": 37, "y": 21,
      "dialog": ["Welcome to the royal chapel.", "May the light of the crystals watch over you."]},
 ]
-side_rooms_2f(f2)                        # PT3-R3: FF1's side rooms, the four corner rooms (castle_rooms.py)
+side_rooms_2f(f2)                        # PT3-R3: the original's side rooms, the four corner rooms (castle_rooms.py)
 f2.write("Cornelia Castle 2F: throne room, the princess's chamber, the King's study, guard room (tower stair),"
          " chapel.",
          {"stairs": [21, 23], "tower": [37, 6], "throne_return": [21, 9]},     # T2: the rescue warps here

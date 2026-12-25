@@ -8,12 +8,12 @@ import {
 } from './CombatStats.js';
 import { weaponPierce } from './weaponTraits.js';
 
-/** FF1's "strong against" bonus (pass EQ 7.1): attack +4 and hit% +40 before the roll. */
+/** The original's "strong against" bonus (pass EQ 7.1): attack +4 and hit% +40 before the roll. */
 export const STRONG_ATTACK = 4;
 export const STRONG_HIT = 40;
 
 /**
- * Whether a weapon is strong against an enemy (FF1): it names the enemy's family (or `all`, Excalibur), or the enemy is
+ * Whether a weapon is strong against an enemy (the original): it names the enemy's family (or `all`, Excalibur), or the enemy is
  * weak to the weapon's element. Unarmed attacks are never strong.
  */
 export function strongAgainst(weapon: Pick<ItemData, 'bonusVsFamily' | 'element'> | null, target: EnemyInstance): boolean {
@@ -26,10 +26,10 @@ export function strongAgainst(weapon: Pick<ItemData, 'bonusVsFamily' | 'element'
   return target.data.weakness === el || weak.includes(el);
 }
 
-/** A party member's Fight against an enemy (FF1 formulas through `CombatStats`, plus the FF1 strong bonus). */
+/** A party member's Fight against an enemy (the original's formulas through `CombatStats`, plus the original's strong bonus). */
 export function resolvePartyAttack(actor: Character, target: EnemyInstance, rng: () => number): PhysicalResult {
   const strong = strongAgainst(strikeTraits(actor), target);   // pass RE1: the weapon's, else its ammunition's
-  // hits come from the raised hit% (FF1: 1 + floor(hit% / 32)); a strong attack always has a weapon, so no martial x2
+  // hits come from the raised hit% (the original: 1 + floor(hit% / 32)); a strong attack always has a weapon, so no martial x2
   const hitPercent = partyHitPercent(actor) + (strong ? STRONG_HIT : 0);
   return physicalAttack(
     { attack: partyAttack(actor) + (strong ? STRONG_ATTACK : 0), hitPercent,

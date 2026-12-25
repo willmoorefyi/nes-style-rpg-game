@@ -19,7 +19,7 @@ def _mix(song: Song, events, n: int, wrap: bool, origin: int, rng, energy: dict)
     """One span of the song before the master stage: the events laid on the fx and dry buses (`origin` is the
     span's first sample), echo, reverb and the linear filters.  With `wrap` the span is circular (a loop)."""
     buses = {"fx": S.Bus(n, wrap), "dry": S.Bus(n, wrap)}
-    sec_per_beat = 60.0 / song.bpm
+    seconds_at, beat_len = song.beat_clock()        # one tempo, or a tempo per section (Section.bpm)
     cache: dict = {}
     level = {si: sec.levels for si, sec in enumerate(song.sections)}
 
@@ -34,7 +34,7 @@ def _mix(song: Song, events, n: int, wrap: bool, origin: int, rng, energy: dict)
     for tr, t, e, si in events:
         gain = tr.gain * level[si].get(tr.name, 1.0)
         jitter = 0.0 if tr.inst in KITS or tr.humanize == 0 else rng.uniform(-tr.humanize, tr.humanize)
-        start = int(round((t * sec_per_beat + jitter) * SR)) - origin
+        start = int(round((seconds_at(t) + jitter) * SR)) - origin
         if tr.inst in KITS:
             lane = e.notes[0]
             fn, lpan, lg = KITS[tr.inst]()[lane]
@@ -44,7 +44,7 @@ def _mix(song: Song, events, n: int, wrap: bool, origin: int, rng, energy: dict)
             energy[tr.name] = energy.get(tr.name, 0.0) + float(np.sum(drum_cache[lane] ** 2)) * (gain * lg * e.vel) ** 2
             continue
         vel = e.vel * (1.0 + rng.uniform(-0.05, 0.05))
-        gate_s = max(0.04, e.dur * sec_per_beat * tr.gate)
+        gate_s = max(0.04, e.dur * beat_len(t) * tr.gate)
         for m in e.notes:
             sig = voice(tr, m, gate_s)
             g = gain * vel / (len(e.notes) ** 0.5)

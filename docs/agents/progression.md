@@ -43,7 +43,7 @@ Part of "The world (pass NW)" (`world.md` holds the geography, the composer and 
   suite: the integrator's, once per batch; parallel, `--jobs N` (default min(6, cores - 2); `--jobs 1` is the serial
   in-process reference), about 16 min at 6 workers and 11.6 GB; it reads and writes the mutation cache, `--cache
   use|refresh|off`, `--audit N|all`, and prints `mutate: N jobs on W workers, wall S s, cache <hit|stored|miss>
-  <fp12>`; one pool per machine (`/tmp/ff-game-quest-mutate.lock`); `QUEST_MUTATE_JOB_LOG=FILE` writes each job's
+  <fp12>`; one pool per machine (`/tmp/tf-quest-mutate.lock`); `QUEST_MUTATE_JOB_LOG=FILE` writes each job's
   wall time and peak heap; agents may run it when they edit a gate row or `nonLoadBearing`; its test,
   `tests/progression/questMutateWorld.test.ts`, is the heavy tier), `--stage S11` (from the stage's
   `entry`, with its ancestors' grants), `--only abc`, `--json FILE`, `--maps DIR` (a scratch compile's maps first),
@@ -57,7 +57,7 @@ Part of "The world (pass NW)" (`world.md` holds the geography, the composer and 
   version `SaveManager.load` reads: a save of any other version is refused with a logged error (the slot shows, it
   does not load). There is no migration, relocation or reset code: the NW-5 world reset, the NW2 and S1 relocations,
   the retired-map and renamed-flag tables and the verifier's `--from-reset` were deleted (their designs are in
-  `docs/NATURAL_WORLD_PLAN.md` 5.3, `docs/NW2_EDITS_PLAN.md` 12 and `docs/STEPS_FF1_PLAN.md` 5.7, as history). No save
+  `docs/NATURAL_WORLD_PLAN.md` 5.3, `docs/NW2_EDITS_PLAN.md` 12 and `docs/STEPS_ORIG_PLAN.md` 5.7, as history). No save
   compatibility work is done until the user says the game is ready; a world change that moves places then bumps
   `SAVE_VERSION`. Tests: `tests/scenes/SaveLoadSlots.test.ts`, `tests/systems/boostsSave.test.ts`,
   `SaveCompatT4.test.ts` (the loader's charge clamp and level recompute).

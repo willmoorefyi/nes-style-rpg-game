@@ -165,9 +165,10 @@ def record(cls: str, pack: Path, stem: str, layout: Path | None = None) -> list[
     bad = problems(row, entry)
     if bad:
         raise SystemExit(f"{cls}: fix {stem}: " + "; ".join(bad))
+    was = next((f for f in row.get("fixes") or [] if f["file"] == entry["file"]), {})
+    out += NCP.carry_hand_set(was, entry, f"{cls}: fix {stem}")      # the fix recorded again: its hand-sets stay
     row["fixes"] = [f for f in row.get("fixes") or [] if f["file"] != entry["file"]] + [entry]
-    NC._dump(cls, rec)
-    return out
+    return out + NC._dump(cls, rec)
 
 
 def selftest(full: bool = True) -> list[str]:

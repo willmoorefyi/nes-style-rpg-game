@@ -2,13 +2,13 @@
  * The curve model (docs/QUEST_PLAN.md 5.2 (d), docs/WORLD_PLAN.md 6.0 (d), (d3), (f)): deterministic, no battles.
  * It replays the witness of proof (a) (the saturation from the start, event by event) and walks a shortest cell route
  * to each event. Each route cell in an encounter zone adds `1 / mean steps` fights, times the mode's multiplier
- * (walking 1, canoe 1 (pass S1: FF1 rolls rivers at the land chance; NW: 0.5), ship 1, airship 0) and the stage's `grind`; a fight gives the table's expected formation
+ * (walking 1, canoe 1 (pass S1: the original rolls rivers at the land chance; NW: 0.5), ship 1, airship 0) and the stage's `grind`; a fight gives the table's expected formation
  * xp and gold, and a scripted battle its enemies' rewards. Each member gets a quarter of the xp.
  *
  * Exploration (INT-W2c): the first time the walk enters a map other than the world map, the party is taken to explore
  * it, as a player does a dungeon or a town (chests, dead ends): once over each walkable cell of its encounter zones,
  * so each such cell adds `1 / mean steps` fights (walking rate, not times `grind`), charged to the event's stage. The
- * shortest route alone undercounts play: our encounter xp is FF1's (/tmp/int-w2c/xp_compare.md), and so are the bands.
+ * shortest route alone undercounts play: our encounter xp is the original's (/tmp/int-w2c/xp_compare.md), and so are the bands.
  *
  * A pending stage has no maps to walk: when its synthetic grant fires the party is raised to its band's low level,
  * and the gold from then on is marked assumed (the gold rules skip it; `--strict` fails pending stages anyway).

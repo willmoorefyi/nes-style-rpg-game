@@ -17,7 +17,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 REPO = Path(__file__).resolve().parents[3]
-os.environ["FF_REPO"] = str(REPO)            # build_hero_jobs fixes REPO when it loads
+os.environ["TF_GAME_REPO"] = str(REPO)       # build_hero_jobs fixes REPO when it loads
 TOOLS = Path(os.environ.get("TF_TOOLS", Path.home() / "personal/terminal-fantasy-tools"))
 _spec = importlib.util.spec_from_file_location("build_hero_jobs", TOOLS / "packs/build_hero_jobs.py")
 B = importlib.util.module_from_spec(_spec)

@@ -45,7 +45,7 @@ ENCOUNTERS = {
 }
 EXIT = {"map": "overworld", "entrance": "wnd_mirage"}
 OPEN = "SKY_FORTRESS_OPEN"
-CHANCE = 8                                     # pass S1 (S1-4f): FF1's dungeon chance, 8/256
+CHANCE = 8                                     # pass S1 (S1-4f): the original's dungeon chance, 8/256
 
 
 WALL = 1                                       # TerrainType.Wall: a patch that keeps a repainted prop's cells solid

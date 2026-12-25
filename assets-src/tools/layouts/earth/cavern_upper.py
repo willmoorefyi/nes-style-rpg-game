@@ -14,7 +14,7 @@ cavern-earth-b1..b3.yaml.
                    wall beside his bier, and the only way on is the charnel stair behind him, down to the east hall and
                    the rod seal (keyItemGates, requiredItem rod, permanent, EARTH_SEAL_BROKEN) over the stair to B4
 
-Pass S1 (S1-4b, docs/STEPS_FF1_PLAN.md 4.2): the floors at FF1's size (B1-B3: cells >= 1,155, 18 chests, the mouth to
+Pass S1 (S1-4b, docs/STEPS_ORIG_PLAN.md 4.2): the floors at the original's size (B1-B3: cells >= 1,155, 18 chests, the mouth to
 the vampire 200-270 steps, the clear 639-865), chance 8/256; blind drifts end at the new chests.
 
 Classic pass tranche B (CS-L240+): on ClassicFloor (cavern_common.Floor, place type `earth_cave`). B3's vampire is met
@@ -86,7 +86,7 @@ def b1() -> Floor:
     r.chest("b1_drift_w", "hi_potion", "a Hi-Potion", 30, 13)
     r.chest("b1_drift_e", "phoenix_down", "a Phoenix Down", 35, 18)
     r.chest("b1_ore", "tent", "a Tent", 8, 39)
-    r.chest("b1_seam", "soft", "a Soft", 10, 25)          # pass S1 (S1-4b): FF1's size, more chests
+    r.chest("b1_seam", "soft", "a Soft", 10, 25)          # pass S1 (S1-4b): the original's size, more chests
     r.chest("b1_crawl", "potion", "a Potion", 46, 26)
     r.chest("b1_mouth", "antidote", "an Antidote", 30, 37)
     r.npcs.append({"id": "ert_d_prospector", "sprite": "farmer", "tint": "#9c8a6e", "x": 27, "y": 30, "dialog": [
@@ -142,9 +142,9 @@ def b2() -> Floor:
     r.chest("b2_stair_cut", "soft", "a Soft", 50, 22)
     r.chest("b2_annex", "mythril_helm", "a Mythril Helm", 2, 38)
     r.chest("b2_annex_shaft", "hi_potion", "a Hi-Potion", 6, 42)
-    r.chest("b2_west_shore", "potion", "a Potion", 6, 22)        # pass S1 (S1-4b): FF1's size, more chests
+    r.chest("b2_west_shore", "potion", "a Potion", 6, 22)        # pass S1 (S1-4b): the original's size, more chests
     r.chest("b2_east_shore", "antidote", "an Antidote", 37, 20)
-    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U13): FF1's door rooms, unlocked
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U13): the original's door rooms, unlocked
     r.room("annex", [(2, 30, 10, 38)], [(6, 39)])
     print(r.write_earth("Cavern of Earth B2: the shore path around the cave lake, the miners' stair, and the "
                         "walled-off ore annex.", {"arrival": [4, 4], "down": [43, 21], "annex": [4, 30]}, B2_TABLE,
@@ -212,7 +212,7 @@ def b3() -> Floor:
     r.chest("b3_niche_w", "phoenix_down", "a Phoenix Down", 21, 21)
     r.chest("b3_niche_e", "cabin", "a Cabin", 36, 22)
     r.chest("b3_seal", "falchion", "a Falchion", 33, 35)
-    r.chest("b3_drift", "ether", "an Ether", 20, 13)        # pass S1 (S1-4b): FF1's size, more chests
+    r.chest("b3_drift", "ether", "an Ether", 20, 13)        # pass S1 (S1-4b): the original's size, more chests
     r.chest("b3_ossuary", "hi_potion", "a Hi-Potion", 10, 37)
     r.chest("b3_charnel", "soft", "a Soft", 44, 37)
     r.npcs.append({"id": "ert_d_vampire", "sprite": "burgher", "tint": "#8a3040", "x": VAMPIRE[0], "y": VAMPIRE[1],
@@ -226,7 +226,7 @@ def b3() -> Floor:
                           "postVictoryCutscene": "ert_vampire_falls",
                           "message": "He rises in one smooth motion, and three wrapped shapes climb out of the niches "
                                      "behind him."})
-    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U14, U15): FF1's door rooms, unlocked; tranche B: the hall's doors are the
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U14, U15): the original's door rooms, unlocked; tranche B: the hall's doors are the
     # crypt passage and the charnel stair, on the rect's south border
     r.room("vampire_hall", [(25, 9, 37, 19)], [(25, 20), (34, 20)])
     r.room("ossuary", [(5, 34, 10, 37)], [(6, 33)])

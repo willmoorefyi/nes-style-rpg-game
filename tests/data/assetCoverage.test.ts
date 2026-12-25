@@ -297,7 +297,7 @@ describe('asset coverage (run `npm run assets` after adding content)', () => {
       }
     });
 
-    it('no palette-swap variants but the site bosses: every FF1 enemy is its own drawn sprite (roster pass R; the piranha, 051, the user\'s render since 2026-12-02)', () => {
+    it('no palette-swap variants but the site bosses: every enemy of the original is its own drawn sprite (roster pass R; the piranha, 051, the user\'s render since 2026-12-02)', () => {
       const specs = parse(readFileSync(join(assets, '../assets-src/gen/monsters.yaml'), 'utf-8')) as
         Array<{ id: string; variants?: Array<{ id: string }> }>;
       // pass CS (user ruling 2026-12-06, option A+C): a site boss (`baseEnemy`) wears a palette variant of its base

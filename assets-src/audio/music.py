@@ -308,6 +308,7 @@ class Section:
     chords: str
     parts: dict                     # track name -> str | Pattern | generator
     levels: dict = field(default_factory=dict)   # per-track gain multiplier in this section
+    bpm: float = 0.0                # this section's own tempo (a medley: the ending); 0 = the song's
 
 
 @dataclass
@@ -339,8 +340,36 @@ class Song:
         return sum(s.bars * self.bar_beats for s in self.sections)
 
     @property
+    def tempo_map(self) -> list:
+        """[(first beat, its time in seconds, seconds per beat)] per section, or [] when no section sets a tempo
+        of its own (then a beat is 60 / bpm seconds throughout, by the arithmetic every older track was built with)."""
+        if not any(s.bpm for s in self.sections):
+            return []
+        out, beat, sec = [], 0.0, 0.0
+        for s in self.sections:
+            spb = 60.0 / (s.bpm or self.bpm)
+            out.append((beat, sec, spb))
+            beat += s.bars * self.bar_beats
+            sec += s.bars * self.bar_beats * spb
+        return out
+
+    def beat_clock(self):
+        """(seconds_at, seconds_per_beat_at): the time of a beat and the length of a beat that starts there."""
+        tm = self.tempo_map
+        if not tm:
+            spb = 60.0 / self.bpm
+            return (lambda beat: beat * spb), (lambda beat: spb)
+
+        def row(beat):
+            return next(r for r in reversed(tm) if beat >= r[0] - 1e-9)
+        return (lambda beat: row(beat)[1] + (beat - row(beat)[0]) * row(beat)[2]), (lambda beat: row(beat)[2])
+
+    @property
     def n_samples(self) -> int:
-        n = self.total_beats * 60.0 / self.bpm * SR + self.tail * SR
+        if self.tempo_map:
+            n = self.beat_clock()[0](self.total_beats) * SR + self.tail * SR
+        else:
+            n = self.total_beats * 60.0 / self.bpm * SR + self.tail * SR
         if self.loop:                      # multiple of 256 -> Vorbis decodes sample-exact
             return int(round(n / 256.0)) * 256
         return int(round(n))
@@ -351,6 +380,8 @@ class Song:
         if not (self.loop and self.intro_bars):
             return 0
         assert 0 < self.intro_bars < sum(s.bars for s in self.sections), f"{self.name}: intro_bars past the song"
+        if self.tempo_map:
+            return int(round(self.beat_clock()[0](self.intro_bars * self.bar_beats) * SR))
         return int(round(self.intro_bars * self.bar_beats * 60.0 / self.bpm * SR))
 
     @property

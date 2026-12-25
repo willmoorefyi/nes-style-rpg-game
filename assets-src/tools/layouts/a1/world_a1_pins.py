@@ -85,14 +85,14 @@ CHANNEL = (59, -16, 63, -1)
 SOUND_LINE = [(-4, -16.4), (1, -16.2), (6, -17.5), (11, -18.5), (13, -19)]   # pass S1: its west part is the temple arm's land
 SPINE = [(14.8, -19.5), (17, -16), (20, -12.4), (23.5, -9.5), (27, -6.5), (29, -3.4), (31.2, -0.6)]
 ROADS = [[(0, -4), (0, -5), (0, -10), (1, -10), (1, -14)], [(-5, -2), (-5, -5), (-2, -8), (3, -8), (6, -5), (6, 1), (3, 4), (0, 4)], [(-2, -2), (-3, -2), (-4, -2)], [(-6, -5), (-10, -8), (-12, -16), (-16, -26), (-20, -32), (-22, -35), (-22, -39)], [(2, -2), (3, -2), (5, -2)], [(7, -2), (16, -2), (19, -2), (20, -2), (22, -2), (22, -3)], [(0, -1), (0, 0), (0, 6)], [(0, 1), (-1, 1), (-2, 1)]]
-# pass S1 (5.3.5): act 1's kept walls in TEMPLATE (rel x0, y0, x1, y1), the barriers of its FF1 approaches; since PT3
+# pass S1 (5.3.5): act 1's kept walls in TEMPLATE (rel x0, y0, x1, y1), the barriers of its approaches from the original; since PT3
 # R3 only Pravoka's scarp (inside the kept harbour rectangle) and the temple hollow's floor (8 cells: its entry from
 # the south-west is the temple corridor's detour, which a massif, never painted on the corridor, would open) are kept
 A1_WALLS = {"a1_pravoka_scarp": [(52, -6, 57, -5)], "a1_temple_hollow": [(-23, -35, -16, -34)]}
 # PT3 R3 (docs/PLAYTEST_PT3_PLAN.md item 3): the other walls are natural ranges drawn by the massif pass
 # (`worldgen/massif.py`) along these rel polylines, through pass S1's corridors (a line's point is the middle of its
 # old rectangle; an end at the channel or the sea runs into the water, so the core meets it): the north shore ridge
-# (its pass at x 15-20, the junction of FF1's three mainland ways), the vale's north wall (rounded at its east end),
+# (its pass at x 15-20, the junction of the original's three mainland ways), the vale's north wall (rounded at its east end),
 # Matoya's cliffs (a horseshoe open to the south, her cave entered from the south), the spur (Cornelia - Pravoka
 # rounds its foot) and the temple hollow's east wall (onto its kept floor)
 A1_RANGES = {
@@ -106,8 +106,8 @@ A1_RANGES = {
     "a1_temple_hollow": [[(-16, -46.5), (-15.6, -42), (-16.4, -38), (-16, -34.5)]],
 }
 KEEP_RECTS = {"bridge": (-4, -22, 7, -13), "pravoka": (51, -16, 63, -6), "jetty": (-1, 3, 2, 11)}
-# pass S1 (D-S3): FF1's act-1 walks (assets/data/ff1-travel.yaml, table 4.1): (from, to, FF1 steps), arrival to door
-FF1_WALKS = {"cornelia south gate -> temple door": ("cornelia", "temple", 65), "cornelia south gate -> pravoka gate": ("cornelia", "a1_pravoka", 104), "cornelia south gate -> matoya door": ("cornelia", "a1_matoya", 83), "pravoka gate -> matoya door": ("a1_pravoka", "a1_matoya", 109)}
+# pass S1 (D-S3): the original's act-1 walks (assets/data/orig-travel.yaml, table 4.1): (from, to, the original's steps), arrival to door
+ORIG_WALKS = {"cornelia south gate -> temple door": ("cornelia", "temple", 65), "cornelia south gate -> pravoka gate": ("cornelia", "a1_pravoka", 104), "cornelia south gate -> matoya door": ("cornelia", "a1_matoya", 83), "pravoka gate -> matoya door": ("a1_pravoka", "a1_matoya", 109)}
 TEMPLATE = (
     "                           ooo                                                                           ",
     "                           oooo                                                                          ",

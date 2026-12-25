@@ -4,7 +4,7 @@ import { mulberry32 } from '../helpers/testUtils.js';
 
 const four = (alive = [true, true, true, true]) => alive.map((isAlive, i) => ({ id: `party_${i}`, isAlive }));
 
-describe('EnemyAI.selectTarget (FF1 front-slot weights, BA-10)', () => {
+describe('EnemyAI.selectTarget (the original\'s front-slot weights, BA-10)', () => {
   it('weights the slots 4/2/1/1: rolls 0.49, 0.6, 0.8 and 0.95 pick slots 0, 1, 2 and 3', () => {
     expect(FRONT_WEIGHTS).toEqual([4, 2, 1, 1]);
     expect(selectTarget(four(), () => 0.49)?.id).toBe('party_0');

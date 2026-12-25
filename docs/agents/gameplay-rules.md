@@ -6,10 +6,10 @@
 
 The NES FF1 facts behind them are cited in the plan (DIS: Disch's disassembly; MECH: the GameFAQs mechanics FAQ).
 
-- **The manifest.** `assets/data/ff1-manifest.yaml` lists FF1's content: the 80 gear, the consumables, the key items,
+- **The manifest.** `assets/data/orig-manifest.yaml` lists FF1's content: the 80 gear, the consumables, the key items,
   the 64 spells with their learn lists, the 128 bestiary enemies and the music tracks.
-  - Each row is mapped to a game id. `tests/data/ff1Manifest.test.ts` fails on any absent row.
-  - New gear without an FF1 counterpart goes in that test's `NON_FF1` list.
+  - Each row is mapped to a game id. `tests/data/origManifest.test.ts` fails on any absent row.
+  - New gear without an FF1 counterpart goes in that test's `ADDED_GEAR` list.
 - **Statuses after a battle.** Only dead, stone and poison leave a battle, one of them, by dead > stone > poison; a
   0-HP member counts as dead (`StatusTracker.leaveBattle`, called in `BattleStateMachine.finish` and on save load).
   - A mid-battle dispel (`clearBattleState`) leaves ailments alone.
@@ -33,7 +33,7 @@ The NES FF1 facts behind them are cited in the plan (DIS: Disch's disassembly; M
   - The cutscene step `{type: music, track}` plays a track until the cutscene ends.
   - The field menu plays `menu`, and the end card plays `ending`.
   - A key item reaching the bag plays `keyitem` once (`fieldMusic.ts`'s `tick`, which watches the bag: `keyItemWatch.ts`); the field's track waits 3.2 s and returns, under the dialog if it is still open.
-  - The 11 new songs are `assets-src/audio/songs_{travel,caves,halls,heights,story}.py`. Since music tranche 3 (`docs/MUSIC_PLAN.md` 9) `menu` and `opening` are `songs_front.py` (with `title`), `shop` and the inn's jingle `inn` are `songs_rooms.py`; the old four are kept unregistered in `songs_legacy_front.py`. Since tranche 5 (`docs/MUSIC_PLAN.md` 10) `overworld`, `ship` and `airship` are the SNES-route songs of `songs_travel.py` (the old three unregistered in `songs_legacy_travel.py`), and `keyitem` (`songs_jingles.py`) is the key-item fanfare.
+  - The 11 new songs were `assets-src/audio/songs_{travel,caves,halls,heights,story}.py`; `songs_caves.py` and `songs_halls.py` are gone since music tranche 6 and its tidy (`docs/MUSIC_PLAN.md` 15): the live `cave`, `volcano` and `temple` are `songs_depths.py` and `songs_lairs.py`, the old ones are kept unregistered in `songs_legacy_depths.py`. Since music tranche 3 (`docs/MUSIC_PLAN.md` 9) `menu` and `opening` are `songs_front.py` (with `title`), `shop` and the inn's jingle `inn` are `songs_rooms.py`; the old four are kept unregistered in `songs_legacy_front.py`. Since tranche 5 (`docs/MUSIC_PLAN.md` 10) `overworld`, `ship` and `airship` are the SNES-route songs of `songs_travel.py` (the old three unregistered in `songs_legacy_travel.py`), and `keyitem` (`songs_jingles.py`) is the key-item fanfare.
 - **Piranha.** Bestiary 51 (NES CARIBE) is the user's own ChatGPT render since 2026-12-02 (EF-H:
   `gen/user_art/piranha/`, recipe in `gen/monster_user.yaml`, a small floating sheet, rig `anim/monsters/piranha.yaml`
   with `kneel: {source: ai}`, `monster_scale.yaml` `{scale: 2, tex: 2, smooth: [despur, edges]}`); the red_piranha

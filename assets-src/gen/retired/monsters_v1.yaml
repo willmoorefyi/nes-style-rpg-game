@@ -698,7 +698,7 @@
   seeds: [1234]
   retired_as: bigeyes_v1
 - id: garland
-  # FF1-homage knight boss; our own design (from the legacy sprite), one image per pose like the lich
+  # A knight boss in homage to the original; our own design (from the legacy sprite), one image per pose like the lich
   size: boss
   per_pose: true
   design_ref: false

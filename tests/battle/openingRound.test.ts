@@ -1,5 +1,5 @@
 /**
- * Pass CG-4 (docs/CLASSIC_GAPS_PLAN.md 7; NES FF1, facts §2): ambush and first strike. The roll against facts §2's
+ * Pass CG-4 (docs/CLASSIC_GAPS_PLAN.md 7; the NES original, facts §2): ambush and first strike. The roll against facts §2's
  * table (uniform sweep), no roll in no-run battles, a surprised round 1 without party commands, a first-strike round 1
  * where no enemy acts and Run succeeds, a normal round 2, and the formation's rate (D-CG8 table).
  */

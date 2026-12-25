@@ -5,7 +5,7 @@
  * up to B2's arrival;
  * B2's way down lies behind the ice shelf, which opens (the patch `fir_d2_shelf`) only on FIR_D2_SHELF, the flag Hesk's
  * cutscene sets; a safe way round the cracks reaches the shelf; B3's vault lies north-east of the arrival; chests
- * 4 / 5 / 6 (pass S1's S1-4c, FF1's size) and none cuts off a way on; the levistone comes only from the eye's postVictoryCutscene; then the S16 walk
+ * 4 / 5 / 6 (pass S1's S1-4c, the original's size) and none cuts off a way on; the levistone comes only from the eye's postVictoryCutscene; then the S16 walk
  * and proofs (a)-(c) in assume mode (`--stage S16`; (b) withholds the canoe).
  */
 import { describe, expect, it } from 'vitest';

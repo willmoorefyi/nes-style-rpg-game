@@ -41,9 +41,9 @@ def A(*pts) -> tuple:
 SOUTHEAST = ((60, -40), (65, -44), (71, -40), (77, -30), (81, -16), (80, -2), (83, 12), (85, 26), (83, 40), (80, 54),
              (72, 64), (60, 69), (46, 68), (34, 64), (24, 58), (18, 48), (19, 40), (26, 35), (40, 33), (52, 30),
              (59, 24), (63, 10), (64, -8), (63, -24))    # pass S1: the west coast 3 east (Pravoka's harbour, W_east)
-# pass S1 (5.3.2, FIRE re-layout): Crescent moves to FF1's offset (67, 56), world (213, 211); its lake, ring and dock
+# pass S1 (5.3.2, FIRE re-layout): Crescent moves to the original's offset (67, 56), world (213, 211); its lake, ring and dock
 # move south with it, the volcano (36, 43) and the hull desert (69, 75) sit in the south lands outside the ring (world
-# cells). The ring closes Crescent's basin on the west and south; the Cinder Gorge (R-volcano, 5.3.5: FF1 118 steps,
+# cells). The ring closes Crescent's basin on the west and south; the Cinder Gorge (R-volcano, 5.3.5: the original 118 steps,
 # entered from the north) leaves the lake northward, loops north round the lobe's south end, runs back south beside
 # W_east's foot and west under the Aldi's south shore, and comes down to the volcano's north; the ship docks in the
 # east bay below the lake
@@ -64,7 +64,7 @@ ROUTES = {
 GORGES = (("R-volcano", 3, -6, "fir_volcano", "S15", ""), ("R-ice", 3, -6, "fir_ice", "S16", "fir_ice"))
 DOCK = at(220, 212)
 EAST_BAY = A((250, 203), (241, 207), (235, 212), (223, 213))
-# pass S1 (5.3.5, crescent - ice: FF1 229, entered from the south): the Frost Shore's dock on the tip's west coast,
+# pass S1 (5.3.5, crescent - ice: the original 229, entered from the south): the Frost Shore's dock on the tip's west coast,
 # R-ice's mouth beside it; the gorge runs east under the hollow and climbs north into the tarn
 ICE_DOCK, ICE_FACE, ICE_MOUTH = at(209, 110), at(210, 110), at(210, 114)
 LAKE_C = at(227, 203)   # the dock, the cell it faces, R-ice's mouth side

@@ -25,7 +25,7 @@ from props_ar import place  # noqa: E402,F401
 from sites.site_floor import art  # noqa: E402
 
 EXIT = ("overworld", "ert_earth_cave")
-CHANCE = 8                                   # pass S1 (S1-4b): FF1's dungeon chance, 8/256
+CHANCE = 8                                   # pass S1 (S1-4b): the original's dungeon chance, 8/256
 WALL = 1                                     # TerrainType.Wall: a patch that keeps a repainted prop's cells solid
 NOTE = ("Concept: a cavern under the grey badlands that the earth's rot drains into; the upper galleries are a "
         "vampire's larder, and under them lies the crystal undercroft of the Rime Sovereign's drowned-in-stone fortress.\n"

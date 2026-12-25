@@ -5,7 +5,7 @@
 import type { WeaponHandsData } from './weaponHands.js';
 import type { ClassMoves, PlacesData, ProjectilesData } from './attackMoves.js';
 
-/** FF1's families, then Remix's (P6), then pass RA's 13 (docs/REMIX_ATTACK_PLAN.md 3). */
+/** The original's families, then Remix's (P6), then pass RA's 13 (docs/REMIX_ATTACK_PLAN.md 3). */
 export const WEAPON_FAMILIES = ['sword', 'katana', 'great_sword', 'rapier', 'knife', 'axe', 'hammer', 'staff',
   'nunchaku', 'claw', 'spear', 'bow', 'gun', 'instrument', 'tome', 'tool',
   'polearm', 'crossbow', 'pistol', 'whip', 'flail', 'mace', 'kusarigama', 'scythe', 'chakram', 'fan', 'harpoon',
@@ -111,10 +111,21 @@ export interface WeaponMotionData {
 /** One `sharedRod` row: `mid`, the fist's place along the weapon from its foot; `upright` / `level`, the animations
  *  whose frames stand the weapon up / point it at the enemy; `copy`, the families whose holders keep a drawn copy
  *  of the group on the non-attack sheets. Baked into `bladeHold.groups` by the importer; the engine reads the atlas. */
-export interface SharedRodRule { mid?: number; upright?: string[]; level?: string[]; copy?: WeaponFamily[]; guard?: SharedRodGuard }
+export interface SharedRodRule {
+  mid?: number; upright?: string[]; level?: string[]; copy?: WeaponFamily[]; guard?: SharedRodGuard; turn?: SharedRodTurn;
+  layer?: SharedRodLayer;
+}
+/** A row's `layer` (RA-I-102): on a frame whose base rod is behind the figure, the group's weapon is drawn in front
+ *  when less than `show` (a share) of the first `reach` px of its line from the fist would lie off the figure;
+ *  `width` (odd px; the fist group's claw): a band that wide about the line, from the fist on, instead of the line. */
+export interface SharedRodLayer { reach: number; show: number; width?: number }
 /** A row's `guard` (ruling 2026-12-22, the bard pair): on a class whose base group is one of `base`, the frames of
  *  each animation of `angles` hold the group's weapon at that 32-angle index instead of the base rod's angle. */
 export interface SharedRodGuard { base: HoldGroup[]; angles: Record<string, number> }
+/** A row's `turn` (the user's choice, 2026-12-23, RA-I-223: an instrument lies back across the body): on a class of
+ *  `classes` whose base group is the row's, the class's one rod is held at the 32-angle index given on the frames of
+ *  each animation of `angles` and on every frame of each attack move of `moves`, instead of the drawn angle. */
+export interface SharedRodTurn { classes: string[]; angles?: Record<string, number>; moves?: Record<string, number> }
 
 /** `weapon-motion.yaml` `cycles` (D-HW48; decision N5, user 2026-12-18): 60 fps frames each key of a cycle shows. */
 export interface CyclesData {

@@ -116,6 +116,7 @@ scriptedEncounters:
   flag: FIRE_CRYSTAL_LIT
   isBoss: true
   postVictoryCutscene: fir_ashen_falls
+  preBattleMusic: tension
   message: 'She rises, and keeps rising: six arms unfold from the robe, a serpent''s coil pours out beneath it, and a salamander crawls from the altar''s coals to her side.'
 inspect:
 - x: 14

@@ -1,6 +1,6 @@
 /**
  * CS-L330 (classic playtest 2026-12-12, rule 44; docs/CLASSIC_SITES_PLAN.md "Classic playtest fix (2026-12-12)"):
- * FF1's dungeons are hostile places, so no NPC stands in a main-quest dungeon past its entryway. Every non-chest NPC
+ * The original's dungeons are hostile places, so no NPC stands in a main-quest dungeon past its entryway. Every non-chest NPC
  * on the compiled dungeon maps the game plays must be on the allowlist below, with its kind and reason:
  * - `boss`: a scripted encounter's NPC on the same map (the fight starts on it);
  * - `robot` / `mermaid`: the user's exceptions (the Sky Castle's and the Waterfall's robots, the Sea Shrine's sea folk);

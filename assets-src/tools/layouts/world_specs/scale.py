@@ -1,4 +1,4 @@
-"""Pass S1's world scale (docs/STEPS_FF1_PLAN.md 5.3.1 and its "S1-3 implementation note"): every non-act-1 region
+"""Pass S1's world scale (docs/STEPS_ORIG_PLAN.md 5.3.1 and its "S1-3 implementation note"): every non-act-1 region
 spec's Cornelia-relative geometry is scaled by `spec.GEOM_K` about Cornelia, once, when `world_specs.load()` builds
 the specs; the worldgen modules stay unchanged.
 
@@ -45,7 +45,7 @@ FIELDS: dict[str, dict[str, str]] = {
     "Apart": {"name": "keep", "a": "keep", "b": "keep", "canal": "keep"},
     "Shrink": {"line": "keep", "points": "pts", "steps": "keep"},
     "Approach": {"leg": "keep", "site": "keep", "start": "keep", "modes": "keep", "side": "keep",
-                 "ff1_steps": "keep", "ff1_detour": "keep", "barrier": "keep", "about": "keep"},
+                 "orig_steps": "keep", "orig_detour": "keep", "barrier": "keep", "about": "keep"},
 }
 LISTS = ("continents", "ridges", "barriers", "walls", "passes", "cones", "sea_lines", "sea_discs", "inland_seas",
          "lakes", "isles", "climate", "docks", "corridors", "roads", "spots", "gorges", "hikes", "relations", "apart",

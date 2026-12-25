@@ -440,7 +440,6 @@ weaponHands:
       idle: {weaponHand: lead}
       attack_core: {weaponHand: lead}
       attack_mv_lash: {weaponHand: lead}
-      attack_mv_cut: {weaponHand: lead}
       attack_mv_rake: {weaponHand: lead}
       cast: {weaponHand: lead}
       kneel: {weaponHand: lead}
@@ -460,7 +459,6 @@ weaponHands:
       idle: {weaponHand: lead}
       attack_core: {weaponHand: lead}
       attack_mv_lash: {weaponHand: lead}
-      attack_mv_cut: {weaponHand: lead}
       attack_mv_rake: {weaponHand: lead}
       attack_mv_command: {weaponHand: lead}
       cast: {weaponHand: lead}
@@ -1648,13 +1646,42 @@ holdGroups:
 # `object` group: an instrument held as it is drawn), a weapon of this group takes the fencer's guard instead of the
 # base rod's angle: `angles`, per animation, the 32-angle index its frames hold the weapon at (0: at the enemy, 8:
 # straight up; the fencer's READY is 4, its walk 29; a later animation wins a frame two of them play). The
-# instrument itself keeps the drawn hold; a staff stands upright by its own row.
+# instrument itself is held by its own row's `turn`; a staff stands upright by its own row.
+# `turn` (the user's choice, 2026-12-23, RA-I-223: an instrument is turned round in the fist, not redrawn): on a
+# class of `classes` whose base group is this row's, the class's one rod is held at the 32-angle index given on the
+# frames of `angles`' animations and on every frame (keys and bridges) of `moves`' attack moves, in place of the
+# drawn angle. 16 is level, away from the enemy; 24 straight down: at 19 or 20 the instrument's neck stays in the
+# front fist and its body lies back and down across the chest and belly, under the strumming hand. The walk, DEFEND,
+# the victory poses and the kneel keep the drawn carry.
+# `layer` (RA-I-102, 2026-12-24: a derived group's own layer): a long base rod read behind the figure still shows
+# past it, a short weapon in the same fist can lie wholly under it (weapon lint H9). On a frame whose base rod is
+# behind the figure, a weapon of this group (placed from the base rod, no drawn copy) is drawn in front, the fist
+# over it, when less than `show` (a share, 0 to 1) of the first `reach` px of its line from the fist, past the 4 px
+# the fist covers, lie off the figure. The walk is one decision (ruling R24): when one of its frames goes in front,
+# the group's other walk frames that are behind follow. A row drawn with the group's own rod, a floating or mounted
+# weapon and the base group are never touched. `reach` is about the group's shortest weapon as drawn (a knife 14 px,
+# a sword or a rapier 22 px). The knife's row is 16 px / 0.2 since the follow-up of 2026-12-24 (factory bead
+# tf-zb7o): the landsknecht's VICTORY_B knife, with the pole behind the head as drawn, showed 20 % of 14 px and
+# stayed behind (H9); at 16 px it shows 17 %. Of the 405 knife rows behind a figure the next nearest shows 25 %+,
+# so no other atlas row moved.
+# Factory task tf-vcd9 (2026-12-24): the `fist` group (a claw) has a row too. A claw is no line: it is a fan of
+# blades about 13 px long and 10 px across on the fist, so its row has `width` (odd px): the measure is the share of
+# a band that wide about the line, from the fist on (less the 4 px the fist covers), that lies off the figure. The
+# fist group is not a derived group (it sits on the base grip as it is); its rule is never applied to the frames of
+# an attack move a claw does not play (a claw plays the move listing it, else the class's fallback). 10 px / 7 px /
+# 0.2: it lifts the dragoon's and the abyssal knight's VICTORY_B (0 % each), whose hand-sets are gone; of the 546
+# fist rows behind a figure at its landing the nearest is the landsknecht's VICTORY_B (24 %; it holds no claw),
+# then 28 %+. The dragoon's plunge key 1 keeps its hand-set: the plunge is its fallback move, which a knife or a
+# claw plays on the heavy group's rows (bladeHold.ts `via.only`), and no layer rule lifts those. Sword and fencing `show` 0.18 since then: the abyssal knight's VICTORY_B short
+# sword showed 17 % of 22 px; no other row moved.
 sharedRod:
+  object: {turn: {classes: [bard, virtuoso], angles: {idle: 20}, moves: {strum: 19, windmill_strum: 19}}}
   pole: {mid: 0.45, upright: [idle, walk, walk4], copy: [staff]}
   heavy: {mid: 0.2, guard: &guard {base: [object], angles: {walk: 29, walk4: 29, idle: 4}}}
-  sword: {guard: *guard}
-  knife: {guard: *guard}
-  fencing: {guard: *guard}
+  sword: {guard: *guard, layer: {reach: 22, show: 0.18}}
+  knife: {guard: *guard, layer: {reach: 16, show: 0.2}}
+  fencing: {guard: *guard, layer: {reach: 22, show: 0.18}}
+  fist: {layer: {reach: 10, width: 7, show: 0.2}}   # a claw: a 7 px band from the fist on (tf-vcd9)
   longgun: {mid: 0.3, level: [idle, walk, walk4], copy: [musket, crossbow]}
   bow: {mid: 0.5, upright: [idle, walk, walk4]}
 
@@ -2548,7 +2575,8 @@ attackMoves:
         effects: [{step: 2, effect: whip}]
         place: held
   # The bard pair on the shared rod (one object rod: the instrument held by its neck; no copies). The strum (the
-  # virtuoso's windmill strum) in place with an instrument, a blunt hit at the target; the flourish cut on a dash
+  # virtuoso's windmill strum) in place with an instrument, a blunt hit at the target (on READY and the strum's
+  # frames the instrument lies back across the body: `sharedRod.object.turn`); the flourish cut on a dash
   # with a rapier or a knife. Any other weapon and bare hands play the flourish cut on the fencing group's grips.
   bard:
     fallback: flourish_cut

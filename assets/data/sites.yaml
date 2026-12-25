@@ -9,7 +9,7 @@
 #
 # The bands (plan 5): the stages each spans, the gold per gold chest, the gear tier cap (a draw takes cap or cap - 1,
 # the boss chest cap + 1) and the consumable price cap. CS-L2: B1's consumable cap is 75 (not 60), so the band draws
-# FF1's early Antidotes and Tents as well as Potions.
+# the original's early Antidotes and Tents as well as Potions.
 bands:
   B1: {stages: [S1, S2, S3], gold: [60, 250], gearCap: 1, consumableCap: 75}
   B2: {stages: [S4, S5, S6], gold: [150, 600], gearCap: 2, consumableCap: 150}

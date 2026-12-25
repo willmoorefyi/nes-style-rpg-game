@@ -12,7 +12,7 @@ gurgu-b2.yaml.
             each with one ford of bare stone; the south reach's east stair goes on down to B3's north gallery, the
             west stair at the bend drops into B3's sealed forge; six blind side cuts and a notch, each with a chest
 
-Pass S1 (S1-4c, docs/STEPS_FF1_PLAN.md 4.2): the floors at FF1's size (B1-B5: cells >= 2,802, 33+ chests, the mouth to
+Pass S1 (S1-4c, docs/STEPS_ORIG_PLAN.md 4.2): the floors at the original's size (B1-B5: cells >= 2,802, 33+ chests, the mouth to
 the queen 302-408 steps, the clear 929-1,257), chance 8/256; blind cuts end at the new chests (consumables only).
 
 Classic pass tranche C (CS-L261, CS-L262): ClassicFloor (gurgu_common.Floor); the north spurs start on row 3 (a wall
@@ -82,7 +82,7 @@ b1.npcs += [
     chest("rim_north", "ether", "an Ether", 24, 3),
     chest("rim_northwest_gauntlet", "silver_gauntlet", "a Silver Gauntlet", 12, 3),
     chest("rim_southwest", "phoenix_down", "a Phoenix Down", 10, 41),
-    chest("rim_northeast", "hi_potion", "a Hi-Potion", 40, 3),              # pass S1 (S1-4c): FF1's size, more chests
+    chest("rim_northeast", "hi_potion", "a Hi-Potion", 40, 3),              # pass S1 (S1-4c): the original's size, more chests
     chest("rim_southeast", "soft", "a Soft", 48, 41),
     chest("flank_west", "potion", "a Potion", 19, 37),
     chest("flank_east", "antidote", "an Antidote", 45, 41),
@@ -137,10 +137,10 @@ b2.npcs += [
     chest("gallery_north_east", "opal_helm", "an Opal Helm", 46, 3),
     chest("gallery_south_west", "cabin", "a Cabin", 14, 31),
     chest("gallery_south_east", "ether", "an Ether", 46, 31),
-    chest("gallery_north_mid", "potion", "a Potion", 30, 3),                 # pass S1 (S1-4c): FF1's size, more chests
+    chest("gallery_north_mid", "potion", "a Potion", 30, 3),                 # pass S1 (S1-4c): the original's size, more chests
     chest("gallery_south_mid", "phoenix_down", "a Phoenix Down", 30, 31),
     chest("gallery_bend", "soft", "a Soft", 2, 17),
-    chest("gallery_giant_sword", "giant_sword", "a Giant Sword", 52, 3),   # pass CG-2: FF1's Gurgu Giant Sword
+    chest("gallery_giant_sword", "giant_sword", "a Giant Sword", 52, 3),   # pass CG-2: the original's Gurgu Giant Sword
 ]
 b2.write_gurgu("Gurgu Volcano B2: the upper lava gallery, a hairpin west and back east; four lava streams, each with "
                "one stone ford, cross it.",

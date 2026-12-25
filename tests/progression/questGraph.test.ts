@@ -210,7 +210,7 @@ describe('questGraph: the import rule', () => {
     /^\.\.\/entities\/ExperienceTable\.js$/, /^\.\.\/core\/schemaValidation(Quest|Sites)?\.js$/, /^node:/, /^yaml$/,
     // WR (docs/WORLD_WRAP_PLAN.md): the wrapped world's pure step helpers (questExits.ts, questWrap.ts)
     /^\.\.\/systems\/worldWrap\.js$/,
-    // S1-0 (docs/STEPS_FF1_PLAN.md 3.2): the FF1 travel measurers (travelMeasure.ts, travelDungeon.ts) are verifier
+    // S1-0 (docs/STEPS_ORIG_PLAN.md 3.2): the original's travel measurers (travelMeasure.ts, travelDungeon.ts) are verifier
     // siblings; they import only quest* modules, fieldRules, worldWrap and the types
     /^\.\/travel\w+\.js$/,
     // CS-0 (docs/CLASSIC_SITES_PLAN.md): sites.yaml's validator (schemaValidationSites above) and the site flag

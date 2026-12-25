@@ -1,5 +1,5 @@
 /**
- * Pass CG-10 (docs/CLASSIC_GAPS_PLAN.md 11; NES FF1, facts §11): bestiary slot 51, the Piranha (NES CARIBE), at NES
+ * Pass CG-10 (docs/CLASSIC_GAPS_PLAN.md 11; the NES original, facts §11): bestiary slot 51, the Piranha (NES CARIBE), at NES
  * stats, met only on the rivers by canoe: the compiled overworld's canoe zones hold it in groups of 2-4 (D-CG19).
  */
 import { describe, expect, it } from 'vitest';

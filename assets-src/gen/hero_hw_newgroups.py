@@ -57,6 +57,28 @@ def rule_frames(rule: dict, base: str | None = None) -> dict[str, int]:
     return out
 
 
+def turn_frames(rule: dict, cls: str, names: list[str]) -> dict[str, int]:
+    """{frame: angle index} of the base group's own `turn` (the user's choice of 2026-12-23, RA-I-223: an instrument
+    lies back across the body): on a class of the turn's `classes`, the class's one rod is held at the index given on
+    the frames of its `angles`' animations and on every frame (keys and bridges) of its `moves`, instead of the
+    drawn angle. It turns the base rod, so every group placed from it follows, unless the group's own rule turns
+    the frame."""
+    from gen.hero_hw_rows import DATA
+    turn = rule.get("turn") or {}
+    if cls not in (turn.get("classes") or []):
+        return {}
+    anims = ((yaml.safe_load((DATA / "weapon-motion.yaml").read_text()) or {}).get("weaponHands") or {}).get("animations") or {}
+    out: dict[str, int] = {}
+    for a, idx in (turn.get("angles") or {}).items():
+        if a not in anims:
+            raise SystemExit(f"weapon-motion.yaml sharedRod: `turn` names no animation `{a}`")
+        out.update({f: int(idx) for f in anims[a]})
+    for m, idx in (turn.get("moves") or {}).items():
+        own = [n for n in names if n.startswith(f"mv_{m}_") and n[len(m) + 4:len(m) + 5] in "kb" and n[len(m) + 5:].isdigit()]
+        out.update({f: int(idx) for f in own})
+    return out
+
+
 def copy_groups(base: str) -> list[str]:
     """The groups of a shared-rod class that take a drawn copy on sheets A, W and D when the pack carries one: those
     whose rule has `copy` (a staff, a long gun), never the base group."""
@@ -81,10 +103,14 @@ def derived(scheme: dict) -> set[str]:
 
 def shared_scheme(rec: dict) -> dict:
     """The scheme fields of a shared-rod class (recipe `shared_rod: true`, the ruling of 2026-12-21): `shared` and
-    `copied`, the groups one of its sheets has a recorded copy of (the others are the base rod plus the rule)."""
+    `copied`, the groups one of its sheets has a recorded copy of (the others are the base rod plus the rule), and
+    `group_z`, the recipe's `types_z` rows of the groups with no copy (factory task tf-dhbq)."""
     if not rec.get("shared_rod"):
         return {}
-    return {"shared": True, "copied": sorted({g for r in rec["renders"] for g in (r.get("rods") or {})})}
+    copied = sorted({g for r in rec["renders"] for g in (r.get("rods") or {})})
+    # `types_z` of a group with no recorded copy: the derived group's own layer on a key (hero_hw_types.sheet_types)
+    gz = {g: dict(ks) for g, ks in (rec.get("types_z") or {}).items() if g not in copied}
+    return {"shared": True, "copied": copied, **({"group_z": gz} if gz else {})}
 
 
 def chain_class(cls: str) -> bool:
@@ -172,6 +198,10 @@ def selftest() -> list[str]:
     gd = rule_frames(rules.get("sword") or {}, "object")
     if gd.get("ready") != 4 or gd.get("idle_b") != 4 or gd.get("walk_a") != 29 or rule_frames(rules.get("sword") or {}, "sword"):
         bad.append(f"rule_frames: a sword on an object base takes the fencer's guard, on any other base no rule ({gd})")
+    tn = turn_frames(rules.get("object") or {}, "bard", ["ready", "mv_strum_k1", "mv_strum_b3", "mv_strum_kx", "mv_flourish_cut_k1"])
+    if tn.get("mv_strum_k1") is None or tn.get("mv_strum_k1") != tn.get("mv_strum_b3") or tn.get("ready") is None \
+            or "mv_flourish_cut_k1" in tn or "mv_strum_kx" in tn or turn_frames(rules.get("object") or {}, "scholar_hero", ["ready"]):
+        bad.append(f"turn_frames: the bard's instrument is turned on READY and every strum frame, no other class's ({tn})")
     old_form, _m = HT.sheet_types("t", list(grips), cells, grips, None, [], base="sword",
                                   scheme={"form": "newclass", "base": "sword", "groups": ["sword", "pole"]})
     if {g["name"]: g for g in old_form["groups"]}["pole"]["frames"]["ready"]["a"] != 4:
@@ -200,6 +230,44 @@ def selftest() -> list[str]:
             bad.append(f"hero_hw_bare.swap(wide={wide}): shift {row['shift']}, grip {g['ready']['at']}")
         if wide and g["ready"]["at"] != [5.0, 20.0]:
             bad.append(f"hero_hw_bare.swap(wide): the grip moves with the figure ({g['ready']['at']})")
+    keys = [HB.wide_key(r, o, "EVADE") for r, o in (({}, {}), ({"shared_rod": True}, {}), ({}, {"wide": ["EVADE"]}),
+                                                    ({}, {"wide": ["CAST"]}), ({}, {"wide": True}))]
+    if keys != [False, True, True, False, True]:
+        bad.append(f"hero_hw_bare.wide_key: a shared-rod class, or the keys a bare row names (RA-I-110): {keys}")
+    # a kept copy's registration (RA-I-115): the same figure, one with an erased rod's leftover far out one side
+    from gen import hero_hw_types as HT
+    fig = np.zeros((120, 400), bool)
+    fig[20:100, 200:260], fig[30:50, 180:200] = True, True
+    left = np.roll(fig, 12, 1)
+    left[58:60, 20:60] = True
+    iou, shift = HT.register(fig, left, 4.0)
+    if HT._iou(fig, left) >= HT.IOU_MIN or iou < 0.95 or shift != (12, 0):
+        bad.append(f"hero_hw_types.register: bbox to bbox {HT._iou(fig, left):.2f}, laid by the wide search {iou} at {shift}")
+    other = np.zeros((120, 400), bool)
+    other[20:100, 200:230], other[60:100, 230:300] = True, True
+    if HT.register(fig, other, 4.0)[0] >= HT.IOU_MIN:
+        bad.append("hero_hw_types.register: another figure is not passed by a shift")
+    lay = {"form": "newclass", "base": "pole", "groups": ["pole", "knife"], "shared": True, "copied": []}
+    body = np.zeros((80, 80, 4), np.uint8)
+    body[10:70, 20:60, 3] = 255
+    lg = {n: {"at": [56.0, 40.0], "angle": a, "z": "back"} for n, a in (("cast", 0.0), ("defend", 180.0))}
+    if not (rules.get("knife") or {}).get("layer"):
+        bad.append("sharedRod: the knife group has no `layer` rule (RA-I-102)")
+    hold, _m = HT.sheet_types("t", list(lg), {n: body for n in lg}, lg, None, [], base="pole", scheme=lay)
+    by = {g["name"]: {n: r["z"] for n, r in g["frames"].items()} for g in hold["groups"]}
+    if by["knife"] != {"cast": "front", "defend": "back"} or by["pole"]["cast"] != "back" or by["heavy"]["cast"] != "back":
+        bad.append(f"sheet_types: a knife across the body goes in front of it, the pole and a hammer stay behind ({by})")
+    # factory task tf-dhbq: the recipe's `types_z` on a group with no copy sets that group's row alone
+    rec = {"shared_rod": True, "renders": [{"rods": {"longgun": {}}}], "types_z": {"heavy": {"cast": "front"}, "longgun": {"cast": "back"}}}
+    if shared_scheme(rec) != {"shared": True, "copied": ["longgun"], "group_z": {"heavy": {"cast": "front"}}}:
+        bad.append(f"shared_scheme: `types_z` of a group with no copy is the scheme's `group_z` ({shared_scheme(rec)})")
+    hold, _m = HT.sheet_types("t", list(lg), {n: body for n in lg}, lg, None, [], base="pole",
+                              scheme={**lay, "group_z": {"heavy": {"cast": "front"}}})
+    by = {g["name"]: {n: r["z"] for n, r in g["frames"].items()} for g in hold["groups"]}
+    if by["heavy"] != {"cast": "front", "defend": "back"} or by["pole"]["cast"] != "back":
+        bad.append(f"sheet_types: `group_z` holds the heavy group in front on the key, the pole as drawn ({by})")
+    from gen import hero_hw_newlayer as NL
+    bad += NL.selftest()
     if not chain_class("ninja") or chain_class("thief") or chain_class("ranger") != chain_class("ninja"):
         bad.append("chain_class: the ninja holds a nunchaku, the thief none; a copy as its original")
     return bad

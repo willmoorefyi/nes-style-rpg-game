@@ -5,7 +5,7 @@
   mirage-1f  the vestibule (the overworld door's `arrival`) and its chime door, a `keyItemGates` pair that wants the
              `chime` (beyond it, `inner`); then the spiral gallery: an outer ring round the shaft's foot, open both
              ways from the door to the stair-cut at its north side, and an inner ring blocked just east of where it is
-             entered, so the walker winds the long way round it to the core (S1-4f: one turn shorter, FF1's story);
+             entered, so the walker winds the long way round it to the core (S1-4f: one turn shorter, the original's story);
              the bronze store off the outer ring's east side and the lamp room off the vestibule (S1-4f); the core's stair up, and the sealed well at the shaft's foot (its own stair up, a chest, and the
              landing of the fall from 2F)
   mirage-2f  two half-floors either side of the open shaft, joined only by a bronze bridge; the west half runs from the
@@ -92,7 +92,7 @@ def floor1() -> None:
         chest("outer_spur", "cabin", "a Cabin", 20, 3),  # CS-L290: on the ring (its spur was a thin wall)
         chest("inner_spur", "phoenix_down", "a Phoenix Down", 10, 16),
         chest("well", "diamond_helm", "a Diamond Helm", 21, 15),
-        chest("store_north_helmet", "heal_helmet", "a Heal Helmet", 40, 12),        # pass CG-2 (C15): FF1's Mirage 1F
+        chest("store_north_helmet", "heal_helmet", "a Heal Helmet", 40, 12),        # pass CG-2 (C15): the original's Mirage 1F
         chest("store_south", "ether", "an Ether", 40, 19),
         chest("store_deep", "phoenix_down", "a Phoenix Down", 44, 15),
         chest("lamp_north", "cabin", "a Cabin", 28, 33),

@@ -14,6 +14,10 @@
 - **Ids (D-CS2).** Site `cs<nn>`; map ids `<rp>-<slug>[-bN | -Nf | -N]` (`rp` in a1 elf ert fir ord wat wnd, never a
   stage or town glob); flags `CS<nn>_<NAME>` / `CHEST_CS<nn>_<NAME>` (`GameFlags.SITE_FLAG`, known to `isKnownFlag`),
   the boss `CS<nn>_BOSS`; a site map sets only its own site's flags and gives no key or verifier-read item (D-CS21).
+- **Music (music tranche 8, `docs/MUSIC_PLAN.md` 13).** A site's maps play one track, chosen by a glob row of
+  `assets/data/music-map.yaml` (`site_grave`, `site_wild`, `site_works`, or `cave` / `volcano`; the generated maps keep
+  `music: dungeon`). A new site needs a row there, a row of the plan's table and of `SITE_TRACKS` in
+  `tests/data/musicMap.test.ts`, which fails a site map that still plays `dungeon`.
 - **Mechanics** (pure rules in `src/systems/fieldRulesSites.ts`, scene side `src/scenes/exploration/FieldSites.ts`,
   types `src/types/sites.ts`, allowed on site maps only, D-CS18): M1 gold chests (`MapNPC.chestGold`, `goldFoundText`),
   M2 levers on inspect cells (`setFlag | clearFlag | toggleFlag`, `requiredFlag`, `blockedText`, `onText`, `offText`,
@@ -120,7 +124,7 @@
   `selftest_sites.py`), TS twin `tests/data/siteWorld.test.ts`. Other tests: `tests/data/sites.test.ts`,
   `siteTreasure.test.ts`, `siteFlagsItems.test.ts`, `siteTables.test.ts`, `worldPatchBeacon.test.ts`.
 - **Every site map**: `encounterChance` 8 (0 quiet), FF1's five-row table, `canSave`, no `camp`, an `exit`, its door
-  as the ground floor's first transition, an `ff1-travel.yaml` `exempt` row and `chances.maps` entry.
+  as the ground floor's first transition, an `orig-travel.yaml` `exempt` row and `chances.maps` entry.
 - **The CS-1 lessons' checks (CS-1L, plan 18 and 9.2a; run them in every wave).**
   - **L1** every interactive prop answers: `layouts/sites/site_props.json` gives each interactive prop kind (graves,
     coffins, levers, stones, plates, braziers, barrels, kegs, shelves, crates, doors, stands, altars, cages ...) one

@@ -18,7 +18,7 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
 
@@ -42,7 +42,7 @@
     luck: 3
   usableEquipment: [knife, light_sword, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
 
@@ -66,10 +66,10 @@
     luck: 1
   usableEquipment: [nunchaku, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 3 }
   magicDefense: { base: 10, growth: 4 }
-  # FF1 martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
+  # The original's martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
   unarmedMartial: true
 
 # ═══ WHITE MAGE ═══
@@ -92,10 +92,10 @@
     luck: 1
   usableEquipment: [staff, hammer, robe]
   spellLevels: { white: 7, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 1 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [2, [3]]
@@ -135,10 +135,10 @@
     luck: 1
   usableEquipment: [knife, staff, robe]
   spellLevels: { white: 0, black: 7 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 1 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [2, [3]]
@@ -178,10 +178,10 @@
     luck: 1
   usableEquipment: [sword, staff, medium_armor]
   spellLevels: { white: 5, black: 5 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 7, growth: 2 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [3, [3]]
@@ -299,7 +299,7 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
 
@@ -325,7 +325,7 @@
     luck: 3
   usableEquipment: [knife, light_sword, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
 
@@ -351,10 +351,10 @@
     luck: 1
   usableEquipment: [staff, hammer, robe]
   spellLevels: { white: 7, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 1 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [2, [3]]
@@ -396,7 +396,7 @@
     luck: 3
   usableEquipment: [knife, light_sword, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
 
@@ -422,10 +422,10 @@
     luck: 1
   usableEquipment: [knife, staff, robe]
   spellLevels: { white: 0, black: 7 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 1 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [2, [3]]
@@ -467,10 +467,10 @@
     luck: 1
   usableEquipment: [nunchaku, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 3 }
   magicDefense: { base: 10, growth: 4 }
-  # FF1 martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
+  # The original's martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
   unarmedMartial: true
 
 # ═══ WARLOCK (pass CB, docs/CLASS_BARBARIAN_PLAN.md 11) ═══
@@ -495,10 +495,10 @@
     luck: 1
   usableEquipment: [knife, staff, robe]
   spellLevels: { white: 0, black: 7 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 1 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [2, [3]]
@@ -540,10 +540,10 @@
     luck: 1
   usableEquipment: [sword, staff, medium_armor]
   spellLevels: { white: 5, black: 5 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 7, growth: 2 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [3, [3]]
@@ -582,10 +582,10 @@
     luck: 1
   usableEquipment: [sword, staff, medium_armor]
   spellLevels: { white: 5, black: 5 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 7, growth: 2 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [3, [3]]
@@ -624,7 +624,7 @@
     luck: 3
   usableEquipment: [knife, light_sword, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
 
@@ -650,7 +650,7 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
 
@@ -676,10 +676,10 @@
     luck: 1
   usableEquipment: [sword, staff, medium_armor]
   spellLevels: { white: 5, black: 5 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 7, growth: 2 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [3, [3]]
@@ -718,7 +718,7 @@
     luck: 3
   usableEquipment: [knife, light_sword, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
 
@@ -744,10 +744,10 @@
     luck: 1
   usableEquipment: [sword, staff, medium_armor]
   spellLevels: { white: 5, black: 5 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 7, growth: 2 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [3, [3]]
@@ -786,10 +786,10 @@
     luck: 1
   usableEquipment: [nunchaku, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 3 }
   magicDefense: { base: 10, growth: 4 }
-  # FF1 martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
+  # The original's martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
   unarmedMartial: true
 
 # ═══ CLOCKMAKER (pass CB, docs/CLASS_BARBARIAN_PLAN.md 11) ═══
@@ -814,10 +814,10 @@
     luck: 1
   usableEquipment: [staff, hammer, robe]
   spellLevels: { white: 7, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 1 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [2, [3]]
@@ -859,10 +859,10 @@
     luck: 1
   usableEquipment: [nunchaku, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 3 }
   magicDefense: { base: 10, growth: 4 }
-  # FF1 martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
+  # The original's martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
   unarmedMartial: true
 
 # ═══ DIVER (pass CB, docs/CLASS_BARBARIAN_PLAN.md 11) ═══
@@ -887,7 +887,7 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
 
@@ -913,10 +913,10 @@
     luck: 1
   usableEquipment: [nunchaku, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 3 }
   magicDefense: { base: 10, growth: 4 }
-  # FF1 martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
+  # The original's martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
   unarmedMartial: true
 
 # ═══ AERONAUT (pass CB, docs/CLASS_BARBARIAN_PLAN.md 11) ═══
@@ -941,7 +941,7 @@
     luck: 3
   usableEquipment: [knife, light_sword, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
 
@@ -967,10 +967,10 @@
     luck: 1
   usableEquipment: [knife, staff, robe]
   spellLevels: { white: 0, black: 7 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 1 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [2, [3]]
@@ -1012,10 +1012,10 @@
     luck: 1
   usableEquipment: [sword, staff, medium_armor]
   spellLevels: { white: 5, black: 5 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 7, growth: 2 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [3, [3]]
@@ -1054,10 +1054,10 @@
     luck: 1
   usableEquipment: [nunchaku, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 3 }
   magicDefense: { base: 10, growth: 4 }
-  # FF1 martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
+  # The original's martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
   unarmedMartial: true
 
 # ═══════════════════════════════════
@@ -1085,11 +1085,11 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield, knight_armor]
   spellLevels: { white: 3, black: 0 }
-  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  maxCharges: 4   # pass CG-8: the NES original caps the Knight's and the Ninja's charges at 4 per level
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [10, [1]]
     - [15, [2, 1]]
@@ -1119,11 +1119,11 @@
     luck: 4
   usableEquipment: [knife, light_sword, sword, nunchaku, light_armor]
   spellLevels: { white: 0, black: 4 }
-  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  maxCharges: 4   # pass CG-8: the NES original caps the Knight's and the Ninja's charges at 4 per level
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [10, [1]]
     - [15, [2, 1]]
@@ -1154,10 +1154,10 @@
     luck: 1
   usableEquipment: [nunchaku, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 3 }
   magicDefense: { base: 10, growth: 4 }
-  # FF1 martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
+  # The original's martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
   unarmedMartial: true
 
 # ═══ WHITE WIZARD (upgraded White Mage) ═══
@@ -1181,10 +1181,10 @@
     luck: 1
   usableEquipment: [staff, hammer, robe]
   spellLevels: { white: 8, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 1 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [2, [3]]
@@ -1225,10 +1225,10 @@
     luck: 1
   usableEquipment: [knife, staff, robe]
   spellLevels: { white: 0, black: 8 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 1 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [2, [3]]
@@ -1269,10 +1269,10 @@
     luck: 1
   usableEquipment: [sword, staff, medium_armor, shield]
   spellLevels: { white: 7, black: 7 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 7, growth: 2 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [3, [3]]
@@ -1312,7 +1312,7 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield, knight_armor]
   spellLevels: { white: 3, black: 0 }
-  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
+  maxCharges: 4   # pass CG-8: the NES original caps the Knight's and the Ninja's charges at 4 per level
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
   spellCharges:
@@ -1346,7 +1346,7 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield, knight_armor]
   spellLevels: { white: 3, black: 0 }
-  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
+  maxCharges: 4   # pass CG-8: the NES original caps the Knight's and the Ninja's charges at 4 per level
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
   spellCharges:
@@ -1381,7 +1381,7 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield, knight_armor]
   spellLevels: { white: 3, black: 0 }
-  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
+  maxCharges: 4   # pass CG-8: the NES original caps the Knight's and the Ninja's charges at 4 per level
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
   spellCharges:
@@ -1415,11 +1415,11 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield, knight_armor]
   spellLevels: { white: 3, black: 0 }
-  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  maxCharges: 4   # pass CG-8: the NES original caps the Knight's and the Ninja's charges at 4 per level
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [10, [1]]
     - [15, [2, 1]]
@@ -1451,11 +1451,11 @@
     luck: 4
   usableEquipment: [knife, light_sword, sword, nunchaku, light_armor]
   spellLevels: { white: 0, black: 4 }
-  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  maxCharges: 4   # pass CG-8: the NES original caps the Knight's and the Ninja's charges at 4 per level
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [10, [1]]
     - [15, [2, 1]]
@@ -1488,10 +1488,10 @@
     luck: 1
   usableEquipment: [staff, hammer, robe]
   spellLevels: { white: 8, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 1 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [2, [3]]
@@ -1534,11 +1534,11 @@
     luck: 4
   usableEquipment: [knife, light_sword, sword, nunchaku, light_armor]
   spellLevels: { white: 0, black: 4 }
-  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  maxCharges: 4   # pass CG-8: the NES original caps the Knight's and the Ninja's charges at 4 per level
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [10, [1]]
     - [15, [2, 1]]
@@ -1571,10 +1571,10 @@
     luck: 1
   usableEquipment: [knife, staff, robe]
   spellLevels: { white: 0, black: 8 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 1 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [2, [3]]
@@ -1617,10 +1617,10 @@
     luck: 1
   usableEquipment: [nunchaku, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 3 }
   magicDefense: { base: 10, growth: 4 }
-  # FF1 martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
+  # The original's martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
   unarmedMartial: true
 
 # ═══ NECROMANCER (upgraded Warlock; pass CB) ═══
@@ -1646,10 +1646,10 @@
     luck: 1
   usableEquipment: [knife, staff, robe]
   spellLevels: { white: 0, black: 8 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 1 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [2, [3]]
@@ -1692,10 +1692,10 @@
     luck: 1
   usableEquipment: [sword, staff, medium_armor, shield]
   spellLevels: { white: 7, black: 7 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 7, growth: 2 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [3, [3]]
@@ -1735,10 +1735,10 @@
     luck: 1
   usableEquipment: [sword, staff, medium_armor, shield]
   spellLevels: { white: 7, black: 7 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 7, growth: 2 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [3, [3]]
@@ -1778,11 +1778,11 @@
     luck: 4
   usableEquipment: [knife, light_sword, sword, nunchaku, light_armor]
   spellLevels: { white: 0, black: 4 }
-  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  maxCharges: 4   # pass CG-8: the NES original caps the Knight's and the Ninja's charges at 4 per level
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [10, [1]]
     - [15, [2, 1]]
@@ -1815,11 +1815,11 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield, knight_armor]
   spellLevels: { white: 3, black: 0 }
-  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  maxCharges: 4   # pass CG-8: the NES original caps the Knight's and the Ninja's charges at 4 per level
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [10, [1]]
     - [15, [2, 1]]
@@ -1851,10 +1851,10 @@
     luck: 1
   usableEquipment: [sword, staff, medium_armor, shield]
   spellLevels: { white: 7, black: 7 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 7, growth: 2 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [3, [3]]
@@ -1894,11 +1894,11 @@
     luck: 4
   usableEquipment: [knife, light_sword, sword, nunchaku, light_armor]
   spellLevels: { white: 0, black: 4 }
-  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  maxCharges: 4   # pass CG-8: the NES original caps the Knight's and the Ninja's charges at 4 per level
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [10, [1]]
     - [15, [2, 1]]
@@ -1931,10 +1931,10 @@
     luck: 1
   usableEquipment: [sword, staff, medium_armor, shield]
   spellLevels: { white: 7, black: 7 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 7, growth: 2 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [3, [3]]
@@ -1974,10 +1974,10 @@
     luck: 1
   usableEquipment: [nunchaku, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 3 }
   magicDefense: { base: 10, growth: 4 }
-  # FF1 martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
+  # The original's martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
   unarmedMartial: true
 
 # ═══ CHRONOMANCER (upgraded Clockmaker; pass CB) ═══
@@ -2003,10 +2003,10 @@
     luck: 1
   usableEquipment: [staff, hammer, robe]
   spellLevels: { white: 8, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 1 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [2, [3]]
@@ -2049,10 +2049,10 @@
     luck: 1
   usableEquipment: [nunchaku, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 3 }
   magicDefense: { base: 10, growth: 4 }
-  # FF1 martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
+  # The original's martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
   unarmedMartial: true
 
 # ═══ ABYSSAL KNIGHT (upgraded Diver; pass CB) ═══
@@ -2078,11 +2078,11 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield, knight_armor]
   spellLevels: { white: 3, black: 0 }
-  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  maxCharges: 4   # pass CG-8: the NES original caps the Knight's and the Ninja's charges at 4 per level
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [10, [1]]
     - [15, [2, 1]]
@@ -2114,10 +2114,10 @@
     luck: 1
   usableEquipment: [nunchaku, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 3 }
   magicDefense: { base: 10, growth: 4 }
-  # FF1 martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
+  # The original's martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
   unarmedMartial: true
 
 # ═══ SKY CAPTAIN (upgraded Aeronaut; pass CB) ═══
@@ -2143,11 +2143,11 @@
     luck: 4
   usableEquipment: [knife, light_sword, sword, nunchaku, light_armor]
   spellLevels: { white: 0, black: 4 }
-  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  maxCharges: 4   # pass CG-8: the NES original caps the Knight's and the Ninja's charges at 4 per level
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [10, [1]]
     - [15, [2, 1]]
@@ -2180,10 +2180,10 @@
     luck: 1
   usableEquipment: [knife, staff, robe]
   spellLevels: { white: 0, black: 8 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 1 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [2, [3]]
@@ -2226,10 +2226,10 @@
     luck: 1
   usableEquipment: [sword, staff, medium_armor, shield]
   spellLevels: { white: 7, black: 7 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 7, growth: 2 }
   magicDefense: { base: 20, growth: 2 }
-  # charges per spell level L1..L8 from each character level until the next row (FF1-style, T4 §1.4)
+  # charges per spell level L1..L8 from each character level until the next row (classic-style, T4 §1.4)
   spellCharges:
     - [1, [2]]
     - [3, [3]]
@@ -2269,8 +2269,8 @@
     luck: 1
   usableEquipment: [nunchaku, light_armor]
   spellLevels: { white: 0, black: 0 }
-  # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
+  # The original's hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 3 }
   magicDefense: { base: 10, growth: 4 }
-  # FF1 martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
+  # The original's martial arts: unarmed attack STR/2 + 2 x level with double hits; absorb >= level without body armour
   unarmedMartial: true

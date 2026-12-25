@@ -110,7 +110,7 @@ const ATB_FIGHTS: Array<{ win: [number, number, number]; seconds: [number, numbe
   // re-baselined at abilities step A3 (the `skilled` policy; boss HP refitted to it), A4a (Break and Shout in the policy)
   // A4b (Rage, Focus, Burst, Sentinel, Cover) and A5 (party R: Steal, Assassinate, Aim, Barrage, Steady); boss HP of
   // stages 5 to 8 raised 2026-12-23; A5b: fire rounds.
-  // Re-baselined at the balance pass of 2026-12-24 (plan section 16): the parties carry the stage's bag and use it
+  // Re-baselined at the balance pass of 2026-12-24 (plan section 17): the parties carry the stage's bag and use it
   // (before: 5 potions, drunk only when no healer lived), and party N joins. Before, S / R: 99.5 / 100, 100 / 100,
   // 84.5 / 84.5, 100 / 98.5, 75 / 65.5, 84 / 65, 90 / 75.5, 81 / 65 % in 29 / 26, 23 / 17, 33 / 26, 15 / 16, 38 / 38,
   // 35 / 27, 47 / 48, 50 / 53 s.
@@ -145,7 +145,7 @@ describe('the reference fights on ATB with the bag of the stage, beside the turn
   }));
 });
 
-/** The balance pass of 2026-12-24 (plan section 16): [stage, then win % / median seconds / item uses a fight for parties
+/** The balance pass of 2026-12-24 (plan section 17): [stage, then win % / median seconds / item uses a fight for parties
  *  S, R and N] against four random enemies of the stage, `sensible`, the stage's bag. */
 const EVERY_STAGE: Array<[Stage, ...number[]]> = [
   [1, 99.5, 19.7, 0.19, 100, 17.2, 0.54, 100, 17.4, 0.57],

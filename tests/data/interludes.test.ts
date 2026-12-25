@@ -101,6 +101,26 @@ describe('battle-interludes.yaml', () => {
     }
   });
 
+  // music tranche 2 (docs/MUSIC_PLAN.md 4): the track of a fight is its records' `music`; a form change to a record
+  // with another track switches it by a `music` step, and no script names a track its new form does not
+  it('a form change to a record with another track has that track\'s music step after the swap; chaos_i2 switches to chaos_final', () => {
+    const manifest = JSON.parse(readFileSync('assets/data/audio-manifest.json', 'utf-8')) as { music: Record<string, unknown> };
+    const musicSteps = (id: string): string[] => script(id).steps.flatMap((s) => (s.type === 'music' ? [s.id] : []));
+    for (const [id, from, to] of PAIRS) {
+      expect(musicSteps(id), id).toEqual(to.music !== from.music && to.music !== undefined ? [to.music] : []);
+      for (const track of musicSteps(id)) expect(Object.keys(manifest.music), `${id}: ${track}`).toContain(track);
+    }
+    expect(PAIRS.map(([id, from, to]) => `${id} ${from.music} > ${to.music}`)).toEqual([
+      'chaos_i1 chaos > chaos', 'chaos_i2 chaos > chaos_final', 'chaos_crack chaos_final > chaos_final', 'chaos_i3 chaos_final > chaos_final']);
+    const i2 = script('chaos_i2').steps;
+    const at = i2.findIndex((s) => s.type === 'music');
+    expect(i2[at]).toEqual({ type: 'music', id: 'chaos_final' });
+    expect(i2[at - 1]).toEqual({ type: 'swap' });          // the track changes as the last body appears
+    expect(i2[at + 1].type).toBe('rise');
+    // the chain's first record opens the fight on `chaos` (BattleTrigger, tests/systems/battleMusic.test.ts)
+    expect(byId('chaos').music).toBe('chaos');
+  });
+
   it('chaos_i1 (C6-9, D-C7-8): the robe flares and burns away, two orange flashes, a shake on the second', () => {
     const steps = script('chaos_i1').steps;
     expect(steps[0]).toEqual({ type: 'message', text: "The Sovereign's robe flares and burns away!" });

@@ -68,43 +68,43 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "hunter": "9dfdb445d5c11618285e264b787a940242938baf07cf9c6579ea95942c86f611",
                             "ranger": "d6aba062d49c940e0717595bbbca7bc3a5253b4baa5d9a779ea4efec287ead38",
                             "barbarian": "e2e6ff9783750c44e3359cd8a18133ee28f038a3c4ed36a1553050e46f3d479f",
-                            "berserker": "1149834d65bafdf849d57d532d18f65ce5b695a5d9d8826a73fe4aacf882a8cb",
-                            "beastmaster": "002e8e10e6eae389e936043fe48831bba98778267f25e2eeb42be64d2755aa59",
-                            "summoner": "bd50158bc0e25983056051e99cd7d6c9bf766c4ad032e16025f80e05b5a45ecc",
+                            "berserker": "a7d0994cf272a5070321671f2bd096a5b7f8489a4731c56d47f2cf9fa890b82c",
+                            "beastmaster": "936bed4deb35be70de4c1cac3bad068c50e52e97555bbcc36b70eb7f28412983",   # RA-I-116: the unplayed cut left out
+                            "summoner": "bce3ec100b442fc92557dc93910a7768089195549bb284e846c1eb02f3556d45",   # RA-I-116: the unplayed cut left out
                             "arquebusier": "09447d134f0aea065206777a7195db01ae0e288e2160036dce07b4f6625dd172",
                             "rifleman": "c529d9188df1857bd808edb50f1b7e1c69c626b0f979d0d39a9d8b7783181cdb",
                             "ronin": "333b1a30251745f2eee9370302e7f279d1038bef6db0c2ae493633c32e32619b",
                             "samurai": "5f2174e073393c18b0b9939c6178686a23a5d2ec497652cdc03b5e4b847d974e",
                             "fencer": "6831d7b75ff4656d53d23592cd7aec5c51a7c60c8245e41fdefa2183bcfd5fb0",
                             "duelist": "2f716e613cca5d818d053a060caff449d0934479b987066bc72fc941cee9d579",
-                            "aeronaut": "0269d02bdb4e148f098a5bc33f3739d6cf99746f3669f2ec32889725db3fb07c",
+                            "aeronaut": "e5272362cde8fb5bf14991a8758be8a9d90fbe86d0e38c593d4101fead8f2f5f",   # tf-k5ii: the shot's key 1 in front (the pistol in the raised fist)
                             "sky_captain": "a4a0d948285433fecab6a7412f0fe9703db6d698581a009b38e04909c059ce90",
                             "witch_hunter": "af55e0af99ad0096d00e156ce70852833644046c35495b0afc828f3685c3f7d6",
-                            "inquisitor": "dbb9ad3001830623ad41aef90d55409fc4edec2276878fca1c8bd7b0762ab45f",
+                            "inquisitor": "a74e73abf2c5fc4385e7516f860f022d9defc01e0a1925cafed47283624807a3",
                             "dancer_hero": "727e0f6100a90426194cd23920a7ac4972e39c7ab6ab0e3c434274a025fd6848",
                             "blade_dancer": "8403987c8433511ebd04c23fcc659250c66d04680ee12556fbe189442be7c232",
                             "diver": "f846ab59fea82e5fd5a9eb7a4132c7f206507bf8f7c8c1684b4599cf50244723",
-                            "abyssal_knight": "2f6cf327a979dcc5a776fa39d88261a38ad5aff1b01accc7b641f5a389bcb14e",
-                            "landsknecht": "72854b640f134df71a9633e8a614390dbddc187e7c376bba8d3c332b8a64265a",
-                            "dragoon": "61cb6924401b97a01bf075cd75c2f0e04e7b597ee6b1f9e24d93b9a92054c4e2",
+                            "abyssal_knight": "b9a6edf8085aaf3f58c6a128938a5458c08b422651e12db7ac49bbe4ac942205",   # tf-vcd9: VICTORY_B behind as drawn (hand-set dropped)
+                            "landsknecht": "7fad33167e400c84c02571c8f0cfa05cc112a091af9f68d6a3529860c8ac1824",   # tf-dhbq: VICTORY_B's heavy group in front (types_z), the pole behind as drawn
+                            "dragoon": "eadfa66362c0f46c1618e54d13b080ad7d29a6d88cef12122aad8f99f26d5088",   # tf-dhbq: VICTORY_B's heavy group in front (types_z), the pole behind as drawn
                             "shieldmaiden": "f8411d87bbc8055eebd8c25507079471548ddd5d9fd2571daf973d494f92cfe2",
                             "valkyrie": "c1e06041ead5105b746efa4e28b1118e87e0c85e414ecfce6c97a225822e33cf",
                             "tinker": "e93c26f09150d7735eba56a85233a3ca4e06576204caa2e7bb46cd0313101655",
                             "machinist": "3d527632a4fe98089d597fd08be7bfc66ba5ae26c201a0794a6f4790d3abb85c",
-                            "cleric": "d65497bb0229e0e3fb85a53c0257520f5ab96301c007a8543ef9e04bdab527f2",
+                            "cleric": "0d62b9c9ff89e66322536deed034a4b1bbf457acd677de2bf21b49ccfba7abdf",   # RA-I-072: CHANT_B's grip on the casting hand
                             "paladin": "dd76cac9d5e2acdd24d5bf2843b013767a6826709b418fc5e44d01ba9c38c99b",
                             "clockmaker": "e9b94dc046fa7cd6b8b53b3b15688ab2c5747f0e9db9027984f87c11d6cbb5ba",
                             "chronomancer": "53acbed2fb0ed0d7a97f7901d46e057010ba9f98a4123866975da3727ed97c0b",
-                            "apothecary": "525f94bf2e93d138ccd8bd428b12d22f5c5d4e4d3ca90b560672fa4774b11252",
-                            "plague_doctor": "0bef5507eda55c5d94d633398263668215142ce8c9ad20cbba480657e4656d6d",
+                            "apothecary": "a57eb3852263b52f89927fa85f9cada7347adad2bf4a2e777ba419a4ba19f22a",   # RA-I-227: the lob key 2 in front
+                            "plague_doctor": "6874609124a4ca51bde707870547e2f70bda04ae74d3af1ae683c8612fa66a52",   # tf-k5ii: the flick's key 3 in front (the knife fist before the chest)
                             "shaman": "5d0c6195928499adb0a2ef1ebcd4626950a078f28efea1731128351ec094ed4a",
-                            "bard": "f4795b63dbb99aa9e6c7dc89ca3798c28f3948a030f62d50025a819594be8810",
+                            "bard": "fd38561f0020a1c6f61bfa17fd995c156aaf937af8f625bf9dae1718f24f8907",   # tf-k5ii: the flourish cut's key 1 in front (the blade fist before the cap)
                             "druid": "e807db8eb273f51a44e9bf2e0f6b52d51c411d5bf696c82a5d13c66b612c33cc",
-                            "virtuoso": "8b898bb316f4567d403fe89d0f33d78c18ab5c4bf70b38e8a735ce3a6cb47b16",
+                            "virtuoso": "8c64fa34c8aa31eaca0b77c5aea22b79f9259c3a2b9c873b75d58d45b1f1a04e",
                             "rune_knight": "551b31f5c59b268512ad3516c8827c646a51e304480d3cc3038b948f8dfe36bc",
                             "mystic_warrior": "22ab59a5e6a2835bcb28de6960033c0daa2cc2e30e4f8f7bb8b9249893fc10c1",
                             "warlock": "b53c93f282aeae4c3952ff564810501c97b6c40e60e3a4a822968fa97b469a55",
-                            "necromancer": "382e74ed2d7bc0e325b1f09ce588c0547b31b77047e6401046a25cbe91893f98",
+                            "necromancer": "92f5806a21bb2df95793c80b9101ea204fe8ae1ca44cdf4836c15a4ab3cc465c",
                             "scholar_hero": "da4f8f807f962f5ef40549e247d39b67f88ef81ae714806c9a2fab51223352e1",
                             "sage_hero": "9d7af9b3af52ddf2c473c707caedc815b1103cfc4e5754a6018987e4fe6856e8",
                             "automaton": "60eb9d359fd30009bf265ec36d7c67167cc2b169d4245bb0caba44cff3f0649b",

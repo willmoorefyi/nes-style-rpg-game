@@ -31,7 +31,7 @@ BACKDROP = "fiend_hall"
 PLACE = "fiend_past"
 PACK = "clfiend"
 FLOOD = {"from": "water", "hue": 15, "sat": 0.6, "shade": 0.45}                         # the nave's flood, `≈`
-# pass S1 (S1-4g): FF1's Temple of the Past chances x/256, one per floor (the fiend floors 9 / 10 / 11 / 12, D-S2);
+# pass S1 (S1-4g): the original's Temple of the Past chances x/256, one per floor (the fiend floors 9 / 10 / 11 / 12, D-S2);
 # the shrine of Chaos has no random battles
 CHANCE = {"past-temple-1": 9, "past-temple-2": 10, "past-temple-3": 11, "past-temple-4": 12, "past-temple-5": 8,
           "past-chaos": 0}
@@ -87,11 +87,12 @@ class Floor(ClassicFloor):
         for t in self.transitions[-2:]:
             t["requiredFlags"] = [flag]
 
-    def boss(self, npc: dict, enemies: list[str], flag: str, cutscene: str, message: str) -> None:
-        """The refight's NPC (hidden once beaten) and the battle its talk starts."""
+    def boss(self, npc: dict, enemies: list[str], flag: str, cutscene: str, message: str, music: str | None = None) -> None:
+        """The refight's NPC (hidden once beaten) and the battle its talk starts; `music` is its `preBattleMusic`."""
         self.npcs.append({**npc, "hideIf": flag})
         self.encounters_.append({"x": npc["x"], "y": npc["y"], "npc": npc["id"], "enemyIds": enemies, "flag": flag,
-                                 "isBoss": True, "postVictoryCutscene": cutscene, "message": message})
+                                 "isBoss": True, "postVictoryCutscene": cutscene, "message": message,
+                                 **({"preBattleMusic": music} if music else {})})
 
     def column(self, x: int, y: int) -> None:
         """A standing column of the temple, its foot on (x, y) (rule 9: a prop, never a one-cell wall)."""

@@ -119,9 +119,9 @@
 - {id: mandolin, name: Mandolin, type: armor, slot: shield, line: instrument, family: instrument, stage: 1, trait: Songs stronger, price: 50, pending: trait}
 - {id: silver_harp, name: Silver Harp, type: armor, slot: shield, line: instrument, family: instrument, stage: 5, trait: 'Songs stronger, magic defence up', price: 3000, pending: trait}
 - {id: sirens_lyre, name: Siren's Lyre, type: armor, slot: shield, line: instrument, family: instrument, stage: 7, trait: Songs stronger and last longer, price: 10000, pending: trait}
-- {id: primer, name: Primer, type: armor, slot: shield, line: tome, family: tome, stage: 2, trait: Potency up, price: 150, pending: trait}
-- {id: grimoire, name: Grimoire, type: armor, slot: shield, line: tome, family: tome, stage: 5, trait: Potency up, price: 3000, pending: trait}
-- {id: lufenian_codex, name: Lufenian Codex, type: armor, slot: shield, line: tome, family: tome, stage: 7, trait: 'Potency up, resists status', price: 10000, pending: trait}
+- {id: primer, name: Primer, type: armor, slot: shield, line: tome, family: tome, stage: 2, trait: Potency up, price: 150, potency: 10}
+- {id: grimoire, name: Grimoire, type: armor, slot: shield, line: tome, family: tome, stage: 5, trait: Potency up, price: 3000, potency: 15}
+- {id: lufenian_codex, name: Lufenian Codex, type: armor, slot: shield, line: tome, family: tome, stage: 7, trait: 'Potency up, resists status', price: 10000, potency: 20, resist: [status]}
 - {id: tool_roll, name: Tool Roll, type: armor, slot: shield, line: kit, family: tool, stage: 2, trait: Devices and remedies stronger, price: 150, pending: trait}
 - {id: mythril_tools, name: Mythril Tools, type: armor, slot: shield, line: kit, family: tool, stage: 5, trait: Devices and remedies stronger, price: 3000, pending: trait, plural: Mythril Tools, article: ''}
 - {id: masters_kit, name: Master's Kit, type: armor, slot: shield, line: kit, family: tool, stage: 7, trait: 'Stronger, and shorter cooldowns', price: 10000, pending: trait}

@@ -23,9 +23,9 @@ import { setEnemyHp } from './enemyHp.js';
  * - `heal_full` (CUR4): full HP and every status but death cured (the multi-status cure).
  * - `cure_stone` (SOFT), `dispel` (XFER: the target's buffs and resistances removed), `wall` (WALL: every element
  *   and protection resisted by the caster's side).
- * - `field_exit` / `field_warp` (EXIT, WARP): field spells; in battle they do nothing (as in FF1).
+ * - `field_exit` / `field_warp` (EXIT, WARP): field spells; in battle they do nothing (as in the original).
  *
- * Each inflicting target rolls `statusHits` once (FF1: (148 + accuracy - magic defence) / 200), even when it is
+ * Each inflicting target rolls `statusHits` once (the original: (148 + accuracy - magic defence) / 200), even when it is
  * protected, so the RNG stream does not depend on protections. An enemy is protected by its `protect` list; a hero by a
  * temporary resistance of the spell's category (ARUB: `death`; WALL: all of them).
  */
@@ -33,7 +33,7 @@ import { setEnemyHp } from './enemyHp.js';
 type Target = Character | EnemyInstance;
 type Deps = SpellExecutorDeps;
 
-/** Spells whose protection is not the one of their effect (FF1 elements: BANE is poison, QAKE earth, ZAP! time). */
+/** Spells whose protection is not the one of their effect (the original's elements: BANE is poison, QAKE earth, ZAP! time). */
 const CATEGORY_OF_SPELL: Readonly<Record<string, ProtectCategory>> = { bane: 'poison_stone', qake: 'earth', zap: 'time' };
 const CATEGORY_OF_EFFECT: Readonly<Record<string, ProtectCategory>> = { stop: 'time' };
 

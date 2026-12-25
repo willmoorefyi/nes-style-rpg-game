@@ -15,7 +15,7 @@ export interface FieldPlayer {
 
 /**
  * The member the field sprite shows (QOL leader): the chosen `party.fieldLeader` while they live and are not stone;
- * else, as in FF1 (U5), the first living member; member 0 when all are down; null for an empty party.
+ * else, as in the original (U5), the first living member; member 0 when all are down; null for an empty party.
  */
 export function fieldLeadMember(party: Pick<PartyManager, 'all' | 'get'> & Partial<Pick<PartyManager, 'fieldLeader'>>): Character | null {
   const chosen = party.fieldLeader;

@@ -21,7 +21,7 @@ const walk = (x: number, y: number): boolean => !BLOCK.has(g[y][x]);
 const D4: XY[] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const M = 26;
 const N = 12;
-const CANOE_RATE = 1.0;               // pass S1 (D-S2): FF1 rolls rivers at the land chance (NW: 0.5)
+const CANOE_RATE = 1.0;               // pass S1 (D-S2): the original rolls rivers at the land chance (NW: 0.5)
 
 /** The least-canoe path (Dijkstra on (canoe steps, steps)), start to goal inclusive. */
 function leastCanoe(start: XY, goal: XY): XY[] {
@@ -67,7 +67,7 @@ function passCells(path: XY[]): number {
 function canoeMean(x: number, y: number): number {
   const z = src.encounterZones.find((q) => (q.modes ?? ['walking', 'canoe']).includes('canoe')
     && q.rects.some(([x0, y0, x1, y1]) => x0 <= x && x <= x1 && y0 <= y && y <= y1));
-  return 256 / (z?.encounterChance ?? src.encounterChance);   // pass S1: FF1's per-step chance (D-S1)
+  return 256 / (z?.encounterChance ?? src.encounterChance);   // pass S1: the original's per-step chance (D-S1)
 }
 
 describe('NW2 canoe gorges (the Cinder Gorge to Gurgu, the Rime Gorge to the Ice Cavern)', () => {
@@ -76,7 +76,7 @@ describe('NW2 canoe gorges (the Cinder Gorge to Gurgu, the Rime Gorge to the Ice
     ['fir_ice', nw.spots.fir_s_ice_shore.at, nw.entrances.fir_ice],
   ];
   for (const [site, start, goal] of cases) {
-    it(`${site}: >= ${M} forced canoe steps, >= ${N} pass cells, E_canoe >= 1.0 at FF1's chance`, () => {
+    it(`${site}: >= ${M} forced canoe steps, >= ${N} pass cells, E_canoe >= 1.0 at the original's chance`, () => {
       const path = leastCanoe(start, goal);
       expect(path.length, site).toBeGreaterThan(0);
       const wet = path.slice(1).filter(([x, y]) => WET.has(g[y][x]));
@@ -89,7 +89,7 @@ describe('NW2 canoe gorges (the Cinder Gorge to Gurgu, the Rime Gorge to the Ice
     });
   }
 
-  it('the canoe zone of both gorges, fir_rivers, rolls FF1\'s world chance 10/256 (pass S1, D-S2, D-S6)', () => {
+  it('the canoe zone of both gorges, fir_rivers, rolls the original\'s world chance 10/256 (pass S1, D-S2, D-S6)', () => {
     const z = src.encounterZones.find((q) => q.id === 'fir_rivers')!;
     expect(z.encounterChance).toBe(10);
   });

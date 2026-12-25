@@ -1,7 +1,7 @@
 """Music tranche 5 (docs/MUSIC_PLAN.md 4, 8): the key-item fanfare, a one-shot.
 
 An original jingle on the party motif (MUSIC_PLAN 3.2) on the SNES route.  The inn's jingle is songs_rooms.py, the
-victory fanfare songs_fight.py.  See songs_field.py for the note notation.
+victory fanfare songs_outcome.py.  See songs_field.py for the note notation.
 """
 from __future__ import annotations
 

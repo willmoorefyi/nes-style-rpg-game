@@ -28,11 +28,11 @@ export function getElementalMultiplier(
   return 1.0;
 }
 
-/** How a spell's element meets its target, for FF1's connect roll. */
+/** How a spell's element meets its target, for the original's connect roll. */
 export type ElementRelation = 'weak' | 'resist' | 'normal';
 
 /**
- * FF1 spell element rule: a weakness raises the effectivity E by half (×1.5 before the roll), a resistance
+ * The original's spell element rule: a weakness raises the effectivity E by half (×1.5 before the roll), a resistance
  * halves the damage after it, and an immunity or absorb takes the damage to 0. `relation` drives the connect
  * roll (`DamageFormula.magicDamage`): a weakness adds 40 to its base of 148, a resistance sets that base to 0.
  * `getElementalMultiplier` stays for its other callers.

@@ -23,7 +23,7 @@ export interface CharacterClassData extends ClassicClassFields {
   upgradeFrom?: string;
   /** The classic class this one is an exact copy of; the pick screen says "Plays as" its name. */
   copyOf?: string;
-  /** FF1 hit%: `base + growth * (level - 1)` (plus the weapon's `hit`); missing means 0. */
+  /** The original's hit%: `base + growth * (level - 1)` (plus the weapon's `hit`); missing means 0. */
   hitPercent?: ClassGrowth;
   /** Magic defence against enemy spells: `base + growth * (level - 1)`; missing means 0. */
   magicDefense?: ClassGrowth;
@@ -32,7 +32,7 @@ export interface CharacterClassData extends ClassicClassFields {
   /** Remix copies of the mage classes only (docs/REMIX_ABILITIES_PLAN.md 4): a pool of points in place of charges. */
   mp?: MagicPoolRule;
   /**
-   * FF1 Black Belt / Master rules: unarmed attack ⌊STR/2⌋ + 2 × level with double hits, and absorb at least the
+   * The original's Black Belt / Master rules: unarmed attack ⌊STR/2⌋ + 2 × level with double hits, and absorb at least the
    * level without body armour. Missing means false.
    */
   unarmedMartial?: boolean;
@@ -55,12 +55,12 @@ export interface ItemData extends RemixItemFields {
   price: number;
   usableBy: string[];
   slot?: EquipmentSlot;
-  /** FF1 "strong against" an enemy family (or `all`), or `element` vs a weakness: attack +4, hit% +40 (EQ 7.1). */
+  /** The original's "strong against" an enemy family (or `all`), or `element` vs a weakness: attack +4, hit% +40 (EQ 7.1). */
   bonusVsFamily?: string;
   element?: string;
   battleSpell?: string;   // a spell the worn item casts from the battle Item command, free (EQ 7.3)
   resist?: string[];   // elements / protection categories the worn item resists (EQ 7.2)
-  /** Weapon hit% bonus (FF1); missing means 0. */
+  /** Weapon hit% bonus (the original); missing means 0. */
   hit?: number;
   /** Weapon critical chance out of 200; missing means 0. */
   crit?: number;
@@ -85,11 +85,11 @@ export interface ShopData extends RemixShopFields {
   name: string;
   inventory: string[];
   innPrice?: number;
-  closed?: boolean;   // a shop FF1 lacks (EQ D-EQ8): its keeper stays, it sells nothing and never opens
+  closed?: boolean;   // a shop the original lacks (EQ D-EQ8): its keeper stays, it sells nothing and never opens
 }
 
 
-export type EquipmentSlot = 'weapon' | 'armor' | 'shield' | 'helmet' | 'hands';   // hands: FF1's glove slot (pass EQ)
+export type EquipmentSlot = 'weapon' | 'armor' | 'shield' | 'helmet' | 'hands';   // hands: the original's glove slot (pass EQ)
 
 /** A class's pool (entities/magicPool.ts): `base + perLevel x (level - 1) + floor(intelligence / intDiv)` points
  *  (`intDiv` 0: no intelligence term); a spell of level L costs `costs[L - 1]`. */
