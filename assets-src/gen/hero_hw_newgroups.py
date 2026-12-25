@@ -226,6 +226,18 @@ def selftest() -> list[str]:
             bad.append(f"hero_hw_bare.swap(wide={wide}): shift {row['shift']}, grip {g['ready']['at']}")
         if wide and g["ready"]["at"] != [5.0, 20.0]:
             bad.append(f"hero_hw_bare.swap(wide): the grip moves with the figure ({g['ready']['at']})")
+    lay = {"form": "newclass", "base": "pole", "groups": ["pole", "knife"], "shared": True, "copied": []}
+    body = np.zeros((80, 80, 4), np.uint8)
+    body[10:70, 20:60, 3] = 255
+    lg = {n: {"at": [56.0, 40.0], "angle": a, "z": "back"} for n, a in (("cast", 0.0), ("defend", 180.0))}
+    if not (rules.get("knife") or {}).get("layer"):
+        bad.append("sharedRod: the knife group has no `layer` rule (RA-I-102)")
+    hold, _m = HT.sheet_types("t", list(lg), {n: body for n in lg}, lg, None, [], base="pole", scheme=lay)
+    by = {g["name"]: {n: r["z"] for n, r in g["frames"].items()} for g in hold["groups"]}
+    if by["knife"] != {"cast": "front", "defend": "back"} or by["pole"]["cast"] != "back" or by["heavy"]["cast"] != "back":
+        bad.append(f"sheet_types: a knife across the body goes in front of it, the pole and a hammer stay behind ({by})")
+    from gen import hero_hw_newlayer as NL
+    bad += NL.selftest()
     if not chain_class("ninja") or chain_class("thief") or chain_class("ranger") != chain_class("ninja"):
         bad.append("chain_class: the ninja holds a nunchaku, the thief none; a copy as its original")
     return bad
