@@ -9,6 +9,7 @@ import { EncounterSystem } from '../../src/systems/EncounterSystem.js';
 import { PlayerController } from '../../src/entities/PlayerController.js';
 import type { MapData } from '../../src/types/index.js';
 import { FieldTransition } from '../../src/scenes/exploration/FieldTransition.js';
+import { CONTROLS_SEEN_KEY } from '../../src/core/storageKeys.js';
 
 /** A mock game with a real EventBus, so subscribe / unsubscribe is observable. */
 function gameWith(map = createMapData()) {
@@ -151,7 +152,7 @@ function deferred<T>(): { promise: Promise<T>; resolve: (v: T) => void } {
 /** The controls hint was seen already, so the field takes input from the first frame. */
 function hintSeen(): void {
   vi.stubGlobal('localStorage', {
-    getItem: (k: string) => (k === 'ff1_controlsSeen' ? 'true' : null), setItem: () => {}, removeItem: () => {},
+    getItem: (k: string) => (k === CONTROLS_SEEN_KEY ? 'true' : null), setItem: () => {}, removeItem: () => {},
   });
 }
 

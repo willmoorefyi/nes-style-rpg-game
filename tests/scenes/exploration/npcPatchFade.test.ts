@@ -12,6 +12,7 @@ import { GameFlags } from '../../../src/core/GameFlags.js';
 import type { Game } from '../../../src/core/Game.js';
 import type { MapData, MapNPC } from '../../../src/types/index.js';
 import { createMockGame, createMapData } from '../../helpers/testUtils.js';
+import { CONTROLS_SEEN_KEY } from '../../../src/core/storageKeys.js';
 
 // CS-L151 (playtest fix 3): "the water fill or drain animation plays as soon as you interact with the gauges, but the
 // chest doesn't appear or disappear until after the text box has completed". A chest on a lever-driven patch of its
@@ -126,7 +127,7 @@ describe('FieldNpcPresence under a lever dialog (CS-L151)', () => {
   });
 });
 
-const store: Record<string, string> = { ff1_controlsSeen: 'true' };
+const store: Record<string, string> = { [CONTROLS_SEEN_KEY]: 'true' };
 vi.stubGlobal('localStorage', {
   getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => { store[k] = v; },
   removeItem: (k: string) => { delete store[k]; }, clear: () => {},

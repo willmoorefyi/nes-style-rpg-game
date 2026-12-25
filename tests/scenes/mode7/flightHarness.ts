@@ -15,6 +15,7 @@ import type { Game } from '../../../src/core/Game.js';
 import type { FieldMode, MapData, VehicleState } from '../../../src/types/index.js';
 import type { FlightFrame, FlightRendererOptions } from '../../../src/scenes/exploration/mode7/FlightRenderer.js';
 import { createMapData, createMockGame } from '../../helpers/testUtils.js';
+import { CONTROLS_SEEN_KEY } from '../../../src/core/storageKeys.js';
 
 export interface Deferred { promise: Promise<void>; resolve: () => void; reject: (e: unknown) => void }
 
@@ -92,7 +93,7 @@ export async function flush(): Promise<void> {
 /** A field with Mode 7 on, off (`?mode7=0`) or with no renderer (`none`), and a driver for it. */
 export async function flightField(opts: FieldOptions) {
   resetSettingsCache();
-  const store: Record<string, string> = { ff1_controlsSeen: 'true' };
+  const store: Record<string, string> = { [CONTROLS_SEEN_KEY]: 'true' };
   if (opts.view) store[SETTINGS_KEY] = JSON.stringify({ messageSpeed: 3, airshipView: opts.view });
   vi.stubGlobal('localStorage', {
     getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => { store[k] = v; },

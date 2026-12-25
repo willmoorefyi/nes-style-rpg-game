@@ -7,6 +7,7 @@ import { PartyManager } from '../../src/entities/PartyManager.js';
 import { Character } from '../../src/entities/Character.js';
 import { createMockGame, createMapData, testClass } from '../helpers/testUtils.js';
 import type { MockGame } from '../helpers/testUtils.js';
+import { CONTROLS_SEEN_KEY } from '../../src/core/storageKeys.js';
 
 describe('ExplorationScene - C5 Battle flash', () => {
   let game: MockGame;
@@ -36,7 +37,7 @@ describe('BA-13: the battle-start flash does not survive the battle', () => {
 
   beforeEach(() => {
     // Controls hint already seen (it would swallow the first inputs).
-    const store: Record<string, string> = { ff1_controlsSeen: 'true' };
+    const store: Record<string, string> = { [CONTROLS_SEEN_KEY]: 'true' };
     vi.stubGlobal('localStorage', {
       getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => { store[k] = v; },
       removeItem: (k: string) => { delete store[k]; }, clear: () => {},

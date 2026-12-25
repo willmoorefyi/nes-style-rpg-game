@@ -6,6 +6,7 @@ import { Inventory } from '../../src/entities/Inventory.js';
 import { GameFlags } from '../../src/core/GameFlags.js';
 import type { Game } from '../../src/core/Game.js';
 import type { BitmapText, Container } from 'pixi.js';
+import { saveKey } from '../../src/core/storageKeys.js';
 
 const store: Record<string, string> = {};
 Object.defineProperty(globalThis, 'localStorage', {
@@ -76,7 +77,7 @@ describe('Save and Load slot lists (MS-4)', () => {
     const first = new SaveScene(g as unknown as Game);
     first.enter();
     press(first, 'confirm');                     // save to the empty slot 1
-    const saved = store['ff1_save_0'];
+    const saved = store[saveKey(0)];
     g.playTime = 3600;
     const save = new SaveScene(g as unknown as Game);
     save.enter();
@@ -85,7 +86,7 @@ describe('Save and Load slot lists (MS-4)', () => {
     press(save, 'confirm');                      // the default answer: No
     expect(save.confirmPrompt).toBe('');
     expect(texts(save.container)).not.toContain('Saved.');
-    expect(store['ff1_save_0']).toBe(saved);
+    expect(store[saveKey(0)]).toBe(saved);
     press(save, 'confirm');                      // slot 1 again
     press(save, 'up');                           // Yes
     press(save, 'confirm');
@@ -254,7 +255,7 @@ describe('pass TD: a save of an earlier world does not load (no migration until 
     expect(lg.pendingEntrance).toBeNull();
     expect(g.scenes.switchTo).toHaveBeenCalledWith('exploration');
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
-    store.ff1_save_0 = JSON.stringify({ ...JSON.parse(store.ff1_save_0), version: 5 });
+    store[saveKey(0)] = JSON.stringify({ ...JSON.parse(store[saveKey(0)]), version: 5 });
     loadSlot();
     expect(lg.restoreState).toHaveBeenCalledTimes(1);   // refused: the game's state is untouched
     expect(error.mock.calls.some((c) => String(c[0]).includes('version 5'))).toBe(true);

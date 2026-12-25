@@ -4,6 +4,7 @@ import type { Game } from '../../src/core/Game.js';
 import { createMockGame, createMapData } from '../helpers/testUtils.js';
 import { EventBus } from '../../src/core/EventBus.js';
 import type { FieldMode, VehicleState } from '../../src/types/index.js';
+import { CONTROLS_SEEN_KEY } from '../../src/core/storageKeys.js';
 
 /**
  * P3-R1 (docs/PLAYTEST_RECHECK_PLAY_R.md): loading `w_s18_start` in a fresh browser, the first confirm over grass
@@ -11,7 +12,7 @@ import type { FieldMode, VehicleState } from '../../src/types/index.js';
  * and still acts on the same frame.
  */
 async function airshipField(hintSeen: boolean) {
-  const store: Record<string, string> = hintSeen ? { ff1_controlsSeen: 'true' } : {};
+  const store: Record<string, string> = hintSeen ? { [CONTROLS_SEEN_KEY]: 'true' } : {};
   vi.stubGlobal('localStorage', {
     getItem: (k: string) => store[k] ?? null,
     setItem: (k: string, v: string) => { store[k] = v; },
@@ -40,7 +41,7 @@ describe('P3-R1: the first confirm lands the airship', () => {
       game.input.isJustPressed.mockReturnValue(false);
       expect(game.fieldMode).toBe('walking');
       expect(game.vehicles).toContainEqual({ type: 'airship', map: 'overworld', x: 5, y: 5 });
-      expect(store.ff1_controlsSeen).toBe('true');               // and the hint is gone for good
+      expect(store[CONTROLS_SEEN_KEY]).toBe('true');               // and the hint is gone for good
     });
   }
 });
