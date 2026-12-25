@@ -7,6 +7,9 @@ abyssal_knight:
     ready_gauge: {z: front}   # the fist is raised beside the helm: read behind, a sword or a claw vanished behind the helm (weapon lint H9)
     ready: {z: back}          # READY read the rod in front, the walk behind: one layer through the walk (weaponHandsWalk, ruling R24)
     kneel_in1: {z: front}     # the first kneel bridge takes READY's layer: behind, a sword vanished behind the folding body (weapon lint H9)
+    victory_b: {at: [24.0, 39.8], angle: 161.56, lock: true}   # hand-set (tf-47s7, the user's review of 2026-12-25): the reader took the rod's break behind the chest for the fist's, so the grip stood on the breastplate 8.5 px from the drawn fist and a short weapon came out of the shoulder under a patch of chest armour; the point is the drawn fist on the rod's own line, the angle the rod's
+  types_grip:   # hand-set (tf-47s7): the heavy group keeps the point the user passed on 2026-12-25 (its shaft behind the shoulder, the hammer's head and the blade past it); at the fist, 8.5 px back along the line, the helm hid half of the hammer's head
+    heavy: {victory_b: {angle: 161.56, at: [32.11, 37.08]}}
   groups: [pole, fist, heavy, knife]
   hand_colours:
   - [148, 115, 82]
