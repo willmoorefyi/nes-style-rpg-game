@@ -226,6 +226,23 @@ def selftest() -> list[str]:
             bad.append(f"hero_hw_bare.swap(wide={wide}): shift {row['shift']}, grip {g['ready']['at']}")
         if wide and g["ready"]["at"] != [5.0, 20.0]:
             bad.append(f"hero_hw_bare.swap(wide): the grip moves with the figure ({g['ready']['at']})")
+    keys = [HB.wide_key(r, o, "EVADE") for r, o in (({}, {}), ({"shared_rod": True}, {}), ({}, {"wide": ["EVADE"]}),
+                                                    ({}, {"wide": ["CAST"]}), ({}, {"wide": True}))]
+    if keys != [False, True, True, False, True]:
+        bad.append(f"hero_hw_bare.wide_key: a shared-rod class, or the keys a bare row names (RA-I-110): {keys}")
+    # a kept copy's registration (RA-I-115): the same figure, one with an erased rod's leftover far out one side
+    from gen import hero_hw_types as HT
+    fig = np.zeros((120, 400), bool)
+    fig[20:100, 200:260], fig[30:50, 180:200] = True, True
+    left = np.roll(fig, 12, 1)
+    left[58:60, 20:60] = True
+    iou, shift = HT.register(fig, left, 4.0)
+    if HT._iou(fig, left) >= HT.IOU_MIN or iou < 0.95 or shift != (12, 0):
+        bad.append(f"hero_hw_types.register: bbox to bbox {HT._iou(fig, left):.2f}, laid by the wide search {iou} at {shift}")
+    other = np.zeros((120, 400), bool)
+    other[20:100, 200:230], other[60:100, 230:300] = True, True
+    if HT.register(fig, other, 4.0)[0] >= HT.IOU_MIN:
+        bad.append("hero_hw_types.register: another figure is not passed by a shift")
     lay = {"form": "newclass", "base": "pole", "groups": ["pole", "knife"], "shared": True, "copied": []}
     body = np.zeros((80, 80, 4), np.uint8)
     body[10:70, 20:60, 3] = 255

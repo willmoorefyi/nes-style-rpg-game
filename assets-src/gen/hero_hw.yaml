@@ -7,7 +7,6 @@ abyssal_knight:
     ready_gauge: {z: front}   # the fist is raised beside the helm: read behind, a sword or a claw vanished behind the helm (weapon lint H9)
     ready: {z: back}          # READY read the rod in front, the walk behind: one layer through the walk (weaponHandsWalk, ruling R24)
     kneel_in1: {z: front}     # the first kneel bridge takes READY's layer: behind, a sword vanished behind the folding body (weapon lint H9)
-    victory_b: {z: front}     # the rod lies back across the chest: read behind, a knife vanished (weapon lint H9)
   groups: [pole, fist, heavy, knife]
   hand_colours:
   - [148, 115, 82]
@@ -358,6 +357,7 @@ aeronaut:
       file: user_art/aeronaut/hw/hw-aeronaut-d-bare.png
       keys: [OFFHAND, CHANT_B, ITEM, EVADE]
       sha256: d47022f8773874c795d42a6b7a5109a1e920967c6d1f5def8d1e06e113001b47
+      wide: [EVADE]   # hand-set: the bare figure lies past the 8 px search of the rod drawing's (RA-I-110, RA-I-043): the wide search lays it
     copies: [knife, longgun]
     file: user_art/aeronaut/hw/hw-aeronaut-d.png
     fixes:
@@ -1775,6 +1775,7 @@ berserker:
       file: user_art/berserker/hw/hw-berserker-c-bare.png
       keys: [MV_LEAP_CROSS_K1, MV_LEAP_CROSS_K2, MV_LEAP_CROSS_K3, MV_LEAP_CROSS_K4, MV_LEAP_CROSS_K5, MV_LEAP_CROSS_K6]
       sha256: 0a822a19267c1b34db1509b033a2a8932f1d0d61728ab4081281893003c76f37
+      wide: true   # hand-set (factory task tf-kz2a): key 2's bare figure lies 14 px above the rod figure's at the class's size, past the 8 px search, and the sword sat 5 px under the fist
     copies: []
     file: user_art/berserker/hw/hw-berserker-c.png
     job: c
@@ -1796,6 +1797,7 @@ berserker:
       canvas: [1536, 1024]
       grips: {MV_LEAP_CROSS_K1: two_hand, MV_LEAP_CROSS_K2: two_hand, MV_LEAP_CROSS_K3: two_hand, MV_LEAP_CROSS_K4: two_hand,
         MV_LEAP_CROSS_K5: two_hand, MV_LEAP_CROSS_K6: two_hand}
+      key_scale: {MV_LEAP_CROSS_K1: 0.8, MV_LEAP_CROSS_K2: 0.8, MV_LEAP_CROSS_K3: 0.8, MV_LEAP_CROSS_K4: 0.8, MV_LEAP_CROSS_K5: 0.8, MV_LEAP_CROSS_K6: 0.8}   # hand-set (a factor under 1 sizes up; factory task tf-kz2a, 2026-12-24): sheet C drew the six figures a fifth smaller than sheet A's (the helmet's dome 11 px wide beside READY's 14): sized to the class's size, all six by one factor so no key pops
       keys: [MV_LEAP_CROSS_K1, MV_LEAP_CROSS_K2, MV_LEAP_CROSS_K3, MV_LEAP_CROSS_K4, MV_LEAP_CROSS_K5, MV_LEAP_CROSS_K6]
       model_heights: {MV_LEAP_CROSS_K1: 66, MV_LEAP_CROSS_K2: 60, MV_LEAP_CROSS_K3: 54, MV_LEAP_CROSS_K4: 54, MV_LEAP_CROSS_K5: 54,
         MV_LEAP_CROSS_K6: 54}
@@ -4408,8 +4410,7 @@ dragoon:
   form: newclass
   grips:   # hand-set (shared-rod import): one rod stands for every group, so a layer read from the long pole rod hides a short weapon
     walk_c: {z: back}           # one stride key read in front, the rest of the walk behind: one layer through the walk (ruling R24)
-    victory_b: {z: front}       # the rod lies back across the chest: read behind, a knife vanished (weapon lint H9)
-    mv_plunge_k1: {z: front}    # the leap: both fists over the head, the rod down across the helm; read behind, a knife vanished
+    mv_plunge_k1: {z: front}    # the leap: both fists over the head, the rod down across the helm. Kept (tf-vcd9): the plunge is the fallback move, so a knife or a claw plays it on the heavy group's rows, which no layer rule lifts; read behind, they vanished
     kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest; it keeps READY's angle
   groups: [pole, heavy]
   hand_colours:
@@ -6228,7 +6229,6 @@ landsknecht:
   grips:   # hand-set (shared-rod import): one rod stands for every group, so a layer read from the long pole rod hides a short weapon
     walk_a: {z: back}           # the stride keys read in front, READY and the passing keys behind: one layer through the walk (ruling R24)
     walk_c: {z: back}
-    victory_b: {z: front}       # the rod lies back across the chest: read behind, a sword showed 2-7 % (weapon lint H9)
     kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest; it keeps READY's angle
   groups: [pole, heavy]
   hand_colours:
@@ -8717,7 +8717,7 @@ plague_doctor:
     walk_a: {z: front}
     mv_lob_k2: {z: front}   # as the apothecary's: read behind, the flask sat under the fist and only its tip showed (RA-I-227)
   types_z: {pole: {ready: front}}   # the kept staff copy's READY with the knife rod's
-  types: {pole: {walk_a: sword, walk_b: sword, walk_c: sword, walk_d: sword}}   # hand-set (`sword` names the base rod's drawing): sheet W's pole copy runs level through the fist and far out both sides of the figure, so its figures do not register on the base (IoU 0.50-0.56); the copy lies on the base rod's own line, so the base grip stands for the staff on the walk
+  types: {pole: {walk_a: sword, walk_b: sword, walk_c: sword, walk_d: sword}}   # hand-set (`sword` names the base rod's drawing): the base grip stands for the staff on the walk. Set when sheet W's pole copy (level through the fist, far out both sides) did not register on the base (IoU 0.50-0.56 bbox to bbox); since RA-I-115 the wide search lays it (IoU 0.97, the fist 0.3 px off), and the row is kept so the walk looks as approved: dropping it gives the staff the copy's own grip (a look to review)
   groups: [knife, nunchaku, pole]
   hand_colours:
   - [66, 57, 66]

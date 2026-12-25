@@ -2392,7 +2392,7 @@
  ],
  "reimport": {
   "abyssal_knight": {
-   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
+   "doc": "factory task tf-vcd9 (2026-12-24): the fist group's layer row; VICTORY_B's hand-set dropped (the rod is behind the helm as drawn), the short groups and the claw in front by the layer rule",
    "entry": "bb5bfa20fc0dc91bb27a30d84ff359f9aedc69f3",
    "frames": {
     "atk_follow": "c219b3b7.885ad207.4ef6b38f",
@@ -2443,14 +2443,14 @@
     "ready": "449e43a5.711da1fc.b647e090",
     "ready_gauge": "21dc3271.4ba3b6c2.9f6eaea6",
     "victory": "c5578f73.fe769fde.7eb82135",
-    "victory_b": "b5e0dbe9.ed8b72fe.28b07d1a",
+    "victory_b": "b5e0dbe9.711da1fc.d18144c7",
     "walk_a": "41926b89.711da1fc.3dc0917e",
     "walk_b": "f488ac6c.711da1fc.d0684245",
     "walk_c": "32a26f5e.711da1fc.6b3320df",
     "walk_d": "f677d01a.711da1fc.7dad8491"
    },
-   "hold": "484b2d5a5756c99575388675a3ee35e4f900dc81",
-   "id": "ra-rd-abyssal_knight"
+   "hold": "23ae698fc4db40f03dd26d5b9af35c158562a141",
+   "id": "tf-vcd9-abyssal_knight"
   },
   "aeronaut": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
@@ -2839,14 +2839,14 @@
    "id": "ra-h1-beastmaster"
   },
   "berserker": {
-   "doc": "h1 hand fix: OFFHAND and CHANT_B hold both weapons",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
    "entry": "f4a244478c9d547a387ecbcfd6d86ea9509988e7",
    "frames": {
-    "atk_follow": "a1de3845.711da1fc.7b45be1a",
-    "atk_mid": "75f6f19b.711da1fc.8b38765d",
-    "atk_wind1": "0606ef6f.711da1fc.e92acf30",
-    "atk_wind2": "4bbb1fa7.711da1fc.e48442fe",
-    "attack": "9f1fc4b7.711da1fc.65bb9e56",
+    "atk_follow": "96fdfa44.711da1fc.8512e100",
+    "atk_mid": "c2a4457d.711da1fc.254cb3c8",
+    "atk_wind1": "8dae4937.711da1fc.b2733039",
+    "atk_wind2": "1958db63.711da1fc.cd688b9a",
+    "attack": "66a43606.711da1fc.616e3de3",
     "cast": "69388946.711da1fc.a37d7e23",
     "cast_gather": "f9730b4c.711da1fc.2c5d79a2",
     "cast_release": "95ff1ad3.711da1fc.75f5b416",
@@ -2862,18 +2862,18 @@
     "kneel_b": "d4ad2086.711da1fc.71d02efc",
     "kneel_in1": "790a46da.711da1fc.e91387c2",
     "kneel_in2": "956563c3.711da1fc.f3e318df",
-    "mv_leap_cross_b1": "0606ef6f.711da1fc.e92acf30",
-    "mv_leap_cross_b2": "75f6f19b.711da1fc.8b38765d",
-    "mv_leap_cross_b3": "71277305.711da1fc.717e0fd9",
-    "mv_leap_cross_b4": "29f0ff10.711da1fc.9d5e87f3",
-    "mv_leap_cross_b5": "e6948d2d.711da1fc.5e504cd1",
-    "mv_leap_cross_b6": "e7762b86.711da1fc.43e81dd2",
-    "mv_leap_cross_k1": "4bbb1fa7.711da1fc.e48442fe",
-    "mv_leap_cross_k2": "9f1fc4b7.711da1fc.65bb9e56",
-    "mv_leap_cross_k3": "a1de3845.711da1fc.7b45be1a",
-    "mv_leap_cross_k4": "ef8668ca.711da1fc.fe2bfe04",
-    "mv_leap_cross_k5": "10628282.711da1fc.1e791361",
-    "mv_leap_cross_k6": "f40bbc73.711da1fc.7df991dc",
+    "mv_leap_cross_b1": "8dae4937.711da1fc.b2733039",
+    "mv_leap_cross_b2": "c2a4457d.711da1fc.254cb3c8",
+    "mv_leap_cross_b3": "9d6bcfe9.711da1fc.54c2370c",
+    "mv_leap_cross_b4": "b1c7957f.711da1fc.6718c737",
+    "mv_leap_cross_b5": "7198cfba.711da1fc.3255a017",
+    "mv_leap_cross_b6": "1b5511e4.711da1fc.1b83bbb5",
+    "mv_leap_cross_k1": "1958db63.711da1fc.cd688b9a",
+    "mv_leap_cross_k2": "66a43606.711da1fc.616e3de3",
+    "mv_leap_cross_k3": "96fdfa44.711da1fc.8512e100",
+    "mv_leap_cross_k4": "b93b8d0c.711da1fc.f1425a31",
+    "mv_leap_cross_k5": "45909983.711da1fc.c8ef943c",
+    "mv_leap_cross_k6": "4a03ee0e.711da1fc.dda800c8",
     "offhand": "288eb229.1ae92b4a.e9346edf",
     "ready": "47f2f0b0.711da1fc.4fbb719e",
     "ready_gauge": "0c0d663f.711da1fc.d7ce31d6",
@@ -2884,8 +2884,8 @@
     "walk_c": "5af76b88.711da1fc.01360f70",
     "walk_d": "6dc122f9.711da1fc.4b02b046"
    },
-   "hold": "cad8fc03357d2e6a2cdcf08c5d1928c8c170a82d",
-   "id": "ra-h1-berserker"
+   "hold": "a1778cbe1dc08503bcf4e60a4aa0820ad383f4f6",
+   "id": "tf-kz2a-berserker-c-size"
   },
   "black_mage": {
    "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (bare copies, fifth batch: ITEM / CAST)",
@@ -3457,7 +3457,7 @@
    "id": "ra-sr-diver"
   },
   "dragoon": {
-   "doc": "shared-rod import (ruling 2026-12-21)",
+   "doc": "factory task tf-vcd9 (2026-12-24): the fist group's layer row; VICTORY_B's hand-set dropped (the rod is behind the head as drawn), the short groups and the claw in front by the layer rule",
    "entry": "73d551cd2e4d7219c62025178c66b45ef732be2c",
    "frames": {
     "atk_follow": "0df260f9.d6c074af.32f29067",
@@ -3490,14 +3490,14 @@
     "ready": "901ad026.711da1fc.cf298a89",
     "ready_gauge": "aa6e327d.711da1fc.c80d1d3b",
     "victory": "bb4dae82.2d36c495.b19b378d",
-    "victory_b": "934f3024.43087829.70772de0",
+    "victory_b": "934f3024.711da1fc.a941c760",
     "walk_a": "540da24a.711da1fc.492718fd",
     "walk_b": "15ede4b3.711da1fc.bef15e7a",
     "walk_c": "3ca0d7ec.711da1fc.73771733",
     "walk_d": "25265257.711da1fc.d0ffbfd5"
    },
-   "hold": "3358f7821a1e9b40af1cdf4e2f3f51304162b14c",
-   "id": "ra-sr-dragoon"
+   "hold": "696e21dc82ab8118f675cce0dc16cc8b7d9106ad",
+   "id": "tf-vcd9-dragoon"
   },
   "druid": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
@@ -3871,7 +3871,7 @@
    "id": "hw44-rg-knight"
   },
   "landsknecht": {
-   "doc": "shared-rod import (ruling 2026-12-21)",
+   "doc": "RA-I-102 follow-up (2026-12-24): VICTORY_B's hand-set dropped; the pole is behind the head as drawn, the short groups in front by the layer rule",
    "entry": "aa6f6b5c3b27aaa6298646ef4d99bbb0abd3007d",
    "frames": {
     "atk_follow": "01175f54.489bc867.a7a0aedd",
@@ -3904,14 +3904,14 @@
     "ready": "20605fd3.711da1fc.283b0498",
     "ready_gauge": "76e341e2.711da1fc.2a230a99",
     "victory": "0e9914c0.5c81969a.c2ec8c32",
-    "victory_b": "e9eac5c8.ad1b61a2.d667687f",
+    "victory_b": "e9eac5c8.711da1fc.d761c43d",
     "walk_a": "88c563e6.711da1fc.de569706",
     "walk_b": "49f51ade.711da1fc.ba6955b9",
     "walk_c": "7190497f.711da1fc.7d0b6c75",
     "walk_d": "2635f589.711da1fc.80f75226"
    },
-   "hold": "1f6d382f1458de3aad2631837b7c5d20d0040718",
-   "id": "ra-sr-landsknecht"
+   "hold": "7742e247bf4221c46489263b6ae829b6e309a776",
+   "id": "ra-i102-landsknecht"
   },
   "legionnaire": {
    "doc": "pass RA-F, second fix round: the legionnaire's CHANT_B and OFFHAND (D-fix_chant_b-offhand-v2) and WALK_C (W-fix_walk_c)",

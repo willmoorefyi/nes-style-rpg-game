@@ -1,0 +1,201 @@
+abyssal_knight:
+  base: pole
+  fallback_group: knife
+  form: newclass
+  grips:   # hand-set (shared-rod import): one rod stands for every group, so a layer read from the long pole rod hides a short weapon
+    ready_gauge: {z: front}   # the fist is raised beside the helm: read behind, a sword or a claw vanished behind the helm (weapon lint H9)
+    ready: {z: back}          # READY read the rod in front, the walk behind: one layer through the walk (weaponHandsWalk, ruling R24)
+    kneel_in1: {z: front}     # the first kneel bridge takes READY's layer: behind, a sword vanished behind the folding body (weapon lint H9)
+    victory_b: {z: front}     # the rod lies back across the chest: read behind, a knife vanished (weapon lint H9)
+  groups: [pole, fist, heavy, knife]
+  hand_colours:
+  - [148, 115, 82]
+  - [49, 16, 49]
+  - [107, 82, 57]
+  - [123, 90, 66]
+  moves: [lunge, harpoon_throw, anchor_drop, drill_punch]
+  palette:
+  - [165, 132, 90]
+  - [74, 82, 74]
+  - [6, 4, 10]
+  - [49, 16, 49]
+  - [148, 115, 82]
+  - [206, 239, 231]
+  - [74, 66, 49]
+  - [189, 148, 107]
+  - [123, 90, 66]
+  - [148, 181, 148]
+  - [123, 173, 165]
+  - [123, 123, 99]
+  - [198, 189, 156]
+  - [107, 82, 57]
+  - [165, 206, 189]
+  - [99, 107, 82]
+  renders:
+  - bare:
+      file: user_art/abyssal_knight/hw/hw-abyssal_knight-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 3c472b3ab0f33df3907b039e739bd29f654d697b444773724e2d3593d03f58e6
+    copies: []
+    file: user_art/abyssal_knight/hw/hw-abyssal_knight-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 72, DEFEND: 59, DOWN: 31, HURT: 68, KNEEL: 53, READY: 69, READY_GAUGE: 67, VICTORY: 72, VICTORY_B: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 315.0, DEFEND: 329.3, DOWN: 8.6, KNEEL: 270.1, READY: 44.9, READY_GAUGE: 134.5, VICTORY: 90.0, VICTORY_B: 161.1}
+    sha256: 173fb0f3e805fddc68255f1bb59fd3aa543ce0780d43d0661f48621e40018867
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/abyssal_knight/hw/hw-abyssal_knight-c-bare.png
+      keys: [MV_LUNGE_K1, MV_LUNGE_K2, MV_LUNGE_K3, MV_HARPOON_THROW_K1, MV_HARPOON_THROW_K2, MV_HARPOON_THROW_K3, MV_ANCHOR_DROP_K1,
+        MV_ANCHOR_DROP_K2, MV_ANCHOR_DROP_K3]
+      sha256: a82faa8dc4e8ed27524683aa384a2a1cfa6964d9b8b6de86857629b297b18c15
+    copies: []
+    file: user_art/abyssal_knight/hw/hw-abyssal_knight-c.png
+    job: c
+    key_copies:
+      MV_ANCHOR_DROP_K1: []
+      MV_ANCHOR_DROP_K2: []
+      MV_ANCHOR_DROP_K3: []
+      MV_HARPOON_THROW_K1: []
+      MV_HARPOON_THROW_K2: []
+      MV_HARPOON_THROW_K3: []
+      MV_LUNGE_K1: []
+      MV_LUNGE_K2: []
+      MV_LUNGE_K3: []
+    key_groups: {MV_ANCHOR_DROP_K1: heavy, MV_ANCHOR_DROP_K2: heavy, MV_ANCHOR_DROP_K3: heavy}
+    layout:
+      boxes:
+        MV_ANCHOR_DROP_K1: [6, 1030, 506, 1530]
+        MV_ANCHOR_DROP_K2: [518, 1030, 1018, 1530]
+        MV_ANCHOR_DROP_K3: [1030, 1030, 1530, 1530]
+        MV_HARPOON_THROW_K1: [6, 518, 506, 1018]
+        MV_HARPOON_THROW_K2: [518, 518, 1018, 1018]
+        MV_HARPOON_THROW_K3: [1030, 518, 1530, 1018]
+        MV_LUNGE_K1: [6, 6, 506, 506]
+        MV_LUNGE_K2: [518, 6, 1018, 506]
+        MV_LUNGE_K3: [1030, 6, 1530, 506]
+      canvas: [1536, 1536]
+      grips: {MV_ANCHOR_DROP_K1: two_hand, MV_ANCHOR_DROP_K2: two_hand, MV_ANCHOR_DROP_K3: two_hand, MV_HARPOON_THROW_K1: front,
+        MV_HARPOON_THROW_K2: front, MV_HARPOON_THROW_K3: none, MV_LUNGE_K1: front, MV_LUNGE_K2: front, MV_LUNGE_K3: front}
+      keys: [MV_LUNGE_K1, MV_LUNGE_K2, MV_LUNGE_K3, MV_HARPOON_THROW_K1, MV_HARPOON_THROW_K2, MV_HARPOON_THROW_K3, MV_ANCHOR_DROP_K1,
+        MV_ANCHOR_DROP_K2, MV_ANCHOR_DROP_K3]
+      model_heights: {MV_HARPOON_THROW_K1: 72, MV_HARPOON_THROW_K2: 71, MV_HARPOON_THROW_K3: 68, MV_LUNGE_K1: 64, MV_LUNGE_K2: 64,
+        MV_LUNGE_K3: 60}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_ANCHOR_DROP_K1: 129.9, MV_ANCHOR_DROP_K2: 325.7, MV_ANCHOR_DROP_K3: 330.8, MV_LUNGE_K1: 359.9, MV_LUNGE_K2: 0.0,
+      MV_LUNGE_K3: 0.0}
+    sha256: 0b2b3a8a7983844e531da197582d8210a8fab00c130fa1e7aeb3f3f5112df14a
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/abyssal_knight/hw/hw-abyssal_knight-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 4a5d62ea58c453ba6e96dd0b03bffec669be691bc49bb191a45dc8cadf5637ff
+    copies: []
+    file: user_art/abyssal_knight/hw/hw-abyssal_knight-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 67, EVADE: 66, ITEM: 67, OFFHAND: 60}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 75.9, EVADE: 25.5, ITEM: 270.1, OFFHAND: 45.5}
+    sha256: 080964c82ab89f1ae4203daf4b3bdddc977fade09c9efc35af3c3c0e102d5d54
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/abyssal_knight/hw/hw-abyssal_knight-e-bare.png
+      keys: [MV_DRILL_PUNCH_K1, MV_DRILL_PUNCH_K2, MV_DRILL_PUNCH_K3]
+      sha256: 41837cf32bd48397c403fc474da8849bc3d7195e04d82283ab6ba96f7b46bdbe
+    copies: []
+    file: user_art/abyssal_knight/hw/hw-abyssal_knight-e.png
+    job: e
+    key_copies:
+      MV_DRILL_PUNCH_K1: []
+      MV_DRILL_PUNCH_K2: []
+      MV_DRILL_PUNCH_K3: []
+    layout:
+      boxes:
+        MV_DRILL_PUNCH_K1: [6, 134, 506, 634]
+        MV_DRILL_PUNCH_K2: [518, 134, 1018, 634]
+        MV_DRILL_PUNCH_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_DRILL_PUNCH_K1: none, MV_DRILL_PUNCH_K2: none, MV_DRILL_PUNCH_K3: none}
+      keys: [MV_DRILL_PUNCH_K1, MV_DRILL_PUNCH_K2, MV_DRILL_PUNCH_K3]
+      model_heights: {MV_DRILL_PUNCH_K1: 67, MV_DRILL_PUNCH_K2: 67, MV_DRILL_PUNCH_K3: 67}
+      scale: 4.0
+    marker: rod
+    sha256: 41837cf32bd48397c403fc474da8849bc3d7195e04d82283ab6ba96f7b46bdbe
+    sheet: E
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/abyssal_knight/hw/hw-abyssal_knight-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 472c901d2e644897d7f2965dd634b762b56655cdf7f7ff4f506ccce03afcfab2
+    copies: []
+    file: user_art/abyssal_knight/hw/hw-abyssal_knight-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 67, WALK_B: 68, WALK_C: 68, WALK_D: 69}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 332.2, WALK_B: 331.8, WALK_C: 332.1, WALK_D: 331.7}
+    sha256: 4da586b9188af9a0e4755e00be6abdcb3d64c1b79f6665a1a50c7d4b59c9aef3
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, E, W]
