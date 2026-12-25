@@ -7,7 +7,6 @@ abyssal_knight:
     ready_gauge: {z: front}   # the fist is raised beside the helm: read behind, a sword or a claw vanished behind the helm (weapon lint H9)
     ready: {z: back}          # READY read the rod in front, the walk behind: one layer through the walk (weaponHandsWalk, ruling R24)
     kneel_in1: {z: front}     # the first kneel bridge takes READY's layer: behind, a sword vanished behind the folding body (weapon lint H9)
-    victory_b: {z: front}     # the rod lies back across the chest: read behind, a knife vanished (weapon lint H9)
   groups: [pole, fist, heavy, knife]
   hand_colours:
   - [148, 115, 82]
@@ -4410,8 +4409,7 @@ dragoon:
   form: newclass
   grips:   # hand-set (shared-rod import): one rod stands for every group, so a layer read from the long pole rod hides a short weapon
     walk_c: {z: back}           # one stride key read in front, the rest of the walk behind: one layer through the walk (ruling R24)
-    victory_b: {z: front}       # the rod lies back across the chest: read behind, a knife vanished (weapon lint H9)
-    mv_plunge_k1: {z: front}    # the leap: both fists over the head, the rod down across the helm; read behind, a knife vanished
+    mv_plunge_k1: {z: front}    # the leap: both fists over the head, the rod down across the helm. Kept (tf-vcd9): the plunge is the fallback move, so a knife or a claw plays it on the heavy group's rows, which no layer rule lifts; read behind, they vanished
     kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest; it keeps READY's angle
   groups: [pole, heavy]
   hand_colours:

@@ -116,8 +116,9 @@ export interface SharedRodRule {
   layer?: SharedRodLayer;
 }
 /** A row's `layer` (RA-I-102): on a frame whose base rod is behind the figure, the group's weapon is drawn in front
- *  when less than `show` (a share) of the first `reach` px of its line from the fist would lie off the figure. */
-export interface SharedRodLayer { reach: number; show: number }
+ *  when less than `show` (a share) of the first `reach` px of its line from the fist would lie off the figure;
+ *  `width` (odd px; the fist group's claw): a band that wide about the line, from the fist on, instead of the line. */
+export interface SharedRodLayer { reach: number; show: number; width?: number }
 /** A row's `guard` (ruling 2026-12-22, the bard pair): on a class whose base group is one of `base`, the frames of
  *  each animation of `angles` hold the group's weapon at that 32-angle index instead of the base rod's angle. */
 export interface SharedRodGuard { base: HoldGroup[]; angles: Record<string, number> }

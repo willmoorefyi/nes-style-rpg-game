@@ -477,11 +477,15 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
                 row["mid"] = HEAVY_MID      # a two-handed swing: the staff held near its butt, as the mages' drawn heavy keys
             rows[name][n] = row
     layers = {name: r["layer"] for name, r in shared.items() if r.get("layer")} if base != "mount" else {}
+    if is_shared and base not in ("mount", "fist") and (rules.get("fist") or {}).get("layer"):
+        layers["fist"] = rules["fist"]["layer"]     # tf-vcd9: a claw sits on the base grip (no derived rule), on its own layer
     if layers:
         # RA-I-102: a short derived group goes in front where the base rod is behind and the weapon would be hidden
         from gen import hero_hw as HW
         from gen import hero_hw_newlayer as NL
-        for n in sorted(NL.apply(cls, rows, frames, grips, layers, own, NL.walk_frames(), log)):
+        # tf-vcd9: a claw is drawn on a move's frames only when it plays the move
+        skip = {"fist": NL.unplayed(cls, names, [f for g, fs, _t in GROUPS_C if g == "fist" for f in fs])} if "fist" in layers else {}
+        for n in sorted(NL.apply(cls, rows, frames, grips, layers, own, NL.walk_frames(), log, skip)):
             if n not in masks:
                 # the base grip is behind, so the importer cut no fist for it: the fist is cut here as a front grip's
                 # (hero_hw_over.frame_mask does the same for a named fist), else the short weapon lies over the hand
