@@ -13,17 +13,21 @@ import type { Stage } from './remixKits.js';
 export type Stock = Partial<Record<'potion' | 'hi_potion' | 'ether' | 'phoenix_down', number>>;
 
 /** What a party has in its bag when it reaches a boss. Potions are bought (60 G; every Remix item shop), Ethers are
- *  bought from Elfheim on (150 G); Hi-Potions and Phoenix Downs are not sold: they come from chests (the Marsh Cave on;
- *  about 40 of each in the world) and from Steal, so a party holds a few. A guess at a careful player, not a measurement. */
+ *  bought from Elfheim on (150 G); Phoenix Downs are not sold: they come from chests (the Marsh Cave on; about 40 in
+ *  the world) and from Steal, so a party holds a few. Hi-Potions come from the same chests and, once Matoya sees again
+ *  (after Astos, the stage 3 boss), from her brew: 2 Potions and 1,000 G a bottle, 5 a batch, a batch every 20 battles
+ *  won (`assets/data/remix/brew.yaml`). So stage 3 holds its one chest bottle, stage 4 a batch, and later stages what
+ *  a party that sails back to her cave now and then keeps (plan section 17, "The bag after Matoya's brew").
+ *  A guess at a careful player, not a measurement. */
 export const STAGE_STOCK: Record<Stage, Stock> = {
   1: { potion: 6 },
   2: { potion: 10 },
   3: { potion: 15, hi_potion: 1, ether: 2, phoenix_down: 1 },
-  4: { potion: 20, hi_potion: 2, ether: 3, phoenix_down: 1 },
-  5: { potion: 25, hi_potion: 3, ether: 4, phoenix_down: 2 },
-  6: { potion: 30, hi_potion: 4, ether: 5, phoenix_down: 2 },
-  7: { potion: 30, hi_potion: 5, ether: 6, phoenix_down: 3 },
-  8: { potion: 30, hi_potion: 6, ether: 6, phoenix_down: 3 },
+  4: { potion: 20, hi_potion: 5, ether: 3, phoenix_down: 1 },
+  5: { potion: 25, hi_potion: 8, ether: 4, phoenix_down: 2 },
+  6: { potion: 30, hi_potion: 10, ether: 5, phoenix_down: 2 },
+  7: { potion: 30, hi_potion: 12, ether: 6, phoenix_down: 3 },
+  8: { potion: 30, hi_potion: 15, ether: 6, phoenix_down: 3 },
 };
 
 export interface ItemPlan {
