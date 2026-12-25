@@ -14,7 +14,7 @@ import { LIVE_CLASSES } from '../helpers/raLiveFights.js';
 
 const ATLAS = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as
   { sheets: Record<string, { bladeHold?: BladeHold }> };
-interface Scheme { base: string; shared?: boolean; copied?: string[] }
+interface Scheme { base: string; shared?: boolean; copied?: string[]; group_z?: Record<string, Record<string, 'front' | 'back'>> }
 const schemeOf = (cls: string): Scheme | undefined => {
   const p = `assets-src/gen/approved/${cls}/hw/battle.json`;
   return existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as { rod_scheme?: Scheme }).rod_scheme : undefined;
@@ -122,13 +122,16 @@ describe('the shared rod: the atlas is the base rod plus the rule', () => {
           // the layer rule (RA-I-102): only a group with a `layer` row may leave the base rod's layer, only from
           // behind the figure to in front of it, never on a mount base; the fist is then drawn over it where one shows
           const lifted = rest.z === 'front' && b.z === 'back';
-          if (lifted) {
+          // a hand-set layer (the recipe's `types_z` on a group with no copy, factory task tf-dhbq) stands for the rule
+          const set = scheme.group_z?.[g.name]?.[f];
+          if (set !== undefined) expect(rest.z, `${g.name} ${f}: the hand-set layer`).toBe(set);
+          if (lifted && set === undefined) {
             expect(rule?.layer, `${g.name} ${f}: in front of a base rod that is behind`).toBeDefined();
-            expect(held, `${g.name} ${f}`).toBe(true);
           }
+          if (lifted) expect(held, `${g.name} ${f}`).toBe(true);
           const { over, ...placed } = rest as typeof rest & { over?: boolean };
-          expect(placed, `${g.name} ${f}`).toEqual({ x: b.x, y: b.y, z: lifted ? 'front' : b.z, a: turned.get(f) ?? b.a });
-          if (!lifted) expect(over, `${g.name} ${f} over`).toBe(b.over ? true : undefined);
+          expect(placed, `${g.name} ${f}`).toEqual({ x: b.x, y: b.y, z: set ?? (lifted ? 'front' : b.z), a: turned.get(f) ?? b.a });
+          if (!lifted && set === undefined) expect(over, `${g.name} ${f} over`).toBe(b.over ? true : undefined);
         }
       }
     });

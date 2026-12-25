@@ -4412,6 +4412,8 @@ dragoon:
     walk_c: {z: back}           # one stride key read in front, the rest of the walk behind: one layer through the walk (ruling R24)
     mv_plunge_k1: {z: front}    # the leap: both fists over the head, the rod down across the helm. Kept (tf-vcd9): the plunge is the fallback move, so a knife or a claw plays it on the heavy group's rows, which no layer rule lifts; read behind, they vanished
     kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest; it keeps READY's angle
+  types_z:   # hand-set (factory task tf-dhbq), as the landsknecht's: the heavy group also holds every weapon outside the plunge's families (the fallback group); behind the helm as the pole is drawn, a knife, a sword or a claw showed 0-10 % (weapon lint H9). The pole stays behind the head as drawn
+    heavy: {victory_b: front}
   groups: [pole, heavy]
   hand_colours:
   - [66, 49, 49]
@@ -6230,6 +6232,8 @@ landsknecht:
     walk_a: {z: back}           # the stride keys read in front, READY and the passing keys behind: one layer through the walk (ruling R24)
     walk_c: {z: back}
     kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest; it keeps READY's angle
+  types_z:   # hand-set (factory task tf-dhbq): the heavy group also holds every weapon outside the thrust's families (the fallback group); behind the body as the pole is drawn, a knife or a sword showed 0-7 % (weapon lint H9). The pole stays behind the head as drawn
+    heavy: {victory_b: front}
   groups: [pole, heavy]
   hand_colours:
   - [239, 181, 148]
