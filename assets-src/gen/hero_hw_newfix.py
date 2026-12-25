@@ -31,7 +31,8 @@ A fix row without `key_copies`, `key_groups` or `second_rod` takes its sheet row
   python3 -I assets-src/gen/hero_hw_newfix.py record <class> <pack dir> <stem> [--layout FILE]
         # <stem>: `D-fix_chant_b` reads out/<stem>.png, out/<stem>-bare.png, out/<stem>-rod_<group>.png and
         # layout_<stem>.json (or FILE), and adds the fix to sheet D's row
-  python3 -I assets-src/gen/hero_hw_newfix.py selftest      # the legionnaire's sheets with synthetic fixes (a minute)
+  python3 -I assets-src/gen/hero_hw_newfix.py selftest      # the legionnaire's sheets with synthetic fixes, and `record`
+        # itself on a scratch pack and a scratch copy of the recipe (hero_hw_newfix_recordtest.py) (a minute)
 """
 from __future__ import annotations
 
@@ -173,8 +174,9 @@ def record(cls: str, pack: Path, stem: str, layout: Path | None = None) -> list[
 
 
 def selftest(full: bool = True) -> list[str]:
+    from gen import hero_hw_newfix_recordtest as R
     from gen import hero_hw_newfix_selftest as S
-    return S.rows() + (S.sheets() if full else [])
+    return S.rows() + (R.recorded() + S.sheets() if full else [])
 
 
 def main(argv: list[str]) -> int:

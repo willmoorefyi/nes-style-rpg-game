@@ -1,4 +1,5 @@
-"""The selftest of hero_hw_newfix.py (the feedback plan's 3.3), in two parts.
+"""The selftest of hero_hw_newfix.py (the feedback plan's 3.3), in two parts (a third, `record` itself on a scratch
+pack, is hero_hw_newfix_recordtest.py).
 
 `rows`: the recipe side on made-up rows (what `expand` builds, what it refuses, what it leaves alone). Fast; part of
 hero_hw_newclass.py's selftest.
