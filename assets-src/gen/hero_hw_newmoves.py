@@ -46,6 +46,20 @@ def move_ids(keys) -> list[str]:
     return list(move_keys(list(dict.fromkeys(keys))))
 
 
+def drop_unplayed(rec: dict | None, *tables: dict) -> list[str]:
+    """RA-I-116: the recipe's `unplayed` moves (drawn on a sheet, taken from the class by a ruling) leave the import:
+    their keys go from every per-key table before the sheet is laid out, so the approved sheet and the atlas hold no
+    cell nothing plays. The renders (user_art/) keep the figures. Returns the keys dropped (lower case)."""
+    off = set((rec or {}).get("unplayed") or [])
+    gone: list[str] = []
+    for t in tables:
+        for n in [n for n in t if (m := MOVE_KEY.match(n)) and m.group(1) in off]:
+            del t[n]
+            if n not in gone:
+                gone.append(n)
+    return sorted(gone)
+
+
 def order(base: list[str], figs, rec: dict | None) -> list[str]:
     """The sheet's pose order: hero_hw.ORDER, then each move's keys (the recipe's move order, then any other)."""
     names = [n for n in base if n in figs]
@@ -147,6 +161,10 @@ def selftest() -> list[str]:
         if not len(ys) or xs.min() < x0 or xs.max() >= x1 or ys.min() < y0 or ys.max() >= y1 \
                 or tuple(rgb[ys[0], xs[0]]) != (40 + 30 * i, 90, 200 - 20 * i) or len(ys) != (70 - i) * (30 + 2 * i):
             bad.append(f"3 x 2 sheet: {key} is not the figure of column {i % 3}, row {i // 3}")
+    t1, t2 = dict.fromkeys(["ready", "mv_cut_k1", "mv_cut_k2", "mv_rake_k1"]), {"mv_cut_k1": 1, "mv_lash_k1": 2}
+    if drop_unplayed({"unplayed": ["cut"]}, t1, t2) != ["mv_cut_k1", "mv_cut_k2"] or list(t1) != ["ready", "mv_rake_k1"] \
+            or t2 != {"mv_lash_k1": 2} or drop_unplayed({}, t1) or drop_unplayed(None, t1):
+        bad.append(f"drop_unplayed: {list(t1)}, {t2}")
     names = order(["ready"], dict.fromkeys(["ready"] + [k.lower() for k in reversed(lay["keys"])]), {"moves": ["x"]})
     if names != ["ready"] + [f"mv_x_k{j}" for j in range(1, 7)] or move_keys(names) != {"x": 6}:
         bad.append(f"3 x 2 sheet: the sheet's pose order {names}")

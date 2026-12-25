@@ -12,6 +12,7 @@ C (the attack moves; E a fourth move) and D (actions), each three ways: the ROD 
       regroup: {axe: sword}   # (optional) a family held in another group than its default
       fallback_group: knife   # (optional) the group a weapon outside the class's groups is held in (default: base)
       moves: [stab]           # the attack moves, in card order: keys mv_<id>_k1..k<n>, n 3 to 6 (hero_hw_newmoves.py)
+      unplayed: [cut]         # (optional, RA-I-116) moves of `moves` a ruling took from the class: drawn, not imported
       sheets: [A, C, D, W]    # the sheets the pack plans; a sheet with no render row makes the import `partial`
       palette / hand_colours  # locked from sheet A (`lock`)
       renders: [{job, sheet, file, sha256, marker: rod, bare: {file, sha256, keys}, rods: {<group>: {file, sha256}},
