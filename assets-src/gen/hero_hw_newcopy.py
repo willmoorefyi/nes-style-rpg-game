@@ -75,24 +75,53 @@ def layout_grips(lay: dict) -> dict:
     return out
 
 
+ROW_MADE = ("job", "sheet", "file", "sha256", "tool", "marker", "copies", "bare", "layout", "key_copies", "rod_angles",
+            "second_rod", "key_groups", "rods", "marker_tol", "keys")   # what `record` writes on a sheet's (a fix's) row
+ROW_KEPT = ("key_files", "recolour", "k_lock", "fixes")           # hand-written rows: they stay whatever the render
+PART_MADE = {"bare": ("file", "sha256", "keys"), "layout": ("keys", "boxes", "grips", "scale", "canvas", "model_heights"),
+             "second_rod": ("shaft", "tip", "keys"), "rod": ("file", "sha256", "marker_tol")}
+
+
 def carry_hand_set(old: dict, row: dict, tag: str) -> list[str]:
-    """`record` on a sheet that was recorded before: the row's hand-set fields are carried into the new row while the
-    render they were set for is the same file (its sha256): `oversize` and a `marker_tol` the measure does not give
-    (on the row and on a group copy), and the bare copy's `key_scale` and `wide`. A field of a render that changed is dropped
-    and named in the report (it was set for the other drawing). Returns the report lines."""
+    """`record` on a sheet that was recorded before: what was set by hand on the old row is carried into the new row
+    while the render it was set for is the same file (its sha256). Hand-set is (1) every field `record` does not
+    write: on the row (`oversize`, ...), on its bare copy (`key_scale`, `palette_skip`, `wide`), its layout
+    (`key_scale`, `ignore`), its second rod (`near`) and a group copy; (2) a `marker_tol` and a key's `rod_angles`
+    value that differ from what `record` reads now (the same file gives the same reading, so the difference was set
+    by hand: kept and named). A field of a render that changed is dropped and named in the report (it was set for
+    the other drawing); ROW_KEPT stay either way. Returns the report lines."""
     out = []
 
-    def carry(o: dict, n: dict, keys, what: str) -> None:
-        for k in keys:
-            if k in o and k not in n:
-                if o.get("sha256") == n.get("sha256"):
-                    n[k] = o[k]
-                else:
-                    out.append(f"{tag}{what}: hand-set `{k}: {o[k]}` dropped (the render changed: set it again if it still applies)")
-    carry(old, row, ("oversize", "marker_tol"), "")
-    carry(old.get("bare") or {}, row.get("bare") or {}, ("key_scale", "wide"), " bare copy")
+    def carry(o: dict, n: dict, same: bool, what: str, made, wins=()) -> None:
+        for k, v in o.items():
+            if k in made and k not in wins:
+                continue
+            if same and k in n and n[k] != v:
+                out.append(f"{tag}{what}: hand-set `{k}: {v}` kept (record reads {n[k]})")
+            if same:
+                n[k] = v
+            elif k not in n:
+                out.append(f"{tag}{what}: hand-set `{k}: {v}` dropped (the render changed: set it again if it still applies)")
+
+    if not old:
+        return out
+    row.update({k: old[k] for k in ROW_KEPT if k in old})
+    same = old.get("sha256") == row.get("sha256")
+    carry({k: v for k, v in old.items() if k not in ROW_KEPT}, row, same, "", ROW_MADE, ("marker_tol",))
+    ob, nb = old.get("bare"), row.get("bare")
+    if isinstance(ob, dict) and isinstance(nb, dict):
+        carry(ob, nb, ob.get("sha256") == nb.get("sha256"), " bare copy", PART_MADE["bare"])
+    carry(old.get("layout") or {}, row.get("layout") or {}, same, " layout", PART_MADE["layout"])
+    if old.get("second_rod") and row.get("second_rod"):
+        carry(old["second_rod"], row["second_rod"], same, " second rod", PART_MADE["second_rod"])
+    if old.get("rod_angles"):
+        ang = dict(row.get("rod_angles") or {})
+        carry(old["rod_angles"], ang, same, " rod_angles", (), tuple(old["rod_angles"]))
+        if ang:
+            row["rod_angles"] = ang
     for g, n in (row.get("rods") or {}).items():
-        carry((old.get("rods") or {}).get(g) or {}, n, ("marker_tol",), f" {g} copy")
+        o = (old.get("rods") or {}).get(g) or {}
+        carry(o, n, o.get("sha256") == n.get("sha256"), f" {g} copy", PART_MADE["rod"], ("marker_tol",))
     return out
 
 
@@ -199,8 +228,8 @@ def selftest() -> list[str]:
     o = {"sha256": "a", "oversize": ["K"], "marker_tol": 125.0, "bare": {"sha256": "b", "key_scale": {"K": 1.02}},
          "rods": {"knife": {"sha256": "c", "marker_tol": 140.0}, "pole": {"sha256": "d", "marker_tol": 115.0}}}
     n = {"sha256": "a", "bare": {"sha256": "b"}, "rods": {"knife": {"sha256": "c"}, "pole": {"sha256": "d", "marker_tol": 125.0}}}
-    if carry_hand_set(o, n, "t") or n != {**o, "rods": {"knife": o["rods"]["knife"], "pole": {"sha256": "d", "marker_tol": 125.0}}}:
-        bad.append(f"carry_hand_set: an unchanged render keeps its hand-set fields; a measured tolerance wins ({n})")
+    if len(carry_hand_set(o, n, "t")) != 1 or n != o:
+        bad.append(f"carry_hand_set: an unchanged render keeps its hand-set fields, a tolerance set by hand too ({n})")
     n = {"sha256": "x", "bare": {"sha256": "y"}, "rods": {"knife": {"sha256": "z"}}}
     if len(carry_hand_set(o, n, "t")) != 4 or n != {"sha256": "x", "bare": {"sha256": "y"}, "rods": {"knife": {"sha256": "z"}}}:
         bad.append("carry_hand_set: a changed render drops them, each named")

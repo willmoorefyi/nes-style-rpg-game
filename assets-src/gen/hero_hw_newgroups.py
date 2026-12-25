@@ -101,18 +101,6 @@ def derived(scheme: dict) -> set[str]:
     return {n for n, _f, _t in groups_for(scheme)} - {scheme.get("base", "sword"), "fist", *(scheme.get("copied") or [])}
 
 
-def fist_layer(scheme: dict, rules: dict) -> dict[str, dict]:
-    """{"fist": {reach, show}} where the `fist` group (a claw) of a shared-rod class takes the layer rule
-    (`sharedRod.fist.layer`, hero_hw_newlayer.py), else {}. The fist group is not `derived`: a claw sits on the
-    drawn fist at the base rod's angle and no `mid`, `upright`, `level` or `guard` turns it; its one rule is the
-    layer, since a claw is the shortest weapon of all and the first to vanish under the figure. Never on a mount
-    base (no hand holds the weapon) or where the fist group is the base itself."""
-    lay = (rules.get("fist") or {}).get("layer")
-    if not lay or not scheme.get("shared") or scheme.get("base", "sword") in ("mount", "fist"):
-        return {}
-    return {"fist": lay}
-
-
 def shared_scheme(rec: dict) -> dict:
     """The scheme fields of a shared-rod class (recipe `shared_rod: true`, the ruling of 2026-12-21): `shared` and
     `copied`, the groups one of its sheets has a recorded copy of (the others are the base rod plus the rule)."""
@@ -178,10 +166,6 @@ def selftest() -> list[str]:
         bad.append(f"groups_for: a shared-rod class reads a group from a copy only where one was recorded ({gs})")
     if derived(sh) != {"sword", "knife", "fencing", "heavy"} or derived({**sh, "shared": False}):
         bad.append(f"derived: every group but the base, the fist and the copied ones ({derived(sh)})")
-    lay = {"fist": {"layer": {"reach": 10, "show": 0.15}}}
-    if fist_layer(sh, lay) != {"fist": {"reach": 10, "show": 0.15}} or fist_layer(sh, {}) or fist_layer({**sh, "shared": False}, lay) \
-            or fist_layer({**sh, "base": "mount"}, lay):
-        bad.append("fist_layer: the fist group's layer row, on a shared-rod class with a held base only")
     rules = shared_rules()
     if "pole" not in copy_groups("sword") or "pole" in copy_groups("pole") or "knife" in copy_groups("sword"):
         bad.append(f"copy_groups: the rule's `copy` groups, never the base ({copy_groups('sword')})")
@@ -242,6 +226,23 @@ def selftest() -> list[str]:
             bad.append(f"hero_hw_bare.swap(wide={wide}): shift {row['shift']}, grip {g['ready']['at']}")
         if wide and g["ready"]["at"] != [5.0, 20.0]:
             bad.append(f"hero_hw_bare.swap(wide): the grip moves with the figure ({g['ready']['at']})")
+    keys = [HB.wide_key(r, o, "EVADE") for r, o in (({}, {}), ({"shared_rod": True}, {}), ({}, {"wide": ["EVADE"]}),
+                                                    ({}, {"wide": ["CAST"]}), ({}, {"wide": True}))]
+    if keys != [False, True, True, False, True]:
+        bad.append(f"hero_hw_bare.wide_key: a shared-rod class, or the keys a bare row names (RA-I-110): {keys}")
+    # a kept copy's registration (RA-I-115): the same figure, one with an erased rod's leftover far out one side
+    from gen import hero_hw_types as HT
+    fig = np.zeros((120, 400), bool)
+    fig[20:100, 200:260], fig[30:50, 180:200] = True, True
+    left = np.roll(fig, 12, 1)
+    left[58:60, 20:60] = True
+    iou, shift = HT.register(fig, left, 4.0)
+    if HT._iou(fig, left) >= HT.IOU_MIN or iou < 0.95 or shift != (12, 0):
+        bad.append(f"hero_hw_types.register: bbox to bbox {HT._iou(fig, left):.2f}, laid by the wide search {iou} at {shift}")
+    other = np.zeros((120, 400), bool)
+    other[20:100, 200:230], other[60:100, 230:300] = True, True
+    if HT.register(fig, other, 4.0)[0] >= HT.IOU_MIN:
+        bad.append("hero_hw_types.register: another figure is not passed by a shift")
     lay = {"form": "newclass", "base": "pole", "groups": ["pole", "knife"], "shared": True, "copied": []}
     body = np.zeros((80, 80, 4), np.uint8)
     body[10:70, 20:60, 3] = 255

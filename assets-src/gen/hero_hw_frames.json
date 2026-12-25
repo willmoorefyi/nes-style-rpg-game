@@ -2392,7 +2392,7 @@
  ],
  "reimport": {
   "abyssal_knight": {
-   "doc": "RA-I-102 follow-up (factory bead tf-47s7, 2026-12-24): VICTORY_B's hand-set dropped; the rod is behind the helm and the shoulder as drawn, the short groups and the claw in front by the layer rule (sword and fencing show 0.18)",
+   "doc": "factory task tf-vcd9 (2026-12-24): the fist group's layer row; VICTORY_B's hand-set dropped (the rod is behind the helm as drawn), the short groups and the claw in front by the layer rule",
    "entry": "bb5bfa20fc0dc91bb27a30d84ff359f9aedc69f3",
    "frames": {
     "atk_follow": "c219b3b7.885ad207.4ef6b38f",
@@ -2450,7 +2450,7 @@
     "walk_d": "f677d01a.711da1fc.7dad8491"
    },
    "hold": "23ae698fc4db40f03dd26d5b9af35c158562a141",
-   "id": "ra-i102-abyssal_knight"
+   "id": "tf-vcd9-abyssal_knight"
   },
   "aeronaut": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
@@ -3457,7 +3457,7 @@
    "id": "ra-sr-diver"
   },
   "dragoon": {
-   "doc": "RA-I-102 follow-up (factory bead tf-47s7, 2026-12-24): VICTORY_B's hand-set dropped; the pole is behind the head as drawn, the short groups and the claw in front by the layer rule",
+   "doc": "factory task tf-vcd9 (2026-12-24): the fist group's layer row; VICTORY_B's hand-set dropped (the rod is behind the head as drawn), the short groups and the claw in front by the layer rule",
    "entry": "73d551cd2e4d7219c62025178c66b45ef732be2c",
    "frames": {
     "atk_follow": "0df260f9.d6c074af.32f29067",
@@ -3497,7 +3497,7 @@
     "walk_d": "25265257.711da1fc.d0ffbfd5"
    },
    "hold": "696e21dc82ab8118f675cce0dc16cc8b7d9106ad",
-   "id": "ra-i102-dragoon"
+   "id": "tf-vcd9-dragoon"
   },
   "druid": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",

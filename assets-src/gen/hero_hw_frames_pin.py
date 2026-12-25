@@ -84,9 +84,9 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "dancer_hero": "727e0f6100a90426194cd23920a7ac4972e39c7ab6ab0e3c434274a025fd6848",
                             "blade_dancer": "8403987c8433511ebd04c23fcc659250c66d04680ee12556fbe189442be7c232",
                             "diver": "f846ab59fea82e5fd5a9eb7a4132c7f206507bf8f7c8c1684b4599cf50244723",
-                            "abyssal_knight": "129d6a794523c4c1655d49ddb8088dc1231742a39a57e67f40a445141c30b2b1",   # RA-I-102 / tf-47s7: VICTORY_B behind as drawn (hand-set dropped)
+                            "abyssal_knight": "b9a6edf8085aaf3f58c6a128938a5458c08b422651e12db7ac49bbe4ac942205",   # tf-vcd9: VICTORY_B behind as drawn (hand-set dropped)
                             "landsknecht": "2ccd0a601cb6eeacbdccaf8c376274f4590634261d46727a902d4239008c785a",   # RA-I-102: VICTORY_B behind as drawn (hand-set dropped)
-                            "dragoon": "0dac9c0d513df9addfd605baa14990877db1002d5432ae12d31fdcfbd3febd15",   # RA-I-102 / tf-47s7: VICTORY_B behind as drawn (hand-set dropped)
+                            "dragoon": "14371da774da9e496c865535f1566877c0679bebd9684e7c54460ad9f33c5671",   # tf-vcd9: VICTORY_B behind as drawn (hand-set dropped)
                             "shieldmaiden": "f8411d87bbc8055eebd8c25507079471548ddd5d9fd2571daf973d494f92cfe2",
                             "valkyrie": "c1e06041ead5105b746efa4e28b1118e87e0c85e414ecfce6c97a225822e33cf",
                             "tinker": "e93c26f09150d7735eba56a85233a3ca4e06576204caa2e7bb46cd0313101655",

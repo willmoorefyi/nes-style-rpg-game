@@ -7,7 +7,8 @@
  * choice, 2026-12-23: on a class of `classes` whose base group is this one, the index the class's one rod is held at
  * on the frames of `angles`' animations and of `moves`' attack moves), `layer` (RA-I-102: `{reach, show}`, the
  * group's weapon goes in front of the figure where the base rod is behind it and less than `show` of the first
- * `reach` px of its line would be in view; the one key the `fist` group, a claw, may carry). The importer applies it (assets-src/gen/hero_hw_newgroups.py);
+ * `reach` px of its line would be in view; `width`, for the fist group's claw: a band that many px wide about the
+ * line, from the fist on, in place of the line). The importer applies it (assets-src/gen/hero_hw_newgroups.py);
  * tests/data/sharedRod.test.ts holds the atlas to it.
  */
 import { HOLD_GROUPS } from '../types/weapons.js';
@@ -46,8 +47,6 @@ export function validateSharedRod(s: unknown, groups: Record<string, string[]> |
     need(isObj(row), `${at}: expected an object`);
     const r = row as Record<string, unknown>;
     for (const k of Object.keys(r)) need(KEYS.includes(k), `${at}.${k}: unknown key`);
-    // the fist group (a claw) sits on the drawn fist: the layer is its one rule (the importer applies no other to it)
-    if (name === 'fist') for (const k of Object.keys(r)) need(k === 'layer', `${at}.${k}: the fist group takes only a layer`);
     if (r.mid !== undefined) need(typeof r.mid === 'number' && r.mid >= 0 && r.mid <= 1, `${at}.mid: expected a number from 0 to 1`);
     const turned = new Set<string>();
     for (const k of ['upright', 'level'] as const) {
@@ -77,9 +76,13 @@ export function validateSharedRod(s: unknown, groups: Record<string, string[]> |
     }
     if (r.turn !== undefined) validateTurn(r.turn, `${at}.turn`, animations, need);
     if (r.layer !== undefined) {
-      need(isObj(r.layer), `${at}.layer: expected {reach, show}`);
+      need(isObj(r.layer), `${at}.layer: expected {reach, show, width?}`);
       const l = r.layer as Record<string, unknown>;
-      for (const k of Object.keys(l)) need(k === 'reach' || k === 'show', `${at}.layer.${k}: unknown key`);
+      for (const k of Object.keys(l)) need(k === 'reach' || k === 'show' || k === 'width', `${at}.layer.${k}: unknown key`);
+      if (l.width !== undefined) {
+        need(Number.isInteger(l.width) && (l.width as number) % 2 === 1 && (l.width as number) >= 1 && (l.width as number) <= 15,
+          `${at}.layer.width: expected an odd number of px from 1 to 15`);
+      }
       need(typeof l.reach === 'number' && l.reach > 4 && l.reach <= 80, `${at}.layer.reach: expected px over 4, up to 80`);
       need(typeof l.show === 'number' && l.show > 0 && l.show <= 1, `${at}.layer.show: expected a share over 0, up to 1`);
     }

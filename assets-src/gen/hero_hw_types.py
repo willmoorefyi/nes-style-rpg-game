@@ -88,6 +88,40 @@ def _iou(a: np.ndarray, b: np.ndarray) -> float:
     return float((a & b).sum()) / max(1, int((a | b).sum()))
 
 
+REG_REACH = 48    # native px: how far a kept copy's figure is searched round the base figure's place (RA-I-115)
+
+
+def register(a: np.ndarray, b: np.ndarray, k: float) -> tuple[float, tuple[int, int]]:
+    """(IoU, (dx, dy)): the best IoU of mask `b` laid on mask `a` at one scale by a shift alone, and that shift in
+    render px (`a`'s px (x, y) is `b`'s (x + dx, y + dy)), searched REG_REACH native px either way (`k`: render px a
+    native px). `_iou` fits bbox to bbox, so a leftover of an erased rod far out one side (a level pole through the
+    fist) stretches one figure over the other; here the leftover costs its own px only."""
+    step = max(1, int(round(k / 2)))
+    ax0, ay0, ax1, ay1 = _bbox(a)
+    bx0, by0, bx1, by1 = _bbox(b)
+    x0, y0, x1, y1 = min(ax0, bx0), min(ay0, by0), max(ax1, bx1), max(ay1, by1)
+    sa, sb = a[y0:y1 + 1:step, x0:x1 + 1:step], b[y0:y1 + 1:step, x0:x1 + 1:step]
+    r = int(np.ceil(REG_REACH * k / step))
+    h, w = sa.shape[0] + r, sa.shape[1] + r
+    fa, fb = np.fft.rfft2(sa.astype(np.float32), (h, w)), np.fft.rfft2(sb.astype(np.float32), (h, w))
+    inter = np.rint(np.fft.irfft2(np.conj(fa) * fb, (h, w)))           # inter[dy, dx] = sum a(y, x) b(y + dy, x + dx)
+    na, nb = float(sa.sum()), float(sb.sum())
+    best = (-1.0, 0, (0, 0))
+    for dy in range(-r, r + 1):
+        row = inter[dy % h]
+        for dx in range(-r, r + 1):
+            i = float(row[dx % w])
+            v = (round(i / max(1.0, na + nb - i), 4), -(dx * dx + dy * dy), (dx * step, dy * step))
+            if v > best:
+                best = v
+    return best[0], best[2]
+
+
+def _bbox(m: np.ndarray) -> tuple[int, int, int, int]:
+    ys, xs = np.nonzero(m)
+    return int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
+
+
 def _tidy(m: np.ndarray, k: float) -> np.ndarray:
     """A figure mask without its loose specks: a piece under 2 x 2 native px that does not touch the largest piece,
     or one under 6 x 6 that lies more than 6 native px from it (an erased rod's leftover edge px, a tip drawn in a
@@ -131,11 +165,13 @@ def prep_copy(copy: np.ndarray, lay: dict, tidy: bool = False):
 
 
 def read_copy(copy: np.ndarray, prep, keys: dict, name: str, prior: dict, hidden: bool = False, arms: bool = False,
-              tips: dict | None = None) \
+              tips: dict | None = None, wide: bool = False) \
         -> tuple[dict, list[str], list[str]]:
     """Read one type copy of a job. `keys`: {KEY: {mask (the sword copy's figure), k, raw (its grip, render px),
     kind}}. Returns ({KEY: {x, y (native px in hero_hw's crop frame), angle, length, frac, gaps, iou, drop}}, log,
-    errors)."""
+    errors). `wide` (a new class's copies, RA-I-115): a figure that fails the bbox comparison is laid on the base
+    figure by the wide search (`register`); where that passes, the copy is read in the base figure's frame moved by
+    the shift found (its own bbox holds an erased rod's leftover, so it gives neither the scale nor the place)."""
     from gen import hero_grip as G
     from gen import hero_grip_rod as GR
     from gen import hero_hw as HW
@@ -150,6 +186,16 @@ def read_copy(copy: np.ndarray, prep, keys: dict, name: str, prior: dict, hidden
         sx0, _sy0, _sx1, sy1 = C.bbox(c["mask"])
         x0, _y0, _x1, y1 = C.bbox(m)
         by = (x0 + (c["raw"][0] - sx0) / c["k"] * k, y1 - (sy1 - c["raw"][1]) / c["k"] * k)
+        iou, origin = round(_iou(c["mask"], m), 3), None
+        if wide and not arms and iou < IOU_MIN:      # (a long gun's copy moves the arms: never judged by its figure)
+            w_iou, (dx, dy) = register(c["mask"], m, c["k"])
+            if w_iou >= IOU_MIN:
+                bx, bo = HW._crop_origin(c["mask"], c["k"])
+                k, by, origin = c["k"], (c["raw"][0] + dx, c["raw"][1] + dy), (bx + dx, bo + dy)
+                log.append(f"{name}/{x.lower()}: the figure fits the base's bbox to bbox at IoU {iou} only (a rod's "
+                           f"leftover far out one side); laid on it by the wide search at {dx:+d}, {dy:+d} render px: "
+                           f"IoU {round(w_iou, 3)}")
+                iou = round(w_iou, 3)
         try:
             g = GR.find(copy, fg, boxes[x], c["kind"], k, f"{name}/{x.lower()}", prior.get(x.lower()), own=m,
                         known=None if c["kind"] == "drop" or arms else by, hidden=hidden, tip=(tips or {}).get(x))
@@ -157,7 +203,7 @@ def read_copy(copy: np.ndarray, prep, keys: dict, name: str, prior: dict, hidden
             errors.append(str(e))
             continue
         log += g["log"]
-        ox, oy = HW._crop_origin(m, k)
+        ox, oy = origin or HW._crop_origin(m, k)
         q = g["drop"] or (g["grips"][0] if g["grips"] else None)
         if q is None:
             errors.append(f"{name}/{x.lower()}: no grip read")
@@ -165,7 +211,7 @@ def read_copy(copy: np.ndarray, prep, keys: dict, name: str, prior: dict, hidden
         out[x] = {"x": (q["x"] - ox) / k + 1, "y": (q["y"] - oy) / k + 1, "angle": float(q["angle"]),
                   "length": float(g["length"]), "frac": g.get("frac"), "gaps": g.get("gaps", 0),
                   "over_len": g.get("over_len"), "behind": g.get("behind", 0.0),
-                  "iou": round(_iou(c["mask"], m), 3), "drop": bool(g["drop"])}
+                  "iou": iou, "drop": bool(g["drop"])}
     return out, log, errors
 
 
@@ -234,7 +280,7 @@ def type_grips(cls: str, rec: dict, by_job: dict, ctx: dict, grips: dict, log: l
                 tips = ({x: (NCP.FORWARD if arms else c2["angle"]) for x, c2 in mine.items() if c2["kind"] != "drop"}
                         if new and (arms or rec.get("base", "sword") != "sword") else None)
                 reads[t], logs[t], bad = read_copy(c, preps[t], mine, f"{cls}/{job}/{t}", HW.PRIOR, hidden=new,
-                                                   arms=arms, tips=tips)
+                                                   arms=arms, tips=tips, wide=new)
                 logs[t] += [f"type copy: {e}" for e in bad]
             if not sword_fix(keys, reads, grips, log, cls):
                 break
@@ -477,12 +523,15 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
                 row["mid"] = HEAVY_MID      # a two-handed swing: the staff held near its butt, as the mages' drawn heavy keys
             rows[name][n] = row
     layers = {name: r["layer"] for name, r in shared.items() if r.get("layer")} if base != "mount" else {}
-    layers.update(NG.fist_layer(scheme or {}, rules))      # a claw: no rule but the layer (factory bead tf-47s7)
+    if is_shared and base not in ("mount", "fist") and (rules.get("fist") or {}).get("layer"):
+        layers["fist"] = rules["fist"]["layer"]     # tf-vcd9: a claw sits on the base grip (no derived rule), on its own layer
     if layers:
         # RA-I-102: a short derived group goes in front where the base rod is behind and the weapon would be hidden
         from gen import hero_hw as HW
         from gen import hero_hw_newlayer as NL
-        for n in sorted(NL.apply(cls, rows, frames, grips, layers, own, NL.walk_frames(), log)):
+        # tf-vcd9: a claw is drawn on a move's frames only when it plays the move
+        skip = {"fist": NL.unplayed(cls, names, [f for g, fs, _t in GROUPS_C if g == "fist" for f in fs])} if "fist" in layers else {}
+        for n in sorted(NL.apply(cls, rows, frames, grips, layers, own, NL.walk_frames(), log, skip)):
             if n not in masks:
                 # the base grip is behind, so the importer cut no fist for it: the fist is cut here as a front grip's
                 # (hero_hw_over.frame_mask does the same for a named fist), else the short weapon lies over the hand
