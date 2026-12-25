@@ -8,7 +8,7 @@
 - **Overworld and temple:** static, with a seeded encounter simulation and renders.
 - **Systems, story and balance:** code and data review, plus throwaway tests.
 
-The bar is what an average modern RPG player expects. Classic FF names and lines are fine (personal game). Evidence lives in `/tmp/playtest2/{browser,town,overworld,systems}/`, which is local and not committed.
+The bar is what an average modern RPG player expects. Classic names and lines of the series are fine (personal game). Evidence lives in `/tmp/playtest2/{browser,town,overworld,systems}/`, which is local and not committed.
 
 **Severity:**
 - **B:** blocker
@@ -42,13 +42,13 @@ The bar is what an average modern RPG player expects. Classic FF names and lines
 
 | ID | Sev | Issue | Where / evidence | Src |
 |---|---|---|---|---|
-| B1 | M | **Garland is trivial, and his encounter is easy to sidestep.** <ul><li>At FF1's stats, a level-1 Fight-only party killed him in 4 rounds while taking 10 damage. At level 2 with one member dead, 3 rounds.</li><li>His "attacks grow fiercer" phase changes nothing.</li><li>Talking to him does nothing.</li><li>The trigger is one tile at (11,6). The side tiles and the princess can be reached without the fight.</li></ul> | `enemies.yaml` garland; `temple-of-fiends`; `120_garland_fight.png` | BR-5, SY-10, OW-5, BR-11 |
+| B1 | M | **Garland is trivial, and his encounter is easy to sidestep.** <ul><li>At the original's stats, a level-1 Fight-only party killed him in 4 rounds while taking 10 damage. At level 2 with one member dead, 3 rounds.</li><li>His "attacks grow fiercer" phase changes nothing.</li><li>Talking to him does nothing.</li><li>The trigger is one tile at (11,6). The side tiles and the princess can be reached without the fight.</li></ul> | `enemies.yaml` garland; `temple-of-fiends`; `120_garland_fight.png` | BR-5, SY-10, OW-5, BR-11 |
 | B2 | m | **A retargeted attack announces the dead target, and the animation and Miss float aim at the first living enemy instead of the real target.** | `BattleStateMachine.peekNextAction`; `BattleAnimationController.findTargetSprite`; `89_run_after.png` | SY-4, BR-7 |
 | B3 | p | **Spells are announced twice, first by id ("casts fire!"), then "casts FIRE!".** Items say "uses item!". | `peekNextAction` `spellName = spellId` | SY-8, BR-8, BR-9 |
 | B4 | p | **Heal and buff messages are wrong.** <ul><li>Heals report the raw roll, not what was healed ("recovers 24 HP" for a 1-HP gap).</li><li>The fallen-target line uses the target as its subject.</li><li>A buff on an ally who fell earlier in the round spends the charge silently.</li><li>Tenses are mixed ("recovered 8 HP" next to "recovers 24 HP!").</li></ul> | `SpellExecutor.ts:142-149, 213-219` | SY-5, SY-6, BR-9 |
 | B5 | m | **Two members can queue the same last item.** The second gets "Item not in inventory". | `BattleScene.showItemUI`; `battle-edges.test.ts` | SY-7 |
 | B6 | p | **Enemy attack animations find the target hero by name,** so duplicate typed names animate the wrong hero. | `BattleAnimationController.ts:225` | SY-9 |
-| B7 | p | **Turn order is sorted by agility, not shuffled as in FF1,** so Warriors always act after goblins. The tie-break calls the RNG inside the sort comparator. | `TurnOrder.ts` | SY-11 |
+| B7 | p | **Turn order is sorted by agility, not shuffled as in the original,** so Warriors always act after goblins. The tie-break calls the RNG inside the sort comparator. | `TurnOrder.ts` | SY-11 |
 | B8 | m | **Blind and silence have no effect.** It shows in later acts (MUTE, DARK). | `SpellExecutor.ts:88`; `CombatStats` | SY-12 |
 | B9 | m | **Difficulty is inverted.** <ul><li>Temple packs of 3–4 skeletons nearly wipe a level-2 party.</li><li>Temple encounters come every 5–10 steps.</li><li>The Thief escaped 8 out of 8 times.</li></ul> | live log | BR-6 |
 | B10 | m | **Ally targeting is unclear.** The target cursor and the active-member cursor are the same yellow ▶, and item targeting defaults to the first member, not the most hurt. | `93_item_target.png` | BR-10 |
@@ -87,7 +87,7 @@ The bar is what an average modern RPG player expects. Classic FF names and lines
 | N1 | p | **Naming and class select are rough.** <ul><li>Up from End jumps to "1".</li><li>The header doesn't show the class being named.</li><li>Back resets the class cursor.</li><li>No character preview.</li></ul> | `04_name_del.png` | BR-36 |
 | N2 | p | **The opening is 4 pages of text on black.** | `14_open_2.png` | BR-35 |
 | T1 | m | **The bridge gate message doesn't change after the King orders the repair.** | overworld gates | BR-31 |
-| T2 | m | **The rescue is narration only.** The princess vanishes without a word, the full heal and revive is silent, and the party is left in the temple with encounters on. FF1 warps you to the castle. | `cutscenes.yaml` `garland_defeated`; `122_post_garland.png` | SY-22, BR-34 |
+| T2 | m | **The rescue is narration only.** The princess vanishes without a word, the full heal and revive is silent, and the party is left in the temple with encounters on. The original warps you to the castle. | `cutscenes.yaml` `garland_defeated`; `122_post_garland.png` | SY-22, BR-34 |
 | T3 | m | **Directions don't match the map.** The King says "beyond the forest to the north-west"; the road crosses open grass. The east gate guard says "around the bay". | castle-2f King; `east_gate_guard` | OW-8, TN-9 |
 | T4 | m | **The princess's maid says she is "resting"** while the princess stands in the throne room. | castle-2f `princess_maid` | TN-5, BR-32 |
 | T5 | m | **A market vendor announces the bridge builders before the King has ordered them** (keyed on PRINCESS_RESCUED, not INTRO_COMPLETE). | `cornelia.py:286-288` | TN-6 |
@@ -133,6 +133,6 @@ The bar is what an average modern RPG player expects. Classic FF names and lines
 
 ## Triage defaults (orchestrator)
 
-1. **B1 Garland:** adopt the tougher variant already simulated in T4 (240 HP, attack 16, 2 hits, no weakness), plus talk-to-fight and a 3-wide trigger. This departs from the FF1 baseline because live play shows FF1's Garland fails the "real check" a modern player expects. The re-measured balance bounds go into `tests/balance/garland.test.ts`. It is reported to the user.
+1. **B1 Garland:** adopt the tougher variant already simulated in T4 (240 HP, attack 16, 2 hits, no weakness), plus talk-to-fight and a 3-wide trigger. This departs from the original's baseline because live play shows the original's Garland fails the "real check" a modern player expects. The re-measured balance bounds go into `tests/balance/garland.test.ts`. It is reported to the user.
 2. **Severity:** every M and m is fixed. The p items are fixed where cheap. Paid-art items (W1 a new temple icon, W8 stone debris, M7 gate art, W15) are attempted only within budget (25 of 100 used) and otherwise recorded.
-3. **T2 rescue:** after the cutscene, warp the party to Cornelia Castle (FF1 behaviour), with the princess saying a line before she leaves.
+3. **T2 rescue:** after the cutscene, warp the party to Cornelia Castle (the original's behaviour), with the princess saying a line before she leaves.

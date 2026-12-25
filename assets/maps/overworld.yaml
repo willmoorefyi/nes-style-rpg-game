@@ -8230,7 +8230,7 @@ vehicles:
 encounterRate:
   min: 15
   max: 30
-# FF1 Coneria-field formations (docs/FIX_PLAN_PENINSULA.md T4 §1.6); the legacy map has no zones, no pirates
+# The Coneria-field formations of the original (docs/FIX_PLAN_PENINSULA.md T4 §1.6); the legacy map has no zones, no pirates
 encounters:
   - groups: [{id: goblin, min: 3, max: 5}]
     weight: 5

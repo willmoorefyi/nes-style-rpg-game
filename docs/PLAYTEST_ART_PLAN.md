@@ -10,7 +10,7 @@ renders. **No Bedrock or Gemini call, no budget block.**
 - R1 "Too many character sprites are the hero sprites. I don't want them to be that common. Let's generate more random
   townsfolk to replace them."
 - R2 "There are no elves in elfheim ... we need some 'elf' NPC characters."
-- R3 "'brooms' are black wizards, not brooms, in matoya's cave" (Matoya's enchanted brooms talk in FF1; they need a
+- R3 "'brooms' are black wizards, not brooms, in matoya's cave" (Matoya's enchanted brooms talk in the original; they need a
   broom that hops / sweeps).
 - R4 "the ship has no 'down' or 'up' poses" (the field ship has only its side view; it should get a back view,
   sailing up, and a front view, sailing down, as the airship did in pass AV).

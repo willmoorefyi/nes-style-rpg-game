@@ -4,7 +4,7 @@
 
 This SOP builds review sheets of how each classic hero holds every weapon family it can equip in battle. An adversarial reviewer checks them, data-only fixes follow, and the result is published as flat PNGs for the user. The run makes at most 2 review passes and one fix round, and it always publishes. The user's sign-off is the final gate; the internal review only decides what is ready to show.
 
-Use it for a pass HW weapon-pose batch in a `hw-*` worktree of the FF1 game. Angles follow the handoff convention: 0 = screen-left, 90 = up, 180 = right, 270 = down.
+Use it for a pass HW weapon-pose batch in a `hw-*` worktree of the game. Angles follow the handoff convention: 0 = screen-left, 90 = up, 180 = right, 270 = down.
 
 ## Parameters
 

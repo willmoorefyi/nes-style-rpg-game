@@ -15,6 +15,8 @@
  * the Ashen Queen 99.7 / 93.3 -> 89 / 96.7 %. It is a reference beside the ATB numbers, no longer a target.
  * Re-baselined at abilities step A3: boss HP by stage was refitted to the ATB battle's `skilled` policy (3.0 / 3.0 / 4.2 /
  * 2.6 at stages 3 / 4 / 5 / 8), so this turn-based path, which Remix no longer plays, is much harder (Lich 8.7 %).
+ * Re-baselined at the boss refit of 2026-12-24 (`bossHp` 5.4 at stage 5, 3.6 at stages 6 to 8): the Ashen Queen 36.3 / 77.3
+ * -> 24.7 / 64.7 % in 7 / 6 rounds (was 5 / 5), the Tusk King and Lord Nocturne 100 % in 10 / 9 rounds (was 7 / 7 and 8 / 7).
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { installRemix, remixParty } from '../helpers/remixKits.js';

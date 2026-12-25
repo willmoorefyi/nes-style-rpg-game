@@ -4,6 +4,7 @@ import { Inventory } from '../../src/entities/Inventory.js';
 import { GameFlags } from '../../src/core/GameFlags.js';
 import type { CharacterSaveData, SaveData } from '../../src/types/index.js';
 import { loadRealRegistries } from '../helpers/realData.js';
+import { saveKey } from '../../src/core/storageKeys.js';
 
 beforeAll(loadRealRegistries);
 
@@ -47,7 +48,7 @@ const PRE_T4_SAVE: SaveData = {
 describe('T4 save rules (revision 16): a save with charges over the class table', () => {
   beforeEach(() => {
     for (const k of Object.keys(store)) delete store[k];
-    store.ff1_save_0 = JSON.stringify(PRE_T4_SAVE);
+    store[saveKey(0)] = JSON.stringify(PRE_T4_SAVE);
   });
 
   it('R0 (S5): a save without a location summarises as Cornelia, with its members and gold', () => {
@@ -67,7 +68,7 @@ describe('T4 save rules (revision 16): a save with charges over the class table'
     expect(loaded.vehicles).toEqual([]);
     expect(SAVE_VERSION).toBe(6);
     SaveManager.save(1, loaded.party, new Inventory(), new GameFlags(), 'cornelia', { x: 0, y: 0 }, 0);
-    expect(JSON.parse(store.ff1_save_1).version).toBe(6);
+    expect(JSON.parse(store[saveKey(1)]).version).toBe(6);
     warn.mockRestore();
   });
 
@@ -101,7 +102,7 @@ describe('T4 save rules (revision 16): a save with charges over the class table'
   });
 
   it('never lowers a saved level whose XP is short of the original\'s table', () => {
-    store.ff1_save_0 = JSON.stringify({
+    store[saveKey(0)] = JSON.stringify({
       ...PRE_T4_SAVE,
       party: { gold: 0, members: [member('FGHTR', 'warrior', 10, 10000, [0, 0, 0, 0, 0, 0, 0, 0])] },
     });

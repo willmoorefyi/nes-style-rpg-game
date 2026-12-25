@@ -3,7 +3,7 @@
  *
  *   npm run grind-fit -- --base docs/steps_orig_base.json        the base figures (every stage's point, gold, grind)
  *   npm run grind-fit -- --estimate [--variant A|B] [--json F]  the feasibility fit on today's data, weighted as plan
- *                                                                3.4 says (FF1's chances and FF1-length walks)
+ *                                                                3.4 says (the original's chances and original-length walks)
  *   npm run grind-fit -- --check docs/steps_orig_base.json       every point within ±0.5 and gold within ±15 % (S-3)
  *
  * The curve is run once with a trace (questCurveTrace.ts); every fit is a replay of that trace, so a grind vector
@@ -100,7 +100,7 @@ function fitReal(stages: string[], baseFile: string): void {
 function estimate(variant: string): void {
   const t = loadTravelTargets(root);
   const w = ctx.world.maps.get(ctx.world.worldMap)!;
-  // 3.4 world factors: FF1 / today over each region's legs (Melmond - Crescent is exempt, ruled 2026-11-28)
+  // 3.4 world factors: The original / today over each region's legs (Melmond - Crescent is exempt, ruled 2026-11-28)
   const LEG_REGION: Record<string, string> = {
     'cornelia-temple': 'a1', 'cornelia-pravoka': 'a1', 'cornelia-matoya': 'a1', 'pravoka-matoya': 'a1',
     'pravoka-elfheim': 'elf', 'elfheim-marsh': 'elf', 'elfheim-keep': 'elf', 'elfheim-dwarf': 'elf',
@@ -119,7 +119,7 @@ function estimate(variant: string): void {
   const PREFIX: Record<string, string> = { a1: 'a1', elf: 'elf', ert: 'earth', fir: 'fire', ord: 'ordeal', wat: 'water', wnd: 'wind' };
   const regionOf = (zoneId: string | undefined): string => PREFIX[(zoneId ?? 'a1').split('_')[0]] ?? 'a1';
   const zoneOf = (map: MapData, table: readonly EncounterEntry[]) => (map.encounterZones ?? []).find((z) => z.encounters === table);
-  // dungeons: FF1 / today story and cells per dungeon, and every map's chance (table 4.3)
+  // dungeons: The original / today story and cells per dungeon, and every map's chance (table 4.3)
   const dmap = new Map<string, { story: number; cells: number; clear: number; todayCells: number }>();
   for (const d of t.dungeons) {
     if (d.id === 'earth_cave_vampire') continue;
@@ -130,7 +130,7 @@ function estimate(variant: string): void {
     }
   }
   const chance = (map: MapData): number | undefined => t.chances.maps[map.id];
-  // variant M: B (the clear tour) for the dungeons whose FF1-size exploration over-levels in variant A, A elsewhere
+  // variant M: B (the clear tour) for the dungeons whose original-size exploration over-levels in variant A, A elsewhere
   const MIXED_B = new Set(t.dungeons.filter((d) => (opt('--b-dungeons') ?? 'marsh_cave,waterfall_cave,sea_shrine,mirage_sky')
     .split(',').includes(d.id)).flatMap((d) => d.maps));
   const NEW_TABLE: Record<string, string> = { 'waterfall-cave': 'wat_isles', 'giant-tunnel': 'ert_badlands' };

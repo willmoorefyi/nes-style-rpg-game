@@ -13,7 +13,7 @@ This plan works through the defect list in `docs/PLAYTEST_PENINSULA_2026-11-13.m
 | T1 | Blockers: the act can be started, completed and restarted | NG-1, NG-2 (reset + Retry battle), ST-1, ST-2, plus the same-root or same-flow ST-3, ST-4, ST-5, MS-4 (stale slots) |
 | T2 | Major engine and UX bugs | NG-3, NG-4, BA-1, BA-2, MS-1, MS-2, MS-3, MS-4 (feedback), EB-2, CT-2, CT-3, IN-1, IN-2 |
 | T3 | Major map work | CT-1 (10 house interiors), CT-6, OW-1, OW-2, OW-4, OW-5, OW-15, OW-11 (tomb) |
-| T4 | Balance on the FF1 baseline | NG-5, EB-1, EB-3 … EB-10 |
+| T4 | Balance on the original's baseline | NG-5, EB-1, EB-3 … EB-10 |
 | T5 | Minors | everything at severity m, following the triage defaults |
 | T6 | Polish and the presentation decisions | every p, plus MS-7, BA-8, TF-3, CT-9, OW-8, OW-9 (paid art) |
 
@@ -226,7 +226,7 @@ Root causes are from the playtest; the implementer re-verifies each one before c
 - **MS-3: field CURE and Tent.**
   - Field CURE uses the same heal formula as battle CURE (share one function) and doesn't affect fallen allies. It reports "X recovers N HP" or "No effect."
   - With no usable field spells, the field magic screen says so instead of doing nothing.
-  - Tent and Cabin don't revive the fallen (revival is Phoenix Down's job, as in FF1).
+  - Tent and Cabin don't revive the fallen (revival is Phoenix Down's job, as in the original).
   - Tests included.
 - **MS-4, the rest: "Save greyed out in the streets".** Find why the field menu disables Save on town maps; `canSave` defaults to true. Town and castle maps allow saving; the Temple doesn't. Test the menu's enabled state per map.
 
@@ -298,7 +298,7 @@ Root causes are from the playtest; the implementer re-verifies each one before c
   - The constructor fills charges to max.
   - On level-up, current charges rise by however much the max rose.
   - On learn, a spell level is set to max only if this is the first spell known at that level.
-  - Keep the current charge table; T4 brings in FF1's per-class numbers.
+  - Keep the current charge table; T4 brings in the original's per-class numbers.
   - Fix `MagicShopScene` so it doesn't take gold before `learnSpell` succeeds.
   - Tests: a new mage; a Lv1 mage levelled to 5 who then learns a level-2 spell; a full spell level costs no gold.
 - **MS-1.** Add a single `slotOf(item) = item.slot ?? (type === 'weapon' ? 'weapon' : 'armor')` helper, plus `Character.canEquipIn(slot, item)`. Use them in `EquipScene` (check before unequipping), in `Character.equip`, and in `DebugScenarioLoader`, which currently never equips weapons or body armour.
@@ -938,7 +938,7 @@ Peaks: 12 variants, anchor spread 13.1 px; foothills 100 %; fidelity: every wild
   - **T6:** split `layouts/overworld.py` (536 lines), `layouts/interiors.py` (509) and `map_checks.py` (435).
   - **Second pass:** the stray-pixel line beside the opened chest in the fisher's cottage, and the HUD's 5-character name truncation.
 
-## T4: Balance on the FF1 baseline
+## T4: Balance on the original's baseline
 
 **Defects:**
 - NG-4, the charge-table half (T2 kept the old table);
@@ -949,15 +949,15 @@ Peaks: 12 variants, anchor spread 13.1 px; foothills 100 %; fidelity: every wild
 
 EB-11 is context.
 
-**Binding decision** (playtest triage): "Use the original FF1 numbers as the tuning baseline for XP, gold, spell power, status hit rates and starting gold." EB-10 and BA-10 fall under the same baseline: enemy damage varies, formations hold 1 to 9 enemies, and enemies prefer the front slots.
+**Binding decision** (playtest triage): "Use the original's numbers as the tuning baseline for XP, gold, spell power, status hit rates and starting gold." EB-10 and BA-10 fall under the same baseline: enemy damage varies, formations hold 1 to 9 enemies, and enemies prefer the front slots.
 
 **Approach.**
-- Port FF1's (NES, 1987) formulas and act-1 numbers.
-- Map the game's enemies onto their FF1 counterparts, and keep the game's own content: names, classes, the Knight-house chest and the art.
-- Deviate from FF1 only where the target needs it. There is one such deviation, Garland (§2.1).
+- Port the original's (NES, 1987) formulas and act-1 numbers.
+- Map the game's enemies onto their counterparts in the original, and keep the game's own content: names, classes, the Knight-house chest and the art.
+- Deviate from the original only where the target needs it. There is one such deviation, Garland (§2.1).
 - Numbers I'm not sure of are marked **(≈)**, each with the value to use.
 
-**Target.** A fresh party at the level expected for Garland (about L2–L4 after an hour of play in FF1):
+**Target.** A fresh party at the level expected for Garland (about L2–L4 after an hour of play in the original):
 - wins most of the time with sensible play;
 - loses with careless play.
 
@@ -967,48 +967,48 @@ The scratch simulation in §6 sets the numbers.
 
 ### 0. Summary of the model
 
-| Area | Today | T4 (FF1) |
+| Area | Today | T4 (the original) |
 |---|---|---|
 | Physical damage | `atk − def + rand(1..level)` (enemies use level 1, so there is no variance); one hit; flat 80 % hit; crit 1/32 | Per hit: `rand(A, 2A) − absorb` (min 1). `A = weapon + ⌊STR/2⌋` for party members; for enemies, `A` is their `attack`. Hits per attack: `1 + ⌊hit%/32⌋` for the party, `hits` for enemies. Hit chance: `(168 + hit% − evade) / 200`, with +40 against a sleeping or paralysed target. Crit chance: `crit / 200`; a crit adds one more `rand(A, 2A)` that ignores absorb |
 | Party hit% | none | Class base + growth per level + weapon `hit` |
 | Party evade | none | `48 + AGI − armour weight`, plus the RUSE and INVS buffs |
 | Enemy evade | none | Data field `evade`, plus the LOCK debuff |
-| Magic damage | `power × INT / targetINT` (FIRE 300–600) | `rand(E, 2E)`, where `E` is the spell's `power`. Weak: `E × 1.5`. Resistant: damage halved. If the spell connects (`(148 + accuracy − MDef) / 200`), damage doubles. INT is not used (as in FF1). FIRE does 10–20, or 20–40 when it connects |
+| Magic damage | `power × INT / targetINT` (FIRE 300–600) | `rand(E, 2E)`, where `E` is the spell's `power`. Weak: `E × 1.5`. Resistant: damage halved. If the spell connects (`(148 + accuracy − MDef) / 200`), damage doubles. INT is not used (as in the original). FIRE does 10–20, or 20–40 when it connects |
 | Heal | `power × INT / 4` (CURE about 112) | `rand(E, 2E)`. CURE heals 16–32, CUR2 33–66, HEAL 12–24 each |
-| Status spells | always hit; last forever | Hit on `(148 + accuracy − MDef) / 200`. A sleeping or paralysed actor loses its turn, then wakes if `rand(0..80) < currentHP` **(≈)**. Damage doesn't wake (FF1) |
+| Status spells | always hit; last forever | Hit on `(148 + accuracy − MDef) / 200`. A sleeping or paralysed actor loses its turn, then wakes if `rand(0..80) < currentHP` **(≈)**. Damage doesn't wake (the original) |
 | RUSE / INVS / LOCK / FOG / TMPR | values stored, never read | RUSE +80 evade (self), INVS +40 evade, LOCK −20 enemy evade, FOG +8 absorb, TMPR +14 attack, all read by the formulas above |
 | Run | `50 + (party AGI − enemy AGI)/2` | Per runner: succeeds if `rand(0 .. level+15) < LUCK`. A Lv1 Thief escapes 88 % of the time, a Lv1 Warrior 29 % |
-| Enemy targeting | uniform over the living | Slot weights 4/2/1/1 over the living, in party order (FF1: 50/25/12.5/12.5 %) |
-| XP curve | `25·lvl^2.6` (151 XP for Lv2) | FF1 table (40 XP for Lv2, 196 for Lv3, 547 for Lv4, …) |
-| Level-up | full heal | +max-HP gain only (FF1) |
-| Spell charges | one table for every class | Per-class FF1-style tables in `classes.yaml`. Classes with no spells have no charges |
+| Enemy targeting | uniform over the living | Slot weights 4/2/1/1 over the living, in party order (the original: 50/25/12.5/12.5 %) |
+| XP curve | `25·lvl^2.6` (151 XP for Lv2) | The original's table (40 XP for Lv2, 196 for Lv3, 547 for Lv4, …) |
+| Level-up | full heal | +max-HP gain only (the original) |
+| Spell charges | one table for every class | Per-class classic-style tables in `classes.yaml`. Classes with no spells have no charges |
 | Starting gold | 100 | 400 |
-| Spell price | 100 × spell level | FF1 by level: 100 / 400 / 1500 / 4000 / 8000 / 20000 / 45000 / 60000 |
+| Spell price | 100 × spell level | The original by level: 100 / 400 / 1500 / 4000 / 8000 / 20000 / 45000 / 60000 |
 | Formations | fixed lists of at most 2 | Groups with min–max counts, at most 9 enemies, regional zones |
 
 ---
 
 ### 1. Data changes
 
-### 1.1 `enemies.yaml`: act-1 enemies mapped to FF1
+### 1.1 `enemies.yaml`: act-1 enemies mapped to the original
 
 New optional fields: `accuracy`, `evade`, `hits` (default 1) and `crit` (out of 200, default 1). `stats.magicDefense` is now used.
 
-| Game id (keep the name) | FF1 counterpart | HP | attack | accuracy | hits | defense | evade | magicDefense | agility | xpReward | goldReward | Elements / family | Notes |
+| Game id (keep the name) | The original's counterpart | HP | attack | accuracy | hits | defense | evade | magicDefense | agility | xpReward | goldReward | Elements / family | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `goblin` (Goblin) | IMP | 8 | 4 | 2 | 1 | 4 | 6 | 16 | 6 (was 4) | 6 | 6 | weak fire (game's own; FF1 IMP has none) | was HP 20, 6 XP |
+| `goblin` (Goblin) | IMP | 8 | 4 | 2 | 1 | 4 | 6 | 16 | 6 (was 4) | 6 | 6 | weak fire (game's own; the original's IMP has none) | was HP 20, 6 XP |
 | **new** `gr_imp` (Gr.Imp) | GrIMP | 16 | 8 | 4 (≈) | 1 | 6 | 9 | 23 (≈) | 7 | 18 | 18 | weak fire | sprite `gr_imp`, a palette swap of `goblin` |
 | `wolf` (Wolf) | WOLF | 20 | 8 | 5 (≈) | 1 | 0 | 36 (≈) | 28 (≈) | 12 (was 7) | 24 | 6 | weak fire, resist ice, `were` (keep) | was HP 15 |
 | **new** `gr_wolf` (Gr.Wolf) | GrWOLF | 72 | 14 | 18 (≈) | 1 | 0 | 36 (≈) | 46 (≈) | 14 | 93 | 22 | `were` | east pocket only (rare); palette swap of `wolf` |
 | `skeleton` (Skeleton) | BONE | 10 | 10 | 9 (≈) | 1 | 12 | 12 (≈) | 17 (≈) | 6 | 9 | 3 | weak fire, resist ice, `undead` (HARM works) | was HP 30 |
-| `pirate` (Pirate) | PIRATE | 6 | 8 | 2 (≈) | 1 | 0 | 6 (≈) | 15 (≈) | 6 | 40 | 40 | weak lightning (keep) | **removed from the act-1 tables** (FF1: Pravoka); kept for later acts |
-| `garland` (Garland) | GARLAND | **240** (FF1 106) | **16** (FF1 15) | 15 (≈) | **2** (FF1 1) | 10 | 12 (≈) | 15 (≈) | 8 | 130 | 250 | **no weakness** (FF1 has none; today's `weakness: lightning` goes) | see §2.1. Keep `bossPhases` (message only; see ST-6 below) |
+| `pirate` (Pirate) | PIRATE | 6 | 8 | 2 (≈) | 1 | 0 | 6 (≈) | 15 (≈) | 6 | 40 | 40 | weak lightning (keep) | **removed from the act-1 tables** (the original: Pravoka); kept for later acts |
+| `garland` (Garland) | GARLAND | **240** (the original 106) | **16** (the original 15) | 15 (≈) | **2** (the original 1) | 10 | 12 (≈) | 15 (≈) | 8 | 130 | 250 | **no weakness** (the original has none; today's `weakness: lightning` goes) | see §2.1. Keep `bossPhases` (message only; see ST-6 below) |
 
 **Unchanged structure:** `str`, `int`, `vit` and `luck` stay in `stats`, but no formula reads them for enemies. Set `intelligence` to 1.
 
-**Optional:** enemies from later acts (FF1 counterpart, values ≈, so later acts start on the same scale). None of them is in act 1. Do this only if debug scenarios and tests stay green.
+**Optional:** enemies from later acts (the original's counterpart, values ≈, so later acts start on the same scale). None of them is in act 1. Do this only if debug scenarios and tests stay green.
 
-| id | FF1 counterpart | HP | attack | defense | XP | gold |
+| id | The original's counterpart | HP | attack | defense | XP | gold |
 |---|---|---|---|---|---|---|
 | `ogre` | OGRE | 100 | 18 | 10 | 195 | 195 |
 | `troll` | TROLL | 184 | 24 | 12 | 621 | 621 |
@@ -1030,7 +1030,7 @@ New optional fields:
 - weapons: `hit` (hit% bonus) and `crit` (out of 200);
 - armour: `weight` (the evade penalty).
 
-| id | attack / defense | hit | crit (FF1 index bug, ≈) | weight | price | usableBy changes |
+| id | attack / defense | hit | crit (the original's index bug, ≈) | weight | price | usableBy changes |
 |---|---|---|---|---|---|---|
 | `wooden_nunchaku` | 12 | 0 | 1 | – | 10 | – |
 | `small_knife` | 5 | 10 | 2 | – | 5 | – |
@@ -1043,7 +1043,7 @@ New optional fields:
 | `iron_sword`, `mythril_*` and the rest | as now | 10 (≈) | 10–20 (≈) | – | as now | – |
 | `cloth` | 1 | – | – | 2 | 10 | all (as now) |
 | `robe` | 2 | – | – | 2 | 20 | mages (as now) |
-| `leather_armor` (FF1 Wooden Armor) | 4 | – | – | 8 | 50 | **+ monk** (EB-8) |
+| `leather_armor` (the original's Wooden Armor) | 4 | – | – | 8 | 50 | **+ monk** (EB-8) |
 | `chain_mail` | 15 | – | – | 15 | 80 | – |
 | `iron_armor` | 24 | – | – | 23 | 800 | – |
 | `mythril_armor` / `mythril_mail` / `dragon_armor` | as now | – | – | 33 / 8 / 10 (≈) | as now | – |
@@ -1052,7 +1052,7 @@ New optional fields:
 | `iron_helm` / `mythril_helm` | as now | – | – | 3 / 3 (≈) | as now | – |
 | `tent` | – | – | – | – | **75** (was 250) | – |
 | `cabin` | – | – | – | – | **250** (was 500) | – |
-| `potion`, `antidote`, `soft` | – | – | – | – | 60 / 75 / 800 (already FF1) | – |
+| `potion`, `antidote`, `soft` | – | – | – | – | 60 / 75 / 800 (already the original) | – |
 
 Body armour (`leather_armor`, `chain_mail`, …) gets an explicit `slot: armor`, so the Monk rule "no body armour" is a clear slot check.
 
@@ -1062,7 +1062,7 @@ New optional fields:
 - `accuracy`, used in the connect and status roll; the default is 24;
 - `price`; when it is absent, the per-level table applies.
 
-`power` is now FF1's effectivity. For buff and debuff spells, `power` is the amount.
+`power` is now the original's effectivity. For buff and debuff spells, `power` is the amount.
 
 | id | level | power (was) | accuracy | price | Notes |
 |---|---|---|---|---|---|
@@ -1100,7 +1100,7 @@ New fields:
 - `magicDefense: {base, growth}`, used when enemies cast at the party;
 - `spellCharges`: step breakpoints `[[level, [l1..l8]], …]`. A value holds until the next breakpoint, and a missing class means no charges.
 
-`baseStats` and `statGrowth` stay as they are: they are the game's own and close to FF1's.
+`baseStats` and `statGrowth` stay as they are: they are the game's own and close to the original's.
 
 | Class | hitPercent base / growth | magicDefense base / growth (≈) | spellCharges (level: L1, L2, …) |
 |---|---|---|---|
@@ -1110,19 +1110,19 @@ New fields:
 | red_mage, red_wizard | 7 / 2 | 20 / 2 | 1: [2]; 3: [3]; 4: [3,1]; 5: [4,1]; 6: [4,2]; 7: [5,2,1]; 9: [5,3,2]; 10: [6,3,2,1]; 13: [6,4,3,2,1]; 16: [7,5,4,3,2,1]; 20: [8,6,5,4,3,2,1]; 30: [9,8,7,6,5,4,3]; 40: [9,9,9,8,7,6,5]; 50: [9,9,9,9,9,8,7] (≈) |
 | white_mage, black_mage, both wizards | 5 / 1 | 20 / 2 | 1: [2]; 2: [3]; 3: [3,1]; 4: [4,2]; 5: [4,2,1]; 6: [5,3,2]; 7: [5,3,2,1]; 8: [6,4,3,2]; 9: [6,4,3,2,1]; 10: [7,5,4,3,2]; 11: [7,5,4,3,2,1]; 13: [8,6,5,4,3,2,1]; 15: [9,7,6,5,4,3,2,1]; 20: [9,9,8,7,6,5,4,3]; 30: [9,9,9,9,8,7,6,5]; 40: [9,9,9,9,9,9,8,7]; 50: [9 × 8] (≈) |
 
-**Certainty.** The exact FF1 MP tables are not certain. The structure is: Lv1 starts with 2 L1 charges; a new spell level opens about every 2 levels for White and Black Mages and every 3 for Red Mages; the cap is 9. That structure is what matters for act 1.
+**Certainty.** The original's exact MP tables are not certain. The structure is: Lv1 starts with 2 L1 charges; a new spell level opens about every 2 levels for White and Black Mages and every 3 for Red Mages; the cap is 9. That structure is what matters for act 1.
 
 Also delete the unused `usableEquipment` keys, or leave them, since `usableBy` is the rule. Recommendation: leave them (out of scope).
 
-### 1.5 `shops.yaml` (FF1 Coneria lists)
+### 1.5 `shops.yaml` (the original's Coneria lists)
 
 | Shop | Now | T4 |
 |---|---|---|
 | `cornelia_weapon` | rapier, short_sword, hammer, staff | **wooden_nunchaku, small_knife, staff, rapier, hammer** (EB-8: the Monk can buy a weapon) |
 | `cornelia_armor` | leather_armor, chain_mail, wooden_shield, cap | **cloth**, leather_armor, chain_mail, wooden_shield, cap (EB-7: mage body armour) |
 | `cornelia_item` | potion, antidote, tent | same (Tent is now 75) |
-| `cornelia_white` / `cornelia_black` | cure, harm, fog, ruse / fire, lit, slep, lock | same (already FF1) |
-| `cornelia_inn` | 30 | 30 (FF1) |
+| `cornelia_white` / `cornelia_black` | cure, harm, fog, ruse / fire, lit, slep, lock | same (already the original) |
+| `cornelia_inn` | 30 | 30 (the original) |
 
 **What the 400 G start buys (checked):**
 
@@ -1145,7 +1145,7 @@ The simulated campaign has earned that by about battle 25–40, which is L3.
 
 `EncounterEntry` gains a group form, `{groups: [{id, min, max}], weight}`. The old `enemies: [...]` form keeps working. The total is capped at 9.
 
-**Overworld: map default (Cornelia fields, which includes the north road to the bridge).** FF1 counterpart: the Coneria domain (≈ formations, IMP and WOLF heavy).
+**Overworld: map default (Cornelia fields, which includes the north road to the bridge).** The original's counterpart: the Coneria domain (≈ formations, IMP and WOLF heavy).
 
 | Formation | weight |
 |---|---|
@@ -1172,7 +1172,7 @@ The simulated campaign has earned that by about battle 25–40, which is L3.
 | Gr.Imp ×3–5 | 2 |
 | Gr.Wolf ×1 + Wolf ×0–2 | 1 |
 
-**Temple of Fiends** (map-level `encounters`). FF1 counterpart: BONE and GrIMP (≈). The FF1 CREEP and MADPONY have no art, so they are left out.
+**Temple of Fiends** (map-level `encounters`). The original's counterpart: BONE and GrIMP (≈). The original's CREEP and MADPONY have no art, so they are left out.
 
 | Formation | weight |
 |---|---|
@@ -1208,7 +1208,7 @@ The legacy 1x maps (`assets/maps/overworld.yaml` and `temple-of-fiends.yaml`, `?
 ### 2.1 T4a: battle maths (`src/battle/`)
 
 **New `src/battle/CombatStats.ts`** (pure, no PixiJS). For a party member:
-- `partyAttack(c)` = weapon attack + ⌊STR/2⌋ + the TMPR buff. An unarmed Monk or Master gets ⌊STR/2⌋ + 2×level (≈ FF1).
+- `partyAttack(c)` = weapon attack + ⌊STR/2⌋ + the TMPR buff. An unarmed Monk or Master gets ⌊STR/2⌋ + 2×level (≈ the original).
 - `partyHitPercent(c)` = class base + growth×(level−1) + weapon `hit`.
 - `partyHits(c)` = 1 + ⌊hit%/32⌋, doubled for an unarmed Monk or Master.
 - `partyEvade(c)` = 48 + AGI − Σ armour `weight` + the evade buff.
@@ -1247,7 +1247,7 @@ This is BA-10 / EB-10, and it makes `FieldOrderScene` meaningful.
 
 **`StatusEffects.ts`:**
 - Add `StatusTracker.isHelpless()` (sleep or stun).
-- `onHit()` stays unused: damage doesn't wake, as in FF1. Document that.
+- `onHit()` stays unused: damage doesn't wake, as in the original. Document that.
 
 **Types** (`src/types/index.ts`):
 - `EnemyData`: `accuracy?`, `evade?`, `hits?`, `crit?`.
@@ -1262,8 +1262,8 @@ This is BA-10 / EB-10, and it makes `FieldOrderScene` meaningful.
 
 ### 2.2 T4b: progression and economy
 
-- **New `src/entities/ExperienceTable.ts`:** the FF1 table below; `Character.xpForNextLevel` uses it.
-- **`Character.addXp`:** on level-up, `currentHp += maxHp_after − maxHp_before` instead of a full heal (FF1).
+- **New `src/entities/ExperienceTable.ts`:** the original's table below; `Character.xpForNextLevel` uses it.
+- **`Character.addXp`:** on level-up, `currentHp += maxHp_after − maxHp_before` instead of a full heal (the original).
 - **`Character.stats.attack`** becomes `partyAttack(c)` (from T4a's `CombatStats`, which T4b imports), so Status, Equip and the shop comparison show the battle number. `defense` stays the armour sum plus buffs.
 
   If T4a is not merged yet, T4b keeps the old `stats` and T4d switches it over.
@@ -1273,7 +1273,7 @@ This is BA-10 / EB-10, and it makes `FieldOrderScene` meaningful.
 - **`MagicShopScene.priceOf(spell)`:** `spell.price ?? SPELL_PRICE_BY_LEVEL[spell.level]` (100, 400, 1500, 4000, 8000, 20000, 45000, 60000). Remove `SPELL_PRICE_BASE`. `SpellPurchase` is unchanged.
 - **Wizards:** the class upgrade already heals; charges are refilled by the new table on the next rest. No change.
 
-**FF1 experience table** (total XP needed to reach each level). The exact values above Lv30 are uncertain to ±1. FF1 adds a constant 32,799 or 32,800 per level past 30.
+**The original's experience table** (total XP needed to reach each level). The exact values above Lv30 are uncertain to ±1. The original adds a constant 32,799 or 32,800 per level past 30.
 
 | Lv | XP | Lv | XP | Lv | XP | Lv | XP | Lv | XP |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1378,7 +1378,7 @@ This is BA-10 / EB-10, and it makes `FieldOrderScene` meaningful.
 | File | Test | Why it fails today |
 |---|---|---|
 | `tests/data/crossFileValidation.test.ts` | Groups' ids exist in `enemies.yaml`; every formation's maximum roll is ≤ 9 and passes `formationFits`. Map zone tables are checked the same way | – |
-| `tests/data/actOneBalance.test.ts` (new) | `cornelia_armor` holds a body armour usable by `white_mage` and by `black_mage` (EB-7). `cornelia_weapon` holds a weapon usable by `monk`, and `cornelia_armor` a monk-wearable body armour (EB-8). No act-1 table (overworld, all its zones, the temple) contains `pirate` (EB-1). Every `cornelia_*` item costs ≤ 400 and the FF1 kit for any 4 base classes costs ≤ 400 (NG-5). `garland` has `hits` ≥ 2 and no weakness | no cloth; leather excludes the Monk; pirates on the overworld; no nunchaku |
+| `tests/data/actOneBalance.test.ts` (new) | `cornelia_armor` holds a body armour usable by `white_mage` and by `black_mage` (EB-7). `cornelia_weapon` holds a weapon usable by `monk`, and `cornelia_armor` a monk-wearable body armour (EB-8). No act-1 table (overworld, all its zones, the temple) contains `pirate` (EB-1). Every `cornelia_*` item costs ≤ 400 and the original's kit for any 4 base classes costs ≤ 400 (NG-5). `garland` has `hits` ≥ 2 and no weakness | no cloth; leather excludes the Monk; pirates on the overworld; no nunchaku |
 | `tests/data/assetCoverage.test.ts` | Already covers `gr_imp` and `gr_wolf` once the enemies exist | – |
 | `tests/balance/garland.test.ts` (new; seeded `mulberry32`, real `BattleStateMachine`, 400 battles per case, about 2 s) | **Policies** (in `tests/helpers/battlePolicies.ts`):<ul><li>*careless*: Fight only, random target;</li><li>*sensible*: CURE the lowest member below 50 %, LIT/FIRE the biggest enemy, potion below 35 %.</li></ul>**Assertions** (party Warrior / Thief / White Mage / Black Mage):<ul><li>careless at L2 with the 400 G kit wins ≤ 35 %;</li><li>careless at L3 with the 400 G kit wins ≤ 65 %;</li><li>sensible at L2 with the full kit wins ≥ 90 %;</li><li>sensible at L3 with the full kit wins ≥ 97 %;</li><li>in sensible wins, Garland survives ≥ 3 rounds in ≥ 90 % of battles (EB-4: no two-LIT kill);</li><li>with SLEP every turn, Garland acts at least once in every battle (EB-5).</li></ul> | Today: LIT does 105–135 and kills in 2 casts; SLEP locks him for good; the L1 careless start is 0.1 % but the L2 full kit is 96 % with the fight lasting 2 rounds |
 | `tests/balance/fieldPacing.test.ts` (new; seeded) | **Campaign:** the 400 G kit; 20 fields battles, then 10 approach, then 10 temple; rest at the inn below 45 % party HP. The whole party reaches Lv2 within 4–10 battles and Lv3 within 15–35. Fewer than 0.2 wipes per run. Gold left after 40 battles is between 200 and 1200 (EB-3) | Lv2 needs about 47 battles today |
@@ -1414,16 +1414,16 @@ This is BA-10 / EB-10, and it makes `FieldOrderScene` meaningful.
 - *start*: the 400 G kit (§1.5);
 - *full*: + chain mail, caps, LIT, SLEP, RUSE and 3 potions (about 600 G more).
 
-### 4.1 Garland at FF1's own stats is a pushover
+### 4.1 Garland at the original's own stats is a pushover
 
-FF1 stats: HP 106, attack 15, 1 hit. Party: Warrior / Thief / White Mage / Black Mage. 2,000 seeds per cell.
+The original's stats: HP 106, attack 15, 1 hit. Party: Warrior / Thief / White Mage / Black Mage. 2,000 seeds per cell.
 
 | Level | Careless, start kit | Sensible, start kit | Sensible, full kit |
 |---|---|---|---|
 | L1 | 97 % | 99.9 % | 100 % (2.4 rounds) |
 | L2 | 100 % | 100 % | 100 % |
 
-Even careless play wins, so the target needs a Garland that is tougher than FF1's. This is the single planned deviation from FF1. The game's own Garland already had 200 HP.
+Even careless play wins, so the target needs a Garland that is tougher than the original's. This is the single planned deviation from the original. The game's own Garland already had 200 HP.
 
 ### 4.2 Chosen: Garland HP 240, attack 16, hits 2
 
@@ -1479,7 +1479,7 @@ The temple run is 2–3 temple battles, no inn, potions shared. Party: Warrior /
 | Approach | 14.0 | 35 |
 | Temple | 10.1 | 25 |
 
-At 40–60 battles an hour, that matches FF1's "L2–4 after an hour", and the Garland target level (L2–3) arrives when the full kit is affordable.
+At 40–60 battles an hour, that matches the original's "L2–4 after an hour", and the Garland target level (L2–3) arrives when the full kit is affordable.
 
 **Attrition per battle** (fresh party, the 400 G kit, Fight only):
 
@@ -1587,26 +1587,26 @@ These are checked by `tests/balance/*` and by re-running the scratch simulation 
 
 ### 7. Decisions for the user
 
-1. **Garland deviates from FF1:** HP 240, attack 16, 2 hits. FF1's Garland (106 / 15 / 1 hit) loses even to careless play: 97–100 % for careless at L1–L2. The alternative is to keep FF1's Garland and accept an easy boss. Recommendation: deviate.
-2. **INT does nothing in spell maths, as in FF1.** The alternative is a small bonus, `E + ⌊INT/10⌋`. Recommendation: FF1.
-3. **Damage doesn't wake a sleeping target, as in FF1.** Sleep is limited instead by the HP-based wake roll, so SLEP takes about one turn from Garland per cast, and packs of small enemies stay asleep longer.
-4. **Level-up no longer heals fully, as in FF1.** This makes the temple run matter. The alternative is to keep the full heal (it's kind); the simulation targets hold either way, because the Garland runs start fresh.
-5. **New enemies Gr.Imp and Gr.Wolf** are palette swaps: free art, no Gemini images. FF1's MADPONY, CRAWL and CREEP are left out, since they would need new art (paid, or Bedrock).
-6. **Later-act enemies (ogre … lich)** can be put on the FF1 scale now, as an optional part of T4d. The alternative is to leave them for the act that uses them.
+1. **Garland deviates from the original:** HP 240, attack 16, 2 hits. The original's Garland (106 / 15 / 1 hit) loses even to careless play: 97–100 % for careless at L1–L2. The alternative is to keep the original's Garland and accept an easy boss. Recommendation: deviate.
+2. **INT does nothing in spell maths, as in the original.** The alternative is a small bonus, `E + ⌊INT/10⌋`. Recommendation: the original.
+3. **Damage doesn't wake a sleeping target, as in the original.** Sleep is limited instead by the HP-based wake roll, so SLEP takes about one turn from Garland per cast, and packs of small enemies stay asleep longer.
+4. **Level-up no longer heals fully, as in the original.** This makes the temple run matter. The alternative is to keep the full heal (it's kind); the simulation targets hold either way, because the Garland runs start fresh.
+5. **New enemies Gr.Imp and Gr.Wolf** are palette swaps: free art, no Gemini images. The original's MADPONY, CRAWL and CREEP are left out, since they would need new art (paid, or Bedrock).
+6. **Later-act enemies (ogre … lich)** can be put on the original's scale now, as an optional part of T4d. The alternative is to leave them for the act that uses them.
 
 ### Decisions (taken by the orchestrator, following the user's "start with the original numbers")
 
-- **Garland keeps FF1's stats** (106 HP, attack 15, one hit). The tougher variant (240 HP, attack 16, two hits) is recorded as a ready alternative for the user. The balance test for him targets the FF1 behaviour, and his boss phase (ST-6, T5) must not add damage.
-- **Accept the FF1-faithful rules:**
+- **Garland keeps the original's stats** (106 HP, attack 15, one hit). The tougher variant (240 HP, attack 16, two hits) is recorded as a ready alternative for the user. The balance test for him targets the original's behaviour, and his boss phase (ST-6, T5) must not add damage.
+- **Accept the faithful to the original's rules:**
   - INT has no effect on spell power;
   - damage doesn't wake a sleeping target (sleepers wake by the HP rule);
   - a level-up no longer fully heals.
 - **Mad Pony, Crawl and Creep** are left out, since they need new art.
-- **Later-act enemies** stay as they are for now; they are moved onto the FF1 scale when those acts are built.
+- **Later-act enemies** stay as they are for now; they are moved onto the original's scale when those acts are built.
 
 ### Revisions after the momus review (binding)
 
-1. **Garland stays at FF1's stats (106 HP, attack 15, one hit),** following the user's instruction. Every Garland target is rewritten to FF1 behaviour:
+1. **Garland stays at the original's stats (106 HP, attack 15, one hit),** following the user's instruction. Every Garland target is rewritten to the original's behaviour:
    - a sensible L2 party wins ≥ 95 %;
    - careless L1 Fight-only play with no gear wins ≤ 60 %;
    - there is no round-count target.
@@ -1617,7 +1617,7 @@ These are checked by `tests/balance/*` and by re-running the scratch simulation 
 4. **A shared class fixture** with `spellCharges` goes in `tests/helpers/testUtils.ts`. Every inline `CharacterClassData` test that breaks is moved to it, including `src/systems/__tests__/ItemEffects.test.ts`.
 5. **T4b owns the `Character.ts` switch to `partyAttack`** and depends on T4a. `CombatStats` imports `Character` as a type only.
 6. **Multi-hit message format:** "hits Goblin for 18! (2 hits)". `battleMessageUtils` gets new handling for the "unaffected" and "wakes up" lines, with tests (T4a).
-7. **`bonusVsFamily`** is kept as an element/family multiplier, applied after the FF1 damage roll.
+7. **`bonusVsFamily`** is kept as an element/family multiplier, applied after the original's damage roll.
 8. **Name fixes:**
    - export a pure `spellPrice()`;
    - `MagicShopScene.test.ts` is a new file;
@@ -1625,14 +1625,14 @@ These are checked by `tests/balance/*` and by re-running the scratch simulation 
    - the buffs test is `tests/entities/CharacterBuffs.test.ts`;
    - `BattleOutcome.test.ts` is updated.
 9. **Items and data shape.**
-   - `wooden_armor` stays as a Warrior armour; `leather_armor` stands in for FF1's Wooden Armor.
-   - Cap costs 80 G, as in FF1; re-check the full-kit pacing.
+   - `wooden_armor` stays as a Warrior armour; `leather_armor` stands in for the original's Wooden Armor.
+   - Cap costs 80 G, as in the original; re-check the full-kit pacing.
    - New fields go under `stats` for enemies and at the top level for items.
 10. **Kit cost test:** the starting kit is defined per class, and the test checks parties of four different base classes.
 11. **The sim follows the plan.** `battlePolicies.ts` is an exact port of `chooseCommands`. There is one Red Mage charge table (§1.4's); the sim uses `partyMagicDefense`; the sensible policy casts RUSE where §5 expects it.
 12. **Every §4.5 "must meet" target gets a `tests/balance/*` assertion,** or is moved out of "must meet".
 13. **Spell hit rolls:** every `debuff_*`, `debuff_morale` and `status_*` spell rolls `statusHits`.
-14. **Weighted enemy retargeting** uses the original slots: the new `retargetEnemyTarget(slots, alive, rng)`. Party retargeting stays uniform.
+14. **Weighted enemy retargeting** uses the original's slots: the new `retargetEnemyTarget(slots, alive, rng)`. Party retargeting stays uniform.
 15. **Encounter rates:** `EncounterSystem` keeps the map's base rate separate from the zone rate.
 16. **Save compatibility:** a pre-T4 save fixture test checks that a Warrior's charges become 0, a mage's charges are clamped, level and XP are kept, and the save version stays 1. `fromJSON` recomputes the level upward from XP.
 17. **`temple_approach`:** cells that can't be reached count as infinitely far.
@@ -1646,13 +1646,13 @@ These are checked by `tests/balance/*` and by re-running the scratch simulation 
 - **Sleep and paralysis:** the actor loses the turn, then wakes if `rand(0..80) < currentHp` ("X wakes up!"); damage doesn't wake (`StatusTracker.isHelpless()` added, `onHit()` documented as unused).
 - **Buffs:** RUSE / INVS / LOCK / FOG / TMPR take their amount from `spell.power`, and the formulas read them (evade, enemy evade, absorb, attack).
 - **Run (EB-9):** `calculateRunChance(luck, level)` = `luck / (level + 16)` for the acting member (15/17 for a Lv1 Thief).
-- **Targeting and XP (BA-10, EB-10):** `EnemyAI.selectTarget` weights the living by `FRONT_WEIGHTS` 4/2/1/1 in party order (BasicAI, BossAI and the state machine default); `retargetEnemyTarget` keeps the original slots (revision 14). `finish('victory')` sets `xpPerMember = xpShare(...)` and says "Victory! N XP each, G Gold."; `PartyManager.distributeXp` uses the same share.
+- **Targeting and XP (BA-10, EB-10):** `EnemyAI.selectTarget` weights the living by `FRONT_WEIGHTS` 4/2/1/1 in party order (BasicAI, BossAI and the state machine default); `retargetEnemyTarget` keeps the original's slots (revision 14). `finish('victory')` sets `xpPerMember = xpShare(...)` and says "Victory! N XP each, G Gold."; `PartyManager.distributeXp` uses the same share.
 - **Messages:** "hits Goblin for 18! (2 hits)" (revision 6); `battleMessageUtils` handles "unaffected" and "wakes up".
 - **Types / schema:** the optional enemy (`accuracy`, `evade`, `hits`, `crit`), item (`hit`, `crit`, `weight`), spell (`accuracy`, `price`) and class (`hitPercent`, `magicDefense`, `spellCharges`) fields, checked when present.
 
 ### T4b result
 
-- **XP (EB-3):** new `src/entities/ExperienceTable.ts` with the §2.2 FF1 table (`xpToReach`, `levelForXp`, `MAX_LEVEL` 50); `Character.xpForNextLevel` uses it. A level-up adds the max-HP gain to current HP instead of a full heal.
+- **XP (EB-3):** new `src/entities/ExperienceTable.ts` with the original's table of §2.2 (`xpToReach`, `levelForXp`, `MAX_LEVEL` 50); `Character.xpForNextLevel` uses it. A level-up adds the max-HP gain to current HP instead of a full heal.
 - **Charges (NG-4):** `SpellCharges.maxChargesFor(classData, level, spellLevel)` reads the class's `spellCharges` step breakpoints (0 when the class has none); the shared `BREAKPOINTS` are gone. `classes.yaml` holds the §1.4 tables (Warrior, Thief, Monk and Master have none).
 - **`stats.attack`** is `partyAttack(c)` (revision 5), so Status, Equip and the shop show the battle number.
 - **Economy:** `PartyCreationScene` starts with 400 G (NG-5); a pure `spellPrice()` in `SpellPurchase.ts` (`spell.price`, or 100 / 400 / 1500 / 4000 / 8000 / 20000 / 45000 / 60000 by level) replaces `SPELL_PRICE_BASE`.
@@ -1668,11 +1668,11 @@ These are checked by `tests/balance/*` and by re-running the scratch simulation 
 
 ### T4d result
 
-- **Data:** §1.1 enemies (FF1 Garland 106 / 15 / 1 hit, no weakness, 130 XP; new `gr_imp`, `gr_wolf`; combat fields under `stats`), §1.2 items (`hit`/`crit`/`weight`, explicit `slot: armor` on body armour, Monk wears leather, Cap 80 G, Short Sword 15 / 550 G, Tent 75, Cabin 250), §1.3 spells (FF1 powers and accuracies; CURE 16), §1.4 `hitPercent`/`magicDefense` on every class, §1.5 Cornelia lists, six `t4_*` debug scenarios (§1.7's five plus `t4_garland_l1_naked` for revision 1's careless check).
+- **Data:** §1.1 enemies (the original's Garland 106 / 15 / 1 hit, no weakness, 130 XP; new `gr_imp`, `gr_wolf`; combat fields under `stats`), §1.2 items (`hit`/`crit`/`weight`, explicit `slot: armor` on body armour, Monk wears leather, Cap 80 G, Short Sword 15 / 550 G, Tent 75, Cabin 250), §1.3 spells (the original's powers and accuracies; CURE 16), §1.4 `hitPercent`/`magicDefense` on every class, §1.5 Cornelia lists, six `t4_*` debug scenarios (§1.7's five plus `t4_garland_l1_naked` for revision 1's careless check).
 - **Art:** palette swaps in `gen/monsters.yaml`; `monster.recolor` gained a `val` (brightness) factor. The plan's `hue: 25` barely changes a green imp, so Gr.Imp uses `hue: -95, sat: 1.1` (red); Gr.Wolf uses `hue: -20, sat: 0.6, val: 0.65` (grey wolves have no hue to shift, so "darker" needs `val`).
 - **Tests:** `tests/helpers/battlePolicies.ts` (the sim's `chooseCommands`, plus RUSE on self against a big enemy), `tests/helpers/balanceData.ts` (kits, §1.6 tables inline), `tests/balance/{garland,fieldPacing,zones}.test.ts`, `tests/data/actOneBalance.test.ts`; `crossFileValidation` reads group entries and zones and checks every formation's maximum roll with `formationFits` (and the debug scenarios').
 - **Simulation on the real data** (real engine, 2,000 seeds): Garland careless L1 no gear 0.1 %, careless L1 400 G kit 97 %, sensible L1 99.9 %, sensible L2 100 % (both kits), temple run then Garland 100 % at L2 and L3. Fields: Lv1 fight-only wins 100 % (5.7 % HP lost), temple 97.2 %. Campaign (200 runs): Lv2 at battle 5 (median), Lv3 at 22, 0 wipes, 2.0 inn visits, 7.5 of 8 purchases, 353 G left (Cap at 80 G costs 280 G more than the sim assumed). Every target met without tuning; the numbers match §4.1/§4.4 to the decimal.
-- **Deviations:** the Red Mage's starting kit has no spell (rapier + cloth), otherwise three mages + Warrior cost 430 G. "SLEP every turn, Garland acts in every battle" cannot hold for a 106-HP Garland: turn order is by agility, so a SLEP that lands before each of his turns (79 %) can hold him through a short fight. The test asserts the FF1 property instead: each landed SLEP costs at most one turn (he always wakes), and over 15 open rounds he acts in ≥ 95 % of battles.
+- **Deviations:** the Red Mage's starting kit has no spell (rapier + cloth), otherwise three mages + Warrior cost 430 G. "SLEP every turn, Garland acts in every battle" cannot hold for a 106-HP Garland: turn order is by agility, so a SLEP that lands before each of his turns (79 %) can hold him through a short fight. The test asserts the original's property instead: each landed SLEP costs at most one turn (he always wakes), and over 15 open rounds he acts in ≥ 95 % of battles.
 
 ### T4e result
 
@@ -1687,11 +1687,11 @@ These are checked by `tests/balance/*` and by re-running the scratch simulation 
 - **Shop comparison (Monk / Master):** the panel compares `partyAttack` with the item equipped against `partyAttack` without it (armour: `partyAbsorb`), through `CombatStats.withEquipped`, a what-if view that leaves the character unchanged (`src/scenes/shopComparison.ts`). The hit count is shown when it changes or is above 1. An unarmed Lv1 Monk sees the Wooden Nunchaku as 9 (2 hits) → 19 (1 hit), +10. A Lv7 Monk's bare hands (33, 2 hits) beat it (31), −2. A Lv6 Monk with no body armour loses 2 absorb with Leather Armor.
 - **Martial classes are data:** `unarmedMartial: true` on `monk` and `master` in `classes.yaml`, in `CharacterClassData` and in the schema (a boolean). `CombatStats` no longer lists class ids.
 - **`spellCharges` schema:** each row's level is an integer ≥ 1 above the previous row's, a row has at most 8 counts, and each count is an integer from 0 to 9.
-- **FF1 element hit rule (implemented):** the spell connect roll's base is 148, 188 against a weakness and 0 against a resistance (`Elements.magicElementMultiplier` returns the `relation`, and `DamageFormula.statusHits` takes it). With accuracy 24 against MDef 16, a resisted spell connects 8/200 of the time instead of 156/200. Status spells have no element, so they are unchanged. The Garland numbers are unchanged (he has no weakness); the field campaign stays inside every bound (351 G left; T4d recorded 353 G).
-- **Balance bounds** near the measured values (400 seeds, FF1 Garland): careless Lv1 naked 0.25 % (bound ≤ 5 %), careless Lv1 with the 400 G kit 98.25 % (90–99.5 %), sensible Lv1 with the 400 G kit 100 % (≥ 98 %). Halving Garland's HP fails three cases (naked 18 %, 400 G kit 100 %). SLEP stress: Garland acts in 0.214 of the rounds (bound 0.21 ± 0.04) and is locked out in 2.75 % of the battles (bound ≤ 5 %). Field pacing: 0 wipes in 200 runs (bound ≤ 0.01 per run; §4.5 asks for < 0.2), Lv2 at battle 5 and Lv3 at 22 (median), 351 G left, 7.5 of 8 purchases. The starting-kit cost is `kitCost(START_KIT[c], spellPrice)` over the party (370 G).
+- **The original's element hit rule (implemented):** the spell connect roll's base is 148, 188 against a weakness and 0 against a resistance (`Elements.magicElementMultiplier` returns the `relation`, and `DamageFormula.statusHits` takes it). With accuracy 24 against MDef 16, a resisted spell connects 8/200 of the time instead of 156/200. Status spells have no element, so they are unchanged. The Garland numbers are unchanged (he has no weakness); the field campaign stays inside every bound (351 G left; T4d recorded 353 G).
+- **Balance bounds** near the measured values (400 seeds, the original's Garland): careless Lv1 naked 0.25 % (bound ≤ 5 %), careless Lv1 with the 400 G kit 98.25 % (90–99.5 %), sensible Lv1 with the 400 G kit 100 % (≥ 98 %). Halving Garland's HP fails three cases (naked 18 %, 400 G kit 100 %). SLEP stress: Garland acts in 0.214 of the rounds (bound 0.21 ± 0.04) and is locked out in 2.75 % of the battles (bound ≤ 5 %). Field pacing: 0 wipes in 200 runs (bound ≤ 0.01 per run; §4.5 asks for < 0.2), Lv2 at battle 5 and Lv3 at 22 (median), 351 G left, 7.5 of 8 purchases. The starting-kit cost is `kitCost(START_KIT[c], spellPrice)` over the party (370 G).
 - **Encounter wiring:** `actOneEncounters` sets up `EncounterSystem` in `loadMap`'s order, step filter first (`encounterStepFilter(map)`). New cases check that warps, the broken north bridge, the temple entry and Garland's tile never count a step, that the temple-door arrival cell rolls `temple_approach`, and that filtered steps between zone steps don't change the zone's battles.
 - **Scratch simulation:** `docs/sim/t4/` is removed from version control (it used `as any` and private access, and did not run as committed). The simulation lives in `tests/balance/` now (`garland`, `fieldPacing`, `zones`, on `tests/helpers/battlePolicies.ts` and `balanceData.ts`). Nothing else under `docs/` holds tests, so `docs/**` left the vitest exclude.
-- **Docs:** `DESIGN_DOCUMENT.md` §5 (the per-class charge tables) and §7 (the FF1 XP table, level-up HP) now match the code.
+- **Docs:** `DESIGN_DOCUMENT.md` §5 (the per-class charge tables) and §7 (the original's XP table, level-up HP) now match the code.
 
 ---
 
@@ -1988,7 +1988,7 @@ All three fail today.
 - `MapData.camp?: boolean` (types, plus `schemaValidation`).
 - `ExplorationScene.canCamp()` returns `currentMapData?.camp ?? false`, the same pattern as `canSave()` at `:599-601`.
 - `ItemMenuScene` gets the exploration scene the way `FieldMenuScene.ts:42-45` does, and refuses with "You can't camp here.", keeping the item.
-- T5c adds `camp: true` to the overworld (FF1: tents work on the world map only).
+- T5c adds `camp: true` to the overworld (the original: tents work on the world map only).
 
 **Test** (`tests/scenes/ItemMenuScene.test.ts`): with a town map (no `camp`), Tent isn't consumed and HP is unchanged. On a map with `camp: true`, it heals. The first case fails today.
 
@@ -2179,16 +2179,16 @@ There is no "met the King" flag.
 ### 4. Decisions for the user
 
 1. **ST-9:** reword the two castle lines (planned), or add a "met the King" flag that the King's first dialog sets and condition the lines on it (a new NPC `setFlag` field: more code for the same result).
-2. **IN-6 side note:** the inn revives KO'd members (it sets `currentHp = maxHp` for everyone). FF1's inn doesn't, and T2 made Tent and Cabin skip the fallen for that reason. Keep reviving, or skip the fallen? This isn't in the defect list, so the plan leaves it as it is unless you say otherwise.
-3. **MS-8 Tent:** FF1's rule, world map only (planned), covering Tent and Cabin. Dungeons and towns refuse them.
+2. **IN-6 side note:** the inn revives KO'd members (it sets `currentHp = maxHp` for everyone). The original's inn doesn't, and T2 made Tent and Cabin skip the fallen for that reason. Keep reviving, or skip the fallen? This isn't in the defect list, so the plan leaves it as it is unless you say otherwise.
+3. **MS-8 Tent:** the original's rule, world map only (planned), covering Tent and Cabin. Dungeons and towns refuse them.
 4. **CA-1:** the plan fixes the walkable pit and the black corner. The stairwell's oblique 3/4 drawing style can only change with new art (1 Gemini image); fold it into T6's paid art with OW-8 and OW-9, or accept it.
-5. **BA-3:** retarget to another living enemy (planned, as the review proposed, and as Fight does), rather than FF1's "Ineffective" with the charge spent.
+5. **BA-3:** retarget to another living enemy (planned, as the review proposed, and as Fight does), rather than the original's "Ineffective" with the charge spent.
 6. **MS-5 "no purchase confirmation":** planned as the total in the quantity picker plus a "Bought N X." line, not an extra Yes/No step.
 
 ### Decisions (orchestrator defaults, reported to the user)
 1. **ST-9:** reword the two castle lines; no new flag.
 2. **The inn keeps reviving fallen members.** It's friendlier for modern players and not a listed defect.
-3. **Tent and Cabin work on the world map only** (FF1's rule).
+3. **Tent and Cabin work on the world map only** (the original's rule).
 4. **CA-1:** fix the walkable top row and the black corner. The oblique stair art needs new paid art, so it moves to T6 with OW-8 and OW-9.
 5. **BA-3:** retarget to another living enemy.
 6. **MS-5:** show a total in the quantity picker plus a "Bought N X." line; no extra Yes/No step.
@@ -2255,7 +2255,7 @@ Integration: the temple-name exemption is removed, and a full layout and map reb
   - battle items list only potion and phoenix_down (BA-4);
   - Phoenix Down targets the fallen W.MAG, "W.MAG was revived", HP 1, one used (BA-5).
 
-  A queued item that never acts, because the battle ended first, is FF1-normal.
+  A queued item that never acts, because the battle ended first, is normal in the original.
 - **`scenario=t5_cornelia_field`:**
   - `canCamp()` is false in Cornelia (MS-8);
   - the inn with 0 G shows "You don't have enough gold." over the visible room, and the HUD shows 0G (IN-6).
@@ -2400,7 +2400,7 @@ So that no two sub-tranches edit the same file, the shared types and one extract
 
 #### CA-3: the 1F and 2F stairs don't line up
 - 1F leaves at the hall's north end (`castle.py:53`, stairs at (21,7)); 2F arrives at the throne room's south end (`:175`, (21,24)). There is no cheap realignment: 2F's north end is the dais and throne.
-- **Options (user decision 1):** (a) accept it as the classic FF1 layout (you climb from the hall and enter the throne room at its foot) and record it as won't-fix; (b) rebuild 2F with a stair landing on its north side (map +4 rows, a north gallery with the stairwell, entered through doors at the gallery ends). This changes the walk to the King and every 2F arrival.
+- **Options (user decision 1):** (a) accept it as the original's classic layout (you climb from the hall and enter the throne room at its foot) and record it as won't-fix; (b) rebuild 2F with a stair landing on its north side (map +4 rows, a north gallery with the stairwell, entered through doors at the gallery ends). This changes the walk to the King and every 2F arrival.
 - **Test (b only):** `castleLayout.test.ts`: the 1F stair column and the 2F arrival are within 4 rows of the same relative height. **Browser (b):** `?mute=1&scenario=t5_castle`.
 
 #### CA-4: a barrel half-blocks the treasury doorway
@@ -2409,7 +2409,7 @@ So that no two sub-tranches edit the same file, the shared types and one extract
 - **Browser:** `?mute=1&scenario=t5_castle`, walk from the hall into the treasury through both doorway cells.
 
 #### CA-5: the King stands beside the throne
-- **Fix:** the King moves from (20,8) to the throne's seat cell (21,7); the throne deco (`castle.py:174`) gets `offset: [-24, 0]` so its seat is centred on that cell, and `walk_cells: [[0, 1]]` so the NPC stands on a non-wall cell (the compiler forbids NPCs on blocked cells). The player talks to him from the dais at (21,8). The King has no sitting pose; he stands in front of the throne back, as in FF1 (user decision 7).
+- **Fix:** the King moves from (20,8) to the throne's seat cell (21,7); the throne deco (`castle.py:174`) gets `offset: [-24, 0]` so its seat is centred on that cell, and `walk_cells: [[0, 1]]` so the NPC stands on a non-wall cell (the compiler forbids NPCs on blocked cells). The player talks to him from the dais at (21,8). The King has no sitting pose; he stands in front of the throne back, as in the original (user decision 7).
 - **Test:** `castleLayout.test.ts`: the King's cell is in the throne footprint's bottom row; the cell south of it is walkable; `actOneDialog` and `Act1Blockers` (King cutscenes) green.
 - **Browser:** `?mute=1&scenario=act1_castle`: the King is on the throne; talking from the dais works.
 
@@ -2467,7 +2467,7 @@ So that no two sub-tranches edit the same file, the shared types and one extract
   - Battle-only sizes in `BattleSceneTypes.ts` (global `FONT_SIZE` unchanged): the message text at 36 (two lines fit the 120 px window, which the stage spec keeps at 0–120), floating damage numbers at 48 with a dark outline (heal green, miss grey).
   - Remove the four 200x165 status boxes at x 1700 (`BattleDisplayManager.ts:104-140`). The bottom strip (y 780–1080) gets: the enemy list (x 0–560), the command window (x 560–900, shown in the command phase) and a compact party panel (x 900–1920): 4 rows of name, HP `cur/max` with a bar and a status tag, at 32 px. The acting member's row is highlighted with a cursor.
   - **Active hero:** no alpha pulse (`BattleScene.ts:189`). Alpha stays 1; the hero steps 24 px forward and pulses its tint between white and pale yellow.
-  - **Enemy list (9 enemies):** grouped by species, as FF1 does ("6x Goblin", "3x Wolf", from the base enemy name, not the lettered `displayName`). If there are more than 5 lines, it uses two columns. Dead species grey out, as now.
+  - **Enemy list (9 enemies):** grouped by species, as the original does ("6x Goblin", "3x Wolf", from the base enemy name, not the lettered `displayName`). If there are more than 5 lines, it uses two columns. Dead species grey out, as now.
 - **Test:** `tests/scenes/battle/BattleDisplayManager.test.ts`: 9 enemies (6 + 3) give 2 lines inside the window; 6 species give two columns inside the window; the party panel has 4 rows with HP text. `BattleScene.test.ts`: across 200 update frames on a member's turn, that sprite's alpha stays 1. The message and floating text sizes are ≥ 36 / 48.
 - **Browser:** `?mute=1&scenario=t4_nine` and `?mute=1&scenario=ai_boss`: screenshots of the command phase and a damage number; the active hero stays visible.
 
@@ -2680,7 +2680,7 @@ Approval runs under the act-1 unattended rule (self-approve, ≤ 2 retries per s
 ### 5. Decisions for the user
 
 1. **CA-3 (stair alignment):**
-   - (a) accept the classic FF1 layout (you enter the throne room at its foot) and record it as won't-fix. **Recommended.**
+   - (a) accept the original's classic layout (you enter the throne room at its foot) and record it as won't-fix. **Recommended.**
    - (b) rebuild 2F with a north stair landing. This changes the approach to the King.
 2. **Config** in the field menu does nothing:
    - remove it (**planned**);
@@ -2689,7 +2689,7 @@ Approval runs under the act-1 unattended rule (self-approve, ≤ 2 retries per s
 4. **New townsfolk:** three (`vendor_f`, `farmer`, `burgher`); each extra one costs 1–3 images.
 5. **Backgrounds in git:** all 21 staged images are committed (about 9–10 MB), as the triage implies. The alternative is to commit only the act-1 ones and stage the rest when those acts are built.
 6. **Treasury loot (CA-7):** a Cabin and a Phoenix Down in the treasury, an Ether in the cellar (**planned**); or name others. This does not affect `tests/balance` (the sims don't open chests).
-7. **CA-5:** the King stands on the throne's seat cell. There is no sitting pose (as in FF1). A seated King field sheet would cost 1–3 extra images.
+7. **CA-5:** the King stands on the throne's seat cell. There is no sitting pose (as in the original). A seated King field sheet would cost 1–3 extra images.
 
 ### Decisions (orchestrator defaults, reported to the user)
 1. **CA-3:** keep the classic layout where the 1F and 2F stairs don't line up. Recorded as won't-fix with the reason (the throne sits at 2F's north end).
@@ -2849,7 +2849,7 @@ Integration fixes: a seeded defeat-flow test (`9520c50`), and the review fixes b
 | T1 (data), M11, W1–W14, B1 (map), B9 (rate and table) | R4b |
 | W1 (art), W8 / W15 (paid fallbacks), M7 (gates and signs sheet) | R5 |
 
-All 69 items are covered. S4 and S5 move to R3 because both touch `SaveScene.ts`; W15 moves to R4a because R4a already rebuilds `characters-ai` and owns `gen/selftest.py` (M6). Won't-fix or deferred: the temple's size (W13, FF1 parity), new act-1 species (W5), the `river`, `swamp` and `waterfall` backdrops (same flaw as B14; recorded).
+All 69 items are covered. S4 and S5 move to R3 because both touch `SaveScene.ts`; W15 moves to R4a because R4a already rebuilds `characters-ai` and owns `gen/selftest.py` (M6). Won't-fix or deferred: the temple's size (W13, parity with the original), new act-1 species (W5), the `river`, `swamp` and `waterfall` backdrops (same flaw as B14; recorded).
 
 ---
 
@@ -3010,7 +3010,7 @@ The balance numbers below come from throwaway sims that run the real `BattleStat
 
 #### B1: Garland's stats and his "attacks grow fiercer" phase (map half: R4b)
 - **Root cause:**
-  - `assets/data/enemies.yaml:221-243` is FF1's Garland (hp 106, attack 15, hits 1), per T4 revision 1.
+  - `assets/data/enemies.yaml:221-243` is the original's Garland (hp 106, attack 15, hits 1), per T4 revision 1.
   - The phase (`:239-242`) only prints a message. `BattleStateMachine.checkBossPhaseTransition` (`BattleStateMachine.ts:513-537`) swaps a pattern only for enemies with an AI, and Garland has none.
   - Hits come from the shared data only (`CombatStats.enemyHits(data)`, `CombatStats.ts:113-115`, from `PhysicalAttack.ts:32`), so there is no per-battle override.
 - **Fix:**
@@ -3066,14 +3066,14 @@ The balance numbers below come from throwaway sims that run the real `BattleStat
 
 #### B8: blind and silence have no effect
 - **Root cause:** `SpellExecutor.ts:81-90` has no silence check (the comment at `:88` predates `Character.statusTracker`, `Character.ts:27`); the physical hit roll reads only helpless (`DamageFormula.ts:59`, `PhysicalAttack.ts:13-23, 27-38`); blind is never read.
-- **Fix:** FF1 blind: −40 on the hit roll for a blind attacker, +40 against a blind defender (`blind?: boolean` on `PhysicalAttacker` / `PhysicalDefender`, filled from `status.has('blind')`). Silence: a silenced caster (either side) spends no charge and loses the turn ("<name> is silenced!"); the party Magic command shows a "Silenced." notice via `showNotice` (`BattleScene.ts:262`).
+- **Fix:** the original's blind: −40 on the hit roll for a blind attacker, +40 against a blind defender (`blind?: boolean` on `PhysicalAttacker` / `PhysicalDefender`, filled from `status.has('blind')`). Silence: a silenced caster (either side) spends no charge and loses the turn ("<name> is silenced!"); the party Magic command shows a "Silenced." notice via `showNotice` (`BattleScene.ts:262`).
 - **Test:** new `tests/battle/BlindSilence.test.ts`: on the hit-roll border, a blind attacker misses where a sighted one hits, and a blind target is hit where a sighted one is missed; a silenced Black Mage's FIRE leaves charges and enemy HP unchanged; a silenced `enemyAi` caster doesn't cast. All fail today.
 - **Browser:** `?mute=1&scenario=r_mute_dark`: MUTE on the lich → next turn "silenced", no ice; DARK on the wolf → it misses more (qualitative).
 
 #### B9 (battle half): temple packs and the Thief's escape (tables and rate: R4b)
 - **Root cause:**
   - **Escape:** `calculateRunChance = luck / (level + 16)` (`BattleCommands.ts:38-44`, used at `BattleStateMachine.ts:407-416`). Thief luck is 15 + 3 per level (`classes.yaml:33, 40`): 88 % at Lv1 and **100 % from Lv2** (18/18). Hence 8 of 8.
-  - **Packs:** skeleton stats match FF1's BONE (`enemies.yaml:75-94`) and stay. A typical temple battle is mild (Lv2, 400 G kit, Fight only: 12.6 % HP lost, someone falls in 3.8 %). The damage is attrition plus the outlier formation `skeleton 4–6` (`assets/maps/ai/temple-of-fiends.yaml:83-85`): 32 % HP at Lv2, and at Lv1 someone falls in 56 % of those battles. At the rate 8–15 (`:68`), eight battles in a row at Lv2 (sensible, no inn) wipe 19 % of runs.
+  - **Packs:** skeleton stats match the original's BONE (`enemies.yaml:75-94`) and stay. A typical temple battle is mild (Lv2, 400 G kit, Fight only: 12.6 % HP lost, someone falls in 3.8 %). The damage is attrition plus the outlier formation `skeleton 4–6` (`assets/maps/ai/temple-of-fiends.yaml:83-85`): 32 % HP at Lv2, and at Lv1 someone falls in 56 % of those battles. At the rate 8–15 (`:68`), eight battles in a row at Lv2 (sensible, no inn) wipe 19 % of runs.
 - **Fix (R2):** `calculateRunChance(luck, level, livingEnemies) = max(0, min(0.75, luck / (level + 16)) − 0.05 × (livingEnemies − 1))`, with `RUN_CAP` and `PACK_PENALTY` constants. Thief vs 1: 75 %; Thief vs 3: 65 % at any level (8/8 escapes: 3.2 %); Warrior vs 3: 19 % at Lv1, 23 % at Lv2; W.MAG vs 3 at Lv2: 40 %. Garland stays `canRun: false`. Skeleton stats unchanged. R4b's data targets are in "Balance bounds".
 - **Test:** `tests/battle/BattleCommands.test.ts:53-67`: `(15, 1, 1)` 15/17 → 0.75; `(18, 2, 3)` 1 → 0.65; `(6, 2, 3)` 6/18 → 0.233; `(99, 1, 1)` 1 → 0.75; `(0, 1, 1)` 0 → 0. `BattleOutcome.test.ts`: the state machine passes the living-enemy count (a roll of 0.70 fails against 3 enemies, succeeds against 1).
 - **Browser:** `?mute=1&scenario=r_temple_pack`: the Thief runs, the others Fight; 8 tries → about 5 escapes, not 8. The 4-skeleton pack costs HP but nobody falls from full.
@@ -3144,7 +3144,7 @@ The balance numbers below come from throwaway sims that run the real `BattleStat
 - **Browser:** `?mute=1&scenario=r_shops`: Buy → the Buy ▶ turns grey. Menu > Equip > member > Weapon: one white cursor, two grey, help text in every phase.
 
 #### E4: the magic shop learning flow
-- **Root cause:** after the member, a slot step lists three rows (a known spell or an unlabelled "---", `MagicShopScene.ts:162-191`, `:175`), and its `onSelect` ignores the row and calls `confirmPurchase()` (`:187`). `Character.learnSpell` stores spells in a Map with no slot index (`Character.ts:146-156`), so a slot can't be chosen at all (FF1 fills in order). "Known" is shown only in the member step (`:137-139`). The layout (`:50-69`) differs from ShopScene's.
+- **Root cause:** after the member, a slot step lists three rows (a known spell or an unlabelled "---", `MagicShopScene.ts:162-191`, `:175`), and its `onSelect` ignores the row and calls `confirmPurchase()` (`:187`). `Character.learnSpell` stores spells in a Map with no slot index (`Character.ts:146-156`), so a slot can't be chosen at all (the original fills in order). "Known" is shown only in the member step (`:137-139`). The layout (`:50-69`) differs from ShopScene's.
 - **Fix:** remove the slot step (`:157-191`): choosing the member buys the spell. Member rows read `NAME  L1 2/3`, with `(knows)` / `(full)` disabled. Spell rows get a `Known` column when every member who can learn it knows it. A shared `src/scenes/shop/shopLayout.ts` (gold, list and panel rectangles, also used by ShopScene) and a `SpellLearnPanel.ts` (one line per member: can learn / knows / full / n/a) replace `learnText`. The file goes from 236 to about 210 lines.
 - **Test:** `MagicShopScene.test.ts`: W.MAG knows CURE → the CURE row shows `Known` and the panel `W.MAG  knows`; choosing a member with room buys with no third step (state back to `spells`, spell known, gold down); a member with 3 L1 spells is `(full)` and disabled; the list rectangle equals ShopScene's. Old: the slot state appears, nothing `Known`.
 - **Browser:** `?mute=1&scenario=r_magic`: CURE shows Known; HARM > the full member is disabled; FOG for W.MAG takes two confirms. Screenshot beside `r_shops`.
@@ -3199,7 +3199,7 @@ The balance numbers below come from throwaway sims that run the real `BattleStat
 - **Root cause:** `SaveScene.doSave` (`SaveScene.ts:123-135`) writes the slot and calls `showResult` without rebuilding the menu, which only `enter()` builds (`:60-65`); "Saved." sits over "Slot 1: Empty" (`52_saved.png`).
 - **Fix:** `this.buildMenu()` (cursor on the saved slot) before `showResult`.
 - **Test:** `SaveLoadSlots.test.ts`: empty store, save to slot 1; while "Saved." shows, no "Slot 1" Empty label and the new row is present. Old: "Slot 1: Empty".
-- **Browser:** `?mute=1&scenario=r_menus`: clear `ff1_save_*` from `localStorage` in devtools, Menu > Save > slot 1: behind "Saved." the row shows the save.
+- **Browser:** `?mute=1&scenario=r_menus`: clear `tf.save.*` from `localStorage` in devtools, Menu > Save > slot 1: behind "Saved." the row shows the save.
 
 #### S5: Save and Load look the same; terse slots; Load doesn't confirm
 - **Root cause:** two identical untitled windows (`SaveScene.ts:23`, `LoadScene.ts:16`), both formatting `Slot N: Lv<leader> H:MM` (`SaveScene.ts:48-53`, `LoadScene.ts:42-46`); `LoadScene.onSelect` restores at once (`LoadScene.ts:62-70`). `SaveData` already has the members, gold, `currentMap` and `saveDate` (`types/index.ts:370-380`; `SaveManager.ts:30-40`), but `SlotSummary` exposes only level, time, leader and date (`SaveManager.ts:11-16, 93-99`), and only the map id is stored (map names live in map YAML, not loaded on the title).
@@ -3452,7 +3452,7 @@ T1 and M11 live in `overworld.py`, so they are in R4b. The detailed TN-1..TN-24 
 
 #### W13: the temple floor shows a hard grid, and the temple is small
 - **Root cause:** every walkable cell is one 2x2 `temple_floor` texture (`temple-of-fiends.yaml:12`, ground `:17-39`) repeating every 2 cells; only 7 of 236 cells are `%`.
-- **Fix:** a 4-wide `_` aisle from the corridor (x 10–13, rows 7–20) to the altar row, aliased `floor: {from: carpet, shade: 0.55}` (a faded runner), with `contrast: {a: W, b: "_", min: 0.2}`; about 10 more `%` rubble cells in clusters off the main path. Size unchanged (FF1 parity; decision R-15).
+- **Fix:** a 4-wide `_` aisle from the corridor (x 10–13, rows 7–20) to the altar row, aliased `floor: {from: carpet, shade: 0.55}` (a faded runner), with `contrast: {a: W, b: "_", min: 0.2}`; about 10 more `%` rubble cells in clusters off the main path. Size unchanged (parity with the original; decision R-15).
 - **Test:** `templeLayout`: ≥ 15 % of walkable cells are `_` or `%` (old 3 %); `_` is a connected run from (11,20) to row 7.
 - **Browser:** `?mute=1&scenario=act1_temple`: screenshot the hall.
 
@@ -3517,7 +3517,7 @@ Sims: the real `BattleStateMachine` and `tests/helpers`, the `tests/balance/*` s
 
 **Garland: 240 HP, attack 16, 2 hits, no weakness; at ≤ 25 % HP 3 hits; B7 jittered order.**
 
-| Case | Today (FF1 Garland) | Target (measured) |
+| Case | Today (the original's Garland) | Target (measured) |
 |---|---|---|
 | sensible Lv 2, 400 G kit | ≥ 95 % | 50 % |
 | sensible Lv 2, full kit + 3 potions | ≥ 95 % | 95 % (≥ 3 rounds in every win, median 5; 34 % party HP lost; 0.8 downs per win) |
@@ -3529,7 +3529,7 @@ Sims: the real `BattleStateMachine` and `tests/helpers`, the `tests/balance/*` s
 | temple run then Garland, Lv 2 (2 battles) / Lv 3 (3 battles) | ≥ 85 % / ≥ 95 % | 85.0 % / 95.75 % (97.25 % at Lv 3 with the new temple table) |
 | SLEP every round: locked out / share of rounds he acts | ≤ 5 % / 0.21 ± 0.04 | 0 % / 0.468 |
 
-Under the other B7 options: strict agility order gives sensible Lv 2 full 98.25 %, temple Lv 2 92.25 %, SLEP share 0.267; FF1's pure shuffle gives sensible Lv 2 full 94 %, temple Lv 2 79 % / Lv 3 95 %, SLEP share 0.503.
+Under the other B7 options: strict agility order gives sensible Lv 2 full 98.25 %, temple Lv 2 92.25 %, SLEP share 0.267; the original's pure shuffle gives sensible Lv 2 full 94 %, temple Lv 2 79 % / Lv 3 95 %, SLEP share 0.503.
 
 **`tests/balance/garland.test.ts` changes (R2):**
 - `:2-5` header and `:41` describe title: 240/16/2, phase ≤ 25 % → 3 hits (triage default B1).
@@ -3599,13 +3599,13 @@ Under the other B7 options: strict agility order gives sensible Lv 2 full 98.25 
 Each has a recommended default; the orchestrator proceeds on the defaults unless told otherwise.
 
 1. **R-1, Garland's phase and the temple-run bound (B1):** 2 → 3 hits at ≤ 25 % HP (default), or attack +2 at ≤ 50 %. With it, accept a temple-run-then-Garland bound of ≥ 80 % at Lv 2 (measured 85 %) instead of T4's ≥ 85 %. **Default: 3 hits; accept ≥ 80 %.**
-2. **R-2, turn order (B7):** (a) agility × (1 + random), modern and balance-neutral (default); (b) FF1's pure shuffle (the temple-run bound drops to ≥ 75 %); (c) keep strict agility order and only fix the tie-break.
-3. **R-3, escape (B9):** cap 75 % and −5 % per extra enemy (default), or keep FF1's formula and cut the Thief's luck growth from +3 to +1 per level.
-4. **R-4, a heal or buff on an ally who fell this round (B4):** spend no charge (default, as BA-3 does for enemies), or waste it as FF1 does.
+2. **R-2, turn order (B7):** (a) agility × (1 + random), modern and balance-neutral (default); (b) the original's pure shuffle (the temple-run bound drops to ≥ 75 %); (c) keep strict agility order and only fix the tie-break.
+3. **R-3, escape (B9):** cap 75 % and −5 % per extra enemy (default), or keep the original's formula and cut the Thief's luck growth from +3 to +1 per level.
+4. **R-4, a heal or buff on an ally who fell this round (B4):** spend no charge (default, as BA-3 does for enemies), or waste it as the original does.
 5. **R-5, beach backdrop (B14):** the free mirrored-rock composite for `shoreline` now (default; 15 % water under the enemies), or 1–3 paid images. `river`, `swamp` and `waterfall` have the same flaw: recorded for later (default) or fixed now with the same composite.
-6. **R-6, T2 arrival:** the 2F throne room facing the King, then the player talks to him to start `act1_complete` (default, FF1-like); or chain straight into the King's scene; or arrive at the 1F gate.
+6. **R-6, T2 arrival:** the 2F throne room facing the King, then the player talks to him to start `act1_complete` (default, like the original); or chain straight into the King's scene; or arrive at the 1F gate.
 7. **R-7, M12:** the camera keeps rooms above the HUD band (default; exits stay visible), or the HUD fades out when the hero walks under it.
-8. **R-8, magic shop slots (E4):** drop the slot step; spells fill in order as in FF1 (default; the slot was never stored), or real slot positions (a `Character` and save-format change).
+8. **R-8, magic shop slots (E4):** drop the slot step; spells fill in order as in the original (default; the slot was never stored), or real slot positions (a `Character` and save-format change).
 9. **R-9, the King (M13):** he steps down to (21,8) in front of the throne, so the chair shows (default, free), or a seated frame (1–3 images).
 10. **R-10, gates and signs (M7):** one paid `town/kit_gates` sheet within budget (default; 1 expected, 3 max), plus the free turret flanking either way; or free only, with no tavern or shrine signs.
 11. **R-11, NPC sprites (M8):** free reassignment of the approved sprites only (default), or 2–4 new NPC sheets (1–3 images each).
@@ -3676,7 +3676,7 @@ All 22 momus issues apply. Resolutions:
 - **Tested:** `r-integration` at `3f65301` (R0–R6 and the review fixes), in a real browser; `docs/PLAYTEST_PENINSULA_3_2026-11-14.md`. Console: 0 errors and 0 warnings over 164 messages.
 - **Planned browser checks:** 49 pass. Partial: B11 (the lunge reaches the right column but not the right row; fixed in U3) and B14 (rock under the enemies, but haze on the top row and a visible seam; fixed in U10, the seam in the U review fixes `9e8bbca`). Marginal: W1 (legible but small; U19, still open, see "U result").
 - **Not run:** M7, M9, M11, W7, W10, W14, W15 and `r_temple_party`. They were run in U validation (§U6); results in "U result" below.
-- **Not a defect:** B8's "the wolf is unaffected" under DARK is a resist roll on an all-enemy spell, as in FF1.
+- **Not a defect:** B8's "the wolf is unaffected" under DARK is a resist roll on an all-enemy spell, as in the original.
 - **Paid art:** 26 of 100 images (`docs/ACT1_LOG.md`, R5).
 - **New issues:** 22 (0 B, 1 M, 11 m, 10 p), U1–U22 below.
 
@@ -3834,7 +3834,7 @@ Tests and build pass. Nothing changes behaviour except the `BattleFieldTargeting
 
 #### U5: after a battle the field leads with a fallen member
 - **Root cause:** the field sprite's class is `game.party.get(0)` (`src/scenes/exploration/FieldPlayer.ts:15-17`), whatever its HP. `refreshLeader` on resume (`ExplorationScene.ts:305-310`, called at `:564`) compares against that same rule.
-- **Fix:** `leaderClassId` returns the first member with `currentHp > 0` (`party.all.find(...)`), falling back to member 0 if all are down; FF1 also shows the first living member. `refreshLeader` already rebuilds the sprite on resume, so a revive or a KO changes it on the next resume (after a battle, an item or the inn).
+- **Fix:** `leaderClassId` returns the first member with `currentHp > 0` (`party.all.find(...)`), falling back to member 0 if all are down; the original also shows the first living member. `refreshLeader` already rebuilds the sprite on resume, so a revive or a KO changes it on the next resume (after a battle, an item or the inn).
 - **Test:** new `tests/scenes/exploration/FieldPlayer.test.ts`: with the party [warrior hp 0, thief], `leaderClassId` is `'thief'`; all KO gives `'warrior'`. `ExplorationScene.test.ts`: the leader is KO'd, `onPause()` + `onResume()` → `getPlayerArt` is called with `'thief'`. Old: `'warrior'`.
 - **Browser:** `?mute=1&scenario=u_ko_leader`.
   - On arrival the THIEF sprite leads.
@@ -3882,7 +3882,7 @@ Tests and build pass. Nothing changes behaviour except the `BattleFieldTargeting
 
 #### U1: early act 1 is harsher than a modern player expects (M)
 - **Root cause:**
-  - Garland is 240 HP, attack 16, accuracy 15, 2 hits, then 3 hits at ≤ 25 % HP (`assets/data/enemies.yaml:221-244`, R decision R-1). FF1 per-hit damage is rand(16, 32) − absorb (`DamageFormula.ts:61-82`).
+  - Garland is 240 HP, attack 16, accuracy 15, 2 hits, then 3 hits at ≤ 25 % HP (`assets/data/enemies.yaml:221-244`, R decision R-1). The original's per-hit damage is rand(16, 32) − absorb (`DamageFormula.ts:61-82`).
   - A Lv 2 mage in cloth has 31 HP (`classes.yaml`: 25 + 6), evade 48 + AGI 9 − weight 2 = 55 (`CombatStats.ts:74-77`), and absorb 1. Each hit lands (168 + 15 − 55) / 200 = **64 %** of the time.
   - Exact distribution: the mage survives one 2-hit attack in **56.3 %** of rolls, the Lv 2 Thief (33 HP, absorb 4) in **67.3 %**. The playtest's "one-shots the Thief and both mages" is the expected case.
   - The 400 G bound in `tests/balance/garland.test.ts:46-51` measures 51 %; the ≥ 90 % bound is the full kit with 3 potions (`:50`), which a first-time player doesn't own.

@@ -36,7 +36,7 @@ export class TitleScene implements Scene {
 
     // Title text
     const title = new BitmapText({
-      text: 'FINAL FANTASY',
+      text: 'TERMINAL FANTASY',
       style: { fontFamily: NES_FONT, fontSize: 48, fill: 0xffffff },
     });
     title.anchor.set(0.5);
@@ -45,7 +45,7 @@ export class TitleScene implements Scene {
 
     // Subtitle
     const subtitle = new BitmapText({
-      text: 'Warriors of Light',
+      text: 'Beyond the Shell',
       style: nesStyle(0xaaaaaa),
     });
     subtitle.anchor.set(0.5);

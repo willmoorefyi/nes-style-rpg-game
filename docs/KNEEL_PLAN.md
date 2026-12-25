@@ -49,7 +49,7 @@ cut-out re-pose of approved pixels, like the existing in-betweens.
 
 ## 0. Summary
 
-In FF1 a weakened or disabled actor shows a **kneel** pose. This game shows something else: a dazed enemy plays a
+In the original a weakened or disabled actor shows a **kneel** pose. This game shows something else: a dazed enemy plays a
 small slump (`daze` / `daze_b`), and a dazed hero holds `ready`. Pass K adds one kneel state, with transition-in,
 a held kneel with a small breath and transition-out, for **all 123 rigged monster sheets** and **all 12 hero
 classes**. The Chaos colossus forms F2 to F4 are exempt.

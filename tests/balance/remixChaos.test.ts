@@ -1,6 +1,6 @@
 /**
  * Step B6 (docs/REMIX_BATTLE_SYSTEM_PLAN.md 14): the Chaos fight on the Remix ATB machine against the mode plan's
- * Chaos row (REMIX_MODE_PLAN.md 12): party S of the Remix kits at stage 8 and level 40, 400 seeds a policy. Guardrails:
+ * Chaos row (REMIX_MODE_PLAN.md 12): party S of the Remix kits at stage 8 and level 40 with stage 8's bag, 400 seeds a policy. Guardrails:
  * each number is pinned near its measured value (in the name); re-baseline with a note. `ATB_REPORT=1` prints them.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -21,10 +21,11 @@ function runs(policy: ChaosPolicy): ChaosAtbRun[] {
     r = Array.from({ length: SEEDS }, (_, i) => runChaosAtb(i + 1, policy));
     cache.set(policy, r);
     if (process.env.ATB_REPORT) {
-      const wins = r.filter((x) => x.win);
+      const all = r, wins = all.filter((x) => x.win);
       console.log(policy, 'win %', (100 * wins.length) / SEEDS, 'party turns', median(wins.map((x) => x.partyTurns)), 'seconds', median(wins.map((x) => x.seconds)).toFixed(1),
         'acts', CHAOS_FORMS.map((f) => median(wins.map((x) => x.acts.get(f) ?? 0))).join('/'),
-        'twice %', (100 * wins.filter((x) => CHAOS_FORMS.every((f) => (x.acts.get(f) ?? 0) >= 2)).length) / Math.max(1, wins.length));
+        'twice %', (100 * wins.filter((x) => CHAOS_FORMS.every((f) => (x.acts.get(f) ?? 0) >= 2)).length) / Math.max(1, wins.length),
+        'items a fight', ['potion', 'hi_potion', 'ether', 'phoenix_down'].map((id) => `${id} ${(all.reduce((n, x) => n + (x.items.get(id) ?? 0), 0) / SEEDS).toFixed(2)}`).join(', '));
     }
   }
   return r;
@@ -32,10 +33,14 @@ function runs(policy: ChaosPolicy): ChaosAtbRun[] {
 
 /** [policy, win % measured, median party turns of a win, median seconds of a win]. */
 const MEASURED: Array<[ChaosPolicy, number, number, number]> = [
-  // re-baselined at abilities step A4b (the party rages and focuses: a shorter fight, a few points riskier)
-  ['typical', 86.75, 56, 85],
-  // under the plan's [85, 98] band: the policy heals at 30 % only and carries no items (logged, plan section 14)
-  ['aggressive', 71, 56, 86],
+  // re-baselined at abilities step A4b (the party rages and focuses: a shorter fight, a few points riskier) and at the
+  // balance pass of 2026-12-24 (the party carries stage 8's bag and uses it; before: no items, 86.75 % / 56 / 85 s and
+  // 71 % / 56 / 86 s)
+  // The boss refit of 2026-12-24 (stage 8's `bossHp` 3.6, `bossAttack` and `bossSpell` x1.12) does not reach Chaos: the
+  // forms' own factors moved against it (remix_enemy_types.py OWN)
+  ['typical', 93, 58, 87],
+  // a point under the plan's [85, 98] band: the policy heals at 30 % only and opens the bag late (logged, plan section 17)
+  ['aggressive', 84.25, 59, 90],
 ];
 
 describe('the Chaos fight on ATB (step B6)', () => {

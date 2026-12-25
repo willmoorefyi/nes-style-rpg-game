@@ -619,7 +619,7 @@ Findings are rated P0-P3. Pass: no P0/P1.
 | # | Ruling | Effect |
 |---|---|---|
 | U-1 | B3: pool 12000 (overrides D-U3's 6000); thresholds 0.70 / 0.40 / 0.15 and the crack at 0.25 kept; party hits stay large | **superseded by U-3**. Rev 2's ">= 250" hit bound was the plan's own reading of "large" (rev-2 should-fix 6); it is replaced by U-3's number |
-| U-2 | **Level 40** is the target (closer to FF1 end-game); `chaos_forms` goes to level 40 | 2.3 and 2.5; the cliff at 35 / 38 / 42 / 45 is reported |
+| U-2 | **Level 40** is the target (closer to the original's end-game); `chaos_forms` goes to level 40 | 2.3 and 2.5; the cliff at 35 / 38 / 42 / 45 is reported |
 | **U-3** | **Pool about 20000** (overrides U-1), so that party hits stay near today's ~555 at level 40; targets unchanged, plus **median party hit >= ~500** | pool 20000 (21000 also measured and also fits; 20000 kept); B3-20k data (2.5); the hit bound >= 500 is a user number (measured 577 / 568) |
 | (note) | No new spells; boss spells come later | none needed: B3-20k meets every target with existing knobs |
 | D-C7-15 | Smaller numbers with R3 | **moot** (U-1, U-3) |

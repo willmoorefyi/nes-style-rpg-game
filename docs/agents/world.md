@@ -13,12 +13,12 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
 - **Size.** The world map `overworld` is 256x256 cells (`layouts/world_api.py`: `WORLD_W`, `WORLD_H`, `CHUNK` 16, so
   256 chunks), one whole-world generator, no region boxes and no act-1 frame (NW-5 removed `A1_ORIGIN`,
   `world.frames`, `shiftA1`, `Game.pendingFrame` and `worldOffsetOf`). Cornelia's south-gate arrival is
-  `CORNELIA_NW` (146, 155); every other anchor's target is `CORNELIA_NW + S_STAR x ref` (s* 1.0 since pass S1: FF1's
-  scale; the reference offsets of `assets/data/world-anchors.yaml` are FF1's real offsets, but for the ruled dwarves,
+  `CORNELIA_NW` (146, 155); every other anchor's target is `CORNELIA_NW + S_STAR x ref` (s* 1.0 since pass S1: the original's
+  scale; the reference offsets of `assets/data/world-anchors.yaml` are the original's real offsets, but for the ruled dwarves,
   Ice Cavern, Sarda and Bahamut). The region specs keep their Cornelia-relative geometry and are scaled by `GEOM_K` =
   1 / 0.86 in one transform at `world_specs.load()` (`world_specs/scale.py`; every record field classified in
   `scale.FIELDS`, `worldgen/selftest_scale.py`); act 1 is never scaled.
-- **The wrap (pass WR, `docs/WORLD_WRAP_PLAN.md`; its result at the end).** The world map is a torus, as FF1's: every
+- **The wrap (pass WR, `docs/WORLD_WRAP_PLAN.md`; its result at the end).** The world map is a torus, as the original's: every
   mode steps from x 255 to 0 and y 255 to 0 (and back). `MapData.wrap: true` is written by `world.py`
   (`world_source.py`) and passed through by the compiler; the schema allows it only on a streamed baked map of whole
   chunks, so every other map (and the legacy 64x64 overworld) stays flat. One pure module, `src/systems/worldWrap.ts`
@@ -42,7 +42,7 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
   by NW-3 from pass W's world) holds every act-1 site, door, gate, patch cell, spot, object, inspect cell and road
   point **Cornelia-relative** (world = CORNELIA_NW + rel; pass W's cell + (54, 44)), and `a1/world_a1_checks.py` its
   promises (the bridge the only way off the peninsula, the tomb only over the east footbridge, Pravoka's channel, 2
-  key-item gates, the walks at FF1's steps: `ORIG_WALKS` 65 / 104 / 83 / 109 within 0.85-1.15x, measured 68 / 111 / 86 /
+  key-item gates, the walks at the original's steps: `ORIG_WALKS` 65 / 104 / 83 / 109 within 0.85-1.15x, measured 68 / 111 / 86 /
   100 at S1-3, 68 / 105 / 88 / 102 at PT3-W; D-S3 replaced pass W's walks). Act 1's encounter tables stay in
   `overworld_zones.py` (the fields, the map default) and `a1/world_a1_zones.py`; its zones' cells are
   `a1/world_a1_nw.py`'s.
@@ -58,7 +58,7 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
 - **The composer.** `python3 -I assets-src/tools/layouts/world.py` (`--metrics`, `--json FILE`, `--check`, `--out
   FILE`, `--owned-chunks <r>`) merges the specs, runs `tools/worldgen/compose.py` (shape, relief, hydro, climate,
   stamps, roads, finish (seal, jogs), owners) at preset B, seed 1987, places the content, resolves the spots, writes
-  FF1's encounter chances (`world_balance.py`, below) and writes `assets-src/maps/overworld.yaml`. It prints one line per
+  the original's encounter chances (`world_balance.py`, below) and writes `assets-src/maps/overworld.yaml`. It prints one line per
   check of plan 3.8 and exits 1 on a failure: `world`, `basins` (aldi .., ocean ..; canal joins), `docks`, `walls`
   (W_west, W_isthmus, W_arm, W_south, W_east with their minimal water cuts), `barriers` (`spine`, `western_range`,
   `duergar_range` and `ice_neck` by foot and canoe, `crescent_ring` and `ice_ring` by foot; minimal cuts >= 3),
@@ -144,7 +144,7 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
     (`wnd_s_mirage_airship` = `wnd_s_sky_airship` (191, 43), 32 / 34), Lufenia the east coast (`wnd_s_lufenia_airship`
     (243, 70), 27 / 31). `worldgen/hikes.py` fills the grass inside the floor (taiga, sand, swamp or forest by climate)
     and stamps the landing meadow; `hikes` checks d and E_hike >= 1.0. Gaia and Bahamut keep their landings. **The
-    Citadel of Trials is the sixth hike** (CS-L360, classic playtest fix 2026-12-12: FF1's walk in, no parking at the
+    Citadel of Trials is the sixth hike** (CS-L360, classic playtest fix 2026-12-12: the original's walk in, no parking at the
     door): `ord_citadel: walking` in `hike:`, `Hike("ord_citadel", "ord_s_citadel_airship")` in `world_specs/ordeal.py`;
     the heath round the gate is the hike's forest, the meadow (`ord_meadow` (110, 53), landing (110, 52), d 26 / 28) is
     on the heath's west edge, and the Roc's Eyrie (cs17) moved beside it (door (108, 50), `ord_s_eyrie_airship` = the
@@ -180,7 +180,7 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
   read every texture the organic painter uses (`metrics.textures`); the W14 dark-px case runs on the scree band (the
   Bayer foothill haze, `sand_band` and the old beach / bank / shallows code are gone); no threshold changed.
 - **Cardia Deep (pass CD, `docs/CARDIA_PLAN.md`; brief `docs/DRAGON_CITY_BRIEF.md`).** Cardia works as in classic
-  FF1: a cave on Bahamut's isle and on the north, east, stack and west islets (`ordeal/world_ordeal_nw.py` `_mouth`,
+  the original: a cave on Bahamut's isle and on the north, east, stack and west islets (`ordeal/world_ordeal_nw.py` `_mouth`,
   `DOOR_ISLES`; the hermit's islet has none, ruling R1), each a door one step north of its entrance into **one** map,
   `cardia-deep` (72x60, `layouts/ordeal/cardia_deep.py` + `cardia_people.py`): five wild warrens (zone
   `ord_deep_warrens`, the old cave's `CAVE_FIGHTS` at 24-36 on 198 walkable `%` cells) through ward arches into a
@@ -192,7 +192,7 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
   relocation was deleted at pass TD). S19 is unchanged but for `maps` / `walk`. Airship only (S17
   on). Previews: `?mute=1&scenario=cd_court | cd_isles | cd_warren` (and `w_ar_lair`, `w_ar_ember`). Tests:
   `tests/quest/ordeal/ord_o_sites.test.ts`, `ord_o_world.test.ts`.
-- **The Western Keep as a ruin (KEEP, playtest 2026-12-03).** FF1's keep is a ruined castle whose only residents are
+- **The Western Keep as a ruin (KEEP, playtest 2026-12-03).** The original's keep is a ruined castle whose only residents are
   bats and Astos: `elf/keep.py` has no courtiers, guards or mirror king; 1F holds only its two chests, 2F its chests,
   the false king and Astos (one cell, the boss set-up unchanged). Cracked mossy flags (`ar_temple_floor`), fallen
   masonry `%` (walkable `ar_temple_rubble`), broken and toppled columns (the temple kit's `tpillar_broken`, `fallen_l` /

@@ -10,6 +10,7 @@ import { PartyManager } from '../../src/entities/PartyManager.js';
 import { Inventory } from '../../src/entities/Inventory.js';
 import { GameFlags } from '../../src/core/GameFlags.js';
 import { DEFAULT_BOOSTS, type Boosts } from '../../src/core/Boosts.js';
+import { saveKey } from '../../src/core/storageKeys.js';
 
 const store: Record<string, string> = {};
 Object.defineProperty(globalThis, 'localStorage', {
@@ -37,7 +38,7 @@ describe('save v3: the boosts', () => {
     expect(SAVE_VERSION).toBe(6);   // pass S1: v6 (the original's scale); the boosts came in v3
     SaveManager.save(0, new PartyManager(), new Inventory(), new GameFlags(), 'cornelia', { x: 1, y: 1 }, 0, 'Cornelia',
       { mode: 'walking', vehicles: [], boosts: BOOSTED });
-    const raw = JSON.parse(store.ff1_save_0);
+    const raw = JSON.parse(store[saveKey(0)]);
     expect(raw.version).toBe(6);
     expect(raw.boosts).toEqual(BOOSTED);
     expect(SaveManager.load(0)!.boosts).toEqual(BOOSTED);
@@ -45,12 +46,12 @@ describe('save v3: the boosts', () => {
 
   it('a save without boosts given stores the defaults', () => {
     SaveManager.save(1, new PartyManager(), new Inventory(), new GameFlags(), 'cornelia', { x: 1, y: 1 }, 0);
-    expect(JSON.parse(store.ff1_save_1).boosts).toEqual(DEFAULT_BOOSTS);
+    expect(JSON.parse(store[saveKey(1)]).boosts).toEqual(DEFAULT_BOOSTS);
   });
 
   it('a current-version save without boosts loads with the default boosts and no error', () => {
     const err = vi.spyOn(console, 'error');
-    store.ff1_save_2 = bareSave(SAVE_VERSION);
+    store[saveKey(2)] = bareSave(SAVE_VERSION);
     const loaded = SaveManager.load(2)!;
     expect(loaded.boosts).toEqual(DEFAULT_BOOSTS);
     expect(loaded.playerPosition).toEqual({ x: 3, y: 4 });
@@ -60,7 +61,7 @@ describe('save v3: the boosts', () => {
   for (const version of [1, 2] as const) {
     it(`pass TD: a version-${version} save is refused and logged`, () => {
       const err = vi.spyOn(console, 'error').mockImplementation(() => {});
-      store.ff1_save_2 = bareSave(version);
+      store[saveKey(2)] = bareSave(version);
       expect(SaveManager.load(2)).toBeNull();
       expect(err).toHaveBeenCalledWith(expect.stringContaining(`version ${version}`));
     });
@@ -68,7 +69,7 @@ describe('save v3: the boosts', () => {
 
   it('a malformed saved value is logged and loads as its default', () => {
     const err = vi.spyOn(console, 'error').mockImplementation(() => {});
-    store.ff1_save_0 = JSON.stringify({ ...JSON.parse(bareSave(SAVE_VERSION)), boosts: { ...BOOSTED, gold: 9 } });
+    store[saveKey(0)] = JSON.stringify({ ...JSON.parse(bareSave(SAVE_VERSION)), boosts: { ...BOOSTED, gold: 9 } });
     expect(SaveManager.load(0)!.boosts).toEqual({ ...BOOSTED, gold: 1 });
     expect(err).toHaveBeenCalledTimes(1);
   });

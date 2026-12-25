@@ -212,7 +212,7 @@ be bypassed. That is the A1 beacon-stair fault, closed here by making every rope
 
 ## 7. Fights and chests
 
-`encounterChance: 8` on all three floors. Undead and winged things from the S6-S9 pool (no FF1 bat enemy exists; the
+`encounterChance: 8` on all three floors. Undead and winged things from the S6-S9 pool (the original has no bat enemy; the
 gargoyle is the band's winged thing; the bats are the field sheet's, flavour only, Q-8.3):
 
 | Floor | Rows |

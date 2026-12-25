@@ -16,6 +16,7 @@ import { CutsceneRegistry } from '../../src/systems/CutsceneRegistry.js';
 import type { CutsceneScript } from '../../src/systems/CutsceneManager.js';
 import type { Game } from '../../src/core/Game.js';
 import { createMockGame, createMapData } from '../helpers/testUtils.js';
+import { CONTROLS_SEEN_KEY } from '../../src/core/storageKeys.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const realCutscenes = parse(readFileSync(join(root, 'assets/data/cutscenes.yaml'), 'utf-8')) as
@@ -33,7 +34,7 @@ describe('U12 review: confirm hold-off around a field cutscene', () => {
     vi.stubGlobal('window', win);
     vi.stubGlobal('document', Object.assign(new EventTarget(), { hidden: false }));
     vi.stubGlobal('localStorage', {
-      getItem: (k: string) => (k === 'ff1_controlsSeen' ? 'true' : null), setItem: () => {}, removeItem: () => {},
+      getItem: (k: string) => (k === CONTROLS_SEEN_KEY ? 'true' : null), setItem: () => {}, removeItem: () => {},
     });
     now = 0;
     rafQueue = [];

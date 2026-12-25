@@ -1,4 +1,4 @@
-# Content Guide — FF1-Style NES RPG
+# Content Guide — Terminal Fantasy
 
 How to add and modify game content. All content lives in YAML data files — no TypeScript changes needed.
 
