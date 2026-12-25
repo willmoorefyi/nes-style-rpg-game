@@ -8,7 +8,7 @@ site 10 (the renegade witch, Coven step 2), section 5 (Warlock: the Plague Curse
 
 ## 1. Concept and story
 
-Melmond is dying from the root up. The townsfolk say it is the Vampire in the Cavern of Earth; the truth (FF1's) is the
+Melmond is dying from the root up. The townsfolk say it is the Vampire in the Cavern of Earth; the truth (the original's) is the
 rotting Earth crystal. Under the two houses that fell in the first winter of the rot are their cellars, and under the
 cellars the old **plague crypt**, where Melmond laid its dead in a sickness two hundred years ago. The crypt's fonts
 were fed by the town spring and kept the rot down there. When the crystal began to rot, the spring failed, the fonts ran

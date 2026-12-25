@@ -1,0 +1,190 @@
+rifleman:
+  base: longgun
+  fallback_group: knife
+  form: newclass
+  grips:   # hand-set (RA4 import). `known`: the trigger fist of a two-hand hold in render px (as the arquebusier's).
+           # `z: front`: keys the reader put behind the body, where their sequence carries the gun in front (the walk
+           # flickered; weapon lint H9 on EVADE and the first move's keys)
+    chant_b:
+      known: [937, 428]
+    defend:
+      known: [1088, 1063]
+    evade: {z: front, known: [918, 1031]}   # r2 knife copies (round 2): the knife is in the FRONT fist on these keys; the gun's grip follows it
+    mv_cut_k1: {z: front}
+    mv_cut_k2: {z: front}
+    mv_cut_k3: {z: front}
+    mv_kneel_fire_k1: {known: [200, 282]}
+    mv_kneel_fire_k2: {z: front, known: [699, 282]}
+    mv_kneel_fire_k3: {known: [1227, 255]}
+    ready:
+      known: [190, 236]
+    walk_a: {z: front}
+    walk_c: {z: front}
+    walk_d: {z: front}
+  groups: [longgun, knife]
+  hand_colours:
+  - [239, 206, 132]
+  - [239, 173, 107]
+  - [206, 148, 82]
+  - [181, 123, 66]
+  moves: [kneel_fire, cut]
+  palette:
+  - [90, 82, 74]
+  - [165, 165, 148]
+  - [6, 4, 10]
+  - [66, 49, 41]
+  - [123, 115, 107]
+  - [206, 148, 82]
+  - [214, 198, 173]
+  - [41, 24, 24]
+  - [123, 74, 57]
+  - [247, 231, 165]
+  - [148, 99, 57]
+  - [239, 206, 132]
+  - [206, 123, 123]
+  - [239, 173, 107]
+  - [99, 57, 41]
+  - [181, 123, 66]
+  renders:
+  - bare:
+      file: user_art/rifleman/hw/hw-rifleman-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: d0f8943704a23dad73ef5e3b3f33f5e34f08b9df51dab6d1134738ffefedbeb0
+    copies: [knife]
+    file: user_art/rifleman/hw/hw-rifleman-a1.png
+    job: a1
+    key_copies:
+      CAST: [knife]
+      DEFEND: [knife]
+      DOWN: [knife]
+      HURT: []
+      KNEEL: [knife]
+      READY: [knife]
+      READY_GAUGE: [knife]
+      VICTORY: [knife]
+      VICTORY_B: [knife]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 72, DEFEND: 66, DOWN: 34, HURT: 70, KNEEL: 59, READY: 70, READY_GAUGE: 69, VICTORY: 71, VICTORY_B: 72}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 316.8, DEFEND: 179.8, DOWN: 6.4, KNEEL: 269.9, READY: 45.8, READY_GAUGE: 132.0, VICTORY: 90.1, VICTORY_B: 158.1}
+    rods:
+      knife: {file: user_art/rifleman/hw/hw-rifleman-a1-rod_knife.png, sha256: 3047caaf10ad5a5ed80a57f83904140aac5f082958560d6a454297b96338f4de}
+    sha256: 14b28cef96e8c521debe488f820cf76fdd308a31c972b1021cef50414d796edc
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/rifleman/hw/hw-rifleman-c-bare.png
+      keys: [MV_KNEEL_FIRE_K1, MV_KNEEL_FIRE_K2, MV_KNEEL_FIRE_K3, MV_CUT_K1, MV_CUT_K2, MV_CUT_K3]
+      sha256: 3676a3a06ec44a87fcb0c0d11e3b7ecf9a8ced872b598d438af9f683536fafdc
+    copies: [knife]
+    file: user_art/rifleman/hw/hw-rifleman-c.png
+    job: c
+    key_copies:
+      MV_CUT_K1: []
+      MV_CUT_K2: []
+      MV_CUT_K3: []
+      MV_KNEEL_FIRE_K1: [knife]
+      MV_KNEEL_FIRE_K2: [knife]
+      MV_KNEEL_FIRE_K3: [knife]
+    key_groups: {MV_CUT_K1: knife, MV_CUT_K2: knife, MV_CUT_K3: knife}
+    layout:
+      boxes:
+        MV_CUT_K1: [6, 518, 506, 1018]
+        MV_CUT_K2: [518, 518, 1018, 1018]
+        MV_CUT_K3: [1030, 518, 1530, 1018]
+        MV_KNEEL_FIRE_K1: [6, 6, 506, 506]
+        MV_KNEEL_FIRE_K2: [518, 6, 1018, 506]
+        MV_KNEEL_FIRE_K3: [1030, 6, 1530, 506]
+      canvas: [1536, 1024]
+      grips: {MV_CUT_K1: front, MV_CUT_K2: front, MV_CUT_K3: front, MV_KNEEL_FIRE_K1: front, MV_KNEEL_FIRE_K2: front, MV_KNEEL_FIRE_K3: front}
+      keys: [MV_KNEEL_FIRE_K1, MV_KNEEL_FIRE_K2, MV_KNEEL_FIRE_K3, MV_CUT_K1, MV_CUT_K2, MV_CUT_K3]
+      model_heights: {MV_CUT_K1: 69, MV_CUT_K2: 65, MV_CUT_K3: 63}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_CUT_K1: 137.9, MV_CUT_K2: 335.9, MV_CUT_K3: 332.5}
+    rods:
+      knife: {file: user_art/rifleman/hw/hw-rifleman-c-rod_knife.png, sha256: c9e2a32a2e03d3c15f20a0159ebe70a7de10ab967b1491947ac7143038682bfd}
+    sha256: ea898e859e3915d0ec413a2d8a5eaaee6daef350f264358cf61233296a4c21f7
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/rifleman/hw/hw-rifleman-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 9a129242a7f43c12546ca128016be5e8bb299afd5586081025951d2391af41cf
+    copies: [knife]
+    file: user_art/rifleman/hw/hw-rifleman-d.png
+    job: d
+    key_copies:
+      CHANT_B: [knife]
+      EVADE: [knife]
+      ITEM: [knife]
+      OFFHAND: [knife]
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 67, EVADE: 67, ITEM: 67, OFFHAND: 66}
+      scale: 4.0
+    marker: rod
+    rod_angles: {EVADE: 23.5, OFFHAND: 46.1}
+    rods:
+      knife: {file: user_art/rifleman/hw/hw-rifleman-d-rod_knife.png, sha256: bfc6a039f953b5e5e49c26b531993ed19da3ff018f6d36ba9225f437bdd6d834}
+    sha256: a0f4039575f3a22ed4fc13c2b9de6c6e98dc190c8f83c28df8eacb0071329987
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/rifleman/hw/hw-rifleman-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 1d1dfe0dc329e046d22267ec035dfc1a9901a880fa2699e6106bff5e4f565a54
+    copies: [knife]
+    file: user_art/rifleman/hw/hw-rifleman-w.png
+    job: w
+    key_copies:
+      WALK_A: [knife]
+      WALK_B: [knife]
+      WALK_C: [knife]
+      WALK_D: [knife]
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 71, WALK_B: 71, WALK_C: 69, WALK_D: 69}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 330.9, WALK_B: 330.6, WALK_C: 327.9, WALK_D: 329.5}
+    rods:
+      knife: {file: user_art/rifleman/hw/hw-rifleman-w-rod_knife.png, marker_tol: 160.0, sha256: b499c1df502132c3c3ab9dad1abc7e42f2c900dd205c7d774c1196a36914f7bf}
+    sha256: cd77a3117617c5508e4d46d7abdd15646d945d96b0b8dbc10cebc351a55865a5
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]
+  types_z:
+    # hand-set: the knife copies' layers on the same keys, in front as the base rod's
+    knife: {evade: front, mv_cut_k1: front, mv_cut_k2: front, mv_cut_k3: front, mv_kneel_fire_k1: front, mv_kneel_fire_k2: front,
+      mv_kneel_fire_k3: front, walk_a: front, walk_c: front}

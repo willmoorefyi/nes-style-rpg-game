@@ -15,7 +15,7 @@ The main-quest dungeons are being rebuilt one by one to the Classic sites' const
   test-dock; `tests/systems/canoeWorldOnly.test.ts`). Previews `?mute=1&scenario=cfb_ice_shelf | cfb_marsh_canoe`.
 - **`layouts/classic/classic_floor.py` `ClassicFloor(SiteFloor)`.** It applies the site rules (a wall top over a 2-row
   face, posed and answering props, edges in code) but never pads: `write_classic` refuses a top deficit, so the script
-  keeps its top floor on row 3 or lower and grows down or right. It requires the map's own `chance` (0-255, FF1's from
+  keeps its top floor on row 3 or lower and grows down or right. It requires the map's own `chance` (0-255, the original's from
   `orig-travel.yaml`) and table; `SiteFloor.write_floor(chance=)` defaults to the site rule (8 with a table, else 0).
   Helpers: `prop` (the pack's `<pack>_<piece>` cells), `holes` (drawn walkable one-way drops plus their transitions,
   `cue` a look on each), `pad` (a teleport pad, `effect: warp`), `stairs_down` / `stairs_up` (a pack's 2x2 stair cut

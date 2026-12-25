@@ -5,9 +5,10 @@ import type { DialogManager } from '../../systems/DialogManager.js';
 import { dueEncounterWhere, guardFlagOf, npcOutcome, type FieldState, type NpcOutcome } from '../../systems/fieldRules.js';
 import { ClassRegistry } from '../../data/ClassRegistry.js';
 import { upgradeParty } from '../../systems/ClassUpgradeSystem.js';
-import { clinicQuote, DEFAULT_CLINIC_PRICE } from '../../systems/clinic.js';
+import { DEFAULT_CLINIC_PRICE } from '../../systems/clinic.js';
 import { foundText, goldFoundText, leftBehindText, receivedText, cantCarryText, itemPhrase } from '../../systems/pickupText.js';
-import { ClinicScene } from '../ClinicScene.js';
+import { brewAt, offerBrew } from './FieldBrew.js';
+import { openClinic } from './FieldClinic.js';
 import { PurchaseScene } from '../PurchaseScene.js';
 import { openShopScene } from './FieldSystems.js';
 import { fieldStateOf } from './fieldState.js';
@@ -34,15 +35,13 @@ function npcDef(npc: NPC): MapNPC {
   };
 }
 
-/** The scene name the clinic's question is pushed under (re-registered on every visit). */
-export const CLINIC_SCENE = '_clinic';
 /** The scene name a trader's "Pay N G?" question is pushed under (re-registered on every visit). */
 export const PURCHASE_SCENE = '_purchase';
 
 /**
  * Talking to an NPC in the field (docs/WORLD_PLAN.md 5.1-5.2; W1-B): chests, gifts, trades (`requiredItem`,
  * `takeItem`, `takeGold`), the actions that follow the dialog (a fight it starts, a cutscene, the class upgrade on
- * its `actionFlag`, the clinic, a shop). What an NPC yields comes from fieldRules.npcOutcome; this applies it to the
+ * its `actionFlag`, the clinic, the Remix brew, a shop). What an NPC yields comes from fieldRules.npcOutcome; this applies it to the
  * game, with the bag limit.
  */
 export class FieldNpcActions {
@@ -120,7 +119,7 @@ export class FieldNpcActions {
       if (lines.length > 0) {
         // the post-dialog action: a shop, the class upgrade, the clinic, a cutscene, a fight it starts (B1)
         const after = this.outcome(npc); // on the flags as they are now (a gift's flag may start a cutscene)
-        if (npc.shopId || after.take?.gold || after.action || after.cutscene || after.battle !== undefined) this.pending = npc;
+        if (npc.shopId || after.take?.gold || after.action || after.cutscene || after.battle !== undefined || brewAt(this.host, npc.id)) this.pending = npc;
         dialog.start(lines);
         return true;
       }
@@ -202,9 +201,11 @@ export class FieldNpcActions {
       return true;
     }
     if (npc.action === 'clinic') {
-      this.openClinic(def.clinicPrice ?? DEFAULT_CLINIC_PRICE);
+      openClinic(this.host.game, this.host.dialog, def.clinicPrice ?? DEFAULT_CLINIC_PRICE);
       return true;
     }
+    // Remix: the brewer's offer (Matoya); a bottle bought, the offer is made again when its lines close
+    if (offerBrew(this.host, npc.id, () => { this.pending = npc; })) return true;
     if (npc.shopId) openShopScene(this.host.game, npc.shopId);
     return true;
   }
@@ -234,16 +235,5 @@ export class FieldNpcActions {
     const game = this.host.game;
     const messages = upgradeParty([...game.party.all], game.gameFlags, ClassRegistry.getAllClasses(), def.actionFlag);
     this.host.dialog.start(messages.length > 0 ? messages : ['You are not yet ready for this.']);
-  }
-
-  /** GAP-16: nobody fallen, a line; else the clinic's Yes / No over the town, and its result in the dialog box. */
-  private openClinic(price: number): void {
-    const { game, dialog } = this.host;
-    if (clinicQuote(game.party.all, price).fallen.length === 0) {
-      dialog.start(['Nobody here needs reviving.']);
-      return;
-    }
-    game.scenes.register(CLINIC_SCENE, new ClinicScene(game, price, (lines) => dialog.start(lines)));
-    game.scenes.push(CLINIC_SCENE).catch((e) => console.error('Clinic failed to open:', e));
   }
 }

@@ -1,4 +1,4 @@
-# FF1-Style RPG — Remediation Plan v2
+# Terminal Fantasy — Remediation Plan v2
 
 | Field | Detail |
 |-------|--------|
@@ -355,7 +355,7 @@ import type { CharacterClassData, ItemData, StatBlock, EquipmentSlot } from '../
 
 - Pressing **up at index 0**: wraps to `items.length - 1` and sets `scrollOffset = Math.max(0, items.length - maxVisible)`.
 - Pressing **down at last index**: wraps to 0 and sets `scrollOffset = 0`.
-- This matches FF1's menu behavior where cursor wraps around list boundaries.
+- This matches the original's menu behavior where cursor wraps around list boundaries.
 
 **Grid/Quantity selector (Issue #24) — stub interface only:**
 

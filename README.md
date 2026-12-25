@@ -1,14 +1,8 @@
-```
- _____ _____ _        ____  ____   ____
-|  ___|  ___/ |      |  _ \|  _ \ / ___|
-| |_  | |_ | |______| |_) | |_) | |  _
-|  _| |  _|| |______|  _ <|  __/| |_| |
-|_|   |_|  |_|      |_| \_\_|    \____|
-```
+# ⚔️ Terminal Fantasy
 
-# ⚔️ FF1-Style NES RPG
+*Beyond the Shell*
 
-A faithful homage to *Final Fantasy I* (1987), built from scratch with PixiJS and TypeScript. Four Warriors of Light, darkened crystals, elemental fiends, and a world to save — all rendered at authentic NES resolution (256×240) with turn-based combat, a spell charge system, and data-driven content you can mod with YAML files.
+A homage to the 8-bit console role-playing games of 1987, built from scratch with PixiJS and TypeScript. Four Warriors of Light, darkened crystals, elemental fiends, and a world to save — all rendered at authentic NES resolution (256×240) with turn-based combat, a spell charge system, and data-driven content you can mod with YAML files.
 
 **PixiJS 8** · **TypeScript 5.3** · **Vite 5** · **Vitest** · **Web Audio API**
 
@@ -43,12 +37,12 @@ You should be playing in under 30 seconds.
 
 ## 🎮 About the Game
 
-A turn-based RPG inspired by the original *Final Fantasy* for the NES. The world's four elemental crystals have gone dark, and monsters roam the land. You assemble a party of four Warriors of Light and set out to defeat the elemental Fiends, restore the crystals, and uncover the time loop at the heart of the corruption.
+A turn-based RPG: a homage to the 8-bit console role-playing games of 1987. The world's four elemental crystals have gone dark, and monsters roam the land. You assemble a party of four Warriors of Light and set out to defeat the elemental Fiends, restore the crystals, and uncover the time loop at the heart of the corruption.
 
 ### Key Features
 
 - **6 base classes (upgradeable to 12)** — Warrior, Thief, Monk, White Mage, Black Mage, Red Mage — each with unique stats, equipment, and upgrade paths (Warrior→Knight, Thief→Ninja, etc.)
-- **Turn-based combat** with FF1-faithful damage formulas, turn order, and auto-retargeting
+- **Turn-based combat** with damage formulas faithful to the original, turn order, and auto-retargeting
 - **Boss battles** — scripted encounters with multi-phase bosses and BossAI
 - **Spell charge system** — not MP! Each spell level has its own pool of charges, just like the original
 - **Vehicles** — ship, canoe, and airship with terrain-based movement modes
@@ -301,7 +295,7 @@ A dedicated test suite (`tests/data/crossFileValidation.test.ts`) validates that
 ## 📁 Project Structure
 
 ```
-ff-game/
+terminal-fantasy/
 ├── assets/
 │   ├── backgrounds/    # Battle background images
 │   ├── data/           # YAML game data (classes, enemies, items, shops, spells)

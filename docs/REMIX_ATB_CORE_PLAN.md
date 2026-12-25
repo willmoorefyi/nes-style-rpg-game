@@ -6,7 +6,7 @@ Result: every Remix battle except the Chaos fight runs on gauges with a queue, t
 
 User rulings of 2026-12-21 for this plan:
 
-- A1. The clock runs as in FF6 (S3): gauges fill while actions play; actions queue; a full gauge waits.
+- A1. The clock runs as in the 16-bit sequels (S3): gauges fill while actions play; actions queue; a full gauge waits.
 - A2. Remix actions are short, about a second: the action's name in a banner, numbers floating over the targets, a log for detail; no message holds.
 - A3. The queue should cap speed: the thief line (pace 1.84 times the warrior's at level 34) gets about 1.4 to 1.5 times the warrior's actions.
 - A4. Gauge speed is set by the battle on the field: rates are relative among the combatants present. Under-levelled heroes against late enemies barely get a turn; heroes back in an early area act several times before the enemies do.
@@ -160,7 +160,7 @@ B0 (items 2 to 6) -> B1a: rules and clock; the machine with Fight; Magic, Item, 
 
 - **Choreography reuse.** The existing attack and spell choreographies may be tied to the classic controller's phases. The spike at the head of B1b decides between calling them and re-timing them for the Remix stage (the second costs about 300 more lines).
 - **`B` near saturation.** The cap needs a busy stage; with it, an action waits about a second in the queue on average. In five against four the mean wait at the fitted `B` is 1.7 to 2.5 seconds; if it exceeds 2.5 there, the cap is taken as 1.5 to 1.65 and reported. Larger formations wait longer by nature (1.1).
-- **Menu time.** The fit counts no thinking time; while a hero's root menu is open the hero's gauge is full and idle, so slow players give enemies free actions. This is FF6's behaviour and the reason for Pause; Active and Wait make it a choice later.
+- **Menu time.** The fit counts no thinking time; while a hero's root menu is open the hero's gauge is full and idle, so slow players give enemies free actions. This is the 16-bit sequels' behaviour and the reason for Pause; Active and Wait make it a choice later.
 - **The Chaos fight** stays turn-based until B6: a visible seam.
 
 ## 8. After B1b (not in this plan)
@@ -218,7 +218,7 @@ Built as section 3: in Remix every battle without a form chain opens `RemixBattl
 
 ## 13. Step B1c: Active mode and the timeline (plan, 2026-12-22)
 
-Both were left out of the first playable version (section 8). The battle as built is the FF6 "Wait" behaviour the user chose: battle time runs in the root menu and stops in a list or at a target cursor.
+Both were left out of the first playable version (section 8). The battle as built is the 16-bit sequels' "Wait" behaviour the user chose: battle time runs in the root menu and stops in a list or at a target cursor.
 
 ### 13.1 Active mode
 

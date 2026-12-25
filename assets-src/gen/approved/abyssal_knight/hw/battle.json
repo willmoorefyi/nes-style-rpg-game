@@ -611,8 +611,8 @@
   },
   "victory_b": {
    "at": [
-    32.11,
-    37.08
+    24.0,
+    39.8
    ],
    "angle": 161.56,
    "hand": "n",
@@ -621,17 +621,18 @@
    "rod": true,
    "rod_length": 55.3,
    "frac": 0.247,
+   "hand_marked": true,
+   "lock": true,
    "fit": {
     "ok": true,
-    "forearm": 87.17,
+    "forearm": null,
     "prox": [
-     24.37,
-     44.43
+     24.0,
+     39.8
     ],
     "offset": 0.0,
-    "align": "rod",
-    "n": 55,
-    "slide": 8.5
+    "align": "locked",
+    "n": 0
    },
    "fist": []
   },
@@ -2825,7 +2826,18 @@
   ],
   "fallback_group": "knife",
   "shared": true,
-  "copied": []
+  "copied": [],
+  "group_grip": {
+   "heavy": {
+    "victory_b": {
+     "angle": 161.56,
+     "at": [
+      32.11,
+      37.08
+     ]
+    }
+   }
+  }
  },
  "moves": [
   "lunge",

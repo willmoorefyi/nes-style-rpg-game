@@ -13,7 +13,7 @@ Read with: `index.md` (wave summary and the questions), `world_duergar_lobe.png`
 ## 1. Concept and story
 
 The Deepmine was the dwarves' silver mine under Mount Duergar, long before Nerrick's canal. Its deep levels were dug by
-clay golems that the dwarves shaped and woke with a rune on the brow (the FF1 Clay Golem's own glyph). The eldest golem,
+clay golems that the dwarves shaped and woke with a rune on the brow (the original's Clay Golem's own glyph). The eldest golem,
 the Deep Delver, was set to "dig until the lode runs out". The lode never ran out. Forty years ago it broke into the
 Heart, a vein of living clay, and the roof of the haulage way came down behind it. The dwarves blasted the upper
 tunnels shut, left the powder in the magazine and the carts on the rails, and sealed the mouth.
@@ -374,7 +374,7 @@ Heart's arch ("The rock here is not cut. It was dug by hands.").
 | Q-9.1 | The rails need two engine additions (rail-only cells, shared boarding cells). | **Build both in CS-3-M**, with RED fixtures (a walkable trestle, two lines on one cell in the wrong order) |
 | Q-9.2 | The ride sprite: the hero in a cart needs a cart drawn under him and its rim over his legs. | **A `ride: cart` field on the conveyor**; `FieldSites` draws the two layers while forced. Fallback if it is too much: the hero rides without a cart and the rails alone telegraph (I do not recommend it) |
 | Q-9.3 | The door before `CANAL_OPEN` (see 2). | **Gate it on `CANAL_OPEN`**, with the boarded / open pair on the world icon (index Q2) |
-| Q-9.4 | The look: ochre clay, or slate grey with silver rune light. | **Ochre**: slate grey reads as the FF1 stone golem |
+| Q-9.4 | The look: ochre clay, or slate grey with silver rune light. | **Ochre**: slate grey reads as the original's stone golem |
 | Q-9.5 | Two blasting sites with "carry, then use" (5's lamp, 7's torch, 9's charges). | Accept: here the carry is a step; the rails are the site's character |
 | Risk | Accidental boarding: a hero steps into a cart while exploring. | Every boarding cell is the end of a short spur with the cart in it, and every ride has a way back, so a stray ride costs a few steps, never a soft-lock |
 | Risk | Four large boss formations (a 339 px golem with two mummies) may fail `formationFits`. | Measured in the build; the fallback is 2.85 (1.14x is under the 1.15x floor, so not lower) or one escort |

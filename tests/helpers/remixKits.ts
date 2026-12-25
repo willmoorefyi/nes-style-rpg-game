@@ -33,6 +33,10 @@ const PROMOTED: Record<string, string> = {
 };
 export const PARTY_S = ['warrior', 'barbarian', 'monk', 'white_mage', 'black_mage'];
 export const PARTY_R = ['warrior', 'arquebusier', 'hunter', 'thief', 'black_mage'];
+/** Party N (the balance pass of 2026-12-24): party S with a second warrior in the white mage's place. Nobody heals. */
+export const PARTY_N = ['warrior', 'barbarian', 'monk', 'warrior', 'black_mage'];
+export type PartyKey = 'S' | 'R' | 'N';
+const PARTIES: Record<PartyKey, string[]> = { S: PARTY_S, R: PARTY_R, N: PARTY_N };
 /** Party R's ranged heroes keep to their own weapons (a ranger with the best dagger would measure nothing about bows). */
 const HOME: Record<string, string[]> = { arquebusier: ['musket', 'pistol'], hunter: ['bow', 'crossbow'] };
 const SPELLS = read<SpellData[]>('spells.yaml');
@@ -44,6 +48,7 @@ export async function installRemix(): Promise<void> {
     items: read('remix/items.yaml'), access: read('remix/access.yaml'), shops: read('remix/shops.yaml'),
     treasure: read('remix/treasure.yaml'), drops: read('remix/drops.yaml'),
     enemies: read('remix/enemies.yaml'), atb: read('remix/atb.yaml'), abilities: read('remix/abilities.yaml'),
+    brew: read('remix/brew.yaml'),
   } as RemixFiles);
   RemixWorld.apply('remix');
 }
@@ -112,8 +117,8 @@ function spellSold(spellId: string, stage: Stage): boolean {
   return read<ShopData[]>('shops.yaml').some((s) => s.type === 'magic' && (townOf(s.id) ?? 99) <= stage && s.inventory.includes(spellId));
 }
 
-export function remixParty(which: 'S' | 'R', stage: Stage, level?: number): Character[] {
-  return (which === 'S' ? PARTY_S : PARTY_R).map((cls, i) => remixMember(cls, stage, i, { level }));
+export function remixParty(which: PartyKey, stage: Stage, level?: number): Character[] {
+  return PARTIES[which].map((cls, i) => remixMember(cls, stage, i, { level }));
 }
 
 /** One line per hero: class, level, the worn ids (for a test's report). */

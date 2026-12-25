@@ -1,6 +1,6 @@
 # Asset Research: Tile Packs & Character Sprites
 
-Research conducted 2026-04-10 for the FF1-Style NES RPG project.
+Research conducted 2026-04-10 for the Terminal Fantasy project.
 
 ---
 
@@ -8,7 +8,7 @@ Research conducted 2026-04-10 for the FF1-Style NES RPG project.
 
 - **Overworld tiles**: 16x16 pixel art for world map (grass, water, mountains, forests, towns, etc.)
 - **Character sprites**: SNES-style with multiple animation frames (walk, attack, idle), usable on the overworld
-- **Aesthetic**: NES/SNES Final Fantasy style
+- **Aesthetic**: NES/SNES console-RPG style
 - **License**: Must support commercial or open-source use
 
 ---
@@ -23,7 +23,7 @@ Research conducted 2026-04-10 for the FF1-Style NES RPG project.
 - **License:** CC0 (public domain)
 - **Price:** Free
 - **Included:** Complete game world — overworld, town/castle exteriors, interiors, dungeons, ship. RPG Maker 2K/3 chipset format.
-- **Notes:** Best overall free value. CC0 means zero licensing concerns. Covers every environment type an FF1 clone needs. Uses indexed color with pink background (needs transparency conversion). Rated 4.9/5.
+- **Notes:** Best overall free value. CC0 means zero licensing concerns. Covers every environment type a classic console RPG needs. Uses indexed color with pink background (needs transparency conversion). Rated 4.9/5.
 
 #### 2. Worldmap/Overworld Tileset — MrBeast (OpenGameArt)
 - **URL:** https://opengameart.org/content/worldmapoverworld-tileset
@@ -31,7 +31,7 @@ Research conducted 2026-04-10 for the FF1-Style NES RPG project.
 - **License:** CC-BY 3.0
 - **Price:** Free
 - **Included:** Grass, forests, mountains (3x3 grid), water (animated, 15 frames), sand, snow, paths, coastline transitions.
-- **Notes:** Closest match to FF1's overworld aesthetic. 240 favorites on OpenGameArt. Missing structures (castles/towns) — pair with another set for buildings.
+- **Notes:** Closest match to the original's overworld aesthetic. 240 favorites on OpenGameArt. Missing structures (castles/towns) — pair with another set for buildings.
 
 #### 3. 16x16 Overworld Tiles — Sharm (OpenGameArt)
 - **URL:** https://opengameart.org/content/16x16-overworld-tiles
@@ -73,7 +73,7 @@ Research conducted 2026-04-10 for the FF1-Style NES RPG project.
 - **License:** Extended license (commercial OK)
 - **Price:** $14.99
 - **Included:** Water, beaches, grass, snow, wasteland, desert, 6 forest types, 6 mountain types, volcano, cave entrances, castles, palaces, lairs, houses, temples, cities, towers, pyramids, bridges, crystals, clouds. Animated water.
-- **Notes:** Most comprehensive world map tileset found. More SNES/GBA than strict NES. Users describe it as giving "Final Fantasy vibes." Rated 4.7/5.
+- **Notes:** Most comprehensive world map tileset found. More SNES/GBA than strict NES. Users describe it as having the feel of the classic console RPGs. Rated 4.7/5.
 
 #### 8. World Map Tiles [16x16] — MalibuDarby/VexedEnigma
 - **URL:** https://vexedenigma.itch.io/world-map-tiles
@@ -143,7 +143,7 @@ Research conducted 2026-04-10 for the FF1-Style NES RPG project.
 - **Characters:** Modular paperdoll system, 13+ races, multiple skin tones, extensive equipment options
 - **License:** Commercial use OK, no credit required
 - **Price:** $10 (often 50% off)
-- **Notes:** Best animation variety — sword, bow, and stave attacks map to Warrior/Thief/Mage archetypes. Includes GIMP/Photoshop layer files. Matching tileset packs available (Puny World, Puny Dungeon). Slightly more chibi than pure SNES FF.
+- **Notes:** Best animation variety — sword, bow, and stave attacks map to Warrior/Thief/Mage archetypes. Includes GIMP/Photoshop layer files. Matching tileset packs available (Puny World, Puny Dungeon). Slightly more chibi than the 16-bit sequels.
 
 #### 7. Pixel Art RPG Character Creator — edermunizz
 - **URL:** https://edermunizz.itch.io/pixel-art-rpg-character-creator
@@ -182,7 +182,7 @@ The finalbossblues packs (Time Fantasy, Lo-Bit, Open RPG Fantasy) are all from t
 
 ### Tiles
 
-| Pack | Price | License | Size | FF1 Fit | Best For |
+| Pack | Price | License | Size | Fit | Best For |
 |------|-------|---------|------|---------|----------|
 | Open RPG Fantasy | Free | CC0 | 16x16 | ★★★★★ | Complete game (best free value) |
 | Beast Worldmap | Free | CC-BY 3.0 | 16x16 | ★★★★★ | Overworld terrain |

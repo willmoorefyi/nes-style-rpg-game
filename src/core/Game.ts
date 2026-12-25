@@ -147,7 +147,7 @@ export class Game {
   private setupAccessibility(): void {
     const canvas = this.app.canvas;
     canvas.setAttribute('role', 'application');
-    canvas.setAttribute('aria-label', 'FF1-Style RPG Game');
+    canvas.setAttribute('aria-label', 'Terminal Fantasy game');
     canvas.setAttribute('tabindex', '0');
     // Focus after DOM insertion (called again in main.ts after appendChild)
   }

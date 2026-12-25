@@ -177,7 +177,7 @@ strand. S2 / S2' hold (the solver sees an open map). EXIT works on both maps.
 | fen | cockatrice x2 / anaconda x1-2 / ogre_mage x1 / sphinx x1 / cockatrice x1 + anaconda x1 |
 | temple | cockatrice x2-3 / sphinx x1-2 / anaconda x2 / earth_elemental x1 / ogre_mage x2 |
 
-Basilisks are not in the band's tables (FF1 meets them in the Ice Cavern): one row on the temple may hold a single
+Basilisks are not in the band's tables (the original meets them in the Ice Cavern): one row on the temple may hold a single
 `basilisk` as a `tableExceptions` entry ("the temple's own brood"), index Q7.
 
 **Chests: 8, band B4** (the boss chest included, as the plan counts): fen 3 (the drowned cart, the fowler's hut, the

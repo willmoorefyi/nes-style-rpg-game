@@ -12,6 +12,7 @@ import { Inventory } from '../../src/entities/Inventory.js';
 import { GameFlags } from '../../src/core/GameFlags.js';
 import { validateQuestMapFields } from '../../src/core/schemaValidationQuest.js';
 import type { ParkedVehicle } from '../../src/types/index.js';
+import { saveKey } from '../../src/core/storageKeys.js';
 
 const map = { id: 'overworld', spots: { a_s_quay: { at: [4, 5] as [number, number], kind: 'dock' as const } } };
 
@@ -51,10 +52,10 @@ describe('spot vehicles (NW-1)', () => {
     const save = (vehicles: ParkedVehicle[]): boolean => SaveManager.save(0, new PartyManager(), new Inventory(),
       new GameFlags(), 'overworld', { x: 1, y: 1 }, 0, undefined, { vehicles });
     expect(save([{ type: 'airship', map: 'overworld', at: 'a1_s_airship' }])).toBe(false);
-    expect(store.ff1_save_0).toBeUndefined();
+    expect(store[saveKey(0)]).toBeUndefined();
     expect(err).toHaveBeenCalledWith(expect.stringMatching(/refused: the airship on overworld has no cell/), expect.anything());
     expect(save([{ type: 'ship', map: 'overworld', x: 132, y: 102 }])).toBe(true);
-    expect(JSON.parse(store.ff1_save_0).vehicles).toEqual([{ type: 'ship', map: 'overworld', x: 132, y: 102 }]);
+    expect(JSON.parse(store[saveKey(0)]).vehicles).toEqual([{ type: 'ship', map: 'overworld', x: 132, y: 102 }]);
     vi.unstubAllGlobals();
   });
 });

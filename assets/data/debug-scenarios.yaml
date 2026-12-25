@@ -6330,6 +6330,18 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# Factory task tf-0cx (RA-I-045, the redrawn KNEEL): the sky captain kneels from battle start with a weapon in each
+# fist (poison kneels a hero; it rises to act and kneels again): SKYC a sabre and the flintlock, SKYC2 two knives,
+# SKYC3 asleep with a sabre and a knife. Capture: ?mute=1&scenario=ra_sky_captain_kneel (&kneel=loop toggles in / hold / out).
+- id: ra_sky_captain_kneel
+  name: "RA - sky captains kneeling (poisoned, asleep) with a weapon in each fist"
+  party:
+    - { class: sky_captain, name: SKYC, level: 30, equipment: [long_sword, leather_armor], spells: [], offhand: flintlock, status: [poison] }
+    - { class: sky_captain, name: SKYC2, level: 30, equipment: [small_knife, leather_armor], spells: [], offhand: small_knife, status: [poison] }
+    - { class: sky_captain, name: SKYC3, level: 30, equipment: [long_sword, leather_armor], spells: [], offhand: small_knife, status: [sleep] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 # Pass RA5, the witch hunter pair: a crossbow fired in place, a backhand cut on a dash; the inquisitor's overhead blow
 # and its lash. WTCH and INQS loop their moves.
 - id: ra_witch_hunter
@@ -8267,6 +8279,20 @@
   items: { potion: 5 }
   gold: 100
   enemies: [ogre, ogre]
+# Factory bead tf-cmc: the kusarigama as handle (the sickle), chain and weight (weapons.yaml `chain.under`): the weight
+# hangs from the butt at rest and swings on a move's keys; the whole sprite shows on a strike. The ninja has a
+# nunchaku tuck row and still hangs it (a weapon with a head never tucks).
+- id: remix_kusarigama
+  name: RW - Remix, the kusarigama's chain (a ninja's Kusarigama, a barbarian's Shadow Chain, a berserker's Orochi) against two ogres
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: ninja, name: NIN, level: 22, equipment: [kusarigama], spells: [] }
+    - { class: barbarian, name: BAR, level: 22, equipment: [shadow_chain], spells: [] }
+    - { class: berserker, name: BSK, level: 22, equipment: [orochi], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre]
 - id: remix_heroes_battle
   name: B5 - Remix, the heroes' side (an ogre mage's ICE2 and two ogres on plate, leather and robes; a healer with CURE2 and HEAL; potions heal 30 %)
   mode: battle
@@ -8432,4 +8458,21 @@
     - { class: knight, name: KNGT, level: 30, equipment: [short_sword, chain_mail], spells: [] }
   items: { potion: 2, long_sword: 2, flintlock: 1, hammer: 1 }
   gold: 9000
+  enemies: []
+- id: remix_matoya_brew
+  name: Remix - Matoya's brew (talk to her - her lines, then a Hi-Potion for 2 Potions and 1,000 G)
+  mode: field
+  gameMode: remix
+  map: matoya-cave
+  spawn: [13, 6]
+  facing: up
+  flags: [A1_O_HERB_GIVEN]
+  party:
+    - { class: warrior, name: WAR, level: 12, equipment: [iron_sword, chain_mail], spells: [] }
+    - { class: thief, name: THF, level: 12, equipment: [], spells: [] }
+    - { class: monk, name: MNK, level: 12, equipment: [], spells: [] }
+    - { class: white_mage, name: W.MAG, level: 12, equipment: [], spells: [{ id: cure, level: 1 }] }
+    - { class: black_mage, name: B.MAG, level: 12, equipment: [], spells: [{ id: fire, level: 1 }] }
+  items: { potion: 7 }
+  gold: 3200
   enemies: []

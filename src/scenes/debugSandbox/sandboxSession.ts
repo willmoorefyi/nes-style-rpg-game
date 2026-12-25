@@ -1,6 +1,6 @@
 /**
  * The battle sandbox's session state (docs/FEEDBACK_PLAN_2026-11-14.md §3.8): the W / L / escape tally per setup for
- * this page load, and the last configuration in `localStorage` `ff.debug.sandbox` (failures are logged).
+ * this page load, and the last configuration in `localStorage` `tf.debug.sandbox` (failures are logged).
  */
 
 export type SandboxOutcome = 'win' | 'loss' | 'escape';
@@ -14,7 +14,8 @@ export interface SandboxResult {
 
 export interface SandboxTally { win: number; loss: number; escape: number }
 
-export const SANDBOX_KEY = 'ff.debug.sandbox';
+import { SANDBOX_KEY } from '../../core/storageKeys.js';
+export { SANDBOX_KEY };
 
 export class SandboxSession {
   private readonly tallies = new Map<string, SandboxTally>();

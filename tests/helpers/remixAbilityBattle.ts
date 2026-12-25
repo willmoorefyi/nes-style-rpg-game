@@ -12,7 +12,7 @@ import type { EnemyData } from '../../src/types/index.js';
 import { SPELLS, enemyCopy } from './balanceData.js';
 import { mulberry32 } from './battlePolicies.js';
 import { atbRules } from './remixAtb.js';
-import { remixParty, type Stage } from './remixKits.js';
+import { remixParty, type PartyKey, type Stage } from './remixKits.js';
 
 /** A Remix enemy with HP that never runs out and strikes of about 1. */
 export function tame(id: string, more: Partial<EnemyData> = {}): EnemyData {
@@ -20,7 +20,7 @@ export function tame(id: string, more: Partial<EnemyData> = {}): EnemyData {
   return { ...e, stats: { ...e.stats, hp: 99999 }, attackScale: 0.01, spellScale: 0.01, ...more };
 }
 
-export function abilityBattle(stage: Stage, foes: EnemyData[], seed = 5, which: 'S' | 'R' = 'S', inventory?: Inventory): RemixBattleMachine {
+export function abilityBattle(stage: Stage, foes: EnemyData[], seed = 5, which: PartyKey = 'S', inventory?: Inventory): RemixBattleMachine {
   const m = new RemixBattleMachine({ party: remixParty(which, stage), inventory, enemies: foes, spells: SPELLS, canRun: false }, atbRules(), mulberry32(seed), RemixWorld.rules!.battle);
   m.startBattle(); m.begin();
   return m;

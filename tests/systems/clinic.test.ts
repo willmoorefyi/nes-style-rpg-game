@@ -6,7 +6,7 @@ import { describe, it, expect, vi } from 'vitest';
 import type { MapNPC } from '../../src/types/index.js';
 import { clinicPrompt, clinicQuote, clinicRevive } from '../../src/systems/clinic.js';
 import { ClinicScene } from '../../src/scenes/ClinicScene.js';
-import { CLINIC_SCENE } from '../../src/scenes/exploration/FieldNpcActions.js';
+import { CLINIC_SCENE } from '../../src/scenes/exploration/FieldClinic.js';
 import type { Game } from '../../src/core/Game.js';
 import { member, npcHost } from '../helpers/npcActions.js';
 

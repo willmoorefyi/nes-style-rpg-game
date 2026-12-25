@@ -1,8 +1,8 @@
 /**
  * The scanner of the rename guard (pass RN, docs/RENAME_PLAN.md section 6): lists the checkout's files (from git, so
  * that ignored, machine-local files are never read) and counts, per file, the lines (and the file's own name) that
- * still carry the old name. Used by tests/data/renameGuard.test.ts and by the
- * recorder scripts/rename-guard.ts; the recorded counts are tests/data/renameAllow.ts.
+ * still carry the old name, then sets the exemptions of tests/data/renameAllow.ts against them. Used by
+ * tests/data/renameGuard.test.ts and by the command line scripts/rename-guard.ts.
  *
  * Every pattern is built from parts, so that this file holds none of them.
  */
@@ -117,7 +117,7 @@ const SKIP_NAMES = new Set(['node_modules', '.git', 'dist', '__pycache__', '.DS_
 /**
  * Skipped by path: the worktrees, the render cache (hash names) and the folders .gitignore keeps local to a machine
  * (the last only matter to the fallback walk: git's list leaves ignored paths out by itself).
- * The allowlist is skipped because it is the record: its keys are the very paths that match.
+ * The exemption list is skipped because it spells the phrases it exempts.
  */
 const SKIP_PATHS = new Set([
   '.claude/worktrees', 'assets-src/gen/cache', 'assets-src/gen/out', 'assets-src/gen/refs', 'assets-src/preview',
@@ -178,7 +178,33 @@ function textOf(file: string): string | null {
 export interface RenameHit {
   /** 1-based line number; 0 is the file's or folder's own name. */
   line: number;
+  /** The line, trimmed (the name for line 0). */
   text: string;
+  /** The line is a comment before the file's first data line (a `#` header: the manifest's sources). */
+  header?: true;
+}
+
+/**
+ * One place where the old name stays (the list is tests/data/renameAllow.ts): a path prefix, the header of one
+ * file, or a phrase in any path.
+ */
+export interface RenameExemption {
+  /** Shown by the guard and by `scripts/rename-guard.ts --list`. */
+  id: string;
+  reason: string;
+  /** The step of the pass that removes this exemption; absent on a permanent one. */
+  until?: string;
+  /** Every line of the paths with this prefix (a folder ends with a slash), and their names. */
+  path?: string;
+  /** Only the comment lines before the first data line of `path`. */
+  headerOnly?: boolean;
+  /**
+   * A phrase, in any path: a line is exempt when it carries nothing of the old name once the phrase is taken out
+   * (so the same line may not also hold some other occurrence).
+   */
+  phrase?: RegExp;
+  /** Applied by the scanner itself (rule 5), listed here so that the exemptions are in one place. */
+  inScanner?: true;
 }
 
 /** The hits of one file's text (not its name). */
@@ -186,8 +212,11 @@ export function scanText(path: string, text: string): RenameHit[] {
   if (!R_ANY.test(text)) return [];
   const hits: RenameHit[] = [];
   const lines = text.split('\n');
+  let header = true;
   for (let i = 0; i < lines.length; i += 1) {
-    if (lineMatches(path, lines[i])) hits.push({ line: i + 1, text: lines[i].trim().slice(0, 160) });
+    const lead = lines[i].trim();
+    if (header && lead !== '' && !lead.startsWith('#')) header = false;
+    if (lineMatches(path, lines[i])) hits.push(header ? { line: i + 1, text: lead, header } : { line: i + 1, text: lead });
   }
   return hits;
 }
@@ -222,28 +251,43 @@ export function scanTree(root = '.'): Map<string, RenameHit[]> {
 /** Where a failure message sends the reader. */
 export const REPLACEMENTS = 'docs/RENAME_PLAN.md section 3 ("Replacements")';
 
-/**
- * The guard's verdict: the problems of a scan against the allowlist (empty when the tree is no worse than recorded
- * and the list is no looser than the tree).
- */
-export function compareToAllowlist(found: ReadonlyMap<string, RenameHit[]>, allow: Readonly<Record<string, number>>): string[] {
-  const problems: string[] = [];
-  const show = (hits: RenameHit[]): string => hits.slice(0, 12)
-    .map((h) => `    ${h.line === 0 ? 'name' : `line ${h.line}`}: ${h.text}`).join('\n')
-    + (hits.length > 12 ? `\n    ... and ${hits.length - 12} more` : '');
-  for (const [path, hits] of found) {
-    const allowed = allow[path];
-    if (allowed === undefined) {
-      problems.push(`${path}: ${hits.length} occurrence(s) of the old name in a path that had none. Use the new wording of ${REPLACEMENTS}.\n${show(hits)}`);
-    } else if (hits.length > allowed) {
-      problems.push(`${path}: ${hits.length} occurrences of the old name, ${allowed} allowed: ${hits.length - allowed} new. Use the new wording of ${REPLACEMENTS}. All of the path's occurrences:\n${show(hits)}`);
-    } else if (hits.length < allowed) {
-      problems.push(`${path}: the allowlist says ${allowed}, the path now has ${hits.length}. Lower its entry in tests/data/renameAllow.ts (the list only shrinks): npx vite-node scripts/rename-guard.ts --record`);
+/** The exemption that covers a hit of `path`, if any (the first of the list that does). */
+export function exemptionOf(path: string, hit: RenameHit, exempt: readonly RenameExemption[]): RenameExemption | undefined {
+  return exempt.find((e) => {
+    if (e.path !== undefined) {
+      const inPath = e.path.endsWith('/') ? path.startsWith(e.path) : path === e.path;
+      return inPath && (e.headerOnly !== true || hit.header === true);
     }
+    if (e.phrase === undefined || hit.line === 0) return false;
+    const without = hit.text.replace(e.phrase, '');
+    return without !== hit.text && !lineMatches(path, without);
+  });
+}
+
+const SHOWN = 12;
+const WIDTH = 160;
+
+/**
+ * The guard's verdict: the problems of a scan against the exemptions (empty when nothing of the old name is left
+ * outside them, and every exemption but the scanner's own still covers something).
+ */
+export function compareToExemptions(found: ReadonlyMap<string, RenameHit[]>, exempt: readonly RenameExemption[]): string[] {
+  const problems: string[] = [];
+  const used = new Set<string>();
+  for (const [path, hits] of found) {
+    const left = hits.filter((hit) => {
+      const by = exemptionOf(path, hit, exempt);
+      if (by) used.add(by.id);
+      return by === undefined;
+    });
+    if (left.length === 0) continue;
+    const shown = left.slice(0, SHOWN).map((h) => `    ${h.line === 0 ? 'name' : `line ${h.line}`}: ${h.text.slice(0, WIDTH)}`).join('\n')
+      + (left.length > SHOWN ? `\n    ... and ${left.length - SHOWN} more` : '');
+    problems.push(`${path}: ${left.length} occurrence(s) of the old name. Use the new wording of ${REPLACEMENTS}.\n${shown}`);
   }
-  for (const path of Object.keys(allow)) {
-    if (!found.has(path)) {
-      problems.push(`${path}: listed in tests/data/renameAllow.ts, but it is gone or clean. Remove its entry: npx vite-node scripts/rename-guard.ts --record`);
+  for (const e of exempt) {
+    if (e.inScanner !== true && !used.has(e.id)) {
+      problems.push(`the exemption "${e.id}" of tests/data/renameAllow.ts covers nothing any more: remove it`);
     }
   }
   return problems;

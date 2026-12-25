@@ -4,7 +4,10 @@
  * legionnaire's committed sheets three times (as recorded; with a two-figure fix of sheet D made of its own cells;
  * with those figures exchanged and a one-figure fix of sheet A's KNEEL): a key that is not fixed and a frame not
  * derived from a fixed key never change, the fixed keys take the fix's body, grip and group rows, the palette and
- * the hand colours stay locked, the replaced renders' rows stay. The recipe-side checks alone run in hwNewClass.
+ * the hand colours stay locked, the replaced renders' rows stay. It also runs `record` itself, twice, on a scratch fix
+ * pack against a scratch copy of the recipe (`hero_hw_newfix_recordtest.py`): a recorder that raises (a helper moved
+ * to another module, as once) fails here, and the repo's recipe and renders are not written. The recipe-side checks
+ * alone run in hwNewClass.
  */
 import { describe, expect, it } from 'vitest';
 import { execFile } from 'node:child_process';

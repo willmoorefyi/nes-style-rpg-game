@@ -3,7 +3,7 @@
 Pictures: `north_bridge.png` (the 1-cell bridge at (164,133) and act 1's straight ranges), `world.png` (the whole
 world), `fords.png` (the other bridges, which are fine).
 
-## 1. Rooms with doors (FF1 style), lockable
+## 1. Rooms with doors (classic style), lockable
 
 **Finding.** There is no door or room system. The Temple of Fiends' Mystic Key "alcove" is a floor gap with an
 invisible key gate on it (`a1/temple.py:127`); the field animates the step onto the gate and snaps back
@@ -16,19 +16,19 @@ are wall dressing with no logic.
     cell in the room's wall, drawn with door art (closed, plus an open frame while someone stands in it).
   - **Locked doors** are ordinary `keyItemGates` (`requiredItem: mystic_key`), so the verifier and the mutation suite
     are unchanged. Optional loot rooms get `nonLoadBearing` rows.
-  - **The FF1 view.** From outside, a room's interior is covered by its roof (the map's wall-top material, baked by the
+  - **The original's view.** From outside, a room's interior is covered by its roof (the map's wall-top material, baked by the
     compiler as a per-room overlay, like the patches). Step through the door and the roof lifts while everything
     outside the room goes black, as on the NES.
   - **No bounce.** A shut gate refuses the step in place ("Locked." / its message) instead of moving the hero in and
     back. This applies to every gate in the game, the bridge gate too.
-- D2: FF1's Mystic Key rooms:
-  - Temple of Fiends (the treasury becomes a walled room with a locked door; the other side rooms as FF1 has them);
+- D2: the original's Mystic Key rooms:
+  - Temple of Fiends (the treasury becomes a walled room with a locked door; the other side rooms as the original has them);
   - Cornelia Castle treasury (`castle.py` is at its line ceiling: extract first);
   - the Elfheim castle vault;
   - the Western Keep treasury;
   - Marsh Cave B3's locked room;
   - the Dwarves' strongroom.
-- D3 (user ruling 2026-11-30: all FF1 rooms): FF1's unlocked door rooms, in Marsh Cave B2/B3, the Sea Shrine, the Sky Castle, the Temple of the Past and the
+- D3 (user ruling 2026-11-30: all the original's rooms): the original's unlocked door rooms, in Marsh Cave B2/B3, the Sea Shrine, the Sky Castle, the Temple of the Past and the
   castles' side rooms.
 - **Art.** The approved AR iron door is the locked door and a plain door comes from the castle kit, so nothing new is
   needed. User ruling 2026-11-30: existing art now; a ChatGPT pack for per-dungeon doors (stone, wood, temple, sky) is made for later.
@@ -48,7 +48,7 @@ read correctly.
 
 ## 3. Mountain ranges as straight lines
 
-**Finding.** Confirmed (see `world.png`). Act 1's FF1 route barriers from pass S1 are axis-aligned 2-cell rectangles in
+**Finding.** Confirmed (see `world.png`). Act 1's route barriers of the original from pass S1 are axis-aligned 2-cell rectangles in
 the template (`A1_WALLS`, `world_a1_pins.py:86`): the north-shore ridge (about 70 cells straight), the vale wall,
 Matoya's three-sided "box" and the spur. A few other spec walls are straight too: the east wall `W_east`, FIRE's
 L-shaped ranges round Crescent and Gurgu, and the channelled river beside them. The warped ridges elsewhere (ELF,
@@ -63,13 +63,13 @@ EARTH) are uniform 2-cell ribbons.
 Act 1's rectangles become polylines through the same corridors (Matoya's box becomes a horseshoe of cliffs open to the
 south). The flanks never cover the keep mask (roads, sites, doors, pins, corridors).
 
-**Gates that must hold.** Barrier cuts, `approaches` (each FF1 detour still forced), `orig_legs` and travel windows,
+**Gates that must hold.** Barrier cuts, `approaches` (each detour of the original still forced), `orig_legs` and travel windows,
 `prewalk`, act 1's walks, land in [33k, 40k], and G-NW1..3. Then the full recompile, the mutation suite and a re-fit of
 the grind for the stages whose routes move.
 
 ## 4. Sea encounter rate too low
 
-**Finding.** Ship zones roll FF1's 3/256 per step. The Pravoka -> Elfheim voyage is 133 sea steps: 1.6 battles on
+**Finding.** Ship zones roll the original's 3/256 per step. The Pravoka -> Elfheim voyage is 133 sea steps: 1.6 battles on
 average, and no battle at all on about 1 voyage in 5. You hit that case, so the rate works as designed.
 
 **Plan.** Raise the ship chance to 6/256 (user ruling 2026-11-30): about 3.1 sea battles on that voyage, and a calm crossing only about 1 in 25.
@@ -192,11 +192,11 @@ voyage stages (S2, S4, S10, S14, ...); under the standing rule, any guardrail th
 **D0: the room table comes first.**
 - The rooms agent's first commit is `docs/PLAYTEST_PT3_PLAN.md` section R1 table, one row per room. Columns: map id,
   room rects, door cells, locked (Y/N), chests inside (ids; moved: Y/N), the `nonLoadBearing` ref when locked and
-  optional, and the FF1 source (NES map and room).
-- It is derived from FF1's maps (the public disassembly / FAQ maps, facts only) against our layout of each map. Scope:
+  optional, and the original's source (NES map and room).
+- It is derived from the original's maps (the public disassembly / FAQ maps, facts only) against our layout of each map. Scope:
   - Mystic Key rooms: Temple of Fiends, Cornelia Castle, Elfheim castle vault, Western Keep, Marsh Cave B3, the
     Dwarves' strongroom.
-  - Unlocked door rooms that FF1 has on maps we built: Marsh Cave B2/B3, Sea Shrine B1-B5, Sky Castle 1F-5F, Temple
+  - Unlocked door rooms that the original has on maps we built: Marsh Cave B2/B3, Sea Shrine B1-B5, Sky Castle 1F-5F, Temple
     of the Past 1-5, and Cornelia/Elfheim castle side rooms.
 - **A room is placed only where our layout has a matching enclosed space.** If it would need a re-carve that changes
   `orig-travel.yaml` figures, those figures must stay in window: no chest removed, cells >= 0.8x.
@@ -223,7 +223,7 @@ voyage stages (S2, S4, S10, S14, ...); under the standing rule, any guardrail th
 
 ### R1 table (D0)
 
-Derived 2026-11-30 from FF1's public treasure lists and dungeon maps (RPGClassics' FF1 shrine: "Treasure lists and
+Derived 2026-11-30 from the original's public treasure lists and dungeon maps (the RPGClassics shrine, `docs/orig-facts/README.md`: "Treasure lists and
 locations", which marks the locked chests (L), and its floor maps; facts only) against our compiled sources
 (`assets-src/maps/<id>.yaml`), with a dead-end-chamber scan (a chamber of 2x2-walkable cells reached by one opening of
 at most 2 cells) as the candidate list. Rects are inclusive interior cells `[x0, y0, x1, y1]`; a door is the opening
@@ -232,25 +232,25 @@ cell on the rect's border or just outside it (the door cell counts as inside, R1
 `permanent: true` + `ELF_T_VAULT_OPEN`). Chests: ids as compiled; "moved" only where a re-carve moves them. NLB = the
 `nonLoadBearing` row the stage needs (`{map, kind: gate, at}` on the stage whose `maps` hold the map).
 
-**FF1's Mystic Key rooms (7 rooms on 6 maps; FF1: Corneria Castle 6 (L), ToF 3, Elf Castle 4, Northwest Castle 3, Marsh
+**The original's Mystic Key rooms (7 rooms on 6 maps; the original: Corneria Castle 6 (L), ToF 3, Elf Castle 4, Northwest Castle 3, Marsh
 Cave B3 3, Dwarf Cave's big locked room 9).**
 
-| # | map | room | rects | doors | locked | chests inside (moved) | NLB (stage) | FF1 source |
+| # | map | room | rects | doors | locked | chests inside (moved) | NLB (stage) | The original's source |
 |---|---|---|---|---|---|---|---|---|
 | L1 | temple-of-fiends | treasury (a vault up a passage since classic pass E, CS-L301) | [13,7,16,9], [14,10,14,11] | (14,12) | Y (the CG-2 gate) | chest_were_sword, chest_rune_sword (N) | exists: at [14,12] (S0) | ToF 1F, the locked room (Were Sword, Rune Sword, Soft) |
 | L2 | cornelia-castle | treasury vault (re-carve, D-PT3R-5) | [39,19,41,21], [40,22,40,22] | (40,23) | Y | chest_treasury_cabin -> (39,19), chest_treasury_phoenix -> (41,19) (Y) | at [40,23] (S0) | Corneria Castle 1F, the locked treasury (6 chests, the TNT among them) |
 | L3 | elfheim-castle | vault room (re-carve, D-PT3R-6, D-PT3R-18) | [19,4,22,7], [20,8,20,8] | (20,9) | Y (load-bearing: S9's TNT, GT-10) | none; the stair down to `elfheim-vault` (3 chests) moves inside, to (21-22, 6) | none (load-bearing) | Elf Castle, the locked treasury (4 chests) |
 | L4 | western-keep-2f | reliquary | [4,3,4,4] | (4,5) | Y | chest_reliquary (gold_armlet) (N) | at [4,5] (S6) | Northwest Castle, the locked room (Falchion, Power Staff, Iron Gauntlet) |
-| L5 | western-keep-2f | armoury | [29,3,29,4] | (29,5) | Y | chest_armoury (N) | at [29,5] (S6) | as L4 (the keep is symmetrical: FF1's one room is our two niches) |
+| L5 | western-keep-2f | armoury | [29,3,29,4] | (29,5) | Y | chest_armoury (N) | at [29,5] (S6) | as L4 (the keep is symmetrical: the original's one room is our two niches) |
 | L6 | marsh-cave-b3 | vault and embalmers' room | [23,12,29,15], [30,13,31,14], [32,4,37,14], [26,16,26,16] | (26,17) | Y | chest_elf_d_b3_vault (N) | at [26,17] (S5) | Marsh Cave B3, the locked door at the bottom (3 chests) |
 | L7 | dwarf-hall | strongroom | [39,14,42,21] | (38,17), (38,18) | Y | chest_ert_o_hall_1 .. _10, chest_ert_o_hall_dragon_sword (N) | at [38,17], [38,18] (S10) | Dwarf Cave, the big locked room (9 chests, the Dragon Sword) |
 
-**FF1's unlocked door rooms (35 rooms on 17 maps; U19 dropped, D-PT3R-31).** FF1 has door rooms in the Temple of Fiends, Corneria Castle,
+**The original's unlocked door rooms (35 rooms on 17 maps; U19 dropped, D-PT3R-31).** The original has door rooms in the Temple of Fiends, Corneria Castle,
 Marsh Cave B1-B3, the Earth Cave, the Ice Cave, the Waterfall, the Sea Shrine, the Sky Castle 1F-4F and the Temple of
 Fiends revisited (the fiends' rooms); Gurgu, the Mirage Tower and the Castle of Ordeals have none (open floors), so
 their chambers stay open.
 
-| # | map | room | rects | doors | chests inside | FF1 source |
+| # | map | room | rects | doors | chests inside | The original's source |
 |---|---|---|---|---|---|---|
 | U1 | temple-of-fiends | north-west room | [2,3,9,9] | (7,10), (8,10) | chest_potion, chest_cabin | ToF corner rooms (Cabin, Heal) |
 | U2 | temple-of-fiends | north-east room | [34,3,41,9] | (35,10), (36,10) | chest_antidote, chest_heal | ToF corner rooms |
@@ -295,20 +295,20 @@ sea-shrine-b5 2, sky-castle-1f 2, sky-castle-2f 1, sky-castle-3f 3, sky-castle-4
 past-temple-4 1.
 
 **Not placed (no matching enclosed space; no re-carve):** Sea Shrine B1's elder's islet (U19, dropped by D-PT3R-31: an islet in the lagoon with no walls), Sea Shrine B3 / B4 (their halls are the route, each joined
-on two or more sides; only 1-wide niches hang off them), Sky Castle 5F (FF1's has none), Temple of the Past 3 / 5 (route
-halls), Earth Cave B1 / B4 and Ice Cave B1 / B2 (their chambers hold the stairs or the route, and FF1's rooms there do
+on two or more sides; only 1-wide niches hang off them), Sky Castle 5F (the original's has none), Temple of the Past 3 / 5 (route
+halls), Earth Cave B1 / B4 and Ice Cave B1 / B2 (their chambers hold the stairs or the route, and the original's rooms there do
 not match a chamber of ours), Elfheim castle's side rooms (the hall is one room; the chamber is `pt3-beds`'), Cornelia
 Castle 1F's wings (halls open on two corridors), every 1-wide chest niche but the keep's two (L4 / L5), and the
-Dwarves' forge, drafting room and store (homes, not FF1 rooms).
+Dwarves' forge, drafting room and store (homes, not the original's rooms).
 
 **Decisions (D-PT3R).**
-- D-PT3R-1: the scope is the FF1 maps that have door rooms (above); Gurgu, the Mirage, the Citadel, the Giant's tunnel
+- D-PT3R-1: the scope is the original's maps that have door rooms (above); Gurgu, the Mirage, the Citadel, the Giant's tunnel
   and Cardia keep their open chambers.
 - D-PT3R-2: a room is a dead-end chamber with one opening of 1-2 cells, or a chamber whose every opening becomes a door
-  (U20); route halls, stair junctions and 1-wide niches are not rooms (but the keep's L4 / L5, FF1's locked chests).
+  (U20); route halls, stair junctions and 1-wide niches are not rooms (but the keep's L4 / L5, the original's locked chests).
 - D-PT3R-3: a 2-cell opening is a double door (two door cells, each with the door art), never re-carved; side doors
   (east / west walls) are allowed, the door deco faces the room.
-- D-PT3R-4: no chest is removed or moved in a dungeon; FF1's chest counts are not copied (ours keep their own).
+- D-PT3R-4: no chest is removed or moved in a dungeon; the original's chest counts are not copied (ours keep their own).
 - D-PT3R-5: Cornelia's treasury hall keeps the cellar stair, the guard and the hall open (the cellar's robe and wooden
   armour stay before the key, as the early kits need); the locked vault is re-carved in its north-east corner: wall
   `W` at x 38 (y 19-23) and y 22 (x 38-41), face `F` at y 23 (x 38-41), the door (40, 23) with the passage (40, 22);
@@ -321,9 +321,9 @@ Dwarves' forge, drafting room and store (homes, not FF1 rooms).
   `gold_armlet` out of `found` in `w_s6` (and its aliases `w_s7`, `w_s8`) and keep it from `w_s9` on (logged; then
   `grind-fit --check`). The other locked chests are consumables, or (L1, L7) already after the key or already locked.
 - D-PT3R-8 (travel): the clear tours of the keep (S6) and the Marsh Cave (S5) cross locked doors whose key comes at S8;
-  FF1's figures count those chests, so `travelDungeon` measures a door room with its key held (doors open). If a
+  the original's figures count those chests, so `travelDungeon` measures a door room with its key held (doors open). If a
   dungeon's figures leave the window, that is fixed, not relaxed.
-- D-PT3R-9: rows may be added by D3 only for a chamber found while building that matches an FF1 room; each added row is
+- D-PT3R-9: rows may be added by D3 only for a chamber found while building that matches a room of the original; each added row is
   logged here.
 
 **R-D1 decisions (PT3-R1, the mechanism).**
@@ -395,7 +395,7 @@ Dwarves' forge, drafting room and store (homes, not FF1 rooms).
 - Scenarios: `pt3_castle_treasury` (+ `_key`), `pt3_marsh_b3_room` (+ `_key`), `pt3_elfheim_vault_key`,
   `pt3_keep_niches_key`, `pt3_dwarf_strongroom_key`.
 
-**R-D3 decisions (PT3-R3, FF1's unlocked door rooms U5-U36).**
+**R-D3 decisions (PT3-R3, the original's unlocked door rooms U5-U36).**
 - D-PT3R-26: all 32 unlocked rows are built as tabled (rects and doors unchanged; no carve, no chest moved, no row
   added or dropped), so the room table is complete (43 rooms on 24 maps, 42 on 23 after D-PT3R-31). Each script calls
   `room()` before it writes (the caverns before `write_floor`); Cornelia 2F's four through
@@ -415,7 +415,7 @@ Dwarves' forge, drafting room and store (homes, not FF1 rooms).
 - D-PT3R-31 (integrator review of `22_sea_shrine_outside`): U19, Sea Shrine B1's elder's room, is dropped. It is an
   islet of 3 rows in the lagoon with no walls, so its roof was a flat dark block on the water that read as a hole, and
   inside the water showed as its walls; a walled hut would need the whole islet for its walls (no floor left for the
-  elder), and FF1's mermaid floor is an open floor. The table row is removed (42 rooms on 23 maps) and the islet stays
+  elder), and the original's mermaid floor is an open floor. The table row is removed (42 rooms on 23 maps) and the islet stays
   open; `rooms.test.ts` expects 42 rows and builds U5-U36 but U19.
 - D-PT3R-32 (integrator review of `25_sea_shrine_b2_doorway`): the "dim" chapter house is its own floor art, not a
   fade: the source paints the room in `+` (kelp-dark floor: the `carpet` material at shade 0.62, since pass W), darker
@@ -480,7 +480,7 @@ Dwarves' forge, drafting room and store (homes, not FF1 rooms).
 - Never painted: the keep mask (roads, corridors, sites, doors, docks, spots, pins), `KEEP_RECTS`, water.
 
 **Act 1.** `A1_WALLS` rects are replaced by polylines `A1_RANGES` through the same corridors:
-- Matoya's three-sided box becomes a horseshoe of cliffs, open to the south (its door side, FF1's approach unchanged);
+- Matoya's three-sided box becomes a horseshoe of cliffs, open to the south (its door side, the original's approach unchanged);
 - the north-shore ridge keeps its pass at x 15-20.
 
 `A1_WALLS` is read only by `world_specs/a1.py`; no test or `passW` fixture compares it, so its tests (`a1Pins`) are
@@ -745,12 +745,12 @@ longest non-exempt coast run 6, jogs 54.
 | fir_crescent | 5 | (216, 213) | crescent 2 |
 | fir_ice | 5 | (210, 110) | (the Ice Cavern: canoe only) |
 
-**Act-1 walks** (`walks`, FF1 within 0.85-1.15x): Cornelia - temple 68 (FF1 65, 55-75), Cornelia - Pravoka 105 (104,
+**Act-1 walks** (`walks`, the original within 0.85-1.15x): Cornelia - temple 68 (the original 65, 55-75), Cornelia - Pravoka 105 (104,
 88-120), Cornelia - Matoya 88 (83, 71-95), Pravoka - Matoya 102 (109, 93-125).
 
 **`npm run travel`**: 80 rows, 80 in window, 0 enforced out.
 
-| Leg | FF1 | Window | Game | | Leg | FF1 | Window | Game |
+| Leg | The original | Window | Game | | Leg | The original | Window | Game |
 |---|---|---|---|---|---|---|---|---|
 | cornelia-temple | 65 | 55-75 | 68 | | dwarf-melmond | 116 | 99-133 | 101 |
 | cornelia-pravoka | 104 | 88-120 | 105 | | melmond-earth_cave | 67 | 57-77 | 65 |
@@ -761,7 +761,7 @@ longest non-exempt coast run 6, jogs 54.
 | elfheim-keep | 77 | 65-89 | 78 | | crescent-ice | 229 | 195-263 | 260 |
 | elfheim-dwarf | 155 | 132-178 | 143 | | onrac-waterfall | 59 | 50-68 | 62 |
 
-| Dungeon | Cells (FF1 / game) | Chests | Story (window) | Clear (window) |
+| Dungeon | Cells (the original / game) | Chests | Story (window) | Clear (window) |
 |---|---|---|---|---|
 | temple_of_fiends | 591 / 586 | 6 / 8 | 11 (2-14) | 210 (156-212) |
 | matoya_cave | 182 / 153 | 3 / 3 | 23 (16-28) | 39 (28-40) |

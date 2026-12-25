@@ -12,7 +12,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 /** The old scratch folder's name, built so that this file does not name it. */
-const OLD = ['temp', 'ff-game'].join('/');
+const OLD = ['temp', `${'f'.repeat(2)}-game`].join('/');
 const CODE = /\.(py|sh|ts|mjs)$/;
 /** Skipped at any depth: byte code and packages. */
 const SKIP = new Set(['__pycache__', 'node_modules']);

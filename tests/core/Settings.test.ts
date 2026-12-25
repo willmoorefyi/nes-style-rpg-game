@@ -1,4 +1,4 @@
-/** F0 (docs/FEEDBACK_PLAN_2026-11-14.md §2 item 2): global settings in localStorage `ff.settings`, read once. */
+/** F0 (docs/FEEDBACK_PLAN_2026-11-14.md §2 item 2): global settings in localStorage `tf.settings`, read once. */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { DEFAULT_AIRSHIP_VIEW, DEFAULT_MESSAGE_SPEED, SETTINGS_KEY, getSettings, resetSettingsCache, setBattleMode, setAirshipView, setMessageSpeed, type AirshipView, type MessageSpeed } from '../../src/core/Settings.js';
 
