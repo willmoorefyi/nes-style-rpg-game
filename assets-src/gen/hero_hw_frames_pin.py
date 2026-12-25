@@ -72,7 +72,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "beastmaster": "936bed4deb35be70de4c1cac3bad068c50e52e97555bbcc36b70eb7f28412983",   # RA-I-116: the unplayed cut left out
                             "summoner": "bce3ec100b442fc92557dc93910a7768089195549bb284e846c1eb02f3556d45",   # RA-I-116: the unplayed cut left out
                             "arquebusier": "09447d134f0aea065206777a7195db01ae0e288e2160036dce07b4f6625dd172",
-                            "rifleman": "c529d9188df1857bd808edb50f1b7e1c69c626b0f979d0d39a9d8b7783181cdb",
+                            "rifleman": "4393592b35ff614496b6be76b918bfda92c6b609ee8128fcb63c883dfaca8850",   # tf-t01g: the cut's three keys hold the knife in front (types_z on the own rows)
                             "ronin": "333b1a30251745f2eee9370302e7f279d1038bef6db0c2ae493633c32e32619b",
                             "samurai": "5f2174e073393c18b0b9939c6178686a23a5d2ec497652cdc03b5e4b847d974e",
                             "fencer": "6831d7b75ff4656d53d23592cd7aec5c51a7c60c8245e41fdefa2183bcfd5fb0",
@@ -80,7 +80,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "aeronaut": "e5272362cde8fb5bf14991a8758be8a9d90fbe86d0e38c593d4101fead8f2f5f",   # tf-k5ii: the shot's key 1 in front (the pistol in the raised fist)
                             "sky_captain": "a4a0d948285433fecab6a7412f0fe9703db6d698581a009b38e04909c059ce90",
                             "witch_hunter": "af55e0af99ad0096d00e156ce70852833644046c35495b0afc828f3685c3f7d6",
-                            "inquisitor": "a74e73abf2c5fc4385e7516f860f022d9defc01e0a1925cafed47283624807a3",
+                            "inquisitor": "4ec238a5a74c3a12c3b352cf8a27eb5d9d13e5cbdd5f6a35a37f89c5d746dd3f",   # tf-t01g: the lash's key 2 handle row in front, with the fist
                             "dancer_hero": "727e0f6100a90426194cd23920a7ac4972e39c7ab6ab0e3c434274a025fd6848",
                             "blade_dancer": "8403987c8433511ebd04c23fcc659250c66d04680ee12556fbe189442be7c232",
                             "diver": "f846ab59fea82e5fd5a9eb7a4132c7f206507bf8f7c8c1684b4599cf50244723",

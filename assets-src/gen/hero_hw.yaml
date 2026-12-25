@@ -5531,7 +5531,8 @@ inquisitor:
   types_z:   # hand-set (RA5 import), as the witch hunter's: each key's copies on the layer of the fist the sheet drew
     knife: {ready: front, cast: front, kneel: front, mv_fire_k2: front, mv_fire_k3: front, mv_overhead_k1: front}
     sword: {kneel: front}
-    nunchaku: {ready: front, kneel: front, ready_gauge: front, offhand: front}   # the last two: the short handle lay wholly behind the hat (weapon lint H9)
+    nunchaku: {ready: front, kneel: front, ready_gauge: front, offhand: front,   # the last two: the short handle lay wholly behind the hat (weapon lint H9)
+      mv_lash_k2: front}   # tf-t01g, 2026-12-24: the key's rod drawing is the handle group's own (`key_groups`), read behind; it follows the fist, as the base grip's hand-set below
   grips:   # hand-set (RA5 import): as the witch hunter's: the forward fist on the fire's three keys
     mv_fire_k1: {known: [307, 343]}
     mv_fire_k2: {known: [947, 353]}
