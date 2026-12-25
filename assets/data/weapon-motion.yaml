@@ -1666,13 +1666,24 @@ holdGroups:
 # tf-zb7o): the landsknecht's VICTORY_B knife, with the pole behind the head as drawn, showed 20 % of 14 px and
 # stayed behind (H9); at 16 px it shows 17 %. Of the 405 knife rows behind a figure the next nearest shows 25 %+,
 # so no other atlas row moved.
+# Factory task tf-vcd9 (2026-12-24): the `fist` group (a claw) has a row too. A claw is no line: it is a fan of
+# blades about 13 px long and 10 px across on the fist, so its row has `width` (odd px): the measure is the share of
+# a band that wide about the line, from the fist on (less the 4 px the fist covers), that lies off the figure. The
+# fist group is not a derived group (it sits on the base grip as it is); its rule is never applied to the frames of
+# an attack move a claw does not play (a claw plays the move listing it, else the class's fallback). 10 px / 7 px /
+# 0.2: it lifts the dragoon's and the abyssal knight's VICTORY_B (0 % each), whose hand-sets are gone; of the 546
+# fist rows behind a figure at its landing the nearest is the landsknecht's VICTORY_B (24 %; it holds no claw),
+# then 28 %+. The dragoon's plunge key 1 keeps its hand-set: the plunge is its fallback move, which a knife or a
+# claw plays on the heavy group's rows (bladeHold.ts `via.only`), and no layer rule lifts those. Sword and fencing `show` 0.18 since then: the abyssal knight's VICTORY_B short
+# sword showed 17 % of 22 px; no other row moved.
 sharedRod:
   object: {turn: {classes: [bard, virtuoso], angles: {idle: 20}, moves: {strum: 19, windmill_strum: 19}}}
   pole: {mid: 0.45, upright: [idle, walk, walk4], copy: [staff]}
   heavy: {mid: 0.2, guard: &guard {base: [object], angles: {walk: 29, walk4: 29, idle: 4}}}
-  sword: {guard: *guard, layer: {reach: 22, show: 0.15}}
+  sword: {guard: *guard, layer: {reach: 22, show: 0.18}}
   knife: {guard: *guard, layer: {reach: 16, show: 0.2}}
-  fencing: {guard: *guard, layer: {reach: 22, show: 0.15}}
+  fencing: {guard: *guard, layer: {reach: 22, show: 0.18}}
+  fist: {layer: {reach: 10, width: 7, show: 0.2}}   # a claw: a 7 px band from the fist on (tf-vcd9)
   longgun: {mid: 0.3, level: [idle, walk, walk4], copy: [musket, crossbow]}
   bow: {mid: 0.5, upright: [idle, walk, walk4]}
 

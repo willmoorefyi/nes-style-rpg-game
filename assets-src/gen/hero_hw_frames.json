@@ -2392,7 +2392,7 @@
  ],
  "reimport": {
   "abyssal_knight": {
-   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
+   "doc": "factory task tf-vcd9 (2026-12-24): the fist group's layer row; VICTORY_B's hand-set dropped (the rod is behind the helm as drawn), the short groups and the claw in front by the layer rule",
    "entry": "bb5bfa20fc0dc91bb27a30d84ff359f9aedc69f3",
    "frames": {
     "atk_follow": "c219b3b7.885ad207.4ef6b38f",
@@ -2443,14 +2443,14 @@
     "ready": "449e43a5.711da1fc.b647e090",
     "ready_gauge": "21dc3271.4ba3b6c2.9f6eaea6",
     "victory": "c5578f73.fe769fde.7eb82135",
-    "victory_b": "b5e0dbe9.ed8b72fe.28b07d1a",
+    "victory_b": "b5e0dbe9.711da1fc.d18144c7",
     "walk_a": "41926b89.711da1fc.3dc0917e",
     "walk_b": "f488ac6c.711da1fc.d0684245",
     "walk_c": "32a26f5e.711da1fc.6b3320df",
     "walk_d": "f677d01a.711da1fc.7dad8491"
    },
-   "hold": "484b2d5a5756c99575388675a3ee35e4f900dc81",
-   "id": "ra-rd-abyssal_knight"
+   "hold": "23ae698fc4db40f03dd26d5b9af35c158562a141",
+   "id": "tf-vcd9-abyssal_knight"
   },
   "aeronaut": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
@@ -3457,7 +3457,7 @@
    "id": "ra-sr-diver"
   },
   "dragoon": {
-   "doc": "shared-rod import (ruling 2026-12-21)",
+   "doc": "factory task tf-vcd9 (2026-12-24): the fist group's layer row; VICTORY_B's hand-set dropped (the rod is behind the head as drawn), the short groups and the claw in front by the layer rule",
    "entry": "73d551cd2e4d7219c62025178c66b45ef732be2c",
    "frames": {
     "atk_follow": "0df260f9.d6c074af.32f29067",
@@ -3490,14 +3490,14 @@
     "ready": "901ad026.711da1fc.cf298a89",
     "ready_gauge": "aa6e327d.711da1fc.c80d1d3b",
     "victory": "bb4dae82.2d36c495.b19b378d",
-    "victory_b": "934f3024.43087829.70772de0",
+    "victory_b": "934f3024.711da1fc.a941c760",
     "walk_a": "540da24a.711da1fc.492718fd",
     "walk_b": "15ede4b3.711da1fc.bef15e7a",
     "walk_c": "3ca0d7ec.711da1fc.73771733",
     "walk_d": "25265257.711da1fc.d0ffbfd5"
    },
-   "hold": "3358f7821a1e9b40af1cdf4e2f3f51304162b14c",
-   "id": "ra-sr-dragoon"
+   "hold": "696e21dc82ab8118f675cce0dc16cc8b7d9106ad",
+   "id": "tf-vcd9-dragoon"
   },
   "druid": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
