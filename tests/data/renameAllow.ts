@@ -5,7 +5,7 @@
  * hand. It only shrinks: a step of the pass lowers it as it cleans, and tests/data/renameGuard.test.ts fails on a
  * count above or below the tree's.
  *
- * Now: 1164 occurrences in 94 paths.
+ * Now: 1160 occurrences in 93 paths.
  */
 export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   '.claude/agents/sprite-reviewer.md': 1,
@@ -67,7 +67,7 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'docs/RUN_AWAY.md': 3,
   'docs/STATUS_2026-11-18.md': 1,
   'docs/STEPS_ORIG_PLAN.md': 126,
-  'docs/TEST_SPEED_PLAN_2.md': 6,
+  'docs/TEST_SPEED_PLAN_2.md': 4,
   'docs/TEST_SPEED_PLAN_2_FILES.md': 7,
   'docs/TODO.md': 4,
   'docs/WORLD_PLAN.md': 11,
@@ -76,13 +76,12 @@ export const RENAME_ALLOW: Readonly<Record<string, number>> = {
   'docs/agents/classic-dungeons.md': 1,
   'docs/agents/classic-sites.md': 1,
   'docs/agents/engine-types.md': 6,
-  'docs/agents/factory.md': 1,
   'docs/agents/gameplay-rules.md': 9,
   'docs/agents/landmarks-npc-art.md': 1,
   'docs/agents/maps.md': 1,
   'docs/agents/progression.md': 3,
   'docs/agents/steps-encounters.md': 6,
-  'docs/agents/test-tiers.md': 2,
+  'docs/agents/test-tiers.md': 1,
   'docs/agents/towns.md': 1,
   'docs/agents/world.md': 8,
   'docs/orig-facts/README.md': 7,
