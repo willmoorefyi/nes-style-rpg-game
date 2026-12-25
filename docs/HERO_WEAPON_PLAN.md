@@ -6,7 +6,7 @@ Two goals in one redraw, so no hero is drawn twice:
    sprite at the hand. A warrior holding a staff swings a staff, a monk with nunchaku whirls them, and a thief stabs
    with a knife. Each weapon family has its own attack motion.
 
-The pilot is the classic 12 (six pairs). These are the last Gemini hero sheets, and they are the classes whose FF1
+The pilot is the classic 12 (six pairs). These are the last Gemini hero sheets, and they are the classes whose the original
 equipment lists are widest. The 52 user-rendered classes follow in P5, after a separate approval.
 
 ## 0. Rulings
@@ -20,7 +20,7 @@ equipment lists are widest. The 52 user-rendered classes follow in P5, after a s
 | U6 | Spear classes (landsknecht / dragoon, others) go back to the 80 x 80 cell, and their spear becomes an overlay (in Remix) | user 2026-12-10 |
 | U7 | Ranged (bow, musket, rifle), punch (fist, claw) and swing families each get their own attack type. A class draws only the motions its equipment can reach | user 2026-12-10 |
 | S1 | ChatGPT renders only, through the Drive pipeline (`terminal-fantasy-tools/jobs/gdrive_jobs.py`). No Bedrock or Gemini art. Retire before replace. sprite_lint and the sprite-reviewer agent on every sheet. Review output in `$TF_WIP_DIR/hw/<phase>/` | standing rules |
-| U8 | Plan approved; open questions 1-3 taken as recommended (weapon in every holding pose; P4 walk sheets yes, after P3; FF1's equip lists kept). All three are two-way doors | user 2026-12-10 |
+| U8 | Plan approved; open questions 1-3 taken as recommended (weapon in every holding pose; P4 walk sheets yes, after P3; the original's equip lists kept). All three are two-way doors | user 2026-12-10 |
 | S2 | The user signs off the new look and the motions in the browser before P2, the warrior / knight first (P1) | art-join rule, U4 |
 
 ## 1. What exists today (measured 2026-12-10, after the CS-7 integration)
@@ -39,7 +39,7 @@ equipment lists are widest. The 52 user-rendered classes follow in P5, after a s
   classic) puts poses inside each style's segments. One white `slashEffect` is used for every melee hit
   (`actionNumbers.ts:38 slashTargets`, which does not know the attacker's weapon). Line ceilings
   (`fileCeilings.test.ts`): `BattleDisplayManager.ts` 248 / 249, `BattleScene.ts` 551 / 594.
-- **Data.** `items.yaml` has 43 FF1 weapons with no family field. `usableBy` lists only the 12 classic classes, and a
+- **Data.** `items.yaml` has the original's 43 weapons with no family field. `usableBy` lists only the 12 classic classes, and a
   copy class equips as its `copyOf`. Remix 8.2 plans `remix/families.yaml` (weapons and armour; axe and hammer one
   group, Katana in the sword group) and 22 new Remix weapons.
 
@@ -351,7 +351,7 @@ come in P2, and the Masamune shows the long-sword stand-in until then) + `weapon
 mainline): `npm run dev -- --port 5180` in the `hw-p1` worktree (node_modules symlinked from the main checkout). I
 start it and post the links:
 - `http://localhost:5180/?mute=1&weapons=1&scenario=hw_profiles`: warrior and knight, one motion each, looping;
-- `http://localhost:5180/?mute=1&weapons=1&scenario=hw_weapons`: the warrior cycling every FF1 weapon;
+- `http://localhost:5180/?mute=1&weapons=1&scenario=hw_weapons`: the warrior cycling every weapon of the original;
 - `http://localhost:5180/?mute=1&weapons=1&scenario=hw_pilot_fight`: a normal fight;
 - `http://localhost:5180/?mute=1&weapons=1&scenario=hw_unarmed`;
 - the identity sheets in `~/temp/ff-game/hw/p1/`.
@@ -395,9 +395,9 @@ start it and post the links:
 
 ## 7. Open questions for the user (answered 2026-12-10, U8: all as recommended)
 1. Rest poses: show the weapon in every gripping key (ready, victory, the ATB keys), or only during the attack (the
-   strict FF1 look)? **Recommended: every gripping key**, so the hero shows what is equipped.
+   the original's strict look)? **Recommended: every gripping key**, so the hero shows what is equipped.
 2. P4: redraw the classic 12's walk sheets too? **Recommended: yes, after P3.**
-3. A knight can swing a staff (FF1's lists). Accept it? **Recommended: yes.**
+3. A knight can swing a staff (the original's lists). Accept it? **Recommended: yes.**
 
 ## 8. Non-goals
 Shields and armour stay painted. No battle-rule change. No Remix commands (Tier 2). NPC walk sheets (U5). The 52
@@ -519,7 +519,7 @@ grip by nearest source px.
 - **D-HW21 (bridges).** A bridge is key A's pixels re-timed, so it holds A's weapon the way A does: its grip is refit
   on its own fist (within 3 px of the carried point, else the carried point) and the weapon turns rigidly with the
   hand (A's angle plus the forearm's turn), never toward key B's angle.
-- **D-HW22 (stowed).** `item` shows no weapon (its gripping hand holds the potion; FF1 shows none on Item either).
+- **D-HW22 (stowed).** `item` shows no weapon (its gripping hand holds the potion; the original shows none on Item either).
   A grip override may set `z` (warrior `thrust_draw`: `z: back`, the blade behind the body, the user's note).
   Superseded 2026-12-13 by D-HW40: a weapon is not hidden while a hand is free to hold it, so `item` keeps its weapon where a hand is free.
 - **D-HW23 (the weapon lint).** `gen/hero_weapon_lint.py` checks every atlas frame with a probe weapon (long sword,
@@ -739,7 +739,7 @@ grip by nearest source px.
     `hero_drawn.table` bridge / drop / alias with an endpoint changed in that batch). The write refuses an
     unexplained frame, a derived frame whose endpoints did not move, an added or removed frame or sheet, and a
     reversion to an earlier state not marked in `reverts`. `check` names a reverted frame against the batch that last
-    changed it (its pre-state, or the original baseline). Batch D rebuilt by the generalised writer is byte-identical
+    changed it (its pre-state, or the original's baseline). Batch D rebuilt by the generalised writer is byte-identical
     to the committed manifest. The OK line is followed by one audit line per batch against its own pre-state; the fast
     tier pins D's (`batch D (hero_hw_redraw.yaml): 600 frames, 109 changed (derived 37, redrawn 28, replaced 44), 491
     untouched`), which a later batch does not move. Selftests: `hero_hw_frames_selftest_d.py` (batch D alone),

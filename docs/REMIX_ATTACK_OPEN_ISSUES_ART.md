@@ -2,7 +2,9 @@
 
 Section 1 of `docs/REMIX_ATTACK_OPEN_ISSUES.md` (read its "How to use" first: the acceptance rules, the no-fix-render rule, the closed rulings). One row per defect of a live class's `@hw` sheets, taken from `$TF_WIP_DIR/review/ra/NOTES.txt`, `RENDER_LEDGER.md`, `HAND_AUDIT.md` and `REVIEW.html` as they stood on 2026-12-22. Ids are stable: never renumber, append the next free number, change only the status.
 
-Columns: kind is the acceptance rule it falls under (D1 weapon changes hands inside a sequence, D2 rod in no fist, D3 extra limb, D4 walk does not alternate; N1 to N5 are not defects by rule and are listed only where the user was asked to look) or `design` (outfit or prop drift between sheets), `style`, `importer`, `lint`. Status: open, needs user, deferred (no action under the present rules; revisit only if the user asks), closed. "unverified" marks a statement the sources do not settle.
+Columns: kind is the acceptance rule it falls under (D1 weapon changes hands inside a sequence, D2 rod in no fist, D3 extra limb, D4 walk does not alternate; N1 to N5 are not defects by rule and are listed only where the user was asked to look) or `design` (outfit or prop drift between sheets), `style`, `importer`, `lint`. Status: open, needs user, deferred (no render of its own; redrawn in the class's next render pack, see `docs/agents/heroes.md`), closed. "unverified" marks a statement the sources do not settle.
+
+Factory bead tf-ltc (2026-12-25) looked at the 34 rows it was given: no class among them had a new drawing since 2026-12-23, so none was redrawn. 31 are deferred and stand; RA-I-006 (hunter, MV_SHOOT_K2) and RA-I-050 (dancer_hero, MV_PIROUETTE_K3) are open, not deferred, and wait for their class's next render like the deferred ones; RA-I-084 was closed by factory bead tf-5lj0.
 
 Sheets: A stock poses, W walk, C attack moves, D action poses (OFFHAND, CHANT_B, ITEM, EVADE), E the summoner's command row.
 

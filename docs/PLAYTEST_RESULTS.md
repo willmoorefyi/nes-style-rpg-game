@@ -1,4 +1,4 @@
-# FF1-Style NES RPG — Playtest Results & Balance Guide
+# Terminal Fantasy — Playtest Results & Balance Guide
 
 This document provides a playtesting framework, initial balance analysis, and tuning reference for the game. It is designed to be a living document — update it as you playtest and adjust values.
 
@@ -103,7 +103,7 @@ Based on encounter rates, enemy XP rewards, and expected fight counts:
 
 **Estimated gold needed at Cornelia:** ~600-800G for basic gear + potions.
 **Estimated gold available before Temple of Fiends:** ~300-600G from overworld fights.
-**⚠️ Gap:** Players may need to grind 10-20 extra fights to afford full Cornelia gear. This is intentional for FF1 pacing but should not exceed 15 minutes.
+**⚠️ Gap:** Players may need to grind 10-20 extra fights to afford full Cornelia gear. This is intentional for the original's pacing but should not exceed 15 minutes.
 
 **Elfheim (available at Lv 5-8):**
 
@@ -242,7 +242,7 @@ Analysis based on actual `classes.yaml` stat values and growth rates.
 - Master Lv 20 Strength: 76+ (higher growth after upgrade)
 - Warrior Lv 20 Strength: 77 (base 20 + 3×19 = 77) + weapon ATK (Mythril Sword 23 = effective 100)
 
-**Risk:** If bare-fist damage = Strength × 2 (common FF1 formula), Monk at Lv 20 deals 144 damage vs. Warrior's ~100. Monk becomes strictly better.
+**Risk:** If bare-fist damage = Strength × 2 (a common reading of the original's formula), Monk at Lv 20 deals 144 damage vs. Warrior's ~100. Monk becomes strictly better.
 
 **Tuning options:**
 - Cap bare-fist multiplier (e.g., Strength × 1.5)

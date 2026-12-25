@@ -48,7 +48,7 @@ the themed in-memory compile ran with `check_interiors=True`.
 
 ## 0. Summary and success criteria
 
-1. Cardia's isles behave as in classic FF1: there is a cave on the islands, and each one leads down to the dragons.
+1. Cardia's isles behave as in the original: there is a cave on the islands, and each one leads down to the dragons.
    **Five world doors** go into **one** map, `cardia-deep`: the existing door on Bahamut's isle (retargeted), plus
    new doors on the north, east, stack and west islets. The hermit's islet keeps only his hut (ruling R1).
 2. `cardia-deep` (72 x 60 cells, 20 chunks, not streamed) is a single interconnected dragon village. It has nine

@@ -2,7 +2,7 @@
 # `npm run verify` (docs/TEST_SPEED_PLAN_2.md 6, AGENTS.md "Who runs what"): the design-property suite, nightly
 # (the tools repo's terminal-fantasy-tools/nightly/nightly-verify.sh) or on demand. It proves what `npm run play` does
 # not: the quest is completable and cannot be skipped (--strict, --mutate), the balance bounds, the
-# geography, the site rules, the art's pixels, FF1 fidelity and the determinism of the compilers and generators.
+# geography, the site rules, the art's pixels, fidelity to the original and the determinism of the compilers and generators.
 #
 #   npm run verify [-- --only strict,mutate] [--walk] [--jobs N] [--out DIR]
 #   checks: tests strict mutate grind detfull m7 layouts gensel mapsel (+ walk with --walk)

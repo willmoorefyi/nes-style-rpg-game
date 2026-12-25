@@ -234,7 +234,7 @@ This IS the test suite. It should produce ~10-12 test cases on current data.
 
 **File:** `src/scenes/ExplorationScene.ts` line 174
 **Current:** `return this.currentMapData?.canSave ?? false;`
-**Fix:** Change default to `true` — FF1 allows saving everywhere except dungeons.
+**Fix:** Change default to `true` — the original allows saving everywhere except dungeons.
 
 ```typescript
 canSave(): boolean {
@@ -348,7 +348,7 @@ Key changes from current code:
 - `Set` → `Map<StatusEffect, number>` for duration tracking
 - `tick()` decrements durations, removes expired, returns expired list
 - `preventsAction()` extracted as explicit method
-- Poison damage: HP/16 (FF1 formula, minimum 1) — was 5% in current code
+- Poison damage: HP/16 (the original's formula, minimum 1) — was 5% in current code
 - `toJSON()`/`fromJSON()` added for save/load (fixes m5)
 
 ### Breaking Tests in StatusEffects.test.ts (m2 — 8 tests)

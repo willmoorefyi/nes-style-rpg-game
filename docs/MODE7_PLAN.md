@@ -40,7 +40,7 @@ user are Q1-Q10 (13); Q1, Q2, Q3 and Q7 are closed. "WORLD n.m" means `docs/WORL
 
 While the party flies the airship on the world map, the field draws the world as a ground plane seen from behind and
 above the ship. The land curves away to a straight horizon, with a sky band above it, like the airships of the later
-16-bit Final Fantasy games. Take-off tilts the top-down view into this one. Landing tilts it back.
+16-bit sequels. Take-off tilts the top-down view into this one. Landing tilts it back.
 
 It is a view only. The grid, the movement rules, the field rules, the save position and the verifier do not change. The
 view reads the hero's position and the game's `fieldMode`, and draws them. The only behavioural change is a 700 ms
@@ -153,7 +153,7 @@ The shape of the design:
     504.
   - `update()` returns, in order: `paused` / `loading`, battle flash, end card, an active dialog, then `fieldBusy` (which
     returns before `player.update`, `camera.update` and `tilemap.render`).
-- **Settings.** `src/core/Settings.ts` (`ff.settings`, `messageSpeed` only) and `ConfigScene.ts` (97 lines).
+- **Settings.** `src/core/Settings.ts` (`tf.settings`, `messageSpeed` only) and `ConfigScene.ts` (97 lines).
 - **Tests.** `tests/scenes/AirshipFirstConfirm.test.ts` builds an `ExplorationScene` over `createMockGame` on a 10x10
   `overworld` in the airship and drives `update(1)` with a mocked `input.isJustPressed`.
 - **The atlas bake site.**
@@ -380,7 +380,7 @@ unchanged.
 
 ### 4.1 North up (D-M2, user ruling)
 
-The camera always looks north. Up flies away from it and down toward it; left and right slide the view. FF1's controls
+The camera always looks north. Up flies away from it and down toward it; left and right slide the view. The original's controls
 and the grid are unchanged. Quarter turns (M7-7) stay written down as an option, not scheduled.
 
 ### 4.2 Speed and altitude

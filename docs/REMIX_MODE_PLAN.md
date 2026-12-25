@@ -2,7 +2,7 @@
 
 Status: proposal only, written 2026-11-29 and rebased on `mainline` 2ef33e2e (the earlier base ba3b8ced, then 088995f3 with the classic-gaps pass CG, `docs/CLASSIC_GAPS_PLAN.md`, then the PT3 pass of rooms, harbours, ranges and beds). Sections 18 and 19 map the two review rounds to their fixes and sections 20 and 21 list the rebase changes. This pass changes no code, data or test. Every number below is a starting value for simulation, not a measured result. File sizes are from `wc -l` and `tests/data/fileCeilings.test.ts` at 2ef33e2e.
 
-User request (summary): a "Remix" mode chosen at new-game start, with Classic left as it is. Remix changes mechanics, mostly combat, with ideas from later Final Fantasy games and more variety between classes. Combat becomes Active Time Battle (ATB), where agility earns turns and each hero shows where it stands in its turn. Every class gets a distinct ability, where spellcasters keep magic and promoted classes either strengthen the base ability or change the verb. Items get recharge times and class limits so late-game item spam stops. The user also asks for an evaluation of other changes that rebalance and modernise the game, and for a job system update that keeps Classic intact.
+User request (summary): a "Remix" mode chosen at new-game start, with Classic left as it is. Remix changes mechanics, mostly combat, with ideas from the later games of the series and more variety between classes. Combat becomes Active Time Battle (ATB), where agility earns turns and each hero shows where it stands in its turn. Every class gets a distinct ability, where spellcasters keep magic and promoted classes either strengthen the base ability or change the verb. Items get recharge times and class limits so late-game item spam stops. The user also asks for an evaluation of other changes that rebalance and modernise the game, and for a job system update that keeps Classic intact.
 
 ## 0. Summary and recommendation
 
@@ -43,7 +43,7 @@ Non-goals for version 1. No change to maps, quest order, story flags, enemy rost
 | D-RX13 | Menu is Fight, Ability, Magic, Item, Defend, built per class from the table in section 7.3. Run is a held key. | Pure casters have no Ability row. A held Run key keeps the menu short. |
 | D-RX14 | Abilities cost no MP and no charges. Each has a cooldown counted in its user's own turns. Some have a cast time, and channels continue until changed or broken. | Cooldowns pace each class without a second resource bar. |
 | D-RX15 | Version 1 has two abilities per class line: the base ability and the promoted (expanded) ability, swapped in at the optional promotion (S19). There are no level tiers. How abilities grow later, and how that growth is earned (side quests, town missions, teachers), is a later design pass (user ruling, 2026-12-03; section 5.3). | Level tiers made large, unreviewed jumps (an all-enemy Jump at level 32). Growth tied to the world suits the game better. |
-| D-RX16 | Remix replaces FF1 spell charges with an MP pool per caster, refilled by MP items that Remix shops sell (user ruling, 2026-12-01). Ethers become MP reloads with item cooldowns. Classic keeps charges. | A high-level caster party with bought MP reloads can beat very high-level monsters. Section 23 balances the abilities against that. |
+| D-RX16 | Remix replaces the original's spell charges with an MP pool per caster, refilled by MP items that Remix shops sell (user ruling, 2026-12-01). Ethers become MP reloads with item cooldowns. Classic keeps charges. | A high-level caster party with bought MP reloads can beat very high-level monsters. Section 23 balances the abilities against that. |
 | D-RX17 | The 25 copy pairs get integer base and growth deltas on the real stat names and a weapon family tag. Classic keeps exact copies. | Follows the 2026-11-27 ruling. |
 | D-RX18 | Item cooldowns are per item id, party-wide, in battle seconds, and start when the player confirms the item. A cancelled or interrupted use refunds the cooldown. | Two heroes cannot queue the same potion in Active mode. |
 | D-RX19 | Superseded 2026-12-03 by D-RX38. Standard consumables (Potion, Hi-Potion, Ether, Hi-Ether, Phoenix Down, Antidote, Soft) have no class limit in Remix. Each keeps its item cooldown. | Broadens who can heal late in the game. |
@@ -68,7 +68,7 @@ Non-goals for version 1. No change to maps, quest order, story flags, enemy rost
 | D-RX38 | No class limits on standard consumables (supersedes D-RX19 and D-RX20). | User, 2026-12-03. |
 | D-RX39 | The cleric and paladin learn Faith abilities by praying at a chapel and paying a tithe, a different ability at each chapel (section 5.6). | User, 2026-12-03. A late-game gold sink. |
 | D-RX40 | The ninja keeps a pool (Ki) and gains Ninjutsu, a repertoire of ninja techniques, in place of black magic (section 7.6). | User, 2026-12-03. |
-| D-RX41 | Remix replaces Classic's slot targeting (4/2/1/1 by party order, `EnemyAI.FRONT_WEIGHTS`) with front and rear rows. Front: target weight 2, physical damage dealt and taken x1. Rear: target weight 1, physical damage dealt and taken x0.5. Spells and ranged attacks ignore rows (section 4.10). | User, 2026-12-03, after later FF games. |
+| D-RX41 | Remix replaces Classic's slot targeting (4/2/1/1 by party order, `EnemyAI.FRONT_WEIGHTS`) with front and rear rows. Front: target weight 2, physical damage dealt and taken x1. Rear: target weight 1, physical damage dealt and taken x0.5. Spells and ranged attacks ignore rows (section 4.10). | User, 2026-12-03, after the later games of the series. |
 | D-RX42 | Melee attack abilities take the rear penalty. Ranged attacks, Jump, spells and non-damage abilities don't. | Ranged classes and the dragoon earn a rear-row role (4.10). |
 | D-RX43 | Two new random-battle openings: Back Attack (rows swap for the battle) and Surrounded (no rows, enemies on both sides), plus the party's Flank as the good counterpart. All three come from the classic CG-4 roll (4.10). | User, 2026-12-03. |
 | D-RX44 | A Remix party has 5 heroes (Classic keeps 4). | User, 2026-12-03: more room for support classes and party-wide abilities. |
@@ -279,11 +279,11 @@ Remix rows. Each hero stands in the front or rear row.
 
 Rules:
 - **Weights replace slots.** With two heroes in each row, each front hero is targeted a third of the time and each rear hero a sixth. Party order no longer matters, only the row.
-- **What rows don't touch.** Spells, healing and status effects ignore rows in both directions, as in later FF games. Enemy spells also ignore the rear row's protection.
+- **What rows don't touch.** Spells, healing and status effects ignore rows in both directions, as in the later games of the series. Enemy spells also ignore the rear row's protection.
 - **Ranged attacks** (bow, gun and thrown weapons, tagged `ranged` in `remix/families.yaml`) deal full damage from the rear (D-RX42). This offsets the ranged classes' weaker attack modes.
 - **Ability rule** (D-RX42):
   - **Melee attack abilities take the rear x0.5:** Break, Mug, Assassinate (the boss crit), Focus and Burst, Darkness and Souleater, Shield Bash, Pressure, Quickdraw, Bushido, the Riposte and Challenge counters, Smite, Enchant and Arcane Strike hits, Rage, and the barbarian's two-weapon Fight.
-  - **No rear penalty:** Assassinate's kill chance, Aim, Barrage, Fire, Fire+, Shuriken, Harpoon (thrown), the Releases, Updraft's air strike, every Dance and Song, and Jump, which ignores rows as in later FF games so a dragoon can sit in the rear. Non-damage abilities, and anything paid as a spell, are also exempt.
+  - **No rear penalty:** Assassinate's kill chance, Aim, Barrage, Fire, Fire+, Shuriken, Harpoon (thrown), the Releases, Updraft's air strike, every Dance and Song, and Jump, which ignores rows as in the later games of the series so a dragoon can sit in the rear. Non-damage abilities, and anything paid as a spell, are also exempt.
 - **Sword Dance steps forward** (user, 2026-12-03). The dancer and bard are support classes and usually stand in the rear, where their dances and songs work fully. Sword Dance moves the blade dancer to the front row for the move and its winded recovery (1.5 fills), so it hits at full damage and is exposed as a front-row hero. It then steps back to its chosen row. This is where its exposure comes from (C6, the x2 over T 1.5 under +50 % damage taken).
 - **Reactions need the front row.** Cover and Hedgehog's interception work only from the front row, because the hero must stand in the line. Riposte works in either row, and Valkyrie's Mark in either.
 - **Stacking floor.** Rear, Defend, Testudo and Bear multiply, with a floor at x0.25 of damage taken.
@@ -309,7 +309,7 @@ Other mechanisms this touches:
 - **Monk, master, barbarian and berserker** are pushed to the front, so they take more damage, and healing matters more for them.
 - **Mages** lose nothing in the rear, since spells ignore rows. A full rear row of mages is protected but leaves the front exposed. The target weights keep at least one front hero under pressure.
 - **Enemy AI** uses the row weights through the targeting wrapper of 6.2. `EnemyAI.ts` itself is unchanged (Classic keeps its slots). Taunts and Challenge still override.
-- **Enemy rows** (enemies in a back line, as in FF4) are deferred to a future expansion (user, 2026-12-03). The battle layout already places enemies in rows, so that pass can build on it.
+- **Enemy rows** (enemies in a back line, as in the 16-bit sequels) are deferred to a future expansion (user, 2026-12-03). The battle layout already places enemies in rows, so that pass can build on it.
 - **Art and layout.** Rear heroes stand clearly further right, using the screen's horizontal space as the SNES games did, with no extra marker (user, 2026-12-03). Changing rows animates the step. Back Attack mirrors the whole battle view. Surrounded needs a new layout with enemies on both sides and the right-facing monster sprites mirrored on the left, a new layout path like the party-side actors' (6.5).
 - **Save.** Each hero's row is an optional member field through the `src/types/remix.ts` augmentation. A save without it uses the defaults.
 - **Balance tests.** Seeded policies place rows by class (mages, healers and ranged in the rear). A test pins the classic 4/2/1/1 weights unchanged in Classic.
@@ -381,7 +381,7 @@ Ability growth is deferred (user ruling, 2026-12-03). Later passes may let abili
 
 ### 5.4 Magic (revised 2026-12-03)
 
-Only the six mage lines cast spells in Remix (D-RX37): white mage and white wizard, black mage and black wizard, red mage and red wizard. They spend Magic Points (MP), not FF1 charges (D-RX16). Classic keeps charges, `maxCharges` and the CG-8 caps for every class.
+Only the six mage lines cast spells in Remix (D-RX37): white mage and white wizard, black mage and black wizard, red mage and red wizard. They spend Magic Points (MP), not the original's charges (D-RX16). Classic keeps charges, `maxCharges` and the CG-8 caps for every class.
 
 Spell costs by level are 2, 4, 7, 10, 14, 19, 25 and 32. The pool is `base + 3 x (level - 1) + intelligence / 4`. Big spells keep the cast shares of D-RX12, the main brake on high-level casting under ATB. Inns, Tents, Cabins, Ether (30 %) and Hi-Ether (full) refill MP. Ether and Hi-Ether are sold in Remix shops. Spell Mastery is dropped: mages are now the only casters, so they need no edge over hybrids.
 
@@ -792,7 +792,7 @@ Exceptions to the sanity rule are intended. The cleric is a hybrid (HP +47 %, ST
 
 **Superseded 2026-12-20 by `docs/REMIX_GEAR_PLAN.md`** (23 families, primary and secondary families per line, the weapon list). The text and table below are kept for the record.
 
-Pass HW (docs/HERO_WEAPON_PLAN.md 2.3, 2026-12-10) put a fine-grained gameplay `family` on every weapon in `items.yaml` itself (sword, katana, great_sword, rapier, knife, axe, hammer, staff, nunchaku, claw; Remix adds spear, bow, gun, instrument, tome, tool), which also drives the battle look and attack motion. The Remix equipment groups below are unions of those families (sword = {sword, katana, great_sword, rapier}; axe and hammer = {axe, hammer}; book and rod = {tome, staff}), and `remix/families.yaml` tags armour only. Originally: each existing weapon and armour item gets a `family` tag in `remix/families.yaml`. `items.yaml` has no bows, guns, instruments or spears, so those families begin empty and the classes fall back to the `copyOf` equipment list in Remix until RX5 adds a short item list. Pass CG-2 added 16 FF1 gear items. They fill existing families: the Katana (usable by the `ninja` class, so only the samurai line reaches it through `copyOf`) joins the sword family and is added to the ronin line by the family tag, the Light Axe (warrior, knight and ninja) joins the axe family and the barbarian line, and the Heal Staff and Mage Staff give the cleric and warlock lines their rods. The two books for the scholar line are still needed. No missing family is filled, so the new-item count stays 22.
+Pass HW (docs/HERO_WEAPON_PLAN.md 2.3, 2026-12-10) put a fine-grained gameplay `family` on every weapon in `items.yaml` itself (sword, katana, great_sword, rapier, knife, axe, hammer, staff, nunchaku, claw; Remix adds spear, bow, gun, instrument, tome, tool), which also drives the battle look and attack motion. The Remix equipment groups below are unions of those families (sword = {sword, katana, great_sword, rapier}; axe and hammer = {axe, hammer}; book and rod = {tome, staff}), and `remix/families.yaml` tags armour only. Originally: each existing weapon and armour item gets a `family` tag in `remix/families.yaml`. `items.yaml` has no bows, guns, instruments or spears, so those families begin empty and the classes fall back to the `copyOf` equipment list in Remix until RX5 adds a short item list. Pass CG-2 added 16 gear items of the original. They fill existing families: the Katana (usable by the `ninja` class, so only the samurai line reaches it through `copyOf`) joins the sword family and is added to the ronin line by the family tag, the Light Axe (warrior, knight and ninja) joins the axe family and the barbarian line, and the Heal Staff and Mage Staff give the cleric and warlock lines their rods. The two books for the scholar line are still needed. No missing family is filled, so the new-item count stays 22.
 
 | Family | Classes | New items needed |
 |--------|---------|------------------|
@@ -809,7 +809,7 @@ Pass HW (docs/HERO_WEAPON_PLAN.md 2.3, 2026-12-10) put a fine-grained gameplay `
 
 ## 9. Job system update
 
-Classic keeps its single promotion at the Ordeal and no passives. Remix adds three layers and drops none. First, the promoted ability (section 5.3) is an optional step at S19, and ability growth through side quests and town missions is a later pass. Second, each class learns two or three passives (for example thief: Quick Fingers, better escape, Pickpocket) that unlock at a level and apply at all times. Third, after promotion one passive slot may hold a passive from the base class, in the manner of FF5. Version 1 delivers the base and promoted abilities. Passives and the cross-class slot are RX7. Classes stay fixed for the playthrough. A free class change with 62 classes would multiply the balance work.
+Classic keeps its single promotion at the Ordeal and no passives. Remix adds three layers and drops none. First, the promoted ability (section 5.3) is an optional step at S19, and ability growth through side quests and town missions is a later pass. Second, each class learns two or three passives (for example thief: Quick Fingers, better escape, Pickpocket) that unlock at a level and apply at all times. Third, after promotion one passive slot may hold a passive from the base class, in the manner of the 16-bit sequels. Version 1 delivers the base and promoted abilities. Passives and the cross-class slot are RX7. Classes stay fixed for the playthrough. A free class change with 62 classes would multiply the balance work.
 
 ## 10. Items
 
@@ -868,7 +868,7 @@ An invocation costs half the spell's cost (5.4) from the user's pool. A user wit
 | Ambush starts | Preemptive and back attacks | v1, reuse the classic CG-4 roll (section 4.3) |
 | MP pool instead of charges | One pool per caster | Open (changes 64 spells and shops) |
 | Encounter rate retune | ATB battles may run longer | Measure first, then retune |
-| FF1 spell audit under ATB | LOCK, RUSE, TMPR and similar spells weak or inert | Later |
+| The original's spell audit under ATB | LOCK, RUSE, TMPR and similar spells weak or inert | Later |
 | Difficulty presets | | No. The Boosts screen covers this |
 
 ## 12. Testing and balance
@@ -949,7 +949,7 @@ D-RX3 (separate scene), D-RX6 and D-RX7 (no speed cap, boss tempo from base rate
 ## 17. Open questions for the user
 
 1. Engine split (D-RX3). `BattleScene` is 52 lines from its ceiling, so we propose a separate `RemixBattleScene`. Do you accept the separate scene, and a shared interface only after an extraction pass?
-2. Animation clock (D-RX11). The clock stops while an action animates, so Wait mode plays as a charge-time battle. Do you want that, or gauges that run through animations (the FF4 Active feel, with overlapping actions and a harder test harness)?
+2. Animation clock (D-RX11). The clock stops while an action animates, so Wait mode plays as a charge-time battle. Do you want that, or gauges that run through animations (the 16-bit sequels' Active feel, with overlapping actions and a harder test harness)?
 3. Item access (section 10.3). Advanced items need item-trained classes and soft is basic. If the lock-out test shows a gap over 25 points, should fighters get hi-potions at double cooldown, or should the advanced list grow?
 4. Carry cap. Should Remix cap consumables at 20, or keep 99 and rely on cooldowns?
 5. Settled (2026-12-01): MP for Remix casters, with MP reloads sold in Remix shops (D-RX16, 5.4).
@@ -1067,12 +1067,12 @@ Verdicts: **OK**, **Buff** (proposed change below), **Nerf**, **Watch** (fine al
 | # | Pair | Magic (W/B) | Base tier | Promoted tier | Verdict | Reasoning and proposed change |
 |---|------|-------------|-----------|---------------|---------|-------------------------------|
 | 1 | Warrior / Knight | 0/0, then 3/0 | B | A | OK | Break multiplies the whole party's physical damage on bosses. Cover and Sentinel make the knight the best tank. White 3 under MP is minor healing. |
-| 2 | Thief / Ninja | 0/0, then 0/4 | C | A | Buff thief, Watch ninja | Steal pays in items, not in the fight, and the thief stays the weakest classic as in FF1. Buff: Steal is now Mug, a normal hit and a steal roll. Assassinate makes most random fights trivial. Cap its kill chance at 50 % and halve it on enemies above the ninja's level. |
-| 3 | Monk / Master | 0/0 | C | B | Buff | Focus as written is parity: a skipped turn for x2 next hit equals two hits. Buff: Focus refunds 50 % of the gauge, about 1.33 times the damage per second, and Burst at x1.5 per stack. The master's unarmed damage is already the top physical number in FF1. |
+| 2 | Thief / Ninja | 0/0, then 0/4 | C | A | Buff thief, Watch ninja | Steal pays in items, not in the fight, and the thief stays the weakest classic as in the original. Buff: Steal is now Mug, a normal hit and a steal roll. Assassinate makes most random fights trivial. Cap its kill chance at 50 % and halve it on enemies above the ninja's level. |
+| 3 | Monk / Master | 0/0 | C | B | Buff | Focus as written is parity: a skipped turn for x2 next hit equals two hits. Buff: Focus refunds 50 % of the gauge, about 1.33 times the damage per second, and Burst at x1.5 per stack. The master's unarmed damage is already the top physical number in the original. |
 | 4 | White mage / White wizard | 7/0, then 8/0 | A | S | OK | Healing, LIFE and the holy line under MP. Spell Mastery (23.3) keeps them ahead of the hybrid healers. |
 | 5 | Black mage / Black wizard | 0/7, then 0/8 | A | S | OK | The yardstick. Level 7 and 8 area spells with bought MP reloads. |
 | 6 | Red mage / Red wizard | 5/5, then 7/7 | A | S | Watch | Doublecast under MP is two level-7 spells per turn, the strongest single action in the plan. Doublecast pays 1.5 times the MP of both spells, and its cooldown stays at 6. Measure it with a Chronomancer's Quick. |
-| 7 | Barbarian / Berserker | 0/0 | B | B | OK | Accuracy matters a lot in FF1, and fear on every enemy is strong. Under C6 (section 24), Rage is x1.33 with +50 % damage taken and no control. It is now a burst choice and no longer the best sustained attacker. |
+| 7 | Barbarian / Berserker | 0/0 | B | B | OK | Accuracy matters a lot in the original, and fear on every enemy is strong. Under C6 (section 24), Rage is x1.33 with +50 % damage taken and no control. It is now a burst choice and no longer the best sustained attacker. |
 | 8 | Landsknecht / Dragoon | 0/0 | C | B | Buff | Hedgehog only pays when enemies pick the landsknecht, about 1 hit in 4. Buff: enemies favour it (double weight) while the stance holds, which is a soft taunt distinct from the duelist's forced one. Jump is single-target damage parity plus invulnerability (C6, section 24.5). |
 | 9 | Dark fighter / Death knight | 0/0 | A | A | OK | Damage to all for 10 % HP is the best physical area attack. Souleater drains it back. |
 | 10 | Legionnaire / Centurion | 0/0 | C | B | Buff | Switching stance costs the turn and Wedge buffs nothing a caster party does. Buff: a stance switch also makes a normal attack, and Wedge raises spell potency +10 % as well as attack. |
@@ -1122,7 +1122,7 @@ The Buff and Nerf rows above, Spell Mastery, the Watch caps (Doublecast at 1.5 t
 
 ## 24. Cost and benefit audit (user rubric, 2026-12-01)
 
-The user's rule: every ability has a cost as well as a benefit, and late fights must not come down to heroes repeating their abilities, as late FF1 comes down to repeating worn-item spells (Heal Staff, a fire staff, Thor's Hammer). A cooldown counts as a cost when it is a real penalty (user, 2026-12-01). A strong attack with a longer-than-normal cooldown is worth it in some fights (one large enemy, or stacked with a damage buff) and not in others (many small enemies). A cooldown that only sets how often the ability repeats, while it stays the best action every time it is ready, is not a cost.
+The user's rule: every ability has a cost as well as a benefit, and late fights must not come down to heroes repeating their abilities, as the late game of the original comes down to repeating worn-item spells (Heal Staff, a fire staff, Thor's Hammer). A cooldown counts as a cost when it is a real penalty (user, 2026-12-01). A strong attack with a longer-than-normal cooldown is worth it in some fights (one large enemy, or stacked with a damage buff) and not in others (many small enemies). A cooldown that only sets how often the ability repeats, while it stays the best action every time it is ready, is not a cost.
 
 ### 24.1 The rubric
 
@@ -1205,7 +1205,7 @@ Verdict: **OK** meets C1 to C6 as written, **Fix** needs the change shown, **By 
 
 ### 24.3 Worn-item spells (applied 2026-12-01, revised 2026-12-03 in 10.5)
 
-Classic FF1's late game repeats worn-item spells because they are free and unlimited. Remix rules (D-RX33, user approval 2026-12-01, which the user may revisit):
+Classic's late game, like the original's, repeats worn-item spells because they are free and unlimited. Remix rules (D-RX33, user approval 2026-12-01, which the user may revisit):
 - Only a class with an MP pool, meaning a Magic row in section 7.3, can use a worn item's spell. Other classes may still wear the item for its stats.
 - Each cast costs the wearer half the spell's MP cost (5.4), rounded up.
 - Each worn item casts at most twice per battle, with the 45 s cooldown of section 10.2.
@@ -1328,7 +1328,7 @@ The battle phases RX0 to RX7 (section 13) build the engine. The decisions above 
 | # | Item | What it needs | Comes from |
 |---|------|---------------|------------|
 | 1 | Weapons and gear | The new weapon families: spears and lances, bows, guns, instruments, tomes and tool kits, about 19 weapons. Each family needs a progression across the 8 town shops (stats, prices, rare chest finds). Also the off-hand rules for the barbarian's two weapons, the `ranged` tag, and Remix equip lists for every class in place of the `copyOf` fallback. Rename the scholar's "book" weapon family to **tomes**, so it doesn't clash with spell books | 8.2, D-RX36, D-RX41 |
-| 2 | Spell books | Every magic shop's stock becomes books. The late-game books found in chests and quests need new spells beyond FF1's 64, each designed and balanced | 5.4, D-RX37 |
+| 2 | Spell books | Every magic shop's stock becomes books. The late-game books found in chests and quests need new spells beyond the original's 64, each designed and balanced | 5.4, D-RX37 |
 | 3 | Shops and economy | Remix shop stock: Ether and Hi-Ether, and the new weapons. An economy pass covering gold x1.25 against book, Ether and gear prices and the chapel tithes (500 to 40,000 G) | 4.11, 7.7, 10 |
 | 4 | Chapels | 7 new chapel interiors (Cornelia has its shrine house) with priest NPCs, and a tithe-and-learn screen | 7.7, D-RX39 |
 | 5 | Side quests | About 45 learnable entries need sources: dances (about 4), songs (about 4), totems (about 3), shapes (about 3), hexes (about 4), airship attacks (4), remedies and plagues (about 3) and Ninjutsu scrolls (7). Needs a side-quest framework (flags, NPC quest-givers, a quest journal screen) and Remix-only optional content in the quest verifier, kept out of the main-quest proofs. Proposal: one **guild per class line** in a town, whose questline teaches several entries | 5.6, 7.6, D-RX35 |
