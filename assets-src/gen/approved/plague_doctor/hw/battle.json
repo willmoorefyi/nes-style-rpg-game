@@ -2170,11 +2170,11 @@
    "frac": 0.27,
    "types": {
     "pole": {
-     "angle": 332.89,
-     "rel": 0.0,
-     "rod_length": null,
-     "frac": null,
-     "as": "sword"
+     "angle": 331.69,
+     "rod_length": 61.4,
+     "frac": 0.696,
+     "rel": -1.2,
+     "z": "front"
     }
    },
    "fit": {
@@ -2330,11 +2330,11 @@
    "frac": 0.172,
    "types": {
     "pole": {
-     "angle": 331.43,
-     "rel": 0.0,
-     "rod_length": null,
-     "frac": null,
-     "as": "sword"
+     "angle": 331.99,
+     "rod_length": 60.6,
+     "frac": 0.681,
+     "rel": 0.56,
+     "z": "front"
     }
    },
    "fit": {
@@ -2506,11 +2506,11 @@
    "frac": 0.27,
    "types": {
     "pole": {
-     "angle": 332.66,
-     "rel": 0.0,
-     "rod_length": null,
-     "frac": null,
-     "as": "sword"
+     "angle": 331.71,
+     "rod_length": 61.4,
+     "frac": 0.696,
+     "rel": -0.95,
+     "z": "front"
     }
    },
    "fit": {
@@ -2670,11 +2670,11 @@
    "frac": 0.173,
    "types": {
     "pole": {
-     "angle": 331.21,
-     "rel": 0.0,
-     "rod_length": null,
-     "frac": null,
-     "as": "sword"
+     "angle": 331.92,
+     "rod_length": 60.6,
+     "frac": 0.682,
+     "rel": 0.71,
+     "z": "front"
     }
    },
    "fit": {
