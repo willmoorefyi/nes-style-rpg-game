@@ -63,7 +63,7 @@ explore the monsters as I build the game."
 
 - **Data.** `assets/data/enemies.yaml` has 14 enemies: goblin, gr_imp, wolf, gr_wolf, skeleton, pirate, ogre, troll,
   mummy, cockatrice, vampire, dragon, garland, lich. `EnemyData` (`src/types/index.ts:88-109`) has `stats` (HP, the
-  five FF1 attributes, attack, defense, magicDefense, optional accuracy, evade, hits, crit), `xpReward`, `goldReward`,
+  five attributes of the original, attack, defense, magicDefense, optional accuracy, evade, hits, crit), `xpReward`, `goldReward`,
   `sprite`, `weakness?`, `resist?`, `elementalProfile?` (weaknesses, resistances, immunities, absorbs; no enemy uses it
   yet), `bossPhases?`, `family?`, `size?`, and pass F's `attack`, `attackEffect`, `attackAnim`.
 - **No enemy has spells or an AI pattern in data.** Production enemies only Fight (`BasicAI`). `bossPhases` change
@@ -195,7 +195,7 @@ boss tag and the count are in the title bar, not here:
 | Line | Left column | Right column |
 |---|---|---|
 | 1 | `HP` | `Attack` (A) |
-| 2 | `Hits` (`xH`, default x1) | `Damage` (`A-2A`; FF1 rolls each hit in [A, 2A] before the target's armour; the label is "Dmg/hit") |
+| 2 | `Hits` (`xH`, default x1) | `Damage` (`A-2A`; the original rolls each hit in [A, 2A] before the target's armour; the label is "Dmg/hit") |
 | 3 | `Defense` | `Mag.Def` |
 | 4 | `Strength` | `Agility` |
 | 5 | `Intellect` | `Vitality` |

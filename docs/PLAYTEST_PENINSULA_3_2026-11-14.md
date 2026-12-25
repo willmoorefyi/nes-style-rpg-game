@@ -15,7 +15,7 @@
 - Partial: B11 and B14.
 - Marginal: W1, which is legible but small.
 - Not run (run in U validation): M7, M9, M11, W7, W10, W14, W15, `r_temple_party`.
-- B8's DARK "the wolf is unaffected" is a resist roll on an all-enemy spell, which is FF1 behaviour and not a defect.
+- B8's DARK "the wolf is unaffected" is a resist roll on an all-enemy spell, which is the original's behaviour and not a defect.
 
 **Severity:**
 - **B:** blocker
@@ -60,7 +60,7 @@
      - a full-HP Lv2 W.MAG or B.MAG in cloth survives one 2-hit attack in **≥ 90 %** of rolls.
    - **The temple table** loses its 4-skeleton top end.
    - **The temple run then Garland,** sensible play at Lv2 with the 400 G kit, wins **≥ 70 %**.
-   - This moves Garland partway back toward FF1, and it is reported to the user.
+   - This moves Garland partway back toward the original, and it is reported to the user.
 2. **U20 and U21 are won't-fix, with reasons:**
    - U20: modern RPGs remember the menu cursor, and holding a direction already stops at the ends.
    - U21: no act-1 terrain shows the `river` backdrop. It stays on the "recorded" list.

@@ -3,7 +3,7 @@
 **Request (user, verbatim intent).** (1) Fix the bestiary centring bug. (2) A new `crazy_horse`: inspired by a
 Nightmare from D&D, a bit weaker, much more evil and otherworldly, clearly different from `nightmare`. (3) Many
 regular-size enemies should be larger (ogre size): shark, bigeyes, minotaur, ochu, neochu, hydra, the elementals, all
-gigas, all dragons, "maybe more", decided with the classic FF1 size classes as the reference; **user ruling: rescale
+gigas, all dragons, "maybe more", decided with the original's classic size classes as the reference; **user ruling: rescale
 the existing approved art, no new images**. (4) New sprites for `piscodemon` (a "junior mindflayer", terrifying and hard
 to fight), `black_knight` (a terrifying evil knight even at small size) and `guardian` (an evil robot killing
 machine). (5) Regenerate `vampire` (pixelated and messy). (6) A new `hollow_seraph`: hollow, disconnected,
@@ -134,17 +134,17 @@ ownership](#9-process-per-sprite-ownership-iteration-budget) · [10 Tranches](#1
 
 ## 2. Item 3: size classes and the rescale
 
-### 2.1 The FF1 reference and what the roster measures
+### 2.1 The reference (the original) and what the roster measures
 
-FF1 (NES) draws its battle enemies in fixed graphic classes: **small 32x32** (9 per formation), **large 48x48** (4
+The original (NES) draws its battle enemies in fixed graphic classes: **small 32x32** (9 per formation), **large 48x48** (4
 per formation, or 2 large + 6 small), **fiend 64x64** (one), and **Chaos** as the single largest graphic. The plan
-uses the ratios, not FF1's per-enemy table (it is not reproduced here; where the creature is a giant, dragon,
-elemental, hydra, ochu, shark or bull-man it is in FF1's large class, as the user's list):
+uses the ratios, not the original's per-enemy table (it is not reproduced here; where the creature is a giant, dragon,
+elemental, hydra, ochu, shark or bull-man it is in the original's large class, as the user's list):
 
-| Ratio | FF1 | This roster today (idle heights at scale 2, measured) |
+| Ratio | The original | This roster today (idle heights at scale 2, measured) |
 |---|---|---|
 | large / small | 48 / 32 = **1.5** | ogre 102 / goblin 69 = **1.48** (the ogre is the right "large" size) |
-| fiend / small | 64 / 32 = 2.0 | lich 184 / goblin 69 = 2.67 (our fiends are already bigger than FF1's) |
+| fiend / small | 64 / 32 = 2.0 | lich 184 / goblin 69 = 2.67 (our fiends are already bigger than the original's) |
 | Chaos / fiend | > 1 (the largest) | chaos 173 / lich 184 = **0.94** (Chaos is *smaller* than a fiend: item 7) |
 
 Measured large-class problem: the large band is 96-120 px (`spec.py:296`), but many large sheets draw a smaller or
@@ -169,7 +169,7 @@ lower figure. Size index = sqrt(idle opaque area) / sqrt(ogre's 4968 px):
 | green_dragon | 144x128 | 125x98 | 6923 | 1.18 |
 
 So the user's list is not only "under ogre size": ochu, the gigas, earth_elemental and three dragons already match or
-exceed the ogre. The intent read here (and to be confirmed, D-V2) is the FF1 hierarchy: giants, dragons, elementals
+exceed the ogre. The intent read here (and to be confirmed, D-V2) is the original's hierarchy: giants, dragons, elementals
 and big beasts must read **a step above** the ogre-size large monsters, not equal to them.
 
 ### 2.2 Rescale method: options and recommendation (D-V1)
@@ -193,11 +193,11 @@ figure (boss size). Scale 3 gives every listed sheet an index of 1.11-1.77 vs th
 
 ### 2.3 Size tiers (every enemy)
 
-| Tier | Data `size` | Layout | Display | FF1 analogue | Members |
+| Tier | Data `size` | Layout | Display | The original's analogue | Members |
 |---|---|---|---|---|---|
 | S | `small` | 3 per column, box = cell x 2 (160 px tall) | scale 2 | small 32 | every 80-px-cell sheet except bigeyes: basilisk black_flan black_knight black_widow bloodbones buccaneer cobra cockatrice crawler dark_fighter dark_wizard death_knight earth_medusa gargoyle ghast ghost ghoul goblin gr_imp gr_wolf gray_ooze green_slime horned_devil hyenadon king_mummy lesser_tiger lizard medusa mindflayer mummy ochre_jelly pirate piscodemon pyrolisk rakshasa red_piranha sahagin sahagin_chief sahagin_prince scorpion sea_scorpion shadow skeleton specter tarantula vampire vampire_lord weretiger werewolf wight winter_wolf wolf wraith zombie (54) |
 | L | `large` | 2 per column | scale 2 (bigeyes: **scale 3**, box 270x240) | large 48, ogre-size | the 128-px-cell sheets not in tier H: allosaurus anaconda ankheg baretta chimera clay_golem crazy_horse crocodile desert_baretta fire_lizard gigas_worm guardian hellhound iron_golem lava_worm manticore nightmare ogre ogre_chief ogre_mage purple_worm remorazz rhyos sabertooth sand_worm sea_snake sea_troll soldier sphinx spirit_naga stone_golem troll tyrannosaur water_naga white_crocodile wyrm wyvern, plus **bigeyes** (moves small -> large) |
-| H | **`huge`** (new) | **1 per column** (a 384 px box cannot stack two in the 545 px area) | **scale 3** | above FF1 large, below our fiends | binding (user list): shark, minotaur, ochu, neochu, hydra, earth_elemental, fire_elemental, water_elemental, air_elemental, hill_gigas, fire_gigas, ice_gigas, dragon, white_dragon, blue_dragon, green_dragon, dragon_zombie (17). Recommended siblings (D-V3, default yes): white_shark, minotaur_zombie, fire_hydra, deepeyes, evil_eye (5). Optional (D-V4, default no): wyrm, wyvern, tyrannosaur, purple_worm, clay_golem, stone_golem, iron_golem |
+| H | **`huge`** (new) | **1 per column** (a 384 px box cannot stack two in the 545 px area) | **scale 3** | above the original's large class, below our fiends | binding (user list): shark, minotaur, ochu, neochu, hydra, earth_elemental, fire_elemental, water_elemental, air_elemental, hill_gigas, fire_gigas, ice_gigas, dragon, white_dragon, blue_dragon, green_dragon, dragon_zombie (17). Recommended siblings (D-V3, default yes): white_shark, minotaur_zombie, fire_hydra, deepeyes, evil_eye (5). Optional (D-V4, default no): wyrm, wyvern, tyrannosaur, purple_worm, clay_golem, stone_golem, iron_golem |
 | B | `boss` | 1 per column | scale 2, 200 px cells | fiend 64 | ashen_queen, astos, death_eye, drowned_sovereign, hollow_seraph, lich, warmech and their rematches; garland stays `size: large` in data with its 200 px cell (unchanged, it fights alone) |
 | T | **`titan`** (new) | alone, own area (4.2) | scale 2, **300 px cell** (D-V6) | Chaos | chaos |
 

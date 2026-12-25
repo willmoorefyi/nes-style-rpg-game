@@ -7,7 +7,7 @@ Items the user asked for that have no plan yet. Each needs a planner (plan doc, 
 > **For the owner's review (closeout, 2026-12-13; T-9 below):** this entry looks stale. Mode 7 shipped
 > (`docs/MODE7_PLAN.md`, `src/scenes/mode7/`), and the brief still names a 192x192 world. Left as written.
 
-**Want:** when the airship takes off, the field switches to a perspective view like the later 16-bit Final Fantasy
+**Want:** when the airship takes off, the field switches to a perspective view like the 16-bit sequels of the
 airships. The world map is drawn as a ground plane tilted away from the camera, so the land curves back toward a
 horizon as you fly, with a sky band above it. Landing returns to the normal top-down view.
 
@@ -89,9 +89,9 @@ relative path: the notes that code comments and plans still cite (`cs2_art_pack/
 `cs2_texture_pack/README.md`, `classic_pass/audit.md`, `classic_pass/tranche_<X>.md` and `packs.md`,
 `cs1l/art_needed.md`, which AGENTS.md names there) are not lost by step 7. Before step 7, check that the archive also
 holds the review sheets (images) of `ar/npcs/`, `dwarves/`, `cardia/impl/npcs/` and
-`playtest2/town_dress/review/net/`, which are cited too, or decide to drop them. The bestiary spec
-`Final_Fantasy_I_Complete_Bestiary.md` (cited by `src/types/enemyRoster.ts`) has a parked copy in
-`$TF_WIP_DIR/archive/ffgame-assets/`; track it under `docs/orig-facts/` if it is to outlive the archive.
+`playtest2/town_dress/review/net/`, which are cited too, or decide to drop them. The bestiary
+specification (cited by `src/types/enemyRoster.ts`) has a parked copy in the work folder's archive
+(its `-assets` folder); track it under `docs/orig-facts/` if it is to outlive the archive.
 
 ### T-5: HW pass scratch
 
@@ -115,7 +115,7 @@ checkout. No gate runs them. **Decide:** retire the two checks, or move the cutt
 
 ### T-8: battle background sources
 
-The 32 `assets-src/backgrounds/hd/*.png` are repaintings that follow the compositions of FF1 (GBA) battle backgrounds
+The 32 `assets-src/backgrounds/hd/*.png` are repaintings that follow the compositions of the original (GBA) battle backgrounds
 (that folder's README, "Provenance note"). **Owner to decide:** keep or replace.
 
 ### T-9: stale T-1

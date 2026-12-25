@@ -529,8 +529,8 @@ K (kneel) merged -> Q1-0 contract (serial) -> Q1a | Q1b | Q1c | Q1d (parallel) -
   regions from the Q1 merge head:
 
   ```
-  git worktree add ../ff-game-<t> -b q-<t> <head>
-  cd ../ff-game-<t>
+  git worktree add ../terminal-fantasy-<t> -b q-<t> <head>
+  cd ../terminal-fantasy-<t>
   npm ci
   ```
 

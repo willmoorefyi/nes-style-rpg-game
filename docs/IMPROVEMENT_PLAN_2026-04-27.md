@@ -8,11 +8,11 @@ Project audit conducted April 24–27, 2026. This document captures the current 
 
 **Engine: Production-quality.** All 18 systems phases complete. 879 tests passing, clean build (`tsc && vite build`), 93 source files (~9,700 lines), zero TODOs/FIXMEs, no circular dependencies. Architecture is well-decoupled with injectable RNG, EventBus, lazy scene loading, and data-driven YAML content.
 
-**Content: ~15–25% of FF1 scope.** The game covers roughly Act 1 of a 5-act story. The data-driven architecture means most remaining work is YAML authoring, not code.
+**Content: ~15–25% of the original's scope.** The game covers roughly Act 1 of a 5-act story. The data-driven architecture means most remaining work is YAML authoring, not code.
 
 ### Content Coverage
 
-| Category | Current | FF1 Target | Coverage |
+| Category | Current | The original's Target | Coverage |
 |----------|---------|------------|----------|
 | Enemies | 12 | ~128 | 9% |
 | Spells | 34 (levels 1–5) | 64 (levels 1–8) | 53% |

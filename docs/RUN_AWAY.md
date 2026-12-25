@@ -1,6 +1,6 @@
 # Escape run (RUN-AWAY, 2026-12-07)
 
-User request: "escape — in classic FF the characters turn and run away. Can we do the same?"
+User request: "escape — in [the classic games] the characters turn and run away. Can we do the same?"
 
 ## What it does
 
@@ -22,8 +22,8 @@ untouched: the run is presentation only.
 
 ## Decisions
 
-- **D-RA1, user ruling 2026-12-07: the later games' scurry, not FF1's turn.** NES FF1 only turns the party. The user
-  wants the later Final Fantasy behaviour: the party actually scurries off. So the heroes go nearly together (a
+- **D-RA1, user ruling 2026-12-07: the later games' scurry, not the original's turn.** The NES original only turns the party. The user
+  wants the later games' behaviour: the party actually scurries off. So the heroes go nearly together (a
   3-frame stagger in party order), turn for 4 frames, ramp to 30 px per frame over 6 frames (about three times a walk
   across the plain), bob 6 px on a 5-frame step and kick up a dust puff at each footfall.
 - **D-RA2: the turn is a horizontal mirror of the ready pose.** The battle atlas has no right-facing poses and no walk

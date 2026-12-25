@@ -1,7 +1,7 @@
 # Roster plan (pass R): every enemy as distinct art, 2026-11-15 (rev 2: momus revisions applied)
 
 **Request (user, verbatim intent):** build out the remaining fiends and every enemy in the bestiary spec
-(`~/temp/ffgame-assets/Final_Fantasy_I_Complete_Bestiary.md`, 128 NES records incl. 4 fiend rematches) as **distinct
+(the bestiary specification parked in the work folder's archive, 128 NES records incl. 4 fiend rematches) as **distinct
 art, no palette swaps** ("vampire" and "vampire lord" are different sprites). Fiends first, then the rest. **Halt when
 every enemy is built or when 300 images have been generated, whichever comes first** (the old 100-image cap is
 retired). Follow the established process (`docs/NEW_MONSTER_GUIDE.md`) for each one; use Google's image model with the
@@ -57,7 +57,7 @@ test](#11-final-adversarial-visual-play-test--fix-plan--fixes) · [12 Validation
 | New body templates | `floating` (ghosts, eyes, elementals; `swimmer` preset), `serpent` (snakes, worms; `rooted` preset), `naga` (serpent lower + N-arm biped upper), `arthropod`, `blob` (squash-and-stretch); plus biped/quadruped extensions (wings on bipeds, N arms, multi-head necks, mechanical preset) |
 | Atlas | ~1,680 frames, ~26 Mpx of cells: **paged atlas, pages <= 2048x2048, about 8-10 pages, streamed per battle and per bestiary entry** |
 | Encounter placements | **None new.** Only act 1 exists; every new enemy shows "Not placed yet" in the bestiary |
-| Order | G1 fiends -> G2 other bosses and minibosses -> regular batches A-D in bestiary order (which follows the FF1 region order) |
+| Order | G1 fiends -> G2 other bosses and minibosses -> regular batches A-D in bestiary order (which follows the original's region order) |
 
 **Key decisions (section 14 has all of them, with defaults):** keep the enemy ids `gr_imp` / `gr_wolf` but give them
 new distinct sprites; new records take the spec's NES numbers through fixed conversion rules, the 14 existing entries
@@ -673,7 +673,7 @@ attempts - N0)".
 ### 7.1 Stats: decision D4
 
 - **New records take the spec's NES numbers**, converted by fixed rules, so the bestiary and the spec agree and the
-  game keeps one FF1 scale.
+  game keeps the original's one scale.
 - **The 14 existing entries keep their tuned numbers** (garland's FB-2 values, the 2x act-1 gold of FB-1, the lich's
   800 HP, the evade/accuracy/defense tuning below); only names, sprites and the new fields change. Rebalancing
   unplaced enemies waits until they are placed.
@@ -730,7 +730,7 @@ Seraph II 1,100 HP). Test: each rematch's HP >= its first battle's and `sprite` 
 | `spells` | spec spell codes, lowercased (`rub slo2 fast fir2 ...`) | bestiary shows names (spec glossary names for codes not in `spells.yaml`) |
 | `ai` | `{rate, actions: [{type: magic, spellId, weight}]}` built from `spells` **that exist in `spells.yaml`** + the spec's use rate | `BattleScene.attachEnemyAi` reads `data.ai` when no debug `enemyAi` is given |
 | `specials` | spec specials (`gaze`, `cremate`, `ink`, ...) with rate | display now; abilities are follow-up E-F1. Existing `attackEffect: fire_breath` stays on the Red Dragon |
-| `family` | FF1-style: undead, giant, aquatic, dragon, were, magical | `aquatic` gets a bestiary label |
+| `family` | classic-style: undead, giant, aquatic, dragon, were, magical | `aquatic` gets a bestiary label |
 | `bossPhases` | fiends and story bosses at 50 % (lore: Rime Sovereign flare, Ashen Queen inferno, Drowned reveal) | existing; `attackAnim` per phase (Drowned, Ashen: heavy only in phase 2) is a small engine change in FW-D |
 | `attackAnim: heavy` | bosses with `attack_raise` | existing |
 | `size` | from the roster | existing |

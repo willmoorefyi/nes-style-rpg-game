@@ -58,7 +58,7 @@ at `150c0138` (M7-4 merged at `065a6474`); rev 3's at `d1a3ca54`.
 
 **The request (user, 2026-11-20).** "Lots of pieces of the map are squared off straight edges, which isn't how a
 natural map works. Make the continents appear smooth and natural, as they appear in the real world. Compare the
-continents we have built with the original Final Fantasy world and with the natural world, and build a map that has a
+continents we have built with the original's world and with the natural world, and build a map that has a
 coastline and features to match the real world. Honour the classic progression: foot → ship → canoe → airship, with
 the northern continents reachable only at the end game. Revise the map for more natural features, increasing the
 overall map size and the terrain and coastline variability."
@@ -78,7 +78,7 @@ overall map size and the terrain and coastline variability."
 | File | What |
 |---|---|
 | `now.png` | the current compiled world, 192x192 (`build_map.py --preview overworld 0 0 191 191 ... --scale 0.15`) |
-| `ref/ff1_world_map.jpg` | the classic layout (reference only) |
+| `ref/` (the original's world map, one image) | the classic layout (reference only) |
 | `concept_256.png`, `concept_256.py` | a scratch concept sketch, 256x256, flat colours, the 16-cell chunk grid, site dots. It is not the pilot: it shows the arrangement, the ridges and the climate logic. Its coasts are too smooth (coast index 22.1, against the gate of 30) and its site dots come from the image, not the anchors |
 | `side_by_side.png` | now / classic / concept |
 
@@ -1763,7 +1763,7 @@ line OK and `git status` clean afterwards.
 | the canoe to Gurgu | `w_s15_start`: from Crescent's gate (206, 172) to the volcano (177, 203), unreachable on foot; 66 steps mixing walk and canoe (canoe from (209, 174)); one step north enters `gurgu-b1` | `04a`-`04e` |
 | airship at Onrac | `w_s20_start`: board at `wat_s_onrac_airship` (65, 69), take-off into Mode 7, fly north 29 cells; the marker shows over tundra (65, 40) and the airship lands there; on snow (65, 37) no marker and "The airship can't land here." | `05a`-`05f` |
 | Mode 7 over the north | flying (3072 atlas, 12 px, near 48 px, split row 530 of 1080, 36 chunks resident); see the blur check below | `06a`-`06k` |
-| a v3 save reset by hand | a v3 record written into `ff1_save_0` (pass W cell (31, 40), airship mode, the ship at (34, 35), 19 flags with BIKKE_DEFEATED and AIRSHIP_RAISED, 12,000 G); Continue, slot 1: loads at Cornelia (146, 155) on foot, the ship at the `a1_pravoka` dock (186, 146), the airship at `a1_s_airship` (147, 155), flags and gold kept. **NW-5's fix (49b736e7) verified: the world map draws under "The world has changed. You stand before Cornelia."** | `07a`-`07c` |
+| a v3 save reset by hand | a v3 record written into `tf.save.0` (pass W cell (31, 40), airship mode, the ship at (34, 35), 19 flags with BIKKE_DEFEATED and AIRSHIP_RAISED, 12,000 G); Continue, slot 1: loads at Cornelia (146, 155) on foot, the ship at the `a1_pravoka` dock (186, 146), the airship at `a1_s_airship` (147, 155), flags and gold kept. **NW-5's fix (49b736e7) verified: the world map draws under "The world has changed. You stand before Cornelia."** | `07a`-`07c` |
 
 **The blur line (R10, 6.1).** At 1920x1080 over the northern ranges (64, 45) the per-row sharpness (mean |dx| of
 luminance over mountain-only columns) steps from about 8 above the split to about 22 below it, spread over the
