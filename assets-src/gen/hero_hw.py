@@ -469,6 +469,11 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
                         if grp:  # the key's rod is drawn as another group's (a move of that group): its own row
                             grips[name]["types"] = {grp: NC.own_group(grips[name], g)}
                             log.append(f"{cls}/{name}: the rod drawing holds a `{grp}` rod: the {grp} group's row")
+                            zo = ((rec.get("types_z") or {}).get(grp) or {}).get(name)   # hand-set, as a copy's row
+                            if zo in ("front", "back") and zo != grips[name]["types"][grp]["z"]:
+                                log.append(f"{cls}/{name}: {grp}: read as held {grips[name]['types'][grp]['z']}; "
+                                           f"the recipe's `types_z` says {zo}")
+                                grips[name]["types"][grp]["z"] = zo
                     if rec.get("base", "sword") != "sword" and g.get("frac") is not None:
                         grips[name]["frac"] = g["frac"]     # D-HW42b: the base rod is the class's pole (its `mid`)
                 if kind == "two_hand":

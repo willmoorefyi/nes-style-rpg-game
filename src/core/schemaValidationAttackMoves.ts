@@ -46,15 +46,16 @@ export function validateClassFamilies(c: unknown, need: Need): void {
 }
 
 const isColour = (v: unknown): boolean => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
+const isGlyph = (v: unknown): boolean => typeof v === 'string' && /^[a-z_]+\.[a-z_]+$/.test(v);
 
 /** `projectiles` (E4): {speed > 0, minFrames >= 1, sprites: {<name>: {length, width, head <= length, colours: two
- *  #rrggbb}}, tether: {width, colour}}. Returns the sprite names a move's projectile may use (`weapon` beside them;
+ *  #rrggbb, glyph?}}, families?: {<family>: <sprite>}, flash?: {glyph, frames, families}, tether: {width, colour}}. Returns the sprite names a move's projectile may use (`weapon` beside them;
  *  none without the section: a projectile needs its speed). */
 export function validateProjectiles(p: unknown, need: Need): string[] {
   if (p === undefined) return [];
   need(isObj(p), 'projectiles: expected an object');
   const pp = p as Record<string, unknown>;
-  onlyKeys(pp, ['speed', 'minFrames', 'sprites', 'tether'], 'projectiles', need);
+  onlyKeys(pp, ['speed', 'minFrames', 'sprites', 'families', 'flash', 'tether'], 'projectiles', need);
   need(typeof pp.speed === 'number' && pp.speed > 0, 'projectiles.speed: expected a number > 0');
   need(isCount(pp.minFrames), 'projectiles.minFrames: expected a positive integer');
   need(isObj(pp.sprites), 'projectiles.sprites: expected an object');
@@ -63,9 +64,25 @@ export function validateProjectiles(p: unknown, need: Need): string[] {
     need(name !== WEAPON_SPRITE, `${at}: ${WEAPON_SPRITE} is the equipped weapon's own sprite`);
     need(isObj(s), `${at}: expected {length, width, head, colours}`);
     const ss = s as Record<string, unknown>;
-    onlyKeys(ss, ['length', 'width', 'head', 'colours'], at, need);
+    onlyKeys(ss, ['length', 'width', 'head', 'colours', 'glyph'], at, need);
+    need(ss.glyph === undefined || isGlyph(ss.glyph), `${at}.glyph: expected a battle-fx key (glyph.ramp)`);
     need(isCount(ss.length) && isCount(ss.width) && isCount(ss.head) && ss.head <= ss.length, `${at}: expected length, width and head <= length in whole native px`);
     need(Array.isArray(ss.colours) && ss.colours.length === 2 && ss.colours.every(isColour), `${at}.colours: expected two #rrggbb colours`);
+  }
+  const names = Object.keys(pp.sprites as object);
+  if (pp.families !== undefined) {
+    need(isObj(pp.families), 'projectiles.families: expected {<family>: <sprite>}');
+    for (const [fam, name] of Object.entries(pp.families as Record<string, unknown>)) {
+      need(oneOf(WEAPON_FAMILIES, fam), `projectiles.families.${fam}: not a weapon family`);
+      need(oneOf(names, name), `projectiles.families.${fam}: expected one of ${names.join(', ')}`);
+    }
+  }
+  if (pp.flash !== undefined) {
+    need(isObj(pp.flash), 'projectiles.flash: expected {glyph, frames, families}');
+    const f = pp.flash as Record<string, unknown>;
+    onlyKeys(f, ['glyph', 'frames', 'families'], 'projectiles.flash', need);
+    need(isGlyph(f.glyph) && isCount(f.frames), 'projectiles.flash: expected a battle-fx key (glyph.ramp) and whole frames >= 1');
+    need(Array.isArray(f.families) && f.families.length > 0 && f.families.every((x) => oneOf(WEAPON_FAMILIES, x)), 'projectiles.flash.families: expected a list of weapon families');
   }
   need(isObj(pp.tether) && isCount((pp.tether).width) && isColour((pp.tether).colour), 'projectiles.tether: expected {width, colour: #rrggbb}');
   return [WEAPON_SPRITE, ...Object.keys(pp.sprites as object)];

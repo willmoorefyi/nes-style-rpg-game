@@ -15,6 +15,7 @@ import fx_palette as P
 import glyph_draw as D
 import glyphs_big as BIG
 import glyphs_icons as ICONS
+import glyphs_shots as SHOTS
 
 Color = tuple[int, int, int]
 Draw = Callable[[list[Color], int], Canvas]
@@ -186,6 +187,8 @@ GLYPHS: dict[str, Glyph] = {
     "shimmer": Glyph((12, 16), 2, shimmer, tile="v", fixed="fire"),
     **{name: Glyph(spec[0], spec[1], spec[2], tile=spec[3]) for name, spec in BIG.GLYPHS.items()},
     **{name: Glyph(spec[0], 1, spec[1], fixed="icon") for name, spec in ICONS.GLYPHS.items()},
+    **{name: Glyph((len(frames[0][0]), len(frames[0])), len(frames), maps(*frames), fixed="shot")
+       for name, frames in SHOTS.SHOTS.items()},
 }
 
 
