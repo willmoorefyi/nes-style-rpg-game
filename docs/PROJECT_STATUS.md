@@ -1,14 +1,14 @@
 # Project Status Report
 
 **Date:** 2026-03-24 (updated 2026-03-25)
-**Project:** FF1-Style NES RPG
+**Project:** Terminal Fantasy
 **Stack:** PixiJS 8 · TypeScript 5.3 · Vite 5 · Vitest · Web Audio API
 
 ---
 
 ## Executive Summary
 
-This project is a faithful homage to Final Fantasy I (1987), built from scratch with PixiJS and TypeScript. After 18 phases of systems development, a 4-phase "Framework to Game" UX overhaul, and a full runtime verification pass (Phase E), the project has a **complete, playable demo arc** — Title → Party Creation → Cornelia → Overworld → Temple of Fiends → Garland boss fight → Post-victory → Save/Load.
+Terminal Fantasy is a homage to the 8-bit console role-playing games of 1987, built from scratch with PixiJS and TypeScript. After 18 phases of systems development, a 4-phase "Framework to Game" UX overhaul, and a full runtime verification pass (Phase E), the project has a **complete, playable demo arc** — Title → Party Creation → Cornelia → Overworld → Temple of Fiends → Garland boss fight → Post-victory → Save/Load.
 
 **Current state:** The game is fully playable end-to-end. All 11 verification tests pass via browser automation. Three critical bugs were found and fixed during Phase E. 836 unit tests pass, build is clean.
 
@@ -118,7 +118,7 @@ Every core RPG system has been built, tested, and audited:
 
 ### Remaining Known Issues
 
-1. **Balance: Level 1 party cannot survive Garland** — Garland has 200 HP and 25 ATK. A fresh party of 4 Warriors (35 HP, 20 STR) deals ~6 damage per hit and takes ~11 damage per hit. The party wipes in ~5 rounds. Players need to grind to level 3-5 or buy equipment first. This is intentional (matches FF1 design) but could use better signposting.
+1. **Balance: Level 1 party cannot survive Garland** — Garland has 200 HP and 25 ATK. A fresh party of 4 Warriors (35 HP, 20 STR) deals ~6 damage per hit and takes ~11 damage per hit. The party wipes in ~5 rounds. Players need to grind to level 3-5 or buy equipment first. This is intentional (matches the original's design) but could use better signposting.
 
 2. **Audio files missing** — All `.ogg` audio files fail to decode. The AudioManager framework works but no actual audio assets exist yet. Console shows ~100+ audio warnings per session.
 
@@ -154,7 +154,7 @@ Refactored from NES resolution (256×240) to HD (1920×1080):
 |------|------|--------|
 | F1 | LayoutConstants.ts (central constants) | ✅ |
 | F2 | 11 core engine files updated | ✅ |
-| F3 | Battle layout redesigned (classic FF: enemies left, party right) | ✅ |
+| F3 | Battle layout redesigned (the classic console-RPG layout: enemies left, party right) | ✅ |
 | F4 | 19 scene/UI files updated with HD positions | ✅ |
 | F5a | Maps expanded (Cornelia 48×36, Overworld 64×64, Temple 40×30) | ✅ |
 | F6 | 4 test files updated | ✅ |
@@ -307,7 +307,7 @@ npm run validate     # Cross-file data validation
 
 ## Conclusion
 
-The project has a **solid, well-tested engine** covering every system needed for an FF1-style RPG. The primary remaining work is:
+The project has a **solid, well-tested engine** covering every system needed for a classic-style RPG. The primary remaining work is:
 
 1. **Runtime verification** of the end-to-end game loop (highest priority)
 2. **Visual improvements** to make placeholder graphics more informative

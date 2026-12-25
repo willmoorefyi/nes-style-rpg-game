@@ -1,4 +1,4 @@
-# FF1-Style NES RPG — Project Progress
+# Terminal Fantasy — Project Progress
 
 This document tracks implementation progress across all 18 development phases.
 
@@ -254,7 +254,7 @@ results at the end of the plan). Every stage's `requires`, `grants`, `after` and
 
 ### Pass CD: Cardia Deep, the dragon great village ✅
 
-The user's request (2026-11-22): Cardia's islands should work as in classic FF1, each with a way down to the dragons,
+The user's request (2026-11-22): Cardia's islands should work as in the original, each with a way down to the dragons,
 all joined into one village with many ways in and out. Brief `docs/DRAGON_CITY_BRIEF.md`, plan and result
 `docs/CARDIA_PLAN.md`, concept art `docs/art/cardia/`.
 - **World:** a cave mouth on Bahamut's isle and on the north, east, stack and west islets, five doors into one map
@@ -280,9 +280,9 @@ The user's feedback (2026-11-22): the airship had no view for flying away from o
 - **Gates:** `test:fast` 413 files, 10,025 tests; `quest --strict` OK; browser shots in `~/temp/ff-game/airship_views/int/`.
 
 
-### Pass WR: the world map wraps (FF1's torus)
+### Pass WR: the world map wraps (the original's torus)
 
-The user's request (2026-11-22): "the edge of the world is weird from the airship ... in classic FF you could fly from
+The user's request (2026-11-22): "the edge of the world is weird from the airship ... in [the classic games] you could fly from
 north to south and east to west". Plan and result `docs/WORLD_WRAP_PLAN.md`.
 - **Runtime:** every mode crosses x 255 | 0 and y 255 | 0 on the world map (`MapData.wrap`, `src/systems/worldWrap.ts`);
   the camera never clamps there; chunks, patches, NPCs, smoke and parked vehicles draw at their image nearest the
@@ -310,18 +310,18 @@ determinism only on what changed, leave the heavy proofs to the integrator once 
   `--from-reset` and `test:full` once per batch on an integration branch (AGENTS.md "Who runs what").
 
 
-## Pass S1: steps and encounters to FF1 (2026-11-29)
+## Pass S1: steps and encounters to the original (2026-11-29)
 
-The user's request: travel distances and the random-encounter rate mirror NES FF1, the game stays balanced. Plan,
+The user's request: travel distances and the random-encounter rate mirror the NES original, the game stays balanced. Plan,
 tranche results, the decisions log and the end-of-pass findings report: `docs/STEPS_ORIG_PLAN.md`.
-- **Rolls**: FF1's per-step chance (`encounterChance` x/256 on maps and zones; world 10, ship 3, dungeons 8, Sky
+- **Rolls**: The original's per-step chance (`encounterChance` x/256 on maps and zones; world 10, ship 3, dungeons 8, Sky
   Castle 5F 24, Temple of the Past 9-12, towns and the Western Keep 0); the countdown is gone.
-- **World** at FF1's scale (s* 1.0) and offsets, route rules (`Approach` records), save v6 with relocation of older
-  saves; **dungeons** re-authored to FF1's cells, chests, story and clear-tour steps (`assets/data/orig-travel.yaml`,
+- **World** at the original's scale (s* 1.0) and offsets, route rules (`Approach` records), save v6 with relocation of older
+  saves; **dungeons** re-authored to the original's cells, chests, story and clear-tour steps (`assets/data/orig-travel.yaml`,
   `npm run travel`: 80 of 80 rows in window).
 - **Balance**: every stage's `grind` re-fitted (`npm run grind-fit`, no cap) so each boss is met at the base level
   (within 0.29; optional S31 -0.43) and gold (within ±10 %); bosses re-tuned (stats and phases only) so the balance
-  tests' pre-equipment-pass targets hold again under FF1's gear.
+  tests' pre-equipment-pass targets hold again under the original's gear.
 
 ---
 

@@ -5,7 +5,7 @@ of `docs/TOWN_THEMES.md`; the dwarf hall (section 6 there) is the closest model.
 `docs/DRAGON_CITY_BRIEF.md`, with the concept art in `docs/art/cardia/`, and adds a pointer to it as
 section 11 of `docs/TOWN_THEMES.md`.
 
-The user's request (2026-11-22): the Cardia islands should work as they did in classic Final Fantasy, where each
+The user's request (2026-11-22): the Cardia islands should work as they did in the original, where each
 island had a way down to the dragons. The user wants all of it joined into **one** great dragon village.
 
 Every name, line and design here is original.

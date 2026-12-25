@@ -2392,7 +2392,7 @@
  ],
  "reimport": {
   "abyssal_knight": {
-   "doc": "factory task tf-vcd9 (2026-12-24): the fist group's layer row; VICTORY_B's hand-set dropped (the rod is behind the helm as drawn), the short groups and the claw in front by the layer rule",
+   "doc": "factory bead tf-47s7, the user's review of 2026-12-25: VICTORY_B's grip hand-marked at the drawn fist (it was read on the breastplate, so a short weapon came out of the shoulder under a patch of chest armour); the heavy group keeps its passed point (types_grip)",
    "entry": "bb5bfa20fc0dc91bb27a30d84ff359f9aedc69f3",
    "frames": {
     "atk_follow": "c219b3b7.885ad207.4ef6b38f",
@@ -2443,14 +2443,14 @@
     "ready": "449e43a5.711da1fc.b647e090",
     "ready_gauge": "21dc3271.4ba3b6c2.9f6eaea6",
     "victory": "c5578f73.fe769fde.7eb82135",
-    "victory_b": "b5e0dbe9.711da1fc.d18144c7",
+    "victory_b": "b5e0dbe9.711da1fc.43518837",
     "walk_a": "41926b89.711da1fc.3dc0917e",
     "walk_b": "f488ac6c.711da1fc.d0684245",
     "walk_c": "32a26f5e.711da1fc.6b3320df",
     "walk_d": "f677d01a.711da1fc.7dad8491"
    },
-   "hold": "23ae698fc4db40f03dd26d5b9af35c158562a141",
-   "id": "tf-vcd9-abyssal_knight"
+   "hold": "98ce02b09e2a75e2136c01199c8961c90d4b3d79",
+   "id": "tf-47s7-abyssal_knight"
   },
   "aeronaut": {
    "doc": "H9 on a move key (factory task tf-k5ii, 2026-12-24): the shot's key 1 in front (the pistol in the raised fist); layer hand-set, the art unchanged",

@@ -129,7 +129,7 @@ Tests and build pass, and behaviour is unchanged. The existing suite proves it: 
    - It also exports `holdFrames(base, speed)`. In F0 the multiplier is 1.0 at every speed, so the values stay as
      today. Fb owns the values, the multipliers and `battleTiming.test.ts`.
 2. **`src/core/Settings.ts` (new):** `getSettings(): { messageSpeed: 1|2|3|4|5 }` and `setMessageSpeed(n)`.
-   - It is stored in `localStorage` under `ff.settings`, **read once and cached**. `setMessageSpeed` writes through.
+   - It is stored in `localStorage` under `tf.settings`, **read once and cached**. `setMessageSpeed` writes through.
    - When `localStorage` is absent (Node tests, a private context) it uses the default with **no warning**.
    - A storage exception or an invalid stored value logs `console.warn` once and falls back to the default.
    - The default in F0 is **5**. Fb moves it to 3.
@@ -306,13 +306,13 @@ Tests and build pass, and behaviour is unchanged. The existing suite proves it: 
 > "After many battles and reaching Lv 2 they still hadn't got the 100 G needed for an extra spell."
 
 **Root cause:**
-- The act-1 gold rewards are FF1's own NES values:
+- The act-1 gold rewards are the original's own NES values:
   - Goblin (IMP) 6 G (`assets/data/enemies.yaml:16`);
   - Gr.Imp 18 (`:34`);
   - Wolf 6 (`:52`);
   - Gr.Wolf 22 (`:72`);
   - Skeleton (BONE) 3 (`:90`).
-- Prices are FF1's too: a level 1 spell is 100 G (`src/systems/SpellPurchase.ts:5`), Potion 60 G
+- Prices are the original's too: a level 1 spell is 100 G (`src/systems/SpellPurchase.ts:5`), Potion 60 G
   (`items.yaml:430`), and the inn 30 G (`shops.yaml`, `innPrice: 30`). Starting gold is 400 (`PartyManager.ts:6`).
 - The 400 G kit costs 370 (FIX_PLAN U §U1), which leaves **30 G**.
 - Gold is the formation's sum (`BattleStateMachine.ts:575-579`), added on victory (`BattleTrigger.ts:91`). An escape
@@ -324,13 +324,13 @@ Tests and build pass, and behaviour is unchanged. The existing suite proves it: 
   ≥ 130 G (a spell plus one inn).
 - A real first-time player also pays for an inn stay and a potion (90 G) or runs from a fight. That puts most players
   under 100 G, which is the feedback.
-- FF1 expected grinding here. As a reference point, the FF1 Pixel Remaster later added an optional gil multiplier (×0
+- The original expected grinding here. As a reference point, the original's Pixel Remaster later added an optional gil multiplier (×0
   to ×4) for that reason.
 
 **Fix (data only, `enemies.yaml`; decision FB-1):** raise the act-1 gold about 2×. XP stays as it is, so the levelling
 pace and every XP-based bound are unchanged.
 
-| Enemy | FF1 / today | New |
+| Enemy | The original / today | New |
 |---|---|---|
 | goblin | 6 | **12** |
 | wolf | 6 | **12** |
@@ -377,7 +377,7 @@ inn when someone is down or HP < 45 %, 400 runs) is shown for comparison.
 **Measured (Fa, on `feedback` 23ae4dc + Fa; `fieldPacing` model, 200 runs; the campaign moved into
 `tests/balance/fieldCampaign.ts`, shared by `fieldPacing.test.ts` and the new `economy.test.ts`):**
 
-| Case | Bound | Old (FF1 gold) | New (FB-1 gold) |
+| Case | Bound | Old (the original's gold) | New (FB-1 gold) |
 |---|---|---|---|
 | median gold in hand at whole-party Lv 2 | ≥ 220 G | 144 | **246** |
 | p10 of that gold | ≥ 150 G | 102 | **174** |
@@ -914,7 +914,7 @@ left, otherwise Fight):
 - There is no setting.
 
 **Fix (Fb; decision FB-3):**
-- **A message-speed setting, 1 (slowest) to 5,** as FF's message speed. The default is **3**. It is stored in
+- **A message-speed setting, 1 (slowest) to 5,** as the series' message speed. The default is **3**. It is stored in
   `Settings` (F0), outside the save data, as a global preference.
 - It is set from a new **Config** row in the field menu (`FieldMenuScene.ts:21-27`; `ConfigScene`, new, < 120 lines:
   "Message speed 1 2 [3] 4 5", with ←/→ to change it and a live sample line) and from the sandbox (item 8).
@@ -1134,7 +1134,7 @@ left, otherwise Fight):
   a shared `src/systems/debugParty.ts` used by both. A class the kit doesn't list gets `naked` and a `console.warn`.
 - **Ending:** the sandbox ends battles through `BattleTrigger.triggerBattle(…, { onEnd })`, a new optional option.
   Victory, escape and defeat all record the result and `switchTo('debugSandbox')`, never Game Over or the title.
-- **Persistence:** the last configuration is kept in `localStorage` `ff.debug.sandbox`. Errors are logged. So
+- **Persistence:** the last configuration is kept in `localStorage` `tf.debug.sandbox`. Errors are logged. So
   Title → Debug → Z repeats the last fight in **two presses**.
 - **Deep link:** `?sandbox=<level>&party=warrior,thief,white_mage,black_mage&enemies=garland` opens the sandbox
   preset and starts at once. Unknown ids log and fall back.
@@ -1290,8 +1290,8 @@ binding as changed in "Orchestrator decisions"; FB-2 is reported to the user.
 1. **FB-1, gold (item 1):**
    - **Default:** raise the act-1 `goldReward` values in `enemies.yaml` about 2× (12 / 12 / 30 / 10 / 44).
    - Alternatives:
-     - (b) a global `goldScale` in a new economy YAML, which leaves FF1 values visible in the data;
-     - (c) keep FF1 gold and halve level 1 spell prices (50 G), which changes the 400 G kit maths everywhere.
+     - (b) a global `goldScale` in a new economy YAML, which leaves the original's values visible in the data;
+     - (c) keep the original's gold and halve level 1 spell prices (50 G), which changes the 400 G kit maths everywhere.
 2. **FB-2, Garland (item 2):**
    - **Default:** 400 HP, phase at ≤ 50 % → 3 hits, attack 9 / 2 hits kept (mage survival intact).
    - This reverses U-1's "Lv 1 about one in three" (now ≈ 7 %), and must be reported to the user.

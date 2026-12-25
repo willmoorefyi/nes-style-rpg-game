@@ -7,6 +7,7 @@ import { encounterFreeTiles, encounterStepFilter } from '../../src/scenes/explor
 import type { Game } from '../../src/core/Game.js';
 import type { MapData } from '../../src/types/index.js';
 import { createMockGame, createMapData } from '../helpers/testUtils.js';
+import { CONTROLS_SEEN_KEY } from '../../src/core/storageKeys.js';
 
 const goblins = [{ enemies: ['goblin'], weight: 1 }];
 
@@ -66,7 +67,7 @@ describe('encounter-free tiles', () => {
 });
 
 describe('ExplorationScene: no battle on warps or blocked gates (EB-2)', () => {
-  const store: Record<string, string> = { ff1_controlsSeen: 'true' };
+  const store: Record<string, string> = { [CONTROLS_SEEN_KEY]: 'true' };
   let gateMessages: string[][] = [];
   beforeEach(() => {
     gateMessages = [];

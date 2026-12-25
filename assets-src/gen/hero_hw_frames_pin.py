@@ -84,7 +84,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "dancer_hero": "727e0f6100a90426194cd23920a7ac4972e39c7ab6ab0e3c434274a025fd6848",
                             "blade_dancer": "8403987c8433511ebd04c23fcc659250c66d04680ee12556fbe189442be7c232",
                             "diver": "f846ab59fea82e5fd5a9eb7a4132c7f206507bf8f7c8c1684b4599cf50244723",
-                            "abyssal_knight": "b9a6edf8085aaf3f58c6a128938a5458c08b422651e12db7ac49bbe4ac942205",   # tf-vcd9: VICTORY_B behind as drawn (hand-set dropped)
+                            "abyssal_knight": "5879b0ef678f4a92c4cbb75daf50e93e41784ae12bfcd57fbcbbd5266fb929f5",   # tf-47s7: VICTORY_B's grip hand-marked at the drawn fist (was on the breastplate); behind as drawn since tf-vcd9
                             "landsknecht": "3747f211fc149a320e26d4e7d2f3c1e41707c3f0081c8b5e0690bbbc63beceed",   # tf-mjaj: VICTORY_B's heavy group raised in the fist (types_grip), in front since tf-dhbq; the pole behind as drawn
                             "dragoon": "f2753a3b21548e31c22fa3354e50e98e747e3f845d27cdb3341707a7d07dc201",   # tf-mjaj: VICTORY_B's heavy group raised in the fist (types_grip), in front since tf-dhbq; the pole behind as drawn
                             "shieldmaiden": "f8411d87bbc8055eebd8c25507079471548ddd5d9fd2571daf973d494f92cfe2",

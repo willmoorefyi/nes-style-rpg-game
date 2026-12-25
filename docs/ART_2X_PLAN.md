@@ -8,7 +8,7 @@ Baseline: `npm run build` exits 0; `npm test` gives 77 files and 956 tests passi
 Move every game graphic to one pixel scale, **1 art pixel = 2 screen pixels** at 1920x1080, for a modern, clean
 pixel-art look:
 - **Battle characters:** about 72 px tall native in an 80x80 cell (decision at checkpoint A, see below).
-- **Field characters:** FF3/FF6-style, two tiles tall at 48x96 native on 48x48-native tiles (decision at
+- **Field characters:** in the style of the 16-bit sequels, two tiles tall at 48x96 native on 48x48-native tiles (decision at
   checkpoint B, see below).
 
 Character art comes from Google Gemini (`gemini-3.1-flash-lite-image`) through `assets-src/gen/`, then pixelized.

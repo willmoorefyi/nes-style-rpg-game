@@ -121,7 +121,7 @@ the classification rules of `docs/TEST_SPEED_PLAN_2.md` 6.2, as implemented in `
 | `balance/w_pst.test.ts` | 0.9 | fast | verify | seeded balance sweep (bounds, curve) |  |
 | `balance/w_ert_d.test.ts` | 0.8 | fast | verify | seeded balance sweep (bounds, curve) |  |
 | `balance/w_wnd_d2.test.ts` | 0.8 | fast | verify | seeded balance sweep (bounds, curve) |  |
-| `data/cgChests.test.ts` | 0.8 | fast | verify | FF1 fidelity table (content matches NES FF1) |  |
+| `data/cgChests.test.ts` | 0.8 | fast | verify | Fidelity table (content matches the NES original) |  |
 | `data/siteFix1210.test.ts` | 0.8 | fast | verify | Classic-site construction / design rule |  |
 | `data/siteTexturesClassic.test.ts` | 0.8 | fast | verify | Classic-site construction / design rule |  |
 | `progression/wrapWorld.test.ts` | 0.8 | fast | verify | quest verifier on the real world or its own machinery |  |
@@ -154,7 +154,7 @@ the classification rules of `docs/TEST_SPEED_PLAN_2.md` 6.2, as implemented in `
 | `quest/elf/elf_t_town.test.ts` | 0.6 | fast | verify | region walk: a stage replays through the verifier (completability) |  |
 | `quest/fire/fir_t_town.test.ts` | 0.6 | fast | verify | region walk: a stage replays through the verifier (completability) |  |
 | `data/dungeonNpcs.test.ts` | 0.5 | fast | verify | no NPC past a dungeon entry (design rule) | judgement |
-| `data/origChests.test.ts` | 0.5 | fast | verify | FF1 fidelity table (content matches NES FF1) |  |
+| `data/origChests.test.ts` | 0.5 | fast | verify | Fidelity table (content matches the NES original) |  |
 | `data/gearBands.test.ts` | 0.5 | fast | verify | gear stat bands (balance) | judgement |
 | `data/mode7Atlas.test.ts` | 0.5 | fast | verify | a stale Mode 7 atlas draws an old world in flight (visual, not play) | judgement |
 | `data/siteCraft2.test.ts` | 0.5 | fast | verify | Classic-site construction / design rule |  |
@@ -172,7 +172,7 @@ the classification rules of `docs/TEST_SPEED_PLAN_2.md` 6.2, as implemented in `
 | `data/siteTexturesCs3.test.ts` | 0.4 | fast | verify | Classic-site construction / design rule |  |
 | `data/siteTexturesCs4.test.ts` | 0.4 | fast | verify | Classic-site construction / design rule |  |
 | `data/skyCastleDepth.test.ts` | 0.4 | fast | verify | committed art / sheet property (pixels, palettes, cuts, sizes) |  |
-| `data/spellLearnLists.test.ts` | 0.4 | fast | verify | FF1 fidelity table (content matches NES FF1) |  |
+| `data/spellLearnLists.test.ts` | 0.4 | fast | verify | Fidelity table (content matches the NES original) |  |
 | `data/worldBridges.test.ts` | 0.4 | fast | verify | world-generation geography property |  |
 | `data/worldPatchBeacon.test.ts` | 0.4 | fast | verify | the beacon causeway patch (gameplay, but proved by sites) | judgement |
 | `rendering/barbarianArt.test.ts` | 0.4 | fast | verify | committed hero / monster art pixels |  |
@@ -230,15 +230,15 @@ the classification rules of `docs/TEST_SPEED_PLAN_2.md` 6.2, as implemented in `
 | `data/classFieldSheets.test.ts` | 0.1 | fast | verify | committed art / sheet property (pixels, palettes, cuts, sizes) |  |
 | `data/dwNpcArt.test.ts` | 0.1 | fast | verify | committed art / sheet property (pixels, palettes, cuts, sizes) |  |
 | `data/efSmoothRule.test.ts` | 0.1 | fast | verify | committed art / sheet property (pixels, palettes, cuts, sizes) |  |
-| `data/origManifest.test.ts` | 0.1 | fast | verify | FF1 fidelity table (content matches NES FF1) |  |
-| `data/origShops.test.ts` | 0.1 | fast | verify | FF1 fidelity table (content matches NES FF1) |  |
+| `data/origManifest.test.ts` | 0.1 | fast | verify | Fidelity table (content matches the NES original) |  |
+| `data/origShops.test.ts` | 0.1 | fast | verify | Fidelity table (content matches the NES original) |  |
 | `data/fxeHints.test.ts` | 0.1 | fast | verify | story / hint content rule |  |
 | `data/herbChainHints.test.ts` | 0.1 | fast | verify | story / hint content rule |  |
 | `data/heroProfiles.test.ts` | 0.1 | fast | verify | committed art / sheet property (pixels, palettes, cuts, sizes) |  |
 | `data/keepBats.test.ts` | 0.1 | fast | verify | committed art / sheet property (pixels, palettes, cuts, sizes) |  |
 | `data/msrSheets.test.ts` | 0.1 | fast | verify | committed art / sheet property (pixels, palettes, cuts, sizes) |  |
 | `data/npcSheets202612.test.ts` | 0.1 | fast | verify | committed art / sheet property (pixels, palettes, cuts, sizes) |  |
-| `data/rosterStats.test.ts` | 0.1 | fast | verify | FF1 fidelity table (content matches NES FF1) |  |
+| `data/rosterStats.test.ts` | 0.1 | fast | verify | Fidelity table (content matches the NES original) |  |
 | `data/setPieces.test.ts` | 0.1 | fast | verify | committed art / sheet property (pixels, palettes, cuts, sizes) |  |
 | `data/townDress.test.ts` | 0.1 | fast | verify | committed art / sheet property (pixels, palettes, cuts, sizes) |  |
 | `data/townLandmarks.test.ts` | 0.1 | fast | verify | story / hint content rule |  |
@@ -336,7 +336,7 @@ the classification rules of `docs/TEST_SPEED_PLAN_2.md` 6.2, as implemented in `
 | `data/dancerClass.test.ts` | 0.5 | fast | play | class data: copyOf, upgrades, gear lists (a bad entry breaks party creation) |  |
 | `data/darkFighterClass.test.ts` | 0.5 | fast | play | class data: copyOf, upgrades, gear lists (a bad entry breaks party creation) |  |
 | `data/diverClass.test.ts` | 0.5 | fast | play | class data: copyOf, upgrades, gear lists (a bad entry breaks party creation) |  |
-| `data/encounterChance.test.ts` | 0.5 | fast | play | every map has an encounter chance (FF1 rates: balance, but a missing value breaks rolls) | judgement |
+| `data/encounterChance.test.ts` | 0.5 | fast | play | every map has an encounter chance (the original's rates: balance, but a missing value breaks rolls) | judgement |
 | `data/fencerClass.test.ts` | 0.5 | fast | play | class data: copyOf, upgrades, gear lists (a bad entry breaks party creation) |  |
 | `data/gravityClass.test.ts` | 0.5 | fast | play | class data: copyOf, upgrades, gear lists (a bad entry breaks party creation) |  |
 | `data/hunterClass.test.ts` | 0.5 | fast | play | class data: copyOf, upgrades, gear lists (a bad entry breaks party creation) |  |

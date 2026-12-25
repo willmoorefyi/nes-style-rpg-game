@@ -15,8 +15,8 @@ Part of "The world (pass NW)" (`world.md` holds the geography, the composer and 
   place needs a spot in its region's spec. Tests read places by spot or record (`tests/helpers/worldSpots.ts`:
   `spot(map, name)`, `worldSize(map)`), never by a literal world cell.
 - **Encounter chances (pass S1, D-S6).** `layouts/world_balance.py` no longer scales anything (pass NW's step-mean
-  factors and their `CAP` are retired): `apply` writes FF1's `encounterChance` on the world source and every zone, 6
-  for a `modes: [ship]` zone (PT3 R5, user ruling 2026-11-30: FF1's 3 doubled), else 10 (the world default 10); no `encounterRate` is left on the world. The balance
+  factors and their `CAP` are retired): `apply` writes the original's `encounterChance` on the world source and every zone, 6
+  for a `modes: [ship]` zone (PT3 R5, user ruling 2026-11-30: the original's 3 doubled), else 10 (the world default 10); no `encounterRate` is left on the world. The balance
   levers are each stage's `grind` and the geometry (see "Steps and encounters (pass S1)").
 - **The verifier** (`src/progression/`, CLI `scripts/quest-verify.ts`): a state search over flags, key items,
   vehicles and places, firing the field rules the game runs (`src/systems/fieldRules.ts`). Proofs (a) order, (b) no
@@ -53,7 +53,7 @@ Part of "The world (pass NW)" (`world.md` holds the geography, the composer and 
   `WATERFALL_GUARD_DEFEATED` and restored the cap (`--stage S30` 2,295,360); the state key is compact: flag and item
   bitsets): the full NW2 graph is 835,121 states (NW's was 1,348,366; `--stage S30`'s 2,096,640 at NW); `npm run quest -- --strict` takes about 2 min (115 s, 3.0 GB at
   NW2-INT) and runs with an 8 GB heap.
-- **Saves (pass TD, the user's ruling 2026-12-21).** `SAVE_VERSION` 6 (the FF1-scale world of pass S1) is the one
+- **Saves (pass TD, the user's ruling 2026-12-21).** `SAVE_VERSION` 6 (the original's-scale world of pass S1) is the one
   version `SaveManager.load` reads: a save of any other version is refused with a logged error (the slot shows, it
   does not load). There is no migration, relocation or reset code: the NW-5 world reset, the NW2 and S1 relocations,
   the retired-map and renamed-flag tables and the verifier's `--from-reset` were deleted (their designs are in
