@@ -2331,7 +2331,12 @@
   ],
   "fallback_group": "heavy",
   "shared": true,
-  "copied": []
+  "copied": [],
+  "group_z": {
+   "heavy": {
+    "victory_b": "front"
+   }
+  }
  },
  "moves": [
   "braced_thrust"

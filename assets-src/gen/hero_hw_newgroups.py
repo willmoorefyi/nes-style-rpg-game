@@ -103,10 +103,14 @@ def derived(scheme: dict) -> set[str]:
 
 def shared_scheme(rec: dict) -> dict:
     """The scheme fields of a shared-rod class (recipe `shared_rod: true`, the ruling of 2026-12-21): `shared` and
-    `copied`, the groups one of its sheets has a recorded copy of (the others are the base rod plus the rule)."""
+    `copied`, the groups one of its sheets has a recorded copy of (the others are the base rod plus the rule), and
+    `group_z`, the recipe's `types_z` rows of the groups with no copy (factory task tf-dhbq)."""
     if not rec.get("shared_rod"):
         return {}
-    return {"shared": True, "copied": sorted({g for r in rec["renders"] for g in (r.get("rods") or {})})}
+    copied = sorted({g for r in rec["renders"] for g in (r.get("rods") or {})})
+    # `types_z` of a group with no recorded copy: the derived group's own layer on a key (hero_hw_types.sheet_types)
+    gz = {g: dict(ks) for g, ks in (rec.get("types_z") or {}).items() if g not in copied}
+    return {"shared": True, "copied": copied, **({"group_z": gz} if gz else {})}
 
 
 def chain_class(cls: str) -> bool:
@@ -253,6 +257,15 @@ def selftest() -> list[str]:
     by = {g["name"]: {n: r["z"] for n, r in g["frames"].items()} for g in hold["groups"]}
     if by["knife"] != {"cast": "front", "defend": "back"} or by["pole"]["cast"] != "back" or by["heavy"]["cast"] != "back":
         bad.append(f"sheet_types: a knife across the body goes in front of it, the pole and a hammer stay behind ({by})")
+    # factory task tf-dhbq: the recipe's `types_z` on a group with no copy sets that group's row alone
+    rec = {"shared_rod": True, "renders": [{"rods": {"longgun": {}}}], "types_z": {"heavy": {"cast": "front"}, "longgun": {"cast": "back"}}}
+    if shared_scheme(rec) != {"shared": True, "copied": ["longgun"], "group_z": {"heavy": {"cast": "front"}}}:
+        bad.append(f"shared_scheme: `types_z` of a group with no copy is the scheme's `group_z` ({shared_scheme(rec)})")
+    hold, _m = HT.sheet_types("t", list(lg), {n: body for n in lg}, lg, None, [], base="pole",
+                              scheme={**lay, "group_z": {"heavy": {"cast": "front"}}})
+    by = {g["name"]: {n: r["z"] for n, r in g["frames"].items()} for g in hold["groups"]}
+    if by["heavy"] != {"cast": "front", "defend": "back"} or by["pole"]["cast"] != "back":
+        bad.append(f"sheet_types: `group_z` holds the heavy group in front on the key, the pole as drawn ({by})")
     from gen import hero_hw_newlayer as NL
     bad += NL.selftest()
     if not chain_class("ninja") or chain_class("thief") or chain_class("ranger") != chain_class("ninja"):
