@@ -205,6 +205,7 @@ aeronaut:
   form: newclass
   grips:   # hand-set (RA5 import)
     ready: {z: back}   # one layer with the walk: the lead hand's weapon is behind the body
+    mv_fire_k1: {z: front}   # the shot's key 1 (tf-k5ii, 2026-12-24): the pistol is raised beside the face in the near fist, which is drawn in front of the head; read behind, the flintlock vanished (H9). The long gun's copy was already in front
     evade: {at: [30.5, 47.5], angle: 24.27, lock: true}   # hand-set (RA-I-043): the rod figure is 8 px off the bare figure and the grip was read on the thigh, so the fist held the blade's middle: the point is the bare copy's forward fist, the angle the rod's own
   types:   # hand-set (RA5 import): sheet D's knife copy drew another figure on these keys (IoU 0.39, 0.72): the sword rod's row stands
     knife: {evade: sword, offhand: sword}
@@ -212,7 +213,8 @@ aeronaut:
     # eyes on the recoil key; the gun follows the hand there (the sword rod's 45 degrees, behind the figure)
     longgun: {mv_fire_k3: sword}
   types_z:   # hand-set: the swoop's key 1 fix raises the knife in front of the cap; read behind, the knife vanished (weapon lint H9)
-    knife: {mv_swoop_cut_k1: front, ready: back}   # READY: one layer with the walk (behind, the lead hand's)
+    # mv_fire_k1 (tf-k5ii, 2026-12-24): the shot's rod drawing holds the pistol's rod, so the knife group's row there is the drawing's own (`key_groups`), read behind; it follows the fist with the base grip (H9: the flintlock vanished)
+    knife: {mv_swoop_cut_k1: front, mv_fire_k1: front, ready: back}   # READY: one layer with the walk (behind, the lead hand's)
     longgun: {ready: front}   # the long gun is carried in front on the walk; READY as the walk
   groups: [sword, knife, longgun]
   hand_colours:
@@ -1292,6 +1294,9 @@ bard:
   base: object
   fallback_group: fencing
   form: newclass
+  grips:   # hand-set (tf-k5ii, 2026-12-24)
+    mv_flourish_cut_k1: {z: front}   # the wind-up: the blade arm is raised and its fist is drawn in front of the cap; read behind, a knife vanished behind the cap (H9)
+  types_z: {fencing: {mv_flourish_cut_k1: front}}   # hand-set (tf-k5ii): the key's rod drawing is the rapier's own (`key_groups`); its row on the same layer as the knife's and the bridge before it
   groups: [object, fencing, knife]
   hand_colours:
   - [239, 198, 156]
@@ -8716,6 +8721,7 @@ plague_doctor:
     ready: {z: front}
     walk_a: {z: front}
     mv_lob_k2: {z: front}   # as the apothecary's: read behind, the flask sat under the fist and only its tip showed (RA-I-227)
+    mv_flick_k3: {z: front}   # the recover (tf-k5ii, 2026-12-24): the knife fist is drawn in front of the chest, the blade up before the collar; read behind, a knife vanished (H9)
   types_z: {pole: {ready: front}}   # the kept staff copy's READY with the knife rod's
   types: {pole: {walk_a: sword, walk_b: sword, walk_c: sword, walk_d: sword}}   # hand-set (`sword` names the base rod's drawing): the base grip stands for the staff on the walk. Set when sheet W's pole copy (level through the fist, far out both sides) did not register on the base (IoU 0.50-0.56 bbox to bbox); since RA-I-115 the wide search lays it (IoU 0.97, the fist 0.3 px off), and the row is kept so the walk looks as approved: dropping it gives the staff the copy's own grip (a look to review)
   groups: [knife, nunchaku, pole]

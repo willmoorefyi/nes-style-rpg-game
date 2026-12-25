@@ -1,12 +1,4 @@
 {
- "aeronaut/mv_fire_k1": [
-  "flintlock | the move fire | 6 of 91"
- ],
- "bard/mv_flourish_cut_k1": [
-  "small_knife | the move flourish_cut | 2 of 67",
-  "mythril_knife | the move flourish_cut | 3 of 59",
-  "main_gauche | the move flourish_cut | 10 of 86"
- ],
  "landsknecht/victory_b": [
   "small_knife | victory on the heavy group's rows | 2 of 65",
   "rapier | victory on the heavy group's rows | 12 of 169",
@@ -26,11 +18,6 @@
   "were_sword | victory on the heavy group's rows | 6 of 213",
   "rune_sword | victory on the heavy group's rows | 3 of 161",
   "dragon_sword | victory on the heavy group's rows | 1 of 156"
- ],
- "plague_doctor/mv_flick_k3": [
-  "small_knife | the move flick | 6 of 65",
-  "mythril_knife | the move flick | 9 of 60",
-  "main_gauche | the move flick | 9 of 95"
  ],
  "sage_hero/victory": [
   "small_knife | victory on the pole group's rows | 10 of 65",
