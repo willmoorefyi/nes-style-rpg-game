@@ -10,7 +10,7 @@ Rulings of 2026-12-22 (the user's review of `12-22-review.html`): written into t
 ## How to use
 
 1. **Acceptance rules first.** The one authority for what is a defect is the tools repo's `hw/webui/newclass/ACCEPTANCE.md` (N1 to N5 are not defects, D1 to D4 are, J1 to J4 say how to judge). Read it before acting on any row.
-2. **No single-figure fix renders** unless the defect breaks play, and then batched per class when ChatGPT is available again (Sunday 2026-12-27). A defect every attempt shares is a wording problem (J2): fix the card or the prompt words before any render. Nothing prepares fix packs by default.
+2. **No single-figure fix renders** unless the defect breaks play, and then batched per class when ChatGPT is available again (Sunday 2026-12-27). A defect every attempt shares is a wording problem (J2): fix the card or the prompt words before any render. Nothing prepares fix packs by default. A class's deferred rows (part 2) are redrawn only inside that class's next render pack, whatever the render is for.
 3. **Closed rulings are not reopened** (section 6). Do not chase them, re-render them or list them as defects again.
 4. **Ids are stable**: RA-I-0xx and 7xx art, 1xx engine and importer, 2xx items, 3xx tools, 4xx process, 6xx closed. Never renumber; append the next free number of the block; change only the status (open, needs user, deferred, closed) and say how a row was closed.
 5. **Every import round** appends its new defects here and closes the ones it fixed (the rule is in `docs/agents/heroes.md`).
