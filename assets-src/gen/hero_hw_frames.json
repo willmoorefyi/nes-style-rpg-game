@@ -2453,7 +2453,7 @@
    "id": "tf-vcd9-abyssal_knight"
   },
   "aeronaut": {
-   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
+   "doc": "H9 on a move key (factory task tf-k5ii, 2026-12-24): the shot's key 1 in front (the pistol in the raised fist); layer hand-set, the art unchanged",
    "entry": "acfe93820a6e40e2f9636ba5c4e654b96d7f9c4d",
    "frames": {
     "atk_follow": "cfd84933.6be9605e.54c79d92",
@@ -2479,7 +2479,7 @@
     "mv_fire_b1": "d082bdff.711da1fc.ca7a23d2",
     "mv_fire_b2": "1db9d40e.81c9fbcb.4eebcdcc",
     "mv_fire_b3": "56a2dca4.711da1fc.a040f5c7",
-    "mv_fire_k1": "452fe439.711da1fc.1885d7c5",
+    "mv_fire_k1": "452fe439.80c95d69.8e51964f",
     "mv_fire_k2": "3ef41f86.20e9a170.6719ca9b",
     "mv_fire_k3": "00960ba5.711da1fc.6db71e75",
     "mv_swoop_cut_b1": "5f6e07d3.711da1fc.f44099bc",
@@ -2498,8 +2498,8 @@
     "walk_c": "c29c815e.711da1fc.2490d31d",
     "walk_d": "09cbbdd4.711da1fc.ac62cc56"
    },
-   "hold": "be920447b0ed15a889b83cc6bdda1d41feb18e56",
-   "id": "ra-i043-aeronaut"
+   "hold": "c0d1f741b589697a48431fbb82fcf16d987dadd3",
+   "id": "tf-k5ii-aeronaut"
   },
   "android": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
@@ -2735,7 +2735,7 @@
    "id": "ra-h1-barbarian"
   },
   "bard": {
-   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
+   "doc": "H9 on a move key (factory task tf-k5ii, 2026-12-24): the flourish cut's key 1 in front (the blade fist before the cap); layer hand-set, the art unchanged",
    "entry": "a4112a43ff6b5678aea3a926e1f488e9c2ccc897",
    "frames": {
     "atk_follow": "98f3d879.dcde502c.aec8a95a",
@@ -2761,7 +2761,7 @@
     "mv_flourish_cut_b1": "79d34687.2ac43e7f.596c4ce4",
     "mv_flourish_cut_b2": "358b1de6.711da1fc.de166b9f",
     "mv_flourish_cut_b3": "14e9696b.711da1fc.07d53d05",
-    "mv_flourish_cut_k1": "8ff358c3.711da1fc.1af789f8",
+    "mv_flourish_cut_k1": "8ff358c3.e6659103.e937ed98",
     "mv_flourish_cut_k2": "8bb9003d.711da1fc.8b86d37d",
     "mv_flourish_cut_k3": "2fbae46e.711da1fc.986ab6f2",
     "mv_strum_b1": "fa96275e.83dd2c6c.d6e60458",
@@ -2780,8 +2780,8 @@
     "walk_c": "dbd9178c.124cc10f.3f02348c",
     "walk_d": "fdf8f442.34e1f9be.0d83c3d3"
    },
-   "hold": "543f8007da4cf43d7b1d9148aec92d40fed845ae",
-   "id": "ra-i-223-bard"
+   "hold": "b465a9f39e3ad52c1336a95875c90a7ad54970c3",
+   "id": "tf-k5ii-bard"
   },
   "beastmaster": {
    "doc": "RA-I-116: the unplayed cut's keys and bridges left out of the import (recipe unplayed); every other frame as it was",
@@ -4342,7 +4342,7 @@
    "id": "ra-rd-paladin"
   },
   "plague_doctor": {
-   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
+   "doc": "H9 on a move key (factory task tf-k5ii, 2026-12-24): the flick's key 3 in front (the knife fist before the chest); layer hand-set, the art unchanged",
    "entry": "f97ab6d1a9cf3e1424f593f7af4c2444c5c361d9",
    "frames": {
     "atk_follow": "33a9d499.711da1fc.-",
@@ -4379,10 +4379,10 @@
     "mv_censer_swing_k3": "ea7f4b4a.956e7bc6.fc1a36db",
     "mv_flick_b1": "1c715d4d.dbd7ab28.4b21062e",
     "mv_flick_b2": "6e4cd9b2.711da1fc.410c2fd8",
-    "mv_flick_b3": "0ad465a7.711da1fc.1befda40",
+    "mv_flick_b3": "0ad465a7.67f6cc98.7c812417",
     "mv_flick_k1": "2dd5694e.711da1fc.d1601aba",
     "mv_flick_k2": "89e68cfb.711da1fc.938f2c63",
-    "mv_flick_k3": "0144c71c.711da1fc.f91755cf",
+    "mv_flick_k3": "0144c71c.e0aa59a2.0f2c3624",
     "mv_lob_b1": "a739b16c.bbf283ca.003072eb",
     "mv_lob_b2": "ba563e0c.e74c5d6b.071a4534",
     "mv_lob_b3": "37b0e4cd.711da1fc.-",
@@ -4399,8 +4399,8 @@
     "walk_c": "6c442438.13f7d661.6b05b911",
     "walk_d": "e9692bae.ff87a372.7d820d59"
    },
-   "hold": "648c05a2d390ccbe30152d237c3236807c15dba9",
-   "id": "ra-i227-plague_doctor"
+   "hold": "7e6d89f30633be436f0107af9f77e0cfa82dbf44",
+   "id": "tf-k5ii-plague_doctor"
   },
   "ranger": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",

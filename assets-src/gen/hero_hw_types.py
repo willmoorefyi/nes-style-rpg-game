@@ -552,6 +552,8 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
     # group, which also holds every weapon outside its move's families, in front)
     for name, keys in sorted(((scheme or {}).get("group_z") or {}).items()):
         for n, z in sorted(keys.items()):
+            if (name, n) in own and z in ("front", "back"):
+                continue      # tf-k5ii: the key's rod drawing is this group's own (`key_groups`): hero_hw.py set its row
             if name not in shared or n not in rows[name] or (name, n) in own or z not in ("front", "back"):
                 raise SystemExit(f"hero_hw_types: {cls}: `types_z` {name}.{n}: {z}: not a derived group's row (or not front / back)")
             row = rows[name][n]

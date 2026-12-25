@@ -39,7 +39,7 @@ aeronaut:
   walk_d: {fist: true}
   kneel_in1: {fist: true}
   mv_swoop_cut_b1: {fist: true}
-  mv_fire_k1: {fist: true}
+  # mv_fire_k1: the base grip is hand-set front there (tf-k5ii, 2026-12-24), so the importer cuts its fist
   mv_fire_b1: {fist: true}
 hunter:
   # a bow base held behind the figure, the crossbow's copy in front: the bow hand had no patch
