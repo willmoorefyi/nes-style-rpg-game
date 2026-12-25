@@ -1662,13 +1662,16 @@ holdGroups:
 # the fist covers, lie off the figure. The walk is one decision (ruling R24): when one of its frames goes in front,
 # the group's other walk frames that are behind follow. A row drawn with the group's own rod, a floating or mounted
 # weapon and the base group are never touched. `reach` is about the group's shortest weapon as drawn (a knife 14 px,
-# a sword or a rapier 22 px).
+# a sword or a rapier 22 px). The knife's row is 16 px / 0.2 since the follow-up of 2026-12-24 (factory bead
+# tf-zb7o): the landsknecht's VICTORY_B knife, with the pole behind the head as drawn, showed 20 % of 14 px and
+# stayed behind (H9); at 16 px it shows 17 %. Of the 405 knife rows behind a figure the next nearest shows 25 %+,
+# so no other atlas row moved.
 sharedRod:
   object: {turn: {classes: [bard, virtuoso], angles: {idle: 20}, moves: {strum: 19, windmill_strum: 19}}}
   pole: {mid: 0.45, upright: [idle, walk, walk4], copy: [staff]}
   heavy: {mid: 0.2, guard: &guard {base: [object], angles: {walk: 29, walk4: 29, idle: 4}}}
   sword: {guard: *guard, layer: {reach: 22, show: 0.15}}
-  knife: {guard: *guard, layer: {reach: 14, show: 0.15}}
+  knife: {guard: *guard, layer: {reach: 16, show: 0.2}}
   fencing: {guard: *guard, layer: {reach: 22, show: 0.15}}
   longgun: {mid: 0.3, level: [idle, walk, walk4], copy: [musket, crossbow]}
   bow: {mid: 0.5, upright: [idle, walk, walk4]}
