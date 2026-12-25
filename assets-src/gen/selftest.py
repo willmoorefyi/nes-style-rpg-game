@@ -210,8 +210,9 @@ def test_field_atlas() -> None:
     meta = json.loads(meta_path.read_text())
     gw, gh = meta["cell"]
     s = meta["fieldScale"]
-    a = np.asarray(Image.open(meta_path.with_suffix(".png")))[::s, ::s]
+    pages = [np.asarray(Image.open(meta_path.parent / p["file"]))[::s, ::s] for p in meta["pages"]]
     for cid, o in meta["sheets"].items():
+        a = pages[o.get("page", 0)]
         rows = {n: a[o["y"] + r * gh:o["y"] + (r + 1) * gh, o["x"]:o["x"] + 3 * gw] for r, n in enumerate(meta["rowNames"])}
         mirrored = all((rows["right"][:, i * gw:(i + 1) * gw] == rows["left"][:, i * gw:(i + 1) * gw][:, ::-1]).all() for i in range(3))
         check(mirrored, f"{cid}: right row is the left row mirrored frame by frame")
@@ -219,6 +220,7 @@ def test_field_atlas() -> None:
     # M6 (R4a): each chest frame (closed, open, closed) is one run of opaque columns: no key-fringe column beside it
     if "chest" in meta["sheets"]:
         o = meta["sheets"]["chest"]
+        a = pages[o.get("page", 0)]
         for i, name in enumerate(("closed", "open", "closed")):
             f = a[o["y"]:o["y"] + gh, o["x"] + i * gw:o["x"] + (i + 1) * gw]
             cols = np.where((f[..., 3] > 0).any(0))[0]
@@ -229,6 +231,7 @@ def test_field_atlas() -> None:
     # brown cloak the approved stand frame drew
     if "vendor_f" in meta["sheets"]:
         o = meta["sheets"]["vendor_f"]
+        a = pages[o.get("page", 0)]
         r = meta["rowNames"].index("up")
         up = a[o["y"] + r * gh:o["y"] + (r + 1) * gh, o["x"]:o["x"] + meta["cols"] * gw].astype(int)
 

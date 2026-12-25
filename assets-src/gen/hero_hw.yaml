@@ -205,6 +205,7 @@ aeronaut:
   form: newclass
   grips:   # hand-set (RA5 import)
     ready: {z: back}   # one layer with the walk: the lead hand's weapon is behind the body
+    mv_fire_k1: {z: front}   # the shot's key 1 (tf-k5ii, 2026-12-24): the pistol is raised beside the face in the near fist, which is drawn in front of the head; read behind, the flintlock vanished (H9). The long gun's copy was already in front
     evade: {at: [30.5, 47.5], angle: 24.27, lock: true}   # hand-set (RA-I-043): the rod figure is 8 px off the bare figure and the grip was read on the thigh, so the fist held the blade's middle: the point is the bare copy's forward fist, the angle the rod's own
   types:   # hand-set (RA5 import): sheet D's knife copy drew another figure on these keys (IoU 0.39, 0.72): the sword rod's row stands
     knife: {evade: sword, offhand: sword}
@@ -212,7 +213,8 @@ aeronaut:
     # eyes on the recoil key; the gun follows the hand there (the sword rod's 45 degrees, behind the figure)
     longgun: {mv_fire_k3: sword}
   types_z:   # hand-set: the swoop's key 1 fix raises the knife in front of the cap; read behind, the knife vanished (weapon lint H9)
-    knife: {mv_swoop_cut_k1: front, ready: back}   # READY: one layer with the walk (behind, the lead hand's)
+    # mv_fire_k1 (tf-k5ii, 2026-12-24): the shot's rod drawing holds the pistol's rod, so the knife group's row there is the drawing's own (`key_groups`), read behind; it follows the fist with the base grip (H9: the flintlock vanished)
+    knife: {mv_swoop_cut_k1: front, mv_fire_k1: front, ready: back}   # READY: one layer with the walk (behind, the lead hand's)
     longgun: {ready: front}   # the long gun is carried in front on the walk; READY as the walk
   groups: [sword, knife, longgun]
   hand_colours:
@@ -1292,6 +1294,9 @@ bard:
   base: object
   fallback_group: fencing
   form: newclass
+  grips:   # hand-set (tf-k5ii, 2026-12-24)
+    mv_flourish_cut_k1: {z: front}   # the wind-up: the blade arm is raised and its fist is drawn in front of the cap; read behind, a knife vanished behind the cap (H9)
+  types_z: {fencing: {mv_flourish_cut_k1: front}}   # hand-set (tf-k5ii): the key's rod drawing is the rapier's own (`key_groups`); its row on the same layer as the knife's and the bridge before it
   groups: [object, fencing, knife]
   hand_colours:
   - [239, 198, 156]
@@ -4415,6 +4420,8 @@ dragoon:
     kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest; it keeps READY's angle
   types_z:   # hand-set (factory task tf-dhbq), as the landsknecht's: the heavy group also holds every weapon outside the plunge's families (the fallback group); behind the helm as the pole is drawn, a knife, a sword or a claw showed 0-10 % (weapon lint H9). The pole stays behind the head as drawn
     heavy: {victory_b: front}
+  types_grip:   # hand-set (factory task tf-mjaj): in front along the pole's line (over the shoulder, behind the head) the heavy group's weapon lay across the face; it is raised in the fist, a little forward of upright, and its point is on the fist (the pole's grip was read 4 px toward the chin). The pole is as drawn
+    heavy: {victory_b: {angle: 78.75, at: [29.5, 28.0]}}
   groups: [pole, heavy]
   hand_colours:
   - [66, 49, 49]
@@ -5524,7 +5531,8 @@ inquisitor:
   types_z:   # hand-set (RA5 import), as the witch hunter's: each key's copies on the layer of the fist the sheet drew
     knife: {ready: front, cast: front, kneel: front, mv_fire_k2: front, mv_fire_k3: front, mv_overhead_k1: front}
     sword: {kneel: front}
-    nunchaku: {ready: front, kneel: front, ready_gauge: front, offhand: front}   # the last two: the short handle lay wholly behind the hat (weapon lint H9)
+    nunchaku: {ready: front, kneel: front, ready_gauge: front, offhand: front,   # the last two: the short handle lay wholly behind the hat (weapon lint H9)
+      mv_lash_k2: front}   # tf-t01g, 2026-12-24: the key's rod drawing is the handle group's own (`key_groups`), read behind; it follows the fist, as the base grip's hand-set below
   grips:   # hand-set (RA5 import): as the witch hunter's: the forward fist on the fire's three keys
     mv_fire_k1: {known: [307, 343]}
     mv_fire_k2: {known: [947, 353]}
@@ -6235,6 +6243,8 @@ landsknecht:
     kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest; it keeps READY's angle
   types_z:   # hand-set (factory task tf-dhbq): the heavy group also holds every weapon outside the thrust's families (the fallback group); behind the body as the pole is drawn, a knife or a sword showed 0-7 % (weapon lint H9). The pole stays behind the head as drawn
     heavy: {victory_b: front}
+  types_grip:   # hand-set (factory task tf-mjaj): in front along the pole's line (over the shoulder, behind the head) the heavy group's weapon lay across the face; it is raised in the fist, a little forward of upright. The pole is as drawn
+    heavy: {victory_b: {angle: 78.75}}
   groups: [pole, heavy]
   hand_colours:
   - [239, 181, 148]
@@ -8721,6 +8731,7 @@ plague_doctor:
     ready: {z: front}
     walk_a: {z: front}
     mv_lob_k2: {z: front}   # as the apothecary's: read behind, the flask sat under the fist and only its tip showed (RA-I-227)
+    mv_flick_k3: {z: front}   # the recover (tf-k5ii, 2026-12-24): the knife fist is drawn in front of the chest, the blade up before the collar; read behind, a knife vanished (H9)
   types_z: {pole: {ready: front}}   # the kept staff copy's READY with the knife rod's
   types: {pole: {walk_a: sword, walk_b: sword, walk_c: sword, walk_d: sword}}   # hand-set (`sword` names the base rod's drawing): the base grip stands for the staff on the walk. Set when sheet W's pole copy (level through the fist, far out both sides) did not register on the base (IoU 0.50-0.56 bbox to bbox); since RA-I-115 the wide search lays it (IoU 0.97, the fist 0.3 px off), and the row is kept so the walk looks as approved: dropping it gives the staff the copy's own grip (a look to review)
   groups: [knife, nunchaku, pole]
@@ -10403,8 +10414,11 @@ rifleman:
   sheets: [A, C, D, W]
   types_z:
     # hand-set: the knife copies' layers on the same keys, in front as the base rod's
-    knife: {evade: front, mv_cut_k1: front, mv_cut_k2: front, mv_cut_k3: front, mv_kneel_fire_k1: front, mv_kneel_fire_k2: front,
-      mv_kneel_fire_k3: front, walk_a: front, walk_c: front}
+    # factory task tf-riim (2026-12-24, H9): KNEEL and OFFHAND too. The knife fist is drawn in front of the figure on both
+    # (on the front knee; before the pack's ring, where the knife copy is drawn over the ring), and the knife group's
+    # rows hold every weapon no move lists: behind the body a nunchaku's sticks were hidden. The long gun stays behind.
+    knife: {evade: front, kneel: front, mv_cut_k1: front, mv_cut_k2: front, mv_cut_k3: front, mv_kneel_fire_k1: front,
+      mv_kneel_fire_k2: front, mv_kneel_fire_k3: front, offhand: front, walk_a: front, walk_c: front}
 ronin:
   base: sword
   fallback_group: sword
