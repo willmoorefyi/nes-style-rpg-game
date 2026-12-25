@@ -4415,6 +4415,8 @@ dragoon:
     kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest; it keeps READY's angle
   types_z:   # hand-set (factory task tf-dhbq), as the landsknecht's: the heavy group also holds every weapon outside the plunge's families (the fallback group); behind the helm as the pole is drawn, a knife, a sword or a claw showed 0-10 % (weapon lint H9). The pole stays behind the head as drawn
     heavy: {victory_b: front}
+  types_grip:   # hand-set (factory task tf-mjaj): in front along the pole's line (over the shoulder, behind the head) the heavy group's weapon lay across the face; it is raised in the fist, a little forward of upright, and its point is on the fist (the pole's grip was read 4 px toward the chin). The pole is as drawn
+    heavy: {victory_b: {angle: 78.75, at: [29.5, 28.0]}}
   groups: [pole, heavy]
   hand_colours:
   - [66, 49, 49]
@@ -6235,6 +6237,8 @@ landsknecht:
     kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest; it keeps READY's angle
   types_z:   # hand-set (factory task tf-dhbq): the heavy group also holds every weapon outside the thrust's families (the fallback group); behind the body as the pole is drawn, a knife or a sword showed 0-7 % (weapon lint H9). The pole stays behind the head as drawn
     heavy: {victory_b: front}
+  types_grip:   # hand-set (factory task tf-mjaj): in front along the pole's line (over the shoulder, behind the head) the heavy group's weapon lay across the face; it is raised in the fist, a little forward of upright. The pole is as drawn
+    heavy: {victory_b: {angle: 78.75}}
   groups: [pole, heavy]
   hand_colours:
   - [239, 181, 148]

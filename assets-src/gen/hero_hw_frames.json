@@ -3451,7 +3451,7 @@
    "id": "ra-sr-diver"
   },
   "dragoon": {
-   "doc": "factory task tf-dhbq (2026-12-24): VICTORY_B's heavy group held in front by the recipe's types_z (it holds every weapon outside the plunge's families, which showed 0-10 % behind the helm); the pole stays behind the head as drawn",
+   "doc": "factory task tf-mjaj (2026-12-24): VICTORY_B's heavy group (in front since tf-dhbq; it holds every weapon outside the plunge's families) raised in the fist, a little forward of upright, its point on the fist, by the recipe's types_grip; along the pole's line it lay across the face; the pole stays behind the head as drawn",
    "entry": "73d551cd2e4d7219c62025178c66b45ef732be2c",
    "frames": {
     "atk_follow": "0df260f9.d6c074af.32f29067",
@@ -3490,8 +3490,8 @@
     "walk_c": "3ca0d7ec.711da1fc.73771733",
     "walk_d": "25265257.711da1fc.d0ffbfd5"
    },
-   "hold": "9b577f45da91f017881ee90f087137a7791e90b8",
-   "id": "tf-dhbq-dragoon"
+   "hold": "16c0f100cc7a54a4cd53b5f301925744dd307ff7",
+   "id": "tf-mjaj-dragoon"
   },
   "druid": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
@@ -3865,7 +3865,7 @@
    "id": "hw44-rg-knight"
   },
   "landsknecht": {
-   "doc": "factory task tf-dhbq (2026-12-24): VICTORY_B's heavy group held in front by the recipe's types_z (it holds every weapon outside the thrust's families, which showed 0-7 % behind the body); the pole stays behind the head as drawn",
+   "doc": "factory task tf-mjaj (2026-12-24): VICTORY_B's heavy group (in front since tf-dhbq; it holds every weapon outside the thrust's families) raised in the fist, a little forward of upright, by the recipe's types_grip; along the pole's line it lay across the face; the pole stays behind the head as drawn",
    "entry": "aa6f6b5c3b27aaa6298646ef4d99bbb0abd3007d",
    "frames": {
     "atk_follow": "01175f54.489bc867.a7a0aedd",
@@ -3904,8 +3904,8 @@
     "walk_c": "7190497f.711da1fc.7d0b6c75",
     "walk_d": "2635f589.711da1fc.80f75226"
    },
-   "hold": "41c173c4b36b0d88c6e2ba0e71ea68802b6fa460",
-   "id": "tf-dhbq-landsknecht"
+   "hold": "9c2d988e93b2d8e788746d54267070c45c9f0e90",
+   "id": "tf-mjaj-landsknecht"
   },
   "legionnaire": {
    "doc": "pass RA-F, second fix round: the legionnaire's CHANT_B and OFFHAND (D-fix_chant_b-offhand-v2) and WALK_C (W-fix_walk_c)",

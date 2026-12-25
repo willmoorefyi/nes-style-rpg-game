@@ -2336,6 +2336,13 @@
    "heavy": {
     "victory_b": "front"
    }
+  },
+  "group_grip": {
+   "heavy": {
+    "victory_b": {
+     "angle": 78.75
+    }
+   }
   }
  },
  "moves": [
