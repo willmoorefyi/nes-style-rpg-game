@@ -1,0 +1,241 @@
+aeronaut:
+  base: sword
+  fallback_group: sword
+  form: newclass
+  grips:   # hand-set (RA5 import)
+    ready: {z: back}   # one layer with the walk: the lead hand's weapon is behind the body
+    evade: {at: [30.5, 47.5], angle: 24.27, lock: true}   # hand-set (RA-I-043): the rod figure is 8 px off the bare figure and the grip was read on the thigh, so the fist held the blade's middle: the point is the bare copy's forward fist, the angle the rod's own
+  types:   # hand-set (RA5 import): sheet D's knife copy drew another figure on these keys (IoU 0.39, 0.72): the sword rod's row stands
+    knife: {evade: sword, offhand: sword}
+    # RA-I-229 (2026-12-24): the body of the shot is the one-hand pistol pose, and the copy's level gun lay across the
+    # eyes on the recoil key; the gun follows the hand there (the sword rod's 45 degrees, behind the figure)
+    longgun: {mv_fire_k3: sword}
+  types_z:   # hand-set: the swoop's key 1 fix raises the knife in front of the cap; read behind, the knife vanished (weapon lint H9)
+    knife: {mv_swoop_cut_k1: front, ready: back}   # READY: one layer with the walk (behind, the lead hand's)
+    longgun: {ready: front}   # the long gun is carried in front on the walk; READY as the walk
+  groups: [sword, knife, longgun]
+  hand_colours:
+  - [231, 189, 148]
+  - [181, 115, 82]
+  - [198, 148, 107]
+  moves: [swoop_cut, fire]
+  palette:
+  - [33, 16, 33]
+  - [107, 66, 57]
+  - [247, 239, 214]
+  - [57, 33, 33]
+  - [181, 115, 82]
+  - [49, 16, 57]
+  - [198, 148, 107]
+  - [74, 41, 41]
+  - [189, 132, 115]
+  - [90, 49, 41]
+  - [181, 148, 148]
+  - [6, 4, 10]
+  - [132, 82, 57]
+  - [132, 33, 107]
+  - [231, 189, 148]
+  - [148, 99, 66]
+  renders:
+  - bare:
+      file: user_art/aeronaut/hw/hw-aeronaut-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 437a0c20a03ccab7dd89e393ff2dc657aa88bc5138248b76f5a68209c766a62d
+    copies: [knife, longgun]
+    file: user_art/aeronaut/hw/hw-aeronaut-a1.png
+    fixes:
+    - bare: {file: user_art/aeronaut/hw/hw-aeronaut-a1-fix_cast-h2-bare.png, sha256: 153a7fdaa7b1d3c15f2eb4beaf0767261382108a8092209aa9d3d88e1d3d900f}
+      file: user_art/aeronaut/hw/hw-aeronaut-a1-fix_cast-h2.png
+      key_copies:
+        CAST: [knife, longgun]
+      keys: [CAST]
+      layout:
+        boxes:
+          CAST: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {CAST: front}
+        keys: [CAST]
+        model_heights: {CAST: 69}
+        scale: 4.0
+      rod_angles: {CAST: 45.8}
+      rods:
+        knife: {file: user_art/aeronaut/hw/hw-aeronaut-a1-fix_cast-h2-rod_knife.png, marker_tol: 160.0, sha256: 1ac64fea7f9a52d86915514d1c4304fd24c1bb87917d6c359c2df1e43663378a}
+        longgun: {file: user_art/aeronaut/hw/hw-aeronaut-a1-fix_cast-h2-rod_longgun.png, sha256: 6d1523d1797ee2758f0bce6bf816a703bde8c3b88793c193a2cb04ee0ebb83a2}
+      sha256: a691d014cdaaf0cd04a85ae4d5f4adafdeeac907ddd9571d5cc5baffa874a928
+    job: a1
+    key_copies:
+      CAST: [knife, longgun]
+      DEFEND: [knife, longgun]
+      DOWN: [knife, longgun]
+      HURT: []
+      KNEEL: [knife, longgun]
+      READY: [knife, longgun]
+      READY_GAUGE: [knife, longgun]
+      VICTORY: [knife, longgun]
+      VICTORY_B: [knife, longgun]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 76, DEFEND: 63, DOWN: 29, HURT: 70, KNEEL: 55, READY: 69, READY_GAUGE: 65, VICTORY: 71, VICTORY_B: 72}
+      scale: 4.0
+    marker: rod
+    rod_angles: {DEFEND: 179.8, DOWN: 6.4, KNEEL: 269.9, READY: 45.8, READY_GAUGE: 132.0, VICTORY: 90.1, VICTORY_B: 158.1}
+    rods:
+      knife: {file: user_art/aeronaut/hw/hw-aeronaut-a1-rod_knife.png, sha256: b122c383b8fc36fba81efd66f258d67af28c76ad80b58deba2991cd2bc9f1193}
+      longgun: {file: user_art/aeronaut/hw/hw-aeronaut-a1-rod_longgun.png, sha256: 12ff2f876a6dcc4cce3e6b1fa795561e79e82f9e501df5ee8aab34123992084f}
+    sha256: 69e5f857a075e323a7eccd31ee2e93b2497a5794171e59f62c85e96cb3c02cf7
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/aeronaut/hw/hw-aeronaut-c-bare.png
+      keys: [MV_SWOOP_CUT_K1, MV_SWOOP_CUT_K2, MV_SWOOP_CUT_K3, MV_FIRE_K1, MV_FIRE_K2, MV_FIRE_K3]
+      sha256: e1927ebeaa3e481819486f5dc819c2cf0fe7ddb1572f136f9f73e0575ed3531d
+    copies: [knife, longgun]
+    file: user_art/aeronaut/hw/hw-aeronaut-c.png
+    fixes:
+    - bare: {file: user_art/aeronaut/hw/hw-aeronaut-c-fix_mv_swoop_cut_k1-h2-bare.png, sha256: 133ab190c661c019af659c8d01e618a5106964646037f28842209856f2c1566d}
+      file: user_art/aeronaut/hw/hw-aeronaut-c-fix_mv_swoop_cut_k1-h2.png
+      key_copies:
+        MV_SWOOP_CUT_K1: [knife]
+      keys: [MV_SWOOP_CUT_K1]
+      layout:
+        boxes:
+          MV_SWOOP_CUT_K1: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {MV_SWOOP_CUT_K1: front}
+        keys: [MV_SWOOP_CUT_K1]
+        model_heights: {MV_SWOOP_CUT_K1: 69}
+        scale: 4.0
+      rod_angles: {MV_SWOOP_CUT_K1: 137.9}
+      rods:
+        knife: {file: user_art/aeronaut/hw/hw-aeronaut-c-fix_mv_swoop_cut_k1-h2-rod_knife.png, sha256: a7bef03cbf57f1b8eb7fac3315a474d5e20b585b6d63bec081b0adee2d7dc71f}
+      sha256: 49e8a0d9c50d1c75c9554850e41a20371f8d67e7563b73ebe58cd738b499e806
+    job: c
+    key_copies:
+      MV_FIRE_K1: [longgun]
+      MV_FIRE_K2: [longgun]
+      MV_FIRE_K3: [longgun]
+      MV_SWOOP_CUT_K1: [knife]
+      MV_SWOOP_CUT_K2: [knife]
+      MV_SWOOP_CUT_K3: [knife]
+    key_groups: {MV_FIRE_K1: knife, MV_FIRE_K2: knife, MV_FIRE_K3: knife}
+    layout:
+      boxes:
+        MV_FIRE_K1: [6, 518, 506, 1018]
+        MV_FIRE_K2: [518, 518, 1018, 1018]
+        MV_FIRE_K3: [1030, 518, 1530, 1018]
+        MV_SWOOP_CUT_K1: [6, 6, 506, 506]
+        MV_SWOOP_CUT_K2: [518, 6, 1018, 506]
+        MV_SWOOP_CUT_K3: [1030, 6, 1530, 506]
+      canvas: [1536, 1024]
+      grips: {MV_FIRE_K1: front, MV_FIRE_K2: front, MV_FIRE_K3: front, MV_SWOOP_CUT_K1: front, MV_SWOOP_CUT_K2: front, MV_SWOOP_CUT_K3: front}
+      keys: [MV_SWOOP_CUT_K1, MV_SWOOP_CUT_K2, MV_SWOOP_CUT_K3, MV_FIRE_K1, MV_FIRE_K2, MV_FIRE_K3]
+      model_heights: {MV_FIRE_K1: 69, MV_FIRE_K2: 69, MV_FIRE_K3: 69, MV_SWOOP_CUT_K1: 69, MV_SWOOP_CUT_K2: 63, MV_SWOOP_CUT_K3: 61}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_SWOOP_CUT_K1: 137.9, MV_SWOOP_CUT_K2: 335.9, MV_SWOOP_CUT_K3: 332.5}
+    rods:
+      knife: {file: user_art/aeronaut/hw/hw-aeronaut-c-rod_knife.png, sha256: 27ebf2d14f8e4f6d6dcc0b1e447413b7d183d4041991937e251a507b05a96579}
+      longgun: {file: user_art/aeronaut/hw/hw-aeronaut-c-rod_longgun.png, sha256: d3ea80e0edf0b4411625e1ddc52f964df3a5a4451c00a3259b8b7b15179de53e}
+    sha256: 918cb0b5e863ee725bb2cd158335ccf7aa4f1f01ad02cca4375576286ad4550c
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/aeronaut/hw/hw-aeronaut-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: d47022f8773874c795d42a6b7a5109a1e920967c6d1f5def8d1e06e113001b47
+      wide: [EVADE]   # hand-set: the bare figure lies past the 8 px search of the rod drawing's (RA-I-110, RA-I-043): the wide search lays it
+    copies: [knife, longgun]
+    file: user_art/aeronaut/hw/hw-aeronaut-d.png
+    fixes:
+    - bare: {file: user_art/aeronaut/hw/hw-aeronaut-d-fix_chant_b-item-h2-bare.png, sha256: 02acfcc4f2ef3ebc183cce3b028588e93bf062664a92ed2fb18e6d2d9b7a0ac1}
+      file: user_art/aeronaut/hw/hw-aeronaut-d-fix_chant_b-item-h2.png
+      key_copies:
+        CHANT_B: [knife, longgun]
+        ITEM: [knife, longgun]
+      keys: [CHANT_B, ITEM]
+      layout:
+        boxes:
+          CHANT_B: [262, 262, 762, 762]
+          ITEM: [774, 262, 1274, 762]
+        canvas: [1536, 1024]
+        grips: {CHANT_B: front, ITEM: front}
+        keys: [CHANT_B, ITEM]
+        model_heights: {CHANT_B: 69, ITEM: 69}
+        scale: 4.0
+      rod_angles: {CHANT_B: 45.8, ITEM: 45.8}
+      rods:
+        knife: {file: user_art/aeronaut/hw/hw-aeronaut-d-fix_chant_b-item-h2-rod_knife.png, sha256: 23f1c33bdf40c019a3b26eb3ca2b94e7e4c67421bc24e94c872996a4883c892e}
+        longgun: {file: user_art/aeronaut/hw/hw-aeronaut-d-fix_chant_b-item-h2-rod_longgun.png, sha256: b2906d71ef4d18c99995decad1c317e51e197b0957852ceac036937306685cb9}
+      sha256: 558399a0a88fb82564c743775ccbc25fc01b180fab388760badee31c7336b753
+    job: d
+    key_copies:
+      CHANT_B: [knife, longgun]
+      EVADE: [knife, longgun]
+      ITEM: [knife, longgun]
+      OFFHAND: [knife, longgun]
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 70, EVADE: 68, ITEM: 68, OFFHAND: 70}
+      scale: 4.0
+    marker: rod
+    marker_tol: 140.0
+    rod_angles: {EVADE: 23.5, OFFHAND: 46.1}
+    rods:
+      knife: {file: user_art/aeronaut/hw/hw-aeronaut-d-rod_knife.png, marker_tol: 140.0, sha256: 69f8f207f30dfddae857140c317408b7f8b4baaefd66d362f30198e4188d3b9b}
+      longgun: {file: user_art/aeronaut/hw/hw-aeronaut-d-rod_longgun.png, sha256: 9df53745a26ddbdcdc14ef1b9bec691e3b2eb8930d0101297bbb827030e47264}
+    sha256: d2b86965203e809ab9e40b58120ecec27a64264fe81e9d884a8c49e94ca34915
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/aeronaut/hw/hw-aeronaut-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 6386128caae099b77b8a5c45ae12454b7310deb4c44fddfc94b6910b8d383d40
+    copies: [knife, longgun]
+    file: user_art/aeronaut/hw/hw-aeronaut-w.png
+    job: w
+    key_copies:
+      WALK_A: [knife, longgun]
+      WALK_B: [knife, longgun]
+      WALK_C: [knife, longgun]
+      WALK_D: [knife, longgun]
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 72, WALK_B: 70, WALK_C: 72, WALK_D: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 330.9, WALK_B: 330.6, WALK_C: 327.9, WALK_D: 329.5}
+    rods:
+      knife: {file: user_art/aeronaut/hw/hw-aeronaut-w-rod_knife.png, sha256: e3f00b0700443863c6914dc2dd3316b10b88c93336ebd6215cd7a0c4ced83a21}
+      longgun: {file: user_art/aeronaut/hw/hw-aeronaut-w-rod_longgun.png, sha256: a87f95087336afbc634693e1357138add7372abfe0079a8606562652865119ec}
+    sha256: 210e0610a05c4d8875e6e425def4ca62c4ebfdd0ec48f6fbd3f0a4da6b19d53a
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]
