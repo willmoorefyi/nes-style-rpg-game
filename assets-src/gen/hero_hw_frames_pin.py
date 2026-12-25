@@ -72,7 +72,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "beastmaster": "936bed4deb35be70de4c1cac3bad068c50e52e97555bbcc36b70eb7f28412983",   # RA-I-116: the unplayed cut left out
                             "summoner": "bce3ec100b442fc92557dc93910a7768089195549bb284e846c1eb02f3556d45",   # RA-I-116: the unplayed cut left out
                             "arquebusier": "09447d134f0aea065206777a7195db01ae0e288e2160036dce07b4f6625dd172",
-                            "rifleman": "4393592b35ff614496b6be76b918bfda92c6b609ee8128fcb63c883dfaca8850",   # tf-t01g: the cut's three keys hold the knife in front (types_z on the own rows)
+                            "rifleman": "a71ebd41cb16dcaafa3cd13de10ec8d604e70aaa530756e127a651ec986b7d7d",   # tf-riim: KNEEL and OFFHAND of the knife group in front (the nunchaku was hidden)
                             "ronin": "333b1a30251745f2eee9370302e7f279d1038bef6db0c2ae493633c32e32619b",
                             "samurai": "5f2174e073393c18b0b9939c6178686a23a5d2ec497652cdc03b5e4b847d974e",
                             "fencer": "6831d7b75ff4656d53d23592cd7aec5c51a7c60c8245e41fdefa2183bcfd5fb0",

@@ -13,6 +13,11 @@ rifleman:
   mv_kneel_fire_b1: {also: [[36.5, 42.1]]}
   mv_kneel_fire_b2: {also: [[31.7, 41.5]]}
   mv_kneel_fire_b3: {also: [[35.0, 37.7]]}
+  # factory task tf-riim: the long gun is behind the figure here, the knife group's rows in front (recipe `types_z`)
+  kneel: {fist: true}
+  kneel_b: {fist: true}
+  kneel_in2: {fist: true}
+  offhand: {fist: true}
 arquebusier:
   # the recorded fist is the trigger hand; the forward hand was under the fore-stock
   ready: {also: [[51.1, 53.5]]}

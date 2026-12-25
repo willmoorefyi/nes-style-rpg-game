@@ -4588,7 +4588,7 @@
    "id": "hw44-bare-itemcast-red_wizard"
   },
   "rifleman": {
-   "doc": "The recipe's types_z reaches the cut's own knife rows (factory task tf-t01g, 2026-12-24): mv_cut_k1..k3 hold the knife in front (the knife fist is drawn in front on all three); layer only, the art unchanged",
+   "doc": "H9 on the knife group's rows (factory task tf-riim, 2026-12-24): KNEEL and OFFHAND in front (the fist on the front knee; before the pack's ring), their fists named for the over band; the cut's keys 1 to 3 were already front (tf-t01g); layer hand-sets, the art unchanged",
    "entry": "da4bac5d9ddf0eeea76fb86c095c617dc7c8711d",
    "frames": {
     "atk_follow": "f35e1562.3af8a75a.a8ff73d5",
@@ -4633,8 +4633,8 @@
     "walk_c": "37b17d53.5e984e54.30062d4c",
     "walk_d": "5fa79816.5f627a29.7d28ab0d"
    },
-   "hold": "d711d26c66d9c5e468201a2b3b80213b3b766b69",
-   "id": "tf-t01g-rifleman"
+   "hold": "e786560177898ee3155d796cc4f4ed3ed64f7195",
+   "id": "tf-riim-rifleman"
   },
   "ronin": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",

@@ -112220,7 +112220,8 @@
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "ready_gauge": {
                 "x": 17.33,
@@ -112274,7 +112275,8 @@
                 "x": 54.67,
                 "y": 36.1,
                 "a": 4,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "chant_b": {
                 "x": 29.78,
@@ -112377,13 +112379,15 @@
                 "x": 47.83,
                 "y": 66.25,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "kneel_b": {
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_kneel_fire_b1": {
                 "x": 23.62,
@@ -112499,7 +112503,8 @@
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "ready_gauge": {
                 "x": 17.33,
@@ -112553,7 +112558,8 @@
                 "x": 54.67,
                 "y": 36.1,
                 "a": 4,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "chant_b": {
                 "x": 29.78,
@@ -112656,13 +112662,15 @@
                 "x": 47.83,
                 "y": 66.25,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "kneel_b": {
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_kneel_fire_b1": {
                 "x": 23.62,
@@ -112773,7 +112781,8 @@
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "ready_gauge": {
                 "x": 17.33,
@@ -112827,7 +112836,8 @@
                 "x": 54.67,
                 "y": 36.1,
                 "a": 4,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "chant_b": {
                 "x": 29.78,
@@ -112930,13 +112940,15 @@
                 "x": 47.83,
                 "y": 66.25,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "kneel_b": {
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_kneel_fire_b1": {
                 "x": 23.62,
@@ -113050,7 +113062,8 @@
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "ready_gauge": {
                 "x": 17.33,
@@ -113104,7 +113117,8 @@
                 "x": 54.67,
                 "y": 36.1,
                 "a": 4,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "chant_b": {
                 "x": 29.78,
@@ -113207,13 +113221,15 @@
                 "x": 47.83,
                 "y": 66.25,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "kneel_b": {
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_kneel_fire_b1": {
                 "x": 23.62,
@@ -113327,7 +113343,8 @@
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "ready_gauge": {
                 "x": 17.33,
@@ -113381,7 +113398,8 @@
                 "x": 54.67,
                 "y": 36.1,
                 "a": 4,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "chant_b": {
                 "x": 29.78,
@@ -113484,13 +113502,15 @@
                 "x": 47.83,
                 "y": 66.25,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "kneel_b": {
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_kneel_fire_b1": {
                 "x": 23.62,
@@ -113604,7 +113624,8 @@
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "ready_gauge": {
                 "x": 17.33,
@@ -113658,7 +113679,8 @@
                 "x": 54.67,
                 "y": 36.1,
                 "a": 4,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "chant_b": {
                 "x": 29.78,
@@ -113761,13 +113783,15 @@
                 "x": 47.83,
                 "y": 66.25,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "kneel_b": {
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_kneel_fire_b1": {
                 "x": 23.62,
@@ -114194,7 +114218,8 @@
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "ready_gauge": {
                 "x": 17.33,
@@ -114248,7 +114273,8 @@
                 "x": 54.67,
                 "y": 36.1,
                 "a": 4,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "chant_b": {
                 "x": 29.78,
@@ -114351,13 +114377,15 @@
                 "x": 47.83,
                 "y": 66.25,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "kneel_b": {
                 "x": 50.04,
                 "y": 65.53,
                 "a": 16,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_kneel_fire_b1": {
                 "x": 23.62,
