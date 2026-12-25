@@ -578,138 +578,138 @@
   },
   "mv_leap_cross_k1": {
    "at": [
-    31.17,
-    27.35
+    29.03,
+    15.09
    ],
    "angle": 138.89,
    "hand": "n",
    "z": "back",
-   "residual": 0.426,
+   "residual": 0.533,
    "rod": true,
-   "rod_length": 24.4,
+   "rod_length": 30.5,
    "two_hand": true,
    "second": [
-    34.18,
-    24.72
+    32.04,
+    12.46
    ],
    "off": {
     "at": [
-     51.32,
-     26.69
+     54.75,
+     13.76
     ],
     "angle": 134.7,
     "z": "back"
    },
    "fit": {
     "ok": true,
-    "forearm": null,
+    "forearm": 16.61,
     "prox": [
-     32.08,
-     27.92
+     31.03,
+     16.03
     ],
     "offset": 0.0,
     "align": "rod",
-    "n": 21,
-    "slide": 3.0
+    "n": 33,
+    "slide": 2.0
    },
    "fist": []
   },
   "mv_leap_cross_k2": {
    "at": [
-    27.56,
-    44.98
+    23.7,
+    36.98
    ],
    "angle": 0.46,
    "hand": "n",
    "z": "back",
-   "residual": 0.519,
+   "residual": 0.649,
    "rod": true,
-   "rod_length": 14.3,
+   "rod_length": 17.8,
    "two_hand": true,
    "second": [
-    23.56,
-    44.95
+    19.7,
+    36.95
    ],
    "off": {
     "at": [
-     60.2,
-     18.58
+     64.35,
+     3.62
     ],
     "angle": 134.84,
     "z": "back"
    },
    "fit": {
     "ok": true,
-    "forearm": 24.93,
+    "forearm": 3.54,
     "prox": [
-     27.17,
-     43.61
+     22.65,
+     35.73
     ],
     "offset": 0.0,
     "align": "rod",
-    "n": 20,
-    "slide": 4.0
+    "n": 32,
+    "slide": 3.0
    },
    "fist": []
   },
   "mv_leap_cross_k3": {
    "at": [
-    20.09,
-    59.81
+    14.44,
+    57.03
    ],
    "angle": 326.59,
    "hand": "n",
    "z": "back",
-   "residual": 0.421,
+   "residual": 0.527,
    "rod": true,
-   "rod_length": 18.4,
+   "rod_length": 23.0,
    "two_hand": true,
    "second": [
-    16.75,
-    62.01
+    11.1,
+    59.24
    ],
    "off": {
     "at": [
-     48.99,
-     18.45
+     51.34,
+     4.7
     ],
     "angle": 134.47,
     "z": "back"
    },
    "fit": {
     "ok": true,
-    "forearm": 118.36,
+    "forearm": 116.45,
     "prox": [
-     23.5,
-     53.0
+     17.5,
+     50.5
     ],
     "offset": 0.0,
     "align": "rod",
-    "n": 85,
+    "n": 126,
     "slide": 4.0
    },
    "fist": []
   },
   "mv_leap_cross_k4": {
    "at": [
-    21.51,
-    62.86
+    16.95,
+    59.94
    ],
    "angle": 326.87,
    "hand": "n",
    "z": "back",
-   "residual": 0.431,
+   "residual": 0.539,
    "rod": true,
-   "rod_length": 19.5,
+   "rod_length": 24.4,
    "two_hand": true,
    "second": [
-    18.16,
-    65.04
+    13.6,
+    62.13
    ],
    "off": {
     "at": [
-     10.56,
-     45.03
+     3.7,
+     37.04
     ],
     "angle": 359.53,
     "z": "back"
@@ -718,88 +718,88 @@
     "ok": true,
     "forearm": null,
     "prox": [
-     20.69,
-     61.75
+     16.03,
+     59.03
     ],
     "offset": 0.0,
     "align": "rod",
-    "n": 26,
-    "slide": 3.5
+    "n": 39,
+    "slide": 4.0
    },
    "fist": []
   },
   "mv_leap_cross_k5": {
    "at": [
-    17.01,
-    64.49
+    10.34,
+    61.62
    ],
    "angle": 328.5,
    "hand": "n",
    "z": "back",
-   "residual": 0.412,
+   "residual": 0.515,
    "rod": true,
-   "rod_length": 20.4,
+   "rod_length": 25.5,
    "two_hand": true,
    "second": [
-    13.6,
-    66.58
+    6.92,
+    63.71
    ],
    "off": {
     "at": [
-     36.44,
-     65.99
+     34.66,
+     63.54
     ],
     "angle": 321.42,
     "z": "front"
    },
    "fit": {
     "ok": true,
-    "forearm": 23.61,
+    "forearm": null,
     "prox": [
-     15.96,
-     63.04
+     9.77,
+     61.83
     ],
     "offset": 0.0,
     "align": "rod",
-    "n": 27,
+    "n": 34,
     "slide": 4.0
    },
    "fist": []
   },
   "mv_leap_cross_k6": {
    "at": [
-    19.61,
-    58.78
+    13.89,
+    54.65
    ],
    "angle": 325.6,
    "hand": "n",
    "z": "back",
-   "residual": 0.422,
+   "residual": 0.528,
    "rod": true,
-   "rod_length": 18.9,
+   "rod_length": 23.6,
    "two_hand": true,
    "second": [
-    16.31,
-    61.04
+    10.59,
+    56.91
    ],
    "off": {
     "at": [
-     56.43,
-     58.89
+     60.91,
+     54.7
     ],
     "angle": 222.35,
     "z": "back"
    },
    "fit": {
     "ok": true,
-    "forearm": 127.3,
+    "forearm": null,
     "prox": [
-     26.94,
-     47.12
+     12.85,
+     53.68
     ],
     "offset": 0.0,
     "align": "rod",
-    "n": 49,
+    "n": 39,
     "slide": 3.0
    },
    "fist": []
@@ -1535,12 +1535,12 @@
   "ready_gauge": 69,
   "victory_b": 72,
   "defend": 64,
-  "mv_leap_cross_k1": 53,
-  "mv_leap_cross_k2": 61,
-  "mv_leap_cross_k3": 61,
-  "mv_leap_cross_k4": 54,
-  "mv_leap_cross_k5": 49,
-  "mv_leap_cross_k6": 55,
+  "mv_leap_cross_k1": 66,
+  "mv_leap_cross_k2": 76,
+  "mv_leap_cross_k3": 75,
+  "mv_leap_cross_k4": 67,
+  "mv_leap_cross_k5": 61,
+  "mv_leap_cross_k6": 69,
   "item": 73,
   "evade": 69,
   "offhand": 65,
@@ -1696,30 +1696,30 @@
     -1
    ],
    "height": [
-    53,
-    53
+    66,
+    66
    ],
    "drift": 0.0,
-   "gap": 0.33,
+   "gap": 0.76,
    "at": [
-    6.91,
-    6.32
+    9.52,
+    6.41
    ]
   },
   "mv_leap_cross_k2": {
    "shift": [
     0,
-    -11
+    -14
    ],
    "height": [
-    61,
-    61
+    77,
+    76
    ],
    "drift": 0.0,
-   "gap": 1.56,
+   "gap": 0.3,
    "at": [
-    7.56,
-    30.01
+    7.7,
+    37.0
    ]
   },
   "mv_leap_cross_k3": {
@@ -1728,14 +1728,14 @@
     0
    ],
    "height": [
-    60,
-    61
+    75,
+    75
    ],
    "drift": 0.0,
-   "gap": 1.48,
+   "gap": 0.8,
    "at": [
-    7.43,
-    42.61
+    7.78,
+    53.83
    ]
   },
   "mv_leap_cross_k4": {
@@ -1744,30 +1744,30 @@
     0
    ],
    "height": [
-    54,
-    54
+    67,
+    67
    ],
    "drift": 0.0,
-   "gap": 0.44,
+   "gap": 0.39,
    "at": [
-    17.44,
-    38.95
+    20.3,
+    49.75
    ]
   },
   "mv_leap_cross_k5": {
    "shift": [
     0,
-    0
+    -1
    ],
    "height": [
-    49,
-    49
+    61,
+    61
    ],
    "drift": 0.0,
-   "gap": 1.48,
+   "gap": 0.59,
    "at": [
-    7.42,
-    35.4
+    7.75,
+    44.53
    ]
   },
   "mv_leap_cross_k6": {
@@ -1776,14 +1776,14 @@
     0
    ],
    "height": [
-    55,
-    55
+    69,
+    69
    ],
    "drift": 0.0,
-   "gap": 0.13,
+   "gap": 0.37,
    "at": [
-    7.09,
-    36.09
+    7.37,
+    45.96
    ]
   },
   "item": {

@@ -8,7 +8,8 @@ in. A render row names it:
     bare: {file: user_art/<class>/hw/hw-<class>-<job>-bare.png, sha256: ..., keys: [DEFEND, READY_GAUGE, ...]}
 
 (`key_scale: {KEY: f}` in the row sizes a bare figure drawn a little taller than the cell allows down by f.)
-(`wide: [KEY, ...]` in the row, hand-set: the figure of that key lies on the search bound; it is searched WIDE.)
+(`wide: [KEY, ...]` in the row, hand-set, or `wide: true` for every key of the copy: the figure of that key lies on
+the search bound, or further than REACH off the rod figure (the berserker's leap key 2); it is searched WIDE, see `wide_key`.)
 `bare` may be a list of such rows, one copy per group of keys (two renders of the same sheet, each better on some keys).
 A copy that came back smaller with the drawing's shape is sized to the rod copy's canvas (nearest).
 
