@@ -78,7 +78,7 @@ def layout_grips(lay: dict) -> dict:
 def carry_hand_set(old: dict, row: dict, tag: str) -> list[str]:
     """`record` on a sheet that was recorded before: the row's hand-set fields are carried into the new row while the
     render they were set for is the same file (its sha256): `oversize` and a `marker_tol` the measure does not give
-    (on the row and on a group copy), and the bare copy's `key_scale`. A field of a render that changed is dropped
+    (on the row and on a group copy), and the bare copy's `key_scale` and `wide`. A field of a render that changed is dropped
     and named in the report (it was set for the other drawing). Returns the report lines."""
     out = []
 
@@ -90,7 +90,7 @@ def carry_hand_set(old: dict, row: dict, tag: str) -> list[str]:
                 else:
                     out.append(f"{tag}{what}: hand-set `{k}: {o[k]}` dropped (the render changed: set it again if it still applies)")
     carry(old, row, ("oversize", "marker_tol"), "")
-    carry(old.get("bare") or {}, row.get("bare") or {}, ("key_scale",), " bare copy")
+    carry(old.get("bare") or {}, row.get("bare") or {}, ("key_scale", "wide"), " bare copy")
     for g, n in (row.get("rods") or {}).items():
         carry((old.get("rods") or {}).get(g) or {}, n, ("marker_tol",), f" {g} copy")
     return out
