@@ -1,0 +1,185 @@
+inquisitor:
+  base: longgun
+  fallback_group: sword
+  form: newclass
+  types_z:   # hand-set (RA5 import), as the witch hunter's: each key's copies on the layer of the fist the sheet drew
+    knife: {ready: front, cast: front, kneel: front, mv_fire_k2: front, mv_fire_k3: front, mv_overhead_k1: front}
+    sword: {kneel: front}
+    nunchaku: {ready: front, kneel: front, ready_gauge: front, offhand: front}   # the last two: the short handle lay wholly behind the hat (weapon lint H9)
+  grips:   # hand-set (RA5 import): as the witch hunter's: the forward fist on the fire's three keys
+    mv_fire_k1: {known: [307, 343]}
+    mv_fire_k2: {known: [947, 353]}
+    mv_fire_k3: {known: [1647, 282]}
+    mv_lash_k2: {z: front}   # the lash's contact key: the short handle, read behind, lay wholly under the fist and the arm
+    walk_a: {z: front}   # one layer through the walk (ruling R24): READY holds the rod in front, and the W2 redraw's rod, in the far fist ahead of the hip on all four keys, was read behind
+    walk_b: {z: front}
+    walk_c: {z: front}
+    walk_d: {z: front}
+  groups: [longgun, knife, nunchaku, sword]
+  hand_colours:
+  - [66, 57, 49]
+  - [82, 74, 66]
+  moves: [fire, overhead, lash]
+  palette:
+  - [66, 57, 49]
+  - [239, 173, 165]
+  - [156, 156, 148]
+  - [115, 49, 49]
+  - [41, 33, 33]
+  - [239, 165, 165]
+  - [165, 57, 57]
+  - [99, 90, 90]
+  - [173, 115, 90]
+  - [82, 74, 66]
+  - [239, 231, 231]
+  - [189, 181, 173]
+  - [123, 115, 107]
+  - [6, 4, 10]
+  - [206, 140, 107]
+  - [206, 74, 74]
+  renders:
+  - bare:
+      file: user_art/inquisitor/hw/hw-inquisitor-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: d4be2f86fef95c5b0db592e84ab024501f73504ccb99ef1b4aa02d0c86d781e4
+    copies: [knife, nunchaku, sword]
+    file: user_art/inquisitor/hw/hw-inquisitor-a1.png
+    oversize: [DOWN]   # hand-set: DOWN lies 1.21x longer than the cell holds: sized to fit
+    job: a1
+    key_copies:
+      CAST: [knife, sword, nunchaku]
+      DEFEND: [knife, sword, nunchaku]
+      DOWN: [knife, sword, nunchaku]
+      HURT: []
+      KNEEL: [knife, sword, nunchaku]
+      READY: [knife, sword, nunchaku]
+      READY_GAUGE: [knife, sword, nunchaku]
+      VICTORY: [knife, sword, nunchaku]
+      VICTORY_B: [knife, sword, nunchaku]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 330.0, DEFEND: 168.8, DOWN: 0.1, KNEEL: 270.1, READY: 57.1, READY_GAUGE: 128.7, VICTORY: 89.9, VICTORY_B: 166.8}
+    rods:
+      knife: {file: user_art/inquisitor/hw/hw-inquisitor-a1-rod_knife.png, sha256: f259a6bc3695c487cd5fc1b9f6a3d2832e03fb9105776147d4e1be5f6bf308d3}
+      nunchaku: {file: user_art/inquisitor/hw/hw-inquisitor-a1-rod_nunchaku.png, sha256: 6bc49bcc501f67c1353046d85969437c13c6d3b12091c4db122ab4f94c35b0be}
+      sword: {file: user_art/inquisitor/hw/hw-inquisitor-a1-rod_sword.png, sha256: 0f7e5389e7505f9c2c34051b5b6f463b82d6a0dd685ba355174c3350b4e42c49}
+    sha256: e04829de2576bda26e4253ea3a153a9a71ec49240ff5a3d4ebde9c29ac417dfd
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/inquisitor/hw/hw-inquisitor-c-bare.png
+      keys: [MV_FIRE_K1, MV_FIRE_K2, MV_FIRE_K3, MV_OVERHEAD_K1, MV_OVERHEAD_K2, MV_OVERHEAD_K3, MV_LASH_K1, MV_LASH_K2, MV_LASH_K3]
+      sha256: 25f4878233941abed5418da77a27878b5e5195c32345bbf801c73839f5999b7f
+    copies: [knife]
+    file: user_art/inquisitor/hw/hw-inquisitor-c.png
+    oversize: [MV_FIRE_K1, MV_FIRE_K3]   # hand-set: the Gemini sheet's upright fire figures stand 1.14x taller than the cell holds: sized to fit
+    job: c
+    key_copies:
+      MV_FIRE_K1: [knife]
+      MV_FIRE_K2: [knife]
+      MV_FIRE_K3: [knife]
+      MV_LASH_K1: []
+      MV_LASH_K2: []
+      MV_LASH_K3: []
+      MV_OVERHEAD_K1: [knife]
+      MV_OVERHEAD_K2: [knife]
+      MV_OVERHEAD_K3: [knife]
+    key_groups: {MV_LASH_K1: nunchaku, MV_LASH_K2: nunchaku, MV_LASH_K3: nunchaku, MV_OVERHEAD_K1: sword, MV_OVERHEAD_K2: sword,
+      MV_OVERHEAD_K3: sword}
+    layout:
+      boxes:
+        MV_FIRE_K1: [6, 6, 506, 506]
+        MV_FIRE_K2: [518, 6, 1018, 506]
+        MV_FIRE_K3: [1030, 6, 1530, 506]
+        MV_LASH_K1: [6, 1030, 506, 1530]
+        MV_LASH_K2: [518, 1030, 1018, 1530]
+        MV_LASH_K3: [1030, 1030, 1530, 1530]
+        MV_OVERHEAD_K1: [6, 518, 506, 1018]
+        MV_OVERHEAD_K2: [518, 518, 1018, 1018]
+        MV_OVERHEAD_K3: [1030, 518, 1530, 1018]
+      canvas: [1536, 1536]
+      key_scale: {MV_FIRE_K2: 1.12}   # hand-set: the crouched shot is sized as its two upright keys (x0.875), not to its own height
+      grips: {MV_FIRE_K1: front, MV_FIRE_K2: front, MV_FIRE_K3: front, MV_LASH_K1: front, MV_LASH_K2: front, MV_LASH_K3: front,
+        MV_OVERHEAD_K1: front, MV_OVERHEAD_K2: front, MV_OVERHEAD_K3: front}
+      keys: [MV_FIRE_K1, MV_FIRE_K2, MV_FIRE_K3, MV_OVERHEAD_K1, MV_OVERHEAD_K2, MV_OVERHEAD_K3, MV_LASH_K1, MV_LASH_K2, MV_LASH_K3]
+      model_heights: {MV_LASH_K1: 69, MV_LASH_K2: 69, MV_LASH_K3: 66, MV_OVERHEAD_K1: 71, MV_OVERHEAD_K2: 64, MV_OVERHEAD_K3: 60}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_FIRE_K2: 0.0, MV_LASH_K1: 110.2, MV_LASH_K2: 350.0, MV_LASH_K3: 0.0, MV_OVERHEAD_K1: 135.9, MV_OVERHEAD_K2: 331.1, MV_OVERHEAD_K3: 339.9}
+    rods:
+      knife: {file: user_art/inquisitor/hw/hw-inquisitor-c-rod_knife.png, sha256: 208b60a5c9345c07dfb62596ab7a510181f490eafb88c6a5983afec48cc06dc2}
+    sha256: cbc8fdd9e8b27a47e6b44792873dcbd6ae4e397dad22ba40dbc42696d7944c1b
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/inquisitor/hw/hw-inquisitor-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 99e9872c5ac00ad2b288348b2a2c6f4e3bbc8228492a4619a253e1e6fa3ff282
+    copies: [knife, nunchaku, sword]
+    file: user_art/inquisitor/hw/hw-inquisitor-d.png
+    job: d
+    key_copies:
+      CHANT_B: [knife, sword, nunchaku]
+      EVADE: [knife, sword, nunchaku]
+      ITEM: [knife, sword, nunchaku]
+      OFFHAND: [knife, sword, nunchaku]
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 89.2, EVADE: 36.4, ITEM: 270.0, OFFHAND: 36.1}
+    rods:
+      knife: {file: user_art/inquisitor/hw/hw-inquisitor-d-rod_knife.png, sha256: 653c5c6e708e55e5980ae63b776afed7b80a415efc7944294b32870ce921593c}
+      nunchaku: {file: user_art/inquisitor/hw/hw-inquisitor-d-rod_nunchaku.png, sha256: 16be3bec572a80d2bb32cb968f0ead645e574e3e94fc0cc2dc44bb7deaaae9d5}
+      sword: {file: user_art/inquisitor/hw/hw-inquisitor-d-rod_sword.png, sha256: 675414bed6da3be98b2e1b2e009ccd90bd5dcd462f24fba12662461f74d904e7}
+    sha256: 5c1096761f69ea5233684f6c5a3e721c7e1d95bdf539da9a2b61f274e0675a2c
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/inquisitor/hw/hw-inquisitor-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: a0cb90a9518b5859cb908da3f05711b657342de5406662ce0c6c7fc3c0527ae8
+    file: user_art/inquisitor/hw/hw-inquisitor-w.png
+    job: w   # hand-set (redraw W2, the user's ruling A6 of 2026-12-23: one weapon hand through the walk): the far hand holds the rod on all four keys; the redrawn sheet has no knife, sword or handle copies (`copies`, `key_copies` and `rods` taken off this row): on its four keys the three groups take the long-gun rod's grips
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 330.6, WALK_B: 330.9, WALK_C: 330.8, WALK_D: 330.6}
+    sha256: 837d898bce95e7d01f25870327e24336997f5fab64b314baa39ae1e402099bdd
+    sheet: W
+    tool: Gemini (web UI; factory render requests of bead tf-5s2)
+  scheme: rod
+  sheets: [A, C, D, W]
