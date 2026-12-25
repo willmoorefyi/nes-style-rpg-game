@@ -158,7 +158,8 @@ describe('the shared rod: the atlas is the base rod plus the rule', () => {
       }
     }
     // the rows the rule lifts today (a new one is a change of look: show it to the user before it lands here)
-    expect(lifted).toEqual([]);
+    // the dragoon's VICTORY_B: the pole is behind the head as drawn (its hand-set was dropped), a claw stays in front
+    expect(lifted).toEqual(['dragoon victory_b']);
   });
 
   it('the turn (RA-I-223, the user\'s choice of 2026-12-23): the bard pair hold an instrument back across the body on READY and every strum frame; no other row moves', () => {

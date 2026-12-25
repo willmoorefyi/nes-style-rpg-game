@@ -3457,7 +3457,7 @@
    "id": "ra-sr-diver"
   },
   "dragoon": {
-   "doc": "shared-rod import (ruling 2026-12-21)",
+   "doc": "RA-I-102 follow-up (factory bead tf-47s7, 2026-12-24): VICTORY_B's hand-set dropped; the pole is behind the head as drawn, the short groups and the claw in front by the layer rule",
    "entry": "73d551cd2e4d7219c62025178c66b45ef732be2c",
    "frames": {
     "atk_follow": "0df260f9.d6c074af.32f29067",
@@ -3490,14 +3490,14 @@
     "ready": "901ad026.711da1fc.cf298a89",
     "ready_gauge": "aa6e327d.711da1fc.c80d1d3b",
     "victory": "bb4dae82.2d36c495.b19b378d",
-    "victory_b": "934f3024.43087829.70772de0",
+    "victory_b": "934f3024.711da1fc.a941c760",
     "walk_a": "540da24a.711da1fc.492718fd",
     "walk_b": "15ede4b3.711da1fc.bef15e7a",
     "walk_c": "3ca0d7ec.711da1fc.73771733",
     "walk_d": "25265257.711da1fc.d0ffbfd5"
    },
-   "hold": "3358f7821a1e9b40af1cdf4e2f3f51304162b14c",
-   "id": "ra-sr-dragoon"
+   "hold": "696e21dc82ab8118f675cce0dc16cc8b7d9106ad",
+   "id": "ra-i102-dragoon"
   },
   "druid": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
