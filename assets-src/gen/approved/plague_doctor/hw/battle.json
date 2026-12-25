@@ -3471,7 +3471,10 @@
   "shared": true,
   "copied": [
    "pole"
-  ]
+  ],
+  "group_mid": {
+   "pole": 0.4
+  }
  },
  "moves": [
   "lob",

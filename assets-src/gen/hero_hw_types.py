@@ -604,6 +604,11 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
             grp["mid"] = float(np.median(gmids[name]))
             log.append(f"{cls}: {name} mid {grp['mid']} (the median of {len(gmids[name])} drawn keys, "
                        f"{min(gmids[name])}-{max(gmids[name])})")
+            hand = ((scheme or {}).get("group_mid") or {}).get(name)
+            if hand is not None:
+                # factory task tf-5wyq: the recipe's `types_mid`: the rows with no `mid` of their own keep this place
+                log.append(f"{cls}: {name} mid {float(hand)} (the recipe's `types_mid`; the median is {grp['mid']})")
+                grp["mid"] = float(hand)
         elif name in shared:
             if shared[name].get("mid") is not None:
                 grp["mid"] = float(shared[name]["mid"])

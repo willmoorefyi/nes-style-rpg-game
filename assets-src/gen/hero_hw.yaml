@@ -8738,6 +8738,7 @@ plague_doctor:
     mv_lob_k2: {z: front}   # as the apothecary's: read behind, the flask sat under the fist and only its tip showed (RA-I-227)
     mv_flick_k3: {z: front}   # the recover (tf-k5ii, 2026-12-24): the knife fist is drawn in front of the chest, the blade up before the collar; read behind, a knife vanished (H9)
   types_z: {pole: {ready: front, walk_a: front, walk_b: front, walk_c: front, walk_d: front}}   # hand-set: the kept staff copy's READY with the knife rod's; its walk keys (the copy's own grip since factory task tf-5wyq, RA-I-083; they read behind) on READY's layer (one layer through the walk, ruling R24)
+  types_mid: {pole: 0.4}   # hand-set (factory task tf-5wyq): the staff copy's keys that do not show the fist's place (the cast, the attack, the lob, flick and censer keys) keep the 0.4 they had; the walk's own 0.7 carry would lift the median to 0.5
   groups: [knife, nunchaku, pole]
   bare_hand_colours: [[57, 41, 41]]   # hand-set (factory bead tf-5lj0, RA-I-084): the glove's shadow tone, the coat's shadow too, so not a hand colour; the fists of cane rap keys 1 and 3 and censer swing key 2 are drawn in it where the rod was. Counted by the bare copy's grip-to-hand check only
   hand_colours:

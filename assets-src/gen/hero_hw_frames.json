@@ -4342,7 +4342,7 @@
    "id": "ra-rd-paladin"
   },
   "plague_doctor": {
-   "doc": "RA-I-083 (factory task tf-5wyq, 2026-12-25; docs/REMIX_ATTACK_OPEN_ISSUES_ART.md): the walk's types hand-set dropped, the staff takes sheet W's pole copy's own grip on the four walk keys (held about 0.69 along the pole), on READY's layer (types_z front, ruling R24); the art unchanged",
+   "doc": "RA-I-083 (factory task tf-5wyq, 2026-12-25; docs/REMIX_ATTACK_OPEN_ISSUES_ART.md): the walk's types hand-set dropped, the staff takes sheet W's pole copy's own grip on the four walk keys (held about 0.69 along the pole), on READY's layer (types_z front, ruling R24); the pole group's mid stays 0.4 for the keys with none of their own (types_mid, hand-set: the cast, attack, lob, flick and censer keys hold a staff as before); the art unchanged",
    "entry": "f97ab6d1a9cf3e1424f593f7af4c2444c5c361d9",
    "frames": {
     "atk_follow": "33a9d499.711da1fc.-",
@@ -4399,7 +4399,7 @@
     "walk_c": "6c442438.13f7d661.6b05b911",
     "walk_d": "e9692bae.ff87a372.7d820d59"
    },
-   "hold": "50d0201e9dfc061549ec9aa338e236a1a7792890",
+   "hold": "acaa81c5756a18fa96f252825cd1ceb4e04c1e04",
    "id": "tf-5wyq-plague_doctor-walk-staff"
   },
   "ranger": {
