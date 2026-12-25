@@ -16,6 +16,10 @@ MIN_PX, so both passed; and a 12 px floor let a long weapon vanish but for 7 % o
 A class with attack moves (pass RA; hero_weapon_moves_visible.py, factory task tf-85ju): the weapon is held as the game
 holds it there (a family no move lists by the class's fallback group's rows, on every frame) and the frames of the move
 it plays are judged too, in each step's weapon state.
+A two-piece weapon (a nunchaku, a flail: weapons-ai.json `twoStick`) is counted from the pieces the game draws
+(hero_hw_chain.pieces: the held stick or handle, the links, the second stick or the head, hanging, tucked or swung),
+each against the body on its own layer, on the same frames as any weapon; where the game shows its whole sprite (a
+flail taut on its hit key, a nunchaku's named frame) that sprite is counted (factory task tf-48yd, 2026-12-24).
 Exempt: a planted hold, a `drop` grip and a stowed frame (no grip). A staff on `defend` / `offhand` may be half hidden
 (the user accepts it) but not fully: there the share is held to STAFF_GUARD_SHARE.
 """
@@ -27,13 +31,14 @@ from pathlib import Path
 if str(Path(__file__).resolve().parent.parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import numpy as np
 import yaml
 
+from gen import hero_hw_chain as CH
 from gen import hero_hw_hold as HD
 from gen import hero_hw_moves_draw as MD
 from gen import hero_hw_poses as HP
 from gen import hero_weapon_moves_visible as MV
+from gen import hero_weapon_visible_px as PX
 from gen.hero_hw_rows import class_row, equip_class
 
 DATA = Path(__file__).resolve().parent.parent.parent / "assets" / "data"
@@ -101,37 +106,13 @@ def visible(at: HP.HoldAtlas, cls: str, frame: str, weapon: str, anim: str | Non
             if shown is None:
                 return None
             body, _fist, g2, w = at._layers(cls, frame, weapon)
+            # a two-piece weapon (a nunchaku, a flail) in the hand: the sticks, links and head the game draws
+            parts = None if cls in at.floats else CH.pieces(at, cls, frame, weapon, at.families.get(weapon))
     finally:
         at.anim, at.via = was
-    if not w:
+    if not w or not g2:
         return None
-    wim, (wx, wy) = w
-    wa = np.asarray(wim.getchannel("A")) > 0
-    total = int(wa.sum())
-    if not total:
-        return None
-    yy, xx = np.mgrid[:wa.shape[0], :wa.shape[1]]
-    fist = (wx + xx + 0.5 - HP.PAD - g2["x"]) ** 2 + (wy + yy + 0.5 - HP.PAD - g2["y"]) ** 2 <= FIST_R ** 2
-    if g2["z"] == "front":
-        return int((wa & ~fist).sum()), total
-    ba = np.zeros((HP.CELL + 2 * HP.PAD, HP.CELL + 2 * HP.PAD), dtype=bool)
-    ba[HP.PAD:HP.PAD + HP.CELL, HP.PAD:HP.PAD + HP.CELL] = np.asarray(body.getchannel("A")) > 0
-    ring = ba.copy()                                      # the body and the 1-px ring round its silhouette (8-way)
-    ring[1:] |= ba[:-1]
-    ring[:-1] |= ba[1:]
-    ring[:, 1:] |= ring[:, :-1].copy()
-    ring[:, :-1] |= ring[:, 1:].copy()
-    h, ww = wa.shape
-    x0, y0 = max(0, wx), max(0, wy)
-    x1, y1 = min(ba.shape[1], wx + ww), min(ba.shape[0], wy + h)
-    cover = np.zeros_like(wa)
-    if x1 > x0 and y1 > y0:
-        cover[y0 - wy:y1 - wy, x0 - wx:x1 - wx] = ring[y0:y1, x0:x1]
-    dark = np.asarray(wim.convert("RGB")).max(axis=2) < DARK      # the weapon's own outline px
-    inside = np.zeros_like(wa)
-    if x1 > x0 and y1 > y0:
-        inside[y0 - wy:y1 - wy, x0 - wx:x1 - wx] = ba[y0:y1, x0:x1]
-    return int((wa & ~inside & ~(cover & dark) & ~fist).sum()), total
+    return PX.shown(parts or [(w[0], (w[1][0] - HP.PAD, w[1][1] - HP.PAD), g2["z"], "held")], body, g2, FIST_R, DARK)
 
 
 def hidden(vis: int, tot: int, guard: bool = False) -> bool:
@@ -171,13 +152,6 @@ def check_class(cls: str, at: HP.HoldAtlas | None = None) -> dict[str, list[dict
         weapons += MV.listed(row, at.families, at.w["weapons"], {at.w["weapons"][w]["shape"] for w, _ in weapons})
     for weapon, fam in weapons:
         via = MV.via_of(row, fam)
-        # a two-piece weapon (two sticks or a handle, a chain and a head: hero_hw_chain) is drawn piece by piece and
-        # the count reads its whole sprite: judged as before the fallback group was modelled (its own table, the
-        # rest frames) when a move lists it, and not at all on a move's frames or on the fallback group's rows
-        two = bool(row) and "twoStick" in at.w["weapons"][weapon]
-        if two and via["only"]:
-            continue
-        via = None if two else via
         by = f" on the {row['fallbackGroup']} group's rows" if via and via["only"] else ""
         mid = MV.resolve(row, fam)[0] if row else None
         # a class whose sheet draws the move's keys plays them for every Fight: no profile or core attack is shown
@@ -189,7 +163,7 @@ def check_class(cls: str, at: HP.HoldAtlas | None = None) -> dict[str, list[dict
                 continue                                   # another family's attack: never shown with this weapon
             for f in frames:
                 _flag(at, cls, res, f, weapon, fam, anim + by, anim, via)
-        for f, style in MV.cases(row, fam, poses) if row and not two else ():
+        for f, style in MV.cases(row, fam, poses) if row else ():
             _flag(at, cls, res, f, weapon, fam, f"the fallback move {mid}{by}" if by else f"the move {mid}", None, via, style)
     return res
 

@@ -307,3 +307,20 @@ export interface AtbRules {
   /** Frames at 60 a second; `perHit` for each hit after the first, up to `max`. */
   stage: Record<StageKind, { frames: number; perHit?: number; max?: number }>;
 }
+
+/** A brewer (assets/data/remix/brew.yaml; the user's ruling of 2026-12-24): an NPC that makes one item from another
+ *  and gold, a few bottles a batch, the next batch after a count of battles won. */
+export interface RemixBrew {
+  /** The NPC, by map and id, and the name its lines open with. */
+  map: string;
+  npc: string;
+  keeper: string;
+  /** The story flag the brew waits for (absent: from the first talk). */
+  requires?: string;
+  /** The item a bottle is, and what one takes. */
+  gives: string;
+  takes: { item: string; count: number; gold: number };
+  /** Bottles in a batch, and the battles won between the first bottle sold of a batch and the next batch. */
+  batch: number;
+  battles: number;
+}
