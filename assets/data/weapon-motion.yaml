@@ -1666,15 +1666,23 @@ holdGroups:
 # tf-zb7o): the landsknecht's VICTORY_B knife, with the pole behind the head as drawn, showed 20 % of 14 px and
 # stayed behind (H9); at 16 px it shows 17 %. Of the 405 knife rows behind a figure the next nearest shows 25 %+,
 # so no other atlas row moved.
+# The `fist` group (a claw) takes the `layer` rule too (factory bead tf-47s7, 2026-12-24), and only that key: a claw
+# sits on the drawn fist at the base rod's angle, so no `mid`, `upright`, `level` or `guard` applies to it. Its row is
+# 16 px / 0.15: at its landing, of the 546 fist rows behind a figure the lowest showed 17 % of 16 px (2 of the 12
+# sampled px), so no atlas row moved; at 14 px or less, rows of classes that hold no claw would have moved. With it
+# the VICTORY_B hand-sets of the dragoon and the abyssal knight were dropped (the rod behind the head as drawn, the
+# claw in front by this row). The sword's and the fencing group's `show` is 0.18 since the same bead: the abyssal
+# knight's VICTORY_B short sword showed 17 % of 22 px and stayed behind (H9); the rise moved no other atlas row.
 sharedRod:
   object: {turn: {classes: [bard, virtuoso], angles: {idle: 20}, moves: {strum: 19, windmill_strum: 19}}}
   pole: {mid: 0.45, upright: [idle, walk, walk4], copy: [staff]}
   heavy: {mid: 0.2, guard: &guard {base: [object], angles: {walk: 29, walk4: 29, idle: 4}}}
-  sword: {guard: *guard, layer: {reach: 22, show: 0.15}}
+  sword: {guard: *guard, layer: {reach: 22, show: 0.18}}
   knife: {guard: *guard, layer: {reach: 16, show: 0.2}}
-  fencing: {guard: *guard, layer: {reach: 22, show: 0.15}}
+  fencing: {guard: *guard, layer: {reach: 22, show: 0.18}}
   longgun: {mid: 0.3, level: [idle, walk, walk4], copy: [musket, crossbow]}
   bow: {mid: 0.5, upright: [idle, walk, walk4]}
+  fist: {layer: {reach: 16, show: 0.15}}
 
 # Pass RA (plan 4, 5.1): the weapon families each variant class uses in Remix. Until Remix restricts gear (RX5) only
 # the preview reads it: a `heroAnim: moves` scenario loops the preview items (preview-weapons.yaml) of these families
