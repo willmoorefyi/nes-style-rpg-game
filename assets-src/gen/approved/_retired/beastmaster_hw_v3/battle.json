@@ -1,0 +1,2094 @@
+{
+ "backend": "user",
+ "tool": "ChatGPT (user Drive pipeline)",
+ "pass": "HW",
+ "faces": "left",
+ "cell": [
+  80,
+  80
+ ],
+ "foot_row": 76,
+ "grid": [
+  80,
+  80
+ ],
+ "layout": [
+  8,
+  4
+ ],
+ "poses": [
+  "ready",
+  "cast",
+  "hurt",
+  "down",
+  "victory",
+  "kneel",
+  "ready_gauge",
+  "victory_b",
+  "defend",
+  "walk_a",
+  "walk_b",
+  "walk_c",
+  "walk_d",
+  "offhand",
+  "chant_b",
+  "item",
+  "evade",
+  "mv_lash_k1",
+  "mv_lash_k2",
+  "mv_lash_k3",
+  "mv_cut_k1",
+  "mv_cut_k2",
+  "mv_cut_k3",
+  "mv_rake_k1",
+  "mv_rake_k2",
+  "mv_rake_k3"
+ ],
+ "grips": {
+  "ready": {
+   "at": [
+    20.13,
+    40.81
+   ],
+   "angle": 53.36,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.544,
+   "rod": true,
+   "rod_length": 9.1,
+   "frac": 0.0,
+   "types": {
+    "knife": {
+     "angle": 51.75,
+     "rod_length": 16.8,
+     "frac": null,
+     "rel": -1.61,
+     "z": "back"
+    },
+    "sword": {
+     "angle": 49.65,
+     "rod_length": 36.5,
+     "frac": null,
+     "rel": -3.71,
+     "z": "back"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": 71.05,
+    "prox": [
+     19.83,
+     44.5
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 19,
+    "slide": 0.5
+   },
+   "fist": []
+  },
+  "down": {
+   "drop": {
+    "at": [
+     21.24,
+     80.71
+    ],
+    "angle": 3.03,
+    "length": 5.3
+   },
+   "z": "back",
+   "residual": 0.508,
+   "types": {
+    "knife": {
+     "angle": 3.03,
+     "rel": 0.0,
+     "rod_length": null,
+     "frac": null,
+     "as": "sword"
+    },
+    "sword": {
+     "angle": 3.03,
+     "rel": 0.0,
+     "rod_length": null,
+     "frac": null,
+     "as": "sword"
+    }
+   }
+  },
+  "victory": {
+   "at": [
+    19.71,
+    11.49
+   ],
+   "angle": 88.63,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.551,
+   "rod": true,
+   "rod_length": 7.5,
+   "frac": 0.0,
+   "types": {
+    "knife": {
+     "angle": 89.86,
+     "rod_length": 19.4,
+     "frac": null,
+     "rel": 1.23,
+     "z": "back"
+    },
+    "sword": {
+     "angle": 90.06,
+     "rod_length": 34.7,
+     "frac": null,
+     "rel": 1.43,
+     "z": "back"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": 111.53,
+    "prox": [
+     17.17,
+     13.0
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 11,
+    "slide": -2.25
+   },
+   "fist": []
+  },
+  "kneel": {
+   "at": [
+    10.56,
+    42.41
+   ],
+   "angle": 269.29,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.527,
+   "rod": true,
+   "rod_length": 12.2,
+   "frac": 0.0,
+   "types": {
+    "knife": {
+     "angle": 269.98,
+     "rod_length": 17.8,
+     "frac": null,
+     "rel": 0.69,
+     "z": "back"
+    },
+    "sword": {
+     "angle": 269.95,
+     "rod_length": 32.7,
+     "frac": null,
+     "rel": 0.66,
+     "z": "back"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": 60.13,
+    "prox": [
+     9.21,
+     40.5
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 8,
+    "slide": -2.0
+   },
+   "fist": []
+  },
+  "ready_gauge": {
+   "at": [
+    9.58,
+    21.18
+   ],
+   "angle": 131.9,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.567,
+   "rod": true,
+   "rod_length": 9.9,
+   "frac": 0.0,
+   "types": {
+    "knife": {
+     "angle": 133.13,
+     "rod_length": 17.9,
+     "frac": null,
+     "rel": 1.23,
+     "z": "back"
+    },
+    "sword": {
+     "angle": 134.02,
+     "rod_length": 39.4,
+     "frac": null,
+     "rel": 2.12,
+     "z": "back"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": 116.61,
+    "prox": [
+     7.5,
+     22.5
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 10,
+    "slide": -2.5
+   },
+   "fist": []
+  },
+  "victory_b": {
+   "at": [
+    22.4,
+    28.65
+   ],
+   "angle": 180.52,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.487,
+   "rod": true,
+   "rod_length": 8.6,
+   "frac": 0.0,
+   "types": {
+    "knife": {
+     "angle": 180.05,
+     "rod_length": 16.6,
+     "frac": null,
+     "rel": -0.47,
+     "z": "front"
+    },
+    "sword": {
+     "angle": 180.04,
+     "rod_length": 47.8,
+     "frac": null,
+     "rel": -0.48,
+     "z": "front"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": 18.85,
+    "prox": [
+     20.83,
+     27.83
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 24,
+    "slide": -1.5
+   },
+   "fist": [
+    [
+     20,
+     26
+    ],
+    [
+     20,
+     27
+    ],
+    [
+     20,
+     28
+    ],
+    [
+     20,
+     29
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     20,
+     31
+    ],
+    [
+     21,
+     26
+    ],
+    [
+     21,
+     27
+    ],
+    [
+     21,
+     28
+    ],
+    [
+     21,
+     29
+    ],
+    [
+     21,
+     30
+    ],
+    [
+     21,
+     31
+    ],
+    [
+     22,
+     26
+    ],
+    [
+     22,
+     27
+    ],
+    [
+     22,
+     28
+    ],
+    [
+     22,
+     29
+    ],
+    [
+     22,
+     30
+    ],
+    [
+     22,
+     31
+    ],
+    [
+     23,
+     26
+    ],
+    [
+     23,
+     27
+    ],
+    [
+     23,
+     28
+    ],
+    [
+     23,
+     29
+    ],
+    [
+     23,
+     30
+    ],
+    [
+     23,
+     31
+    ],
+    [
+     24,
+     26
+    ],
+    [
+     24,
+     27
+    ],
+    [
+     24,
+     28
+    ],
+    [
+     24,
+     29
+    ],
+    [
+     24,
+     30
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     25,
+     30
+    ],
+    [
+     25,
+     31
+    ]
+   ]
+  },
+  "defend": {
+   "at": [
+    18.5,
+    40.59
+   ],
+   "angle": 180.33,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.502,
+   "rod": true,
+   "rod_length": 8.0,
+   "frac": 0.0,
+   "types": {
+    "knife": {
+     "angle": 180.82,
+     "rod_length": 17.8,
+     "frac": null,
+     "rel": 0.49,
+     "z": "front"
+    },
+    "sword": {
+     "angle": 180.01,
+     "rod_length": 42.5,
+     "frac": null,
+     "rel": -0.32,
+     "z": "front"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": 177.15,
+    "prox": [
+     14.5,
+     40.64
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 19,
+    "slide": -1.0
+   },
+   "fist": [
+    [
+     16,
+     38
+    ],
+    [
+     16,
+     39
+    ],
+    [
+     16,
+     40
+    ],
+    [
+     16,
+     41
+    ],
+    [
+     16,
+     42
+    ],
+    [
+     16,
+     43
+    ],
+    [
+     17,
+     38
+    ],
+    [
+     17,
+     39
+    ],
+    [
+     17,
+     40
+    ],
+    [
+     17,
+     41
+    ],
+    [
+     17,
+     42
+    ],
+    [
+     17,
+     43
+    ],
+    [
+     18,
+     38
+    ],
+    [
+     18,
+     39
+    ],
+    [
+     18,
+     40
+    ],
+    [
+     18,
+     41
+    ],
+    [
+     18,
+     42
+    ],
+    [
+     18,
+     43
+    ],
+    [
+     19,
+     38
+    ],
+    [
+     19,
+     39
+    ],
+    [
+     19,
+     40
+    ],
+    [
+     19,
+     41
+    ],
+    [
+     19,
+     42
+    ],
+    [
+     19,
+     43
+    ],
+    [
+     20,
+     38
+    ],
+    [
+     20,
+     39
+    ],
+    [
+     20,
+     40
+    ],
+    [
+     20,
+     41
+    ],
+    [
+     20,
+     42
+    ],
+    [
+     20,
+     43
+    ],
+    [
+     21,
+     38
+    ],
+    [
+     21,
+     39
+    ],
+    [
+     21,
+     40
+    ],
+    [
+     21,
+     41
+    ],
+    [
+     21,
+     42
+    ],
+    [
+     21,
+     43
+    ]
+   ]
+  },
+  "cast": {
+   "at": [
+    22.33,
+    53.76
+   ],
+   "angle": 331.15,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.476,
+   "rod": true,
+   "rod_length": 28.4,
+   "frac": 0.291,
+   "types": {
+    "knife": {
+     "angle": 331.36,
+     "rod_length": 24.7,
+     "frac": 0.333,
+     "rel": 0.21,
+     "z": "front"
+    },
+    "sword": {
+     "angle": 330.55,
+     "rod_length": 30.9,
+     "frac": 0.27,
+     "rel": -0.6,
+     "z": "front"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     20.83,
+     51.83
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 18,
+    "slide": 1.0
+   },
+   "fist": [
+    [
+     19,
+     53
+    ],
+    [
+     20,
+     52
+    ],
+    [
+     20,
+     53
+    ],
+    [
+     20,
+     54
+    ],
+    [
+     20,
+     55
+    ],
+    [
+     21,
+     52
+    ],
+    [
+     21,
+     53
+    ],
+    [
+     21,
+     54
+    ],
+    [
+     21,
+     55
+    ],
+    [
+     21,
+     56
+    ],
+    [
+     21,
+     57
+    ],
+    [
+     22,
+     51
+    ],
+    [
+     22,
+     52
+    ],
+    [
+     22,
+     53
+    ],
+    [
+     22,
+     54
+    ],
+    [
+     22,
+     55
+    ],
+    [
+     22,
+     56
+    ],
+    [
+     22,
+     57
+    ],
+    [
+     23,
+     50
+    ],
+    [
+     23,
+     51
+    ],
+    [
+     23,
+     52
+    ],
+    [
+     23,
+     53
+    ],
+    [
+     23,
+     54
+    ],
+    [
+     23,
+     55
+    ],
+    [
+     23,
+     56
+    ],
+    [
+     24,
+     51
+    ],
+    [
+     24,
+     52
+    ],
+    [
+     24,
+     53
+    ],
+    [
+     24,
+     54
+    ],
+    [
+     24,
+     55
+    ],
+    [
+     24,
+     56
+    ],
+    [
+     25,
+     53
+    ],
+    [
+     25,
+     54
+    ],
+    [
+     25,
+     55
+    ],
+    [
+     26,
+     55
+    ]
+   ]
+  },
+  "mv_lash_k2": {
+   "at": [
+    5.78,
+    33.92
+   ],
+   "angle": 359.83,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.533,
+   "rod": true,
+   "rod_length": 17.4,
+   "frac": 0.0,
+   "fit": {
+    "ok": true,
+    "forearm": 174.57,
+    "prox": [
+     9.77,
+     32.86
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 32,
+    "slide": -1.5
+   },
+   "fist": []
+  },
+  "mv_lash_k3": {
+   "at": [
+    13.25,
+    59.07
+   ],
+   "angle": 330.93,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.576,
+   "rod": true,
+   "rod_length": 19.2,
+   "frac": 0.0,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     15.18,
+     56.39
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 41,
+    "slide": -2.5
+   },
+   "fist": []
+  },
+  "mv_cut_k1": {
+   "at": [
+    61.13,
+    47.37
+   ],
+   "angle": 119.21,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.613,
+   "rod": true,
+   "rod_length": 18.6,
+   "types": {
+    "knife": {
+     "angle": 119.21,
+     "rel": 0.0,
+     "rod_length": 18.6,
+     "frac": null,
+     "z": "back"
+    },
+    "sword": {
+     "angle": 118.14,
+     "rod_length": 38.7,
+     "frac": null,
+     "rel": -1.07,
+     "z": "back"
+    }
+   },
+   "frac": 0.0,
+   "fit": {
+    "ok": true,
+    "forearm": 14.61,
+    "prox": [
+     54.03,
+     45.37
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 45,
+    "slide": -2.5
+   },
+   "fist": []
+  },
+  "mv_cut_k2": {
+   "at": [
+    24.94,
+    24.71
+   ],
+   "angle": 34.1,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.599,
+   "rod": true,
+   "rod_length": 19.4,
+   "types": {
+    "knife": {
+     "angle": 34.1,
+     "rel": 0.0,
+     "rod_length": 19.4,
+     "frac": null,
+     "z": "back"
+    },
+    "sword": {
+     "angle": 40.07,
+     "rod_length": 34.6,
+     "frac": null,
+     "rel": 5.97,
+     "z": "back"
+    }
+   },
+   "frac": 0.0,
+   "fit": {
+    "ok": true,
+    "forearm": 14.91,
+    "prox": [
+     28.87,
+     26.03
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 52,
+    "slide": -1.5
+   },
+   "fist": []
+  },
+  "mv_cut_k3": {
+   "at": [
+    32.06,
+    5.96
+   ],
+   "angle": 36.45,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.563,
+   "rod": true,
+   "rod_length": 17.8,
+   "types": {
+    "knife": {
+     "angle": 36.45,
+     "rel": 0.0,
+     "rod_length": 17.8,
+     "frac": null,
+     "z": "back"
+    },
+    "sword": {
+     "angle": 36.94,
+     "rod_length": 34.5,
+     "frac": null,
+     "rel": 0.49,
+     "z": "back"
+    }
+   },
+   "frac": 0.0,
+   "fit": {
+    "ok": true,
+    "forearm": 159.51,
+    "prox": [
+     35.04,
+     5.27
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 36,
+    "slide": -1.5
+   },
+   "fist": []
+  },
+  "mv_lash_k1": {
+   "at": [
+    24.0,
+    21.69
+   ],
+   "angle": 110.76,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.654,
+   "rod": true,
+   "rod_length": 9.8,
+   "frac": 0.0,
+   "fit": {
+    "ok": true,
+    "forearm": 139.01,
+    "prox": [
+     21.08,
+     22.67
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 24,
+    "slide": -1.0
+   },
+   "fist": [
+    [
+     21,
+     22
+    ],
+    [
+     21,
+     23
+    ],
+    [
+     22,
+     19
+    ],
+    [
+     22,
+     20
+    ],
+    [
+     22,
+     21
+    ],
+    [
+     22,
+     22
+    ],
+    [
+     22,
+     23
+    ],
+    [
+     22,
+     24
+    ],
+    [
+     23,
+     19
+    ],
+    [
+     23,
+     20
+    ],
+    [
+     23,
+     21
+    ],
+    [
+     23,
+     22
+    ],
+    [
+     23,
+     23
+    ],
+    [
+     23,
+     24
+    ],
+    [
+     24,
+     19
+    ],
+    [
+     24,
+     20
+    ],
+    [
+     24,
+     21
+    ],
+    [
+     24,
+     22
+    ],
+    [
+     24,
+     23
+    ],
+    [
+     24,
+     24
+    ],
+    [
+     25,
+     19
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     25,
+     24
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     26,
+     20
+    ],
+    [
+     26,
+     21
+    ],
+    [
+     26,
+     22
+    ],
+    [
+     26,
+     23
+    ],
+    [
+     26,
+     24
+    ],
+    [
+     27,
+     20
+    ],
+    [
+     27,
+     21
+    ],
+    [
+     27,
+     22
+    ]
+   ]
+  },
+  "offhand": {
+   "at": [
+    62.76,
+    22.69
+   ],
+   "angle": 43.3,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.525,
+   "rod": true,
+   "rod_length": 11.4,
+   "frac": 0.0,
+   "types": {
+    "knife": {
+     "angle": 45.22,
+     "rod_length": 18.4,
+     "frac": null,
+     "rel": 1.92,
+     "z": "back"
+    },
+    "sword": {
+     "angle": 43.58,
+     "rod_length": 42.6,
+     "frac": null,
+     "rel": 0.28,
+     "z": "back"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": 157.13,
+    "prox": [
+     64.6,
+     21.5
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 18,
+    "slide": -0.5
+   },
+   "fist": []
+  },
+  "chant_b": {
+   "at": [
+    14.21,
+    40.37
+   ],
+   "angle": 89.21,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.552,
+   "rod": true,
+   "rod_length": 9.3,
+   "frac": 0.0,
+   "types": {
+    "knife": {
+     "angle": 89.99,
+     "rod_length": 14.7,
+     "frac": null,
+     "rel": 0.78,
+     "z": "back"
+    },
+    "sword": {
+     "angle": 90.07,
+     "rod_length": 46.6,
+     "frac": 0.174,
+     "rel": 0.86,
+     "z": "back"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": 172.3,
+    "prox": [
+     15.96,
+     40.04
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 23,
+    "slide": -0.75
+   },
+   "fist": []
+  },
+  "item": {
+   "at": [
+    10.45,
+    38.27
+   ],
+   "angle": 269.92,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.568,
+   "rod": true,
+   "rod_length": 6.7,
+   "frac": 0.0,
+   "types": {
+    "knife": {
+     "angle": 269.95,
+     "rod_length": 14.8,
+     "frac": null,
+     "rel": 0.03,
+     "z": "back"
+    },
+    "sword": {
+     "angle": 270.03,
+     "rod_length": 35.2,
+     "frac": null,
+     "rel": 0.11,
+     "z": "back"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": 71.57,
+    "prox": [
+     9.25,
+     37.0
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 14,
+    "slide": -1.5
+   },
+   "fist": []
+  },
+  "evade": {
+   "at": [
+    18.6,
+    38.99
+   ],
+   "angle": 41.96,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.506,
+   "rod": true,
+   "rod_length": 11.7,
+   "frac": 0.0,
+   "types": {
+    "knife": {
+     "angle": 45.05,
+     "rod_length": 19.0,
+     "frac": null,
+     "rel": 3.09,
+     "z": "back"
+    },
+    "sword": {
+     "angle": 44.92,
+     "rod_length": 33.6,
+     "frac": null,
+     "rel": 2.96,
+     "z": "back"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": 85.15,
+    "prox": [
+     20.21,
+     37.97
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 26,
+    "slide": 2.0
+   },
+   "fist": []
+  },
+  "walk_a": {
+   "at": [
+    26.36,
+    49.24
+   ],
+   "angle": 333.56,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.507,
+   "rod": true,
+   "rod_length": 11.2,
+   "frac": 0.0,
+   "types": {
+    "knife": {
+     "angle": 332.44,
+     "rod_length": 22.5,
+     "frac": null,
+     "rel": -1.12,
+     "z": "back"
+    },
+    "sword": {
+     "angle": 333.71,
+     "rod_length": 47.8,
+     "frac": 0.223,
+     "rel": 0.15,
+     "z": "back"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": 138.08,
+    "prox": [
+     26.5,
+     48.5
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 21,
+    "slide": -2.0
+   },
+   "fist": []
+  },
+  "walk_b": {
+   "at": [
+    27.14,
+    49.54
+   ],
+   "angle": 332.55,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.504,
+   "rod": true,
+   "rod_length": 11.1,
+   "frac": 0.0,
+   "types": {
+    "knife": {
+     "angle": 332.23,
+     "rod_length": 22.2,
+     "frac": null,
+     "rel": -0.32,
+     "z": "back"
+    },
+    "sword": {
+     "angle": 331.49,
+     "rod_length": 31.4,
+     "frac": null,
+     "rel": -1.06,
+     "z": "back"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     27.42,
+     48.17
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 22,
+    "slide": -2.0
+   },
+   "fist": []
+  },
+  "walk_c": {
+   "at": [
+    25.21,
+    49.25
+   ],
+   "angle": 333.1,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.503,
+   "rod": true,
+   "rod_length": 11.2,
+   "frac": 0.0,
+   "types": {
+    "knife": {
+     "angle": 332.83,
+     "rod_length": 22.0,
+     "frac": null,
+     "rel": -0.27,
+     "z": "back"
+    },
+    "sword": {
+     "angle": 332.72,
+     "rod_length": 45.5,
+     "frac": 0.18,
+     "rel": -0.38,
+     "z": "back"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     26.65,
+     47.88
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 23,
+    "slide": -0.5
+   },
+   "fist": []
+  },
+  "walk_d": {
+   "at": [
+    27.24,
+    49.34
+   ],
+   "angle": 332.25,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.494,
+   "rod": true,
+   "rod_length": 11.3,
+   "frac": 0.0,
+   "types": {
+    "knife": {
+     "angle": 332.81,
+     "rod_length": 22.6,
+     "frac": null,
+     "rel": 0.56,
+     "z": "back"
+    },
+    "sword": {
+     "angle": 331.89,
+     "rod_length": 32.0,
+     "frac": null,
+     "rel": -0.36,
+     "z": "back"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": 131.87,
+    "prox": [
+     27.75,
+     48.08
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 19,
+    "slide": -1.5
+   },
+   "fist": []
+  }
+ },
+ "palette": [
+  [
+   255,
+   231,
+   189
+  ],
+  [
+   90,
+   57,
+   41
+  ],
+  [
+   165,
+   107,
+   74
+  ],
+  [
+   6,
+   4,
+   10
+  ],
+  [
+   33,
+   8,
+   24
+  ],
+  [
+   189,
+   132,
+   82
+  ],
+  [
+   123,
+   82,
+   57
+  ],
+  [
+   49,
+   24,
+   33
+  ],
+  [
+   206,
+   165,
+   165
+  ],
+  [
+   66,
+   41,
+   41
+  ],
+  [
+   206,
+   148,
+   99
+  ],
+  [
+   239,
+   189,
+   140
+  ],
+  [
+   206,
+   115,
+   148
+  ],
+  [
+   148,
+   90,
+   66
+  ],
+  [
+   107,
+   74,
+   49
+  ],
+  [
+   222,
+   173,
+   115
+  ]
+ ],
+ "hand_colours": [
+  [
+   222,
+   173,
+   115
+  ],
+  [
+   206,
+   148,
+   99
+  ],
+  [
+   189,
+   132,
+   82
+  ]
+ ],
+ "k": {
+  "a1": {
+   "k": 3.3684,
+   "why": "the model's heights (the median of 9 keys: x1.031 the guide's scale)",
+   "pieces": {
+    "CAST": 1,
+    "DEFEND": 1,
+    "DOWN": 3,
+    "HURT": 1,
+    "KNEEL": 1,
+    "READY": 1,
+    "READY_GAUGE": 1,
+    "VICTORY": 1,
+    "VICTORY_B": 1
+   },
+   "specks": 6
+  },
+  "a1+fix01": {
+   "k": 4.1259,
+   "why": "a1's render px per guide px (its keys x1.049 the model's heights)",
+   "pieces": {
+    "CAST": 1
+   },
+   "specks": 1
+  },
+  "c": {
+   "k": 3.3684,
+   "why": "a1's render px per guide px (its keys x0.967 the model's heights)",
+   "pieces": {
+    "MV_CUT_K1": 1,
+    "MV_CUT_K2": 1,
+    "MV_CUT_K3": 1,
+    "MV_LASH_K1": 1,
+    "MV_LASH_K2": 1,
+    "MV_LASH_K3": 1,
+    "MV_RAKE_K1": 1,
+    "MV_RAKE_K2": 1,
+    "MV_RAKE_K3": 1
+   },
+   "specks": 4
+  },
+  "c+fix01": {
+   "k": 3.8571,
+   "why": "the sheet's own size: its keys are x0.935 sheet A's against the model",
+   "pieces": {
+    "MV_LASH_K1": 1
+   },
+   "specks": 3
+  },
+  "d": {
+   "k": 5.0526,
+   "why": "a1's render px per guide px (its keys x1.044 the model's heights)",
+   "pieces": {
+    "CHANT_B": 1,
+    "EVADE": 1,
+    "ITEM": 1,
+    "OFFHAND": 1
+   },
+   "specks": 3
+  },
+  "w": {
+   "k": 5.4098,
+   "why": "the sheet's own size: its keys are x1.071 sheet A's against the model",
+   "pieces": {
+    "WALK_A": 1,
+    "WALK_B": 1,
+    "WALK_C": 1,
+    "WALK_D": 1
+   },
+   "specks": 1
+  }
+ },
+ "old_ready_height": 71,
+ "native_heights": {
+  "ready": 74,
+  "hurt": 73,
+  "down": 26,
+  "victory": 70,
+  "kneel": 58,
+  "ready_gauge": 66,
+  "victory_b": 73,
+  "defend": 63,
+  "cast": 73,
+  "mv_lash_k2": 64,
+  "mv_lash_k3": 68,
+  "mv_cut_k1": 67,
+  "mv_cut_k2": 75,
+  "mv_cut_k3": 75,
+  "mv_rake_k1": 67,
+  "mv_rake_k2": 65,
+  "mv_rake_k3": 66,
+  "mv_lash_k1": 66,
+  "offhand": 69,
+  "chant_b": 70,
+  "item": 72,
+  "evade": 73,
+  "walk_a": 69,
+  "walk_b": 71,
+  "walk_c": 70,
+  "walk_d": 71
+ },
+ "bare": {
+  "ready": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    73,
+    74
+   ],
+   "drift": 0.0,
+   "gap": 0.48,
+   "at": [
+    6.43,
+    38.21
+   ]
+  },
+  "hurt": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    73,
+    73
+   ]
+  },
+  "down": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    26,
+    26
+   ],
+   "drift": 0.0,
+   "gap": 7.71,
+   "at": [
+    19.24,
+    30.71
+   ]
+  },
+  "victory": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    70,
+    70
+   ],
+   "drift": 0.0,
+   "gap": 1.68,
+   "at": [
+    5.66,
+    3.24
+   ]
+  },
+  "kneel": {
+   "shift": [
+    0,
+    -1
+   ],
+   "height": [
+    58,
+    58
+   ],
+   "drift": 0.0,
+   "gap": 0.71,
+   "at": [
+    4.58,
+    25.41
+   ]
+  },
+  "ready_gauge": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    67,
+    66
+   ],
+   "drift": 0.0,
+   "gap": 0.72,
+   "at": [
+    7.25,
+    9.32
+   ]
+  },
+  "victory_b": {
+   "shift": [
+    -1,
+    0
+   ],
+   "height": [
+    73,
+    73
+   ],
+   "drift": 0.0,
+   "gap": 0.35,
+   "at": [
+    6.9,
+    25.66
+   ]
+  },
+  "defend": {
+   "shift": [
+    -1,
+    0
+   ],
+   "height": [
+    63,
+    63
+   ],
+   "drift": 0.0,
+   "gap": 0.64,
+   "at": [
+    7.5,
+    27.6
+   ]
+  },
+  "cast": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    73,
+    73
+   ],
+   "drift": 0.0,
+   "gap": 0.35,
+   "at": [
+    6.21,
+    50.28
+   ]
+  },
+  "mv_lash_k2": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    64,
+    64
+   ],
+   "drift": 1.0,
+   "gap": 0.29,
+   "at": [
+    3.28,
+    21.92
+   ]
+  },
+  "mv_lash_k3": {
+   "shift": [
+    -1,
+    0
+   ],
+   "height": [
+    68,
+    68
+   ],
+   "drift": 1.0,
+   "gap": 0.29,
+   "at": [
+    3.06,
+    52.28
+   ]
+  },
+  "mv_cut_k1": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    66,
+    67
+   ],
+   "drift": 3.61,
+   "gap": 2.49,
+   "at": [
+    62.35,
+    35.19
+   ],
+   "flag": true
+  },
+  "mv_cut_k2": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    75,
+    75
+   ],
+   "drift": 0.0,
+   "gap": 0.33,
+   "at": [
+    22.7,
+    22.87
+   ]
+  },
+  "mv_cut_k3": {
+   "shift": [
+    0,
+    -1
+   ],
+   "height": [
+    76,
+    75
+   ],
+   "drift": 0.0,
+   "gap": 0.17,
+   "at": [
+    18.85,
+    4.07
+   ]
+  },
+  "mv_rake_k1": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    67,
+    67
+   ]
+  },
+  "mv_rake_k2": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    64,
+    65
+   ]
+  },
+  "mv_rake_k3": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    66,
+    66
+   ]
+  },
+  "mv_lash_k1": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    65,
+    66
+   ],
+   "drift": 0.0,
+   "gap": 0.43,
+   "at": [
+    14.35,
+    9.75
+   ]
+  },
+  "offhand": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    69,
+    69
+   ],
+   "drift": 0.0,
+   "gap": 0.53,
+   "at": [
+    62.4,
+    15.35
+   ]
+  },
+  "chant_b": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    69,
+    70
+   ],
+   "drift": 0.0,
+   "gap": 0.65,
+   "at": [
+    5.2,
+    33.62
+   ]
+  },
+  "item": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    72,
+    72
+   ],
+   "drift": 0.0,
+   "gap": 0.51,
+   "at": [
+    4.45,
+    35.77
+   ]
+  },
+  "evade": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    72,
+    73
+   ],
+   "drift": 0.0,
+   "gap": 0.68,
+   "at": [
+    5.09,
+    36.33
+   ]
+  },
+  "walk_a": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    68,
+    69
+   ],
+   "drift": 0.0,
+   "gap": 0.45,
+   "at": [
+    3.57,
+    43.13
+   ]
+  },
+  "walk_b": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    71,
+    71
+   ],
+   "drift": 0.0,
+   "gap": 0.59,
+   "at": [
+    3.37,
+    45.46
+   ]
+  },
+  "walk_c": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    69,
+    70
+   ],
+   "drift": 0.0,
+   "gap": 0.54,
+   "at": [
+    6.76,
+    42.48
+   ]
+  },
+  "walk_d": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    71,
+    71
+   ],
+   "drift": 0.0,
+   "gap": 0.1,
+   "at": [
+    3.91,
+    45.04
+   ]
+  }
+ },
+ "rod_scheme": {
+  "base": "nunchaku",
+  "form": "newclass",
+  "groups": [
+   "nunchaku",
+   "knife",
+   "sword"
+  ],
+  "fallback_group": "knife",
+  "chain": true
+ },
+ "moves": [
+  "lash",
+  "cut",
+  "rake"
+ ]
+}

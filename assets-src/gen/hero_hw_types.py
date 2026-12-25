@@ -425,6 +425,11 @@ HEAVY_MID = 0.15
 
 MID_KEYS_MIN = 3    # a shared-rod class's kept copy: fewer keys showing the fist's place give the rule's `mid`
 
+def HW_fist(cell, g):
+    from gen import hero_hw as HW
+    return HW.fist_patch(cell, g)
+
+
 def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols, log: list[str],
                 base: str = "sword", scheme: dict | None = None) -> tuple[dict, dict[str, np.ndarray]]:
     """The atlas side of the hold of a class imported with type rod copies: (the sheet's `bladeHold` without
@@ -542,6 +547,26 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
             for name in layers:
                 if rows[name][n]["z"] == "front" and n in masks:
                     rows[name][n]["over"] = True
+    # factory task tf-dhbq: the recipe's `types_z` on a derived group (no copy to read a layer from): its row's layer
+    # on a key, the base rod's left as drawn (the landsknecht's VICTORY_B: the pole behind the head, the heavy
+    # group, which also holds every weapon outside its move's families, in front)
+    for name, keys in sorted(((scheme or {}).get("group_z") or {}).items()):
+        for n, z in sorted(keys.items()):
+            if (name, n) in own and z in ("front", "back"):
+                continue      # tf-k5ii: the key's rod drawing is this group's own (`key_groups`): hero_hw.py set its row
+            if name not in shared or n not in rows[name] or (name, n) in own or z not in ("front", "back"):
+                raise SystemExit(f"hero_hw_types: {cls}: `types_z` {name}.{n}: {z}: not a derived group's row (or not front / back)")
+            row = rows[name][n]
+            row["z"] = z
+            row.pop("over", None)
+            if z == "front" and n not in masks:
+                gf = {**grips[n], "z": "front"}      # the fist cut as a front grip's (as the layer rule's, above)
+                m = _over(frames[n], {**gf, "fist": HW_fist(frames[n], gf)}, hand_cols)
+                if m.any():
+                    masks[n] = m
+            if z == "front" and n in masks:
+                row["over"] = True
+            log.append(f"{cls}/{n}: {name}: held {z} (the recipe's `types_z`; the base rod's layer is {grips[n]['z']})")
     missing = [n for n in names if n in grips and "drop" not in grips[n] and any(n not in r for r in rows.values())]
     if missing:
         raise SystemExit(f"hero_hw_types: {cls}: frames without a row for every group: {missing}")

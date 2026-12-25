@@ -440,7 +440,6 @@ weaponHands:
       idle: {weaponHand: lead}
       attack_core: {weaponHand: lead}
       attack_mv_lash: {weaponHand: lead}
-      attack_mv_cut: {weaponHand: lead}
       attack_mv_rake: {weaponHand: lead}
       cast: {weaponHand: lead}
       kneel: {weaponHand: lead}
@@ -460,7 +459,6 @@ weaponHands:
       idle: {weaponHand: lead}
       attack_core: {weaponHand: lead}
       attack_mv_lash: {weaponHand: lead}
-      attack_mv_cut: {weaponHand: lead}
       attack_mv_rake: {weaponHand: lead}
       attack_mv_command: {weaponHand: lead}
       cast: {weaponHand: lead}
@@ -1763,7 +1761,7 @@ classFamilies:
 # berserker, the beastmaster pair and the gravity pair; every other variant class waits for its sheet. A move's `families` may be the literal `any` (every family).
 # RA2 (plan 5.2, E4 to E6), for a class with a row only:
 # - `projectile: {sprite, fromStep, returns?, tether?}`: `sprite` is a name of `projectiles.sprites` below (arrow,
-#   shot) or `weapon` (the equipped weapon's own sprite, turned to point along its travel). It leaves as step
+#   bolt, shot; the weapon's family may fly its own, `projectiles.families`) or `weapon` (the equipped weapon's own sprite, turned to point along its travel). It leaves as step
 #   `fromStep` starts, flies to the target, and an effect on `step: arrival` lands when it gets there; when that is
 #   the move's first effect the action resolves on arrival. While a `weapon` projectile is away the hero's overlay is
 #   hidden: `returns: true` flies it back to the hand, else it is back when the hero next stands at READY.
@@ -2810,11 +2808,19 @@ places:
 # Pass RA E4 (docs/REMIX_ATTACK_PLAN.md 5.2): projectiles. `speed`: screen px a 60 fps frame; a flight lasts at least
 # `minFrames`. `sprites`: the drawn ones, a bar of `length` x `width` native px along the travel, its leading `head`
 # px in the second colour (the arrow: a shaft and its point; the shot: a bright pellet). `tether`: the line from the
-# hand to a tethered projectile. These are placeholders drawn by code until the art pass gives them sprites.
+# hand to a tethered projectile.
+# Factory bead tf-dzs (2026-12-24): the drawn sprites. `glyph`: the sprite's key in the battle-fx atlas (drawn by
+# assets-src/fx/glyphs_shots.py, pointing along +x, turned along the travel); the bar is what shows without the atlas.
+# `families`: the sprite a weapon of that family flies, whichever drawn sprite its move names (a crossbow flies the
+# bolt, a gun the shot; never in place of `weapon`). `flash`: the muzzle flash, `glyph`'s frames for `frames` frames
+# each, at the point the projectile leaves from, as it leaves a weapon of one of `families`.
 projectiles:
   speed: 40
   minFrames: 6
   sprites:
-    arrow: {length: 14, width: 1, head: 3, colours: ["#c8a868", "#f0f0f8"]}
-    shot: {length: 3, width: 2, head: 1, colours: ["#f8d870", "#ffffff"]}
+    arrow: {length: 14, width: 1, head: 3, colours: ["#c8a868", "#f0f0f8"], glyph: shot_arrow.shot}
+    bolt: {length: 10, width: 1, head: 3, colours: ["#a87840", "#f0f0f8"], glyph: shot_bolt.shot}
+    shot: {length: 3, width: 2, head: 1, colours: ["#f8d870", "#ffffff"], glyph: shot_ball.shot}
+  families: {crossbow: bolt, musket: shot, gun: shot, pistol: shot}
+  flash: {glyph: muzzle.shot, frames: 3, families: [musket, gun, pistol]}
   tether: {width: 1, colour: "#b8b8c8"}

@@ -22,6 +22,9 @@ changes its own key only. A key from a bare copy needs no `clean` row.
 The check (`report`, kept in the sheet's `bare` table and logged): `shift` the whole-figure shift, `drift` how far the
 fist region's own best shift is from it (the arm redrawn elsewhere), `gap` the distance from the moved grip to the
 nearest hand-coloured px of the bare figure. `drift` or `gap` over LIMIT px is flagged (`flag: true`).
+`bare_hand_colours: [[r, g, b], ...]` in the class's recipe, hand-set: tones the fist is drawn in that are not hand
+colours (the plague doctor's glove shadow is the coat's shadow too). They count for `gap` only, never for a grip's fit:
+set it when a FLAG's grip is seen to lie on the drawn fist (see `check_colours`).
 """
 from __future__ import annotations
 
@@ -114,6 +117,12 @@ def wide_key(rec: dict, o: dict, key: str) -> bool:
     REACH's bound, RA-I-110)."""
     w = o.get("wide")
     return bool(rec.get("shared_rod")) or w is True or key in (w or ())
+
+
+def check_colours(rec: dict) -> list:
+    """The colours `swap` measures `gap` to: the class's hand colours and its hand-set `bare_hand_colours` (tones
+    the fist shares with the clothes, so the hand fitter must not take them)."""
+    return list(rec.get("hand_colours") or []) + list(rec.get("bare_hand_colours") or [])
 
 
 def swap(cls: str, name: str, figs: dict, bare: np.ndarray, grips: dict, hand_cols, log: list[str],

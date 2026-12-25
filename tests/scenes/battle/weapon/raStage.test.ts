@@ -70,9 +70,9 @@ beforeAll(async () => { await loadRealRegistries(); setClassCopies(CLASSES); });
 describe('pass RA E4: the pure parts of a projectile', () => {
   const P = MOTION.projectiles!;
 
-  it('the live data: 40 px a frame, at least 6 frames, an arrow and a shot drawn from data', () => {
-    expect([P.speed, P.minFrames, Object.keys(P.sprites)]).toEqual([40, 6, ['arrow', 'shot']]);
-    expect(P.sprites.arrow).toEqual({ length: 14, width: 1, head: 3, colours: ['#c8a868', '#f0f0f8'] });
+  it('the live data: 40 px a frame, at least 6 frames, an arrow, a bolt and a shot drawn from data', () => {
+    expect([P.speed, P.minFrames, Object.keys(P.sprites)]).toEqual([40, 6, ['arrow', 'bolt', 'shot']]);
+    expect(P.sprites.arrow).toEqual({ length: 14, width: 1, head: 3, colours: ['#c8a868', '#f0f0f8'], glyph: 'shot_arrow.shot' });
   });
 
   it('a flight lasts its distance at the speed, never less than the minimum; its point is clamped to its ends', () => {
@@ -137,7 +137,7 @@ describe('pass RA E4: the projectiles validator', () => {
     const withSprite = (sprite: string): unknown => rawWithMoves({ hunter: { ...FIXTURE_MOVES.hunter,
       moves: { ...FIXTURE_MOVES.hunter.moves, shoot: { ...FIXTURE_MOVES.hunter.moves.shoot, projectile: { sprite, fromStep: 3 } } } } });
     for (const s of ['arrow', 'shot', 'weapon']) expect(() => validateWeaponMotion(withSprite(s)), s).not.toThrow();
-    expect(() => validateWeaponMotion(withSprite('knife'))).toThrow(/moves\.shoot\.projectile\.sprite: expected one of weapon, arrow, shot/);
+    expect(() => validateWeaponMotion(withSprite('knife'))).toThrow(/moves\.shoot\.projectile\.sprite: expected one of weapon, arrow, bolt, shot/);
     const { projectiles: _gone, ...rest } = withSprite('arrow') as Record<string, unknown>;
     expect(() => validateWeaponMotion(rest)).toThrow(/moves\.shoot\.projectile: needs the projectiles section/);
   });
