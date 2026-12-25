@@ -2703,7 +2703,9 @@ attackMoves:
   # fencer's guard (`sharedRod` guard: an object base).
   scholar_hero:
     fallback: prod
-    fallbackGroup: pole
+    # knife, not pole (factory task tf-icms, 2026-12-24): the Classic kit's knives and swords take the base rod's grips
+    # as drawn; on the pole rows the fist sat mid-shaft and swallowed a knife (H9)
+    fallbackGroup: knife
     rest: shown
     moves:
       gesture:
@@ -2720,7 +2722,9 @@ attackMoves:
         place: held
   sage_hero:
     fallback: prod
-    fallbackGroup: pole
+    # knife, not pole (factory task tf-icms, 2026-12-24): the Classic kit's knives and swords take the base rod's grips
+    # as drawn; on the pole rows the fist sat mid-shaft and swallowed a knife (H9)
+    fallbackGroup: knife
     rest: shown
     moves:
       raise_tome:

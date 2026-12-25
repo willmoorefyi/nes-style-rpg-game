@@ -480,7 +480,7 @@
      "rod_length": 9.8,
      "frac": null,
      "rel": -0.34,
-     "z": "back"
+     "z": "front"
     }
    },
    "fit": {
@@ -1978,7 +1978,7 @@
      "rod_length": 27.0,
      "frac": 0.353,
      "rel": 3.18,
-     "z": "back"
+     "z": "front"
     }
    },
    "fit": {

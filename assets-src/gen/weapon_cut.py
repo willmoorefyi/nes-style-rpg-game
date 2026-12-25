@@ -340,6 +340,30 @@ def shapes() -> dict[str, tuple[np.ndarray, tuple[float, float]]]:
     return out
 
 
+def chain_parts(img: np.ndarray, grip: tuple[float, float], c: dict):
+    """A `chain:` row's pieces of the level shape `img`: (handle, its grip, head with its chain end left, the chain's
+    px for the link's colours, the handle column the chain leaves at). A flail lies in a line: head, chain, handle,
+    split at fixed columns, the chain leaving the handle's far end. With `under: {from: [col, row], top, end}` (the
+    kusarigama, factory bead tf-cmc) the chain loops back under the handle to the weight: the px at col >= `col` and
+    row >= `row` are chain and weight, not handle; the head is its columns from row `top` down; the chain leaves
+    the handle at column `end`, behind the fist (the butt: a negative reach)."""
+    (h0, h1), (c0, c1) = c["handle"], c["head"]
+    u = c.get("under")
+    if not u:
+        return img[:, h0:h1].copy(), (grip[0] - h0, grip[1]), img[:, c0:c1][:, ::-1].copy(), img[:, c1:h0], 1.0
+    (col, row), top = u["from"], int(u.get("top", u["from"][1]))
+    if not (h0 <= col < h1 and col <= c0 < c1 <= img.shape[1] and row <= top < img.shape[0] and h0 <= u["end"] < h1):
+        raise SystemExit(f"weapon_cut: chain under {u}: outside the shape or the handle")
+    handle = img[:, h0:h1].copy()
+    handle[row:, col - h0:] = 0
+    head = img[top:, c0:c1][:, ::-1]
+    ys, xs = np.nonzero(head[..., 3])
+    if not len(ys) or not handle[..., 3].any():
+        raise SystemExit(f"weapon_cut: chain under {u}: an empty head or handle")
+    head = head[ys.min():ys.max() + 1, xs.min():xs.max() + 1].copy()
+    return handle, (grip[0] - h0, grip[1]), head, img[row:, c1:], float(u["end"] - h0) + 0.5
+
+
 def build_frames() -> tuple[dict, list[str]]:
     """{weapon id: {shape, standIn, frames: [(img, grip)] x 32, stone: [...]}} and the log."""
     from gen.items_family import families
@@ -387,9 +411,8 @@ def build_frames() -> tuple[dict, list[str]]:
         if w.get("chain") and not stand:         # pass RW: a flail as handle, chain and head (twoStick with a head): the
             (h0, h1), (c0, c1) = w["chain"]["handle"], w["chain"]["head"]   # shape's native columns; the whole flail
             whole = out[wid]                     # stays as the `drawn` set (the chain taut on a strike)
-            handle, hgrip = img[:, h0:h1].copy(), (grip[0] - h0, grip[1])
-            head, pivot = img[:, c0:c1][:, ::-1].copy(), (0.5, grip[1])     # mirrored: its chain end points left
-            mid = img[:, c1:h0]
+            handle, hgrip, head, mid, end = chain_parts(img, grip, w["chain"])
+            pivot = (0.5, grip[1]) if "under" not in w["chain"] else (0.5, float(np.nonzero(head[:, 0, 3])[0].mean()) + 0.5)
             cols = mid[mid[..., 3] > 0][:, :3] if (mid[..., 3] > 0).any() else img[img[..., 3] > 0][:, :3]
             uniq, n = np.unique(cols, axis=0, return_counts=True)
             lum = uniq @ np.array([0.3, 0.59, 0.11])
@@ -404,7 +427,7 @@ def build_frames() -> tuple[dict, list[str]]:
                         "drawn": whole["frames"], "drawnStone": whole["stone"],
                         "link": (link, (1.5, 1.5)), "linkStone": (stone(link), (1.5, 1.5)),
                         "head": turned(head, pivot), "headStone": turned(stone(head), pivot),
-                        "chain": {"reach": round(float(hgrip[0]) - 1, 1), "length": float(h1 - h0), "headLength": float(c1 - c0)}}
+                        "chain": {"reach": round(float(hgrip[0]) - end, 1), "length": float(h1 - h0), "headLength": float(head.shape[1])}}
         if w.get("drawn") and not stand:         # pass RW: the second sprite (a bow at full draw), about its own grip
             if w["drawn"] not in sh:
                 raise SystemExit(f"weapon_cut: {wid}: drawn: {w['drawn']} names a shape that is not drawn")
@@ -622,6 +645,26 @@ def selftest() -> list[str]:
     (n0, g0), (n1, g1) = (cut_shape(sheet, (0, 0, 96, 48), 8.0, "selftest", None, 0, 0, rows) for rows in (False, True))
     if not dark(n0) or dark(n1) or abs(g0[0] - g1[0]) > 0.01:
         fails.append(f"dot_rows: the dot is black without it ({dark(n0)}), wood with it ({not dark(n1)}), grip x {g0[0]} / {g1[0]}")
+    # factory bead tf-cmc: a `chain.under` row (the kusarigama): the chain's box leaves the handle, the head is the
+    # weight alone with its chain end left, the chain leaves the handle at `end`; a flail's row splits at columns
+    k = np.zeros((12, 22, 4), np.uint8)
+    k[2:5, 0:21] = (120, 70, 30, 255)            # the handle, the blade's end left
+    k[2:9, 0:3] = (200, 200, 210, 255)           # the blade, hanging down past the handle's rows
+    k[5:10, 18:21] = (40, 40, 40, 255)           # the chain down from the butt ...
+    k[9, 12:18] = (40, 40, 40, 255)              # ... and back under the handle
+    k[8:11, 8:12] = (150, 150, 160, 255)         # the weight
+    hd, hg, head, mid, end = chain_parts(k, (14.0, 3.5), {"handle": [0, 22], "head": [8, 12], "under": {"from": [4, 5], "top": 7, "end": 19}})
+    if hd[5:, 4:, 3].any() or not hd[8, 1, 3] or head.shape[:2] != (3, 4) or not mid[..., 3].any() or end != 19.5 or hg != (14.0, 3.5):
+        fails.append(f"chain under: the handle keeps the blade and loses the chain's box, the head is the 4 x 3 weight, end 19.5 (head {head.shape[:2]}, end {end})")
+    fh, fg, fhead, _mid, fend = chain_parts(k, (14.0, 3.5), {"handle": [6, 22], "head": [0, 3]})
+    if fh.shape[1] != 16 or fg != (8.0, 3.5) or fhead.shape[1] != 3 or fend != 1.0:
+        fails.append("chain: a flail's row splits at its columns, the chain at the handle's far end")
+    try:
+        chain_parts(k, (14.0, 3.5), {"handle": [0, 22], "head": [8, 12], "under": {"from": [4, 5], "top": 7, "end": 30}})
+        fails.append("chain under: an `end` outside the handle passed")
+    except SystemExit as e:
+        if "outside the shape or the handle" not in str(e):
+            fails.append(f"chain under: {e}")
     fails += WL.selftest() + WE.selftest()
     return fails
 
