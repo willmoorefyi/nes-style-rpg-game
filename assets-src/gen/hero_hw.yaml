@@ -10409,8 +10409,11 @@ rifleman:
   sheets: [A, C, D, W]
   types_z:
     # hand-set: the knife copies' layers on the same keys, in front as the base rod's
-    knife: {evade: front, mv_cut_k1: front, mv_cut_k2: front, mv_cut_k3: front, mv_kneel_fire_k1: front, mv_kneel_fire_k2: front,
-      mv_kneel_fire_k3: front, walk_a: front, walk_c: front}
+    # factory task tf-riim (2026-12-24, H9): KNEEL and OFFHAND too. The knife fist is drawn in front of the figure on both
+    # (on the front knee; before the pack's ring, where the knife copy is drawn over the ring), and the knife group's
+    # rows hold every weapon no move lists: behind the body a nunchaku's sticks were hidden. The long gun stays behind.
+    knife: {evade: front, kneel: front, mv_cut_k1: front, mv_cut_k2: front, mv_cut_k3: front, mv_kneel_fire_k1: front,
+      mv_kneel_fire_k2: front, mv_kneel_fire_k3: front, offhand: front, walk_a: front, walk_c: front}
 ronin:
   base: sword
   fallback_group: sword

@@ -4588,7 +4588,7 @@
    "id": "hw44-bare-itemcast-red_wizard"
   },
   "rifleman": {
-   "doc": "docs/REMIX_GEAR_PLAN.md",
+   "doc": "H9 on the knife group's rows (factory task tf-riim, 2026-12-24): KNEEL and OFFHAND in front (the fist on the front knee; before the pack's ring), their fists named for the over band; the cut's keys 1 to 3 in front as the recipe already said; layer hand-sets, the art unchanged",
    "entry": "da4bac5d9ddf0eeea76fb86c095c617dc7c8711d",
    "frames": {
     "atk_follow": "f35e1562.3af8a75a.a8ff73d5",
@@ -4633,8 +4633,8 @@
     "walk_c": "37b17d53.5e984e54.30062d4c",
     "walk_d": "5fa79816.5f627a29.7d28ab0d"
    },
-   "hold": "b49de5e89752b343af60fe7e58b82518e67ca717",
-   "id": "ra-rg-merge-rifleman"
+   "hold": "e786560177898ee3155d796cc4f4ed3ed64f7195",
+   "id": "tf-riim-rifleman"
   },
   "ronin": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
