@@ -69,8 +69,8 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "ranger": "d6aba062d49c940e0717595bbbca7bc3a5253b4baa5d9a779ea4efec287ead38",
                             "barbarian": "e2e6ff9783750c44e3359cd8a18133ee28f038a3c4ed36a1553050e46f3d479f",
                             "berserker": "a7d0994cf272a5070321671f2bd096a5b7f8489a4731c56d47f2cf9fa890b82c",
-                            "beastmaster": "002e8e10e6eae389e936043fe48831bba98778267f25e2eeb42be64d2755aa59",
-                            "summoner": "bd50158bc0e25983056051e99cd7d6c9bf766c4ad032e16025f80e05b5a45ecc",
+                            "beastmaster": "936bed4deb35be70de4c1cac3bad068c50e52e97555bbcc36b70eb7f28412983",   # RA-I-116: the unplayed cut left out
+                            "summoner": "bce3ec100b442fc92557dc93910a7768089195549bb284e846c1eb02f3556d45",   # RA-I-116: the unplayed cut left out
                             "arquebusier": "09447d134f0aea065206777a7195db01ae0e288e2160036dce07b4f6625dd172",
                             "rifleman": "c529d9188df1857bd808edb50f1b7e1c69c626b0f979d0d39a9d8b7783181cdb",
                             "ronin": "333b1a30251745f2eee9370302e7f279d1038bef6db0c2ae493633c32e32619b",
