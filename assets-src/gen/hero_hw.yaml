@@ -1465,6 +1465,7 @@ beastmaster:
   - [206, 148, 99]
   - [189, 132, 82]
   moves: [lash, cut, rake]
+  unplayed: [cut]   # RA-I-116: the ruling of 2026-12-22 took the cut from the class; sheet C keeps its figures, the import leaves them out
   palette:
   - [255, 231, 189]
   - [90, 57, 41]
@@ -11790,13 +11791,13 @@ summoner:
   form: newclass
   grips:   # hand-set layers (RA3 import), as the beastmaster's: the handle rods are too short to show where they lie
     cast: {z: front}        # the fist at the hip is in front of the robe: the copies' rods are drawn over it
-    mv_cut_k1: {z: front}   # the fist drawn back at the hip is in front of the mane: the sword copy's rod crosses over it
     mv_lash_k1: {z: front}  # the handle points up and back beside the hood, over the mane (the beastmaster's row)
   groups: [nunchaku, knife, pole, sword]
   hand_colours:
   - [214, 156, 107]
   - [231, 181, 132]
   moves: [lash, cut, rake, command]
+  unplayed: [cut]   # RA-I-116: as the beastmaster's (the ruling of 2026-12-22)
   palette:
   - [107, 66, 49]
   - [214, 156, 107]
