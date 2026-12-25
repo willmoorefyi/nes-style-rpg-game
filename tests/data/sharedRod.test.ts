@@ -36,7 +36,8 @@ describe('the shared rod: the rule (weapon-motion.yaml sharedRod)', () => {
       heavy: { mid: 0.2, guard },
       // RA-I-102: the short groups have a layer of their own where the base rod is behind the figure
       sword: { guard, layer: { reach: 22, show: 0.15 } },
-      knife: { guard, layer: { reach: 14, show: 0.15 } },
+      // 16 px / 0.2 since the follow-up of 2026-12-24: it lifts the landsknecht's VICTORY_B knife and moves no other row
+      knife: { guard, layer: { reach: 16, show: 0.2 } },
       fencing: { guard, layer: { reach: 22, show: 0.15 } },
       longgun: { mid: 0.3, level: ['idle', 'walk', 'walk4'], copy: ['musket', 'crossbow'] },
       bow: { mid: 0.5, upright: ['idle', 'walk', 'walk4'] },

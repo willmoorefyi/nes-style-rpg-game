@@ -3871,7 +3871,7 @@
    "id": "hw44-rg-knight"
   },
   "landsknecht": {
-   "doc": "shared-rod import (ruling 2026-12-21)",
+   "doc": "RA-I-102 follow-up (2026-12-24): VICTORY_B's hand-set dropped; the pole is behind the head as drawn, the short groups in front by the layer rule",
    "entry": "aa6f6b5c3b27aaa6298646ef4d99bbb0abd3007d",
    "frames": {
     "atk_follow": "01175f54.489bc867.a7a0aedd",
@@ -3904,14 +3904,14 @@
     "ready": "20605fd3.711da1fc.283b0498",
     "ready_gauge": "76e341e2.711da1fc.2a230a99",
     "victory": "0e9914c0.5c81969a.c2ec8c32",
-    "victory_b": "e9eac5c8.ad1b61a2.d667687f",
+    "victory_b": "e9eac5c8.711da1fc.d761c43d",
     "walk_a": "88c563e6.711da1fc.de569706",
     "walk_b": "49f51ade.711da1fc.ba6955b9",
     "walk_c": "7190497f.711da1fc.7d0b6c75",
     "walk_d": "2635f589.711da1fc.80f75226"
    },
-   "hold": "1f6d382f1458de3aad2631837b7c5d20d0040718",
-   "id": "ra-sr-landsknecht"
+   "hold": "7742e247bf4221c46489263b6ae829b6e309a776",
+   "id": "ra-i102-landsknecht"
   },
   "legionnaire": {
    "doc": "pass RA-F, second fix round: the legionnaire's CHANT_B and OFFHAND (D-fix_chant_b-offhand-v2) and WALK_C (W-fix_walk_c)",
