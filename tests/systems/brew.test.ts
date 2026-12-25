@@ -42,6 +42,7 @@ function purse(potions: number, gold: number): BrewPurse & { party: PartyManager
   return { flags: new GameFlags(), inventory, party };
 }
 const win = (flags: GameFlags, n: number): void => { for (let i = 0; i < n; i++) countBattleWon(flags); };
+const last = <T>(list: T[]): T | undefined => list[list.length - 1];
 const tick = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
 
 /** Matoya's cave with a party at her side: `eye` puts the crystal eye in the bag, `seen` sets the herb's flag. */
@@ -51,7 +52,7 @@ function cave(o: { potions?: number; gold?: number; eye?: boolean; seen?: boolea
   if (o.potions) h.game.inventory.add('potion', o.potions);
   if (o.eye) h.game.inventory.add('crystal_eye', 1);
   if (o.seen) h.game.gameFlags.set(SEEN);
-  const offer = (): PurchaseScene | undefined => h.game.scenes.register.mock.calls.filter((c) => c[0] === BREW_SCENE).at(-1)?.[1] as PurchaseScene | undefined;
+  const offer = (): PurchaseScene | undefined => last(h.game.scenes.register.mock.calls.filter((c) => c[0] === BREW_SCENE))?.[1] as PurchaseScene | undefined;
   return { ...h, offer, talk: () => h.actions.talk(h.entity('matoya')) };
 }
 
@@ -179,12 +180,12 @@ describe('Matoya in Remix: the brew after her lines', () => {
     h.offer()!.answer(true);
     await tick();
     expect([h.game.inventory.getQuantity('potion'), h.game.party.gold, h.game.inventory.getQuantity('hi_potion')]).toEqual([5, 2200, 1]);
-    expect(h.lines.at(-1)).toEqual(['You handed over 2 Potions and 1000 G.', 'You received a Hi-Potion!']);
+    expect(last(h.lines)).toEqual(['You handed over 2 Potions and 1000 G.', 'You received a Hi-Potion!']);
     expect(h.actions.runPending()).toBe(true);   // those lines closed: the offer again
     expect(h.offer()!.prompt).toContain('Bottles left: 4 of 5  Next batch: 20 more battles\nYou have: 5 Potions\nGold: 2200 G');
     h.offer()!.answer(false);
     await tick();
-    expect(h.lines.at(-1)).toEqual(['Another time, then.']);
+    expect(last(h.lines)).toEqual(['Another time, then.']);
     expect(h.actions.runPending()).toBe(false);
     expect([h.game.inventory.getQuantity('potion'), h.game.party.gold, h.game.inventory.getQuantity('hi_potion')]).toEqual([5, 2200, 1]);
   });
@@ -199,12 +200,12 @@ describe('Matoya in Remix: the brew after her lines', () => {
     }
     expect(h.game.inventory.getQuantity('hi_potion')).toBe(5);
     expect(h.actions.runPending()).toBe(true);   // after the fifth: the refusal, once
-    expect(h.lines.at(-1)).toEqual(['Matoya: The pot is empty. Win 20 more battles and the next batch of 5 will be ready.']);
+    expect(last(h.lines)).toEqual(['Matoya: The pot is empty. Win 20 more battles and the next batch of 5 will be ready.']);
     expect(h.actions.runPending()).toBe(false);
     win(h.game.gameFlags, 19);
     h.talk();
     h.actions.runPending();
-    expect(h.lines.at(-1)).toEqual(['Matoya: The pot is empty. Win 1 more battle and the next batch of 5 will be ready.']);
+    expect(last(h.lines)).toEqual(['Matoya: The pot is empty. Win 1 more battle and the next batch of 5 will be ready.']);
     win(h.game.gameFlags, 1);
     h.talk();
     h.actions.runPending();
@@ -215,16 +216,16 @@ describe('Matoya in Remix: the brew after her lines', () => {
     const few = cave({ potions: 1, gold: 5000, seen: true });
     few.talk();
     few.actions.runPending();
-    expect(few.lines.at(-1)).toEqual(['Matoya: A bottle takes 2 Potions and 1000 G (5 of 5 bottles left). You have only 1 Potion.']);
+    expect(last(few.lines)).toEqual(['Matoya: A bottle takes 2 Potions and 1000 G (5 of 5 bottles left). You have only 1 Potion.']);
     const poor = cave({ potions: 4, gold: 640, seen: true });
     poor.talk();
     poor.actions.runPending();
-    expect(poor.lines.at(-1)).toEqual(['Matoya: A bottle takes 2 Potions and 1000 G (5 of 5 bottles left). You have only 640 G.']);
+    expect(last(poor.lines)).toEqual(['Matoya: A bottle takes 2 Potions and 1000 G (5 of 5 bottles left). You have only 640 G.']);
     const full = cave({ potions: 4, gold: 5000, seen: true });
     full.game.inventory.add('hi_potion', 99);
     full.talk();
     full.actions.runPending();
-    expect(full.lines.at(-1)).toEqual(['You can\'t carry another Hi-Potion.']);
+    expect(last(full.lines)).toEqual(['You can\'t carry another Hi-Potion.']);
     for (const h of [few, poor, full]) expect(h.offer()).toBeUndefined();
   });
 
@@ -235,7 +236,7 @@ describe('Matoya in Remix: the brew after her lines', () => {
     h.game.party.spendGold(1);
     h.offer()!.answer(true);
     await tick();
-    expect(h.lines.at(-1)?.[0]).toMatch(/You have only 999 G\.$/);
+    expect(last(h.lines)?.[0]).toMatch(/You have only 999 G\.$/);
     expect(h.game.inventory.getQuantity('hi_potion')).toBe(0);
   });
 
