@@ -7643,6 +7643,8 @@ mystic_warrior:
   - [115, 82, 74]
   - [49, 33, 66]
   moves: [salute_sweep]
+  types_grip:   # hand-set (factory task tf-99cy): READY stands a spear upright by the pole rule and the salute's key 1 is upright as drawn; the bridge between them carried the sword rod's 56 degrees, so the spear tipped over and back for four frames. The pole's row on the bridge takes key 1's angle; the sword is as carried
+    pole: {mv_salute_sweep_b1: {angle: 90.0}}
   palette:
   - [57, 66, 99]
   - [49, 33, 66]
