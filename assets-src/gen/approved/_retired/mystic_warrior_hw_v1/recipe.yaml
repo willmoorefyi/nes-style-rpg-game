@@ -1,0 +1,156 @@
+mystic_warrior:
+  base: sword
+  fallback_group: sword
+  form: newclass
+  groups: [sword, heavy, pole]
+  hand_colours:   # hand-set (the last row): sheets W and C draw the weapon hand in a dark gauntlet, sheets A and D bare; the lock read only sheet A's skin, so every walk and attack grip stood off the drawn fist
+  - [239, 206, 165]
+  - [181, 140, 115]
+  - [115, 82, 74]
+  - [49, 33, 66]
+  moves: [salute_sweep]
+  palette:
+  - [57, 66, 99]
+  - [49, 33, 66]
+  - [140, 156, 181]
+  - [6, 4, 10]
+  - [239, 206, 165]
+  - [74, 156, 222]
+  - [123, 173, 189]
+  - [222, 231, 247]
+  - [156, 198, 231]
+  - [115, 206, 247]
+  - [107, 115, 148]
+  - [82, 90, 123]
+  - [181, 140, 115]
+  - [49, 90, 148]
+  - [115, 82, 74]
+  - [156, 165, 148]
+  renders:
+  - bare:
+      file: user_art/mystic_warrior/hw/hw-mystic_warrior-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 7c2137a72731baa4776e2e751148b24f227b425fdd1c8d1e86c394d49499b064
+    copies: []
+    file: user_art/mystic_warrior/hw/hw-mystic_warrior-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 315.3, DEFEND: 0.0, DOWN: 6.1, KNEEL: 190.0, READY: 45.5, READY_GAUGE: 135.6, VICTORY: 90.0, VICTORY_B: 165.5}
+    sha256: bc78728caf5f6302098ebd07b4557d5b12d966f5b3dcafdc28c52ac2d9acae19
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/mystic_warrior/hw/hw-mystic_warrior-c-bare.png
+      keys: [MV_SALUTE_SWEEP_K1, MV_SALUTE_SWEEP_K2, MV_SALUTE_SWEEP_K3]
+      sha256: 88224f3d3eb4eaab342131120469c63e2d395810d0dd2e0cac1739385cb3a44f
+    copies: []
+    file: user_art/mystic_warrior/hw/hw-mystic_warrior-c.png
+    job: c
+    key_copies:
+      MV_SALUTE_SWEEP_K1: []
+      MV_SALUTE_SWEEP_K2: []
+      MV_SALUTE_SWEEP_K3: []
+    layout:
+      boxes:
+        MV_SALUTE_SWEEP_K1: [6, 134, 506, 634]
+        MV_SALUTE_SWEEP_K2: [518, 134, 1018, 634]
+        MV_SALUTE_SWEEP_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_SALUTE_SWEEP_K1: front, MV_SALUTE_SWEEP_K2: front, MV_SALUTE_SWEEP_K3: front}
+      keys: [MV_SALUTE_SWEEP_K1, MV_SALUTE_SWEEP_K2, MV_SALUTE_SWEEP_K3]
+      model_heights: {MV_SALUTE_SWEEP_K1: 70, MV_SALUTE_SWEEP_K2: 65, MV_SALUTE_SWEEP_K3: 62}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_SALUTE_SWEEP_K1: 137.4, MV_SALUTE_SWEEP_K2: 332.2, MV_SALUTE_SWEEP_K3: 343.8}
+    sha256: 0b87bc5ad153579d34e39f3f54a71e022f2b854965c4a03766677e24f3b7c28f
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/mystic_warrior/hw/hw-mystic_warrior-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 302031e3e9b842854bc95708546a0d24c05bde9a609a27858fd821f81854ed12
+    copies: []
+    file: user_art/mystic_warrior/hw/hw-mystic_warrior-d.png
+    recolour: [[655, 1770, 712, 1950, [255, 0, 255]], [445, 1198, 465, 1232, [110, 200, 255]], [471, 1438, 498, 1466, [110, 200, 255]]]   # hand-set (ruling 2026-12-22): ITEM's rod stub under the shield's rim taken out of the rod drawing: the key holds no weapon (layout grips ITEM: none)
+    oversize: [OFFHAND, CHANT_B, ITEM, EVADE]   # hand-set: with the layout's key_scale: sheet D's figures are about 1.6x the cell
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: none, OFFHAND: front}   # hand-set (ruling 2026-12-22): the weapon is not drawn on ITEM: the weapon hand is behind the shield and only the rod's end shows under its rim, pointing through the floor
+      key_scale: {OFFHAND: 1.1, CHANT_B: 1.1, ITEM: 1.1, EVADE: 1.1}   # hand-set: the Gemini sheet D draws its four figures about 1.7x the size of sheets A and W (logged at render; the base class's sheet D is sized by its own heights, a promoted class's by sheet A's scale): sized to fit (`oversize`), then to sheet A's heights
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 320.0, EVADE: 27.4, ITEM: 270.0, OFFHAND: 36.3}
+    sha256: 38b7e0e6c7b20c12e6cc637d752fee72038229049db82cf6a0168b5441c884c8
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/mystic_warrior/hw/hw-mystic_warrior-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: fdd86ac1c777526e4d51b321cdbdc778e0dd098bfac7757eba7dd44397cef034
+    copies: []
+    file: user_art/mystic_warrior/hw/hw-mystic_warrior-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 329.9, WALK_B: 329.9, WALK_C: 329.7, WALK_D: 329.8}
+    sha256: 4306515449273f380c1b0577c24185e6beba000a2e547f9f9c45f32e1a1e49a2
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]

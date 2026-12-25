@@ -4118,7 +4118,7 @@
    "id": "hw44-bare-itemcast-monk"
   },
   "mystic_warrior": {
-   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
+   "doc": "factory task tf-99cy: the pole group's row on the salute sweep's first bridge takes key 1's upright angle (types_grip), so a spear no longer tips between READY and key 1; one bladeHold row, no pixel changed",
    "entry": "8df1081a48b01731be39c04ef0207364e74c05ba",
    "frames": {
     "atk_follow": "96b4e4b4.711da1fc.582b0cc6",
@@ -4157,8 +4157,8 @@
     "walk_c": "95b89af6.711da1fc.17cd3784",
     "walk_d": "57561f2c.711da1fc.38a853a1"
    },
-   "hold": "7bd7cb2401dcd98320c712e04b89b9edeacdfd31",
-   "id": "ra-rul-mystic_warrior"
+   "hold": "0ccd7b0980fafbe9f9cc6b6e1e692d503c540a62",
+   "id": "tf-99cy-mystic_warrior"
   },
   "necromancer": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
