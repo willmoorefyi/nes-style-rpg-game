@@ -11,7 +11,7 @@ cavern-earth-b4..b5.yaml: the crystal undercroft of the Rime Sovereign's old for
                    hall in the north; the Sovereign sits at the top of a one-cell dais stair (rule 37: met single
                    file), and the dais behind him leads east to the crystal's altar
 
-Pass S1 (S1-4b, docs/STEPS_ORIG_PLAN.md 4.2): the floors at FF1's size (B1-B5: cells >= 2,144, 28 chests, the mouth to
+Pass S1 (S1-4b, docs/STEPS_ORIG_PLAN.md 4.2): the floors at the original's size (B1-B5: cells >= 2,144, 28 chests, the mouth to
 the Sovereign 368-498 steps, the clear 905-1,225), chance 8/256.
 
 Classic pass tranche B (CS-L240+): on ClassicFloor (cavern_common.Floor, place type `earth_deep`: no more `ar_ice`).
@@ -80,7 +80,7 @@ def b4() -> Floor:
     r.chest("b4_drift_e", "hi_potion", "a Hi-Potion", 50, 22)
     r.chest("b4_pocket", "black_robe", "a Black Robe", 18, 22)
     r.chest("b4_stair", "soft", "a Soft", 50, 9)
-    r.chest("b4_drift_s", "phoenix_down", "a Phoenix Down", 34, 36)   # pass S1 (S1-4b): FF1's size, more chests
+    r.chest("b4_drift_s", "phoenix_down", "a Phoenix Down", 34, 36)   # pass S1 (S1-4b): the original's size, more chests
     r.chest("b4_icefall", "potion", "a Potion", 41, 41)
     # CS-L330 (rule 44): the frozen herald is gone; no people past the entryway
     print(r.write_earth("Cavern of Earth B4: the crystal ring round the buried keep, its true stair and false ward, "
@@ -131,7 +131,7 @@ def b5() -> Floor:
     r.floor_prop("rot_seep", 10, 26)
     r.chest("b5_drift_w", "phoenix_down", "a Phoenix Down", 10, 23)
     r.chest("b5_drift_e", "wizard_staff", "a Wizard Staff", 38, 24)
-    r.chest("b5_crevasse", "ether", "an Ether", 28, 11)       # pass S1 (S1-4b): FF1's size, more chests
+    r.chest("b5_crevasse", "ether", "an Ether", 28, 11)       # pass S1 (S1-4b): the original's size, more chests
     r.chest("b5_hoarfrost", "hi_potion", "a Hi-Potion", 27, 41)
     r.npcs.append({"id": "ert_d_lich", "sprite": "king", "tint": "#b9d4ec", "x": LICH[0], "y": LICH[1],
                    "hideIf": "EARTH_CAVE_COMPLETE", "dialog": [
@@ -145,10 +145,10 @@ def b5() -> Floor:
                    "dialog": ["A pale shade of the king kneels at the altar, his hands on a dull grey crystal."]})
     r.encounters_.append({"x": LICH[0], "y": LICH[1], "npc": "ert_d_lich",
                           "enemyIds": ["lich", "earth_elemental", "earth_elemental"], "flag": "EARTH_CAVE_COMPLETE",
-                          "isBoss": True, "postVictoryCutscene": "ert_lich_falls",
+                          "isBoss": True, "postVictoryCutscene": "ert_lich_falls", "preBattleMusic": "tension",
                           "message": "The Sovereign stands, and the cavern walls bulge: two shapes of living rock tear "
                                      "free to stand at his side."})
-    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U16): FF1's door rooms, unlocked
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U16): the original's door rooms, unlocked
     r.room("lich_hall", [(9, 3, 22, 13), (23, 4, 26, 8)], [(18, 14), (19, 14)])
     print(r.write_earth("Cavern of Earth B5: the cold approach round the west side to the throne hall; the dais stair "
                         "to the Sovereign, the crystal's altar behind him.",

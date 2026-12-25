@@ -35,7 +35,7 @@ describe('formatConciseResult with names containing spaces and dots', () => {
   });
 });
 
-describe('formatConciseResult: FF1 multi-hit, status rolls and waking (T4a)', () => {
+describe('formatConciseResult: the original\'s multi-hit, status rolls and waking (T4a)', () => {
   it('a multi-hit line shows the hit count', () => {
     expect(formatConciseResult(msgs('Monk hits Goblin for 18! (2 hits)'), 'Monk')).toBe('→ 18 to Goblin x2');
     expect(formatConciseResult(msgs('Monk hits Goblin for 30! (2 hits) Critical!', 'Goblin defeated!'), 'Monk'))

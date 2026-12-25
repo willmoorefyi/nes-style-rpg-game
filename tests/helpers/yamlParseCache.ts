@@ -6,8 +6,8 @@
  * through `v8.serialize` (which keeps undefined, NaN, shared anchors and key order). A text with any parse warning or
  * error, and a call with a reviver or options, always goes to the real `parse`, so warnings and throws are the real
  * ones. Every call returns a fresh object (no sharing between callers, as with the real parse).
- * Store: `FF_YAML_CACHE_DIR` (set by vite.config.ts to `<git common dir>/ff-cache/yaml-parse`, shared by every
- * worktree; an entry is a pure function of its key, so any worktree may write it); `FF_YAML_CACHE=off` turns it off.
+ * Store: `TF_YAML_CACHE_DIR` (set by vite.config.ts to `<git common dir>/ff-cache/yaml-parse`, shared by every
+ * worktree; an entry is a pure function of its key, so any worktree may write it); `TF_YAML_CACHE=off` turns it off.
  */
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
@@ -43,7 +43,7 @@ export function forgetMemo(): void {
   memoBytes = 0;
 }
 
-const DEFAULT_DIR = process.env.FF_YAML_CACHE === 'off' ? '' : (process.env.FF_YAML_CACHE_DIR ?? '');
+const DEFAULT_DIR = process.env.TF_YAML_CACHE === 'off' ? '' : (process.env.TF_YAML_CACHE_DIR ?? '');
 
 /** The real parse with the store `dir` in front of it ('' : no store). */
 export function cachedParse(src: string, dir: string): unknown {

@@ -239,7 +239,7 @@
   protect: [status, poison_stone, death, earth]
   attackStatus: [stun]
   specials: [{id: dazzle, rate: 0.25}]
-  # S1-5 retune (docs/STEPS_ORIG_PLAN.md, "S1-5 result"): hp 280 -> 240 (FF1 156), phase attack 90 -> 72 (FF1 76)
+  # S1-5 retune (docs/STEPS_ORIG_PLAN.md, "S1-5 result"): hp 280 -> 240 (the original 156), phase attack 90 -> 72 (the original 76)
   stats:
     hp: 240
     strength: 28
@@ -299,7 +299,7 @@
   num: 12
   tuned: true                # D4: keeps its tuned numbers
   description: "The knight who once guarded Cornelia's princess. Something in the old temple turned his oath to ash."
-  # S1-5 retune (docs/STEPS_ORIG_PLAN.md, "S1-5 result"): hp 360 -> 305 (FF1 106): act 1 after pass EQ's FF1 gear
+  # S1-5 retune (docs/STEPS_ORIG_PLAN.md, "S1-5 result"): hp 360 -> 305 (the original 106): act 1 after pass EQ's gear of the original
   stats:
     hp: 305
     strength: 15
@@ -334,7 +334,7 @@
   protect: [status, poison_stone, death]
   attackStatus: [stun]
   spells: [ice2, slp2, fast, lit2, hold, fir2, slow, slep]
-  # S1-5 retune (docs/STEPS_ORIG_PLAN.md, "S1-5 result"): phase attack 90 -> 74 (FF1 40)
+  # S1-5 retune (docs/STEPS_ORIG_PLAN.md, "S1-5 result"): phase attack 90 -> 74 (the original 40)
   stats:
     hp: 800
     strength: 20
@@ -2347,7 +2347,7 @@
   description: "A dragon dead too long to rest, its wings torn and its ribs bare. It still guards the trial it was set to guard."
   protect: [status, poison_stone, death, earth]
   attackStatus: [stun]
-  # S1-5 retune (docs/STEPS_ORIG_PLAN.md, "S1-5 result"): phase attack 95 -> 88 (FF1 56)
+  # S1-5 retune (docs/STEPS_ORIG_PLAN.md, "S1-5 result"): phase attack 95 -> 88 (the original 56)
   stats:
     hp: 268
     strength: 45
@@ -2628,7 +2628,7 @@
   description: "A crowned king in impossibly flowing robes. He saved his sinking kingdom by drowning it, and would save the world the same way."
   protect: [earth]
   specials: [{id: ink, rate: 0.25}]
-  # S1-5 retune (docs/STEPS_ORIG_PLAN.md, "S1-5 result"): defense 90 -> 105 (FF1 50)
+  # S1-5 retune (docs/STEPS_ORIG_PLAN.md, "S1-5 result"): defense 90 -> 105 (the original 50)
   stats:
     hp: 900
     strength: 40
@@ -3070,7 +3070,7 @@
   description: "An ancient war machine that still patrols the bridge of the sky fortress. Few who meet it walk away."
   protect: [status, poison_stone, death, earth]
   specials: [{id: nuclear, rate: 0.25}]
-  # S1-5 retune (docs/STEPS_ORIG_PLAN.md, "S1-5 result"): defense 80 -> 145 (FF1 80)
+  # S1-5 retune (docs/STEPS_ORIG_PLAN.md, "S1-5 result"): defense 80 -> 145 (the original 80)
   stats:
     hp: 1050
     strength: 102
@@ -3110,7 +3110,7 @@
   protect: [earth]
   statusWeak: [poison_stone]
   specials: [{id: thunder, rate: 0.125}, {id: poison, rate: 0.125}, {id: blizzard, rate: 0.125}, {id: blaze, rate: 0.125}]
-  # S1-5 retune (docs/STEPS_ORIG_PLAN.md, "S1-5 result"): hp 1000 -> 1100, defense 80 -> 112, phase attack 82 -> 100 (FF1 1000 / 80)
+  # S1-5 retune (docs/STEPS_ORIG_PLAN.md, "S1-5 result"): hp 1000 -> 1100, defense 80 -> 112, phase attack 82 -> 100 (the original 1000 / 80)
   stats:
     hp: 1100
     strength: 39

@@ -92,7 +92,7 @@ f1.boss({"id": "past_lich", "sprite": "old_man", "tint": "#9fc4e0", "x": 19, "y"
                     "the cold has had longer to grow."]},
         ["lich_2", "death_knight", "death_knight"], "PAST_LICH_DEFEATED", "pst_lich_falls",
         "The high seat cracks in two as he stands. Two knights in black plate step out of the walls to flank him.")
-# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U33): FF1's door rooms, unlocked
+# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U33): the original's door rooms, unlocked
 f1.room("lich_hall", [(13, 3, 26, 8)], [(19, 9), (20, 9)])
 # P3-05: nothing else says the second stair leads anywhere the first does not
 f1.look(22, 3, "A plaque under the brazier is worn smooth, but two lines can still be read: \"Two stairs, two "
@@ -153,9 +153,9 @@ f2.npcs += [
     ward("west", 4, 21, "PST_WARD_WEST", "pst_ward_west",
          ["A second acolyte kneels at the end of the west arm, its forehead to the floor.",
           "The kneeling acolyte has lifted its head toward the north arm."]),
-    chest("cross_west_cape", "procape", "a ProCape", 3, 28),       # pass CG-2 (C22): FF1's fire floor (was a Soft)
+    chest("cross_west_cape", "procape", "a ProCape", 3, 28),       # pass CG-2 (C22): the original's fire floor (was a Soft)
     chest("cross_east_ring", "pro_ring", "a ProRing", 33, 28),
-    chest("cross_east_katana", "katana", "a Katana", 41, 26),   # pass CG-2 (C21): FF1's fire floor
+    chest("cross_east_katana", "katana", "a Katana", 41, 26),   # pass CG-2 (C21): the original's fire floor
     chest("cross_south", "phoenix_down", "a Phoenix Down", 30, 38),
 ]
 f2.boss({"id": "past_ashen_queen", "sprite": "princess", "tint": "#c4663f", "x": 21, "y": 8,
@@ -165,7 +165,7 @@ f2.boss({"id": "past_ashen_queen", "sprite": "princess", "tint": "#c4663f", "x":
                     "Come and warm yourselves."]},
         ["ashen_queen_2", "rhyos"], "PAST_ASHEN_DEFEATED", "pst_ashen_falls",
         "Six arms unfold from her robe, and a horned lizard crawls out of the glowing stone beside her.")
-# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U34, U35): FF1's door rooms, unlocked
+# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U34, U35): the original's door rooms, unlocked
 f2.room("queen_hall", [(19, 3, 24, 13)], [(21, 14), (22, 14)])
 f2.room("cross_east", [(38, 17, 41, 26), (30, 19, 37, 24)], [(33, 25)])
 f2.look(20, 39, "Bones are stacked in the ossuary below, skull on skull, every one turned to face the stair up.")

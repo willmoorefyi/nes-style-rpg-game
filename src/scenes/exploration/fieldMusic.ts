@@ -1,5 +1,5 @@
 /**
- * Pass CG-5 (docs/CLASSIC_GAPS_PLAN.md 8): which track the field plays. NES FF1 picks the world map's track by vehicle
+ * Pass CG-5 (docs/CLASSIC_GAPS_PLAN.md 8): which track the field plays. The NES original picks the world map's track by vehicle
  * and every other map's by its tileset (facts §9); `assets/data/music-map.yaml` holds that table. One resolver decides:
  * the exploration scene calls `frame` on every free field frame and a track plays only when the resolved id changes,
  * so a take-off, a landing, a mode set by a restore and a load in a vehicle all switch the music. A cutscene's `music`

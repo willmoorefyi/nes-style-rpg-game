@@ -2,7 +2,7 @@
  * ELF-D's Marsh Cave and stage S5 (docs/WORLD_PLAN.md 3.2, 4.0.2, 4.2, 6.4, D-W14), on the compiled maps and the real
  * quest data: B1 is a loop with two stairs down, one to each half of B2; B2's halves never meet on B2; the east half's
  * ledge is a one-way pit to B3; B3's boss lies north-west of the arrival at a path of at least 40; the chest counts
- * (pass S1, S1-4a: B1 4, B2 7, B3 7, FF1's 18); no chest cuts off a way on from any arrival (the compiler's chokepoint check walks from one
+ * (pass S1, S1-4a: B1 4, B2 7, B3 7, the original's 18); no chest cuts off a way on from any arrival (the compiler's chokepoint check walks from one
  * entrance only, so B2 checks it here); the crown comes only from the guard's postVictoryCutscene; then the S5 walk
  * and proofs (a)-(c) in assume mode (`--stage S5`; (b) withholds the ship).
  */
@@ -87,7 +87,7 @@ describe('ELF-D: the Marsh Cave floors', () => {
     expect(b3.entrances?.boss).toBeDefined();
   });
 
-  it('pass S1 (S1-4a): every floor rolls FF1\'s dungeon chance, 8/256 per step, and the bier stays at (7, 4)', () => {
+  it('pass S1 (S1-4a): every floor rolls the original\'s dungeon chance, 8/256 per step, and the bier stays at (7, 4)', () => {
     for (const m of [b1, b2, b3]) expect((m as MapData & { encounterChance?: number }).encounterChance, m.id).toBe(8);
     const bier = b3.npcs.find((n) => n.id === 'elf_d_bier')!;
     expect([bier.x, bier.y]).toEqual([7, 4]);

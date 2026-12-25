@@ -1,5 +1,5 @@
 /**
- * FF1 item use (pass EQ, docs/EQUIP_ORIG_PLAN.md 7.3): a worn item with a `battleSpell` (the Zeus Gauntlet's LIT2, the
+ * The original's item use (pass EQ, docs/EQUIP_ORIG_PLAN.md 7.3): a worn item with a `battleSpell` (the Zeus Gauntlet's LIT2, the
  * Defender's RUSE, the White Shirt's INV2 ...) casts its spell from the battle Item command, for free and as often as
  * wanted. The command is a `magic` command carrying `viaItem`; `SpellExecutor` asks this module whether the cast may go
  * ahead (silence and charges; an item cast ignores both but needs the item still worn) and how to announce it.
@@ -29,7 +29,7 @@ export function wornCastCommand(actorId: string, item: ItemData, spell: SpellDat
 type Say = (text: string) => void;
 
 /**
- * Whether silence stops this cast (B8: a silenced caster loses the turn and spends nothing). Pass CG-1 (NES FF1, MECH:
+ * Whether silence stops this cast (B8: a silenced caster loses the turn and spends nothing). Pass CG-1 (the NES original, MECH:
  * "MUTE status prevents Item and Drink as well"): an item cast is stopped by silence too, and by the actor no longer
  * wearing the item.
  */

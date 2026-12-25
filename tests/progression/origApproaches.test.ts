@@ -1,7 +1,7 @@
 /**
- * FF1's approaches on the compiled world (docs/STEPS_ORIG_PLAN.md 5.3.5, D-S13): the verifier twin of `world.py`'s
+ * The original's approaches on the compiled world (docs/STEPS_ORIG_PLAN.md 5.3.5, D-S13): the verifier twin of `world.py`'s
  * `approaches` line. Every enforced leg of assets/data/orig-travel.yaml is in its window (check 1) and its last 8 steps
- * come from FF1's side, or from the game's own side where the record names one (`side:`; `compiledSide:` where the
+ * come from the original's side, or from the game's own side where the record names one (`side:`; `compiledSide:` where the
  * compiled objects turn the last steps, check 3). Check 4 (the
  * barrier is load-bearing) needs the spec's barrier cells and stays in `world.py` and `selftest_gates.py`.
  */
@@ -11,7 +11,7 @@ import { createQuestContext } from '../../src/progression/questProofs.js';
 import { legSteps, stepWindow } from '../../src/progression/travelMeasure.js';
 import { loadTravelTargets } from '../../src/progression/travelTargets.js';
 
-describe('FF1 approaches on the compiled world', () => {
+describe('the original\'s approaches on the compiled world', () => {
   const root = process.cwd();
   const targets = loadTravelTargets(root);
   const ctx = createQuestContext(loadQuestWorld({ root }));

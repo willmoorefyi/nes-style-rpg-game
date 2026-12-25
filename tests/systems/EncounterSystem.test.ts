@@ -53,7 +53,7 @@ describe('EncounterSystem: one roll per counted step (pass S1)', () => {
     expect(callback).toHaveBeenCalledTimes(2);
   });
 
-  it('a seeded walk of 25,600 steps at 10/256 gives about 1,000 battles (FF1 overworld: 25.6 steps each)', () => {
+  it('a seeded walk of 25,600 steps at 10/256 gives about 1,000 battles (the original\'s overworld: 25.6 steps each)', () => {
     const { callback } = make(seeded(7), 10 / 256);
     for (let i = 0; i < 25600; i++) events.emit('playerMove', { x: 1, y: 1 });
     expect(callback.mock.calls.length).toBeGreaterThan(900);

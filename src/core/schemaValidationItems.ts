@@ -1,6 +1,6 @@
 /**
  * Validator of items.yaml's records (moved out of schemaValidation.ts by pass EQ, docs/EQUIP_ORIG_PLAN.md 8, which
- * re-exports `validateItemData`). Pass EQ adds the `hands` slot and the FF1 effect fields `bonusVsFamily`, `element`,
+ * re-exports `validateItemData`). Pass EQ adds the `hands` slot and the original's effect fields `bonusVsFamily`, `element`,
  * `battleSpell` and `resist`.
  */
 import { ValidationError } from './validationPrimitives.js';
@@ -49,7 +49,7 @@ export function validateItemData(data: unknown): ItemData {
     (data.resist as unknown[]).forEach((e, i) => assertString(`ItemData.resist[${i}]`, e));
   }
   // pass RE1: the Remix trait fields
-  for (const k of ['drain', 'pierce']) if (data[k] !== undefined) assertNumber(`ItemData.${k}`, data[k]);
+  for (const k of ['drain', 'pierce', 'potency']) if (data[k] !== undefined) assertNumber(`ItemData.${k}`, data[k]);
   if (data.bonus !== undefined) {
     assertObject('ItemData.bonus', data.bonus);
     for (const [k, v] of Object.entries(data.bonus)) {

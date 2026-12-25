@@ -152,7 +152,7 @@ describe('questCurve: seeded battles along the witness walk (QUEST 6.4)', () => 
     expect(lv).toBeLessThanOrEqual(41);
   });
 
-  // An optional stage may be harder (FX-D integrator ruling, 2026-11-19): S31 holds the Warmech, FF1's optional
+  // An optional stage may be harder (FX-D integrator ruling, 2026-11-19): S31 holds the Warmech, the original's optional
   // terror, toughened in FX-B; the FX-D coasts moved its seeded wipes from 0.18 to 0.22, so optional stages got 0.3.
   // NW-5 (docs/NATURAL_WORLD_PLAN.md 16): on the NW world S31's witness sails the Aldi to the dwarves first (9.5
   // Aldi fights where pass W's walk had none), which drains the party's charges before the engine halls (this model

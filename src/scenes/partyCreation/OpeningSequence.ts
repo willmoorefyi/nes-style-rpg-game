@@ -19,8 +19,15 @@ export interface OpeningDeps {
   fadeIn: (ms: number) => Promise<void>;
   /** Show `assets/backgrounds/<image>.webp` full screen behind the dialog (dimmed by `opts.dim`), or clear it for null. */
   backdrop: (image: string | null, opts?: { dim?: number }) => Promise<void>;
+  /** A `music` step's track (docs/MUSIC_PLAN.md 14); a host without it skips the step. */
+  music?: (track: string) => void;
   flags: GameFlags;
   party: Character[];
+}
+
+/** What plays the opening's cues: the game's AudioManager (tests pass a mock). */
+export interface OpeningAudio {
+  playMusic(trackId: string): Promise<void> | void;
 }
 
 /**
@@ -32,8 +39,8 @@ export async function playOpening(deps: OpeningDeps, script: CutsceneScript | un
     console.error(`No "${OPENING_CUTSCENE}" cutscene in cutscenes.yaml; starting in the field`);
     return;
   }
-  const { showDialog, fadeOut, fadeIn, backdrop, flags, party } = deps;
-  await new CutsceneManager({ showDialog, fadeOut, fadeIn, backdrop, flags, party }).play(script);
+  const { showDialog, fadeOut, fadeIn, backdrop, music, flags, party } = deps;
+  await new CutsceneManager({ showDialog, fadeOut, fadeIn, backdrop, music, flags, party }).play(script);
 }
 
 /** A staged background as the opening shows it: no message window above, so its padded top band is cut off. */
@@ -94,8 +101,11 @@ export class OpeningSequence {
     }
   }
 
-  /** Play the opening; it ends on a black screen for the field to fade in from. */
-  async play(flags: GameFlags, party: Character[], reword: (text: string) => string = (t) => t): Promise<void> {
+  /**
+   * Play the opening; it ends on a black screen for the field to fade in from. A `music` step plays through `audio`
+   * and is not stopped here: the cue runs on until the exploration scene enters and starts the field's track.
+   */
+  async play(flags: GameFlags, party: Character[], reword: (text: string) => string = (t) => t, audio?: OpeningAudio): Promise<void> {
     await playOpening({
       showDialog: (text) => new Promise<void>((resolve) => {
         this.dialogManager.start([reword(text)]);   // pass RE1: Remix rewords the lines that count four heroes
@@ -104,6 +114,9 @@ export class OpeningSequence {
       fadeOut: (ms) => this.fade.fadeOut(ms),
       fadeIn: (ms) => this.fade.fadeIn(ms),
       backdrop: (image, opts) => this.showBackdrop(image, opts),
+      music: audio && ((track) => {
+        Promise.resolve(audio.playMusic(track)).catch((e) => console.error(`Opening music ${track} failed:`, e));
+      }),
       flags,
       party,
     });

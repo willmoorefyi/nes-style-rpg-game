@@ -35,7 +35,7 @@ THICKET = table([[("black_widow", 2, 4)], [("tarantula", 1, 2)], [("crawler", 1,
                  [("cobra", 1, 1), ("tarantula", 1, 1)], [("scorpion", 1, 1)]])
 HOLLOW = table([[("black_widow", 3, 5)], [("tarantula", 2, 3)], [("crawler", 2, 2)], [("scorpion", 1, 2)],
                 [("gigas_worm", 1, 1)]])
-# Site 8, the Gloam Caverns: undead and winged things (no FF1 bat enemy: the gargoyle is the band's flier)
+# Site 8, the Gloam Caverns: undead and winged things (no bat enemy of the original: the gargoyle is the band's flier)
 GLOAM_B1 = table([[("skeleton", 3, 4)], [("shadow", 1, 3)], [("ghoul", 2, 3)], [("gargoyle", 1, 2)], [("crawler", 1, 1)]])
 GLOAM_B2 = table([[("ghast", 2, 3)], [("shadow", 2, 2), ("ghast", 1, 1)], [("gray_ooze", 1, 2)], [("gargoyle", 2, 2)],
                   [("bloodbones", 1, 1)]])

@@ -1,5 +1,5 @@
 /**
- * Pass CG-8 (docs/CLASSIC_GAPS_PLAN.md 10; NES FF1, DIS bank_0B level-up: "Knights/Ninjas cap at 4 MP"): the Knight
+ * Pass CG-8 (docs/CLASSIC_GAPS_PLAN.md 10; the NES original, DIS bank_0B level-up: "Knights/Ninjas cap at 4 MP"): the Knight
  * and the Ninja hold at most 4 charges per spell level, every other caster 9; copy classes follow their source; a save
  * with more loads clamped.
  */

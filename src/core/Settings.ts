@@ -23,7 +23,7 @@ export const DEFAULT_MESSAGE_SPEED: MessageSpeed = 3;
 /** Mode 7 by default since M7-3 brought the near detail (D-M8); Top-down stays a Config option and `?mode7=0`. */
 export const DEFAULT_AIRSHIP_VIEW: AirshipView = 'mode7';
 
-/** Wait by default (the user's ruling: the FF6 pattern). */
+/** Wait by default (the user's ruling: the pattern of the 16-bit sequels). */
 export const DEFAULT_BATTLE_MODE: BattleMode = 'wait';
 
 let cache: GameSettings | null = null;

@@ -6,7 +6,7 @@ The sea folk's cloister, one floor above the nave. The stairwell from B3 comes u
 two-wide walk runs all the way round the garth, a sunken sea garden of kale beds under the tide, so either way round
 leads to the north-west stair room and its stair up to the grotto. Off the north walk, three narrow cells (two with
 chests, one with the tally of the last brother who stayed); off the south walk, the chapter house with the third
-chest. S1-4e (FF1's size): the infirmary east of the stair room, the ossuary below the chapter house and the
+chest. S1-4e (the original's size): the infirmary east of the stair room, the ossuary below the chapter house and the
 refectory off the west walk, each with a chest in a niche.
 
 Classic pass D: a ClassicFloor (shrine_common.Floor). The brothers' cells start on row 3 (CS-L287: a wall top over
@@ -39,7 +39,7 @@ def build() -> Floor:
         g.rect(x0, 23, x1, 23, "W")      # walk one row there, the house two; its door column stays open)
         g.rect(x0, 25, x1, 25, "W")
     g.rect(2, 11, 2, 14, "_")            # the stair room's flooded closet (a dead end)
-    # S1-4e: the cloister's outer rooms, at FF1's size
+    # S1-4e: the cloister's outer rooms, at the original's size
     g.rect(34, 21, 37, 22, "-")          # the stair room's east passage ...
     g.rect(38, 12, 45, 30, "-")          # ... to the infirmary
     g.rect(42, 10, 42, 11, "_")          # its north niche (a dead end)
@@ -72,12 +72,12 @@ def build() -> Floor:
         chest("b2_cell_w", "phoenix_down", "a Phoenix Down", 13, 3),
         chest("b2_cell_e", "opal_armlet", "an Opal Armlet", 23, 3),
         chest("b2_chapter_power", "power_gauntlet", "a Power Gauntlet", 24, 27),
-        chest("b2_infirmary_axe", "light_axe", "a Light Axe", 42, 10),               # pass CG-2 (C13): FF1's Sea Shrine B2
+        chest("b2_infirmary_axe", "light_axe", "a Light Axe", 42, 10),               # pass CG-2 (C13): the original's Sea Shrine B2
         chest("b2_ossuary_staff", "mage_staff", "a Mage Staff", 12, 38),   # pass CG-2 (C14)
         chest("b2_refectory", "cabin", "a Cabin", 2, 29),
         # CS-L330 (classic playtest 2026-12-12, rule 44): the drowned brother is gone; no people past the entryway
     ]
-    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U20, U21, U22, U23): FF1's door rooms, unlocked
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U20, U21, U22, U23): the original's door rooms, unlocked
     f.room("chapter_house", [(11, 25, 24, 27)], [(17, 24), (18, 24), (22, 28), (23, 28)])
     f.room("ossuary", [(12, 31, 33, 36), (12, 37, 12, 38)], [(22, 30), (23, 30)])
     f.room("infirmary", [(38, 12, 45, 30), (42, 10, 42, 11)], [(37, 21), (37, 22)])

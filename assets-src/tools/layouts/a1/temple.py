@@ -2,7 +2,7 @@
 
   python3 -I assets-src/tools/layouts/a1/temple.py && python3 -I assets-src/tools/build_map.py temple-of-fiends
 
-FF1's shape in our own words, at FF1's size (table 4.2: at least 473 walkable cells, 5+ chests, entrance to Garland
+The original's shape in our own words, at the original's size (table 4.2: at least 473 walkable cells, 5+ chests, entrance to Garland
 2-14 steps, the full clear 156-212): a corridor from the south door into a ring of galleries round the altar room,
 Garland in the altar room's doorway with the princess behind him, chest rooms at the four corners. The hour keeper's
 corner (the time gate to the past, PST) is a one-cell niche in the altar room's north wall.
@@ -32,7 +32,7 @@ CHESTS = [("chest_potion", "potion", "CHEST_TOF_POTION", "a Potion", 3, 4),
           ("chest_heal", "potion", "CHEST_TOF_HEAL", "a Potion", 40, 4),
           ("chest_cap", "cap", "CHEST_TOF_CAP", "a Cap", 1, 20),
           ("chest_rapier", "rapier", "CHEST_TOF_RAPIER", "a Rapier", 42, 20),
-          # pass CG-2: FF1's Mystic Key room (the Were and Rune swords), a locked treasury off the north gallery
+          # pass CG-2: the original's Mystic Key room (the Were and Rune swords), a locked treasury off the north gallery
           ("chest_were_sword", "were_sword", "CHEST_TOF_WERE_SWORD", "a Were Sword", 13, 9),
           ("chest_rune_sword", "rune_sword", "CHEST_TOF_RUNE_SWORD", "a Rune Sword", 16, 9)]
 
@@ -136,6 +136,7 @@ def people(r: ClassicFloor) -> None:
 
 def encounters_and_gates(r: ClassicFloor) -> None:
     r.encounters_ += [{"enemyIds": ["garland"], "flag": "GARLAND_DEFEATED", "isBoss": True, "message": GARLAND_MSG,
+                       "preBattleMusic": "tension",
                        "postVictoryCutscene": "garland_defeated", "x": x, "y": GARLAND[1],
                        **({"npc": "garland"} if x == 22 else {})} for x in (20, 22, 23)]
     gate = {"x": GATE[0], "y": GATE[1], "requiredItem": "lute",
@@ -144,11 +145,11 @@ def encounters_and_gates(r: ClassicFloor) -> None:
                 {"condition": "EARTH_CRYSTAL_LIT", "text": [
                     "The old man in the corner shakes his head. 'Not while any of the four lights is dark, and not without the princess's song.'"]},
                 {"text": ["The air in this corner is cold and still, and the floor stones are worn into a shallow ring."]}]}
-    # pass CG-2: the treasury's barred door, FF1's Mystic Key room
+    # pass CG-2: the treasury's barred door, the original's Mystic Key room
     r.gates += [gate, Room.door_gate(14, 12, "A door of black iron bars the treasury. Its lock is of curious, unrusted make.")]
 
 
-# PT3-R1 (docs/PLAYTEST_PT3_PLAN.md R1 table, L1 and U1-U4): FF1's door rooms, on the rooms the carve already has
+# PT3-R1 (docs/PLAYTEST_PT3_PLAN.md R1 table, L1 and U1-U4): the original's door rooms, on the rooms the carve already has
 ROOMS = [("treasury", [(13, 7, 16, 9), (14, 10, 14, 11)], [(14, 12)]),                # L1: the Mystic Key room (its gate above)
          ("north_west", [(2, 3, 9, 9)], [(7, 10), (8, 10)]),          # U1-U4: the four corner chest rooms
          ("north_east", [(34, 3, 41, 9)], [(35, 10), (36, 10)]),
@@ -175,7 +176,7 @@ def build() -> Path:
         r.room(rid, rects, doors)
     r.keep([(DOOR[0], y) for y in range(26, H)] + [(21, y) for y in range(25, 29)])   # the story route stays open
     ent = {"entry": [DOOR[0], H - 2], "time_gate": [GATE[0], GATE[1] + 1], "garland_front": [GARLAND[0], GARLAND[1] + 1]}
-    return r.write_classic("Temple of Fiends (pass S1: FF1's shape and size, docs/STEPS_ORIG_PLAN.md 5.4; classic pass "
+    return r.write_classic("Temple of Fiends (pass S1: the original's shape and size, docs/STEPS_ORIG_PLAN.md 5.4; classic pass "
                            "E: the ruin on the site construction path).", ent, chance=8, table=TABLE, backdrop="temple",
                            extra={"canSave": False, "contrast": CONTRAST})
 

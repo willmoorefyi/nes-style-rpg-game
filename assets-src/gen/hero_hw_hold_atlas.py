@@ -42,6 +42,9 @@ class HoldAtlas(Atlas):
         self.exempt = False
         self.hands = HN.load()
         self.anim: str | None = None          # the animation frame() composes in (None: unknown, the recorded grip)
+        # pass RA (bladeHold.ts `HoldVia`): {group, only?}, the fallback hold group the weapon is held by (a class with
+        # attack moves; hero_weapon_moves_visible.via_of); None: the family's own table, as a class without moves
+        self.via: dict | None = None
         import yaml
         from gen import hero_grip_float as GF     # pass RA3: a `place: float` class's weapon sits at its grip alone
         self.floats = GF.float_classes(yaml.safe_load((HD.DATA / "weapon-motion.yaml").read_text()) or {})
@@ -52,7 +55,7 @@ class HoldAtlas(Atlas):
         a = HN.hand_anim_of(self.hands, name, anim if anim is not None else self.anim)
         if cls in self.floats:
             return None
-        return HB.hold_for(self.entry(cls).get("bladeHold"), self.families.get(weapon) if weapon else None, name, a)
+        return HB.hold_for(self.entry(cls).get("bladeHold"), self.families.get(weapon) if weapon else None, name, a, self.via)
 
     def grip(self, cls: str, name: str, anim: str | None = None,
              weapon: str | None = None) -> tuple[dict | None, bool, str | None]:
@@ -94,7 +97,7 @@ class HoldAtlas(Atlas):
         if cls in self.floats:       # placeApart: the weapon's own anchor on the point; no hold, no ground rule
             return g["a"], (g["x"] - frames[g["a"]][4], g["y"] - frames[g["a"]][5]), "front", False, False
         foot = HD.foot_row(self.a, self.entry(cls))
-        held = HB.hold_place(self.entry(cls).get("bladeHold"), self.families.get(weapon), name, a)
+        held = HB.hold_place(self.entry(cls).get("bladeHold"), self.families.get(weapon), name, a, self.via)
         if held is not None:                           # HW-F: a hold row is placed by the row alone (placeHold)
             i, pos, moved = HBP.place_hold(g, held, frames, foot, None if self.exempt else self.rule)
             return i, pos, g["z"], False, moved

@@ -1,6 +1,6 @@
 /**
  * Party inventory for tracking items and quantities.
- * FF1-style: max 99 per item type.
+ * classic-style: max 99 per item type.
  */
 export class Inventory {
   private items = new Map<string, number>();

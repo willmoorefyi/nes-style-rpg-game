@@ -14,7 +14,7 @@ export function zoneAppliesTo(zone: Pick<EncounterZone, 'modes'>, mode: FieldMod
 interface ZoneTable { zone: EncounterZone; table: EncounterTable; p: number }
 
 /**
- * Random battles as FF1 rolls them (pass S1, docs/STEPS_ORIG_PLAN.md 5.1, D-S1): one independent roll per counted
+ * Random battles as the original rolls them (pass S1, docs/STEPS_ORIG_PLAN.md 5.1, D-S1): one independent roll per counted
  * step, a battle when `rng() < p x multiplier`, where p is the cell's zone's or the map's per-step probability
  * (`encounterProbability`: `encounterChance / 256`, else the legacy `encounterRate`'s 1 / mean). No countdown, no
  * minimum gap (D-S10). One rng draw per counted step, then the table's draws on a battle: deterministic for an

@@ -19,7 +19,7 @@ import type { BattleEffects } from '../BattleEffects.js';
 import type { BattleLayers } from '../BattleLayers.js';
 import type { ActionFx, StatusFx } from '../fx/index.js';
 import { clampHeroY } from '../heroBody.js';
-import { actionTargetIds, type StatusDiff } from '../presentedState.js';
+import { actionTargetIds, type StatusDiff, type TargetSource } from '../presentedState.js';
 import { compactResult } from '../TurnList.js';
 import { MoveStage } from '../weapon/moveStage.js';
 import { RemixMovePlayer } from './remixMovePlayer.js';
@@ -65,6 +65,15 @@ export const PLAIN_ENEMY_CONTACT = 12;
 /** The motion of a missed Fight (the stage gives it 30 frames): straight in, straight back. */
 const MISS_STYLE: AttackStyle = 'dash';
 
+/**
+ * Who is alive as the screen shows it. The machine resolved the action before it took the stage, so the live state
+ * already has its dead: a target the action kills is still standing on screen and still gets the action's effect.
+ */
+function shownAlive(display: BattleDisplayManager): TargetSource {
+  const hp = (list: readonly { hp: number }[]): { currentHp: number }[] => list.map((a) => ({ currentHp: a.hp }));
+  return { allParty: hp(display.presented.party), allEnemies: hp(display.presented.enemies) };
+}
+
 export class RemixStage {
   private now: Playing | null = null;
   private readonly moves: RemixMovePlayer;
@@ -103,7 +112,7 @@ export class RemixStage {
     this.now = {
       action, info, result: actionResult(action), diff, motion, t: 0, total, actor, target, style, advance,
       home: { x: actor?.x ?? 0, y: actor?.y ?? 0 }, last: { dx: 0, dy: 0, pose: 'ready' },
-      targetIds: actionTargetIds(info, battle, spells.find((s) => s.id === info.spellId)?.targeting),
+      targetIds: actionTargetIds(info, shownAlive(display), spells.find((s) => s.id === info.spellId)?.targeting),
       reach: motion === 'melee' && actor ? measureReach(actor, target) : { dx: 0, dy: 0 },
       presentAt: motion === 'none' ? 0 : null, presented: false,
       enemyIndex: action.isEnemy && actor ? display.enemySprites.indexOf(actor) : -1, fxStarted: false, moved,

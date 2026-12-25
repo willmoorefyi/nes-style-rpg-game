@@ -68,7 +68,7 @@ def build() -> Floor:
         chest("b2_spur", "opal_armlet", "an Opal Armlet", 42, 18),
         chest("b2_south", "hi_potion", "a Hi-Potion", 2, 26),
         chest("b2_hall", "ice_brand", "an Ice Brand", 17, 5),
-        chest("b2_arrival", "potion", "a Potion", 13, 33),          # pass S1 (S1-4c): FF1's size, more chests
+        chest("b2_arrival", "potion", "a Potion", 13, 33),          # pass S1 (S1-4c): the original's size, more chests
         # CS-L330 (classic playtest 2026-12-12, rule 44): Hesk the ice-cutter no longer sits here. The shelf itself
         # answers (a talk-only target on its west cell, gone once it breaks); Brannoc in B1's arrival room tells
         # where to strike.

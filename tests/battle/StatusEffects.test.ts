@@ -152,7 +152,7 @@ describe('StatusTracker', () => {
   });
 });
 
-describe('helpless and the wake rule (FF1, EB-5)', () => {
+describe('helpless and the wake rule (the original, EB-5)', () => {
   function subject(hp: number, tracker = new StatusTracker()) {
     let cur = hp;
     return { name: 'X', maxHp: 100, tracker, fallText: 'fell!', getHp: () => cur, setHp: (v: number) => { cur = v; } };

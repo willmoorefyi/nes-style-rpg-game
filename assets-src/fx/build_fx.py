@@ -32,11 +32,12 @@ SCALE = 2
 PAGE_W = 512  # native px per atlas row
 PAD = 1
 
-# Keys the status overlays and icons use (pass F's Fe), whatever the spell table names.
+# Keys the status overlays and icons use (pass F's Fe) and the projectile sprites (glyphs_shots.py), whatever the
+# spell table names.
 ALWAYS: set[tuple[str, str]] = {
     ("z", "sleep"), ("star", "stun"), ("spark", "stun"), ("bubble", "poison"), ("ink", "blind"), ("sweat", "ether"),
     ("sparkle", "ice"), ("skull", "fear"), ("glint", "holy"), ("dust", "dust"),
-    *((name, "icon") for name, spec in G.GLYPHS.items() if spec.fixed == "icon"),
+    *((name, spec.fixed) for name, spec in G.GLYPHS.items() if spec.fixed in ("icon", "shot")),
 }
 
 

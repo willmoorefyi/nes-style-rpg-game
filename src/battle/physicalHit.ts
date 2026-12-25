@@ -65,5 +65,5 @@ export function executeEnemyAttack(deps: PhysicalHitDeps, enemyId: string, targe
   deps.say(attackLine(enemy.displayName, hero.name, result));
   deps.damage({ targetId, damage: result.damage, isHeal: false, isCrit: result.critical });
   if (hero.currentHp <= 0) return deps.say(`${hero.name} fell!`);
-  applyAttackStatus(enemy, hero, result.hitsLanded, deps.rng, deps.say);   // pass CG-3: FF1's touch statuses
+  applyAttackStatus(enemy, hero, result.hitsLanded, deps.rng, deps.say);   // pass CG-3: the original's touch statuses
 }

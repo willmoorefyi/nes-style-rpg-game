@@ -24,6 +24,8 @@ Per `<class>@hw` frame with a grip (bridges and aliases included), with the long
                      the review twins' placement) shows less than 25 % and fewer than 12 of its px outside the body,
                      or less than 10 % (hero_weapon_visible.py; px under the fist and, behind the body, its dark
                      outline on the body's rim do not count; planted holds, drop and stowed frames exempt)
+                     a class with attack moves: held by its fallback group's rows where the game holds it so, and
+                     the frames of the move the weapon plays judged too (hero_weapon_moves_visible.py)
 `--sheet DIR` writes each flagged frame, composited at x4 with its hand model drawn (fist, forearm), into DIR.
 """
 from __future__ import annotations

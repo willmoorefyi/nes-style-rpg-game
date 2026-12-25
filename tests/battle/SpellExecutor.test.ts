@@ -103,7 +103,7 @@ describe('SpellExecutor — WP2 new spell effects', () => {
   });
 
   describe('buff_speed (FAST)', () => {
-    it('raises the target\'s hit multiplier (FF1: twice the hits)', () => {
+    it('raises the target\'s hit multiplier (the original: twice the hits)', () => {
       const mage = createMage('Mage', 4);
       const battle = castSpell([mage], [goblin], fastSpell, 'party_0', 'party_0', [fastSpell]);
       expect(mage.getBuffAmount('hitMult')).toBe(1);
@@ -158,7 +158,7 @@ describe('FEAR rolls statusHits (revision 13)', () => {
   });
 });
 
-describe('SLEP: hit roll and the wake rule (FF1, EB-5)', () => {
+describe('SLEP: hit roll and the wake rule (the original, EB-5)', () => {
   const slep: SpellData = { id: 'slep', name: 'SLEP', level: 1, type: 'black', effect: 'status_sleep', targeting: 'all', description: 'Sleep', power: 0, accuracy: 24 };
   // a sturdy, fast caster so 15 rounds of Garland never end the test early
   const sleeper = testClass('black_mage', { baseStats: { hp: 999, strength: 1, agility: 30, intelligence: 10, vitality: 1, luck: 5 } });
@@ -218,7 +218,7 @@ describe('SLEP: hit roll and the wake rule (FF1, EB-5)', () => {
     expect(battle.allEnemies[0].status.has('sleep')).toBe(true);
   });
 
-  it('damage does not wake a sleeper (FF1)', () => {
+  it('damage does not wake a sleeper (the original)', () => {
     const tough = testEnemy({ stats: { hp: 500, agility: 1, defense: 0, evade: 0, magicDefense: 0 } });
     const battle = start([tough], () => 0.99);
     battle.allEnemies[0].status.apply('sleep');

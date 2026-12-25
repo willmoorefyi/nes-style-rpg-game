@@ -1,4 +1,4 @@
-"""Pass CS (docs/CLASSIC_SITES_PLAN.md 5, D-CS4): the Classic treasure draw, fixed at build time. FF1 items and gold
+"""Pass CS (docs/CLASSIC_SITES_PLAN.md 5, D-CS4): the Classic treasure draw, fixed at build time. The original's items and gold
 only. A chest's seed is `sha256("CS|<site id>|<chest id>")` (independent of PYTHONHASHSEED and script order); 55 % of
 chests give gold, 30 % a consumable, 15 % gear (tier cap or cap - 1, equal odds); a site's last chest is gear and the
 boss chest is gear of tier `min(cap + 1, 7)`.

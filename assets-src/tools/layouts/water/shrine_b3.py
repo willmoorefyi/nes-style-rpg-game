@@ -8,7 +8,7 @@ between pillars and four tide pools to the dry apse, where a sea priest once kep
 transepts open off the nave's middle: the west one holds the stair up (B2, the cloister, then the grotto above), the
 east one opens on the drowned aisle, two walks either side of a long pool joined only at the south end, with the
 stairwell down (B4, the flooded halls, then the throne) at the head of the east walk. Six chests, each at the end of
-a niche (S1-4e: the aisle and its three niches added at FF1's size).
+a niche (S1-4e: the aisle and its three niches added at the original's size).
 """
 from __future__ import annotations
 

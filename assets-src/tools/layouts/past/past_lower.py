@@ -78,7 +78,7 @@ f4.look(15, 19, "The well has no bottom you can see. A cold air climbs out of it
 f4.look(26, 15, "A candelabra of black iron. Every candle on it is lit, and not one of them has burned down.")
 f4.look(30, 5, "A column cut with runes that wind round it the way the rings wind round the well. The last rune "
         "points inward.")
-# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U36): FF1's door rooms, unlocked
+# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U36): the original's door rooms, unlocked
 f4.room("well_room", [(14, 16, 19, 21)], [(14, 15), (15, 15)])
 f4.write_past("Temple of the Past 4: a stairwell spiral of three rings round a well room; the Hollow Seraph waits "
               "there.", {"arrival": [2, 4], "down": [16, 17], "boss": [15, 20]}, table=LOWER)
@@ -203,7 +203,7 @@ fc.boss({"id": "past_chaos", "sprite": "king", "tint": "#5b3d84", "x": 14, "y": 
                     "Very well. I will make a meal of the ones who did it."]},
         ["chaos"], "CHAOS_DEFEATED", "ending",
         "The crown of flame climbs from its head to the ceiling, and the robed shape rises after it, growing until "
-        "the sanctum is too small to hold it.")
+        "the sanctum is too small to hold it.", music="tension")
 fc.write_past("Chaos's Shrine: a processional to a blank wall; side aisles climb to the sanctum where Chaos waits.",
               {"arrival": [20, 26], "boss": [14, 7]}, table=[], bg="rim")
 print("past-temple-4, past-temple-5, past-chaos written")

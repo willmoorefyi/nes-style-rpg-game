@@ -3,7 +3,7 @@ export interface AITarget {
   isAlive: boolean;
 }
 
-/** FF1 enemy targeting: slot weights 4/2/1/1 (50 / 25 / 12.5 / 12.5 %), over the living, in party order. */
+/** The original's enemy targeting: slot weights 4/2/1/1 (50 / 25 / 12.5 / 12.5 %), over the living, in party order. */
 export const FRONT_WEIGHTS: readonly number[] = [4, 2, 1, 1];
 /** Pass RE1: a party of five (Remix): three in front at 25 %, two behind at 12.5 % (REMIX_MODE_PLAN 4.11). */
 export const FIVE_WEIGHTS: readonly number[] = [2, 2, 2, 1, 1];

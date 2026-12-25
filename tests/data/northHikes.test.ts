@@ -78,7 +78,7 @@ describe('NW2: the northern hikes (K 25, U 50)', () => {
     expect(r.cap as number).toBeGreaterThanOrEqual(r.floor as number);   // its own landing is one of the landings
   });
 
-  it('CS-L360: the Citadel of Trials is an FF1-like walk from its meadow (25-35 steps), the Eyrie beside the meadow', () => {
+  it('CS-L360: the Citadel of Trials is a walk like those of the original from its meadow (25-35 steps), the Eyrie beside the meadow', () => {
     const cit = rows.find((r) => r.site === 'ord_citadel') as HikeRow;
     expect(cit.cap as number).toBeGreaterThanOrEqual(25);
     expect(cit.cap as number).toBeLessThanOrEqual(35);

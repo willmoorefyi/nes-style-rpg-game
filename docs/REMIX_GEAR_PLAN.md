@@ -654,6 +654,8 @@ Gemini in the shared Chrome (the RA session is told when the tab is taken and fr
 
 The musket lengths (the brief suggests 46 to 52 px on the arquebusier line; lengthened on 2026-12-23, RA-I-228: 47 to 60 px, the remix-world guide's note; the slim redraw `w14b` at those lengths is imported, 2026-12-24), projectile art (arrow, shot), a muzzle flash, the `gun` to `musket` rename in `weapon-motion.yaml` (the RA session's), abilities or traits for the new weapons, any balance of them.
 
+Since 2026-12-24 (factory bead tf-dzs) the projectile art and the muzzle flash are drawn: `docs/agents/heroes.md`, "Projectile sprites".
+
 ### 14.6 Result (2026-12-23)
 
 Built as planned, with these differences and calls (mine, for the user's eye):
@@ -668,3 +670,60 @@ Built as planned, with these differences and calls (mine, for the user's eye):
 - **Known weak spots:** the harps' strings were lost at the atlas's size (fixed 2026-12-24, RA-I-223: the silver harp and the siren's lyre are cut from sheet `w28c`, two bold white strings each at the atlas's size where the render draws four; the old rows are `silver_harp_w28` and `sirens_lyre_w28` in `weapon_shapes.yaml`, retired, not deleted; the mandolin stays on `w28`); the fishing harpoon's shaft is one pixel wide; the tools are cut small (scale 0.33 to 0.35). (The tools were redrawn on 2026-12-24, RA-I-225: sheet `w29c`, scale 0.42, 27 px long and 5 to 12 px thick; the w29 rows are `*_w29` in `weapon_shapes.yaml`.)
 - **Tomes redrawn (RA-I-226, 2026-12-24, factory bead tf-7ul).** The Primer, Grimoire and Lufenian Codex are cut from sheet `w28b` (Gemini web; `w28` stays tracked for the instruments, its tome boxes unused): a flat side view with a cream page edge along the top, the cover (red-brown, purple, sky blue), a darker spine band and a clasp, star or seal. The render was the page's JPEG resized to the guide size, so its cyan grip dot has a soft teal fringe: a shape row's `dot_grow: <render px>` (`weapon_cut.py` `cut_shape`) widens the in-painted area by that much, the grip point staying the dot's centre (3 for the Primer, 5 for the other two). It is the muskets' `dot_halo` (RA-I-228) without the foreground mask; the two were written in parallel and the tomes keep theirs so that the signed-off frames stay px-identical (re-cut with `dot_halo: 5` the Codex's page edge loses its cream). The tomes are 15 x 11 to 17 x 13 px (were 16 x 12 to 18 x 14), the grip within 1 px; every other weapon's frames are px-identical; `hero_hw_frames.json` `weapons.files` re-pinned. Known weak spot: the Grimoire's star is three to four px and reads as a glint, and the spine band is one to two px.
 - Scenarios: `remix_weapons_rw_a`, `remix_weapons_rw_b`. Captures: `$TF_WIP_DIR/review/rw-weapons/moves/`.
+
+## 15. The off-hand traits (factory bead tf-wre, 2026-12-24)
+
+Nine off-hand records carried `pending: trait` (the card shows the trait's words and nothing reads them). Three are wired; **six are left**.
+
+**Wired: the tomes.** A new item field `potency` (percent): the wearer's own damage spells on a Remix enemy and heal spells (in battle and on the field) are that much stronger (`src/battle/remix/remixPotency.ts`, read by `remixSpellOn` and `remixHealOf`). The roll is the same; the factor comes after it; a cast from a worn item (`viaItem`) gains nothing, and a spell on an immune target stays at 0. The Codex's "resists status" is the existing `resist: [status]` (the protection category of sleep, paralysis, blind, silence, fear, confuse and Slow, for spells and for an enemy's touch), nothing new. The help line says `Spells +N%` and `Resists status`. Numbers are starting values (decided by the worker of tf-wre; measured below and kept. The kit harness's mages keep their cloaks: a tome raises neither the swing nor the absorb its off-hand pick scores).
+
+| Piece | Stage | Wired as | Sold at |
+|---|---|---|---|
+| Primer | 2 | `potency: 10` | Pravoka armour |
+| Grimoire | 5 | `potency: 15` | Crescent Lake armour |
+| Lufenian Codex | 7 | `potency: 20`, `resist: [status]` | Onrac and Gaia armour |
+
+Tests: `tests/battle/remix/remixTomes.test.ts`.
+
+**Droppers (factory bead tf-73vc, 2026-12-24).** By the stage rule of `drops.yaml` (a monster carries a piece of its own stage or the one below), with one piece a monster:
+
+| Piece | Dropper | Why |
+|---|---|---|
+| Primer (G2) | none | It needs a G2 or G3 monster and none is free: the two G2 monsters (sahagin chief, shark) and all thirteen G3 monsters carry a piece. Shop-only (Pravoka). |
+| Grimoire (G5) | white dragon (G5) | Ten G5 and G6 monsters were free; the Ice Cave's dragon was picked by eye. |
+| Lufenian Codex (G7) | none | It needs a G7 or G8 monster and none is free (the reason the Ogrekiller and the Witchfire Bolts have none). Shop-only (Onrac, Gaia). |
+
+The no-dropper pin of `tests/data/remixWorld.test.ts` lists the Primer and the Codex. Free monsters left, should a pass want to move a piece: G5 dragon, hellhound, hydra, red piranha, weretiger, white crocodile, wyvern; G6 sea snake, white shark.
+
+**Measured (tf-73vc, 2026-12-24): the numbers stay at 10, 15 and 20.** Party S (the kit harness, `skilled` policy, 200 seeds), both mages in the kit's cloak (Traveller's Cloak at G2, Elven Cloak from G3: DEF 4, evade +8), then both with the stage's tome, on the same seeds. The band is AB1 of `docs/REMIX_ABILITIES_PLAN.md` (1.05 to 1.35 times the wearer's own damage per battle second). The field is four random enemies of the stage with no potions; a boss is the reference fight with 5 potions.
+
+| Tome | Fight | Black mage's damage per second | Win %, cloaks to tomes | Mages' damage taken |
+|---|---|---|---|---|
+| Primer | stage 2 field | x1.08 | 92.5 to 94.5 | x1.04 |
+| Primer | Astos (stage 3) | x1.11 | 84.5 to 83.5 | x1.02 |
+| Grimoire | stage 5 field | x1.16 | 100 to 100 | x1.17 |
+| Grimoire | the Ashen Queen | x1.16 | 84 to 86 | x1.08 |
+| Lufenian Codex | stage 8 field | x1.22 | 100 to 100 | x1.05 |
+| Lufenian Codex | the Tusk King | x1.22 | 90 to 85.5 | x1.07 |
+
+Also run once and not pinned: the Primer at the stage 3 and 4 fields (x1.10 each) and at Lich (x1.09, 75 to 76 %), the Grimoire at the stage 6 field (x1.14), the Codex at the stage 7 field (x1.21) and at Lord Nocturne (x1.22, 81 to 78 %). Fights end 1 to 7 % sooner with tomes.
+
+- Every tome is inside the band, in its lower half to its middle, and the factor is close to the record's number (the black mage's damage is nearly all spells; the Primer's x1.08 at stage 2 is its staff blows once MP runs low).
+- No tome is always or never the pick: the win rate moves by -4.5 to +2 points (the noise of 200 seeds is about 3), the mages take 2 to 17 % more damage without the cloak, and fights are a little shorter. A tome is the choice of a party that is not in danger; the cloak stays right against a boss that hits the rear line hard (the Tusk King). So nothing was changed.
+- **The white mage** is measured by rule, not by the harness: a heal is the roll times the potency (pinned exactly by `remixTomes.test.ts`), but the healed amount per cast in a fight is capped by the missing HP and came out between x0.96 and x1.16 with no pattern, so it is not pinned.
+- Not measured: the Codex's status resistance (it is on top of the potency; the reference fights of stage 8 put few statuses on the mages), and a tome against a buckler for the red mage (not a harness class).
+
+Guardrail: `tests/balance/remixTomes.test.ts` (the six rows above, each pinned at its measured value; `ATB_REPORT=1` prints them).
+
+**Left pending (6), and why.** A pending piece stays in no shop, chest or drop.
+
+| Piece | Trait | Why it waits |
+|---|---|---|
+| Mandolin | Songs stronger | The bard line has no song ability: `abilities.yaml` covers the twelve classes of the first abilities pass (`docs/REMIX_ABILITIES_PLAN.md`), and the bard is not one of them. |
+| Silver Harp | Songs stronger, magic defence up | The same. Its magic defence half could be a `bonus: {magicDefense}` today, but the piece would then be sold with a card that promises stronger songs; it is wired whole with the songs. |
+| Siren's Lyre | Songs stronger and last longer | The same; "last longer" needs a song's duration. |
+| Tool Roll | Devices and remedies stronger | The tinker's devices, the clockmaker's and the apothecary's remedies (Mix) are abilities that do not exist yet (section 7: "the tinker's Tools ... and the apothecary's Mix stay abilities"). "Remedies" is not read as the party's potions: that would be a new rule, not this trait. |
+| Mythril Tools | Devices and remedies stronger | The same. |
+| Master's Kit | Stronger, and shorter cooldowns | The same; the cooldowns are those devices' (the items' cooldowns are party-wide by item id, `remixCooldowns.ts`, and belong to no wearer). |
+
+When a song, device or remedy ability lands, its pass gives the instrument or kit a field in the tomes' way (a number on the record, read by the ability), removes the mark, sells the piece and lowers the pin of `tests/data/remixWorld.test.ts` (6).

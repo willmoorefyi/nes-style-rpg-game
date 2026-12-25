@@ -17,9 +17,10 @@ import { applyWeaponTraits, weaponPierce } from '../weaponTraits.js';
 import type { NextFill } from './AtbClock.js';
 import type { StrikeMods } from './remixAbilityState.js';
 import { armourMet, remixHeal, remixPhysical, remixSpellDamage } from './remixDamage.js';
+import { spellPotency, underPotency } from './remixPotency.js';
 
 /** Step B3b: the piece's family is good against the target's type (a bow against a swift foe): its aim is raised by
- *  the strong bonus's hit, for the land roll only (no extra hit and no attack: the FF1 bonus doubled an early bow). */
+ *  the strong bonus's hit, for the land roll only (no extra hit and no attack: the original's bonus doubled an early bow). */
 export function typeAim(actor: Character, target: EnemyInstance): number {
   const vs = actor.getEquipped('weapon')?.bonusVsType;
   return vs && vs === target.data.remixType ? STRONG_HIT : 0;
@@ -152,8 +153,9 @@ export function remixSpellOn(battle: RemixBattleRules, cmd: BattleCommand, spell
   const int = cmd.viaItem ? battle.itemInt : caster.stats.intelligence;
   const met = elementMet(spell.element, enemy);
   if (met && say) say(met === 'weak' ? WEAK : RESISTED);
-  return remixSpellDamage(battle.spellPower?.[spell.id] ?? spell.power ?? 20, spell.element, int, battle.intScale,
+  const rolled = remixSpellDamage(battle.spellPower?.[spell.id] ?? spell.power ?? 20, spell.element, int, battle.intScale,
     { ward: enemy.data.ward, weakness: enemy.data.weakness, resist: enemy.data.resist, elementalProfile: enemy.data.elementalProfile }, rng);
+  return underPotency(rolled, spellPotency(caster, cmd.viaItem));   // a worn tome
 }
 
 /** Step B5 (plan 2.2): an enemy's damage spell on a hero: the spell's power times the stage's factor, under the hero's
@@ -167,10 +169,10 @@ export function remixSpellOnHero(battle: RemixBattleRules, spell: SpellData, cas
 }
 
 /** Step B5 (plan 2.3): a hero's heal spell grows with the caster's intelligence (a cast from an item: `itemInt`), from
- *  the Remix power table. Undefined: the classic amount. */
-export function remixHealOf(battle: RemixBattleRules, spell: SpellData, intelligence: number | undefined, rng: () => number): number | undefined {
+ *  the Remix power table, times the caster's `potency` (a worn tome; `spellPotency`). Undefined: the classic amount. */
+export function remixHealOf(battle: RemixBattleRules, spell: SpellData, intelligence: number | undefined, rng: () => number, potency = 1): number | undefined {
   if (!battle.heroes || intelligence === undefined) return undefined;
-  return remixHeal(battle.heroes.healPower?.[spell.id] ?? spell.power ?? 16, intelligence, battle.intScale, rng);
+  return underPotency(remixHeal(battle.heroes.healPower?.[spell.id] ?? spell.power ?? 16, intelligence, battle.intScale, rng), potency);
 }
 
 function elementMet(element: string | undefined, enemy: EnemyInstance): 'weak' | 'resist' | null {

@@ -1,4 +1,4 @@
-/** Pass EQ D-EQ8: a closed shop (one FF1 lacks) never opens; an open one still does. */
+/** Pass EQ D-EQ8: a closed shop (one the original lacks) never opens; an open one still does. */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { openShopScene } from '../../src/scenes/exploration/FieldSystems.js';
 import type { Game } from '../../src/core/Game.js';

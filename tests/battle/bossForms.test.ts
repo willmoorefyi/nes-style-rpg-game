@@ -155,7 +155,7 @@ describe('form change (2.2 item 3)', () => {
     setEnemyHp(boss(bsm), 5000);                       // under F1's 0.9 phase (hits 3)
     round(bsm, idle);
     const e = boss(bsm);
-    expect(enemyHits(e)).toBe(6);                      // F1's phase hits 3, twice under FAST (the FF1 hit multiplier)
+    expect(enemyHits(e)).toBe(6);                      // F1's phase hits 3, twice under FAST (the original's hit multiplier)
     const fast = e.buffs.get('hitMult');
     expect(fast).toBeGreaterThan(0);
     expect(e.phaseBuffs?.get('hits')).toBe(2);

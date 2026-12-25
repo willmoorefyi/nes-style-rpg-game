@@ -94,7 +94,7 @@ describe('PartyManager', () => {
     expect((json.members[0] as Record<string, unknown>).name).toBe('Hero');
   });
 
-  it('a new game starts with FF1\'s 400 gold (NG-5)', () => {
+  it('a new game starts with the original\'s 400 gold (NG-5)', () => {
     expect(STARTING_GOLD).toBe(400);
   });
 

@@ -1,5 +1,5 @@
 /**
- * Travel measurement against FF1's figures (docs/STEPS_ORIG_PLAN.md 3.2; pass S1). Pure: reads the compiled maps through
+ * Travel measurement against the original's figures (docs/STEPS_ORIG_PLAN.md 3.2; pass S1). Pure: reads the compiled maps through
  * the verifier's model. A leg is the verifier's `route()` from the origin's world arrival to the target's door, in the
  * leg's modes, in the late state (the saturation closure's flags and items, the ship parked at the leg's dock); its
  * expected battles are the sum over stepped world cells of the cell's per-step chance times the mode multiplier.
@@ -24,7 +24,7 @@ export interface TravelTolerance {
 
 export interface LegTarget {
   id: string; from: string; to: string; modes: FieldMode[]; orig: number; origDetour?: number; origSide?: string;
-  /** Pass S1 (5.3.5 check 3): the game's own entry side where FF1's is unreachable (the record says why). */
+  /** Pass S1 (5.3.5 check 3): the game's own entry side where the original's is unreachable (the record says why). */
   side?: string;
   /** The side on the compiled world where its objects turn the last steps (the source gate keeps `side`). */
   compiledSide?: string;
@@ -40,7 +40,7 @@ export interface LegFigures {
   side: string | null;
 }
 
-/** The step window of an FF1 figure (plan 3.1: the ratio window, or ±shortSteps below shortBelow). */
+/** The step window of a figure of the original (plan 3.1: the ratio window, or ±shortSteps below shortBelow). */
 export function stepWindow(orig: number, t: TravelTolerance): [number, number] {
   if (orig < t.shortBelow) return [Math.max(0, orig - t.shortSteps), orig + t.shortSteps];
   return [Math.round(orig * t.ratio[0]), Math.round(orig * t.ratio[1])];

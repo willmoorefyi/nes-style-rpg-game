@@ -54,15 +54,23 @@ export interface MoveProjectile {
 /** The projectile sprite that is the equipped weapon's own overlay sprite. */
 export const WEAPON_SPRITE = 'weapon';
 
-/** A drawn projectile (weapon-motion.yaml `projectiles.sprites`): a bar of `length` x `width` native px along its
- *  travel, the leading `head` px in the second colour (`#rrggbb`). */
-export interface ProjectileSprite { length: number; width: number; head: number; colours: [string, string] }
+/** A drawn projectile (weapon-motion.yaml `projectiles.sprites`): its sprite `glyph` (a key of the battle-fx atlas,
+ *  pointing along +x; factory bead tf-dzs). Without the glyph, or until the atlas has loaded: a bar of `length` x
+ *  `width` native px along its travel, the leading `head` px in the second colour (`#rrggbb`). */
+export interface ProjectileSprite { length: number; width: number; head: number; colours: [string, string]; glyph?: string }
+
+/** The muzzle flash (tf-dzs): `glyph`'s frames, each for `frames` 60 fps frames, at the muzzle as a projectile leaves
+ *  a weapon of one of `families`. */
+export interface MuzzleFlashData { glyph: string; frames: number; families: WeaponFamily[] }
 
 /** `weapon-motion.yaml` `projectiles` (pass RA E4): `speed` screen px a frame, a flight of at least `minFrames`. */
 export interface ProjectilesData {
   speed: number;
   minFrames: number;
   sprites: Record<string, ProjectileSprite>;
+  /** The drawn sprite a weapon of a family flies, whichever drawn sprite its move names (a crossbow: the bolt). */
+  families?: Partial<Record<WeaponFamily, string>>;
+  flash?: MuzzleFlashData;
   tether: { width: number; colour: string };
 }
 

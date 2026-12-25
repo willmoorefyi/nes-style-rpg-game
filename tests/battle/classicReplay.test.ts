@@ -3,7 +3,7 @@
  * machine, hashed. The Remix battle work must not change a Classic battle; this fails if it does.
  *
  * Re-record the hash only in a change that means to alter Classic battles, and say why beside it.
- * Recorded 2026-12-21, after the FAST / SLOW fix (the FF1 hit multiplier).
+ * Recorded 2026-12-21, after the FAST / SLOW fix (the original's hit multiplier).
  */
 import { describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';

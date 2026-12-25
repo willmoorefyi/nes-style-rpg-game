@@ -17,6 +17,9 @@
       dim: 0.35
     - type: fade_in
       duration: 800
+    # the cue runs on to the end of the opening; the field's track replaces it when the exploration scene enters
+    - type: music
+      track: sad
     - type: dialog
       text: "The world is veiled in darkness. The winds stop, the seas rage, and the earth decays."
     - type: dialog
@@ -85,7 +88,7 @@
 # princess's lute: the hammers ring over a fade, then BRIDGE_BUILT (the patch north_bridge lays the deck over the gap).
 - id: a1_bridge_finished
   steps:
-    - type: music          # pass CG-5: FF1's opening theme plays at the bridge, as the journey begins
+    - type: music          # pass CG-5: the original's opening theme plays at the bridge, as the journey begins
       track: opening
     - type: dialog
       text: "Foreman: Right, lads, the King's warriors are here! Last span, and lively!"

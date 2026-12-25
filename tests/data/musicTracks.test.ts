@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 interface Row { ok: boolean; problems: string[]; voices: number; seconds: number; loop: boolean; loop_start: number; bpm: number; key: string }
 interface VoiceRow { ok: boolean; problems: string[]; worst_cents?: number; lanes?: number }
@@ -233,6 +233,65 @@ describe('Music tranche 1, the battle set (MUSIC_PLAN 4, 8, 11): battle, battle_
   });
 });
 
+describe('Music tranche 7, heights and the end (MUSIC_PLAN 4, 8, 16): sky, past, ending', () => {
+  const report = scoreCheck();
+  const TRANCHE = ['sky', 'past', 'ending'];
+  const src = (file: string) => readFileSync(`assets-src/audio/${file}`, 'utf-8');
+
+  it.each(TRANCHE)('%s is on the SNES route (it sets max_voices), in the manifest, built, and loops whole', (id) => {
+    expect(Object.keys(report), id).toContain(id);
+    expect(report[id].problems).toEqual([]);
+    expect(report[id].loop).toBe(true);
+    expect(report[id].loop_start).toBe(0);
+    expect(manifest.music[id]).toBe(`assets/audio/music/${id}.ogg`);
+    expect(existsSync(pathOf(manifest.music[id]))).toBe(true);
+  });
+
+  it('the rows of the plan: sky 100 in A Lydian (28 bars, 67 s), past 88 in B minor (28 bars, 76 s)', () => {
+    expect(report.sky.bpm).toBe(100);
+    expect(report.sky.key).toContain('A Lydian');
+    expect(report.sky.seconds).toBeCloseTo((28 * 4 * 60) / 100, 1);
+    expect(report.past.bpm).toBe(88);
+    expect(report.past.key).toContain('B minor');
+    expect(report.past.seconds).toBeCloseTo((28 * 4 * 60) / 88, 1);
+  });
+
+  it('the ending is a medley of about 150 s whose sections keep their own tempo (Section.bpm): 80, 80, 88, 80, 92, 88, 88, 80', () => {
+    const bars: Array<[number, number]> = [[8, 80], [8, 80], [8, 88], [4, 80], [8, 92], [4, 88], [4, 88], [8, 80]];
+    const seconds = bars.reduce((sum, [n, bpm]) => sum + (n * 4 * 60) / bpm, 0);       // 148.5 s
+    expect(report.ending.seconds).toBeCloseTo(seconds, 1);
+    expect(Math.abs(report.ending.seconds - 150)).toBeLessThan(5);
+    expect(report.ending.key).toContain('G major');
+    const finale = src('songs_finale.py');
+    expect([...finale.matchAll(/bpm=(\d+)\)/g)].map((m) => Number(m[1]))).toEqual(bars.map(([, bpm]) => bpm));
+    expect(src('music.py')).toContain('bpm: float = 0.0                # this section\'s own tempo');
+  });
+
+  it('the old songs are kept in songs_legacy_heights.py and are not registered', () => {
+    const legacy = src('songs_legacy_heights.py');
+    for (const id of TRANCHE) expect(legacy, id).toContain(`def ${id}() -> Song:`);
+    expect(legacy).not.toMatch(/^ALL = /m);
+    for (const use of ['songs_legacy_heights.LEGACY', 'songs_legacy_heights,', 'songs_legacy_heights)', 'songs_story']) expect(src('__init__.py').split('"""')[2]).not.toContain(use);
+    expect(existsSync('assets-src/audio/songs_story.py')).toBe(false);
+  });
+
+  it('the songs quote the plan: the crystal figure staccato, the theme in the minor over the fiend ground, the medley\'s motifs', () => {
+    const heights = src('songs_heights.py');
+    const finale = src('songs_finale.py');
+    expect(heights).toContain('Track("box", "s_musicbox", pan=0.3, gain=0.62, gate=0.5');     // staccato: half gates
+    expect(heights).toContain('box = Fig(CRYSTAL, step=0.25');
+    expect(heights).toContain('FIEND_B = "B2:4. F3:8 E3:2  C3:4. D3:8 B2:2"');                 // 1, the tritone, 4 | b2 b3 1
+    expect(heights).toContain('THEME_MINOR_1 = "D5:4. C#5:8 B4:4 F#5:4  G5:2. F#5:8 D5:8');    // 3 2 1, up to 5, in B minor
+    expect(finale).toContain('LOSS = "G5:4 F#5:4 B5:2  A5:4 G5:4 E5:2"');                      // the loss motif in E minor
+    expect(finale).toContain('LOSS_RESOLVED = "B5:4 A5:4 D6:2  C6:4 B5:4 G5:2"');              // the same in G major
+    expect(finale).toContain('PARTY_SEQ = "C5:8 D5:8 G5:4 E5:2');
+    expect(finale).toContain('from .songs_front import THEME_1, THEME_2');
+    expect(finale).toContain('Fig(CRYSTAL, step=0.25');
+    // the main theme is the last tune of the medley: the full statement is the section before the close
+    expect(finale.indexOf('lead=P(THEME_2).transpose(-12)')).toBeGreaterThan(finale.indexOf('strings=S3'));
+  });
+});
+
 describe('Music tranche 6, the depths (MUSIC_PLAN 4, 8, 15): dungeon, cave, volcano, temple', () => {
   const report = scoreCheck();
   const TRANCHE = ['dungeon', 'cave', 'volcano', 'temple'];
@@ -259,14 +318,16 @@ describe('Music tranche 6, the depths (MUSIC_PLAN 4, 8, 15): dungeon, cave, volc
     }
   });
 
-  it('the old songs are kept (songs_legacy_depths.py, with songs_caves.py and songs_halls.py) and are not registered', () => {
-    const homes: Record<string, string> = { dungeon: 'songs_legacy_depths.py', cave: 'songs_caves.py', volcano: 'songs_caves.py', temple: 'songs_halls.py' };
-    for (const id of TRANCHE) expect(src(homes[id]), id).toContain(`def ${id}() -> Song:`);
-    for (const file of new Set(Object.values(homes))) expect(src(file), file).not.toMatch(/^ALL = /m);
-    expect(src('songs_legacy_depths.py')).toContain('LEGACY = dict(dungeon=dungeon, **songs_caves.LEGACY, **songs_halls.LEGACY)');
-    for (const mod of ['songs_legacy_depths', 'songs_caves', 'songs_halls']) {
-      for (const use of [`${mod}.LEGACY`, `${mod}.ALL`, `${mod},`, `${mod})`]) expect(src('__init__.py'), use).not.toContain(use);
+  it('the old songs are kept in songs_legacy_depths.py and are not registered (the tranche-6 tidy moved the old cave, volcano and temple there)', () => {
+    const legacy = src('songs_legacy_depths.py');
+    for (const id of TRANCHE) expect(legacy, id).toContain(`def ${id}() -> Song:`);
+    expect(legacy).not.toMatch(/^ALL = /m);
+    expect(legacy).toContain('LEGACY = dict(dungeon=dungeon, cave=cave, volcano=volcano, temple=temple)');
+    for (const gone of ['songs_caves', 'songs_halls']) {
+      expect(existsSync(`assets-src/audio/${gone}.py`), gone).toBe(false);
+      for (const file of readdirSync('assets-src/audio').filter((f) => f.endsWith('.py'))) expect(src(file), `${file} uses ${gone}`).not.toContain(gone);
     }
+    for (const use of ['songs_legacy_depths.LEGACY', 'songs_legacy_depths,', 'songs_legacy_depths)']) expect(src('__init__.py')).not.toContain(use);
     expect(src('songs_field.py')).not.toContain('def dungeon');
   });
 

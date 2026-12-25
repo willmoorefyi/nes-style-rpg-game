@@ -14,7 +14,7 @@ water, each held up by a band of rock with stone stairs cut through it:
 - the Lakeside (south, lowest): a lawn in the bowl of the shore, the boatwright's yard, two boathouses on piles.
 North of the Star Terrace a town wall closes the headland; a gap in it, flanked by two turrets at the head of a worn
 lane from the Star Walk (signposted), opens into the Sages' Grove: a hollow in the crags filled with dense woods round
-a clearing where the twelve sages of the Circle stand in a ring (FF1's circle in the forest; playtest 2026-12-03). The
+a clearing where the twelve sages of the Circle stand in a ring (the original's circle in the forest; playtest 2026-12-03). The
 grove replaced the islet map `crescent-circle` (retired: src/systems/retiredMaps.ts); its sages are in
 `town_crescent_circle.py`.
 The town is laid out in its own frame (the old 54x46 map) and moved down GROVE_H rows under the grove at the end.

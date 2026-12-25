@@ -49,7 +49,7 @@ describe('MS-7: every item has a real description', () => {
     expect(item.description?.toLowerCase()).toContain(item.element!.toLowerCase());
   });
 
-  it('the elemental swords name their element: Flame Sword fire, Ice Brand ice; the Coral Sword names its sea foes (pass EQ: no element in FF1)', () => {
+  it('the elemental swords name their element: Flame Sword fire, Ice Brand ice; the Coral Sword names its sea foes (pass EQ: no element in the original)', () => {
     const byId = new Map(items.map((i) => [i.id, i]));
     expect(byId.get('flame_sword')!.description).toMatch(/\bfire\b/i);
     expect(byId.get('ice_brand')!.description).toMatch(/\bice\b/i);

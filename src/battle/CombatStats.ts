@@ -4,13 +4,13 @@ import type { WeaponRule } from '../types/classic.js';
 import type { EnemyInstance } from './BattleStateMachine.js';
 
 /**
- * FF1 combat numbers for party members and enemies (pure; no PixiJS). The battle formulas in
+ * The original's combat numbers for party members and enemies (pure; no PixiJS). The battle formulas in
  * `DamageFormula` read these. Missing data fields default to 0, except enemy hits (1) and crit (1).
  */
 
 const ARMOUR_SLOTS: EquipmentSlot[] = ['armor', 'shield', 'helmet', 'hands'];
 const ALL_SLOTS: EquipmentSlot[] = ['weapon', ...ARMOUR_SLOTS];
-/** FF1 base evade before agility and armour weight. */
+/** The original's base evade before agility and armour weight. */
 export const BASE_EVADE = 48;
 
 function grown(g: ClassGrowth | undefined, level: number): number {
@@ -64,7 +64,7 @@ export function fightAttack(c: MemberView, dual = true): number {
   return partyAttack(c) + (dual ? offhandAttack(c) : 0);
 }
 
-/** A class with `unarmedMartial: true` in classes.yaml (FF1 Black Belt / Master). */
+/** A class with `unarmedMartial: true` in classes.yaml (the original's Black Belt / Master). */
 function isMartial(c: MemberView): boolean {
   return c.classData.unarmedMartial === true;
 }
@@ -136,10 +136,10 @@ export function partyHits(c: MemberView): number {
   return hitsUnder(isUnarmedMartial(c) ? hits * 2 : hits, c.getBuffAmount(HIT_MULT));
 }
 
-/** The battle buff FAST and SLOW write (FF1's hit multiplier, facts "Buffs/debuffs"): +1 per FAST, -1 per SLOW. */
+/** The battle buff FAST and SLOW write (the original's hit multiplier, facts "Buffs/debuffs"): +1 per FAST, -1 per SLOW. */
 export const HIT_MULT = 'hitMult';
 
-/** FF1's hit multiplier on a hit count: 1 by default, 2 under FAST (never more), 0 under SLOW; always at least one hit. */
+/** The original's hit multiplier on a hit count: 1 by default, 2 under FAST (never more), 0 under SLOW; always at least one hit. */
 export function hitsUnder(hits: number, buff: number): number {
   return Math.max(1, hits * Math.min(2, Math.max(0, 1 + buff)));
 }

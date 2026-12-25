@@ -1,5 +1,5 @@
 /**
- * PT3 (docs/PLAYTEST_PT3_PLAN.md 1, R1): rooms with doors, as in NES FF1. A room is a set of interior cells (inclusive
+ * PT3 (docs/PLAYTEST_PT3_PLAN.md 1, R1): rooms with doors, as in the NES original. A room is a set of interior cells (inclusive
  * rects) behind one or more door cells. From outside, its roof (the map's wall-top art, baked by the compiler) covers
  * it; inside, everything outside the room is black. A locked door is an ordinary `keyItemGates` entry on the door cell
  * (`requiredItem: mystic_key`); the room itself carries no lock.
