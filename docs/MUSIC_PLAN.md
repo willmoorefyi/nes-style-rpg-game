@@ -564,7 +564,7 @@ Check results (`check_tracks.py sad tension crystal --built --twice`): all three
 
 ## 15. Tranche 6 as built: the depths (2026-12-24)
 
-Four tracks on the SNES route, in `assets-src/audio/songs_depths.py` (`dungeon`, `cave`) and `songs_lairs.py` (`volcano`, `temple`). The four songs these ids played before are kept, unregistered and never built, in `songs_legacy_depths.py` (`LEGACY`; the old cave, volcano and temple stayed in `songs_caves.py` and `songs_halls.py` until the tranche's tidy of 2026-12-24 moved them there, deleted the two files and lowered the rename guard's allowlist by their two paths); and `songs_field.py` now holds only the notation and the scales the songs share. No manifest entry and no map changed: every one loops whole.
+Four tracks on the SNES route, in `assets-src/audio/songs_depths.py` (`dungeon`, `cave`) and `songs_lairs.py` (`volcano`, `temple`). The four songs these ids played before are kept, unregistered and never built, in `songs_legacy_depths.py` (`LEGACY`; the old cave, volcano and temple stayed in `songs_caves.py` and `songs_halls.py` until the tranche's tidy of 2026-12-24 moved them there, and deleted the two files; pass RN step 6 had by then taken their two paths off the rename guard's allowlist); and `songs_field.py` now holds only the notation and the scales the songs share. No manifest entry and no map changed: every one loops whole.
 
 | Id | BPM, key | Form | Voices | Length | What it is |
 |----|----------|------|--------|--------|------------|
