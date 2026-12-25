@@ -1,24 +1,4 @@
 {
- "landsknecht/victory_b": [
-  "small_knife | victory on the heavy group's rows | 2 of 65",
-  "rapier | victory on the heavy group's rows | 12 of 169",
-  "short_sword | victory on the heavy group's rows | 0 of 112",
-  "iron_sword | victory on the heavy group's rows | 4 of 192",
-  "mythril_sword | victory on the heavy group's rows | 5 of 190",
-  "mythril_knife | victory on the heavy group's rows | 3 of 63",
-  "flame_sword | victory on the heavy group's rows | 4 of 171",
-  "ice_brand | victory on the heavy group's rows | 4 of 191",
-  "coral_sword | victory on the heavy group's rows | 4 of 186",
-  "large_dagger | victory on the heavy group's rows | 4 of 96",
-  "sabre | victory on the heavy group's rows | 8 of 172",
-  "long_sword | victory on the heavy group's rows | 6 of 161",
-  "scimitar | victory on the heavy group's rows | 10 of 171",
-  "falchion | victory on the heavy group's rows | 3 of 157",
-  "sun_blade | victory on the heavy group's rows | 1 of 170",
-  "were_sword | victory on the heavy group's rows | 6 of 213",
-  "rune_sword | victory on the heavy group's rows | 3 of 161",
-  "dragon_sword | victory on the heavy group's rows | 1 of 156"
- ],
  "sage_hero/victory": [
   "small_knife | victory on the pole group's rows | 10 of 65",
   "mythril_knife | victory on the pole group's rows | 10 of 60"

@@ -495,7 +495,7 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
                 skip = {tuple(c) for c in o_b.get("palette_skip") or []}
                 pal_b = np.array([c for c in pal if tuple(int(v) for v in c) not in skip], np.uint8) if skip else pal
                 fb = _main_piece(C.native(rgb_b, m, kb, pal_b))
-                bare_rep[x.lower()] = HB.swap(cls, x.lower(), figs, fb, grips, rec["hand_colours"], log,
+                bare_rep[x.lower()] = HB.swap(cls, x.lower(), figs, fb, grips, HB.check_colours(rec), log,
                                               wide=HB.wide_key(rec, o_b, x))
                 heights[x.lower()] = P.opaque_height(fb)
     for n in rec.get("mirror") or []:
@@ -510,6 +510,11 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
             if "second" in g:
                 g["second"] = [round(w - g["second"][0], 2), g["second"][1]]
         log.append(f"{cls}/{n}: mirrored (recipe `mirror`, D-HW19)")
+    if new and rec.get("unplayed"):     # RA-I-116: a move the class no longer plays is not imported (its renders stay)
+        from gen import hero_hw_newmoves as NMV
+        gone = NMV.drop_unplayed(rec, figs, grips, fills, heights, kinds, tctx, off_rel, bare_rep)
+        fists = [n for n in fists if n not in gone]
+        log.append(f"{cls}: unplayed moves {rec['unplayed']}: {len(gone)} keys not imported ({', '.join(gone)})")
     names = NC.order(ORDER, figs, rec)
     placed, info = place(figs, names, errors, cls, ready_rod)
     frames = dict(zip(names, placed))

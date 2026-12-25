@@ -69,8 +69,8 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "ranger": "d6aba062d49c940e0717595bbbca7bc3a5253b4baa5d9a779ea4efec287ead38",
                             "barbarian": "e2e6ff9783750c44e3359cd8a18133ee28f038a3c4ed36a1553050e46f3d479f",
                             "berserker": "a7d0994cf272a5070321671f2bd096a5b7f8489a4731c56d47f2cf9fa890b82c",
-                            "beastmaster": "002e8e10e6eae389e936043fe48831bba98778267f25e2eeb42be64d2755aa59",
-                            "summoner": "bd50158bc0e25983056051e99cd7d6c9bf766c4ad032e16025f80e05b5a45ecc",
+                            "beastmaster": "936bed4deb35be70de4c1cac3bad068c50e52e97555bbcc36b70eb7f28412983",   # RA-I-116: the unplayed cut left out
+                            "summoner": "bce3ec100b442fc92557dc93910a7768089195549bb284e846c1eb02f3556d45",   # RA-I-116: the unplayed cut left out
                             "arquebusier": "09447d134f0aea065206777a7195db01ae0e288e2160036dce07b4f6625dd172",
                             "rifleman": "c529d9188df1857bd808edb50f1b7e1c69c626b0f979d0d39a9d8b7783181cdb",
                             "ronin": "333b1a30251745f2eee9370302e7f279d1038bef6db0c2ae493633c32e32619b",
@@ -85,8 +85,8 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "blade_dancer": "8403987c8433511ebd04c23fcc659250c66d04680ee12556fbe189442be7c232",
                             "diver": "f846ab59fea82e5fd5a9eb7a4132c7f206507bf8f7c8c1684b4599cf50244723",
                             "abyssal_knight": "b9a6edf8085aaf3f58c6a128938a5458c08b422651e12db7ac49bbe4ac942205",   # tf-vcd9: VICTORY_B behind as drawn (hand-set dropped)
-                            "landsknecht": "2ccd0a601cb6eeacbdccaf8c376274f4590634261d46727a902d4239008c785a",   # RA-I-102: VICTORY_B behind as drawn (hand-set dropped)
-                            "dragoon": "14371da774da9e496c865535f1566877c0679bebd9684e7c54460ad9f33c5671",   # tf-vcd9: VICTORY_B behind as drawn (hand-set dropped)
+                            "landsknecht": "7fad33167e400c84c02571c8f0cfa05cc112a091af9f68d6a3529860c8ac1824",   # tf-dhbq: VICTORY_B's heavy group in front (types_z), the pole behind as drawn
+                            "dragoon": "eadfa66362c0f46c1618e54d13b080ad7d29a6d88cef12122aad8f99f26d5088",   # tf-dhbq: VICTORY_B's heavy group in front (types_z), the pole behind as drawn
                             "shieldmaiden": "f8411d87bbc8055eebd8c25507079471548ddd5d9fd2571daf973d494f92cfe2",
                             "valkyrie": "c1e06041ead5105b746efa4e28b1118e87e0c85e414ecfce6c97a225822e33cf",
                             "tinker": "e93c26f09150d7735eba56a85233a3ca4e06576204caa2e7bb46cd0313101655",

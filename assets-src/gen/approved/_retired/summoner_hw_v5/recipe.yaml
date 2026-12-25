@@ -1,0 +1,288 @@
+summoner:
+  base: nunchaku
+  fallback_group: knife
+  form: newclass
+  grips:   # hand-set layers (RA3 import), as the beastmaster's: the handle rods are too short to show where they lie
+    cast: {z: front}        # the fist at the hip is in front of the robe: the copies' rods are drawn over it
+    mv_cut_k1: {z: front}   # the fist drawn back at the hip is in front of the mane: the sword copy's rod crosses over it
+    mv_lash_k1: {z: front}  # the handle points up and back beside the hood, over the mane (the beastmaster's row)
+  groups: [nunchaku, knife, pole, sword]
+  hand_colours:
+  - [214, 156, 107]
+  - [231, 181, 132]
+  moves: [lash, cut, rake, command]
+  palette:
+  - [107, 66, 49]
+  - [214, 156, 107]
+  - [74, 41, 41]
+  - [33, 16, 24]
+  - [165, 107, 74]
+  - [123, 82, 57]
+  - [148, 99, 66]
+  - [90, 57, 49]
+  - [189, 132, 90]
+  - [156, 74, 123]
+  - [247, 222, 181]
+  - [49, 24, 33]
+  - [6, 4, 10]
+  - [231, 181, 132]
+  - [255, 247, 214]
+  - [181, 90, 132]
+  renders:
+  - bare:
+      file: user_art/summoner/hw/hw-summoner-a1-bare.png
+      key_scale: {CAST: 1.02}   # hand-set: the bare CAST is drawn 1 px taller than the cell holds (77 px; the rod copy's fits)
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: f7f9a0b02bf0854f4ddb9cbf697c67f8373738aff698f0198f08ebb5e49c883a
+    copies: [knife, pole, sword]
+    file: user_art/summoner/hw/hw-summoner-a1.png
+    fixes:
+    - bare:
+        file: user_art/summoner/hw/hw-summoner-a1-fix_cast-h1-bare.png
+        palette_skip:
+        - [181, 90, 132]
+        - [156, 74, 123]
+        sha256: 2ffc8240f53d9ad3c4da5cb5e927f0227e5ecbd7ad748042a189a7924c7f8c95
+      file: user_art/summoner/hw/hw-summoner-a1-fix_cast-h1.png
+      key_copies:
+        CAST: [knife, sword, pole]
+      keys: [CAST]
+      layout:
+        boxes:
+          CAST: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {CAST: front}
+        keys: [CAST]
+        model_heights: {CAST: 74}
+        scale: 4.0
+      marker_tol: 175.0
+      rod_angles: {CAST: 317.1}
+      rods:
+        knife: {file: user_art/summoner/hw/hw-summoner-a1-fix_cast-h1-rod_knife.png, marker_tol: 190.0, sha256: 744f919311a9e9f940cf95d82925f8019ec5c45cd02e8535f21cfead38e39de8}
+        pole: {file: user_art/summoner/hw/hw-summoner-a1-fix_cast-h1-rod_pole.png, marker_tol: 175.0, sha256: 2353f829b6cf8149499c97d2ad43d65e2380e3b54072d75640116b2991817ff2}
+        sword: {file: user_art/summoner/hw/hw-summoner-a1-fix_cast-h1-rod_sword.png, marker_tol: 160.0, sha256: 4006c249ec365b266d052088c7120636a01a0a13453b80231448fc707cf0a733}
+      sha256: aefead0a1765908360165dcfc12e4c17f32c92c94992af81b924cbe8e8c0db50
+    job: a1
+    key_copies:
+      CAST: [knife, sword, pole]
+      DEFEND: [knife, sword, pole]
+      DOWN: [knife, sword, pole]
+      HURT: []
+      KNEEL: [knife, sword, pole]
+      READY: [knife, sword, pole]
+      READY_GAUGE: [knife, sword, pole]
+      VICTORY: [knife, sword, pole]
+      VICTORY_B: [knife, sword, pole]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 75, DEFEND: 63, DOWN: 26, HURT: 73, KNEEL: 58, READY: 74, READY_GAUGE: 66, VICTORY: 70, VICTORY_B: 73}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 330.0, DEFEND: 168.8, DOWN: 0.1, KNEEL: 270.1, READY: 57.1, READY_GAUGE: 128.7, VICTORY: 89.9, VICTORY_B: 166.8}
+    rods:
+      knife: {file: user_art/summoner/hw/hw-summoner-a1-rod_knife.png, sha256: 3b14e8411cde4ab5ee6f347e446398e2be0efa9ab05c4e91c41895f9415486ee}
+      pole: {file: user_art/summoner/hw/hw-summoner-a1-rod_pole.png, sha256: 6518088655e5d7ecb8fc647bb2665cb52eff0a30e64d1c3d6ac7b3cb6139fe75}
+      sword: {file: user_art/summoner/hw/hw-summoner-a1-rod_sword.png, sha256: 31805c31b35a178efab14466e8f160daed5a52be609f3ceaab40fe24a554c00a}
+    sha256: 2bfccb8856c5b0f06cacb6586b264fdee145ca9c9e53ddf05f8054aa3c382ad7
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/summoner/hw/hw-summoner-c-bare.png
+      keys: [MV_LASH_K1, MV_LASH_K2, MV_LASH_K3, MV_CUT_K1, MV_CUT_K2, MV_CUT_K3, MV_RAKE_K1, MV_RAKE_K2, MV_RAKE_K3]
+      sha256: c46a202aab85d4e8bc9cd9569d0fb4ffc042386c3c2ba38caac8cedd2a765a9f
+    copies: [sword]
+    file: user_art/summoner/hw/hw-summoner-c.png
+    fixes:
+    - bare:
+        file: user_art/summoner/hw/hw-summoner-c-fix_mv_lash_k1-h1-bare.png
+        palette_skip:
+        - [181, 90, 132]
+        - [156, 74, 123]
+        sha256: e7a9564bb48fb9b641af9f29f891fb9bb1f6521c7ee875d0fddbd015881edb6a
+      file: user_art/summoner/hw/hw-summoner-c-fix_mv_lash_k1-h1.png
+      keys: [MV_LASH_K1]
+      layout:
+        boxes:
+          MV_LASH_K1: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {MV_LASH_K1: front}
+        key_scale: {MV_LASH_K1: 1.08}
+        keys: [MV_LASH_K1]
+        model_heights: {MV_LASH_K1: 69}
+        scale: 4.0
+      marker_tol: 175.0
+      rod_angles: {MV_LASH_K1: 110.2}
+      sha256: 692b18ca452664e78bbe0ccec879eb9a21bfea4ce909b518f59c18f233d97d43
+    job: c
+    key_copies:
+      MV_CUT_K1: [sword]
+      MV_CUT_K2: [sword]
+      MV_CUT_K3: [sword]
+      MV_LASH_K1: []
+      MV_LASH_K2: []
+      MV_LASH_K3: []
+      MV_RAKE_K1: []
+      MV_RAKE_K2: []
+      MV_RAKE_K3: []
+    key_groups: {MV_CUT_K1: knife, MV_CUT_K2: knife, MV_CUT_K3: knife}
+    layout:
+      boxes:
+        MV_CUT_K1: [6, 518, 506, 1018]
+        MV_CUT_K2: [518, 518, 1018, 1018]
+        MV_CUT_K3: [1030, 518, 1530, 1018]
+        MV_LASH_K1: [6, 6, 506, 506]
+        MV_LASH_K2: [518, 6, 1018, 506]
+        MV_LASH_K3: [1030, 6, 1530, 506]
+        MV_RAKE_K1: [6, 1030, 506, 1530]
+        MV_RAKE_K2: [518, 1030, 1018, 1530]
+        MV_RAKE_K3: [1030, 1030, 1530, 1530]
+      canvas: [1536, 1536]
+      grips: {MV_CUT_K1: front, MV_CUT_K2: front, MV_CUT_K3: front, MV_LASH_K1: front, MV_LASH_K2: front, MV_LASH_K3: front,
+        MV_RAKE_K1: none, MV_RAKE_K2: none, MV_RAKE_K3: none}
+      keys: [MV_LASH_K1, MV_LASH_K2, MV_LASH_K3, MV_CUT_K1, MV_CUT_K2, MV_CUT_K3, MV_RAKE_K1, MV_RAKE_K2, MV_RAKE_K3]
+      model_heights: {MV_CUT_K1: 67, MV_CUT_K2: 75, MV_CUT_K3: 75, MV_LASH_K1: 70, MV_LASH_K2: 64, MV_LASH_K3: 68, MV_RAKE_K1: 67,
+        MV_RAKE_K2: 65, MV_RAKE_K3: 66}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_CUT_K1: 147.7, MV_CUT_K2: 328.3, MV_CUT_K3: 327.0, MV_LASH_K1: 101.4, MV_LASH_K2: 72.8, MV_LASH_K3: 2.6}
+    rods:
+      sword: {file: user_art/summoner/hw/hw-summoner-c-rod_sword.png, sha256: 2f46084afb322a850b9f1032642124469109d2ac45c1348a11ab60f22cb49778}
+    sha256: 66726a19d7c987ae8a2111830a97f6b4369c567d28365083c8bd21b1e9cf75be
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/summoner/hw/hw-summoner-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 028e0d36bfad95b775aa6faa94a48105d30068d066c30e9663439339213bd567
+    copies: [knife, pole, sword]
+    file: user_art/summoner/hw/hw-summoner-d.png
+    job: d
+    key_copies:
+      CHANT_B: [knife, sword, pole]
+      EVADE: [knife, sword, pole]
+      ITEM: [knife, sword, pole]
+      OFFHAND: [knife, sword, pole]
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 70, EVADE: 73, ITEM: 72, OFFHAND: 69}
+      scale: 4.0
+    marker: rod
+    marker_tol: 125.0
+    rod_angles: {CHANT_B: 89.2, EVADE: 36.4, ITEM: 270.0, OFFHAND: 36.1}
+    rods:
+      knife: {file: user_art/summoner/hw/hw-summoner-d-rod_knife.png, marker_tol: 125.0, sha256: 93162049259c7898ca43fea788ff9ea0ed9868c9ce560fd420459bbb4eb610a8}
+      pole: {file: user_art/summoner/hw/hw-summoner-d-rod_pole.png, sha256: 45ac2e85aaee58c0ea6e034cab7614a27fa527c9676548671841f3e8f8a0c1ff}
+      sword: {file: user_art/summoner/hw/hw-summoner-d-rod_sword.png, sha256: 51d6620e989cf4bac1e125651c2da7d9357e292f88da3c2184bc7b336f37ea43}
+    sha256: c67c591044436c859fa274b80c32ec30cea2f8265899046d55faacbfd486b339
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/summoner/hw/hw-summoner-e-bare.png
+      keys: [MV_COMMAND_K1, MV_COMMAND_K2, MV_COMMAND_K3]
+      sha256: 216033209a50deee4746dccb49cd40e318346581ffcf327c6e46c210651dbb28
+    copies: []
+    file: user_art/summoner/hw/hw-summoner-e.png
+    job: e
+    key_copies:
+      MV_COMMAND_K1: []
+      MV_COMMAND_K2: []
+      MV_COMMAND_K3: []
+    key_groups: {MV_COMMAND_K1: pole, MV_COMMAND_K2: pole, MV_COMMAND_K3: pole}
+    layout:
+      boxes:
+        MV_COMMAND_K1: [6, 134, 506, 634]
+        MV_COMMAND_K2: [518, 134, 1018, 634]
+        MV_COMMAND_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_COMMAND_K1: front, MV_COMMAND_K2: front, MV_COMMAND_K3: front}
+      keys: [MV_COMMAND_K1, MV_COMMAND_K2, MV_COMMAND_K3]
+      model_heights: {MV_COMMAND_K1: 72, MV_COMMAND_K2: 72, MV_COMMAND_K3: 72}
+      scale: 4.0
+    marker: rod
+    # hand-set (hand audit, 2026-12-21): the staff stands upright on keys 1 and 3, its tip up; the tip's cyan is too
+    # pale for the reader, which then took the longer side past the fist (the lower one) for the tip: the staff was
+    # drawn head down
+    rod_angles: {MV_COMMAND_K1: 90.0, MV_COMMAND_K3: 90.0}
+    sha256: de6b37e0c9822e8daabc3b3c3530eca9dd92aeccf2426ab826502fcce707d06a
+    sheet: E
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/summoner/hw/hw-summoner-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 09f8f26afff40f143b601dde058d5cd4db826b79fa5c6fcc07b165f1b22d550f
+    copies: [knife, pole, sword]
+    file: user_art/summoner/hw/hw-summoner-w.png
+    fixes:
+    - bare: {file: user_art/summoner/hw/hw-summoner-w-fix_walk_c-bare.png, sha256: 06766ccca78de7a152ee3c6ad18e74927fceaa1bdef60d3e09ab59aa8e74d5e6}
+      file: user_art/summoner/hw/hw-summoner-w-fix_walk_c.png
+      key_copies:
+        WALK_C: [knife, sword, pole]
+      keys: [WALK_C]
+      layout:
+        boxes:
+          WALK_C: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {WALK_C: front}
+        keys: [WALK_C]
+        model_heights: {WALK_C: 69}
+        scale: 4.0
+      marker_tol: 140.0
+      rods:
+        knife: {file: user_art/summoner/hw/hw-summoner-w-fix_walk_c-rod_knife.png, marker_tol: 140.0, sha256: 434a622f08b2c7eb47a9ea347ffa323002251c48cb45f95c00b79605451dcef6}
+        pole: {file: user_art/summoner/hw/hw-summoner-w-fix_walk_c-rod_pole.png, sha256: 4bd9ecd96616cc5c97c3184c2210c334cfd69d83230ede1a9cc1e44c275c5914}
+        sword: {file: user_art/summoner/hw/hw-summoner-w-fix_walk_c-rod_sword.png, marker_tol: 140.0, sha256: 19006236b8af5d8a2d5146cd181e34289acac1ab0c9c13bd7047b046b8b5e857}
+      sha256: 4fc9b744599abc7b2ea0273ad1dd9023e47d2d082b39640be687eb526272e214
+    job: w
+    key_copies:
+      WALK_A: [knife, sword, pole]
+      WALK_B: [knife, sword, pole]
+      WALK_C: [knife, sword, pole]
+      WALK_D: [knife, sword, pole]
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 69, WALK_B: 71, WALK_C: 70, WALK_D: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 330.6, WALK_B: 330.9, WALK_C: 330.8, WALK_D: 330.6}
+    rods:
+      knife: {file: user_art/summoner/hw/hw-summoner-w-rod_knife.png, sha256: f11f25f4a3407e46febf0f26ee04506b42bdc9aaef739321ca9c5e46c6394b17}
+      pole: {file: user_art/summoner/hw/hw-summoner-w-rod_pole.png, sha256: 15c5432ae034d2c58fec7f3a387b7bcc1c32f3d97c695f556dac951f142ced1b}
+      sword: {file: user_art/summoner/hw/hw-summoner-w-rod_sword.png, sha256: ba3a46a21be3dd3417c08a23f658885bf3b0e7a1ddd55997bcfc17038415601d}
+    sha256: 25d5670a3715d8dfc0d5c7f217952b3afe8d62bbd11d713ff050d879865a482a
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, E, W]
+  types:   # hand-set: DOWN's group copies drew another figure (IoU 0.72-0.74): the base rod's row stands
+    knife: {down: sword}
+    pole: {down: sword}
+    sword: {down: sword}
+  types_z:   # hand-set (second fix round): a group copy's layer on a key, where the copy's drawing disagrees with its sequence
+    pole: {walk_c: front}   # the walk fix's pole copy draws the staff behind the body; on WALK_A, B and D it is in front

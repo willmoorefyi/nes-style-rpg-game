@@ -440,7 +440,6 @@ weaponHands:
       idle: {weaponHand: lead}
       attack_core: {weaponHand: lead}
       attack_mv_lash: {weaponHand: lead}
-      attack_mv_cut: {weaponHand: lead}
       attack_mv_rake: {weaponHand: lead}
       cast: {weaponHand: lead}
       kneel: {weaponHand: lead}
@@ -460,7 +459,6 @@ weaponHands:
       idle: {weaponHand: lead}
       attack_core: {weaponHand: lead}
       attack_mv_lash: {weaponHand: lead}
-      attack_mv_cut: {weaponHand: lead}
       attack_mv_rake: {weaponHand: lead}
       attack_mv_command: {weaponHand: lead}
       cast: {weaponHand: lead}

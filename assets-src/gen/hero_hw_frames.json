@@ -2784,8 +2784,8 @@
    "id": "ra-i-223-bard"
   },
   "beastmaster": {
-   "doc": "h1 hand fixes: CAST and the lash's wind-up keep the weapon in READY's hand",
-   "entry": "ae924a2c95f688db7b6ebd0fbb22cad8669e31a0",
+   "doc": "RA-I-116: the unplayed cut's keys and bridges left out of the import (recipe unplayed); every other frame as it was",
+   "entry": "8cb5f6903006417692ded8b2ea1fa93e43abbeed",
    "frames": {
     "atk_follow": "4670cc4a.711da1fc.db1f8180",
     "atk_mid": "d61be4ff.711da1fc.4c6f8a4d",
@@ -2807,12 +2807,6 @@
     "kneel_b": "370b339c.711da1fc.427523f8",
     "kneel_in1": "0acd96aa.711da1fc.0e32dbe6",
     "kneel_in2": "cedc3896.711da1fc.db8d2cfd",
-    "mv_cut_b1": "5a60d69b.711da1fc.968d884f",
-    "mv_cut_b2": "2f629625.711da1fc.03c73d55",
-    "mv_cut_b3": "051c688b.711da1fc.a257e5fd",
-    "mv_cut_k1": "67bc0b1d.711da1fc.00aef7f0",
-    "mv_cut_k2": "494da0e2.711da1fc.368ddcf2",
-    "mv_cut_k3": "d76c90e9.711da1fc.fd3d53d4",
     "mv_lash_b1": "917b05be.711da1fc.dca28dd6",
     "mv_lash_b2": "d61be4ff.711da1fc.4c6f8a4d",
     "mv_lash_b3": "e10ada98.711da1fc.68038a20",
@@ -2835,8 +2829,8 @@
     "walk_c": "1e32a937.711da1fc.e5226d21",
     "walk_d": "0c985d01.711da1fc.2f27a9bc"
    },
-   "hold": "9b3f8926f6e1685801e265b4893c48b95852ff39",
-   "id": "ra-h1-beastmaster"
+   "hold": "9733df70af3364ac8bbc6a2fe8341764cbe2e50a",
+   "id": "tf-ekf-beastmaster-no-cut"
   },
   "berserker": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
@@ -3457,7 +3451,7 @@
    "id": "ra-sr-diver"
   },
   "dragoon": {
-   "doc": "factory task tf-vcd9 (2026-12-24): the fist group's layer row; VICTORY_B's hand-set dropped (the rod is behind the head as drawn), the short groups and the claw in front by the layer rule",
+   "doc": "factory task tf-dhbq (2026-12-24): VICTORY_B's heavy group held in front by the recipe's types_z (it holds every weapon outside the plunge's families, which showed 0-10 % behind the helm); the pole stays behind the head as drawn",
    "entry": "73d551cd2e4d7219c62025178c66b45ef732be2c",
    "frames": {
     "atk_follow": "0df260f9.d6c074af.32f29067",
@@ -3496,8 +3490,8 @@
     "walk_c": "3ca0d7ec.711da1fc.73771733",
     "walk_d": "25265257.711da1fc.d0ffbfd5"
    },
-   "hold": "696e21dc82ab8118f675cce0dc16cc8b7d9106ad",
-   "id": "tf-vcd9-dragoon"
+   "hold": "9b577f45da91f017881ee90f087137a7791e90b8",
+   "id": "tf-dhbq-dragoon"
   },
   "druid": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
@@ -3871,7 +3865,7 @@
    "id": "hw44-rg-knight"
   },
   "landsknecht": {
-   "doc": "RA-I-102 follow-up (2026-12-24): VICTORY_B's hand-set dropped; the pole is behind the head as drawn, the short groups in front by the layer rule",
+   "doc": "factory task tf-dhbq (2026-12-24): VICTORY_B's heavy group held in front by the recipe's types_z (it holds every weapon outside the thrust's families, which showed 0-7 % behind the body); the pole stays behind the head as drawn",
    "entry": "aa6f6b5c3b27aaa6298646ef4d99bbb0abd3007d",
    "frames": {
     "atk_follow": "01175f54.489bc867.a7a0aedd",
@@ -3910,8 +3904,8 @@
     "walk_c": "7190497f.711da1fc.7d0b6c75",
     "walk_d": "2635f589.711da1fc.80f75226"
    },
-   "hold": "7742e247bf4221c46489263b6ae829b6e309a776",
-   "id": "ra-i102-landsknecht"
+   "hold": "41c173c4b36b0d88c6e2ba0e71ea68802b6fa460",
+   "id": "tf-dhbq-landsknecht"
   },
   "legionnaire": {
    "doc": "pass RA-F, second fix round: the legionnaire's CHANT_B and OFFHAND (D-fix_chant_b-offhand-v2) and WALK_C (W-fix_walk_c)",
@@ -5025,8 +5019,8 @@
    "id": "ra-rg-merge-sky_captain"
   },
   "summoner": {
-   "doc": "h1 hand fixes: CAST and the lash's wind-up keep the weapon in READY's hand",
-   "entry": "b3eedb977a31cce164d7bed5d8286368db919f9c",
+   "doc": "RA-I-116: the unplayed cut's keys and bridges left out of the import (recipe unplayed); every other frame as it was",
+   "entry": "8a1885afa9603560f7fb6006f1c34662f4df41a7",
    "frames": {
     "atk_follow": "bed18ecc.711da1fc.be0cd43c",
     "atk_mid": "4906a09a.711da1fc.6af43a7d",
@@ -5054,12 +5048,6 @@
     "mv_command_k1": "b7ad08f3.711da1fc.869c0af5",
     "mv_command_k2": "2b109911.ac5f322d.051f4e61",
     "mv_command_k3": "cb1b69db.711da1fc.dcc3746b",
-    "mv_cut_b1": "76e9a546.711da1fc.ccb03c3c",
-    "mv_cut_b2": "498e6f7b.711da1fc.3a503b46",
-    "mv_cut_b3": "bbe33dde.711da1fc.95ea51f2",
-    "mv_cut_k1": "e6ff00a7.1c3d6305.1224e137",
-    "mv_cut_k2": "57e23896.711da1fc.3c6a17eb",
-    "mv_cut_k3": "ec01aa6c.711da1fc.22680b95",
     "mv_lash_b1": "bf51bdb9.711da1fc.9065c021",
     "mv_lash_b2": "4906a09a.711da1fc.6af43a7d",
     "mv_lash_b3": "0bcddf25.711da1fc.368cb802",
@@ -5082,8 +5070,8 @@
     "walk_c": "6d0488cd.711da1fc.54493c8a",
     "walk_d": "a8ee9e99.711da1fc.584b8e6a"
    },
-   "hold": "7bac0bca70d0b0b18927a0c03e798b382648e4b3",
-   "id": "ra-h1-summoner"
+   "hold": "f5509d430dc6ad381a01f141f80ed2f6e5315fda",
+   "id": "tf-ekf-summoner-no-cut"
   },
   "thief": {
    "doc": "D-HW44 bare copies: bodies of the named keys from the sheets' bare copies (hero_hw_bare.py), grips from the rod copies",
