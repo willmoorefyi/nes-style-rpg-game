@@ -208,6 +208,12 @@ Rows 6 to 9, 12 and 17 in the documents: 632 lines in 78 paths (`AGENTS.md`, `RE
 - **The guard at its end state.** `tests/data/renameAllow.ts` is the list of exemptions, each with its reason: `docs/orig-facts/` (453 lines), the header comment of `assets/data/orig-manifest.yaml` (3), this plan (63), the retired scratch path (the scanner's rule 5), and two phrases that end with a later step: the launchd labels (4 lines in 3 documents, step 8) and the repo's folder under `~/personal` (8 lines in 7 files, step 9). A phrase exempts a line only when nothing else of the old name is on it. The test fails on any occurrence outside the list and on an exemption that covers nothing any more, so steps 8 and 9 remove theirs with their change. The recorder's `--record` mode is gone (there are no counts to record); `--list` prints each occurrence with the exemption that covers it.
 - **Not checked.** The grammar was read line by line once, not proof-read by a second reader; the tools repo is untouched (step 8).
 
+### Step 8 result, the `factory/` part (2026-12-25)
+
+- **In this repo.** The four lines that named the old labels (`docs/TEST_SPEED_PLAN_2.md`, `docs/agents/factory.md`, `docs/agents/test-tiers.md`) name `dev.terminalfantasy.*`; the exemption `launchd-labels` of `tests/data/renameAllow.ts` is removed with them, so the only temporary exemption left is the folder's (step 9).
+- **In the tools repo** (its branch of the same task, merged by hand because it touches `factory/`): the labels `dev.terminalfantasy.factory` and `dev.terminalfantasy.factory-site` in the two install scripts and `factory/PLAN.md`; `factory/fconfig.py` reads `TF_GAME_REPO` only and defaults to `~/personal/terminal-fantasy`; the standing rule on classic content reads "the classic names and lines of the original" (the user's answer); `factory/backlog.md` names the new folder. Its `rename_guard.py` prints 0.
+- **Left to the user.** The agents on the machine still carry the old labels until the user uninstalls them and installs the new ones (no agent run loads or unloads a launchd agent); the new default folder exists only after step 9, and until then the installed plist's `TF_GAME_REPO` is what points the factory at the checkout.
+
 ## 7. What changes for a player and for the tools
 
 - The title screen, the browser tab and the canvas label read "Terminal Fantasy"; the title screen's subtitle reads "Beyond the Shell".

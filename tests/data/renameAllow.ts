@@ -35,12 +35,6 @@ export const RENAME_EXEMPT: readonly RenameExemption[] = [
       + 'that no longer exists, mostly in approved art recipes. Rule 5 of tests/helpers/renameScan.ts does not match it.',
   },
   {
-    id: 'launchd-labels',
-    phrase: /dev\.ffgame\.[a-z-]+/g,
-    until: 'step 8 (the tools repo renames and reinstalls the three launchd agents)',
-    reason: 'The launchd agents\' labels (replacement row 15) are the labels installed on the machine today.',
-  },
-  {
     id: 'repo-folder',
     phrase: /personal\/ff-game/g,
     until: 'step 9 (the user moves the repo folder)',
