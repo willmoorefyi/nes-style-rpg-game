@@ -2453,7 +2453,7 @@
    "id": "ra-rd-abyssal_knight"
   },
   "aeronaut": {
-   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
    "entry": "acfe93820a6e40e2f9636ba5c4e654b96d7f9c4d",
    "frames": {
     "atk_follow": "cfd84933.6be9605e.54c79d92",
@@ -2468,7 +2468,7 @@
     "chant_b": "c3b90d07.b162e7f3.e0c68064",
     "defend": "7c553ca3.752046bc.01b4c7a5",
     "down": "4c6bc400.711da1fc.4eb7ec8a",
-    "evade": "0bf48f92.711da1fc.b6cfa662",
+    "evade": "0bf48f92.711da1fc.10fffe1a",
     "hurt": "02aa7fdb.711da1fc.-",
     "idle_b": "bd96e259.711da1fc.b7987a68",
     "item": "01aec16e.3087a3d5.2ca6d31b",
@@ -2498,8 +2498,8 @@
     "walk_c": "c29c815e.711da1fc.2490d31d",
     "walk_d": "09cbbdd4.711da1fc.ac62cc56"
    },
-   "hold": "3dec39953aee82f3f94fb15abc379e8490d5fa06",
-   "id": "ra-i-229-aeronaut"
+   "hold": "be920447b0ed15a889b83cc6bdda1d41feb18e56",
+   "id": "ra-i043-aeronaut"
   },
   "android": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
@@ -3163,7 +3163,7 @@
    "id": "ra-rd2-chronomancer"
   },
   "cleric": {
-   "doc": "shared-rod import (ruling 2026-12-21)",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
    "entry": "ccf18cc7b581cb38d9f7dc48412994041a798914",
    "frames": {
     "atk_follow": "ce687a46.711da1fc.dbcc3947",
@@ -3175,7 +3175,7 @@
     "cast_gather": "d49703fc.711da1fc.8f970115",
     "cast_release": "c192022d.711da1fc.9df4052c",
     "cast_rise": "c192022d.711da1fc.9df4052c",
-    "chant_b": "8db62b46.711da1fc.db40f6ed",
+    "chant_b": "8db62b46.711da1fc.f9231456",
     "defend": "c609368a.07793534.c6a428d0",
     "down": "492acf5d.711da1fc.8e09ed9f",
     "evade": "2d30c8d1.711da1fc.7e27f533",
@@ -3208,8 +3208,8 @@
     "walk_c": "de672287.711da1fc.0e3d87b5",
     "walk_d": "9ad9fb81.711da1fc.638f9717"
    },
-   "hold": "ac6625c9f2eadb4731e4bff2efe5a9e507666c0a",
-   "id": "ra-sr-cleric"
+   "hold": "15c701277fe20f7764fe0257a611ff47f3f9ff40",
+   "id": "ra-i072-cleric"
   },
   "clockmaker": {
    "doc": "shared-rod import (ruling 2026-12-21)",

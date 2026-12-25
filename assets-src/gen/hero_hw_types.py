@@ -401,6 +401,7 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
     # RA-I-223 (the user's choice, 2026-12-23): the base group's `turn` holds this class's one rod at a set angle
     turn = NG.turn_frames(rules.get(base) or {}, cls, names) if is_shared else {}
     shared = {name: {**(rules.get(name) or {}), "frames": NG.rule_frames(rules.get(name) or {}, base)} for name in NG.derived(scheme or {})}
+    own: set[tuple[str, str]] = set()     # RA-I-102: a derived group's rows drawn with its own rod (no layer rule)
     for n in names:
         g = grips.get(n)
         if not g or "drop" in g:
@@ -445,6 +446,8 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
                 row["over"] = True
             if n in turn and ty is None and not g.get("float"):
                 row["a"] = turn[n]
+            if rule is not None and ty is not None:
+                own.add((name, n))
             if rule is not None and ty is None:
                 # the shared rod (ruling 2026-12-21): the base rod's grip, turned on the rule's frames; the group's
                 # `mid` is the rule's (below)
@@ -473,6 +476,18 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
             elif name == "pole" and n.startswith("heavy_"):
                 row["mid"] = HEAVY_MID      # a two-handed swing: the staff held near its butt, as the mages' drawn heavy keys
             rows[name][n] = row
+    layers = {name: r["layer"] for name, r in shared.items() if r.get("layer")} if base != "mount" else {}
+    if layers:
+        # RA-I-102: a short derived group goes in front where the base rod is behind and the weapon would be hidden
+        from gen import hero_hw_newlayer as NL
+        for n in sorted(NL.apply(cls, rows, frames, grips, layers, own, NL.walk_frames(), log)):
+            if n not in masks:
+                m = _over(frames[n], grips[n], hand_cols)
+                if m.any():
+                    masks[n] = m
+            for name in layers:
+                if rows[name][n]["z"] == "front" and n in masks:
+                    rows[name][n]["over"] = True
     missing = [n for n in names if n in grips and "drop" not in grips[n] and any(n not in r for r in rows.values())]
     if missing:
         raise SystemExit(f"hero_hw_types: {cls}: frames without a row for every group: {missing}")
