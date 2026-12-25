@@ -35,10 +35,11 @@ describe('the shared rod: the rule (weapon-motion.yaml sharedRod)', () => {
       pole: { mid: 0.45, upright: ['idle', 'walk', 'walk4'], copy: ['staff'] },
       heavy: { mid: 0.2, guard },
       // RA-I-102: the short groups have a layer of their own where the base rod is behind the figure
-      sword: { guard, layer: { reach: 22, show: 0.15 } },
+      // sword and fencing 0.18 since factory bead tf-47s7: it lifts the abyssal knight's VICTORY_B short sword (17 %) and moves no other row
+      sword: { guard, layer: { reach: 22, show: 0.18 } },
       // 16 px / 0.2 since the follow-up of 2026-12-24: it lifts the landsknecht's VICTORY_B knife and moves no other row
       knife: { guard, layer: { reach: 16, show: 0.2 } },
-      fencing: { guard, layer: { reach: 22, show: 0.15 } },
+      fencing: { guard, layer: { reach: 22, show: 0.18 } },
       longgun: { mid: 0.3, level: ['idle', 'walk', 'walk4'], copy: ['musket', 'crossbow'] },
       bow: { mid: 0.5, upright: ['idle', 'walk', 'walk4'] },
       // factory bead tf-47s7 (2026-12-24): a claw takes the layer rule too; 16 px / 0.15 moved no atlas row at its landing
@@ -158,8 +159,9 @@ describe('the shared rod: the atlas is the base rod plus the rule', () => {
       }
     }
     // the rows the rule lifts today (a new one is a change of look: show it to the user before it lands here)
-    // the dragoon's VICTORY_B: the pole is behind the head as drawn (its hand-set was dropped), a claw stays in front
-    expect(lifted).toEqual(['dragoon victory_b']);
+    // VICTORY_B of the abyssal knight and the dragoon: the rod is behind the figure as drawn (their hand-sets were
+    // dropped), a claw stays in front
+    expect(lifted.sort()).toEqual(['abyssal_knight victory_b', 'dragoon victory_b']);
   });
 
   it('the turn (RA-I-223, the user\'s choice of 2026-12-23): the bard pair hold an instrument back across the body on READY and every strum frame; no other row moves', () => {

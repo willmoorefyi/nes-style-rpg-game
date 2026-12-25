@@ -2392,7 +2392,7 @@
  ],
  "reimport": {
   "abyssal_knight": {
-   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
+   "doc": "RA-I-102 follow-up (factory bead tf-47s7, 2026-12-24): VICTORY_B's hand-set dropped; the rod is behind the helm and the shoulder as drawn, the short groups and the claw in front by the layer rule (sword and fencing show 0.18)",
    "entry": "bb5bfa20fc0dc91bb27a30d84ff359f9aedc69f3",
    "frames": {
     "atk_follow": "c219b3b7.885ad207.4ef6b38f",
@@ -2443,14 +2443,14 @@
     "ready": "449e43a5.711da1fc.b647e090",
     "ready_gauge": "21dc3271.4ba3b6c2.9f6eaea6",
     "victory": "c5578f73.fe769fde.7eb82135",
-    "victory_b": "b5e0dbe9.ed8b72fe.28b07d1a",
+    "victory_b": "b5e0dbe9.711da1fc.d18144c7",
     "walk_a": "41926b89.711da1fc.3dc0917e",
     "walk_b": "f488ac6c.711da1fc.d0684245",
     "walk_c": "32a26f5e.711da1fc.6b3320df",
     "walk_d": "f677d01a.711da1fc.7dad8491"
    },
-   "hold": "484b2d5a5756c99575388675a3ee35e4f900dc81",
-   "id": "ra-rd-abyssal_knight"
+   "hold": "23ae698fc4db40f03dd26d5b9af35c158562a141",
+   "id": "ra-i102-abyssal_knight"
   },
   "aeronaut": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",

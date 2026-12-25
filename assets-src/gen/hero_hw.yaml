@@ -7,7 +7,6 @@ abyssal_knight:
     ready_gauge: {z: front}   # the fist is raised beside the helm: read behind, a sword or a claw vanished behind the helm (weapon lint H9)
     ready: {z: back}          # READY read the rod in front, the walk behind: one layer through the walk (weaponHandsWalk, ruling R24)
     kneel_in1: {z: front}     # the first kneel bridge takes READY's layer: behind, a sword vanished behind the folding body (weapon lint H9)
-    victory_b: {z: front}     # the rod lies back across the chest: read behind, a knife vanished (weapon lint H9)
   groups: [pole, fist, heavy, knife]
   hand_colours:
   - [148, 115, 82]
