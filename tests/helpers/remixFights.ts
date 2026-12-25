@@ -13,7 +13,7 @@ export const REFERENCE_FIGHTS: ReferenceFight[] = [
   { name: 'Astos and three gargoyles', stage: 3, enemies: ['astos', 'gargoyle', 'gargoyle', 'gargoyle'], win: { S: 17.7, R: 34.3 }, rounds: { S: 8, R: 7 } },
   { name: 'the Vampire and three mummies', stage: 4, enemies: ['vampire', 'mummy', 'mummy', 'mummy'], win: { S: 86.3, R: 99.7 }, rounds: { S: 3, R: 3 } },
   { name: 'Lich and two earth elementals', stage: 4, enemies: ['lich', 'earth_elemental', 'earth_elemental'], win: { S: 8.7, R: 14.3 }, rounds: { S: 10, R: 9 } },
-  { name: 'the Ashen Queen and a fire lizard', stage: 5, enemies: ['ashen_queen', 'fire_lizard'], win: { S: 36.3, R: 77.3 }, rounds: { S: 5, R: 5 } },
-  { name: 'the Tusk King and two sabertooths', stage: 8, enemies: ['tusk_king', 'sabertooth', 'sabertooth'], win: { S: 100, R: 100 }, rounds: { S: 7, R: 7 } },
-  { name: 'Lord Nocturne and two bloodbones', stage: 8, enemies: ['lord_nocturne', 'bloodbones', 'bloodbones'], win: { S: 100, R: 100 }, rounds: { S: 8, R: 7 } },
+  { name: 'the Ashen Queen and a fire lizard', stage: 5, enemies: ['ashen_queen', 'fire_lizard'], win: { S: 24.7, R: 64.7 }, rounds: { S: 7, R: 6 } },
+  { name: 'the Tusk King and two sabertooths', stage: 8, enemies: ['tusk_king', 'sabertooth', 'sabertooth'], win: { S: 100, R: 100 }, rounds: { S: 10, R: 9 } },
+  { name: 'Lord Nocturne and two bloodbones', stage: 8, enemies: ['lord_nocturne', 'bloodbones', 'bloodbones'], win: { S: 100, R: 100 }, rounds: { S: 10, R: 9 } },
 ];

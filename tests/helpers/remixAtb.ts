@@ -14,6 +14,7 @@ import { RemixWorld } from '../../src/data/remix/RemixWorld.js';
 import type { EnemyData, SpellData } from '../../src/types/index.js';
 import { swing } from './remixKits.js';
 import { chooseSkilled } from './remixSkilled.js';
+import { chooseItem, type ItemPlan, type Stock } from './remixItems.js';
 import type { AbilityEffect, AtbRules } from '../../src/types/remix.js';
 
 /** `skilled` (abilities step A3): a boss fight played with the mages' strongest spells (`remixSkilled.ts`). `guarded`
@@ -88,7 +89,7 @@ export function chooseAbility(m: RemixBattleMachine, id: string, only?: readonly
   return null;
 }
 
-export function chooseCommand(m: RemixBattleMachine, id: string, policy: AtbPolicy, rng: () => number, abilities: boolean | readonly AbilityEffect[] = true): BattleCommand {
+export function chooseCommand(m: RemixBattleMachine, id: string, policy: AtbPolicy, rng: () => number, abilities: boolean | readonly AbilityEffect[] = true, plan?: ItemPlan): BattleCommand {
   const party = m.allParty, living = m.livingEnemies;
   const actor = party[Number(id.split('_')[1])];
   const waiting = m.waitingActions.map((q) => q.command);
@@ -97,7 +98,7 @@ export function chooseCommand(m: RemixBattleMachine, id: string, policy: AtbPoli
     if (use) return use;
   }
   if (policy === 'skilled' || policy === 'guarded') {
-    const c = chooseSkilled(m, id), me = m.allParty[Number(id.split('_')[1])];
+    const c = chooseSkilled(m, id, true, plan), me = m.allParty[Number(id.split('_')[1])];
     const healer = m.allParty.some((x) => x !== me && x.currentHp > 0 && !!x.classData.mp && x.getLearnedSpells().some((l) => l.spellId.startsWith('cur')) && x.hasCharges(1));
     return policy === 'guarded' && c.type === 'fight' && m.marks.canDefend && me.currentHp < me.maxHp * 0.25 && healer ? { type: 'defend', actorId: id } : c;
   }
@@ -117,10 +118,9 @@ export function chooseCommand(m: RemixBattleMachine, id: string, policy: AtbPoli
   if ((knows(actor, 'lit') || knows(actor, 'fire')) && actor.hasCharges(1) && biggest.currentHp > 12) {
     return { type: 'magic', actorId: id, targetId: biggest.id, spellId: knows(actor, 'lit') ? 'lit' : 'fire' };
   }
-  if (m.freeItems('potion') > 0 && m.itemReadyIn('potion') <= 0 && hurt.currentHp < hurt.maxHp * 0.35 && !tended
-    && !party.some((c) => c.currentHp > 0 && knows(c, 'cure') && c.hasCharges(1))) {
-    return { type: 'item', actorId: id, targetId: hurtId, itemId: 'potion' };
-  }
+  // the bag (remixItems.ts): a potion on a hero in danger, sooner when no CURE is left
+  const item = chooseItem(m, id, party.some((c) => c.currentHp > 0 && knows(c, 'cure') && c.hasCharges(1)), plan);
+  if (item) return item;
   return { type: 'fight', actorId: id, targetId: focus.id };
 }
 
@@ -138,10 +138,15 @@ export interface AtbRun {
   /** Mean seconds between a gauge filling and its action taking the stage. */
   wait: number;
   log: string[];
+  /** Items used with success, by item id (a refused or failed use is not one). */
+  items: Map<string, number>;
 }
 
 export interface AtbOptions {
-  potions?: number; opening?: Opening; maxSeconds?: number; canRun?: boolean; rules?: AtbRules;
+  potions?: number;
+  /** The bag (`STAGE_STOCK` of remixItems.ts); `potions` adds to it. `plan`: the item step's thresholds. */
+  stock?: Stock; plan?: ItemPlan;
+  opening?: Opening; maxSeconds?: number; canRun?: boolean; rules?: AtbRules;
   /** Step B6: the form records the battle can reach; a policy of the caller's; each action as it takes the stage. */
   forms?: EnemyData[];
   choose?: (m: RemixBattleMachine, id: string) => BattleCommand;
@@ -154,16 +159,17 @@ export function runAtbBattle(party: Character[], enemies: EnemyData[], spells: S
   opts: AtbOptions = {}): AtbRun {
   const inventory = new Inventory();
   if (opts.potions) inventory.add('potion', opts.potions);
+  for (const [item, n] of Object.entries(opts.stock ?? {})) if (n) inventory.add(item, n);
   const m = new RemixBattleMachine({ party, enemies, spells, inventory, canRun: opts.canRun ?? false, opening: opts.opening, forms: opts.forms },
     opts.rules ?? atbRules(), rng);
   m.startBattle();
   m.begin();
-  const actions = new Map<string, number>(), inPlay = new Map<string, number>(), fullAt = new Map<string, number>(), log: string[] = [];
+  const actions = new Map<string, number>(), inPlay = new Map<string, number>(), fullAt = new Map<string, number>(), log: string[] = [], items = new Map<string, number>();
   const ids = [...party.map((_, i) => m.getPartyId(i)), ...m.allEnemies.map((e) => e.id)];
   let staged = 0, waited = 0, started = 0;
   const max = opts.maxSeconds ?? 900;
   while (!m.isOver && m.clock.time < max) {
-    if (m.livingEnemies.length > 0) for (const id of [...m.ready]) m.submit(opts.choose ? opts.choose(m, id) : chooseCommand(m, id, policy, rng, opts.abilities ?? true));
+    if (m.livingEnemies.length > 0) for (const id of [...m.ready]) m.submit(opts.choose ? opts.choose(m, id) : chooseCommand(m, id, policy, rng, opts.abilities ?? true, opts.plan));
     for (const id of ids) if (m.clock.isFull(id) && !fullAt.has(id) && m.stage?.action.actorId !== id) fullAt.set(id, m.clock.time);
     const dt = m.untilNext();
     if (!Number.isFinite(dt)) break;
@@ -177,10 +183,12 @@ export function runAtbBattle(party: Character[], enemies: EnemyData[], spells: S
     waited += m.clock.time - (fullAt.get(a.actorId) ?? m.clock.time);
     started++;
     fullAt.delete(a.actorId);
+    const used = a.command?.type === 'item' && a.kind !== 'lost' ? a.command.itemId : undefined;
+    if (used) items.set(used, (items.get(used) ?? 0) + 1);
     if (a.command) actions.set(a.actorId, (actions.get(a.actorId) ?? 0) + 1);
     log.push(...a.messages.map((x) => x.text));
   }
   const seconds = m.clock.time;
   return { outcome: m.outcome ?? 'timeout', seconds, machine: m, actions, inPlay, busy: seconds > 0 ? staged / seconds : 0,
-    wait: started > 0 ? waited / started : 0, log };
+    wait: started > 0 ? waited / started : 0, log, items };
 }

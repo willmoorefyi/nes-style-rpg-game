@@ -47,7 +47,9 @@ TEMPO = {"lich": 0.55}
 
 # An enemy's own factors on its stage's boss HP, attack and spell factors (step B6, REMIX_BATTLE_SYSTEM_PLAN.md 14):
 # the Chaos forms against the level-40 party (stage 8's boss factors are fitted to the level-34 bosses).
-_CHAOS = "hp: 0.75, attack: 0.75, spell: 0.6"
+# 2026-12-24: stage 8's bossHp went 3.1 to 3.6 and its bossAttack / bossSpell x1.12 (the balance pass with items); the
+# forms' factors were 0.75 / 0.75 / 0.6 and are moved against it, so the Chaos fight is as it was fitted.
+_CHAOS = "hp: 0.646, attack: 0.67, spell: 0.536"
 OWN = {i: _CHAOS for i in ("chaos", "chaos_orrery", "chaos_horizon", "chaos_horizon_core")}
 
 
