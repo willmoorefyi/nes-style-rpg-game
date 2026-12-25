@@ -107737,30 +107737,34 @@
               "walk_a": {
                 "x": 18.04,
                 "y": 46.73,
-                "a": 30,
+                "a": 29,
                 "z": "front",
-                "over": true
+                "over": true,
+                "mid": 0.7
               },
               "walk_b": {
                 "x": 21.91,
                 "y": 48.32,
-                "a": 29,
+                "a": 30,
                 "z": "front",
-                "over": true
+                "over": true,
+                "mid": 0.7
               },
               "walk_c": {
                 "x": 18.05,
                 "y": 47.74,
-                "a": 30,
+                "a": 29,
                 "z": "front",
-                "over": true
+                "over": true,
+                "mid": 0.7
               },
               "walk_d": {
                 "x": 22.03,
                 "y": 47.44,
-                "a": 29,
+                "a": 30,
                 "z": "front",
-                "over": true
+                "over": true,
+                "mid": 0.7
               },
               "offhand": {
                 "x": 55.78,
