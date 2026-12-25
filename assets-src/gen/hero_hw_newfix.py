@@ -136,6 +136,7 @@ def record(cls: str, pack: Path, stem: str, layout: Path | None = None) -> list[
     from gen import hero_hw_newclass as NC
     from gen import hero_hw_newcopy as NCP
     from gen import monster_sheet_cut as C
+    from gen.hero_hw_newrecord import _sha   # the record module holds it since the recorder was split out of hero_hw_newclass
     sheet, _, name = stem.partition("-fix_")
     lay = json.loads((layout or pack / f"layout_{stem}.json").read_text())
     rec = H.recipes().get(cls)
@@ -154,7 +155,7 @@ def record(cls: str, pack: Path, stem: str, layout: Path | None = None) -> list[
     for suffix, p in files.items():
         d = dest / f"hw-{cls}-{row['job']}-fix_{name}{suffix}.png"
         shutil.copyfile(p, d)
-        put[suffix] = {"file": str(d.relative_to(HERE)), "sha256": NC._sha(d)}
+        put[suffix] = {"file": str(d.relative_to(HERE)), "sha256": _sha(d)}
     out = [f"{cls}: sheet {sheet}: fix {name} of {lay['keys']}: rod drawing, bare copy" + "".join(f", {g} copy" for g in want)]
     for suffix in [x for x in put if x != "-bare"]:
         tol = NCP.marker_tol(*(C.render_rgb(Image.open(HERE / put[x]["file"])) for x in (suffix, "-bare")))
