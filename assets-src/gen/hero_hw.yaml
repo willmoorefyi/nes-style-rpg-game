@@ -4409,7 +4409,7 @@ dragoon:
   form: newclass
   grips:   # hand-set (shared-rod import): one rod stands for every group, so a layer read from the long pole rod hides a short weapon
     walk_c: {z: back}           # one stride key read in front, the rest of the walk behind: one layer through the walk (ruling R24)
-    mv_plunge_k1: {z: front}    # the leap: both fists over the head, the rod down across the helm; read behind, a knife vanished
+    mv_plunge_k1: {z: front}    # the leap: both fists over the head, the rod held above the helm and hidden only by the fists; read behind, a knife vanished, and with the layer rule the claws still do on the bridge atk_wind2 (tf-yhcd, 2026-12-24: kept)
     kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest; it keeps READY's angle
   groups: [pole, heavy]
   hand_colours:
