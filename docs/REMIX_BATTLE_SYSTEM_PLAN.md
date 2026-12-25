@@ -572,7 +572,7 @@ A full batch costs 5,000 G and 10 Potions. It is not built in this pass: the bre
 2. The stock is a guess, written down in `STAGE_STOCK`; the result is sensitive to the Phoenix Downs (one a fight is enough), not to the count of Potions.
 3. The abilities band's floor (off to on) is relaxed from -5 to -7 points: Lich measures -6 with the item step (was -4.5). A guardrail.
 4. The aggressive Chaos policy measures 84.25 %, a point under the mode plan's band; pinned.
+5. Not measured: attrition over a dungeon (the bag is full at every fight), stages 6 and 7 bosses (no reference fight there), a bag with Antidotes and Softs (no policy uses them), a player who saves the bag for the boss's last phase.
 6. Chaos does not take the refit: its own factors are moved against stage 8's three tables (the precedent of 2026-12-23, and `docs/agents/remix-world.md`: "a Chaos change of `bossHp[8]` needs `OWN`'s `hp` moved against it"). The proposal's sims did not measure Chaos; applied to it the refit gave 86.5 % typical and 64.5 % aggressive.
 7. The x1.12 factors are written to two decimals (3.36, 3.81, 6.94, 2.69): the reference fights measure what the sims gave.
 8. The line band's ceiling (a line at a time) is relaxed from +12 to +13 points. A guardrail.
-5. Not measured: attrition over a dungeon (the bag is full at every fight), stages 6 and 7 bosses (no reference fight there), a bag with Antidotes and Softs (no policy uses them), a player who saves the bag for the boss's last phase.

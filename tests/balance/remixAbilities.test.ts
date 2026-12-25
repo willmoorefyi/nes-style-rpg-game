@@ -89,7 +89,7 @@ describe('items alone do not replace a healer (abilities step A3, the mode plan 
       if (process.env.ATB_REPORT) console.log('sustain', boss, a, b);
       expect(Math.abs(a - healer)).toBeLessThanOrEqual(4);
       expect(Math.abs(b - items)).toBeLessThanOrEqual(4);
-      // the plan asked for 15 points; Astos (stage 3: CURE and CUR2 are small beside his blows) gives 11.5 (logged, section 17)
+      // the plan asked for 15 points; Astos (stage 3: CURE and CUR2 are small beside his blows) gives 11.5 (logged, REMIX_ABILITIES_PLAN.md section 15)
       expect(a - b).toBeGreaterThanOrEqual(8);
     });
   }
