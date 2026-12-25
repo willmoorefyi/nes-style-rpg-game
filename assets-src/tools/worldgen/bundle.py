@@ -146,16 +146,16 @@ class Apart:
 
 @dataclass(frozen=True)
 class Approach:
-    """Pass S1 (docs/STEPS_FF1_PLAN.md 5.3.5, D-S13): an FF1 approach, gated by `approaches` (`gates_route.py`): the
-    leg `leg` of `assets/data/ff1-travel.yaml` is in its window, its last 8 steps come from `side`, and the named
-    `barrier` features force the detour (made passable, they cut at least half of it); `about` says what FF1 does."""
+    """Pass S1 (docs/STEPS_ORIG_PLAN.md 5.3.5, D-S13): an approach of the original, gated by `approaches` (`gates_route.py`): the
+    leg `leg` of `assets/data/orig-travel.yaml` is in its window, its last 8 steps come from `side`, and the named
+    `barrier` features force the detour (made passable, they cut at least half of it); `about` says what the original does."""
     leg: str
     site: str
     start: str
     modes: tuple[str, ...]
     side: str
-    ff1_steps: int
-    ff1_detour: float
+    orig_steps: int
+    orig_detour: float
     barrier: tuple[str, ...] = ()
     about: str = ""
 

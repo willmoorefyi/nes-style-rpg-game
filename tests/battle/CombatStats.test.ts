@@ -27,7 +27,7 @@ const rapier = item('rapier', { type: 'weapon', stats: { attack: 9 }, hit: 5, cr
 const leather = item('leather_armor', { slot: 'armor', stats: { defense: 4 }, weight: 8 });
 const cap = item('cap', { slot: 'helmet', stats: { defense: 1 }, weight: 1 });
 
-describe('CombatStats: party (FF1)', () => {
+describe('CombatStats: party (the original)', () => {
   it('an unarmed Lv1 Monk (STR 15) has attack 9 (⌊15/2⌋ + 2), 2 hits and absorb 1', () => {
     const monk = new Character({ name: 'M', classData: monkClass });
     expect(partyAttack(monk)).toBe(9);

@@ -34,6 +34,8 @@ interludes:
 
 # F2 -> F3: the rings shatter and the Last Horizon climbs into the sky; the rise ends at the pan start (+480, +120),
 # and the pan sweeps from the left shoulder and arm to the eclipse at rest (18.4, A1 total unchanged)
+# Music tranche 2 (docs/MUSIC_PLAN.md 4): the track changes to chaos_final at the swap, as the last body rises (the
+# `music` of the chaos_horizon record; tests/data/interludes.test.ts holds the two together)
 - id: chaos_i2
   steps:
     - {type: message, text: "The rings shatter!"}
@@ -42,6 +44,7 @@ interludes:
     - {type: fade, alpha: 0.6, frames: 20}
     - {type: shake, times: 3}
     - {type: swap}
+    - {type: music, id: chaos_final}
     - {type: rise, frames: 120, from_dy: 700}
     - {type: fade, alpha: 0, frames: 60, with: previous}
     - {type: shake, times: 2, with: previous}

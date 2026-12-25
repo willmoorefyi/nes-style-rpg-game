@@ -34,6 +34,22 @@ describe('a debug scenario\'s formation', () => {
     expect(byId('remix_surrounded_nine')).toMatchObject({ gameMode: 'remix', formation: 'surrounded' });
     expect(byId('remix_surrounded_nine')?.enemies).toHaveLength(MAX_LAYOUT);
     expect(rows?.formation).toBeUndefined();
+    // the follow-up's pair: one party (a chakram, a harpoon, FIR2, a hero with statuses), no enemy that casts
+    const [back, around] = [byId('remix_back_moves'), byId('remix_surrounded_moves')];
+    expect(back).toMatchObject({ gameMode: 'remix', formation: 'back', party: around?.party });
+    expect(around).toMatchObject({ gameMode: 'remix', formation: 'surrounded' });
+    expect(back?.party.map((m) => m.equipment[0])).toEqual(['steel_chakram', 'fishing_harpoon', 'staff', 'small_knife']);
+    expect(back?.party[3].spells.map((sp) => sp.id)).toContain('fir2');
+    expect(back?.party[2].status).toEqual(['poison', 'blind', 'silence']);
+    expect([...(back?.enemies ?? []), ...(around?.enemies ?? [])]).not.toContain('ogre_mage');
+  });
+  it('the FIR2 pair: one caster with FIR2 against five enemies, in a normal formation and Surrounded', () => {
+    const [five, around] = [byId('remix_fir2_five'), byId('remix_fir2_surrounded')];
+    expect(five).toMatchObject({ gameMode: 'remix', enemies: ['ogre', 'ogre', 'ogre', 'wolf', 'wolf'], party: around?.party });
+    expect(five?.formation).toBeUndefined();
+    expect(around).toMatchObject({ gameMode: 'remix', formation: 'surrounded', enemies: five?.enemies });
+    expect(five?.party).toHaveLength(1);
+    expect(five?.party[0].spells.map((sp) => sp.id)).toEqual(['fir2']);
   });
   it('a known formation is kept; an unknown one is logged and dropped', () => {
     expect(formationOf({ id: 'a', formation: 'back' })).toBe('back');

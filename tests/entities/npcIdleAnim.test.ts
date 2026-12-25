@@ -1,5 +1,5 @@
 /**
- * An `idleAnim` sheet (the Western Keep's bats, 2026-12-03: in FF1 a bat flaps even when it isn't moving) cycles its
+ * An `idleAnim` sheet (the Western Keep's bats, 2026-12-03: in the original a bat flaps even when it isn't moving) cycles its
  * walk frames while standing, wandering or not; a sheet without it shows its stand frame while standing.
  */
 import { describe, it, expect } from 'vitest';

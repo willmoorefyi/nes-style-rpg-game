@@ -5,6 +5,10 @@
 # stage of a dungeon group (treasure-rules.yaml) that lists it, or of the overworld zone it is met in: Cornelia's land
 # 1, the Aldi and north seas 2, elf_ 3, ert_ 4, fir_ 5, ord_ 6, wat_ and wnd_ 7. G8 monsters carry G7 weapons (a second
 # source). Bosses, unique treasures and `pending` pieces are never here.
+# Bead tf-n45 (2026-12-24): the four sold harpoons and flasks got droppers. Stages 1 to 4 had no monster to spare, so
+# two chains moved a piece each one stage on to a spare stage-5 monster: shark Headband -> Fishing Harpoon, sahagin
+# chief Threshing Flail -> Headband, ogre Bear Hide -> Threshing Flail, anaconda Tricorne -> Bear Hide, weretiger (new)
+# Tricorne; green slime Duster -> Acid Flask, ochre jelly Shinobi Garb -> Duster, wyvern (new) Shinobi Garb.
 chance: 40
 drops:
   # G1 monsters
@@ -23,8 +27,8 @@ drops:
   black_widow: leather_bracers          # G1 Leather Bracers
   wolf: wolf_pelt                       # G1 Wolf Pelt
   # G2 monsters
-  sahagin_chief: threshing_flail        # G2 Threshing Flail
-  shark: headband                       # G1 Headband
+  sahagin_chief: headband               # G1 Headband
+  shark: fishing_harpoon                # G2 Fishing Harpoon
   # G3 monsters
   ogre_chief: iron_knuckles             # G2 Iron Knuckles
   bloodbones: uchigatana                # G3 Uchigatana
@@ -36,8 +40,8 @@ drops:
   cobra: leather_cowl                   # G2 Leather Cowl
   tarantula: travellers_cloak           # G2 Traveller's Cloak
   gray_ooze: silk_raiment               # G3 Silk Raiment
-  green_slime: duster                   # G3 Duster
-  ogre: bear_hide                       # G3 Bear Hide
+  green_slime: acid_flask               # G2 Acid Flask
+  ogre: threshing_flail                 # G2 Threshing Flail
   shadow: elven_cloak                   # G3 Elven Cloak
   # G4 monsters
   lesser_tiger: barbed_arrows           # G3 Barbed Arrows
@@ -51,9 +55,9 @@ drops:
   ogre_mage: zweihander                 # G4 Zweihander
   troll: war_hammer                     # G4 War Hammer
   wight: arbalest                       # G4 Arbalest
-  anaconda: tricorne                    # G4 Tricorne
+  anaconda: bear_hide                   # G3 Bear Hide
   earth_elemental: archers_bracers      # G4 Archer's Bracers
-  ochre_jelly: shinobi_garb             # G4 Shinobi Garb
+  ochre_jelly: duster                   # G3 Duster
   sphinx: buff_coat                     # G4 Buff Coat
   # G5 monsters
   ankheg: silk_fan                      # G4 Silk Fan
@@ -81,6 +85,10 @@ drops:
   remorazz: ember_ring                  # G5 Ember Ring
   sand_worm: silver_tiara               # G5 Silver Tiara
   wyrm: rime_ring                       # G5 Rime Ring
+  hellhound: fire_flask                 # G5 Fire Flask
+  weretiger: tricorne                   # G4 Tricorne
+  wyvern: shinobi_garb                  # G4 Shinobi Garb
+  white_dragon: grimoire                # G5 Grimoire
   # G6 monsters
   king_mummy: mythril_shot              # G6 Mythril Shot
   deepeyes: harvest_sickle              # G6 Harvest Sickle
@@ -90,6 +98,7 @@ drops:
   clay_golem: masters_gi                # G6 Master's Gi
   medusa: shinobi_mask                  # G6 Shinobi Mask
   sahagin_prince: storm_ring            # G6 Storm Ring
+  white_shark: whalers_harpoon          # G5 Whaler's Harpoon
   # G7 monsters
   black_knight: flamberge               # G7 Flamberge
   blue_dragon: blessed_mace             # G7 Blessed Mace

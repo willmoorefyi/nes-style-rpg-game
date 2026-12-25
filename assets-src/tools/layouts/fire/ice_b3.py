@@ -4,7 +4,7 @@ assets-src/maps/ice-cavern-b3.yaml.
   python3 -I assets-src/tools/layouts/fire/ice_b3.py && python3 -I assets-src/tools/build_map.py ice-cavern-b3
 
 The stair from B2's hidden hall comes down in the far south-west; the rime steps wind up from its landing to the hub
-where two ways part (pass S1-4c: FF1's length). Two ways lead to the vault in the north-east: north up the gallery of
+where two ways part (pass S1-4c: the original's length). Two ways lead to the vault in the north-east: north up the gallery of
 the frozen watchers (figures frozen inside a row of ice columns) and east along its upper passage; or east along the
 long south gut to the sump hall, then north up the rime stair. Between them lies the mirror pool, joined to both. The
 vault holds the floating stone on its plinth; stepping into the gate before it wakes the eye, its warden and two rime-seers
@@ -34,7 +34,7 @@ def build() -> Floor:
     f = Floor("ice-cavern-b3", "Ice Cavern B3", W, H, "fire/ice_b3.py")
     g = f.g
     g.rect(2, 38, 10, 41, "-")           # the landing (the stair from B2)
-    # pass S1 (S1-4c): FF1's length; the rime steps wind up from the landing to the old ice-cutters' hub
+    # pass S1 (S1-4c): the original's length; the rime steps wind up from the landing to the old ice-cutters' hub
     g.rect(11, 39, 22, 40, "-")
     g.rect(21, 34, 22, 38, "-")
     g.rect(13, 34, 22, 35, "-")
@@ -86,15 +86,15 @@ def build() -> Floor:
         chest("b3_cleft", "opal_helm", "an Opal Helm", 2, 3),
         chest("b3_drain", "phoenix_down", "a Phoenix Down", 20, 30),
         chest("b3_niche_gauntlet", "silver_gauntlet", "a Silver Gauntlet", 38, 8),
-        # pass CG-2 (C8, D-CG6): FF1's Ice Cave B3 Ice Armor, "guarded by Frost Dragons": a monster-in-a-box
+        # pass CG-2 (C8, D-CG6): the original's Ice Cave B3 Ice Armor, "guarded by Frost Dragons": a monster-in-a-box
         {**chest("b3_landing_armor", "ice_armor", "Ice Armor", 10, 41), "guard": ["white_dragon"]},
         # CS-L191: the two pocket chests (ids kept from B1, where the pockets were before)
         chest("b1_pocket", "cabin", "a Cabin", 9, 47),
-        chest("b1_pocket_east_shield", "ice_shield", "an Ice Shield", 36, 38),   # pass CG-2 (C7): FF1's Ice Cave
+        chest("b1_pocket_east_shield", "ice_shield", "an Ice Shield", 36, 38),   # pass CG-2 (C7): the original's Ice Cave
     ]
-    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U17): FF1's door rooms, unlocked
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U17): the original's door rooms, unlocked
     f.room("landing_room", [(2, 38, 10, 41)], [(11, 39), (11, 40)])
-    # classic playtest fix (CS-L341): the mouth is a tile monster attack, as FF1's: stepping into it starts the eye's
+    # classic playtest fix (CS-L341): the mouth is a tile monster attack, as the original's: stepping into it starts the eye's
     # fight (no NPC to talk to); once EVIL_EYE_DEFEATED is set the cell is plain floor and the stalks are gone
     f.encounters_.append({"x": STONE[0], "y": STONE[1], "enemyIds": list(GUARD), "flag": DONE,
                           "isBoss": True, "postVictoryCutscene": "fir_evil_eye_falls",

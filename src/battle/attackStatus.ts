@@ -1,5 +1,5 @@
 /**
- * Pass CG-3 (docs/CLASSIC_GAPS_PLAN.md 6; NES FF1, DIS bank_0C `DoPhysicalAttack`): an enemy's physical status attack
+ * Pass CG-3 (docs/CLASSIC_GAPS_PLAN.md 6; the NES original, DIS bank_0C `DoPhysicalAttack`): an enemy's physical status attack
  * (`attackStatus`: a poison, paralysis, sleep, blind, stone or death touch). Each connecting hit rolls once:
  * chance c = max(1, 100 - the hero's magic defence), applied when rand[0, 200] <= c (200 never). A hero whose armour
  * or battle resistance covers the status's protection category is missed (D-CG3: the Ribbon, Aegis and ProRing).

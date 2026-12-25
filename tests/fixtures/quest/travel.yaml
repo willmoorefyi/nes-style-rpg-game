@@ -1,4 +1,4 @@
-# The travel measurement's fixture (docs/STEPS_FF1_PLAN.md 3.2; ff1Travel.test.ts). A world map whose rock column
+# The travel measurement's fixture (docs/STEPS_ORIG_PLAN.md 3.2; origTravel.test.ts). A world map whose rock column
 # x 5 (rows 0-5) forces the walk from `a` to `b`'s door through the gap at (5, 6), and a two-floor site: floor 1 an
 # open room with two chests and a stair, floor 2 an open room with a boss. Hand-computed answers in the test.
 start: {map: overworld, x: 1, y: 1}

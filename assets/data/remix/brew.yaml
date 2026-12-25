@@ -1,0 +1,14 @@
+# Matoya's brew (the user's ruling of 2026-12-24; docs/agents/remix-world.md "Matoya's brew"). Remix mode only: no
+# shop sells the Hi-Potion, and late in the game gold has no end, so the witch makes them, a few at a time, for
+# Potions and gold. Read by RemixWorld (src/data/remix/remixBrew.ts); the rules are src/systems/brew.ts.
+map: matoya-cave
+npc: matoya
+keeper: Matoya
+requires: A1_O_HERB_GIVEN      # she brews once she sees again (her crystal eye returned)
+gives: hi_potion
+takes:
+  item: potion                 # 2 Potions and 1,000 G a bottle (the user's own price)
+  count: 2
+  gold: 1000
+batch: 5                       # bottles a batch
+battles: 20                    # battles won from a batch's first bottle sold until the pot is full again

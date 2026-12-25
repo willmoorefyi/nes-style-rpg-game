@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from common import Room
 
-# PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L2, D-PT3R-5): FF1's locked treasury, a 3x3 vault in the treasury hall's
+# PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L2, D-PT3R-5): the original's locked treasury, a 3x3 vault in the treasury hall's
 # north-east corner behind a Mystic Key door; the hall, its cellar stair and its guard stay open
 VAULT_GATE = Room.door_gate(40, 23, "An iron door seals the royal vault. Its lock is of a curious make no smith here knows.")
 
@@ -51,7 +51,7 @@ def dress_treasury(f1) -> None:
 
 
 def side_rooms_2f(f2) -> None:
-    """PT3-R3 (docs/PLAYTEST_PT3_PLAN.md R1 table U5-U8): FF1's side rooms of the castle, the four corner rooms of 2F
+    """PT3-R3 (docs/PLAYTEST_PT3_PLAN.md R1 table U5-U8): the original's side rooms of the castle, the four corner rooms of 2F
     (the maid's, the tower guard's, the court mage's and the chapel), each behind an unlocked double door."""
     f2.room("maid_room", [(2, 6, 10, 14)], [(11, 10), (11, 11)])
     f2.room("guard_room", [(33, 6, 41, 14)], [(32, 10), (32, 11)])
@@ -59,7 +59,7 @@ def side_rooms_2f(f2) -> None:
     f2.room("chapel", [(33, 18, 41, 25)], [(32, 21), (32, 22)])
 
 
-# LANDMARKS (user ruling 2026-12-03): FF1's Queen Jane, beside the King on the dais (the plant at (20, 8) gives way).
+# LANDMARKS (user ruling 2026-12-03): the original's Queen Jane, beside the King on the dais (the plant at (20, 8) gives way).
 # No queen field sheet yet: the princess's sheet with a regal tint stands in; the ChatGPT pack is
 # $TF_WIP_DIR/archive/job-packs/playtest/art/packs/queen/; imported 2026-12-04 (the user's ChatGPT sheet `queen`).
 QUEEN = {"id": "queen", "sprite": "queen", "x": 20, "y": 8,

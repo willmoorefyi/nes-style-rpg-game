@@ -7,14 +7,14 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const REMIX = ['src/data/remix/', 'src/battle/remix/', 'src/scenes/battle/remix/', 'src/types/remix.ts', 'src/systems/remixDrops.ts', 'src/scenes/ModeSelectScene.ts', 'src/data/RemixGear.ts'];
+const REMIX = ['src/data/remix/', 'src/battle/remix/', 'src/scenes/battle/remix/', 'src/types/remix.ts', 'src/systems/remixDrops.ts', 'src/systems/brew.ts', 'src/scenes/ModeSelectScene.ts', 'src/data/RemixGear.ts'];
 /** The classic files that may import a Remix module (types included), and why. */
 const ALLOWED: Record<string, string> = {
   'src/core/Game.ts': 'loads the Remix files; holds and applies the game mode',
   'src/main.ts': 'registers the mode select scene',
   'src/systems/SaveManager.ts': 'the save keeps the mode; applies it before the party is rebuilt',
   'src/systems/MapLoader.ts': 'passes a loaded map\'s NPCs through RemixWorld.npc in Remix',
-  'src/systems/BattleTrigger.ts': 'rolls a Remix drop after a won battle; opens the Remix battle scene when the ATB rules are loaded',
+  'src/systems/BattleTrigger.ts': 'rolls a Remix drop after a won battle; opens the Remix battle scene when the ATB rules are loaded; counts a won battle for the brew',
   'src/scenes/PartyCreationScene.ts': 'pass RE1: the party\'s size and the one-hero-per-line rule come from the mode',
   'src/systems/DebugScenarioLoader.ts': 'a debug scenario may name its game mode',
   'src/types/quest.ts': 'routes the Remix field types to the shared records (types/index.ts is at its ceiling)',
@@ -24,6 +24,7 @@ const ALLOWED: Record<string, string> = {
   'src/scenes/FieldMagicScene.ts': 'step B5: in Remix a field heal is the battle\'s amount (it grows with the caster\'s intelligence)',
   'src/scenes/StatusScene.ts': 'step B5: in Remix the Status screen shows what a hero\'s armour and ward take off a hit',
   'src/scenes/FieldOrderScene.ts': 'step B4: in Remix the Order screen shows and changes each hero\'s battle row',
+  'src/scenes/exploration/FieldBrew.ts': 'the brew (ruling of 2026-12-24): the one field module that asks RemixWorld.brew; FieldNpcActions calls it after an NPC\'s dialog',
   'src/scenes/battle/partySpriteView.ts': 'pass RG: the preview loader shows a Remix weapon in battle (RemixGear)',
 };
 
@@ -38,7 +39,7 @@ function sources(dir: string): string[] {
 describe('pass RP2: Remix isolation (invariant)', () => {
   it('only the listed classic files import a Remix module', () => {
     const importers = sources('src').filter((file) => !REMIX.some((r) => file.startsWith(r)))
-      .filter((file) => /from '[^']*(\/remix\/|\/remix\.js|remixDrops|ModeSelectScene|RemixGear)[^']*'|import\('[^']*(ModeSelectScene|RemixGear)/.test(readFileSync(file, 'utf-8')));
+      .filter((file) => /from '[^']*(\/remix\/|\/remix\.js|remixDrops|systems\/brew\.js|ModeSelectScene|RemixGear)[^']*'|import\('[^']*(ModeSelectScene|RemixGear)/.test(readFileSync(file, 'utf-8')));
     expect(importers.sort()).toEqual(Object.keys(ALLOWED).sort());
   });
 });

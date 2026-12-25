@@ -16,6 +16,18 @@
       "path": "assets/audio/music/boss.ogg",
       "loopStart": 6.315782
     },
+    "fiend": {
+      "path": "assets/audio/music/fiend.ogg",
+      "loopStart": 6.4
+    },
+    "chaos": {
+      "path": "assets/audio/music/chaos.ogg",
+      "loopStart": 14.545465
+    },
+    "chaos_final": {
+      "path": "assets/audio/music/chaos_final.ogg",
+      "loopStart": 11.162789
+    },
     "town": "assets/audio/music/town.ogg",
     "town_elf": "assets/audio/music/town_elf.ogg",
     "town_blight": "assets/audio/music/town_blight.ogg",
@@ -43,7 +55,13 @@
     },
     "ending": "assets/audio/music/ending.ogg",
     "inn": "assets/audio/music/inn.ogg",
-    "keyitem": "assets/audio/music/keyitem.ogg"
+    "keyitem": "assets/audio/music/keyitem.ogg",
+    "site_grave": "assets/audio/music/site_grave.ogg",
+    "site_wild": "assets/audio/music/site_wild.ogg",
+    "site_works": "assets/audio/music/site_works.ogg",
+    "sad": "assets/audio/music/sad.ogg",
+    "tension": "assets/audio/music/tension.ogg",
+    "crystal": "assets/audio/music/crystal.ogg"
   },
   "sfx": {
     "cursor-move": "assets/audio/sfx/cursor-move.ogg",

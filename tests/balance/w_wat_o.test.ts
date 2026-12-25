@@ -4,7 +4,7 @@
  * (`UPGRADED_PARTY`) with the stage kit `w_s21` and 3 potions, on the real `BattleStateMachine` (400 seeds, the
  * `fighter` policy). S21's band is [25, 29] (its curve level about L29).
  *
- * FF1's regular monsters fall to this party without a scratch (every formation of the region's roster measured 100 %
+ * The original's regular monsters fall to this party without a scratch (every formation of the region's roster measured 100 %
  * won with nobody down), so "a real challenge" is measured by what it costs: the share of runs in which a hero falls
  * and the party's HP left. Three dragon zombies and two king mummies: the party nearly always wins, but loses a hero
  * in about 2 runs of 3 at the band's middle (L27), and below the band it can lose. Each bound sits at least 3 points from its measured value (in the name).

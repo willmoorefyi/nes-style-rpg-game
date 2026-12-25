@@ -1,5 +1,5 @@
 /**
- * Pass CG-7 (docs/CLASSIC_GAPS_PLAN.md 10; NES FF1, facts §4): every spell carries FF1's learn list over the 12 classic
+ * Pass CG-7 (docs/CLASSIC_GAPS_PLAN.md 10; the NES original, facts §4): every spell carries the original's learn list over the 12 classic
  * classes (`learnBy`), the magic shop's `canLearn` honours it as well as the level cap, copy classes derive through
  * `copyOf`, and every kit row's spells are learnable by its class.
  */
@@ -13,12 +13,12 @@ import type { SpellData } from '../../src/types/index.js';
 import { loadRealRegistries } from '../helpers/realData.js';
 
 const SPELLS = parse(readFileSync('assets/data/spells.yaml', 'utf-8')) as SpellData[];
-const MANIFEST = parse(readFileSync('assets/data/ff1-manifest.yaml', 'utf-8')) as { spells: Array<{ game: string; learnBy: string[] }> };
+const MANIFEST = parse(readFileSync('assets/data/orig-manifest.yaml', 'utf-8')) as { spells: Array<{ game: string; learnBy: string[] }> };
 const KITS = parse(readFileSync('assets/data/kits.yaml', 'utf-8')) as Record<string, Record<string, { spells: string[] }>>;
 const spell = (id: string): SpellData => SPELLS.find((s) => s.id === id)!;
 const who = (cls: string, level = 50): Character => new Character({ name: 'X', classData: ClassRegistry.getClass(cls)!, level });
 
-describe('CG-7: FF1 learn lists', () => {
+describe('CG-7: the original\'s learn lists', () => {
   beforeAll(loadRealRegistries);
 
   it('every spell has the manifest\'s learn list', () => {

@@ -44,7 +44,7 @@ const stairTo = (m: MapData, target: string, entrance?: string): string[] => m.t
 const gates = (m: MapData): Set<string> => new Set((m.keyItemGates ?? []).map((g) => `${g.x},${g.y}`));
 
 describe('WND-D1: the Mirage Tower (S27)', () => {
-  it('chests 8 / 8 / 6 (S1-4f, at FF1\'s size), each flag CHEST_WND_D1_; EXIT to the sands; the canon entrances; the tower background', () => {
+  it('chests 8 / 8 / 6 (S1-4f, at the original\'s size), each flag CHEST_WND_D1_; EXIT to the sands; the canon entrances; the tower background', () => {
     expect([f1, f2, f3].map((m) => chests(m).length)).toEqual([8, 8, 6]);
     for (const m of [f1, f2, f3]) {
       for (const c of chests(m)) expect(c.chestFlag, c.id).toMatch(/^CHEST_WND_D1_/);
@@ -70,7 +70,7 @@ describe('WND-D1: the Mirage Tower (S27)', () => {
     expect(open.has(key(at(f1, 'inner')))).toBe(true);
   });
 
-  // S1-4f (FF1's story): the outer ring is open both ways to the north stair-cut, the inner wound the long way; 110
+  // S1-4f (the original's story): the outer ring is open both ways to the north stair-cut, the inner wound the long way; 110
   it('1F: the spiral winds round the rings, so the stair up is far from the door though the core is near it', () => {
     const d = dist(f1, at(f1, 'inner'));
     const up = Math.min(...stairTo(f1, 'mirage-2f', 'arrival').map((k) => d.get(k) ?? Infinity));

@@ -95,19 +95,19 @@ describe('T4 save rules (revision 16): a save with charges over the class table'
     expect(white.getSpellCharges(1)).toBe(1);
   });
 
-  it('recomputes the level upward from XP (100 XP is Lv2 on the FF1 table)', () => {
+  it('recomputes the level upward from XP (100 XP is Lv2 on the original\'s table)', () => {
     const white = SaveManager.load(0)!.party.get(3)!;
     expect(white.level).toBe(2);
     expect(white.xp).toBe(100);
   });
 
-  it('never lowers a saved level whose XP is short of the FF1 table', () => {
+  it('never lowers a saved level whose XP is short of the original\'s table', () => {
     store[saveKey(0)] = JSON.stringify({
       ...PRE_T4_SAVE,
       party: { gold: 0, members: [member('FGHTR', 'warrior', 10, 10000, [0, 0, 0, 0, 0, 0, 0, 0])] },
     });
     const fighter = SaveManager.load(0)!.party.get(0)!;
-    expect(fighter.level).toBe(10); // FF1 Lv10 needs 11,116
+    expect(fighter.level).toBe(10); // The original's Lv10 needs 11,116
     expect(fighter.xp).toBe(10000);
   });
 });

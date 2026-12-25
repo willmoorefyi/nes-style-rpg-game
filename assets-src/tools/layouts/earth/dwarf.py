@@ -1,11 +1,11 @@
 """The dwarf hall under the Duergar isthmus (docs/WORLD_PLAN.md 4.0.1 `dwarf` row, 4.3; ERT-O) -> assets-src/maps/
 dwarf-hall.yaml. One 44x44 cave map: a long hall with three rooms off its north side (Smyth's forge, the drafting room
 where Nerrick keeps the canal plans, the store) and the strongroom off its east end (ten chests), reached by a long
-adit from the way out to the overworld (`ert_dwarf`) at the south (pass S1, S1-4b: FF1's walk and chests).
+adit from the way out to the overworld (`ert_dwarf`) at the south (pass S1, S1-4b: the original's walk and chests).
 
 Nerrick takes the TNT through his cutscene `ert_canal_blast` (CANAL_OPEN); Smyth forges `excalibur` from `adamant`
 (`ert_smyth_forge`, S31, optional). Thirteen dwarves talk, nine change their lines on CANAL_OPEN, two are hint NPCs
-(`canal`, `Melmond`); the store keeper stands behind a wall-to-wall counter (`dwarf_item`, closed by pass EQ: FF1 has no shop here). Pass DW: every dwarf wears
+(`canal`, `Melmond`); the store keeper stands behind a wall-to-wall counter (`dwarf_item`, closed by pass EQ: the original has no shop here). Pass DW: every dwarf wears
 one of the dwarf field sheets (`dwarf_*`, gen/npc_field_dw.py), untinted.
 
   python3 -I assets-src/tools/layouts/earth/dwarf.py
@@ -155,25 +155,25 @@ def build() -> Path:
                    "dialog": ["Store's shut. Every rope and lamp went down the canal works."],
                    "shopId": "dwarf_item"})   # closed (pass EQ D-EQ8)
     staff = [[x, y] for y in range(4, 7) for x in range(28, 38)]
-    for i, (item, label, x, y) in enumerate((                # pass S1 (S1-4b): FF1's ten chests, the hall's strongroom
+    for i, (item, label, x, y) in enumerate((                # pass S1 (S1-4b): the original's ten chests, the hall's strongroom
             ("hi_potion", "a Hi-Potion", 42, 14), ("ether", "an Ether", 42, 15), ("phoenix_down", "a Phoenix Down", 42, 16),
             ("soft", "a Soft", 42, 17), ("tent", "a Tent", 42, 18), ("potion", "a Potion", 42, 19),
             ("antidote", "an Antidote", 42, 20), ("cabin", "a Cabin", 42, 21), ("hi_potion", "a Hi-Potion", 39, 21),
             ("ether", "an Ether", 39, 14))):
         r.npcs.append({"id": f"chest_ert_o_hall_{i + 1}", "sprite": "chest", "x": x, "y": y, "chestItem": item,
                        "chestFlag": f"CHEST_ERT_O_HALL_{i + 1}", "dialog": [f"You found {label}!"]})
-    # pass CG-2: FF1's Dragon Sword (NES: the Dwarf Cave's Mystic Key room; here the strongroom's back wall)
+    # pass CG-2: the original's Dragon Sword (NES: the Dwarf Cave's Mystic Key room; here the strongroom's back wall)
     r.npcs.append({"id": "chest_ert_o_hall_dragon_sword", "sprite": "chest", "x": 40, "y": 14,
                    "chestItem": "dragon_sword", "chestFlag": "CHEST_ERT_O_HALL_DRAGON_SWORD",
                    "dialog": ["You found a Dragon Sword!"]})
     r.transitions += [{"x": x, "y": 43, "targetMap": "overworld", "targetEntrance": "ert_dwarf"} for x in (38, 39)]
-    # PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L7): FF1's big locked room, the strongroom behind a double Mystic Key
+    # PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L7): the original's big locked room, the strongroom behind a double Mystic Key
     # door at the end of its passage from the hall
     r.room("strongroom", [(39, 14, 42, 21)], [(38, 17), (38, 18)])
     doors = [Room.door_gate(38, y, "An iron door bars the strongroom. Its lock is of a make even the dwarves cannot "
                                    "pick.") for y in (17, 18)]
     return r.write(NOTE, {"arrival": [38, 42]}, kits=KITS, mats=MATS, trim=None,
-                   quiet={"encounterChance": 0, "encounters": []}, script="earth/dwarf.py",   # pass S1: none (FF1)
+                   quiet={"encounterChance": 0, "encounters": []}, script="earth/dwarf.py",   # pass S1: none (the original)
                    legend=LEGEND, music="town", extra={
                        "no_static_chokepoints": True, "no_unreachable_walkable": True, "unreachable_ok": staff,
                        "keyItemGates": doors,

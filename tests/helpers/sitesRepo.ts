@@ -85,7 +85,7 @@ export const CLASSIC_MAPS: ReadonlyArray<{ id: string; place: string }> = [
 ];
 export const CLASSIC_MAP_IDS = new Set(CLASSIC_MAPS.map((m) => m.id));
 /**
- * The classic dungeon maps (ff1-travel.yaml's dungeon rows, plus Cardia Deep) not converted yet: a list that only
+ * The classic dungeon maps (orig-travel.yaml's dungeon rows, plus Cardia Deep) not converted yet: a list that only
  * shrinks; a tranche moves its maps from here into CLASSIC_MAPS (classicPins.test.ts checks the two cover them all).
  */
 export const CLASSIC_PENDING: ReadonlySet<string> = new Set([

@@ -40,8 +40,8 @@ def A(*pts) -> tuple:
 ELFLAND = ((-52, 15), (-44, 16), (-38, 19), (-32, 25), (-24, 31), (-16, 36), (-8, 35), (0, 37), (8, 36), (16, 34),
            (22, 34), (20, 42), (14, 50), (8, 58), (-2, 64), (-14, 70), (-28, 74), (-42, 77), (-54, 74), (-62, 66),
            (-64, 54), (-61, 42), (-58, 32), (-55, 22))
-# pass S1 (5.3.2): Elfheim's local move (0, +12) to FF1's offset carries its dock south with it, at the head of a firth
-# cut from the Aldi's south shore (FIRTH), and the low fells behind it; the fen wall (5.3.5, elfheim - marsh: FF1
+# pass S1 (5.3.2): Elfheim's local move (0, +12) to the original's offset carries its dock south with it, at the head of a firth
+# cut from the Aldi's south shore (FIRTH), and the low fells behind it; the fen wall (5.3.5, elfheim - marsh: the original
 # 102, entered from the west) runs from the south coast north to the moor, so the way to the Marsh Cave goes round its
 # north end and down the fens' west side (world cells)
 ELF_MOVE = (0, 12)
@@ -50,8 +50,8 @@ FIRTH = A((132, 188), (132, 196), (131, 204))
 FEN_WALL = A((114, 240), (113, 228), (110, 214), (104, 205), (101, 203))
 FEN_NORTH = A((109, 224), (99, 225), (90, 224))     # ... and its spur west across the fens' north, so the cave's
 #                                                      mouth is entered from the west
-# 5.3.5, elfheim - keep (FF1 77, entered from the south): W_arm runs north and east of the keep's crag (its moor
-# walled on the east and north, as FF1's), so the moor road climbs to it from the south
+# 5.3.5, elfheim - keep (the original 77, entered from the south): W_arm runs north and east of the keep's crag (its moor
+# walled on the east and north, as the original's), so the moor road climbs to it from the south
 W_ARM = A((90, 166), (93, 173), (100, 177), (108, 186))
 MOOR_SCARP = A((102, 183), (99, 188), (97, 192))   # ... and the moor's scarp south-east of it, rounded at its foot
 

@@ -1,5 +1,5 @@
 /**
- * The curve replay (pass S1, docs/STEPS_FF1_PLAN.md 3.4): with quest.yaml's grinds and the identity weighting,
+ * The curve replay (pass S1, docs/STEPS_ORIG_PLAN.md 3.4): with quest.yaml's grinds and the identity weighting,
  * `replayCurve` over `curveOf`'s trace gives curveOf's own points (level, kind) and start gold.
  */
 import { describe, it, expect } from 'vitest';

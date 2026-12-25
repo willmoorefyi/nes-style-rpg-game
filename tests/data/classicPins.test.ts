@@ -106,7 +106,7 @@ describe('CS-L196: a converted classic map keeps its pinned cells', () => {
   });
 
   it('every classic dungeon map is converted or still pending, never both', () => {
-    const travel = parse(readFileSync('assets/data/ff1-travel.yaml', 'utf-8')) as { dungeons: { maps: string[] }[] };
+    const travel = parse(readFileSync('assets/data/orig-travel.yaml', 'utf-8')) as { dungeons: { maps: string[] }[] };
     const all = new Set([...travel.dungeons.flatMap((d) => d.maps), 'cardia-deep']);
     expect([...all].filter((m) => !IDS.has(m) && !CLASSIC_PENDING.has(m)).sort()).toEqual([]);
     expect([...IDS].filter((m) => CLASSIC_PENDING.has(m) || !all.has(m))).toEqual([]);

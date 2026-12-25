@@ -1,5 +1,5 @@
 /**
- * FF1's escape in the battle scene: a successful Run plays the run-away (the living, non-stone heroes turn and leave
+ * The original's escape in the battle scene: a successful Run plays the run-away (the living, non-stone heroes turn and leave
  * by the right edge), then the end prompt, and confirm ends the battle as an escape (BattleTrigger pops to the field).
  * A failed Run plays nothing. Confirm skips the run.
  */

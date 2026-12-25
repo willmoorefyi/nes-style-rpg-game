@@ -17,6 +17,7 @@ import { effectIdFor, type FxEffect } from './fxDefs.js';
 import { FxBatch, ScreenTint } from './fxRender.js';
 import type { FxSource } from './fxSource.js';
 import { heroBounds, heroLocalBounds } from '../heroBody.js';
+import { restOffsetIn } from '../restOffset.js';
 import type { ActionFx, ActionFxContext, FxCueId, FxCuePoint } from './index.js';
 import { isEnemyId } from '../../../battle/battleIds.js';
 
@@ -65,7 +66,7 @@ export class BattleActionFx implements ActionFx {
   play(info: NextActionInfo, result: ActionResult, ctx: ActionFxContext): number {
     const e = this.effectFor(info, result);
     if (!e || ctx.targets.length === 0) return 0;
-    const actor = ctx.actor ? this.box(ctx.actor) : null;
+    const actor = ctx.actor ? this.box(ctx.actor, false) : null;   // the actor where it is drawn: a ranged attacker breathes from its lunge
     ctx.targets.forEach((sprite, k) => {
       const id = ctx.targetIds[k];
       const landed = !!e.status && ctx.diff.some((d) => d.id === id && (d.added as readonly string[]).includes(e.status!));
@@ -89,7 +90,8 @@ export class BattleActionFx implements ActionFx {
     const batch = new FxBatch(this.source.atlas);
     this.layers.fx.spell.addChild(batch.container);
     const rng = seededRng(this.seed++);
-    // the target's box is measured when its effect starts (a stepping caster or a shaking enemy has settled)
+    // the target's box is measured when its effect starts (a stepping caster or a shaking enemy has settled;
+    // an enemy still in its attack motion is measured at its resting place, restOffset.ts)
     const build = (): Emitter => createEmitter(e, { geom: { target: place ? place() : this.box(sprite), actor, screenTop: this.screenTop() }, rng,
       frameCount: (k) => this.source.atlas.frameCount(k), landed: opts.landed, flashes: opts.flashes });
     const tint = opts.flashes ? new ScreenTint(this.source.atlas.color(`${e.glyph}.${e.ramp}`)) : null;
@@ -144,13 +146,15 @@ export class BattleActionFx implements ActionFx {
     r.tint?.set(frame.screen);
   }
 
-  /** The body inside a sprite's bounds (bodyBox), in the effect layer's space. */
-  private box(sprite: Container): FxBox {
+  /** The body inside a sprite's bounds (bodyBox), in the effect layer's space. `atRest` (a target, a label): without
+   *  the displacement of an attack motion; an actor is measured where it is drawn (its mouth is on the lunged sprite). */
+  private box(sprite: Container, atRest = true): FxBox {
     const c = colossusAt(sprite);
     if (c) return bodyBox(c.effectBox());             // a colossus: its synthetic body box at the core (layer space)
     const b = heroBounds(sprite);                   // pass CL: an oversize hero's body box
     const tl = this.layers.fx.spell.toLocal({ x: b.x, y: b.y });
-    return bodyBox({ x: tl.x, y: tl.y, width: b.width, height: b.height });
+    const away = atRest ? restOffsetIn(sprite, this.layers.fx.spell) : { dx: 0, dy: 0 };   // mid-attack (Remix: still running home): its resting place
+    return bodyBox({ x: tl.x - away.dx, y: tl.y - away.dy, width: b.width, height: b.height });
   }
 
   /** A point of a sprite (fractions of its local bounds) as an empty box in the effect layer's space: every anchor of

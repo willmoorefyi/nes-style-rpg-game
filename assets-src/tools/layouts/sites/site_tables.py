@@ -1,6 +1,6 @@
 """Pass CS (docs/CLASSIC_SITES_PLAN.md D-CS8, 6): the site encounter tables. `band_pool(stages)` reads the compiled
 maps' tables of the stages a band spans (their `maps` globs and their `zones` on the world map), so a site's rows are
-drawn from what its band already fights; `table(rows)` writes FF1-style five-row tables with the weights 3, 2, 2, 2, 1.
+drawn from what its band already fights; `table(rows)` writes classic-style five-row tables with the weights 3, 2, 2, 2, 1.
 An enemy outside the pool is a `tableExceptions` entry in sites.yaml with its reason (tests/data/siteTables.test.ts).
 
 Decision CS-L3 (the plan's implementation log): the pool of a band also holds the stages before it (a site may field

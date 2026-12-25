@@ -16,6 +16,8 @@ import type { BattleConfig } from '../battle/BattleStateMachine.js';
 import { battleBoosts } from '../core/Boosts.js';
 import { openingFor } from '../battle/openingRound.js';
 import { formationFor, type Formation } from '../battle/remix/remixRows.js';
+import { battleMusic } from './battleMusic.js';
+import { countBattleWon } from './brew.js';
 
 /** Loads the monster atlas pages a formation needs (BattleArt; tests inject their own). Never rejects. */
 export interface MonsterArtPreload {
@@ -138,7 +140,7 @@ export class BattleTrigger {
       typeHints: newTypeHints(enemies, RemixWorld.rules, this.game.gameFlags),
       enemyAi,
       enemyStatus,
-      music: bossConfig?.isBoss ? 'boss' : undefined,
+      music: battleMusic(enemies, !!bossConfig?.isBoss),
       boosts: remixRewards(battleBoosts(this.game.boosts), RemixWorld.rules),
       ...(forms.length > 0 ? { forms } : {}),
       ...(enemyHp ? { enemyHp } : {}),
@@ -206,6 +208,7 @@ export class BattleTrigger {
       return;
     }
     this.game.battleRetry = null;
+    if (RemixWorld.brew) countBattleWon(this.game.gameFlags);   // the brew's count (Remix only)
     // C4: Track levels before XP distribution for level-up detection
     const levelsBefore = this.game.party.all.map(m => m.level);
     this.game.party.distributeXp(data.xpReward);

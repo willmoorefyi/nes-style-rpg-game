@@ -1,6 +1,6 @@
 """Pass HW (docs/HERO_WEAPON_PLAN.md D-HW35): a weapon shape lengthened to another shape's length.
 
-The user's ruling (2026-12-12): FF1's heal, mage and wizard staves are full-length staffs. A `gen/weapons.yaml` row with
+The user's ruling (2026-12-12): the original's heal, mage and wizard staves are full-length staffs. A `gen/weapons.yaml` row with
 `length: <shape>` (the three implement-topped staves: `length: staff`) has its shape's plain shaft lengthened, before the recolour and the 32 turns, until
 the shape is as long as <shape>, so every frame of the weapon (idle, kneel and attack alike) has that length.
 

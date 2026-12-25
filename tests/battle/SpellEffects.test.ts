@@ -147,7 +147,7 @@ describe('Spell Effects', () => {
   });
 
   describe('debuff_speed (SLOW)', () => {
-    it('takes the enemy\'s hit multiplier down (FF1: one hit)', () => {
+    it('takes the enemy\'s hit multiplier down (the original: one hit)', () => {
       const mage = createMage('Mage', 2);
       const battle = castSpell([mage], [goblin], slowSpell, 'party_0', 'enemy_0', [slowSpell]);
       const enemy = battle.allEnemies[0];
@@ -300,7 +300,7 @@ describe('Spell Effects', () => {
     });
   });
 
-  describe('FF1 evade is read by the hit roll (EB-6)', () => {
+  describe('the original\'s evade is read by the hit roll (EB-6)', () => {
     const garland: EnemyData = {
       ...goblin, id: 'garland', name: 'Garland',
       stats: { ...goblin.stats, hp: 106, agility: 1, attack: 15, accuracy: 15, defense: 10, evade: 12, magicDefense: 15 },

@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 interface Row { ok: boolean; problems: string[]; voices: number; seconds: number; loop: boolean; loop_start: number; bpm: number; key: string }
 interface VoiceRow { ok: boolean; problems: string[]; worst_cents?: number; lanes?: number }
@@ -233,6 +233,115 @@ describe('Music tranche 1, the battle set (MUSIC_PLAN 4, 8, 11): battle, battle_
   });
 });
 
+describe('Music tranche 7, heights and the end (MUSIC_PLAN 4, 8, 16): sky, past, ending', () => {
+  const report = scoreCheck();
+  const TRANCHE = ['sky', 'past', 'ending'];
+  const src = (file: string) => readFileSync(`assets-src/audio/${file}`, 'utf-8');
+
+  it.each(TRANCHE)('%s is on the SNES route (it sets max_voices), in the manifest, built, and loops whole', (id) => {
+    expect(Object.keys(report), id).toContain(id);
+    expect(report[id].problems).toEqual([]);
+    expect(report[id].loop).toBe(true);
+    expect(report[id].loop_start).toBe(0);
+    expect(manifest.music[id]).toBe(`assets/audio/music/${id}.ogg`);
+    expect(existsSync(pathOf(manifest.music[id]))).toBe(true);
+  });
+
+  it('the rows of the plan: sky 100 in A Lydian (28 bars, 67 s), past 88 in B minor (28 bars, 76 s)', () => {
+    expect(report.sky.bpm).toBe(100);
+    expect(report.sky.key).toContain('A Lydian');
+    expect(report.sky.seconds).toBeCloseTo((28 * 4 * 60) / 100, 1);
+    expect(report.past.bpm).toBe(88);
+    expect(report.past.key).toContain('B minor');
+    expect(report.past.seconds).toBeCloseTo((28 * 4 * 60) / 88, 1);
+  });
+
+  it('the ending is a medley of about 150 s whose sections keep their own tempo (Section.bpm): 80, 80, 88, 80, 92, 88, 88, 80', () => {
+    const bars: Array<[number, number]> = [[8, 80], [8, 80], [8, 88], [4, 80], [8, 92], [4, 88], [4, 88], [8, 80]];
+    const seconds = bars.reduce((sum, [n, bpm]) => sum + (n * 4 * 60) / bpm, 0);       // 148.5 s
+    expect(report.ending.seconds).toBeCloseTo(seconds, 1);
+    expect(Math.abs(report.ending.seconds - 150)).toBeLessThan(5);
+    expect(report.ending.key).toContain('G major');
+    const finale = src('songs_finale.py');
+    expect([...finale.matchAll(/bpm=(\d+)\)/g)].map((m) => Number(m[1]))).toEqual(bars.map(([, bpm]) => bpm));
+    expect(src('music.py')).toContain('bpm: float = 0.0                # this section\'s own tempo');
+  });
+
+  it('the old songs are kept in songs_legacy_heights.py and are not registered', () => {
+    const legacy = src('songs_legacy_heights.py');
+    for (const id of TRANCHE) expect(legacy, id).toContain(`def ${id}() -> Song:`);
+    expect(legacy).not.toMatch(/^ALL = /m);
+    for (const use of ['songs_legacy_heights.LEGACY', 'songs_legacy_heights,', 'songs_legacy_heights)', 'songs_story']) expect(src('__init__.py').split('"""')[2]).not.toContain(use);
+    expect(existsSync('assets-src/audio/songs_story.py')).toBe(false);
+  });
+
+  it('the songs quote the plan: the crystal figure staccato, the theme in the minor over the fiend ground, the medley\'s motifs', () => {
+    const heights = src('songs_heights.py');
+    const finale = src('songs_finale.py');
+    expect(heights).toContain('Track("box", "s_musicbox", pan=0.3, gain=0.62, gate=0.5');     // staccato: half gates
+    expect(heights).toContain('box = Fig(CRYSTAL, step=0.25');
+    expect(heights).toContain('FIEND_B = "B2:4. F3:8 E3:2  C3:4. D3:8 B2:2"');                 // 1, the tritone, 4 | b2 b3 1
+    expect(heights).toContain('THEME_MINOR_1 = "D5:4. C#5:8 B4:4 F#5:4  G5:2. F#5:8 D5:8');    // 3 2 1, up to 5, in B minor
+    expect(finale).toContain('LOSS = "G5:4 F#5:4 B5:2  A5:4 G5:4 E5:2"');                      // the loss motif in E minor
+    expect(finale).toContain('LOSS_RESOLVED = "B5:4 A5:4 D6:2  C6:4 B5:4 G5:2"');              // the same in G major
+    expect(finale).toContain('PARTY_SEQ = "C5:8 D5:8 G5:4 E5:2');
+    expect(finale).toContain('from .songs_front import THEME_1, THEME_2');
+    expect(finale).toContain('Fig(CRYSTAL, step=0.25');
+    // the main theme is the last tune of the medley: the full statement is the section before the close
+    expect(finale.indexOf('lead=P(THEME_2).transpose(-12)')).toBeGreaterThan(finale.indexOf('strings=S3'));
+  });
+});
+
+describe('Music tranche 6, the depths (MUSIC_PLAN 4, 8, 15): dungeon, cave, volcano, temple', () => {
+  const report = scoreCheck();
+  const TRANCHE = ['dungeon', 'cave', 'volcano', 'temple'];
+  const src = (file: string) => readFileSync(`assets-src/audio/${file}`, 'utf-8');
+
+  it.each(TRANCHE)('%s is on the SNES route (it sets max_voices), in the manifest and built', (id) => {
+    expect(Object.keys(report), id).toContain(id);
+    expect(report[id].problems).toEqual([]);
+    expect(Object.keys(manifest.music)).toContain(id);
+    expect(existsSync(pathOf(manifest.music[id]))).toBe(true);
+  });
+
+  it('the rows of the plan: tempo and key, whole-file loops of 63, 63, 64 and 76 s', () => {
+    const rows: Array<[string, number, string, number, number]> = [   // id, bpm as written, key, bars, beats a bar
+      ['dungeon', 92, 'C minor', 24, 4], ['cave', 228, 'E minor', 80, 3],     // cave: 6/8, a dotted quarter = 76
+      ['volcano', 120, 'D minor', 32, 4], ['temple', 76, 'D minor', 24, 4],
+    ];
+    for (const [id, bpm, key, bars, beats] of rows) {
+      expect(report[id].bpm, id).toBe(bpm);
+      expect(report[id].key, id).toContain(key);
+      expect(report[id].loop_start, id).toBe(0);
+      expect(report[id].seconds, id).toBeCloseTo((bars * beats * 60) / bpm, 1);
+      expect(typeof manifest.music[id], id).toBe('string');             // no loop start: the whole file loops
+    }
+  });
+
+  it('the old songs are kept in songs_legacy_depths.py and are not registered (the tranche-6 tidy moved the old cave, volcano and temple there)', () => {
+    const legacy = src('songs_legacy_depths.py');
+    for (const id of TRANCHE) expect(legacy, id).toContain(`def ${id}() -> Song:`);
+    expect(legacy).not.toMatch(/^ALL = /m);
+    expect(legacy).toContain('LEGACY = dict(dungeon=dungeon, cave=cave, volcano=volcano, temple=temple)');
+    for (const gone of ['songs_caves', 'songs_halls']) {
+      expect(existsSync(`assets-src/audio/${gone}.py`), gone).toBe(false);
+      for (const file of readdirSync('assets-src/audio').filter((f) => f.endsWith('.py'))) expect(src(file), `${file} uses ${gone}`).not.toContain(gone);
+    }
+    for (const use of ['songs_legacy_depths.LEGACY', 'songs_legacy_depths,', 'songs_legacy_depths)']) expect(src('__init__.py')).not.toContain(use);
+    expect(src('songs_field.py')).not.toContain('def dungeon');
+  });
+
+  it('the songs quote the plan: the fiend motif (first bar in the ostinato, its rhythm, in full at half speed), the crystal figure in the minor', () => {
+    const depths = src('songs_depths.py');
+    const lairs = src('songs_lairs.py');
+    expect(depths).toContain('OSTINATO = P("C2:4. Gb2:8 F2:2  C2:4 G2:4 Ab2:4. G2:8")');          // 1, the tritone, 4; then no second bar of the motif
+    expect(depths).toContain('CRYSTAL_68 = [(0, "r"), (0, "5"), (1, "2"), (1, "3"), (1, "5"), (2, "2"),');   // root, fifth, ninth, third: never 1-2-3-5
+    expect(depths).toContain('scale = mode(4, DORIAN)');
+    expect(lairs).toContain('FIEND_BAR = "{}:4. {}:8 {}:2"');                                      // a dotted quarter, an eighth, a half
+    expect(lairs).toContain('UNMAKING = P("D3:2. Ab3!:4  G3:1  Eb3!:2. F3:4  D3:1")');             // 1 b5 4 | b2 b3 1 on D, twice as slow
+  });
+});
+
 describe('SNES-route voices (MUSIC_PLAN 5.1; assets-src/audio/check_voices.py)', () => {
   const voices = report<VoiceRow>('check_voices.py');
   const NEW = ['s_tremolo', 's_pipeorgan', 's_clarinet', 's_glock'];
@@ -250,5 +359,72 @@ describe('SNES-route voices (MUSIC_PLAN 5.1; assets-src/audio/check_voices.py)',
     const src = readFileSync('assets-src/audio/songs_phrases.py', 'utf-8');
     for (const id of NEW) expect(src, id).toContain(`"${id}"`);
     expect(src).toContain('_kit_phrase("phrase_kit", "kit", True)');
+  });
+});
+
+describe('Music tranche 2, the great foes (MUSIC_PLAN 4, 8, 12): fiend, chaos, chaos_final', () => {
+  const report = scoreCheck();
+  const TRANCHE = ['fiend', 'chaos', 'chaos_final'];
+  const loopStart = (id: string) => { const e = manifest.music[id]; return typeof e === 'string' ? 0 : e.loopStart; };
+
+  it.each(TRANCHE)('%s is on the SNES route (it sets max_voices), in the manifest and built', (id) => {
+    expect(Object.keys(report), id).toContain(id);
+    expect(report[id].problems).toEqual([]);
+    expect(Object.keys(manifest.music)).toContain(id);
+    expect(existsSync(pathOf(manifest.music[id]))).toBe(true);
+  });
+
+  it('the rows of the plan: tempo, key, the introductions of 4, 8 and 8 bars, the loops of 64, 91 and 123 s', () => {
+    expect(report.fiend.bpm).toBe(225);                                       // 12/8: a dotted quarter = 150
+    expect(report.fiend.key).toContain('D minor');
+    expect(report.fiend.loop_start).toBeCloseTo((4 * 6 * 60) / 225, 4);
+    expect(report.fiend.seconds - report.fiend.loop_start).toBeCloseTo((40 * 6 * 60) / 225, 1);            // 64.0 s
+    expect(report.chaos.bpm).toBe(132);
+    expect(report.chaos.key).toContain('G minor');
+    expect(report.chaos.loop_start).toBeCloseTo((8 * 4 * 60) / 132, 4);
+    expect(report.chaos.seconds - report.chaos.loop_start).toBeCloseTo((50 * 4 * 60) / 132, 1);            // 90.9 s
+    expect(report.chaos_final.bpm).toBe(172);
+    expect(report.chaos_final.key).toContain('E minor to E major');
+    expect(report.chaos_final.loop_start).toBeCloseTo((8 * 4 * 60) / 172, 4);
+    expect(report.chaos_final.seconds - report.chaos_final.loop_start).toBeCloseTo((88 * 4 * 60) / 172, 1); // 122.8 s
+    for (const id of TRANCHE) expect(loopStart(id), id).toBe(report[id].loop_start);
+  });
+
+  it('boss stays its own track (tranche 1\'s), beside the three', () => {
+    expect(pathOf(manifest.music.boss)).toBe('assets/audio/music/boss.ogg');
+    expect(new Set(['boss', ...TRANCHE].map((id) => pathOf(manifest.music[id]))).size).toBe(4);
+  });
+});
+
+describe('Music tranche 8, the Classic sites (MUSIC_PLAN 4, 8, 13): site_grave, site_wild, site_works', () => {
+  const report = scoreCheck();
+  const TRANCHE = ['site_grave', 'site_wild', 'site_works'];
+  const src = readFileSync('assets-src/audio/songs_sites.py', 'utf-8');
+
+  it.each(TRANCHE)('%s is on the SNES route (it sets max_voices), in the manifest as a whole-file loop, and built', (id) => {
+    expect(Object.keys(report), id).toContain(id);
+    expect(report[id].problems).toEqual([]);
+    expect(manifest.music[id], id).toBe(`assets/audio/music/${id}.ogg`);
+    expect(existsSync(`assets/audio/music/${id}.ogg`)).toBe(true);
+  });
+
+  it('the rows of the plan: tempo, metre, key, and loops of 63, 62 and 64 s', () => {
+    expect(report.site_grave.bpm).toBe(80);
+    expect(report.site_grave.key).toContain('G minor (3/4)');
+    expect(report.site_grave.seconds).toBeCloseTo((28 * 3 * 60) / 80, 1);    // 63.0 s
+    expect(report.site_wild.bpm).toBe(162);                                   // 6/8: a dotted quarter = 108
+    expect(report.site_wild.key).toContain('E Dorian (6/8)');
+    expect(report.site_wild.seconds).toBeCloseTo((56 * 3 * 60) / 162, 1);    // 62.2 s
+    expect(report.site_works.bpm).toBe(120);
+    expect(report.site_works.key).toContain('B minor');
+    expect(report.site_works.seconds).toBeCloseTo((32 * 4 * 60) / 120, 1);   // 64.0 s
+  });
+
+  it('the motifs of the rows are in the score: the loss motif and the tritone, the party motif on E, the broken figure', () => {
+    expect(src).toContain('Bb4:2 A4:4  D5:2.  C5:2 Bb4:4  G4:2.');           // loss motif in G minor, in 3/4
+    expect(src).toContain('G4:2 Db5!:4  C5:2.');                             // the fiend motif's tritone, sinking
+    expect(src).toContain('E5:8 F#5:8 B5:8 G5:4.');                          // party motif, 1 2 5 3 on E minor
+    expect(src).toContain('A5:8 B5:8 E6:8 C#6:4.');                          // and on the Dorian major fourth
+    expect(src).toMatch(/WHEEL = \[\(0, "r"\), \(0, "5"\), \(1, "2"\), None,/); // the crystal figure's order, with holes
   });
 });

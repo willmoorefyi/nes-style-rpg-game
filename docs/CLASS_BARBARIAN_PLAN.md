@@ -842,7 +842,7 @@ overflow list; 12 rows, 2880 x 1920; the pages' earlier rows byte-identical). Fi
 
 **Equipment by `copyOf` (pass EQ D-EQ4):** the pair has **no `usableBy` rows** in items.yaml; it equips as its
 `copyOf` source through mainline's `equipClassOf` (the FF1 lists of the red mage / red wizard). Its kits.yaml rows
-equal the red mage's / red wizard's (`kitSources.test.ts`); `ff1Items.test.ts` counts 50 copy classes. Spell learners
+equal the red mage's / red wizard's (`kitSources.test.ts`); `origItems.test.ts` counts 50 copy classes. Spell learners
 come from `spellLevels` as before (the magic shop lines gain AUT).
 
 Kept as rendered: the steam puff (automaton ATTACK), the lime sparks (CAST, HURT), the flying spring and gear

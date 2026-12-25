@@ -44,6 +44,7 @@ export async function installRemix(): Promise<void> {
     items: read('remix/items.yaml'), access: read('remix/access.yaml'), shops: read('remix/shops.yaml'),
     treasure: read('remix/treasure.yaml'), drops: read('remix/drops.yaml'),
     enemies: read('remix/enemies.yaml'), atb: read('remix/atb.yaml'), abilities: read('remix/abilities.yaml'),
+    brew: read('remix/brew.yaml'),
   } as RemixFiles);
   RemixWorld.apply('remix');
 }

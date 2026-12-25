@@ -15,7 +15,7 @@ const MISS = 0.9;
 const CONNECT = 0;
 const WEAK_MISS = 0.99;
 
-describe('magicDamage (FF1)', () => {
+describe('magicDamage (the original)', () => {
   it('FIRE (power 10) on MDef 16 does 10–20 without a connect and 20–40 with one', () => {
     const t = { magicDefense: 16 };
     expect(magicDamage(FIRE, t, rolls(MISS, 0))).toEqual({ damage: 10, connected: false });
@@ -53,7 +53,7 @@ describe('magicDamage (FF1)', () => {
     expect(max).toBeGreaterThan(40);
   });
 
-  it('FF1 connect rule: a weakness adds 40 to the base of 148, a resistance sets the base to 0', () => {
+  it('the original\'s connect rule: a weakness adds 40 to the base of 148, a resistance sets the base to 0', () => {
     // MDef 16, accuracy 24. Neutral: 156/200; weak: 196/200; resistant: 0 + 24 − 16 = 8/200.
     expect(magicDamage(FIRE, { magicDefense: 16 }, rolls(0.97, 0)).connected).toBe(false);
     expect(magicDamage(FIRE, { magicDefense: 16, weakness: 'fire' }, rolls(0.97, 0)).connected).toBe(true);

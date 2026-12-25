@@ -1,5 +1,5 @@
 /**
- * BA-8: the battle enemy list, grouped by species as FF1 does ("6x Goblin", "3x Wolf"): one line per base enemy
+ * BA-8: the battle enemy list, grouped by species as the original does ("6x Goblin", "3x Wolf"): one line per base enemy
  * name (not the lettered displayName), in first-seen order. More than ROWS_PER_COLUMN lines use two columns.
  */
 export interface EnemyListEntry { name: string; alive: number; label: string }

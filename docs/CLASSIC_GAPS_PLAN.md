@@ -83,16 +83,16 @@ tranches are independent except that every one shrinks CG-0's pending list.
 
 ## 3. CG-0: the FF1 manifest (structural fix)
 
-**`assets/data/ff1-manifest.yaml`.** It has a header `source:` naming MECH, FFR and FAN with their URLs (facts
+**`assets/data/orig-manifest.yaml`.** It has a header `source:` naming MECH, FFR and FAN with their URLs (facts
 §sources), and these lists:
 
 - `gear`: FF1's 80 equippables, 40 weapons and 40 armours, from facts §4 / §13 and the EQ reference yaml.
-  - Each row is `{ff1: <key>, nes: <NES name>, slot, game: <items.yaml id | [ids]>}`.
+  - Each row is `{orig: <key>, nes: <NES name>, slot, game: <items.yaml id | [ids]>}`.
   - A row may instead carry `pending: CG-n`.
 - `consumables`: Heal (`potion`), Pure (`antidote`), Soft, Tent, Cabin, House.
 - `keyItems`: the 17 FF1 key items, each mapped to the game's renamed id. The renames are noted, e.g. Floater ->
   `levistone`, Tail -> `ordeal_seal`.
-- `spells`: the 64 rows `{ff1, level, school, game, learnBy: [12 classic ids]}`, from facts §4. `learnBy` is filled
+- `spells`: the 64 rows `{orig, level, school, game, learnBy: [12 classic ids]}`, from facts §4. `learnBy` is filled
   now, but only CG-7 enforces it.
 - `enemies`: the 128 rows `{num, name (PR bestiary), nes, game: <enemies.yaml id> | pending}`, from facts §8. The
   game's re-themes are mapped, e.g. 49 Lich -> `lich` (Rime Sovereign) and 67 Marilith -> `ashen_queen`.
@@ -100,17 +100,17 @@ tranches are independent except that every one shrinks CG-0's pending list.
   - `shared` is allowed only for the jingles (key item fanfare, save, HP jingle), with a reason. They are folded into
     existing sfx or none (decision D-CG16).
 
-**`tests/data/ff1Manifest.test.ts`:**
+**`tests/data/origManifest.test.ts`:**
 
 1. The counts: 40 / 40 gear, 64 spells, 128 enemies with nums 1..128 unique, and every NES track of facts §9.
 2. Every `game` id exists in its file: `items.yaml`, `spells.yaml`, `enemies.yaml` or `audio-manifest.json` `music`.
-   An enemy's `num` equals its manifest row. Every gear `game` id's `GEAR` row in `ff1Tables.ts` names this `ff1`
+   An enemy's `num` equals its manifest row. Every gear `game` id's `GEAR` row in `origTables.ts` names this `orig`
    key.
 3. **Absence fails.**
    - A row with neither `game` nor `pending` fails.
    - A `pending` value must be in the test's `PENDING_ALLOWED` set (CG-0: CG-2, CG-5, CG-10). Each tranche removes its
      id from that set, and CG-11 asserts the set is empty.
-4. The other direction: every items.yaml gear item maps to a manifest row or sits in `NON_FF1`, the list of the game's
+4. The other direction: every items.yaml gear item maps to a manifest row or sits in `ADDED_GEAR`, the list of the game's
    extra gear (`iron_sword`, `robe`, `rune_knife`, `dragon_claw`, the duplicates). So new gear needs a decision.
 
 The adopted `classic-gear/tests/data/ff1Classic.test.ts` (hard-coded lists) is folded into this data-driven test and
@@ -181,7 +181,7 @@ not added as a file. Its chest table moves to CG-2's test.
 
 **The 16 items** (facts §6, §7, §13; the reference yaml):
 
-- `items.yaml` and `ff1Tables.ts` take the adopted rows from classic-gear. Their stats and jobs match the reference.
+- `items.yaml` and `origTables.ts` take the adopted rows from classic-gear. Their stats and jobs match the reference.
 - Prices are the NES list prices of facts §16 (VERIFIED). They replace the adopted guesses: Were 6000, Rune 5000,
   Dragon 8000, Giant 8000, Bane 60000, Katana 60000, Light Axe 10000, Heal / Mage Staff 25000, Flame / Ice Armor
   30000, Flame / Ice Shield 10000, ProCape 20000, Heal Helmet 20000, Ribbon 2.
@@ -220,7 +220,7 @@ swap takes a new chest id, so a new `CHEST_*` flag, as in EQ D-EQ10.
 The `key` column is the literal chest key passed to the script's `chest(...)` helper, or the literal `id` of an
 appended NPC dict. Each script prefixes its keys the way it does today (e.g. `ice_common.chest("fir_d2_b1_...")`), and
 the flag is the id upper-cased. A swap **replaces** the old key with the new one, so the old id and its flag are gone
-(D-EQ10). `tests/data/ff1Chests.test.ts` pins the compiled id, cell, item and flag of each row.
+(D-EQ10). `tests/data/origChests.test.ts` pins the compiled id, cell, item and flag of each row.
 
 | # | item | NES floor | map (script) | cell | key | how |
 |---|---|---|---|---|---|---|
@@ -291,8 +291,8 @@ variant, not pinned).
 
 **Tests (failing first):**
 
-- `tests/data/ff1Chests.test.ts` gains C1-C22: the item at the map and cell, the chest id and flag, and the guard.
-- `ff1Items.test.ts` gets the rows through `GEAR`, and its resist list gains dark / water / wind (adopted).
+- `tests/data/origChests.test.ts` gains C1-C22: the item at the map and cell, the chest id and flag, and the guard.
+- `origItems.test.ts` gets the rows through `GEAR`, and its resist list gains dark / water / wind (adopted).
 - `guardedChest.test.ts` and the schema and cross-file cases are adopted.
 - CG-0's manifest drops `pending: CG-2`.
 - `tests/scenes/ribbonResist.test.ts`: a Ribbon wearer is missed by SLEP, BANE, BRAK and RUB, and halves FIR2.
@@ -302,7 +302,7 @@ variant, not pinned).
 
 - `quest --strict` and `--mutate` (the keyItemGate);
 - the 16 changed maps re-generated byte-equal (a second run of the 14 scripts) and determinism-checked;
-- `ff1-travel.yaml`'s chest counts: the 9 new nook chests are inside its `chestsSlack`; if one trips, it is
+- `orig-travel.yaml`'s chest counts: the 9 new nook chests are inside its `chestsSlack`; if one trips, it is
   re-baselined and logged.
 - Balance: re-run `w_fir_d1`, `w_fir_d2`, `w_ord_o`, `w_wat_d`, `w_wnd_d2`, `w_pst`, `chaos` and `questCurve` (the
   kits change).
@@ -634,7 +634,7 @@ CG-10`.
   - AGENTS.md: the BasicAI / KeyItemGateSystem directory-map fix (in the plan commit); the temple "hand-written" line;
     the music, opening-round, confusion, touch-status, field-poison, learn-list and charge-cap notes;
   - `PROGRESS.md`'s stale metrics;
-  - `EQUIP_FF1_PLAN.md` 12.2 marked done.
+  - `EQUIP_ORIG_PLAN.md` 12.2 marked done.
 - The result section of this plan is filled in.
 - **Integrator gates on the branch:**
   - `npm run quest -- --strict --mutate --jobs 6`;
@@ -646,7 +646,7 @@ CG-10`.
 
 | From | Kept | Changed or dropped | Why |
 |---|---|---|---|
-| classic-gear `items.yaml` / `ff1Tables.ts` 16 rows | stats, jobs, effects, descriptions | prices -> facts §16; ProCape jobs -> reference | the prices were guesses; MECH and the reference disagree with the 12-class ProCape |
+| classic-gear `items.yaml` / `origTables.ts` 16 rows | stats, jobs, effects, descriptions | prices -> facts §16; ProCape jobs -> reference | the prices were guesses; MECH and the reference disagree with the 12-class ProCape |
 | classic-gear guard mechanism + tests | all | used on C8 only | four of the five guards are unverified; the Ice Armor is "guarded by Frost Dragons" |
 | classic-gear chest edits | temple key room, dwarf hall, gurgu-b2, gurgu-b4/b5 nooks, waterfall, shrine-b4 nooks, sky-2f, past-2 | ice_b2, shrine_b1, citadel-1f, mirage-2f, sky-1f katana, sky-4f bane dropped; the gurgu-b4/b5 and shrine-b4 items re-assigned | FFR floors (facts §10) |
 | classic-gear `ff1Classic.test.ts` | its lists | folded into the CG-0 manifest test | data-driven, covers enemies and music |
@@ -678,7 +678,7 @@ CG-10`.
 | D-CG17 | Touch statuses: one roll per connecting hit, with the status's own protection category; the NES swing-after-hit and weakness-as-element bugs are not copied | bugs |
 | D-CG18 | The surprise-rate mapping, NES formation -> game ids, is section 7's table; the extrapolations are marked there | the game's tables are not NES formations |
 | D-CG19 | Piranha groups of 2-4 (NES 0-4), not the adopted 3-6 | facts §11 |
-| D-CG20 | Item stats follow the EQ reference yaml (e.g. Katana crit 38), as every EQ row does; MECH lists 30 | one source for all gear (`ff1Tables.ts`) |
+| D-CG20 | Item stats follow the EQ reference yaml (e.g. Katana crit 38), as every EQ row does; MECH lists 30 | one source for all gear (`origTables.ts`) |
 | D-CG21 | The Rune Sword is strong vs `magical` only (MECH: Magical and Mage) | the game has no `mage` family |
 | D-CG16 | The NES jingles (key item, save, HP) are not new tracks | minor; `shared` in the manifest |
 

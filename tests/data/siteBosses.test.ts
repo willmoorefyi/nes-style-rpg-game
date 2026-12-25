@@ -1,6 +1,6 @@
 /**
  * Pass CS (docs/CLASSIC_SITES_PLAN.md D-CS8, user ruling 2026-12-05): every site boss is a real boss. The boss fight
- * of each site leads with a named site-boss record (`baseEnemy` an ordinary FF1 enemy, on a palette variant of its
+ * of each site leads with a named site-boss record (`baseEnemy` an ordinary enemy of the original, on a palette variant of its
  * sprite at about 1.2x and its size, `tuned`, a description, boss phases), the encounter is `isBoss` (boss music, no Run as the game's other
  * bosses) and its message names the boss. User ruling 2026-12-06: each site boss is its own top-level bestiary entry
  * numbered after Chaos (129 Grave Warden .. 140 Gravemaw), with its own deep link and SEEN flag. CS-L68 (CS-4): the

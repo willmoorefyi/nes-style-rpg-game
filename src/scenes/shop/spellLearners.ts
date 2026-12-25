@@ -3,13 +3,13 @@ import type { Character } from '../../entities/Character.js';
 import { ClassRegistry } from '../../data/ClassRegistry.js';
 import { classLabel } from '../../data/classLabel.js';
 
-/** The 12 classic classes FF1's learn lists name (pass CG-7). */
+/** The 12 classic classes the original's learn lists name (pass CG-7). */
 const CLASSIC = new Set(['warrior', 'knight', 'thief', 'ninja', 'monk', 'master', 'red_mage', 'red_wizard', 'white_mage',
   'white_wizard', 'black_mage', 'black_wizard']);
 
 /**
  * Whether a class may learn `spell`: its school's level reaches the spell's and, for a classic class or a copy of one,
- * NES FF1's per-spell list (`learnBy`, pass CG-7) names it. The homage classes that copy no classic class keep the
+ * the NES original's per-spell list (`learnBy`, pass CG-7) names it. The homage classes that copy no classic class keep the
  * level rule alone (D-CG22).
  */
 export function classCanLearn(cls: CharacterClassData, spell: SpellData): boolean {
@@ -31,7 +31,7 @@ export function learnersLine(spell: SpellData, party: readonly Character[] = [])
   return `Learn: ${ids.length > 0 ? ids.join(' ') : '-'}`;
 }
 
-/** Whether `c`'s class can learn `spell` (the level cap and FF1's list). */
+/** Whether `c`'s class can learn `spell` (the level cap and the original's list). */
 export function canLearn(c: Character, spell: SpellData): boolean {
   return classCanLearn(c.classData, spell);
 }

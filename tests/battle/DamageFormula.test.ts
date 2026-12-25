@@ -7,7 +7,7 @@ function seq(...rolls: number[]): () => number {
   return () => rolls[Math.min(i++, rolls.length - 1)];
 }
 
-describe('physicalAttack (FF1)', () => {
+describe('physicalAttack (the original)', () => {
   const sure = { hitPercent: 40, hits: 1, crit: 0 };
 
   it('each hit does rand(A, 2A) − absorb: A=19, absorb 10 gives 9 at the low roll and 28 at the high one', () => {

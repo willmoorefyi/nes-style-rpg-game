@@ -134,7 +134,7 @@ def encounter_errors(src: dict, c) -> list[str]:
 
 
 def chance_errors(where: str, o: dict) -> list[str]:
-    """Pass S1 (docs/STEPS_FF1_PLAN.md D-S1): `encounterChance` an integer 0-255 (out of 256), never with
+    """Pass S1 (docs/STEPS_ORIG_PLAN.md D-S1): `encounterChance` an integer 0-255 (out of 256), never with
     `encounterRate` (encounterValidation.ts validateEncounterOdds)."""
     ch = o.get("encounterChance")
     if ch is None:

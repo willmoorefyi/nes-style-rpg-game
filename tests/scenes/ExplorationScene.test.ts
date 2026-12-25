@@ -6,6 +6,7 @@ import { createMockGame, createMapData, type MockGame } from '../helpers/testUti
 import { visibleLabels } from '../helpers/realData.js';
 import { EventBus } from '../../src/core/EventBus.js';
 import { BattleTrigger } from '../../src/systems/BattleTrigger.js';
+import { preBattleCue } from '../../src/scenes/exploration/preBattleCue.js';
 import { PlaceholderTextures } from '../../src/rendering/PlaceholderTextures.js';
 import { NPC } from '../../src/entities/NPC.js';
 import type { MapData } from '../../src/types/index.js';
@@ -236,6 +237,49 @@ describe('R1 field control (S2, E10, B1, E1)', () => {
     const battle = vi.spyOn(BattleTrigger.prototype, 'triggerBattle').mockResolvedValue(undefined);
     confirmFrames(game, scene, 20);
     expect(battle).not.toHaveBeenCalled();
+  });
+
+  // docs/MUSIC_PLAN.md 14: the fight's `preBattleMusic` plays under the boss's words (the NPC's dialog, then the message)
+  const cuedRoom = (music?: string) => {
+    const map = garlandRoom();
+    map.scriptedEncounters![0].preBattleMusic = music;
+    return map;
+  };
+  const tracks = (game: { audio: { playMusic: { mock: { calls: unknown[][] } } } }) => game.audio.playMusic.mock.calls.map((c) => c[0]);
+
+  it('preBattleMusic starts as the boss NPC\'s dialog opens and is not replaced before the battle', async () => {
+    const { game, scene } = await fieldAt(cuedRoom('tension'), 3, 2);
+    const battle = vi.spyOn(BattleTrigger.prototype, 'triggerBattle').mockResolvedValue(undefined);
+    confirmFrames(game, scene, 1);                             // the talk opens Garland's dialog
+    expect(battle).not.toHaveBeenCalled();
+    const at = tracks(game).length;
+    expect(tracks(game)[at - 1]).toBe('tension');
+    confirmFrames(game, scene, 20, () => battle.mock.calls.length > 0);
+    expect(battle).toHaveBeenCalledTimes(1);
+    // through the dialog, the message and up to the battle: tension only (asked again at the message; the audio manager keeps it)
+    expect(tracks(game).slice(at).every((t) => t === 'tension')).toBe(true);
+  });
+
+  it('an encounter without preBattleMusic plays nothing new, and a beaten boss\'s NPC starts no cue', async () => {
+    const plain = await fieldAt(cuedRoom(), 3, 2);
+    vi.spyOn(BattleTrigger.prototype, 'triggerBattle').mockResolvedValue(undefined);
+    confirmFrames(plain.game, plain.scene, 20);
+    expect(tracks(plain.game)).not.toContain('tension');
+    const beaten = await fieldAt(cuedRoom('tension'), 3, 2);
+    beaten.game.gameFlags.set('GARLAND_DEFEATED');
+    confirmFrames(beaten.game, beaten.scene, 20);
+    expect(tracks(beaten.game)).not.toContain('tension');
+  });
+
+  it('preBattleCue: the cue of the due fight the NPC names; none for a fight no NPC starts, or with no map', async () => {
+    const { game } = await fieldAt(cuedRoom('tension'), 3, 2);
+    const g = game as unknown as Game;
+    expect(preBattleCue(cuedRoom('tension'), 'garland', g)).toBe('tension');
+    expect(preBattleCue(cuedRoom('tension'), 'someone_else', g)).toBeUndefined();
+    const stepped = cuedRoom('tension');
+    delete stepped.scriptedEncounters![0].npc;                 // a stepped-on fight: its cue starts with its message
+    expect(preBattleCue(stepped, 'garland', g)).toBeUndefined();
+    expect(preBattleCue(null, 'garland', g)).toBeUndefined();
   });
 
   const chestRoom = () => createMapData({

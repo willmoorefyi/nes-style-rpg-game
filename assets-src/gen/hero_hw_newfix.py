@@ -31,7 +31,8 @@ A fix row without `key_copies`, `key_groups` or `second_rod` takes its sheet row
   python3 -I assets-src/gen/hero_hw_newfix.py record <class> <pack dir> <stem> [--layout FILE]
         # <stem>: `D-fix_chant_b` reads out/<stem>.png, out/<stem>-bare.png, out/<stem>-rod_<group>.png and
         # layout_<stem>.json (or FILE), and adds the fix to sheet D's row
-  python3 -I assets-src/gen/hero_hw_newfix.py selftest      # the legionnaire's sheets with synthetic fixes (a minute)
+  python3 -I assets-src/gen/hero_hw_newfix.py selftest      # the legionnaire's sheets with synthetic fixes, and `record`
+        # itself on a scratch pack and a scratch copy of the recipe (hero_hw_newfix_recordtest.py) (a minute)
 """
 from __future__ import annotations
 
@@ -136,6 +137,7 @@ def record(cls: str, pack: Path, stem: str, layout: Path | None = None) -> list[
     from gen import hero_hw_newclass as NC
     from gen import hero_hw_newcopy as NCP
     from gen import monster_sheet_cut as C
+    from gen.hero_hw_newrecord import _sha   # the record module holds it since the recorder was split out of hero_hw_newclass
     sheet, _, name = stem.partition("-fix_")
     lay = json.loads((layout or pack / f"layout_{stem}.json").read_text())
     rec = H.recipes().get(cls)
@@ -154,7 +156,7 @@ def record(cls: str, pack: Path, stem: str, layout: Path | None = None) -> list[
     for suffix, p in files.items():
         d = dest / f"hw-{cls}-{row['job']}-fix_{name}{suffix}.png"
         shutil.copyfile(p, d)
-        put[suffix] = {"file": str(d.relative_to(HERE)), "sha256": NC._sha(d)}
+        put[suffix] = {"file": str(d.relative_to(HERE)), "sha256": _sha(d)}
     out = [f"{cls}: sheet {sheet}: fix {name} of {lay['keys']}: rod drawing, bare copy" + "".join(f", {g} copy" for g in want)]
     for suffix in [x for x in put if x != "-bare"]:
         tol = NCP.marker_tol(*(C.render_rgb(Image.open(HERE / put[x]["file"])) for x in (suffix, "-bare")))
@@ -165,14 +167,16 @@ def record(cls: str, pack: Path, stem: str, layout: Path | None = None) -> list[
     bad = problems(row, entry)
     if bad:
         raise SystemExit(f"{cls}: fix {stem}: " + "; ".join(bad))
+    was = next((f for f in row.get("fixes") or [] if f["file"] == entry["file"]), {})
+    out += NCP.carry_hand_set(was, entry, f"{cls}: fix {stem}")      # the fix recorded again: its hand-sets stay
     row["fixes"] = [f for f in row.get("fixes") or [] if f["file"] != entry["file"]] + [entry]
-    NC._dump(cls, rec)
-    return out
+    return out + NC._dump(cls, rec)
 
 
 def selftest(full: bool = True) -> list[str]:
+    from gen import hero_hw_newfix_recordtest as R
     from gen import hero_hw_newfix_selftest as S
-    return S.rows() + (S.sheets() if full else [])
+    return S.rows() + (R.recorded() + S.sheets() if full else [])
 
 
 def main(argv: list[str]) -> int:

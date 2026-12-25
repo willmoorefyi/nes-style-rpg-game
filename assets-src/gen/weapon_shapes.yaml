@@ -143,6 +143,12 @@ shapes:
     sheet: w32
   fishing_harpoon:
     box: FISHING HARPOON
+    dot_halo: 6
+    dot_rows: true
+    scale: 0.75
+    sheet: w30b
+  fishing_harpoon_w30:
+    box: FISHING HARPOON
     scale: 0.8
     sheet: w30
   flamberge:
@@ -172,7 +178,8 @@ shapes:
     sheet: w1
   grimoire:
     box: GRIMOIRE
-    sheet: w28
+    dot_grow: 5
+    sheet: w28b
   gungnir:
     box: GUNGNIR
     sheet: w9
@@ -289,7 +296,8 @@ shapes:
     sheet: w1
   lufenian_codex:
     box: LUFENIAN CODEX
-    sheet: w28
+    dot_grow: 5
+    sheet: w28b
   mage_staff:
     box: MAGE STAFF
     sheet: w7
@@ -428,7 +436,8 @@ shapes:
     sheet: w7
   primer:
     box: PRIMER
-    sheet: w28
+    dot_grow: 3
+    sheet: w28b
   ragnarok:
     box: RAGNAROK
     scale: 0.767
@@ -471,6 +480,7 @@ shapes:
     sheet: w16
   shadow_chain:
     box: SHADOW CHAIN
+    dot_halo: 1
     scale: 0.599
     sheet: w18
   short_bow:
@@ -1645,6 +1655,39 @@ sheets:
       sheet: w28
     sha256: aab7fd4a99be32116148178f6759a48f0ecf724b0517b36a6ae379fd2bbeb334
     tool: Gemini (web, pass RW)
+  w28b:
+    file: user_art/weapons/w28b.png
+    layout:
+      boxes:
+        GRIMOIRE:
+        - 40
+        - 220
+        - 600
+        - 400
+        LUFENIAN CODEX:
+        - 40
+        - 410
+        - 600
+        - 590
+        PRIMER:
+        - 40
+        - 30
+        - 600
+        - 210
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - PRIMER
+        - 14
+      - - GRIMOIRE
+        - 15
+      - - LUFENIAN CODEX
+        - 16
+      sheet: w28b
+    sha256: ae9e5d9fe165bac689f79be01c829e6c08cc06fac4081a3fc65f1ac354148abe
+    tool: Gemini (web, factory render tf-qq9, 2026-12-24; the page's 1248 x 832 JPEG resized to the guide size)
   w28c:
     file: user_art/weapons/w28c.png
     layout:
@@ -1878,6 +1921,25 @@ sheets:
       sheet: w30
     sha256: 31c166b1b4abf6aaade0e7c86a329b5466d6b36f12967317ca9be38747c7dd79
     tool: Gemini (web, pass RW)
+  w30b:
+    file: user_art/weapons/w30b.png
+    layout:
+      boxes:
+        FISHING HARPOON:
+        - 40
+        - 30
+        - 600
+        - 210
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - FISHING HARPOON
+        - 46
+      sheet: w30b
+    sha256: 4690f193d32534228ffc329a85d9cc2242dcc30bf799e4106d58567d2c9adb0e
+    tool: Gemini (web, factory bead tf-n45)
   w31:
     file: user_art/weapons/w31.png
     layout:

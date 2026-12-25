@@ -2,7 +2,7 @@ import type { Character } from '../entities/Character.js';
 import type { GameFlags } from '../core/GameFlags.js';
 import type { CharacterClassData } from '../types/index.js';
 
-/** Base class → upgraded class mapping (FF1 class upgrades) */
+/** Base class → upgraded class mapping (the original's class upgrades) */
 export const CLASS_UPGRADES: Record<string, string> = {
   dark_fighter_hero: 'death_knight_hero', // pass CD-K (docs/CLASS_DARKFIGHTER_PLAN.md D-DK2)
   landsknecht: 'dragoon', // pass CL (docs/CLASS_LANCE_PLAN.md D-CL2)

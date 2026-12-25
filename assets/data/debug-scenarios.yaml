@@ -379,7 +379,7 @@
   items: { potion: 3 }
   gold: 100
   enemies: []
-# PT3-R1 (docs/PLAYTEST_PT3_PLAN.md R1): the Temple of Fiends' treasury, FF1's Mystic Key room. `pt3_temple_room`
+# PT3-R1 (docs/PLAYTEST_PT3_PLAN.md R1): the Temple of Fiends' treasury, the original's Mystic Key room. `pt3_temple_room`
 # stands before its locked door without the key (up: "Locked", no bounce); `_key` holds the key (walk in: the roof
 # lifts, the outside goes black); `_inside` loads inside the room (the inside view at once).
 - id: pt3_temple_room
@@ -3230,7 +3230,7 @@
   gold: 100
   enemies: []
 - id: s1_marsh_b1
-  name: S1-4a - Marsh Cave B1 (FF1 size)
+  name: S1-4a - Marsh Cave B1 (the original's size)
   mode: field
   map: marsh-cave-b1
   spawn: [31, 46]
@@ -3241,7 +3241,7 @@
   gold: 100
   enemies: []
 - id: s1_earth_b1
-  name: S1-4b - Cavern of Earth B1 (FF1 size)
+  name: S1-4b - Cavern of Earth B1 (the original's size)
   mode: field
   map: cavern-earth-b1
   spawn: [23, 39]
@@ -3263,7 +3263,7 @@
   gold: 100
   enemies: []
 - id: s1_gurgu_b1
-  name: S1-4c - Gurgu Volcano B1 (FF1 size)
+  name: S1-4c - Gurgu Volcano B1 (the original's size)
   mode: field
   map: gurgu-b1
   spawn: [41, 42]
@@ -3274,7 +3274,7 @@
   gold: 100
   enemies: []
 - id: s1_ice_b1
-  name: S1-4c - Ice Cavern B1 (FF1 size)
+  name: S1-4c - Ice Cavern B1 (the original's size)
   mode: field
   map: ice-cavern-b1
   spawn: [19, 36]
@@ -4357,7 +4357,7 @@
   enemies: [goblin, goblin, wolf]
   background: assets/backgrounds/forest.webp
 
-# Pass EQ (docs/EQUIP_FF1_PLAN.md 9.4): the hands slot, the FF1 shops and worn-item spells. ?mute=1&scenario=eq_*
+# Pass EQ (docs/EQUIP_ORIG_PLAN.md 9.4): the hands slot, the original's shops and worn-item spells. ?mute=1&scenario=eq_*
 - id: eq_pravoka_armor
   name: EQ - Pravoka armour shop (Gloves, the fifth slot)
   mode: field
@@ -5983,7 +5983,7 @@
   enemies: []
 # pass HW P1 (docs/HERO_WEAPON_PLAN.md 3): the warrior / knight pilot; the overlay is on by default since 2026-12-18, &weapons=0 turns it off (the redrawn sheets and
 # the weapon overlay). heroAnim loops every redrawn hero in place: profiles = one weapon per motion, weapons = every
-# FF1 weapon the class can equip, then bare hands.
+# weapon of the original the class can equip, then bare hands.
 - id: hw_profiles
   name: "HW P1 - warrior and knight, every motion looping (slash, heavy, thrust, bludgeon, punch)"
   party:
@@ -5994,7 +5994,7 @@
   enemies: [goblin]
   heroAnim: profiles
 - id: hw_weapons
-  name: "HW P1 - the warrior cycling every FF1 weapon it can equip, then bare hands"
+  name: "HW P1 - the warrior cycling every weapon of the original it can equip, then bare hands"
   party:
     - { class: warrior, name: WARR, level: 20, equipment: [long_sword, iron_armor], spells: [] }
   items: { potion: 5 }
@@ -8090,6 +8090,62 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin, goblin, goblin, goblin, wolf, wolf, wolf, wolf]
+# The follow-up to ruling R5 (the browser check of the paths its first pass left to unit tests): a thrown chakram
+# (THF), a class's own move with a tethered projectile (DIV, the harpoon), a spell on every enemy (BLM, FIR2) and a
+# hero's status icons (WHM), in both formations. No enemy casts (a spell that silences or sleeps a hero changes
+# whose menu opens, and a capture script counts on the order); `alwaysEscape`: the run is one command away.
+- id: remix_back_moves
+  name: R5 - Remix, a Back Attack with a chakram, a harpoon, FIR2 on all enemies and status icons on a hero
+  mode: battle
+  gameMode: remix
+  formation: back
+  party:
+    - { class: thief, name: THF, level: 25, equipment: [steel_chakram, leather_armor], spells: [] }
+    - { class: diver, name: DIV, level: 25, equipment: [fishing_harpoon, chain_mail], spells: [] }
+    - { class: white_mage, name: WHM, level: 25, equipment: [staff, robe], spells: [{ id: cure, level: 1 }], status: [poison, blind, silence] }
+    - { class: black_mage, name: BLM, level: 25, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: slep, level: 1 }, { id: fir2, level: 3 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre, ogre]
+  boosts: { alwaysEscape: true }
+- id: remix_surrounded_moves
+  name: R5 - Remix, Surrounded with a chakram, a harpoon, FIR2 on both sides and status icons on a hero
+  mode: battle
+  gameMode: remix
+  formation: surrounded
+  party:
+    - { class: thief, name: THF, level: 25, equipment: [steel_chakram, leather_armor], spells: [] }
+    - { class: diver, name: DIV, level: 25, equipment: [fishing_harpoon, chain_mail], spells: [] }
+    - { class: white_mage, name: WHM, level: 25, equipment: [staff, robe], spells: [{ id: cure, level: 1 }], status: [poison, blind, silence] }
+    - { class: black_mage, name: BLM, level: 25, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: slep, level: 1 }, { id: fir2, level: 3 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre, ogre, wolf, wolf]
+  boosts: { alwaysEscape: true }
+# The FIR2 report of 2026-12-24 (an enemy the spell kills got no flames): one caster, so the only menu is its own and
+# a capture script needs no turn order; FIR2 kills the two wolves and leaves the three ogres standing. In a normal
+# formation and Surrounded.
+- id: remix_fir2_five
+  name: R5 - Remix, one black mage and FIR2 on five enemies, two of which it kills (the effect on every target)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: black_mage, name: BLM, level: 50, equipment: [small_knife, robe], spells: [{ id: fir2, level: 3 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre, ogre, wolf, wolf]
+  boosts: { alwaysEscape: true }
+- id: remix_fir2_surrounded
+  name: R5 - Remix, Surrounded, one black mage and FIR2 on five enemies on both sides, two of which it kills
+  mode: battle
+  gameMode: remix
+  formation: surrounded
+  party:
+    - { class: black_mage, name: BLM, level: 50, equipment: [small_knife, robe], spells: [{ id: fir2, level: 3 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre, ogre, wolf, wolf]
+  boosts: { alwaysEscape: true }
 # Abilities step A1 (docs/REMIX_ABILITIES_PLAN.md 3): Defend is the right key and Row the left on the command menu; the
 # hunter's bow staggers a gargoyle (swift): its slot on the timeline moves back.
 - id: remix_defend_battle
@@ -8208,6 +8264,20 @@
     - { class: plague_doctor, name: PLGD, level: 22, equipment: [staff, cloth], spells: [], showWeapon: morning_star }
     - { class: plague_doctor, name: PLGD2, level: 22, equipment: [staff, cloth], spells: [], showWeapon: skullbreaker }
     - { class: plague_doctor, name: PLGD3, level: 22, equipment: [staff, cloth], spells: [], showWeapon: threshing_flail }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre]
+# Factory bead tf-cmc: the kusarigama as handle (the sickle), chain and weight (weapons.yaml `chain.under`): the weight
+# hangs from the butt at rest and swings on a move's keys; the whole sprite shows on a strike. The ninja has a
+# nunchaku tuck row and still hangs it (a weapon with a head never tucks).
+- id: remix_kusarigama
+  name: RW - Remix, the kusarigama's chain (a ninja's Kusarigama, a barbarian's Shadow Chain, a berserker's Orochi) against two ogres
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: ninja, name: NIN, level: 22, equipment: [kusarigama], spells: [] }
+    - { class: barbarian, name: BAR, level: 22, equipment: [shadow_chain], spells: [] }
+    - { class: berserker, name: BSK, level: 22, equipment: [orochi], spells: [] }
   items: { potion: 5 }
   gold: 100
   enemies: [ogre, ogre]
@@ -8342,6 +8412,23 @@
   items: { potion: 5 }
   gold: 100
   enemies: [gravemaw]
+# The follow-up to plan E13: the Equip screen's ATK counts the off hand only on a `place: dual` move. Open the menu's
+# Equip: SKYC (a chakram: the swoop, `held`; its flintlock does not fire) shows the chakram's attack alone, and taking
+# the flintlock off previews no change; SKY2 (a sword: `point_fire`, dual) and BLDN (two swords) show both hands.
+- id: remix_offhand_held
+  name: "E13 - Remix off hand in the Equip screen: SKYC (chakram + flintlock, a held move) shows one hand's ATK; SKY2 (sword + flintlock) and BLDN both"
+  mode: field
+  gameMode: remix
+  map: cornelia-weapon-shop
+  spawn: [2, 6]
+  facing: up
+  party:
+    - { class: sky_captain, name: SKYC, level: 30, equipment: [steel_chakram, flintlock, leather_armor], spells: [] }
+    - { class: sky_captain, name: SKY2, level: 30, equipment: [long_sword, flintlock, leather_armor], spells: [] }
+    - { class: blade_dancer, name: BLDN, level: 30, equipment: [long_sword, short_sword, cloth], spells: [] }
+  items: { potion: 2, long_sword: 1 }
+  gold: 100
+  enemies: []
 # The off hand in the prompts (the follow-up to T2): buy a weapon at the Cornelia counter, or confirm one in the Item
 # menu: a two-weapon class with its main hand filled is asked "Which hand?"; the knight is not.
 - id: remix_offhand_shop
@@ -8359,4 +8446,21 @@
     - { class: knight, name: KNGT, level: 30, equipment: [short_sword, chain_mail], spells: [] }
   items: { potion: 2, long_sword: 2, flintlock: 1, hammer: 1 }
   gold: 9000
+  enemies: []
+- id: remix_matoya_brew
+  name: Remix - Matoya's brew (talk to her - her lines, then a Hi-Potion for 2 Potions and 1,000 G)
+  mode: field
+  gameMode: remix
+  map: matoya-cave
+  spawn: [13, 6]
+  facing: up
+  flags: [A1_O_HERB_GIVEN]
+  party:
+    - { class: warrior, name: WAR, level: 12, equipment: [iron_sword, chain_mail], spells: [] }
+    - { class: thief, name: THF, level: 12, equipment: [], spells: [] }
+    - { class: monk, name: MNK, level: 12, equipment: [], spells: [] }
+    - { class: white_mage, name: W.MAG, level: 12, equipment: [], spells: [{ id: cure, level: 1 }] }
+    - { class: black_mage, name: B.MAG, level: 12, equipment: [], spells: [{ id: fire, level: 1 }] }
+  items: { potion: 7 }
+  gold: 3200
   enemies: []

@@ -1,4 +1,4 @@
-"""Pass S1's scale selftests (docs/STEPS_FF1_PLAN.md 5.3.1; `layouts/world_specs/scale.py`), run by `selftest.py`:
+"""Pass S1's scale selftests (docs/STEPS_ORIG_PLAN.md 5.3.1; `layouts/world_specs/scale.py`), run by `selftest.py`:
 
   python3 -I assets-src/tools/worldgen/selftest_scale.py   # one OK line per case; exit 1 on a failure
 

@@ -149,7 +149,7 @@ describe('PartyCreationScene business logic', () => {
   });
 
   describe('starting gold', () => {
-    it('Begin Adventure gives the new party 400 gold (FF1, NG-5)', async () => {
+    it('Begin Adventure gives the new party 400 gold (the original, NG-5)', async () => {
       await loadRealRegistries();
       vi.stubGlobal('requestAnimationFrame', () => 0); // the opening fade never needs to finish
       const input = tapInput();

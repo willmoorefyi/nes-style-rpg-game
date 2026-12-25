@@ -1,7 +1,7 @@
 /**
  * The T4d field-pacing campaign (docs/FIX_PLAN_PENINSULA.md T4 §3, §4.4, §4.5; EB-3), shared by
  * `fieldPacing.test.ts` and `economy.test.ts` (docs/FEEDBACK_PLAN_2026-11-14.md §3.1): a seeded campaign on the real
- * battle engine, real characters (FF1 XP table, level-up HP) and real prices, over the §1.6 formation tables as the
+ * battle engine, real characters (the original's XP table, level-up HP) and real prices, over the §1.6 formation tables as the
  * compiled maps hold them (T4e: the overworld's default table and its `temple_approach` zone, and the temple's table).
  *
  * Campaign: the 400 G kit; 20 fields battles, then 10 temple-approach battles, then 10 temple battles, sensible
@@ -23,7 +23,7 @@ export const SCHEDULE: Array<[Zone, number]> = [['fields', 20], ['approach', 10]
 export const RUNS = 200;
 export const START_GOLD = 400;
 
-/** The rest of the full kit, in buying order (about 700 G at FF1 prices, Cap 80 G). */
+/** The rest of the full kit, in buying order (about 700 G at the original's prices, Cap 80 G). */
 export const SHOPPING: Array<{ who: string; item?: string; spell?: string }> = [
   { who: 'black_mage', spell: 'lit' },
   { who: 'warrior', item: 'chain_mail' },

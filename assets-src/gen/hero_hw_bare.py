@@ -8,6 +8,8 @@ in. A render row names it:
     bare: {file: user_art/<class>/hw/hw-<class>-<job>-bare.png, sha256: ..., keys: [DEFEND, READY_GAUGE, ...]}
 
 (`key_scale: {KEY: f}` in the row sizes a bare figure drawn a little taller than the cell allows down by f.)
+(`wide: [KEY, ...]` in the row, hand-set, or `wide: true` for every key of the copy: the figure of that key lies on
+the search bound, or further than REACH off the rod figure (the berserker's leap key 2); it is searched WIDE, see `wide_key`.)
 `bare` may be a list of such rows, one copy per group of keys (two renders of the same sheet, each better on some keys).
 A copy that came back smaller with the drawing's shape is sized to the rod copy's canvas (nearest).
 
@@ -20,6 +22,9 @@ changes its own key only. A key from a bare copy needs no `clean` row.
 The check (`report`, kept in the sheet's `bare` table and logged): `shift` the whole-figure shift, `drift` how far the
 fist region's own best shift is from it (the arm redrawn elsewhere), `gap` the distance from the moved grip to the
 nearest hand-coloured px of the bare figure. `drift` or `gap` over LIMIT px is flagged (`flag: true`).
+`bare_hand_colours: [[r, g, b], ...]` in the class's recipe, hand-set: tones the fist is drawn in that are not hand
+colours (the plague doctor's glove shadow is the coat's shadow too). They count for `gap` only, never for a grip's fit:
+set it when a FLAG's grip is seen to lie on the drawn fist (see `check_colours`).
 """
 from __future__ import annotations
 
@@ -34,6 +39,7 @@ from gen import monster_sheet_cut as C
 REACH = 8       # px either way the whole figure may sit off the rod figure's crop
 WIDE = 48       # a shared-rod class (ruling 2026-12-21): the rod figure's crop holds the erased rod's own reach (a long
                 # gun or a pole out past the body), so a shift found on REACH's bound is searched again this far
+                # (an older class: the bare row's hand-set `wide`, see `wide_key`)
 LOCAL = 4       # px either way the fist region is searched round the whole-figure shift
 WIN = 8         # half the fist region's side
 LIMIT = 2.0
@@ -103,6 +109,20 @@ def align(rod: np.ndarray, bare: np.ndarray, at=None, base=(0, 0), reach: int = 
             if best is None or key < best[0]:
                 best = (key, (sx, sy))
     return best[1]
+
+
+def wide_key(rec: dict, o: dict, key: str) -> bool:
+    """Whether key `key` of the bare copy row `o` is searched WIDE: every key of a shared-rod class, and the keys a
+    row names by hand (`bare.wide: [KEY, ...]`, or `true` for the whole copy: an older class's figure drawn on
+    REACH's bound, RA-I-110)."""
+    w = o.get("wide")
+    return bool(rec.get("shared_rod")) or w is True or key in (w or ())
+
+
+def check_colours(rec: dict) -> list:
+    """The colours `swap` measures `gap` to: the class's hand colours and its hand-set `bare_hand_colours` (tones
+    the fist shares with the clothes, so the hand fitter must not take them)."""
+    return list(rec.get("hand_colours") or []) + list(rec.get("bare_hand_colours") or [])
 
 
 def swap(cls: str, name: str, figs: dict, bare: np.ndarray, grips: dict, hand_cols, log: list[str],

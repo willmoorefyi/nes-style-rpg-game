@@ -68,41 +68,41 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "hunter": "9dfdb445d5c11618285e264b787a940242938baf07cf9c6579ea95942c86f611",
                             "ranger": "d6aba062d49c940e0717595bbbca7bc3a5253b4baa5d9a779ea4efec287ead38",
                             "barbarian": "e2e6ff9783750c44e3359cd8a18133ee28f038a3c4ed36a1553050e46f3d479f",
-                            "berserker": "1149834d65bafdf849d57d532d18f65ce5b695a5d9d8826a73fe4aacf882a8cb",
-                            "beastmaster": "002e8e10e6eae389e936043fe48831bba98778267f25e2eeb42be64d2755aa59",
-                            "summoner": "bd50158bc0e25983056051e99cd7d6c9bf766c4ad032e16025f80e05b5a45ecc",
+                            "berserker": "a7d0994cf272a5070321671f2bd096a5b7f8489a4731c56d47f2cf9fa890b82c",
+                            "beastmaster": "936bed4deb35be70de4c1cac3bad068c50e52e97555bbcc36b70eb7f28412983",   # RA-I-116: the unplayed cut left out
+                            "summoner": "bce3ec100b442fc92557dc93910a7768089195549bb284e846c1eb02f3556d45",   # RA-I-116: the unplayed cut left out
                             "arquebusier": "09447d134f0aea065206777a7195db01ae0e288e2160036dce07b4f6625dd172",
-                            "rifleman": "c529d9188df1857bd808edb50f1b7e1c69c626b0f979d0d39a9d8b7783181cdb",
+                            "rifleman": "a71ebd41cb16dcaafa3cd13de10ec8d604e70aaa530756e127a651ec986b7d7d",   # tf-riim: KNEEL and OFFHAND of the knife group in front (the nunchaku was hidden)
                             "ronin": "333b1a30251745f2eee9370302e7f279d1038bef6db0c2ae493633c32e32619b",
                             "samurai": "5f2174e073393c18b0b9939c6178686a23a5d2ec497652cdc03b5e4b847d974e",
                             "fencer": "6831d7b75ff4656d53d23592cd7aec5c51a7c60c8245e41fdefa2183bcfd5fb0",
                             "duelist": "2f716e613cca5d818d053a060caff449d0934479b987066bc72fc941cee9d579",
-                            "aeronaut": "0269d02bdb4e148f098a5bc33f3739d6cf99746f3669f2ec32889725db3fb07c",
+                            "aeronaut": "e5272362cde8fb5bf14991a8758be8a9d90fbe86d0e38c593d4101fead8f2f5f",   # tf-k5ii: the shot's key 1 in front (the pistol in the raised fist)
                             "sky_captain": "a4a0d948285433fecab6a7412f0fe9703db6d698581a009b38e04909c059ce90",
                             "witch_hunter": "af55e0af99ad0096d00e156ce70852833644046c35495b0afc828f3685c3f7d6",
-                            "inquisitor": "a74e73abf2c5fc4385e7516f860f022d9defc01e0a1925cafed47283624807a3",
+                            "inquisitor": "4ec238a5a74c3a12c3b352cf8a27eb5d9d13e5cbdd5f6a35a37f89c5d746dd3f",   # tf-t01g: the lash's key 2 handle row in front, with the fist
                             "dancer_hero": "727e0f6100a90426194cd23920a7ac4972e39c7ab6ab0e3c434274a025fd6848",
                             "blade_dancer": "8403987c8433511ebd04c23fcc659250c66d04680ee12556fbe189442be7c232",
                             "diver": "f846ab59fea82e5fd5a9eb7a4132c7f206507bf8f7c8c1684b4599cf50244723",
-                            "abyssal_knight": "2f6cf327a979dcc5a776fa39d88261a38ad5aff1b01accc7b641f5a389bcb14e",
-                            "landsknecht": "72854b640f134df71a9633e8a614390dbddc187e7c376bba8d3c332b8a64265a",
-                            "dragoon": "61cb6924401b97a01bf075cd75c2f0e04e7b597ee6b1f9e24d93b9a92054c4e2",
+                            "abyssal_knight": "b9a6edf8085aaf3f58c6a128938a5458c08b422651e12db7ac49bbe4ac942205",   # tf-vcd9: VICTORY_B behind as drawn (hand-set dropped)
+                            "landsknecht": "3747f211fc149a320e26d4e7d2f3c1e41707c3f0081c8b5e0690bbbc63beceed",   # tf-mjaj: VICTORY_B's heavy group raised in the fist (types_grip), in front since tf-dhbq; the pole behind as drawn
+                            "dragoon": "f2753a3b21548e31c22fa3354e50e98e747e3f845d27cdb3341707a7d07dc201",   # tf-mjaj: VICTORY_B's heavy group raised in the fist (types_grip), in front since tf-dhbq; the pole behind as drawn
                             "shieldmaiden": "f8411d87bbc8055eebd8c25507079471548ddd5d9fd2571daf973d494f92cfe2",
                             "valkyrie": "c1e06041ead5105b746efa4e28b1118e87e0c85e414ecfce6c97a225822e33cf",
                             "tinker": "e93c26f09150d7735eba56a85233a3ca4e06576204caa2e7bb46cd0313101655",
                             "machinist": "3d527632a4fe98089d597fd08be7bfc66ba5ae26c201a0794a6f4790d3abb85c",
-                            "cleric": "d65497bb0229e0e3fb85a53c0257520f5ab96301c007a8543ef9e04bdab527f2",
+                            "cleric": "0d62b9c9ff89e66322536deed034a4b1bbf457acd677de2bf21b49ccfba7abdf",   # RA-I-072: CHANT_B's grip on the casting hand
                             "paladin": "dd76cac9d5e2acdd24d5bf2843b013767a6826709b418fc5e44d01ba9c38c99b",
                             "clockmaker": "e9b94dc046fa7cd6b8b53b3b15688ab2c5747f0e9db9027984f87c11d6cbb5ba",
                             "chronomancer": "53acbed2fb0ed0d7a97f7901d46e057010ba9f98a4123866975da3727ed97c0b",
                             "apothecary": "a57eb3852263b52f89927fa85f9cada7347adad2bf4a2e777ba419a4ba19f22a",   # RA-I-227: the lob key 2 in front
-                            "plague_doctor": "6df19f41913dea70e561047bfedfc482a3fb2b265a4822799499cec75879d5ba",   # RA-I-227: the lob key 2 in front
+                            "plague_doctor": "6874609124a4ca51bde707870547e2f70bda04ae74d3af1ae683c8612fa66a52",   # tf-k5ii: the flick's key 3 in front (the knife fist before the chest)
                             "shaman": "5d0c6195928499adb0a2ef1ebcd4626950a078f28efea1731128351ec094ed4a",
-                            "bard": "eba656b5bf36b9c7be8faf1d730ec2c5dc47770be54fd82a7ae03588e236f844",
+                            "bard": "fd38561f0020a1c6f61bfa17fd995c156aaf937af8f625bf9dae1718f24f8907",   # tf-k5ii: the flourish cut's key 1 in front (the blade fist before the cap)
                             "druid": "e807db8eb273f51a44e9bf2e0f6b52d51c411d5bf696c82a5d13c66b612c33cc",
                             "virtuoso": "8c64fa34c8aa31eaca0b77c5aea22b79f9259c3a2b9c873b75d58d45b1f1a04e",
                             "rune_knight": "551b31f5c59b268512ad3516c8827c646a51e304480d3cc3038b948f8dfe36bc",
-                            "mystic_warrior": "22ab59a5e6a2835bcb28de6960033c0daa2cc2e30e4f8f7bb8b9249893fc10c1",
+                            "mystic_warrior": "481d837cd7d6ff4fa21fa6405e21948fdd548a57268225ea499af84d206b8ce8",   # tf-99cy: the pole row of the salute sweep's first bridge upright as key 1 (types_grip)
                             "warlock": "b53c93f282aeae4c3952ff564810501c97b6c40e60e3a4a822968fa97b469a55",
                             "necromancer": "92f5806a21bb2df95793c80b9101ea204fe8ae1ca44cdf4836c15a4ab3cc465c",
                             "scholar_hero": "da4f8f807f962f5ef40549e247d39b67f88ef81ae714806c9a2fab51223352e1",

@@ -129,7 +129,7 @@ describe('NW-R WIND: region WIND on the NW world source', () => {
 
   it('NW2-N hikes (docs/NW2_EDITS_PLAN.md 7): no grass within K of the Mirage and Lufenia on foot+canoe, the landing spots within U on foot', () => {
     const h = (parse(readFileSync('assets/data/world-anchors.yaml', 'utf-8')) as { hike: { floor: number; cap: number } }).hike;
-    // pass S1: the landings moved with the scale and Lufenia's FF1 offset (their cells are the spots')
+    // pass S1: the landings moved with the scale and Lufenia's offset in the original (their cells are the spots')
     const want: [string, string, XY][] = [['wnd_mirage', 'wnd_s_mirage_airship', src.spots.wnd_s_mirage_airship.at],
       ['wnd_mirage', 'wnd_s_sky_airship', src.spots.wnd_s_mirage_airship.at],
       ['wnd_lufenia', 'wnd_s_lufenia_airship', src.spots.wnd_s_lufenia_airship.at]];

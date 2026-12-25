@@ -38,7 +38,7 @@ def group(*ids_counts) -> list[dict]:
     return [{"id": i, "min": lo, "max": hi} for i, lo, hi in ids_counts]
 
 
-# FF1's chance per floor (ff1-travel.yaml chances.maps; table 4.3 of docs/STEPS_FF1_PLAN.md): 8/256 per step
+# The original's chance per floor (orig-travel.yaml chances.maps; table 4.3 of docs/STEPS_ORIG_PLAN.md): 8/256 per step
 CHANCE = {"b1": 8, "b2": 8, "b3": 8}
 # the S16 roster (WORLD 3.2): wolves and the frost giant near the mouth, the dead and the casters deeper in
 TABLES = {

@@ -1,5 +1,5 @@
 /**
- * LANDMARKS (user ruling 2026-12-03, from an FF1 landmark survey): Elfheim's graveyard (Link's grave, an Erdrick
+ * LANDMARKS (user ruling 2026-12-03, from a landmark survey of the original): Elfheim's graveyard (Link's grave, an Erdrick
  * nod), Matoya's backwards broom, Queen Jane beside the King, Melmond's fallen-in houses and Lufenia's written words
  * (unreadable until LUFENIAN_LEARNED). Read from the compiled maps the game plays (assets/maps/ai).
  */
@@ -49,7 +49,7 @@ describe('LANDMARKS: the Elfheim graveyard', () => {
       expect(besideReachable(seen, g.x, g.y), `(${g.x}, ${g.y})`).toBe(true);
     }
   });
-  it("one reads FF1's \"Here lies Link\", one points to Erdrick's tomb east of Cornelia", () => {
+  it("one reads the original's \"Here lies Link\", one points to Erdrick's tomb east of Cornelia", () => {
     const lines = graves.map((g) => read(g).join(' '));
     expect(lines).toContain('Here lies Link.');
     expect(lines.filter((l) => /Erdrick/.test(l) && /east of Cornelia/.test(l))).toHaveLength(1);

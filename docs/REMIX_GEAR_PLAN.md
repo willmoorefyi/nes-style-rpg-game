@@ -654,16 +654,101 @@ Gemini in the shared Chrome (the RA session is told when the tab is taken and fr
 
 The musket lengths (the brief suggests 46 to 52 px on the arquebusier line; lengthened on 2026-12-23, RA-I-228: 47 to 60 px, the remix-world guide's note; the slim redraw `w14b` at those lengths is imported, 2026-12-24), projectile art (arrow, shot), a muzzle flash, the `gun` to `musket` rename in `weapon-motion.yaml` (the RA session's), abilities or traits for the new weapons, any balance of them.
 
+Since 2026-12-24 (factory bead tf-dzs) the projectile art and the muzzle flash are drawn: `docs/agents/heroes.md`, "Projectile sprites".
+
 ### 14.6 Result (2026-12-23)
 
 Built as planned, with these differences and calls (mine, for the user's eye):
 
 - **Attack moves (W0).** `src/scenes/battle/remix/remixMovePlayer.ts` lays a class's move over the Remix stage's frames: the hit step takes the time to spare, a longer move plays faster, never cut; the move draws its own effects and projectile. A class without moves is unchanged.
 - **Sheets** (Gemini web, recorded under `gen/user_art/weapons/`): w27 bows at rest (belly down, string on top), w27b bows drawn, w28 instruments and tomes, w29 tools (its fans were refused: half closed), w29b fans, w30 harpoons and flasks, w31 whips coiled, w32 whips wound back. The old bow rows are `*_w12c` in `weapon_shapes.yaml` (retired, not deleted). Item cards of the six new weapons: sheet rw21.
-- **Flails (W5)** needed no render: `weapons.yaml` `chain: {handle, head}` splits the drawn flail into a handle (the turned frames), a 3 px link and a head; the engine hangs the head, and on a strike frame (`strikeFrame`) shows the whole flail (the `drawn` set), since it does not swing a hanging head. The kusarigama stays one rigid sprite. Since RA-I-222 (2026-12-23) a class's move shows the whole flail on its hit key only: on the move's other keys and bridges the head swings on its link, trailing the handle's turn (`chainSwing.ts`, weapon-motion.yaml `twoStick.swing`).
+- **Flails (W5)** needed no render: `weapons.yaml` `chain: {handle, head}` splits the drawn flail into a handle (the turned frames), a 3 px link and a head; the engine hangs the head, and on a strike frame (`strikeFrame`) shows the whole flail (the `drawn` set), since it does not swing a hanging head. The kusarigama stayed one rigid sprite in pass RW. **The kusarigama (factory bead tf-cmc, 2026-12-24)** is split the same way without a render: its drawn chain loops back under the handle to the weight, so the split is a box, not columns: `weapons.yaml` `chain.under: {from: [col, row], top, end}` (`weapon_cut.py` `chain_parts`, with a selftest case) takes the px at col >= `col` and row >= `row` out of the handle (the sickle and its shaft stay), cuts the head (the weight and its first links, 8 x 6 px) from the head's columns below row `top`, and puts the chain at the handle's column `end`: the butt cap, behind the fist, so the atlas `twoStick.reach` is negative (-7.2). The engine (`twoStick.ts`, twin `hero_hw_nunchaku.layout`): a chain with a negative reach always hangs clear of the fist, forward of it (`hang.clear`), since the butt lies by the body; on a move's keys the weight trails the butt, the other way from a flail's head (`chainSwing.ts`, twin `hero_hw_chain.swing_layout`); and a weapon with a head never tucks (`chainLayout`: the ninja has a nunchaku tuck row and still hangs the weight). The whole sprite stays, px-identical, as the `drawn` set (a strike frame, a move's hit key). Tests: `tests/scenes/battle/weapon/kusarigamaChain.test.ts`; scenario `remix_kusarigama`. Known weak spots: the drawn weight is small and dark (3 to 4 lit px inside its outline), so on a dark backdrop the chain and weight read faintly; the hanging chain is two links long (the shared `hang`), where the drawn one is some 20 px; on the walk frames (the blade forward and down) the weight hangs across the handle. Since RA-I-222 (2026-12-23) a class's move shows the whole flail on its hit key only: on the move's other keys and bridges the head swings on its link, trailing the handle's turn (`chainSwing.ts`, weapon-motion.yaml `twoStick.swing`).
 - **Whips.** `named: {rest, wind}` rows; `whirl_a` / `whirl_b` are the wind frame and `snap` is the whip's own image. A whip shows its named frames at rest and on a move's named steps and its turned sprite on a weapon profile's attack (`usesNamed` in `HeroWeaponView.ts`). `preview_whip` is left for the RA session to remove.
 - **Instrument, tome, fan, tool** stay shield-slot pieces (Remix's off-hand lines; kit is family `tool`); `shownPiece` (`src/data/attackMoves.ts`) puts the piece in the hand when the class has a move for its family and none for the weapon's (or holds no weapon); the blade dancer's piece is also its off hand.
-- **The six new weapons** (14.2) are sold at Pravoka (stage 2) and the stage-5 weapon shop; the two stage-8 uniques lie in the Sky Castle's third floor (Leviathan Spine in `CHEST_WND_D2_INSTRUMENT_B`, Philosopher's Flask in `CHEST_WND_D2_NICHE_NORTH_WEST`: the Windworks' deep chests were all taken). Numbers are starting values; no trait or ability for them yet.
+- **The six new weapons** (14.2) are sold at Pravoka (stage 2) and the stage-5 weapon shop; the two stage-8 uniques lie in the Sky Castle's third floor (Leviathan Spine in `CHEST_WND_D2_INSTRUMENT_B`, Philosopher's Flask in `CHEST_WND_D2_NICHE_NORTH_WEST`: the Windworks' deep chests were all taken). Since bead tf-n45 the Spine lies in the Tusk Barrens (14.7). Numbers are starting values; no trait or ability for them yet.
 - **Re-baselined pins** (logged, not defects): 149 Remix records, 130 weapons, 30 uniques, 263 item pictures, 12 rare-consumable chests taken (6 Ether, 2 Hi-Potion, 4 Phoenix Down), the four sold harpoons and flasks have no dropper yet, the preview list gains harpoon and flask, `tests/fixtures/ra/liveFights.json` (hunter and samurai with the short bow: the release key holds one frame longer), the weapon atlas in `hero_hw_frames.json`.
 - **Known weak spots:** the harps' strings were lost at the atlas's size (fixed 2026-12-24, RA-I-223: the silver harp and the siren's lyre are cut from sheet `w28c`, two bold white strings each at the atlas's size where the render draws four; the old rows are `silver_harp_w28` and `sirens_lyre_w28` in `weapon_shapes.yaml`, retired, not deleted; the mandolin stays on `w28`); the fishing harpoon's shaft is one pixel wide; the tools are cut small (scale 0.33 to 0.35). (The tools were redrawn on 2026-12-24, RA-I-225: sheet `w29c`, scale 0.42, 27 px long and 5 to 12 px thick; the w29 rows are `*_w29` in `weapon_shapes.yaml`.)
+- **Tomes redrawn (RA-I-226, 2026-12-24, factory bead tf-7ul).** The Primer, Grimoire and Lufenian Codex are cut from sheet `w28b` (Gemini web; `w28` stays tracked for the instruments, its tome boxes unused): a flat side view with a cream page edge along the top, the cover (red-brown, purple, sky blue), a darker spine band and a clasp, star or seal. The render was the page's JPEG resized to the guide size, so its cyan grip dot has a soft teal fringe: a shape row's `dot_grow: <render px>` (`weapon_cut.py` `cut_shape`) widens the in-painted area by that much, the grip point staying the dot's centre (3 for the Primer, 5 for the other two). It is the muskets' `dot_halo` (RA-I-228) without the foreground mask; the two were written in parallel and the tomes keep theirs so that the signed-off frames stay px-identical (re-cut with `dot_halo: 5` the Codex's page edge loses its cream). The tomes are 15 x 11 to 17 x 13 px (were 16 x 12 to 18 x 14), the grip within 1 px; every other weapon's frames are px-identical; `hero_hw_frames.json` `weapons.files` re-pinned. Known weak spot: the Grimoire's star is three to four px and reads as a glint, and the spine band is one to two px.
 - Scenarios: `remix_weapons_rw_a`, `remix_weapons_rw_b`. Captures: `$TF_WIP_DIR/review/rw-weapons/moves/`.
+
+### 14.7 The harpoons and flasks finished (factory bead tf-n45, 2026-12-24)
+
+The agent's calls, built, and the user's rulings on them (2026-12-25, at the end of this section).
+
+- **Droppers.** Each of the four sold pieces has one, and the dropper test's exception is back to the four G1 pieces, the Ogrekiller and the Witchfire Bolts (and, since the tome wiring of the same day, the three tomes). Stages 1 to 4 had no monster without a drop, so two chains each move a piece one stage on, to a stage-5 monster that dropped nothing:
+
+| Monster (stage) | Dropped | Drops now |
+|-----------------|---------|-----------|
+| Shark (2) | Headband | Fishing Harpoon |
+| Sahagin Chief (2) | Threshing Flail | Headband |
+| Ogre (3) | Bear Hide | Threshing Flail |
+| Anaconda (4) | Tricorne | Bear Hide |
+| Weretiger (5) | nothing | Tricorne |
+| Green Slime (3) | Duster | Acid Flask |
+| Ochre Jelly (4) | Shinobi Garb | Duster |
+| Wyvern (5) | nothing | Shinobi Garb |
+| Hellhound (5) | nothing | Fire Flask |
+| White Shark (6) | nothing | Whaler's Harpoon |
+
+- **Traits (built with fields the engine already reads; the user took them, ruling 1).** Every harpoon is strong against aquatic foes (`bonusVsFamily: aquatic`; the Leviathan Spine had it). The flasks: Acid Flask `pierce: 5` (it passes 5 points of armour; the stage 2 and 3 monsters' median armour is 4 to 10), Fire Flask `element: fire` (as it was), Philosopher's Flask `pierce: 25` (stage 8's median armour is 28; the Estoc has 20 at stage 7). A true "lowers the target's armour" status is not in the engine; `pierce` is its wired neighbour. Attack, hit, crit and price are unchanged from 14.2.
+- **The Leviathan Spine's place (the user's ruling, 2026-12-25).** The first proposal was the flooded nave of the Temple of the Past (`CHEST_PST_NAVE_CHAPEL_EAST`); the user asked for a side-quest dungeon of the Sky Castle's level instead, or else the Sky Castle's third floor again. The five stage-8 side dungeons (Cairnmoor, the Windworks, the Star Vaults, Castle Nocturne, the Tusk Barrens) have no free chest on their deeper halves, but each has free shallow ones. The Spine lies on the frozen lake's island of the Tusk Barrens (`CHEST_CS27_ISLAND`, 6,990 G in Classic), among the open leads of black water by the trappers' camp: the one of them with water and hunters round it. It is the site's first map of four, so `tests/data/remixWorld.test.ts` names the Spine beside the Drakescale Jerkin as an exception to "a unique lies deep". The nave's chapel holds its Ether and the Sky Castle's `CHEST_WND_D2_INSTRUMENT_B` its Phoenix Down again. Re-baselined pin: the rare-consumable chests taken are 11 (6 Ether, 2 Hi-Potion, 3 Phoenix Down; they were 12 at pass RW: 6, 2, 4).
+- **The fishing harpoon's shaft.** Raising its `scale` does not help: the shaft gains a second pixel only at scale 1.0, where the harpoon is 60 px long (the family's length is 44 to 50 px in the RA session's weapon brief). It is cut from the redo sheet `w30b` instead (Gemini web; pack `$TF_WIP_DIR/packs/hw-weapons/w30b`): scale 0.75, 43 px long, the shaft 4 px thick (an outline px, two of wood, an outline px; the w30 cut had one px of wood), a leather wrap, a one-barb iron head and a butt ring. The w30 row is `fishing_harpoon_w30` in `weapon_shapes.yaml` (retired, not deleted). The render's cyan grip dot is as tall as the shaft's wood, so the cutter's in-paint (the median of the dot's surround) took the outline's black: a shape row's `dot_rows: true` (`weapon_cut.py` `_row_fill`, in its selftest) fills each dot px from its own row, left and right of the dot. Every other weapon's frames are px-identical; `hero_hw_frames.json` `weapons.files` re-pinned. Known weak spot: the harpoon is 3 px shorter than the w30 cut (43 against 46), and its barbs are one px each. The user took it (ruling 4).
+
+**The user's rulings (2026-12-25).** 1, the traits: as built (the aquatic bonus on all three harpoons, pierce 5 on the Acid Flask and 25 on the Philosopher's Flask, fire on the Fire Flask). 2, the numbers: kept as they are (14.2). 3, the Leviathan Spine's place: neither option; a side-quest dungeon of the Sky Castle's level if possible, else the Sky Castle's third floor: it is the Tusk Barrens' lake island (above). 4, the fishing harpoon's art: the `w30b` cut is taken.
+
+## 15. The off-hand traits (factory bead tf-wre, 2026-12-24)
+
+Nine off-hand records carried `pending: trait` (the card shows the trait's words and nothing reads them). Three are wired; **six are left**.
+
+**Wired: the tomes.** A new item field `potency` (percent): the wearer's own damage spells on a Remix enemy and heal spells (in battle and on the field) are that much stronger (`src/battle/remix/remixPotency.ts`, read by `remixSpellOn` and `remixHealOf`). The roll is the same; the factor comes after it; a cast from a worn item (`viaItem`) gains nothing, and a spell on an immune target stays at 0. The Codex's "resists status" is the existing `resist: [status]` (the protection category of sleep, paralysis, blind, silence, fear, confuse and Slow, for spells and for an enemy's touch), nothing new. The help line says `Spells +N%` and `Resists status`. Numbers are starting values (decided by the worker of tf-wre; measured below and kept. The kit harness's mages keep their cloaks: a tome raises neither the swing nor the absorb its off-hand pick scores).
+
+| Piece | Stage | Wired as | Sold at |
+|---|---|---|---|
+| Primer | 2 | `potency: 10` | Pravoka armour |
+| Grimoire | 5 | `potency: 15` | Crescent Lake armour |
+| Lufenian Codex | 7 | `potency: 20`, `resist: [status]` | Onrac and Gaia armour |
+
+Tests: `tests/battle/remix/remixTomes.test.ts`.
+
+**Droppers (factory bead tf-73vc, 2026-12-24).** By the stage rule of `drops.yaml` (a monster carries a piece of its own stage or the one below), with one piece a monster:
+
+| Piece | Dropper | Why |
+|---|---|---|
+| Primer (G2) | none | It needs a G2 or G3 monster and none is free: the two G2 monsters (sahagin chief, shark) and all thirteen G3 monsters carry a piece. Shop-only (Pravoka). |
+| Grimoire (G5) | white dragon (G5) | Ten G5 and G6 monsters were free; the Ice Cave's dragon was picked by eye. |
+| Lufenian Codex (G7) | none | It needs a G7 or G8 monster and none is free (the reason the Ogrekiller and the Witchfire Bolts have none). Shop-only (Onrac, Gaia). |
+
+The no-dropper pin of `tests/data/remixWorld.test.ts` lists the Primer and the Codex. Free monsters left, should a pass want to move a piece: G5 dragon, hellhound, hydra, red piranha, weretiger, white crocodile, wyvern; G6 sea snake, white shark.
+
+**Measured (tf-73vc, 2026-12-24): the numbers stay at 10, 15 and 20.** Party S (the kit harness, `skilled` policy, 200 seeds), both mages in the kit's cloak (Traveller's Cloak at G2, Elven Cloak from G3: DEF 4, evade +8), then both with the stage's tome, on the same seeds. The band is AB1 of `docs/REMIX_ABILITIES_PLAN.md` (1.05 to 1.35 times the wearer's own damage per battle second). The field is four random enemies of the stage with no potions; a boss is the reference fight with 5 potions.
+
+| Tome | Fight | Black mage's damage per second | Win %, cloaks to tomes | Mages' damage taken |
+|---|---|---|---|---|
+| Primer | stage 2 field | x1.08 | 92.5 to 94.5 | x1.04 |
+| Primer | Astos (stage 3) | x1.11 | 84.5 to 83.5 | x1.02 |
+| Grimoire | stage 5 field | x1.16 | 100 to 100 | x1.17 |
+| Grimoire | the Ashen Queen | x1.16 | 84 to 86 | x1.08 |
+| Lufenian Codex | stage 8 field | x1.22 | 100 to 100 | x1.05 |
+| Lufenian Codex | the Tusk King | x1.22 | 90 to 85.5 | x1.07 |
+
+Also run once and not pinned: the Primer at the stage 3 and 4 fields (x1.10 each) and at Lich (x1.09, 75 to 76 %), the Grimoire at the stage 6 field (x1.14), the Codex at the stage 7 field (x1.21) and at Lord Nocturne (x1.22, 81 to 78 %). Fights end 1 to 7 % sooner with tomes.
+
+- Every tome is inside the band, in its lower half to its middle, and the factor is close to the record's number (the black mage's damage is nearly all spells; the Primer's x1.08 at stage 2 is its staff blows once MP runs low).
+- No tome is always or never the pick: the win rate moves by -4.5 to +2 points (the noise of 200 seeds is about 3), the mages take 2 to 17 % more damage without the cloak, and fights are a little shorter. A tome is the choice of a party that is not in danger; the cloak stays right against a boss that hits the rear line hard (the Tusk King). So nothing was changed.
+- **The white mage** is measured by rule, not by the harness: a heal is the roll times the potency (pinned exactly by `remixTomes.test.ts`), but the healed amount per cast in a fight is capped by the missing HP and came out between x0.96 and x1.16 with no pattern, so it is not pinned.
+- Not measured: the Codex's status resistance (it is on top of the potency; the reference fights of stage 8 put few statuses on the mages), and a tome against a buckler for the red mage (not a harness class).
+
+Guardrail: `tests/balance/remixTomes.test.ts` (the six rows above, each pinned at its measured value; `ATB_REPORT=1` prints them).
+
+**Left pending (6), and why.** A pending piece stays in no shop, chest or drop.
+
+| Piece | Trait | Why it waits |
+|---|---|---|
+| Mandolin | Songs stronger | The bard line has no song ability: `abilities.yaml` covers the twelve classes of the first abilities pass (`docs/REMIX_ABILITIES_PLAN.md`), and the bard is not one of them. |
+| Silver Harp | Songs stronger, magic defence up | The same. Its magic defence half could be a `bonus: {magicDefense}` today, but the piece would then be sold with a card that promises stronger songs; it is wired whole with the songs. |
+| Siren's Lyre | Songs stronger and last longer | The same; "last longer" needs a song's duration. |
+| Tool Roll | Devices and remedies stronger | The tinker's devices, the clockmaker's and the apothecary's remedies (Mix) are abilities that do not exist yet (section 7: "the tinker's Tools ... and the apothecary's Mix stay abilities"). "Remedies" is not read as the party's potions: that would be a new rule, not this trait. |
+| Mythril Tools | Devices and remedies stronger | The same. |
+| Master's Kit | Stronger, and shorter cooldowns | The same; the cooldowns are those devices' (the items' cooldowns are party-wide by item id, `remixCooldowns.ts`, and belong to no wearer). |
+
+When a song, device or remedy ability lands, its pass gives the instrument or kit a field in the tomes' way (a number on the record, read by the ability), removes the mark, sells the piece and lowers the pin of `tests/data/remixWorld.test.ts` (6).

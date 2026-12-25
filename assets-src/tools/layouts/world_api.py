@@ -25,7 +25,7 @@ TAIGA, SNOW = "t", "n"                       # D-NW9, D-NW2-4: walkable; the air
 CORNELIA_NW: Cell = (146, 155)
 CORNELIA_TODAY: Cell = (92, 111)
 A1_DELTA: Cell = (CORNELIA_NW[0] - CORNELIA_TODAY[0], CORNELIA_NW[1] - CORNELIA_TODAY[1])     # (+54, +44)
-S_STAR = 1.0                                 # cells per classic tile (pass S1, D-S4: FF1's scale; NW: 0.86)
+S_STAR = 1.0                                 # cells per classic tile (pass S1, D-S4: the original's scale; NW: 0.86)
 
 REGIONS = ("a1", "elf", "earth", "fire", "ordeal", "water", "wind")     # tie-break order (owner grid, 3.4)
 PREFIXES = {"a1": "a1", "elf": "elf", "earth": "ert", "fire": "fir", "ordeal": "ord", "water": "wat", "wind": "wnd"}
@@ -38,10 +38,10 @@ G1_MAX_RUN = 6                               # G-NW1 / G-NW3: a straight run lon
 EXEMPT_KINDS = ("quay", "dock", "canal", "bridge", "icon")    # 0.1.1: the stamp kinds whose cells (+ ring) are exempt
 STAMP_KINDS = EXEMPT_KINDS + ("pond", "rock")                 # 3.3: every kind a region's stamp may have
 EXEMPT_CAP = 600                             # 0.1.1: the exemption list may hold at most this many cells
-LAND_TARGET = (33_000, 40_000)               # pass S1, D-S11: FF1's scale (NW: 26,000-31,800, preset B's 28,874 +- 10 %)
+LAND_TARGET = (33_000, 40_000)               # pass S1, D-S11: the original's scale (NW: 26,000-31,800, preset B's 28,874 +- 10 %)
 SPOT_KINDS = ("land", "dock", "landing")     # 5.2: a spot's kind (walkable, Water, a landing cell)
 
-# WR (docs/WORLD_WRAP_PLAN.md 2, D-WR-2): the world wraps (a torus, as FF1's); its seam stays open ocean. No non-Water
+# WR (docs/WORLD_WRAP_PLAN.md 2, D-WR-2): the world wraps (a torus, as the original's); its seam stays open ocean. No non-Water
 # cell lies within SEAM_MARGIN cells of an edge (the `wrap` check; mirrored in src/systems/worldWrap.ts). SEA_CLASS
 # sorts the ship zones into the early and the late seas for the report-only `seam_zones` line (Q4 (b): no re-zone).
 SEAM_MARGIN = 4

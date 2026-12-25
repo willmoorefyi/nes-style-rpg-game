@@ -72,8 +72,9 @@ export function chainSwingLayout(cfg: TwoStickData, g: Grip, before: Pick<Grip, 
   if (!sw || (head === undefined && Math.abs(turn) < sw.minTurn)) return null;
   const [hx, hy] = stickDir(a);
   const tip: [number, number] = [g.x + hx * stick.reach, g.y + hy * stick.reach];
-  // the head points the way the handle did `lag` steps ago, and sags by its weight
-  const [tx, ty] = stickDir(a - Math.sign(turn) * sw.lag);
+  // the head points the way the handle's chain end (its tip, or its butt for a negative reach) did `lag` steps ago,
+  // and sags by its weight
+  const [tx, ty] = stickDir(a - Math.sign(turn) * sw.lag + (stick.reach < 0 ? HALF : 0));
   let d = head ?? indexOf(tx, ty + sw.sag);
   const length = sw.chain + (stick.head?.length ?? stick.length);
   // past the floor: toward level, on the side it already leans (a head straight down goes forward, screen-left)
@@ -93,12 +94,13 @@ export const handOf = (place: WeaponPlace): 'main' | 'off' => (place === 'off' ?
 
 /** The pieces of the chain weapon `h` holds at `place` on frame `name` (grip `g`, animation `anim`): swung on a
  *  move's frame when it has a head, else hanging or tucked (twoStick.ts). The off hand never tucks (the tuck rows
- *  are the main hand's points). */
+ *  are the main hand's points), nor does a weapon with a head (a ninja's kusarigama: its weight hangs). */
 export function chainLayout(h: Held, place: WeaponPlace, anim: string | undefined, cfg: TwoStickData, name: string, g: Grip,
   stick: StickArt, floor: number | undefined): TwoStickLayout {
   const cls = classOfSheet(h.hero.id);
   const from = stick.head ? swingFrom(h.art.motion, cls, name, handOf(place)) : null;
   const before = from ? placedGrip(h, from, anim, place).grip : null;
-  const rest = place === 'off' ? { ...cfg, tuck: undefined } : cfg;
+  // a weapon with a head never tucks either: the tuck lays a nunchaku's second stick behind the body
+  const rest = place === 'off' || stick.head ? { ...cfg, tuck: undefined } : cfg;
   return (before ? chainSwingLayout(cfg, g, before, stick, floor, headSet(cfg, cls, name)) : null) ?? twoStickLayout(rest, cls, name, g, stick, floor);
 }

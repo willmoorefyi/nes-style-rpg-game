@@ -10,7 +10,7 @@
 # in [2, 3.5] (monster_hires.valid_scale), with T = S; a plain entry stays the integer 2 or 3.
 # Empty: every sheet at the atlas scale 2 (the JSON has no `scale` field per sheet). The integrator fills the entries (V4).
 # V4 (docs/REDESIGN_PLAN.md 2.3, 2.4; D-V1 S1, D-V2, D-V3): 23 sheets at 3 screen px per art px.
-# tier L, small -> large (FF1 large class):
+# tier L, small -> large (the original's large class):
 bigeyes: {scale: 3, tex: 3, smooth: [despur, edges]}   # MSR (2026-12-09): redrawn sheet, EF rule
 # tier H `huge`, the user's 17 (D-V2; "all dragons" = dragon (red), white, blue, green, dragon_zombie):
 shark: {scale: 3, tex: 1, smooth: [despur]}   # EF-B2 (A4 budget fallback: despur at today's texture)

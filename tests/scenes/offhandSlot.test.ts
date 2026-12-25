@@ -87,9 +87,10 @@ describe('task T2: the access rows of the off-hand slot', () => {
       .toEqual([true, false, true]);
     expect([dancer.canEquipIn('shield', item('long_sword')), dancer.canEquipIn('shield', item('paper_fan')), dancer.canEquipIn('shield', item('flintlock'))])
       .toEqual([true, true, false]);
-    // the knife is in the blade dancer's row for the day its line may equip one (task T1); until then it is refused
+    // the dancer line holds the knife since factory task tf-1aa, so the blade dancer's row gives it to the off hand too
     expect([fitsOffhand(dancer.classData, item('small_knife')), dancer.canEquip(item('small_knife')), dancer.canEquipIn('shield', item('small_knife'))])
-      .toEqual([true, false, false]);
+      .toEqual([true, true, true]);
+    expect(hero('dancer_hero').canEquipIn('shield', item('small_knife'))).toBe(false);
     expect([barb.canEquipIn('shield', item('hand_axe')), barb.canEquipIn('shield', item('flintlock')), barb.canEquipIn('shield', item('leather_armor'))])
       .toEqual([true, true, false]);
     expect(fitsOffhand(barb.classData, item('wooden_shield'))).toBe(false);

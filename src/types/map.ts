@@ -56,6 +56,8 @@ export interface ScriptedEncounter extends RequiredFlagsField {
   requiredFlag?: string;  // optional prerequisite flag
   isBoss: boolean;
   message?: string;       // pre-battle dialog
+  /** A track (audio-manifest.json) played under the pre-fight lines: the `npc`'s dialog that leads to the fight and `message` (MUSIC_PLAN 14). */
+  preBattleMusic?: string;
   postVictoryCutscene?: string;  // cutscene ID to play after victory
   /** Talking to this NPC (an `npcs[].id` of the same map) starts the encounter (B1). */
   npc?: string;
@@ -77,7 +79,7 @@ export interface MapData extends MapDataQuestFields, EncounterOdds, MapDataRoomF
   encounterZones?: EncounterZone[];
   music?: string;
   canSave?: boolean;
-  /** Tents and Cabins work here (FF1: the world map only). Default false. */
+  /** Tents and Cabins work here (the original: the world map only). Default false. */
   camp?: boolean;
   scriptedEncounters?: ScriptedEncounter[];
   vehicles?: VehicleSpawn[];

@@ -1,6 +1,6 @@
 /**
  * Abilities step A2 (docs/REMIX_ABILITIES_PLAN.md 4, 12.1 to 12.4, 14): a Remix mage pays for spells from a pool of MP;
- * no other class casts; the Ether, the rests and a level-up fill the pool; Classic keeps FF1's charges. Real data.
+ * no other class casts; the Ether, the rests and a level-up fill the pool; Classic keeps the original's charges. Real data.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { chargeStops } from '../../../src/battle/itemCast.js';

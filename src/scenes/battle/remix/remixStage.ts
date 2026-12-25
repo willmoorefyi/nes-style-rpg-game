@@ -6,12 +6,12 @@
  * it took the stage; the display shows its outcome only when the presenter presents it.
  */
 import type { Container } from 'pixi.js';
-import type { ActionResult, BattleView, NextActionInfo } from '../../../battle/types.js';
+import type { ActionResult, BattleView, DamageEvent, NextActionInfo } from '../../../battle/types.js';
 import { actionInfo, actionResult } from '../../../battle/remix/remixInfo.js';
 import type { StagedAction } from '../../../battle/remix/remixTurn.js';
 import type { SpellData } from '../../../types/index.js';
 import { emitActionSounds, measureReach, type ActionSound } from '../actionHelpers.js';
-import type { ActionNumbers } from '../actionNumbers.js';
+import type { ActionNumbers, PlacedNumber } from '../actionNumbers.js';
 import { advanceAt, advanceFrames, castAt, castReturnAt, CAST_FRAMES, pickAttackStyle, returnAt, RETURN_FRAMES, type AttackFrame,
   type AttackReach, type AttackStyle } from '../attackChoreography.js';
 import type { BattleDisplayManager } from '../BattleDisplayManager.js';
@@ -19,7 +19,7 @@ import type { BattleEffects } from '../BattleEffects.js';
 import type { BattleLayers } from '../BattleLayers.js';
 import type { ActionFx, StatusFx } from '../fx/index.js';
 import { clampHeroY } from '../heroBody.js';
-import { actionTargetIds, type StatusDiff } from '../presentedState.js';
+import { actionTargetIds, type StatusDiff, type TargetSource } from '../presentedState.js';
 import { compactResult } from '../TurnList.js';
 import { MoveStage } from '../weapon/moveStage.js';
 import { RemixMovePlayer } from './remixMovePlayer.js';
@@ -54,12 +54,25 @@ interface Playing {
   presentAt: number | null; presented: boolean; enemyIndex: number; fxStarted: boolean;
   /** The hero plays its class's attack move (pass RA): the move draws its own effects, not the slash. */
   moved: boolean;
+  /** Plan E13: the move swings each hand on its own step, so the main hand's events are shown as its step starts. */
+  hands: boolean;
+  /** The events shown before the action was presented (the main hand's), and their numbers on screen. */
+  early: DamageEvent[]; earlyNumbers: PlacedNumber[];
 }
 
 /** Frames an enemy with no pose art waits before its blow lands. */
 export const PLAIN_ENEMY_CONTACT = 12;
 /** The motion of a missed Fight (the stage gives it 30 frames): straight in, straight back. */
 const MISS_STYLE: AttackStyle = 'dash';
+
+/**
+ * Who is alive as the screen shows it. The machine resolved the action before it took the stage, so the live state
+ * already has its dead: a target the action kills is still standing on screen and still gets the action's effect.
+ */
+function shownAlive(display: BattleDisplayManager): TargetSource {
+  const hp = (list: readonly { hp: number }[]): { currentHp: number }[] => list.map((a) => ({ currentHp: a.hp }));
+  return { allParty: hp(display.presented.party), allEnemies: hp(display.presented.enemies) };
+}
 
 export class RemixStage {
   private now: Playing | null = null;
@@ -99,10 +112,11 @@ export class RemixStage {
     this.now = {
       action, info, result: actionResult(action), diff, motion, t: 0, total, actor, target, style, advance,
       home: { x: actor?.x ?? 0, y: actor?.y ?? 0 }, last: { dx: 0, dy: 0, pose: 'ready' },
-      targetIds: actionTargetIds(info, battle, spells.find((s) => s.id === info.spellId)?.targeting),
+      targetIds: actionTargetIds(info, shownAlive(display), spells.find((s) => s.id === info.spellId)?.targeting),
       reach: motion === 'melee' && actor ? measureReach(actor, target) : { dx: 0, dy: 0 },
       presentAt: motion === 'none' ? 0 : null, presented: false,
       enemyIndex: action.isEnemy && actor ? display.enemySprites.indexOf(actor) : -1, fxStarted: false, moved,
+      hands: moved && !!move?.move.effects.some((e) => e.hand === 'off'), early: [], earlyNumbers: [],
     };
     if (motion === 'cast' && actor) display.setActorPose(actor, 'cast_gather');
     if (motion === 'enemy') this.startEnemy(this.now);
@@ -148,12 +162,15 @@ export class RemixStage {
     else this.place(p, returnAt(p.last, p.t - back, p.style), false);
   }
 
-  /** A move: the hero's frames from the move's own timeline; the action is presented as its `resolve` step starts. */
+  /** A move: the hero's frames from the move's own timeline; the action is presented as its `resolve` step starts.
+   *  Plan E13: on a move that swings each hand on its own step, the main hand's events are shown as the hit step
+   *  starts (`presentMain`), the rest with the action. */
   private stepMove(p: Playing): void {
     const { frame, arrived } = this.moves.at(p.t, { rise: this.host.display.isRising(p.actor) }, () => {
       this.startFx(p);
       const wait = this.moves.resolved(p.result.missed ? [] : p.result.damageEvents);
       p.presentAt = Math.min(Math.max(p.presentAt ?? 0, p.t + wait), Math.max(p.t, p.total - 1));
+      if (p.hands && wait > 0 && !p.result.missed) this.presentMain(p);
     });
     this.place(p, frame, !arrived);
   }
@@ -191,18 +208,30 @@ export class RemixStage {
     p.presentAt = Math.min(p.t + impact, Math.max(p.t, p.total - 1));
   }
 
-  /** The outcome on screen: numbers, the slash, sounds, panels and sprites, status overlays, the log line. */
+  /** Plan E13: the main hand's strike of a two-weapon Fight, as its slash lands: its number, the enemy's hurt pose
+   *  and the hit sound. The panels, the sprites' state and the log line wait for the action's presentation. */
+  private presentMain(p: Playing): void {
+    p.early = p.result.damageEvents.filter((e) => e.hand === 'main');
+    if (p.early.length === 0) return;
+    const later = p.result.damageEvents.some((e) => e.hand !== 'main' && !e.isHeal && e.damage > 0);
+    p.earlyNumbers = this.host.numbers.spawn(p.early, { final: !later });
+    emitActionSounds(p.info, { ...p.result, damageEvents: p.early }, (event) => this.host.emit(event));
+  }
+
+  /** The outcome on screen: numbers, the slash, sounds, panels and sprites, status overlays, the log line. Events
+   *  shown before (`presentMain`) are not shown again: the rest land beside their numbers. */
   private present(p: Playing): void {
     const { display, numbers, effects } = this.host;
     p.presented = true;
-    numbers.spawn(p.result.damageEvents);
+    const rest = p.early.length ? p.result.damageEvents.filter((e) => !p.early.includes(e)) : p.result.damageEvents;
+    numbers.spawn(rest, { beside: p.earlyNumbers });
     if (p.result.missed && p.target) numbers.addFloat('Miss', 'miss', p.target);
     if (!p.action.command && p.actor) {
       const word = compactResult(p.result.messages, p.info.actorName).split(' ')[0];   // "Asleep", "Stunned"
       if (word) numbers.addFloat(word, 'miss', p.actor);
     }
     if (p.motion === 'melee' && !p.moved) numbers.slashTargets(p.result.damageEvents);
-    emitActionSounds(p.info, p.result, (event) => this.host.emit(event));
+    emitActionSounds(p.info, p.early.length ? { ...p.result, damageEvents: rest } : p.result, (event) => this.host.emit(event));
     display.holds = [];
     display.updatePartyDisplay();
     display.updateEnemySprites(effects.dyingEnemies);

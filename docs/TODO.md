@@ -91,7 +91,7 @@ relative path: the notes that code comments and plans still cite (`cs2_art_pack/
 holds the review sheets (images) of `ar/npcs/`, `dwarves/`, `cardia/impl/npcs/` and
 `playtest2/town_dress/review/net/`, which are cited too, or decide to drop them. The bestiary spec
 `Final_Fantasy_I_Complete_Bestiary.md` (cited by `src/types/enemyRoster.ts`) has a parked copy in
-`$TF_WIP_DIR/archive/ffgame-assets/`; track it under `docs/ff1-facts/` if it is to outlive the archive.
+`$TF_WIP_DIR/archive/ffgame-assets/`; track it under `docs/orig-facts/` if it is to outlive the archive.
 
 ### T-5: HW pass scratch
 

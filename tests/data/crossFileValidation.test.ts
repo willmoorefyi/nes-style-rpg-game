@@ -338,6 +338,21 @@ describe('Cross-file data validation', () => {
     });
   });
 
+  // music tranche 2: an enemy record's `music` and an interlude's `music` step → audio-manifest.json
+  describe('Enemy and interlude music → audio manifest', () => {
+    const tracks = new Set(Object.keys((JSON.parse(readFileSync(join(dataDir, 'audio-manifest.json'), 'utf-8')) as { music: object }).music));
+    const named = (parse(readFileSync(join(dataDir, 'enemies.yaml'), 'utf-8')) as Array<{ id: string; music?: string }>).filter((e) => e.music !== undefined);
+    const steps = (parse(readFileSync(join(dataDir, 'battle-interludes.yaml'), 'utf-8')) as { interludes: Array<{ id: string; steps: Array<{ type: string; id?: string }> }> })
+      .interludes.flatMap((s) => s.steps.filter((x) => x.type === 'music').map((x) => ({ id: s.id, music: x.id })));
+    it('some enemy and some interlude names a track (the fiends, Chaos)', () => {
+      expect(named.length).toBeGreaterThan(0);
+      expect(steps.length).toBeGreaterThan(0);
+    });
+    it.each([...named, ...steps])('"$id" names the music track "$music" that exists in audio-manifest.json', ({ music }) => {
+      expect(tracks.has(music ?? '')).toBe(true);
+    });
+  });
+
   // (l) Key item gates → items.yaml
   describe('Key item gates → Items', () => {
     refMaps.forEach((map) => {
