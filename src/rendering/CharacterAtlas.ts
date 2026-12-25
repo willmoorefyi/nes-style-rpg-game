@@ -16,7 +16,9 @@ export interface CharacterAtlasMeta {
   rows: number;
   fieldScale: number;
   rowNames: string[];
-  sheets: Record<string, { x: number; y: number; idle?: string }>;
+  sheets: Record<string, { x: number; y: number; idle?: string; page?: number }>;
+  /** The 2x field atlas's pages (fieldAtlasPages.ts); absent = one image. */
+  pages?: FieldAtlasPage[];
   /** Walk columns played while moving, e.g. [1, 0, 2, 0] (legacy, the default) or [1..6] (2x art). */
   walkSequence?: number[];
   /** Walk frames shown per tile moved (2 for the 3-column legacy sheets, 3 for the 7-column 2x sheets). */
@@ -49,6 +51,7 @@ import { HW_SUFFIX, corePoses, setNativePages, sliceHeroSheet, type HeroSheetFra
 import { weaponOverlayOn } from '../core/weaponOverlay.js';
 export { isPreviewAi };
 
+import { loadFieldPages, type FieldAtlasPage } from './fieldAtlasPages.js';
 import { fetchJson } from './fetchJson.js';
 export { fetchJson };
 
@@ -87,7 +90,8 @@ export class CharacterAtlas {
   /** Pass CL: the oversize pages (index = `page`; 0 unused, the main file is `aiBattle`). */
   private aiBattlePages: (Texture | null)[] = [];
   private aiFieldMeta: CharacterAtlasMeta | null = null;
-  private aiField: Texture | null = null;
+  /** Index = a sheet's `page` (0 = the main file). */
+  private aiField: (Texture | null)[] | null = null;
   private aiAttempted = false;
 
   private loading: Promise<void> | null = null;
@@ -122,10 +126,8 @@ export class CharacterAtlas {
     this.aiAttempted = true;
     try {
       const meta = await fetchJson<CharacterAtlasMeta>(AI_FIELD_META_PATH);
-      const tex = await Assets.load<Texture>(AI_FIELD_PATH);
-      tex.source.scaleMode = 'nearest';
+      this.aiField = await loadFieldPages(meta.pages, AI_FIELD_PATH);
       this.aiFieldMeta = meta;
-      this.aiField = tex;
     } catch (err) {
       this.aiFieldMeta = null;
       this.aiField = null;
@@ -163,9 +165,8 @@ export class CharacterAtlas {
 
   /** Pick the field atlas for an id: AI art when previewing and available, else legacy. */
   private fieldSource(id: string, preferAi: boolean): { meta: CharacterAtlasMeta; tex: Texture; ai: boolean } | null {
-    if (preferAi && this.aiFieldMeta && this.aiField && this.aiFieldMeta.sheets[id]) {
-      return { meta: this.aiFieldMeta, tex: this.aiField, ai: true };
-    }
+    const aiTex = preferAi ? this.aiField?.[this.aiFieldMeta?.sheets[id]?.page ?? 0] : null;
+    if (aiTex && this.aiFieldMeta?.sheets[id]) return { meta: this.aiFieldMeta, tex: aiTex, ai: true };
     if (!this.meta || !this.field || !this.meta.sheets[id]) return null;
     return { meta: this.meta, tex: this.field, ai: false };
   }

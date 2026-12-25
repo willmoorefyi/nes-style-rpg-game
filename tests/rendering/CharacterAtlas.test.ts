@@ -166,6 +166,57 @@ describe('CharacterAtlas AI field atlas', () => {
   });
 });
 
+describe('CharacterAtlas paged field atlas (2026-12-25: one 8736 px image drew black under an 8192 px texture limit)', () => {
+  afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+  const paged = { cell: [48, 96], cols: 7, rows: 4, fieldScale: 2, rowNames: ['down', 'up', 'left', 'right'],
+    pages: [{ file: 'characters-ai.png', w: 4032, h: 3840 }, { file: 'characters-ai-1.png', w: 672, h: 768 }],
+    sheets: { knight: { x: 0, y: 0 }, sage: { x: 0, y: 0, page: 1 } } };
+
+  function stub(failing: string[] = []): { loads: string[]; textures: Map<string, Texture> } {
+    const loads: string[] = [];
+    const textures = new Map<string, Texture>();
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    vi.spyOn(Assets, 'load').mockImplementation((async (path: string) => {
+      loads.push(path);
+      if (failing.some((f) => path.endsWith(f))) throw new Error(`no ${path}`);
+      const tex = fakeTexture();
+      textures.set(path.split('/').pop()!, tex);
+      return tex;
+    }) as never);
+    vi.stubGlobal('fetch', vi.fn(async (path: string) => {
+      const file = path.split('/').pop();
+      if (file === 'characters-ai.json') return respond(JSON.stringify(paged));
+      if (file === 'characters.json') return respond(JSON.stringify({ ...legacyField, sheets: { knight: { x: 0, y: 0 }, sage: { x: 96, y: 0 } } }));
+      return respond('', false, 404);
+    }));
+    return { loads, textures };
+  }
+
+  it('loads every page and draws each sheet from its own page, nearest-scaled', async () => {
+    const { loads, textures } = stub();
+    const atlas = new CharacterAtlas();
+    await atlas.load();
+    expect(loads.filter((p) => /\/characters-ai(-\d+)?\.png$/.test(p)).map((p) => p.split('/').pop())).toEqual(['characters-ai.png', 'characters-ai-1.png']);
+    expect(atlas.getFieldArt('knight', true)!.texture).toBe(textures.get('characters-ai.png'));
+    const sage = atlas.getFieldArt('sage', true)!;
+    expect(sage.texture).toBe(textures.get('characters-ai-1.png'));
+    expect(sage.texture.source.scaleMode).toBe('nearest');
+    expect(sage.ai).toBe(true);
+    expect(atlas.getNpcFrames('sage', true)!.frames).toHaveLength(4);
+  });
+
+  it('a later page that fails leaves only its sheets on legacy art (one console.error)', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    stub(['characters-ai-1.png']);
+    const atlas = new CharacterAtlas();
+    await atlas.load();
+    expect(error).toHaveBeenCalledTimes(1);
+    expect(atlas.getFieldArt('knight', true)!.ai).toBe(true);
+    expect(atlas.getFieldArt('sage', true)!.ai).toBe(false);
+  });
+});
+
 describe('isPreviewAi', () => {
   it('is on by default; ?art=legacy turns it off', () => {
     expect(isPreviewAi('?art=ai')).toBe(true);

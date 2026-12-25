@@ -273,7 +273,9 @@ def field_rows() -> dict[str, dict]:
     return chars
 
 
-MAX_TEX_SIDE = 16384   # WebGL MAX_TEXTURE_SIZE on Apple GPUs (and the common desktop floor); a bigger texture fails to upload
+MAX_TEX_SIDE = 8192    # WebGL MAX_TEXTURE_SIZE of headless Chromium (SwiftShader) and many integrated GPUs (Apple GPUs
+                       # allow 16384); a bigger texture fails to upload and its sprites draw as black boxes
+FIELD_PAGE_PX = 4096   # a field atlas page, either side (the battle atlas's MAX_PAGE_PX: WebGL1's limit)
 
 
 def field_aliases(have: set[str], path: Path | None = None) -> dict[str, str]:
@@ -305,13 +307,21 @@ def build_field_ai() -> None:
     ncol = len(PU.WALK_COLS)
     blocks = list(chars.items())
     # 2026-12-02: the atlas grew 4 blocks wide to 2688 x 24576 (past WebGL's MAX_TEXTURE_SIZE of 16384 on Apple GPUs:
-    # every field sprite drew as a black box). The blocks per row now follow the count, so the scaled atlas stays
-    # near square (each side under MAX_TEX_SIDE); the runtime reads each sheet's origin from the json.
-    per_row = max(4, math.ceil(math.sqrt(len(blocks) * (gh * 4) / (gw * ncol))))
-    atlas = Image.new("RGBA", (gw * ncol * per_row, gh * 4 * ((len(blocks) + per_row - 1) // per_row)), (0, 0, 0, 0))
+    # every field sprite drew as a black box). 2026-12-25: near square it reached 8736 x 8448, past the 8192 of
+    # headless Chromium (SwiftShader) and of many integrated GPUs: the same black boxes in every factory capture.
+    # The blocks are now laid on pages of at most FIELD_PAGE_PX a side (characters-ai.png, characters-ai-1.png, ...);
+    # the runtime reads each sheet's page and origin from the json.
+    bw, bh = gw * ncol, gh * 4
+    per_row, per_col = FIELD_PAGE_PX // (bw * AI_SCALE), FIELD_PAGE_PX // (bh * AI_SCALE)
+    per_page = per_row * per_col
+    pages = []
+    for p in range((len(blocks) + per_page - 1) // per_page):
+        n = min(per_page, len(blocks) - p * per_page)
+        pages.append(Image.new("RGBA", (bw * min(n, per_row), bh * ((n + per_row - 1) // per_row)), (0, 0, 0, 0)))
     sheets, fallbacks = {}, {}
     for n, (cid, dirs) in enumerate(blocks):
-        bx, by = (n % per_row) * gw * ncol, (n // per_row) * gh * 4
+        page, k = divmod(n, per_page)
+        bx, by = (k % per_row) * bw, (k // per_row) * bh
         cfg = PU.load_cfg(cid)
         if any(m.get("walk") == "hop" for m, _ in dirs.values()):   # pass PT: the broom hops (no leg cut-outs)
             cfg = {"field": {k: {"skip": True} for k in ("down", "up", "side")}}
@@ -333,21 +343,25 @@ def build_field_ai() -> None:
         if "left" not in dirs:
             fallbacks.setdefault(cid, []).append("right<-mirror(fallback)")
         for r, d in enumerate(["down", "up", "left", "right"]):
-            atlas.paste(rows[d], (bx, by + r * gh))
-        sheets[cid] = {"x": bx, "y": by}
+            pages[page].paste(rows[d], (bx, by + r * gh))
+        sheets[cid] = {"x": bx, "y": by, **({"page": page} if page else {})}
         if any(m.get("idle") == "flap" for m, _ in dirs.values()):   # 2026-12-03: the bats flap while standing
             sheets[cid]["idle"] = "flap"
     aliases = field_aliases(set(sheets))
     for alias, target in aliases.items():              # pass CB: a class without its own field sheet yet
         sheets[alias] = dict(sheets[target])
-    big = scaled(atlas, AI_SCALE)
-    if max(big.size) > MAX_TEX_SIDE:
-        raise SystemExit(f"field_ai: the atlas would be {big.size[0]} x {big.size[1]}, over {MAX_TEX_SIDE} px a side")
-    big.save(out / "characters-ai.png")
+    for stale in out.glob("characters-ai-*.png"):
+        stale.unlink()
+    page_meta = []
+    for p, atlas in enumerate(pages):
+        big = scaled(atlas, AI_SCALE)
+        name = f"characters-ai-{p}.png" if p else "characters-ai.png"
+        big.save(out / name)
+        page_meta.append({"file": name, "w": big.size[0], "h": big.size[1]})
     (out / "characters-ai.json").write_text(json.dumps({
         "cell": [gw, gh], "cols": ncol, "rows": 4, "fieldScale": AI_SCALE, "footRow": first["bottom_row"],
         "columns": PU.WALK_COLS, "walkSequence": PU.WALK_SEQUENCE, "walkPhases": PU.WALK_PHASES,
-        "rowNames": ["down", "up", "left", "right"], "sheets": sheets, "fallbacks": fallbacks,
+        "rowNames": ["down", "up", "left", "right"], "pages": page_meta, "sheets": sheets, "fallbacks": fallbacks,
         **({"aliases": aliases} if aliases else {}),
     }, indent=2) + "\n")
     print(f"field_ai: {list(sheets)}; fallbacks {fallbacks}")

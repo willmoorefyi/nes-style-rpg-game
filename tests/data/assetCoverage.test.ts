@@ -157,8 +157,8 @@ describe('asset coverage (run `npm run assets` after adding content)', () => {
     const metaPath = join(assets, 'sprites/characters-ai.json');
     const present = existsSync(metaPath);
     const meta = present
-      ? (JSON.parse(readFileSync(metaPath, 'utf-8')) as { cell: [number, number]; cols: number; rows: number; fieldScale: number; rowNames: string[]; sheets: Record<string, { x: number; y: number }>;
-        walkSequence?: number[]; walkPhases?: number })
+      ? (JSON.parse(readFileSync(metaPath, 'utf-8')) as { cell: [number, number]; cols: number; rows: number; fieldScale: number; rowNames: string[]; sheets: Record<string, { x: number; y: number; page?: number }>;
+        pages: { file: string; w: number; h: number }[]; walkSequence?: number[]; walkPhases?: number })
       : null;
 
     it.runIf(present)('frames are one 96 px preview tile wide and two tiles tall at 2x', () => {
@@ -198,11 +198,9 @@ describe('asset coverage (run `npm run assets` after adding content)', () => {
         .flatMap((f) => readYaml<{ npcs?: Array<{ sprite: string }> }>(`maps/ai/${f}`).npcs ?? [])
         .map((n) => n.sprite);
       const classIds = new Set([...classes.map((c) => c.id), ...Object.keys(atlas.sheets), ...compiledNpcSprites]);
-      const png = readFileSync(join(assets, 'sprites/characters-ai.png'));
-      const w = png.readUInt32BE(16);
-      const h = png.readUInt32BE(20);
       const s = meta!.fieldScale;
       for (const [id, o] of Object.entries(meta!.sheets)) {
+        const { w, h } = meta!.pages[o.page ?? 0];   // the page files' real sizes: textureSizes.test.ts
         expect(classIds.has(id), id).toBe(true);
         expect((o.x + meta!.cell[0] * 3) * s).toBeLessThanOrEqual(w);
         expect((o.y + meta!.cell[1] * 4) * s).toBeLessThanOrEqual(h);
