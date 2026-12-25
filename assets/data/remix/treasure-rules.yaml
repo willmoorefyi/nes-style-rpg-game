@@ -89,9 +89,10 @@ unique:
   artemis_bow: {group: cs22, chest: CHEST_CS22_STAIR_FOOT}   # wnd-cairnmoor-b3, was antidote
   soul_scythe: {group: cs22, chest: CHEST_CS22_OSSUARY_EAST}   # wnd-cairnmoor-b2, was potion
   # Pass RW (docs/REMIX_GEAR_PLAN.md 14.2): the G8 harpoon and flask
-  # Bead tf-n45 (2026-12-24): the Leviathan Spine lies in the flooded nave of the Temple of the Past, the one
-  # sea-themed stage-8 place. It is the group's third map of six (the shallow half): no sea-themed place has a deep chest.
-  leviathan_spine: {group: past-temple, chest: CHEST_PST_NAVE_CHAPEL_EAST}
+  # Bead tf-n45 (the user's ruling of 2026-12-25: a side-quest dungeon of the Sky Castle's level): the Leviathan Spine
+  # lies on the frozen lake's island of the Tusk Barrens, among the open leads of black water by the trappers' camp.
+  # It is the site's first map of four (the shallow half): no stage-8 side dungeon has a free deep chest.
+  leviathan_spine: {group: cs27, chest: CHEST_CS27_ISLAND}   # wnd-tusk-barrens, was 6990 G
   philosophers_flask: {group: sky-castle, chest: CHEST_WND_D2_NICHE_NORTH_WEST}
 fixed:
   kusarigama: {group: citadel, chest: CHEST_ORD_O_CISTERN}   # citadel-1f, was cabin

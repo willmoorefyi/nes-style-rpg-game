@@ -209,7 +209,7 @@ export class ItemMenuScene implements Scene {
       return;
     }
     if (ItemEffects.isPartyItem(item.value)) {
-      // MS-8: camping only where the map allows it (FF1: the world map); the item is kept
+      // MS-8: camping only where the map allows it (the original: the world map); the item is kept
       const exploration = this.game.scenes.get<ExplorationScene>('exploration');
       if (!(exploration?.canCamp() ?? false)) {
         this.resultText.text = "You can't camp here.";

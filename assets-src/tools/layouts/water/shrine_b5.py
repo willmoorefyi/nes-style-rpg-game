@@ -4,7 +4,7 @@
 
 The bottom of the shrine. The halls' stairwell comes up in the south vestibule (`arrival`), whose corridor runs east
 to the sea-walk and north to the east gallery; the library's in the west vestibule (`arrival_west`), whose passage
-climbs to the cistern under the court and on up into the east gallery's foot (S1-4e, at FF1's size). A drowned court
+climbs to the cistern under the court and on up into the east gallery's foot (S1-4e, at the original's size). A drowned court
 fills the middle; two galleries climb its sides, joined across the water by a causeway, to the throne terrace in the
 north, where the Drowned Sovereign sits with the sky folk's tablet on his
 breast (drowned_sovereign; his fall, `wat_drowned_falls`, lights the water crystal in its socket behind the throne and
@@ -45,7 +45,7 @@ def build() -> Floor:
     # down and up again, then along the throne room's wall and north to his doorway (single file)
     for x, y in COIL:
         g.set(x, y, "_")
-    # S1-4e: the two approaches at FF1's size. The halls' stair comes up in the south vestibule; a corridor runs east
+    # S1-4e: the two approaches at the original's size. The halls' stair comes up in the south vestibule; a corridor runs east
     # to the sea-walk, which climbs north to the east gallery. The library's stair comes up in the west vestibule; a
     # passage climbs to the cistern, which runs east under the court and up into the east gallery's foot.
     g.rect(13, 49, 18, 51, "-")          # the south vestibule (the halls' stair)
@@ -92,7 +92,7 @@ def build() -> Floor:
          "dialog": ["A king sits before his throne in robes that move as if a current runs through them. A grey tablet "
                     "hangs on a chain at his breast."]},
     ]
-    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U24, U25): FF1's door rooms, unlocked
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U24, U25): the original's door rooms, unlocked
     f.room("south_vestibule", [(13, 49, 18, 51)], [(19, 50), (19, 51)])
     f.room("west_vestibule", [(2, 52, 7, 55)], [(2, 51), (3, 51)])
     return f

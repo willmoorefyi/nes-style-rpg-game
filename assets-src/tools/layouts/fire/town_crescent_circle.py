@@ -2,7 +2,7 @@
 playtest 2026-12-03). A library of `town_crescent.py`, which runs it; it writes no map of its own.
 
 Until 2026-12-03 the Circle stood on an islet map of its own (`crescent-circle`), reached by a causeway off the
-town's south edge that playtesters never found. Like FF1's Circle in the forest, it is now part of the town map: a
+town's south edge that playtesters never found. Like the original's Circle in the forest, it is now part of the town map: a
 gap in the town's north wall, flanked by two turrets at the head of a worn lane from the Star Walk, opens into a
 hollow in the crags filled with dense woods. In the clearing at its heart the twelve sages stand in a ring about an
 old urn of lake water. The retired map's saves load at the grove's `grove` entrance (src/systems/retiredMaps.ts).

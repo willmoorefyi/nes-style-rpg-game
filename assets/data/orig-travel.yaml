@@ -1,8 +1,8 @@
-# FF1 travel and encounter targets (pass S1, docs/STEPS_ORIG_PLAN.md 3.1). `enforce` turns true in the tranche
+# The original's travel and encounter targets (pass S1, docs/STEPS_ORIG_PLAN.md 3.1). `enforce` turns true in the tranche
 # that brings an entry into its window. Steps: legs from the origin's world arrival to the target door; dungeons
 # from the start entrance to the goal (story) and the clear tour (every chest, stair and the goal).
-source: Derived in scratch (phase 1; its report and FF1 data are docs/orig-facts/steps_report.md, dungeons.json) from the NES FF1 data published in github.com/Entroper/FF1Disassembly
-  and FF1Randomizer vanilla tables (FF1Lib/maps/default.json, Teleporters.cs, ItemLocations.cs). Only derived figures; docs/STEPS_ORIG_PLAN.md
+source: Derived in scratch (phase 1; its report and the original's data are docs/orig-facts/steps_report.md, dungeons.json) from the NES original's data published in the disassembly (docs/orig-facts/facts.md, source DIS)
+  and the randomizer's vanilla tables (the randomizer row of the same table; maps/default.json, Teleporters.cs, ItemLocations.cs). Only derived figures; docs/STEPS_ORIG_PLAN.md
   3.1.
 tolerance:
   ratio: [0.85, 1.15]
@@ -257,7 +257,7 @@ exempt:
 - id: cardia_deep
   maps: [cardia-deep]
   why: pass CD village (D-S9)
-# pass CS (docs/CLASSIC_SITES_PLAN.md 8): the Classic sites, optional dungeons FF1 does not have
+# pass CS (docs/CLASSIC_SITES_PLAN.md 8): the Classic sites, optional dungeons the original does not have
 - id: cs01
   maps: [a1-erdrick-crypt-b1, a1-erdrick-crypt-b2]
   why: CS site cs01
@@ -343,7 +343,7 @@ exempt:
   maps: [wnd-tusk-barrens, wnd-tusk-cave-b1, wnd-tusk-cave-b2, wnd-tusk-calving]
   why: CS site cs27
 chances:
-  world: {walking: 10, canoe: 10, ship: 6}    # ship: FF1's 3 doubled (PT3 R5, user ruling 2026-11-30)
+  world: {walking: 10, canoe: 10, ship: 6}    # ship: the original's 3 doubled (PT3 R5, user ruling 2026-11-30)
   maps: {cardia-deep: 8, cavern-earth-b1: 8, cavern-earth-b2: 8, cavern-earth-b3: 8, cavern-earth-b4: 8, cavern-earth-b5: 8,
     citadel-1f: 8, citadel-2f: 8, citadel-3f: 8, dwarf-hall: 0, giant-tunnel: 8, gurgu-b1: 8, gurgu-b2: 8, gurgu-b3: 8,
     gurgu-b4: 8, gurgu-b5: 8, ice-cavern-b1: 8, ice-cavern-b2: 8, ice-cavern-b3: 8, marsh-cave-b1: 8, marsh-cave-b2: 8,

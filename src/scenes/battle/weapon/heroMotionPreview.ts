@@ -1,7 +1,7 @@
 /**
  * Pass HW P1 previews (docs/HERO_WEAPON_PLAN.md 3, the user's review): a debug scenario's `heroAnim` makes every hero
  * with a redrawn sheet loop in place: `profiles` plays each motion its class reaches once (slash, heavy, thrust,
- * a staff's heavy or bludgeon, punch bare-handed), `weapons` every FF1 weapon it can equip, then bare hands. The battle
+ * a staff's heavy or bludgeon, punch bare-handed), `weapons` every weapon of the original it can equip, then bare hands. The battle
  * itself runs on; only the shown frame and the held weapon are overridden.
  * Pass RA (docs/REMIX_ATTACK_PLAN.md E9): `moves` loops a class's attack moves: the preview weapons of its
  * `classFamilies` (weapon-motion.yaml; src/data/PreviewWeapons.ts), then every weapon it can equip, then bare hands,

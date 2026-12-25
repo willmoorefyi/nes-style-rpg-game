@@ -29,34 +29,41 @@ ANGLES = 32
 STEP = 360 / ANGLES
 
 
-def table_for(hold: dict | None, family: str | None) -> dict | None:
+def table_for(hold: dict | None, family: str | None, via: dict | None = None) -> dict | None:
     """holdTableFor (HW-F): the table of the sheet that holds a weapon of `family`: the entry itself (sword, katana)
-    or one of its `groups`; None when no table names the family."""
+    or one of its `groups`; None when no table names the family.
+    Pass RA: `via` ({group, only?}), the fallback hold group of a class with attack moves: a family with no table on
+    the sheet takes the table named `group`; with `only` (the class's fallback move plays) every family does."""
     if not hold or family is None:
         return None
+    named = next((g for g in hold.get("groups") or [] if g["name"] == via["group"]), None) if via else None
+    if named is not None and via.get("only"):
+        return named
     if family in hold["families"]:
         return hold
-    return next((g for g in hold.get("groups") or [] if family in g["families"]), None)
+    return next((g for g in hold.get("groups") or [] if family in g["families"]), named)
 
 
-def hold_for(hold: dict | None, family: str | None, frame: str, anim: str | None = None) -> dict | None:
+def hold_for(hold: dict | None, family: str | None, frame: str, anim: str | None = None,
+             via: dict | None = None) -> dict | None:
     """bladeHoldFor: the sheet's hold row of `frame` for a weapon of `family`, or None (no `bladeHold` on the sheet,
     a family that is not opted in, a frame without a row: the recorded grip and the weapon hand rules apply).
     HW-F: inside animation `anim` a row keyed `<frame>@<anim>` wins over the frame's own."""
-    table = table_for(hold, family)
+    table = table_for(hold, family, via)
     if table is None:
         return None
     row = table["frames"].get(f"{frame}@{anim}") if anim is not None else None
     return row if row is not None else table["frames"].get(frame)
 
 
-def hold_place(hold: dict | None, family: str | None, frame: str, anim: str | None = None) -> dict | None:
+def hold_place(hold: dict | None, family: str | None, frame: str, anim: str | None = None,
+               via: dict | None = None) -> dict | None:
     """bladeGrip's `hold` (HW-F): how the frame's row is placed, {plant?, mid?, minHead?} (the row's `plant`, its
     table's `mid` and `minHead`), or None when no row applies. An empty dict is the sword table's plain placement."""
-    row = hold_for(hold, family, frame, anim)
+    row = hold_for(hold, family, frame, anim, via)
     if row is None:
         return None
-    table = table_for(hold, family)
+    table = table_for(hold, family, via)
     return {**({"plant": True} if row.get("plant") else {}), **{k: table[k] for k in ("mid", "minHead") if k in table},
             **({"mid": row["mid"]} if "mid" in row else {})}       # D-HW42: a row's own `mid` wins over its table's
 

@@ -1437,7 +1437,7 @@
      "rel": 0.0,
      "rod_length": 26.2,
      "frac": 0.224,
-     "z": "back"
+     "z": "front"
     }
    },
    "frac": 0.224,
@@ -1617,7 +1617,7 @@
      "rel": 0.0,
      "rod_length": 13.0,
      "frac": null,
-     "z": "back"
+     "z": "front"
     }
    },
    "frac": 0.0,
@@ -1797,7 +1797,7 @@
      "rel": 0.0,
      "rod_length": 19.1,
      "frac": null,
-     "z": "back"
+     "z": "front"
     }
    },
    "frac": 0.0,

@@ -1,5 +1,5 @@
-# Pass EQ (docs/EQUIP_ORIG_PLAN.md 5, user ruling 2026-11-27): every shop sells exactly NES FF1's inventory, in
-# FF1's order, at NES prices (tests/data/origShops.test.ts); the shops FF1 lacks stay as closed records (`closed: true`).
+# Pass EQ (docs/EQUIP_ORIG_PLAN.md 5, user ruling 2026-11-27): every shop sells exactly the NES original's inventory, in
+# the original's order, at NES prices (tests/data/origShops.test.ts); the shops the original lacks stay as closed records (`closed: true`).
 
 # ═══ CORNELIA SHOPS ═══
 
@@ -47,7 +47,7 @@
 # === A1-O (pass W: owned by A1-O) ===
 # === end A1-O ===
 # === A1-T (pass W: owned by A1-T) ===
-# ═══ PRAVOKA SHOPS ═══ B2: NES FF1 Pravoka (pass EQ); magic L2; inn 50. A1-T owns them.
+# ═══ PRAVOKA SHOPS ═══ B2: the NES original's Pravoka (pass EQ); magic L2; inn 50. A1-T owns them.
 - id: pravoka_weapon
   type: weapon
   name: Pravoka Weapons
@@ -77,7 +77,7 @@
 # === ELF-O (pass W: owned by ELF-O) ===
 # === end ELF-O ===
 # === ELF-T (pass W: owned by ELF-T) ===
-# ═══ ELFHEIM SHOPS ═══ B3: NES FF1 Elfland (pass EQ); magic L3-L4; inn 100. ELF-T owns them.
+# ═══ ELFHEIM SHOPS ═══ B3: the NES original's Elfland (pass EQ); magic L3-L4; inn 100. ELF-T owns them.
 - id: elfheim_weapon
   type: weapon
   name: Elfheim Weapons
@@ -107,7 +107,7 @@
 # === ELF-D (pass W: owned by ELF-D) ===
 # === end ELF-D ===
 # === ERT-O (pass W: owned by ERT-O) ===
-# ═══ DWARF HALL SHOPS ═══ FF1 has no shop here: the store is closed (pass EQ D-EQ8). ERT-O owns it.
+# ═══ DWARF HALL SHOPS ═══ the original has no shop here: the store is closed (pass EQ D-EQ8). ERT-O owns it.
 - id: dwarf_item
   type: item
   name: Dwarf Hall Items
@@ -115,7 +115,7 @@
   closed: true
 # === end ERT-O ===
 # === ERT-T (pass W: owned by ERT-T) ===
-# ═══ MELMOND SHOPS ═══ B4: NES FF1 Melmond (pass EQ; no item shop: closed); magic L5; inn 200. ERT-T owns them.
+# ═══ MELMOND SHOPS ═══ B4: the NES original's Melmond (pass EQ; no item shop: closed); magic L5; inn 200. ERT-T owns them.
 - id: melmond_weapon
   type: weapon
   name: Melmond Weapons
@@ -148,7 +148,7 @@
 # === FIR-O (pass W: owned by FIR-O) ===
 # === end FIR-O ===
 # === FIR-T (pass W: owned by FIR-T) ===
-# ═══ CRESCENT SHOPS ═══ B5: NES FF1 Crescent Lake (pass EQ); magic L6; inn 300. FIR-T owns them.
+# ═══ CRESCENT SHOPS ═══ B5: the NES original's Crescent Lake (pass EQ); magic L6; inn 300. FIR-T owns them.
 - id: crescent_weapon
   type: weapon
   name: Crescent Weapons
@@ -184,7 +184,7 @@
 # === WAT-O (pass W: owned by WAT-O) ===
 # === end WAT-O ===
 # === WAT-T (pass W: owned by WAT-T) ===
-# ═══ ONRAC SHOPS ═══ B6: NES FF1 Onrac (pass EQ; no weapon or armour shop: closed); magic L7 (half); inn 500. WAT-T owns them.
+# ═══ ONRAC SHOPS ═══ B6: the NES original's Onrac (pass EQ; no weapon or armour shop: closed); magic L7 (half); inn 500. WAT-T owns them.
 - id: onrac_weapon
   type: weapon
   name: Onrac Weapons
@@ -216,7 +216,7 @@
 # === WAT-D (pass W: owned by WAT-D) ===
 # === end WAT-D ===
 # === WND-O (pass W: owned by WND-O) ===
-# ═══ LUFENIA SHOPS ═══ B8: NES FF1 Lufenia (pass EQ): LIF2 and NUKE only; inn 900. WND-O owns them.
+# ═══ LUFENIA SHOPS ═══ B8: the NES original's Lufenia (pass EQ): LIF2 and NUKE only; inn 900. WND-O owns them.
 - id: lufenia_white
   type: magic
   name: Lufenia White Magic
@@ -232,7 +232,7 @@
   innPrice: 900
 # === end WND-O ===
 # === WND-T (pass W: owned by WND-T) ===
-# ═══ GAIA SHOPS ═══ B7: NES FF1 Gaia (pass EQ): Cat Claw, Gold Bracelet, ProRing; magic L7 (half) + L8; inn 700. WND-T owns them.
+# ═══ GAIA SHOPS ═══ B7: the NES original's Gaia (pass EQ): Cat Claw, Gold Bracelet, ProRing; magic L7 (half) + L8; inn 700. WND-T owns them.
 - id: gaia_weapon
   type: weapon
   name: Gaia Weapons

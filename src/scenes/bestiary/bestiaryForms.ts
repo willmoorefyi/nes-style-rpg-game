@@ -84,5 +84,5 @@ export function withFormSubEntries(entries: readonly BestiaryEntry[], enemies: r
   return entries.flatMap((root) => [paged(root, root), ...formSubEntries(root, enemies, data, isSeen, title).map((s) => paged(root, s))]);
 }
 
-/** The title bar's total: the top-level entries only (D-C7-10; FF1's 128 plus the site bosses, pass CS). */
+/** The title bar's total: the top-level entries only (D-C7-10; the original's 128 plus the site bosses, pass CS). */
 export const listedCount = (entries: readonly BestiaryEntry[]): number => entries.filter((e) => !isSubRecord(e.enemy)).length;

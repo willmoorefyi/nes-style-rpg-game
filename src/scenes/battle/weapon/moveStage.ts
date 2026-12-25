@@ -16,6 +16,9 @@
  *   its frame name; the timeline tells it with every frame, the stage itself while it plays the steps after the hit.
  *   The action is computed as the hit step starts (`resolved`), so those steps and their effects play at once,
  *   whether the action is presented then or on a later `resolve` step.
+ * - Factory bead tf-dzs: an arrow, a bolt and a shot are drawn sprites of the battle-fx atlas (projectileSprite.ts;
+ *   the weapon's family may name its own, `projectiles.families`), and a gun's shot leaves a flash at the muzzle
+ *   (muzzleFlash.ts).
  * A class without attack moves never reaches this file (the timeline has no move).
  */
 import { Graphics, type Container } from 'pixi.js';
@@ -32,7 +35,10 @@ import { keyPose, movePostPlayed, moveStepAt } from './moveChoreography.js';
 import type { BattlePose } from '../../../rendering/CharacterAtlas.js';
 import { landEffect, targetBox } from './moveHits.js';
 import { centreOf, flightAt, flightFrames, launchPoint, type Pt } from './moveProjectile.js';
-import { aimProjectile, buildProjectile, drawTether } from './projectileSprite.js';
+import { aimProjectile, buildProjectile, drawTether, projectileName } from './projectileSprite.js';
+import { MuzzleFlash } from './muzzleFlash.js';
+import { fxSource } from '../fx/fxSource.js';
+import type { FxAtlas } from '../fx/fxAtlas.js';
 
 export { HIT_EFFECT_FRAMES } from './moveHits.js';
 
@@ -46,13 +52,14 @@ interface Run {
   i: number; actor: Container; target: Container | null; move: ResolvedMove;
   step: number; resolved: boolean; hits: Container[]; pending: MoveEffect[]; flight: Flight | null; away: boolean;
   /** Frames since the action resolved, while the stage plays the steps after the hit (`handed`: the timeline took over). */
-  since: number; handed: boolean;
+  since: number; handed: boolean; flash: MuzzleFlash | null;
 }
 
 export class MoveStage {
   private run: Run | null = null;
 
-  constructor(private readonly layers: BattleLayers, private readonly display: StageDisplay, private readonly effects: BattleEffects) {
+  constructor(private readonly layers: BattleLayers, private readonly display: StageDisplay, private readonly effects: BattleEffects,
+    private readonly atlas: FxAtlas = fxSource.atlas) {
     layers.onUpdate((dt) => this.update(dt));
   }
 
@@ -65,7 +72,7 @@ export class MoveStage {
   /** A Fight with a move starts. */
   begin(actor: Container, target: Container | null, move: ResolvedMove): void {
     this.end();
-    this.run = { i: this.display.partySprites.indexOf(actor), actor, target, move, step: 0, resolved: false, hits: [], pending: [], flight: null, away: false, since: 0, handed: false };
+    this.run = { i: this.display.partySprites.indexOf(actor), actor, target, move, step: 0, resolved: false, hits: [], pending: [], flight: null, away: false, since: 0, handed: false, flash: null };
   }
 
   /** Frames the projectile will fly (measured from where the hero stands now; 0: no projectile, target or data). */
@@ -118,13 +125,16 @@ export class MoveStage {
     const from = this.leaveFrom(r, r.step, to);
     const weapon = p.sprite === WEAPON_SPRITE ? this.display.party?.weaponOf(r.i) ?? null : null;
     const frames = weapon ? this.display.party?.weaponFrames(r.i) ?? null : null;
-    const sprite = buildProjectile(p.sprite, data, frames);
+    const family = this.display.party?.weaponOf(r.i)?.family;
+    const sprite = buildProjectile(projectileName(p.sprite, data, family), data, frames, this.atlas);
     const line = p.tether ? new Graphics() : null;
     const layer = layerFor(r.actor, this.layers.fx.spell);   // R5: a mirrored hero's shot flies in its own space
     if (line) { line.label = 'projectile.tether'; layer.addChild(line); }
     layer.addChild(sprite);
     r.flight = { shot: sprite, line, frames, from, to, t: 0, back: false, home: { x: r.actor.x, y: r.actor.y }, blink: !!p.blink };
     r.away = p.sprite === WEAPON_SPRITE;
+    r.flash?.end();
+    r.flash = r.away ? null : MuzzleFlash.fire(data, family, this.atlas, layer, from, to);
     this.place(r, r.flight);
   }
 
@@ -154,6 +164,7 @@ export class MoveStage {
     const r = this.run;
     if (!r || dt <= 0) return;
     if (r.resolved && !r.handed) this.after(r, dt);
+    if (r.flash && !r.flash.update(dt)) r.flash = null;
     const f = r.flight;
     if (!f) return;
     f.t += dt;
@@ -230,6 +241,8 @@ export class MoveStage {
     const r = this.run;
     if (!r) return;
     this.drop(r);
+    r.flash?.end();
+    r.flash = null;
     r.away = false;
     this.display.party?.overlayOverride.delete(r.i);
     this.display.party?.namedOverride.delete(r.i);

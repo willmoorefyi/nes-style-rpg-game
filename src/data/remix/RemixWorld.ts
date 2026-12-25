@@ -18,7 +18,8 @@ import { spellPotency } from '../../battle/remix/remixPotency.js';
 import type { Character } from '../../entities/Character.js';
 import { withFamily } from './remixFamilies.js';
 import { validateAbilities } from './remixAbilities.js';
-import type { AtbRules, EnemyAtb, GameMode, RemixAbility, RemixAccess, RemixBonus, RemixDrops, RemixEnemyFile, RemixRules, RemixTreasure, RemixTreasureFile } from '../../types/remix.js';
+import { readBrew } from './remixBrew.js';
+import type { AtbRules, EnemyAtb, GameMode, RemixAbility, RemixAccess, RemixBonus, RemixBrew, RemixDrops, RemixEnemyFile, RemixRules, RemixTreasure, RemixTreasureFile } from '../../types/remix.js';
 
 export { classesOf };
 
@@ -36,6 +37,8 @@ export interface RemixFiles {
   atb?: AtbRules;
   /** abilities.yaml (absent or malformed: logged, no class has an ability). */
   abilities?: unknown;
+  /** brew.yaml (absent or malformed: logged, nobody brews). */
+  brew?: unknown;
 }
 
 const words = (id: string): string => id.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
@@ -111,6 +114,7 @@ export class RemixWorld {
   private static dropTable: RemixDrops | null = null;
   private static enemyFile: RemixEnemyFile | null = null;
   private static atbRules: AtbRules | null = null;
+  private static brewRule: RemixBrew | null = null;
   private static ready = false;
   private static current: GameMode = 'classic';
 
@@ -137,6 +141,7 @@ export class RemixWorld {
     this.atbRules = files.atb ?? null;
     const battle = files.access.rules?.battle;
     if (battle) battle.abilities = installAbilities(files.abilities);
+    this.brewRule = readBrew(files.brew);
     this.ready = true;
   }
 
@@ -152,7 +157,11 @@ export class RemixWorld {
         console.error('Remix world: abilities.yaml failed to load; no class has an ability', err);
         return undefined;
       });
-      this.install({ items, access, shops, treasure, drops, enemies, atb, abilities });
+      const brew = await assets.loadYaml<unknown>(`${DIR}/brew.yaml`).catch((err: unknown) => {
+        console.error('Remix world: brew.yaml failed to load; nobody brews', err);
+        return undefined;
+      });
+      this.install({ items, access, shops, treasure, drops, enemies, atb, abilities, brew });
     } catch (err) {
       this.ready = false;
       console.error('Remix world: the overlay files failed to load; Remix mode is not available', err);
@@ -201,6 +210,8 @@ export class RemixWorld {
     return row && this.enemyFile ? { ...row, median: this.enemyFile.stages[row.stage].agility } : undefined;
   }
 
+  /** The brewer's record (the ruling of 2026-12-24; null in Classic). */
+  static get brew(): RemixBrew | null { return this.current === 'remix' ? this.brewRule : null; }
   /** The drop table in force (null in Classic). */
   static get drops(): RemixDrops | null { return this.current === 'remix' ? this.dropTable : null; }
 
@@ -226,6 +237,7 @@ export class RemixWorld {
     this.dropTable = null;
     this.enemyFile = null;
     this.atbRules = null;
+    this.brewRule = null;
     this.ready = false;
   }
 }

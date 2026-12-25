@@ -1,5 +1,5 @@
 /**
- * pass CG-2: guarded chests (FF1's monster-in-a-box). A chest with `guard` starts a fight when opened (run
+ * pass CG-2: guarded chests (the original's monster-in-a-box). A chest with `guard` starts a fight when opened (run
  * allowed: the synthesized encounter is not a boss); the victory sets `<chestFlag>_GUARD` (BattleTrigger's boss-flag
  * path) and the loot is granted at once; an escape or a defeat leaves the chest closed; the guard never re-fights
  * once its flag is set. The verifier's npcOutcome ignores the guard (battles are assumed winnable).

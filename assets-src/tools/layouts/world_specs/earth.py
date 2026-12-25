@@ -47,11 +47,11 @@ MELMOND = ((-60, -13), (-66, -18), (-76, -16), (-86, -20), (-96, -16), (-104, -1
 # south-east so Sarda's cave (kept, QW2) stays on the cape west of it (world cells)
 # PT3 R3: its (32, 172) vertex 0.5 west, so its massif's west face below it is no straight 9-cell edge (`ranges`)
 WESTERN_RANGE = A((31, 117), (32, 132), (30, 147), (32, 160), (31.5, 172), (36, 181), (42, 189), (45, 197), (47, 204), (50, 209))
-# pass S1 (5.3.5, melmond - earth_cave: FF1 67, entered from the west): the badlands ridge wraps the Cavern's mouth on
+# pass S1 (5.3.5, melmond - earth_cave: the original 67, entered from the west): the badlands ridge wraps the Cavern's mouth on
 # the north and east, so the way from Melmond runs round its west end
 BADLANDS_RIDGE = A((49, 173), (56, 172), (63, 174), (66, 180), (66, 190))
 DWARF_DOCK = (-40, -34)
-MELMOND_DOCK = at(75, 163)          # pass S1: Melmond moved 6 north (FF1); its dock stays south (dwarf - melmond 99-133)
+MELMOND_DOCK = at(75, 163)          # pass S1: Melmond moved 6 north (the original); its dock stays south (dwarf - melmond 99-133)
 # NW2-E: the north coast (world (109, 95)) to the Aldi's north-west corner (world (112, 122)), on the crest line
 DUERGAR_RANGE = ((-37, -60), (-36, -51), (-36, -44), (-35, -38), (-34, -33))
 
@@ -66,7 +66,7 @@ def spec() -> RegionSpec:
         ridges=[Ridge(A((17, 176), (24, 182)), 0.6, 2.4, "Sarda's hills"),
                 Ridge(BADLANDS_RIDGE, 0.9, 2.2, "the badlands ridge")],
         barriers=[Barrier("western_range", WESTERN_RANGE), Barrier("duergar_range", DUERGAR_RANGE),
-                  # pass S1 (5.3.5, melmond - giant_east: FF1 57, entered from the east): the range's spur north of
+                  # pass S1 (5.3.5, melmond - giant_east: the original 57, entered from the east): the range's spur north of
                   # the east mouth, so the way from Melmond comes along its foot from the east
                   Barrier("ert_giant_spur", A((33, 163), (40, 164), (47, 165)), base=1.3),
                   # ... and (giant_west - sarda) the cape's cliffs from the range west, so the coast path to Sarda
@@ -100,7 +100,7 @@ def spec() -> RegionSpec:
         shrinks=[Shrink("ert_giant_spur", A((47, 158), (47, 169), (37, 169)), 1)],
         dry=[DryDisc(at(34, 196), 5.0, fill=True),       # pass S1: no pond beside Sarda's door (the cliffs make the detour),
              DryDisc(at(44, 198), 5.0, fill=True)],      # ... nor at the range's south end (the canoe never rounds it)
-        # pass S1 (5.3.5): FF1's approaches on EARTH's legs (the sea legs check steps and side only)
+        # pass S1 (5.3.5): the original's approaches on EARTH's legs (the sea legs check steps and side only)
         approaches=[Approach("melmond-earth_cave", "ert_earth_cave", "ert_melmond", ("walking",), "W", 67, 1.56,
                              ("the badlands ridge",), "round the badlands ridge's west end, the cave's mouth facing west"),
                     Approach("melmond-giant_east", "ert_giant", "ert_melmond", ("walking",), "E", 57, 1.08,
@@ -108,7 +108,7 @@ def spec() -> RegionSpec:
                     Approach("giant_west-sarda", "ert_sarda", "ert_giant_west", ("walking",), "N", 43, 2.87,
                              ("ert_sarda_cliffs",),
                              "Sarda's cave kept at its QW2 place (ruled 2026-11-28): the cape's coast path comes down "
-                             "from the west mouth, so it enters from the north (FF1: round the cliffs' east side)"),
+                             "from the west mouth, so it enters from the north (the original: round the cliffs' east side)"),
                     Approach("elfheim-dwarf", "ert_dwarf", "elf_elfheim", ("ship", "walking"), "E", 155, 1.5, (),
                              "by sea to the dwarves' dock under Mount Duergar, the hall's door on its east"),
                     Approach("dwarf-melmond", "ert_melmond", "ert_dwarf", ("ship", "walking"), "S", 116, 4.83, (),

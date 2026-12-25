@@ -54,7 +54,7 @@ def hall() -> Path:
     g.carve(3, 4, 22, 16)                        # the great hall
     g.carve(12, 4, 13, 18, "+")                  # the runner from the door to the throne
     g.carve(12, 17, 13, 19)                      # the door passage, out to the rise
-    # PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L3, D-PT3R-6/18): FF1's locked treasury, a vault room walled off the
+    # PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L3, D-PT3R-6/18): the original's locked treasury, a vault room walled off the
     # hall's north-east corner (wall at x 18 and rows 8-9, the passage (20, 8) and the door (20, 9) left open)
     g.rect(18, 4, 18, 9, "W")
     g.rect(18, 8, 22, 9, "W")

@@ -1,0 +1,157 @@
+landsknecht:
+  base: pole
+  fallback_group: heavy
+  form: newclass
+  grips:   # hand-set (shared-rod import): one rod stands for every group, so a layer read from the long pole rod hides a short weapon
+    walk_a: {z: back}           # the stride keys read in front, READY and the passing keys behind: one layer through the walk (ruling R24)
+    walk_c: {z: back}
+    victory_b: {z: front}       # the rod lies back across the chest: read behind, a sword showed 2-7 % (weapon lint H9)
+    kneel_in1: {angle: 45.0}   # the first kneel bridge turned the rod up behind the chest; it keeps READY's angle
+  groups: [pole, heavy]
+  hand_colours:
+  - [239, 181, 148]
+  - [173, 115, 66]
+  - [173, 148, 132]
+  moves: [braced_thrust]
+  palette:
+  - [214, 148, 74]
+  - [173, 115, 66]
+  - [82, 82, 90]
+  - [6, 4, 10]
+  - [140, 90, 41]
+  - [173, 148, 132]
+  - [115, 74, 57]
+  - [99, 99, 132]
+  - [173, 156, 165]
+  - [107, 24, 90]
+  - [140, 99, 82]
+  - [214, 206, 198]
+  - [90, 57, 41]
+  - [255, 231, 222]
+  - [239, 181, 148]
+  - [66, 57, 66]
+  renders:
+  - bare:
+      file: user_art/landsknecht/hw/hw-landsknecht-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 427890694fcaaa323a5256c2f1a792f21625e1515263e7a719a1f6277362e257
+    copies: []
+    file: user_art/landsknecht/hw/hw-landsknecht-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 75, DEFEND: 60, DOWN: 32, HURT: 63, KNEEL: 51, READY: 69, READY_GAUGE: 67, VICTORY: 72, VICTORY_B: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 315.0, DEFEND: 329.3, DOWN: 8.6, KNEEL: 270.1, READY: 44.9, READY_GAUGE: 134.5, VICTORY: 90.0, VICTORY_B: 161.1}
+    sha256: 8f5ad32da46a0aaea1e98583887fe3eab74afc1f2b0342a0b31b4b2c0d219654
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/landsknecht/hw/hw-landsknecht-c-bare.png
+      keys: [MV_BRACED_THRUST_K1, MV_BRACED_THRUST_K2, MV_BRACED_THRUST_K3]
+      sha256: b4c19681e25a9e60e7b35e652802a5d96109193de7997e94aff8120ee72c3d2f
+    copies: []
+    file: user_art/landsknecht/hw/hw-landsknecht-c.png
+    job: c
+    key_copies:
+      MV_BRACED_THRUST_K1: []
+      MV_BRACED_THRUST_K2: []
+      MV_BRACED_THRUST_K3: []
+    layout:
+      boxes:
+        MV_BRACED_THRUST_K1: [6, 134, 506, 634]
+        MV_BRACED_THRUST_K2: [518, 134, 1018, 634]
+        MV_BRACED_THRUST_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_BRACED_THRUST_K1: front, MV_BRACED_THRUST_K2: front, MV_BRACED_THRUST_K3: front}
+      keys: [MV_BRACED_THRUST_K1, MV_BRACED_THRUST_K2, MV_BRACED_THRUST_K3]
+      model_heights: {MV_BRACED_THRUST_K1: 66, MV_BRACED_THRUST_K2: 60, MV_BRACED_THRUST_K3: 64}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_BRACED_THRUST_K1: 359.9, MV_BRACED_THRUST_K2: 0.0, MV_BRACED_THRUST_K3: 0.0}
+    sha256: f68465addfc5747aa753a8ed1bc2448c4086ba7a3041aeb9abb80dbca918b9c8
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/landsknecht/hw/hw-landsknecht-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: bb212fd71019c157c784fc875eedc5bf338a7ea22921b3ac9d00f0d908d3ba4e
+    copies: []
+    file: user_art/landsknecht/hw/hw-landsknecht-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 70, EVADE: 65, ITEM: 69, OFFHAND: 62}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 75.9, EVADE: 25.5, ITEM: 270.1, OFFHAND: 45.5}
+    sha256: 4545b811833fa363dc718afd83f79a8c0323e8110a586bdc503fea2e11344036
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/landsknecht/hw/hw-landsknecht-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 1ce2ff9317aea61270f4fa03def07e19db96b95441fddd1af60f9ae01990b11b
+    copies: []
+    file: user_art/landsknecht/hw/hw-landsknecht-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 67, WALK_B: 67, WALK_C: 67, WALK_D: 68}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 332.2, WALK_B: 331.8, WALK_C: 332.1, WALK_D: 331.7}
+    sha256: cf8fd2387a1538270e1e5af083a9cb2d07a6fdc4587288688c704eee2df96855
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]

@@ -65,7 +65,7 @@ describe('NG-4: spell charges', () => {
   });
 });
 
-describe('NG-4: per-class charge tables (FF1, T4 §1.4)', () => {
+describe('NG-4: per-class charge tables (the original, T4 §1.4)', () => {
   const at = (classId: string, level: number) => {
     const c = new Character({ name: 'X', classData: ClassRegistry.getClass(classId)!, level });
     return [1, 2, 3, 4, 5, 6, 7, 8].map((l) => c.getMaxCharges(l));

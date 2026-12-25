@@ -64,7 +64,6 @@ chests:
   CHEST_WND_D2_BOILER_B: {item: kaiser_knuckles}              # sky-castle-4f, was ether
   CHEST_WND_D2_BOILER_C: {item: prism_raiment}                # sky-castle-4f, was phoenix_down
   CHEST_WND_D2_ALCOVE_EAST: {item: seraphs_mace}              # sky-castle-5f, was ether
-  CHEST_PST_NAVE_CHAPEL_EAST: {item: leviathan_spine}         # past-temple-3, was ether
   CHEST_PST_EYES_CHAMBER: {item: orochi}                      # past-temple-5, was ether
   CHEST_PST_EYES_COLONNADE: {item: judgement_staff}           # past-temple-5, was hi_potion
   CHEST_PST_EYES_HALL: {item: tempest_hakama}                 # past-temple-5, was phoenix_down
@@ -86,6 +85,7 @@ chests:
   CHEST_CS25_MIRROR_B_EAST: {item: assassins_dagger}          # wnd-nocturne-4f, was 6525 G
   CHEST_CS25_MIRROR_B_WEST: {item: joyeuse}                   # wnd-nocturne-4f, was 3590 G
   CHEST_CS25_NAVE_WEST: {item: skullbreaker}                  # wnd-nocturne-5f, was 6395 G
+  CHEST_CS27_ISLAND: {item: leviathan_spine}                  # wnd-tusk-barrens, was 6990 G
   CHEST_CS27_GALLERY_EAST: {item: labrys}                     # wnd-tusk-cave-b2, was 8820 G
   CHEST_CS27_GALLERY_WEST: {item: dragon_whisker}             # wnd-tusk-cave-b2, was 5460 G
 unique:

@@ -68,7 +68,7 @@ export class BattleScene implements Scene {
   private devClock: BattleDevClock | null = null;
   // K4: Turn list in commandWindow during execution
   private turnListContainer = new Container();
-  /** FF1's escape: the party turns and runs off the right edge before the end prompt (RunAwayView.ts). */
+  /** The original's escape: the party turns and runs off the right edge before the end prompt (RunAwayView.ts). */
   private runAway!: RunAwayView;
 
   constructor(deps: BattleSceneDeps, config: BattleSceneConfig & Pick<BattleConfig, 'enemyHp'>) {

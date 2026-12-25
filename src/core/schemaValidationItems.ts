@@ -1,6 +1,6 @@
 /**
  * Validator of items.yaml's records (moved out of schemaValidation.ts by pass EQ, docs/EQUIP_ORIG_PLAN.md 8, which
- * re-exports `validateItemData`). Pass EQ adds the `hands` slot and the FF1 effect fields `bonusVsFamily`, `element`,
+ * re-exports `validateItemData`). Pass EQ adds the `hands` slot and the original's effect fields `bonusVsFamily`, `element`,
  * `battleSpell` and `resist`.
  */
 import { ValidationError } from './validationPrimitives.js';

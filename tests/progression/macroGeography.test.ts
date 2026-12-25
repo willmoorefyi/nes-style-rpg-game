@@ -19,7 +19,7 @@ const targets = (): Map<string, XY> => new Map(geo.anchors.map((a) => [a.name, [
 const codes = (cells: Map<string, XY>): string[] => geoCheck({ geo, cells }).failures.map((f) => f.message);
 
 describe('macroGeography: the anchors at their targets', () => {
-  it('31 pairs, s* = 1.000 at the targets (pass S1: FF1\'s offsets at s 1.0; NW2: 0.849), no failure', () => {
+  it('31 pairs, s* = 1.000 at the targets (pass S1: the original\'s offsets at s 1.0; NW2: 0.849), no failure', () => {
     const out = geoCheck({ geo, cells: targets() });
     expect(geo.pairs).toHaveLength(31);
     expect(out.failures).toEqual([]);

@@ -61,7 +61,7 @@ function validateForms(id: string, data: Record<string, unknown>): void {
     if (data[key] !== undefined && (typeof data[key] !== 'string' || data[key] === '')) fail(id, key, 'an id', data[key]);
   }
   if (data.formOf !== undefined && data.num !== undefined) fail(id, 'num', 'no num on a form record (formOf)', data.num);
-  if (data.baseEnemy !== undefined) {   // pass CS: a site boss, numbered after FF1's 128 (user ruling 2026-12-06)
+  if (data.baseEnemy !== undefined) {   // pass CS: a site boss, numbered after the original's 128 (user ruling 2026-12-06)
     if (typeof data.baseEnemy !== 'string' || data.baseEnemy === '') fail(id, 'baseEnemy', 'an enemy id', data.baseEnemy);
     if (!(typeof data.num === 'number' && Number.isInteger(data.num) && data.num > MAX_ENEMY_NUM && data.num <= 999)) {
       fail(id, 'num', `a site boss (baseEnemy) number from ${MAX_ENEMY_NUM + 1} to 999`, data.num);
@@ -98,7 +98,7 @@ function validateSpecials(id: string, value: unknown): void {
 export function validateEnemyRoster(data: Record<string, unknown>): void {
   const id = typeof data.id === 'string' ? data.id : '?';
   const num = data.num;
-  // FF1's spec numbers 1-128; a site boss (`baseEnemy`, validateForms) is numbered after them
+  // The original's spec numbers 1-128; a site boss (`baseEnemy`, validateForms) is numbered after them
   if (num !== undefined && data.baseEnemy === undefined
     && !(typeof num === 'number' && Number.isInteger(num) && num >= 1 && num <= MAX_ENEMY_NUM)) {
     fail(id, 'num', `an integer from 1 to ${MAX_ENEMY_NUM}`, num);

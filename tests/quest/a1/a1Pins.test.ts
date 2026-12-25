@@ -26,8 +26,8 @@ const todayPatch = today.patches.find((p) => p.id === 'north_bridge')!;
 const footbridge: XY[] = [];
 for (let y = 99; y <= 122; y++) for (let x = 100; x <= 118; x++) if (tg[y][x] === '=') footbridge.push(pin([x, y]));
 const tombEnd = nw.road_check!.ends[0];
-/** Pass S1 (docs/STEPS_ORIG_PLAN.md 5.3.3, D-S3: FF1's figures replace pass W's): the temple, Matoya and Pravoka moved to
- * FF1's offsets, each with its kept block (rel deltas from pass W's pins); everything else of act 1 stays. */
+/** Pass S1 (docs/STEPS_ORIG_PLAN.md 5.3.3, D-S3: the original's figures replace pass W's): the temple, Matoya and Pravoka moved to
+ * the original's offsets, each with its kept block (rel deltas from pass W's pins); everything else of act 1 stays. */
 const S1_MOVED: Record<string, XY> = { temple: [-9, -31], a1_matoya: [34, -10], a1_pravoka: [19, 0] };
 const DOOR_MAP: Record<string, string> = { 'temple-of-fiends': 'temple', 'matoya-cave': 'a1_matoya', pravoka: 'a1_pravoka' };
 const SPOT_OF: Record<string, string> = { a1_s_temple: 'temple', a1_s_temple_road: 'temple', a1_s_matoya: 'a1_matoya',
@@ -46,7 +46,7 @@ const NEW_SPOTS = new Set(['a1_s_pravoka_berth', ...CS_SPOTS]);
 
 describe('act 1 pins (NW-3, 3.6.2)', () => {
 
-  it('every act-1 entrance, door, gate, patch cell, dock and spot is today\'s cell + (54, 44), or moved by S1 to FF1', () => {
+  it('every act-1 entrance, door, gate, patch cell, dock and spot is today\'s cell + (54, 44), or moved by S1 to the original', () => {
     for (const e of ACT1) expect(E[e], e).toEqual(mv(pin(today.entrances[e]), S1_MOVED[e]));
     const maps = new Set(['cornelia', 'temple-of-fiends', 'matoya-cave', 'pravoka']);
     const doors = (s: typeof nw) => s.transitions.filter((t) => maps.has(t.targetMap));

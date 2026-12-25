@@ -2,7 +2,7 @@
 walked on the world source's ground (every patch on) as `orig_legs` walks its leg (`gates_orig.leg_path`):
 
 1. the shortest path in the leg's modes is within the leg's window (`assets/data/orig-travel.yaml`);
-2. report only: its steps over the Manhattan distance between the two arrivals, beside FF1's `orig_detour`;
+2. report only: its steps over the Manhattan distance between the two arrivals, beside the original's `orig_detour`;
 3. its last 8 steps come from `side` (the larger of the x and y displacement; `N` = moving south into the site);
 4. the barrier is load-bearing: with the cells of the named features (`barrier`) that block the leg's modes made
    grass, the shortest path is at most Manhattan + 0.5 x (steps - Manhattan). Skipped for a leg with the ship (its
@@ -11,7 +11,7 @@ walked on the world source's ground (every patch on) as `orig_legs` walks its le
 
 A barrier name is a named `Barrier`, `WallLine` (id), `Ridge`, `Lake`, or a canoe route of the spec; its cells are the
 leg-blocking cells within its reach of the line (a barrier's base + noise + 1.5, a wall 3, a ridge 1.5 x its width, a
-lake's radius + 1.5, a route 2.5). The record must agree with its leg (start, site, modes, FF1 steps).
+lake's radius + 1.5, a route 2.5). The record must agree with its leg (start, site, modes, the original's steps).
 """
 from __future__ import annotations
 
@@ -102,7 +102,7 @@ def approaches(g, meta, b, transitions, targets: dict | None = None) -> dict:
         row = {"steps": n, "window": [lo, hi], "manhattan": man, "detour": round(n / man, 2) if n and man else None,
                "orig_detour": ap.orig_detour, "side": got, "want_side": ap.side}
         if n is None or not lo <= n <= hi:
-            why.append(f"approach {ap.leg}: {n} steps, window {lo}-{hi} (FF1 {ap.orig_steps})")
+            why.append(f"approach {ap.leg}: {n} steps, window {lo}-{hi} (the original {ap.orig_steps})")
         if got != ap.side:
             why.append(f"approach {ap.leg}: enters from {got}, not {ap.side}")
         if "ship" in ap.modes or not ap.barrier or hi <= 1.1 * man:

@@ -50,7 +50,7 @@ describe('bestiary model: order and numbering', () => {
     expect(titleCount(byId('grave_warden'), total, data)).toBe(`129 Grave Warden  129/${total}`);
   });
 
-  it('the real numbering: every num once, in order (FF1 128, then the site bosses; the held numbers skipped until built)', () => {
+  it('the real numbering: every num once, in order (the original\'s 128, then the site bosses; the held numbers skipped until built)', () => {
     const nums = entries.map((e) => Number(e.label.slice(0, 3)));
     const site = siteBossNumbers(entries.length - 128, new Set(nums));
     expect(nums).toEqual([...Array.from({ length: 128 }, (_, i) => i + 1), ...site]);

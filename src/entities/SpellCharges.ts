@@ -1,7 +1,7 @@
 import type { CharacterClassData } from '../types/index.js';
 
 /**
- * Per-class spell charges (FF1-style, fix plan T4 §1.4, NG-4). A class's `spellCharges` holds step
+ * Per-class spell charges (classic-style, fix plan T4 §1.4, NG-4). A class's `spellCharges` holds step
  * breakpoints `[[level, [l1..l8]], ...]`: each row holds from its level until the next breakpoint,
  * missing spell levels in a row are 0, and a class without the field (or below its first row) has none.
  */
@@ -19,6 +19,6 @@ export function maxChargesFor(classData: CharacterClassData, charLevel: number, 
       rowLevel = level;
     }
   }
-  // pass CG-8: the class's cap (NES FF1: 4 for the Knight and the Ninja, 9 for the rest)
+  // pass CG-8: the class's cap (the NES original: 4 for the Knight and the Ninja, 9 for the rest)
   return Math.min(classData.maxCharges ?? MAX_CHARGES, row?.[spellLevel - 1] ?? 0);
 }

@@ -1,7 +1,7 @@
 /**
- * Pass CG-2 (docs/CLASSIC_GAPS_PLAN.md 5, D-CG5, D-CG6): the 16 FF1 gear items the game lacked, in 22 chests on the
- * floors where the NES keeps them (FF1 Randomizer's original chest table). Nine are new chests in carved nooks, 13
- * are swaps of a consumable (a new id, so a new flag). The Ice Armor's chest is guarded (FF1's Frost Dragons), and the
+ * Pass CG-2 (docs/CLASSIC_GAPS_PLAN.md 5, D-CG5, D-CG6): the 16 gear items of the original the game lacked, in 22 chests on the
+ * floors where the NES keeps them (the randomizer's vanilla chest table, docs/orig-facts/facts.md 10). Nine are new chests in carved nooks, 13
+ * are swaps of a consumable (a new id, so a new flag). The Ice Armor's chest is guarded (the original's Frost Dragons), and the
  * Temple of Fiends' Were and Rune Swords sit behind a Mystic Key door, as on the NES.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -38,7 +38,7 @@ const CHESTS: ReadonlyArray<[string, string, number, number, string, string, str
 ];
 const load = (id: string): MapData => parse(readFileSync(`assets/maps/ai/${id}.yaml`, 'utf-8')) as MapData;
 
-describe('CG-2: the FF1 gear chests C1-C22', () => {
+describe('CG-2: the original\'s gear chests C1-C22', () => {
   beforeAll(loadRealRegistries);
 
   it.each(CHESTS)('%s %s (%i, %i) holds %s', (_row, map, x, y, itemId, id, flag, guard) => {

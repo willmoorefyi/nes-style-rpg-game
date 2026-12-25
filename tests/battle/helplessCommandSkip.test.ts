@@ -1,7 +1,7 @@
 /**
  * Final play test, pass F item 3: a sleeping (or stunned / stoned, or about to die of poison) hero got the command
  * menu and then did nothing. Such a member now gets no menu (`losesTurn`); a `skip` command keeps their place in the
- * turn order, where the tick shows "WAR is asleep!" as FF does. Undo steps back over skipped members.
+ * turn order, where the tick shows "WAR is asleep!" as the series does. Undo steps back over skipped members.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { BattleStateMachine } from '../../src/battle/BattleStateMachine.js';

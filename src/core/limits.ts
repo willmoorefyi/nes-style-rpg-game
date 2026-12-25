@@ -3,7 +3,7 @@
  * that the validators of core/ need not import the systems that apply them. The systems re-export them.
  */
 
-/** Most enemies in one battle (FF1). Rolled formations are cut from the end to this size. */
+/** Most enemies in one battle (the original). Rolled formations are cut from the end to this size. */
 export const MAX_FORMATION = 9;
 
 /** The most cells one crack of a site may span. */

@@ -79,7 +79,7 @@ export interface MapData extends MapDataQuestFields, EncounterOdds, MapDataRoomF
   encounterZones?: EncounterZone[];
   music?: string;
   canSave?: boolean;
-  /** Tents and Cabins work here (FF1: the world map only). Default false. */
+  /** Tents and Cabins work here (the original: the world map only). Default false. */
   camp?: boolean;
   scriptedEncounters?: ScriptedEncounter[];
   vehicles?: VehicleSpawn[];

@@ -20,7 +20,7 @@ const INPUT_ACTIONS = ['up', 'down', 'left', 'right', 'confirm', 'cancel'] as co
 
 /**
  * The magic shop, laid out like the item shop (E4): the spell list on the left, who can learn the highlighted spell
- * on the right. Choosing a spell, then a member, buys it; spells fill their level in order (FF1), so there is no
+ * on the right. Choosing a spell, then a member, buys it; spells fill their level in order (the original), so there is no
  * slot step.
  */
 export class MagicShopScene implements Scene {

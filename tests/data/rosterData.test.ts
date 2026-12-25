@@ -1,6 +1,6 @@
 /**
  * Roster pass R data (docs/ROSTER_PLAN.md 3, 7): one enemies.yaml entry per approved roster sheet, numbered by the
- * spec ($TF_WIP_DIR/archive/ffgame-assets/Final_Fantasy_I_Complete_Bestiary.md), its stats converted by the 7.1 rules,
+ * spec (the bestiary specification parked in the work folder's archive), its stats converted by the 7.1 rules,
  * the four fiend rematches (124-127) as "<fiend> II" on their fiend's sprite, and the fiends' lore in bestiary.yaml.
  */
 import { describe, it, expect } from 'vitest';
@@ -48,7 +48,7 @@ describe('roster data: coverage and numbering', () => {
   });
 
   // CHAOS_FORMS_PLAN R11: a boss form record (`formOf`) has no num; it is listed under its root, never on its own
-  // pass CS: the site bosses (`baseEnemy`) are numbered after FF1's 128 (user ruling 2026-12-06), checked in crossFileValidation
+  // pass CS: the site bosses (`baseEnemy`) are numbered after the original's 128 (user ruling 2026-12-06), checked in crossFileValidation
   const numbered = enemies.filter((e) => !e.formOf && !e.baseEnemy);
 
   it('the formOf filter excludes exactly the 3 Chaos form records, and none of them has a num', () => {
@@ -84,7 +84,7 @@ describe('roster data: coverage and numbering', () => {
   it('size and FW-S display scale agree (REDESIGN_PLAN 2.3, 2.6, 4.2): huge sheets (but EF_H_TALL), bigeyes, chaos and hollow_seraph at scale 3, the EF-B1 sheets at 2.5, every other at 2', () => {
     // EF-H amendment A: fire_hydra (the user's render in the tall frame) stays `huge` at scale 2; batch 3: blue_dragon,
     // green_dragon, dragon_zombie and evil_eye too
-    // V4: 22 tier-H `huge` enemies + bigeyes (`large`, FF1 large class) carry `scale: 3` from gen/monster_scale.yaml;
+    // V4: 22 tier-H `huge` enemies + bigeyes (`large`, the original's large class) carry `scale: 3` from gen/monster_scale.yaml;
     // V6 (D-V6 = C2): chaos keeps `size: boss` (the 200 px boss band) and is shown at scale 3; V8 N-1: so is
     // hollow_seraph (hollow_seraph_2 shares the sprite)
     // EF-B1 (docs/ENEMY_FEEDBACK_PLAN.md; the user's 2026-11-24 request overrides D-V1 S1's integer scales): the

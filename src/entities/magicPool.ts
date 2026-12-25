@@ -1,6 +1,6 @@
 /**
  * A character's pool of points (docs/REMIX_ABILITIES_PLAN.md 4, 12.2, 12.3, 12.9): Magic Points for a Remix mage. A
- * class record with `mp` (a Remix copy; no Classic record has one) gives its characters a pool in place of FF1's
+ * class record with `mp` (a Remix copy; no Classic record has one) gives its characters a pool in place of the original's
  * charges: a spell of level L costs `costs[L - 1]`. Pure arithmetic; `Character` holds the points.
  */
 import type { MagicPoolRule } from '../types/index.js';

@@ -24,7 +24,7 @@ QUIET = {"no_static_chokepoints": True}
 
 
 class Floor(ClassicFloor):
-    """A Western Keep floor: place type keep_ruin, the keep pack; quiet (FF1's keep has no random battles, chance 0)."""
+    """A Western Keep floor: place type keep_ruin, the keep pack; quiet (the original's keep has no random battles, chance 0)."""
 
     def __init__(self, map_id: str, name: str, w: int, h: int):
         super().__init__(map_id, name, w, h, script="elf/keep.py", place="keep_ruin", exit_to=EXIT, pack="keep")
@@ -75,7 +75,7 @@ BAT_LINES = {                              # every NPC says its own lines (tests
 
 
 def bat(bid: str, x: int, y: int) -> dict:
-    """One of the keep's bats: it wanders and only squeaks (FF1's Northwest Castle has bats and Astos, nobody else)."""
+    """One of the keep's bats: it wanders and only squeaks (the original's Northwest Castle has bats and Astos, nobody else)."""
     return {"id": f"keep_bat_{bid}", "sprite": "bat", "x": x, "y": y, "wander": True, "dialog": BAT_LINES[bid]}
 
 

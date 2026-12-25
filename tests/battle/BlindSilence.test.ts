@@ -1,5 +1,5 @@
 /**
- * B8 (docs/FIX_PLAN_PENINSULA.md R2): blind and silence do something. FF1 blind: −40 on the hit roll for a blind
+ * B8 (docs/FIX_PLAN_PENINSULA.md R2): blind and silence do something. The original's blind: −40 on the hit roll for a blind
  * attacker, +40 against a blind defender. A silenced caster (either side) spends no charge and loses the turn.
  */
 import { describe, it, expect, beforeAll } from 'vitest';

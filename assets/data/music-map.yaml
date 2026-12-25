@@ -1,4 +1,4 @@
-# Field music by place and vehicle (pass CG-5, docs/CLASSIC_GAPS_PLAN.md 8). NES FF1 picks the world map's track by
+# Field music by place and vehicle (pass CG-5, docs/CLASSIC_GAPS_PLAN.md 8). The NES original picks the world map's track by
 # vehicle and every other map's by its tileset (DIS lut_VehicleMusic / lut_TilesetMusicTrack; facts §9), so the maps
 # that share an NES tileset share a track here. The first matching glob wins; a map no glob matches keeps its own
 # `music` (towns, shops, inns), else `overworld`. Read by src/scenes/exploration/fieldMusic.ts.

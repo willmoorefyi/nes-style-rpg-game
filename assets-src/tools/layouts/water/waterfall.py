@@ -1,4 +1,4 @@
-"""The waterfall cave (docs/WORLD_PLAN.md 4.6; WAT-O; pass S1-4e at FF1's figures; classic pass tranche D,
+"""The waterfall cave (docs/WORLD_PLAN.md 4.6; WAT-O; pass S1-4e at the original's figures; classic pass tranche D,
 docs/CLASSIC_SITES_PLAN.md "Classic pass tranche D", CS-L280..) -> assets-src/maps/waterfall-cave.yaml.
 
   python3 -I assets-src/tools/layouts/water/waterfall.py && python3 -I assets-src/tools/build_map.py waterfall-cave
@@ -9,7 +9,7 @@ above it runs back east, cut by two tide pools, to the cleft that climbs to the 
 water pours down the north wall and cuts the floor in two, and one footbridge crosses it. At the spray hall's west end
 a passage climbs to the vault where the automaton keeps the cube (S21: `giftItem: cube`, `giftFlag: CUBE_GIVEN`, then
 the cutscene `wat_cube_given`, the lore of its twin). Seven chests stand in nooks of the halls' walls, each beside the
-way on. Battles at FF1's 8/256 (pass S1, D-S2), the Onrac coast's roster (`wat_isles`, no new enemy).
+way on. Battles at the original's 8/256 (pass S1, D-S2), the Onrac coast's roster (`wat_isles`, no new enemy).
 
 Classic pass D (CS-L280): a `ClassicFloor` of place type `waterfall_cave` (the matched set `clt_waterfall_cave_*`:
 `-` wet rock, `+` fern moss, `≈` falls water) with the waterfall pack's props (`gen/approved/town/wfc_props`, cells
@@ -25,11 +25,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(1, str(Path(__file__).resolve().parents[2]))
 from classic.tranche_d import DFloor  # noqa: E402
 from props_ar import place  # noqa: E402
-from water.world_water_zones import COAST_TABLE  # noqa: E402  (pass S1: the Onrac coast's roster, FF1's battles)
+from water.world_water_zones import COAST_TABLE  # noqa: E402  (pass S1: the Onrac coast's roster, the original's battles)
 
 MAP, W, H = "waterfall-cave", 56, 44
 GAP = (48, 49)                                   # the exit on the bottom row, back to the ledge
-CHANCE = 8                                       # pass S1 (S1-4e): FF1's dungeon chance, 8/256 (D-S2)
+CHANCE = 8                                       # pass S1 (S1-4e): the original's dungeon chance, 8/256 (D-S2)
 CHANNEL = (30, 31)                               # the channel of falls water across the spray hall
 # classic playtest fix (CS-L343): the vault's guardians rise in the passage up from the spray hall, now one cell wide,
 # so every way to the automaton steps on GUARD_AT (a tile attack, once by its flag; no Run: isBoss)
@@ -111,10 +111,10 @@ def build() -> Floor:
         chest("drip", "cabin", "a Cabin", 40, 21),
         chest("east_knife", "rune_knife", "a Rune Knife", 44, 18),
         chest("spray", "hi_potion", "a Hi-Potion", 36, 10),
-        chest("drip_ribbon", "ribbon", "a Ribbon", 41, 21),   # pass CG-2: FF1's Waterfall Ribbon
+        chest("drip_ribbon", "ribbon", "a Ribbon", 41, 21),   # pass CG-2: the original's Waterfall Ribbon
     ]
     f.transitions += [{"x": x, "y": H - 1, "targetMap": "overworld", "targetEntrance": "wat_waterfall"} for x in GAP]
-    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U18): FF1's door rooms, unlocked
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U18): the original's door rooms, unlocked
     f.room("vault", [(8, 3, 21, 7)], [(7, 4), (7, 5)])
     f.encounters_.append(dict(GUARD))
     return f

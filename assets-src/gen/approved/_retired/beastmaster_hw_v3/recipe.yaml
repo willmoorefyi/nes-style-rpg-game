@@ -1,0 +1,228 @@
+beastmaster:
+  base: nunchaku
+  fallback_group: knife
+  form: newclass
+  grips:   # hand-set layers (RA3 import): the handle rods were drawn too short to show where they lie
+    cast: {z: front}         # the fist at the hip is in front of the thigh: a weapon in it lies over the leg
+    mv_lash_k1: {z: front}   # the handle points up and back, clear of the hood: nothing of the body is in front of it
+  groups: [nunchaku, knife, sword]
+  hand_colours:
+  - [222, 173, 115]
+  - [206, 148, 99]
+  - [189, 132, 82]
+  moves: [lash, cut, rake]
+  palette:
+  - [255, 231, 189]
+  - [90, 57, 41]
+  - [165, 107, 74]
+  - [6, 4, 10]
+  - [33, 8, 24]
+  - [189, 132, 82]
+  - [123, 82, 57]
+  - [49, 24, 33]
+  - [206, 165, 165]
+  - [66, 41, 41]
+  - [206, 148, 99]
+  - [239, 189, 140]
+  - [206, 115, 148]
+  - [148, 90, 66]
+  - [107, 74, 49]
+  - [222, 173, 115]
+  renders:
+  - bare:
+      file: user_art/beastmaster/hw/hw-beastmaster-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 1aae382b394ced0bb7d561ad3a09a32be53c6eadf7f396c93939a37087779785
+    copies: [knife, sword]
+    file: user_art/beastmaster/hw/hw-beastmaster-a1.png
+    fixes:
+    - bare:
+        file: user_art/beastmaster/hw/hw-beastmaster-a1-fix_cast-h1-bare.png
+        palette_skip:
+        - [206, 115, 148]
+        sha256: e69c5a8ee939b932d59334c9006465d977e791dd10ff32fe763b76325abe113c
+      file: user_art/beastmaster/hw/hw-beastmaster-a1-fix_cast-h1.png
+      key_copies:
+        CAST: [knife, sword]
+      keys: [CAST]
+      layout:
+        boxes:
+          CAST: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {CAST: front}
+        key_scale: {CAST: 1.05}
+        keys: [CAST]
+        model_heights: {CAST: 76}
+        scale: 4.0
+      marker_tol: 175.0
+      rod_angles: {CAST: 330.0}
+      rods:
+        knife: {file: user_art/beastmaster/hw/hw-beastmaster-a1-fix_cast-h1-rod_knife.png, marker_tol: 190.0, sha256: 68c615ac7aa48f1343b77c63bf0a3eac93e8d7a4336ed76206ee4b74cd9e6a43}
+        sword: {file: user_art/beastmaster/hw/hw-beastmaster-a1-fix_cast-h1-rod_sword.png, marker_tol: 190.0, sha256: 778dfe0dc7da9345037bcd200915178abefb164fcc4e36b80387fb7d815fd5bc}
+      sha256: 5a6022793f7bd6fb664cfcdf2bf12254795e1a49b039200de4cbbdb659831ae1
+    job: a1
+    key_copies:
+      CAST: [knife, sword]
+      DEFEND: [knife, sword]
+      DOWN: [knife, sword]
+      HURT: []
+      KNEEL: [knife, sword]
+      READY: [knife, sword]
+      READY_GAUGE: [knife, sword]
+      VICTORY: [knife, sword]
+      VICTORY_B: [knife, sword]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 76, DEFEND: 62, DOWN: 25, HURT: 72, KNEEL: 57, READY: 71, READY_GAUGE: 66, VICTORY: 71, VICTORY_B: 74}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 330.0, DEFEND: 168.8, DOWN: 0.1, KNEEL: 270.1, READY: 57.1, READY_GAUGE: 128.7, VICTORY: 89.9, VICTORY_B: 166.8}
+    rods:
+      knife: {file: user_art/beastmaster/hw/hw-beastmaster-a1-rod_knife.png, sha256: 5daba1a5b9e9c99d525a5426db7f1bd7727ecbbd73138f44e1068ff3cc1bed9c}
+      sword: {file: user_art/beastmaster/hw/hw-beastmaster-a1-rod_sword.png, sha256: c69db87a45516cacf644fb762e15b19fe121db2e4bcf9aaed2636ae9ce52191b}
+    sha256: 5b2674b0ea71bf96a8b315b71c0061eade101c730ce48ee47b6ee370d2d12f86
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/beastmaster/hw/hw-beastmaster-c-bare.png
+      keys: [MV_LASH_K1, MV_LASH_K2, MV_LASH_K3, MV_CUT_K1, MV_CUT_K2, MV_CUT_K3, MV_RAKE_K1, MV_RAKE_K2, MV_RAKE_K3]
+      sha256: 5d56ec7a8c8e66789f8b5636f67199cb6be8b7fd56e215dc749dbaf96fc298d2
+    copies: [sword]
+    file: user_art/beastmaster/hw/hw-beastmaster-c.png
+    fixes:
+    - bare:
+        file: user_art/beastmaster/hw/hw-beastmaster-c-fix_mv_lash_k1-h1-bare.png
+        palette_skip:
+        - [206, 115, 148]
+        sha256: 5a7408b5026d0671adfd1326a48fbc46a33d6ef760b45f6c3274b95f8d6b5f16
+      file: user_art/beastmaster/hw/hw-beastmaster-c-fix_mv_lash_k1-h1.png
+      keys: [MV_LASH_K1]
+      layout:
+        boxes:
+          MV_LASH_K1: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {MV_LASH_K1: front}
+        key_scale: {MV_LASH_K1: 1.1}
+        keys: [MV_LASH_K1]
+        model_heights: {MV_LASH_K1: 70}
+        scale: 4.0
+      marker_tol: 175.0
+      rod_angles: {MV_LASH_K1: 101.4}
+      sha256: 09090e16891f4f7e6abcf986a46ca489c0e8b79ef075e92f43026dd81bc8466d
+    job: c
+    key_copies:
+      MV_CUT_K1: [sword]
+      MV_CUT_K2: [sword]
+      MV_CUT_K3: [sword]
+      MV_LASH_K1: []
+      MV_LASH_K2: []
+      MV_LASH_K3: []
+      MV_RAKE_K1: []
+      MV_RAKE_K2: []
+      MV_RAKE_K3: []
+    key_groups: {MV_CUT_K1: knife, MV_CUT_K2: knife, MV_CUT_K3: knife}
+    layout:
+      boxes:
+        MV_CUT_K1: [6, 518, 506, 1018]
+        MV_CUT_K2: [518, 518, 1018, 1018]
+        MV_CUT_K3: [1030, 518, 1530, 1018]
+        MV_LASH_K1: [6, 6, 506, 506]
+        MV_LASH_K2: [518, 6, 1018, 506]
+        MV_LASH_K3: [1030, 6, 1530, 506]
+        MV_RAKE_K1: [6, 1030, 506, 1530]
+        MV_RAKE_K2: [518, 1030, 1018, 1530]
+        MV_RAKE_K3: [1030, 1030, 1530, 1530]
+      canvas: [1536, 1536]
+      grips: {MV_CUT_K1: front, MV_CUT_K2: front, MV_CUT_K3: front, MV_LASH_K1: front, MV_LASH_K2: front, MV_LASH_K3: front,
+        MV_RAKE_K1: none, MV_RAKE_K2: none, MV_RAKE_K3: none}
+      keys: [MV_LASH_K1, MV_LASH_K2, MV_LASH_K3, MV_CUT_K1, MV_CUT_K2, MV_CUT_K3, MV_RAKE_K1, MV_RAKE_K2, MV_RAKE_K3]
+      model_heights: {MV_CUT_K1: 70, MV_CUT_K2: 65, MV_CUT_K3: 61, MV_LASH_K1: 70, MV_LASH_K2: 70, MV_LASH_K3: 67, MV_RAKE_K1: 71,
+        MV_RAKE_K2: 71, MV_RAKE_K3: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_CUT_K1: 147.7, MV_CUT_K2: 328.3, MV_CUT_K3: 327.0, MV_LASH_K1: 101.4, MV_LASH_K2: 72.8, MV_LASH_K3: 2.6}
+    rods:
+      sword: {file: user_art/beastmaster/hw/hw-beastmaster-c-rod_sword.png, sha256: 178f3dc846dc115401dcc132809d6e16bef27faa0d4c4d49c0acc9c0f4be7100}
+    sha256: 336aa039f136fc42dac3e9828b535c9d48cc6ba6feb533462d7221528ab218be
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/beastmaster/hw/hw-beastmaster-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 249af5b646fdb8751e2b396cfec1ed586388bcf2f5694e98bcde4d243d393789
+    copies: [knife, sword]
+    file: user_art/beastmaster/hw/hw-beastmaster-d.png
+    job: d
+    key_copies:
+      CHANT_B: [knife, sword]
+      EVADE: [knife, sword]
+      ITEM: [knife, sword]
+      OFFHAND: [knife, sword]
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 69, EVADE: 67, ITEM: 68, OFFHAND: 67}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 89.2, EVADE: 36.4, ITEM: 270.0, OFFHAND: 36.1}
+    rods:
+      knife: {file: user_art/beastmaster/hw/hw-beastmaster-d-rod_knife.png, sha256: 17db54cad9623482b72c3df66f0a0c139127bc86bfee8e87cee6886ae0ec78fd}
+      sword: {file: user_art/beastmaster/hw/hw-beastmaster-d-rod_sword.png, sha256: 95901de082ecd7f92d3acfe0ed48029b33ccbc8a2f5e2f2c4037160eb27532da}
+    sha256: cbea2730445c5833943954606835b1398038ff53b4b6621eae08f4cbd2827c23
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/beastmaster/hw/hw-beastmaster-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 686081a2ff16dcf23188f40bd4b195d68c08bb87b6f1f060a959913a0db4f934
+    copies: [knife, sword]
+    file: user_art/beastmaster/hw/hw-beastmaster-w.png
+    job: w
+    key_copies:
+      WALK_A: [knife, sword]
+      WALK_B: [knife, sword]
+      WALK_C: [knife, sword]
+      WALK_D: [knife, sword]
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 69, WALK_B: 70, WALK_C: 69, WALK_D: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 330.6, WALK_B: 330.9, WALK_C: 330.8, WALK_D: 330.6}
+    rods:
+      knife: {file: user_art/beastmaster/hw/hw-beastmaster-w-rod_knife.png, marker_tol: 125.0, sha256: 41e7a4e34d87e6d62b17af873c1cfd9a0f36602b54a0f395a55f323428df7122}
+      sword: {file: user_art/beastmaster/hw/hw-beastmaster-w-rod_sword.png, sha256: 07e47040981fb1282beaf7004483c7aacf0b828a4039e6aed34fbfb6c8cef716}
+    sha256: 6a9d779bb5fbb969eb177ef4cd8b5e712955f4242516971731ec93d943047432
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]
+  types:
+    knife: {down: sword}
+    sword: {down: sword}

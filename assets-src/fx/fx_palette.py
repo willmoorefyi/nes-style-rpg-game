@@ -41,7 +41,11 @@ RAMPS: dict[str, list[Color]] = {
 # Status icons: a dark ink outline and a few fixed colours shared by every icon (glyph ramp `icon`).
 ICON: list[Color] = ramp((1, 1, 3), (10, 10, 14), (22, 22, 26), (31, 31, 31), (31, 27, 6))
 ICON_ACCENTS: list[Color] = ramp((8, 4, 18), (6, 20, 6), (8, 14, 31), (31, 8, 8), (20, 12, 30))
-RAMPS_EXTRA: dict[str, list[Color]] = {"icon": ICON + ICON_ACCENTS}
+# The projectile sprites (glyphs_shots.py): ink, three woods, three steels (the last a white), a feather red and the
+# muzzle flash's orange and yellow.
+SHOT: list[Color] = ramp((3, 2, 2), (13, 8, 4), (21, 15, 8), (27, 22, 13), (10, 11, 14), (20, 21, 24), (31, 31, 30),
+                         (26, 6, 5), (31, 16, 3), (31, 27, 8))
+RAMPS_EXTRA: dict[str, list[Color]] = {"icon": ICON + ICON_ACCENTS, "shot": SHOT}
 
 
 def colors(name: str) -> list[Color]:

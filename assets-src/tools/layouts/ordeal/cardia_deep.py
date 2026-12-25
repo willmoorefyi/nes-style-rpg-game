@@ -50,7 +50,7 @@ CAVE_FIGHTS = [{"groups": [{"id": "wyrm", "min": 1}], "weight": 2},           # 
                {"groups": [{"id": "basilisk", "min": 1, "max": 2}], "weight": 3},
                {"groups": [{"id": "wyvern", "min": 1, "max": 2}], "weight": 2}]
 WARREN_CELLS = (150, 204)                      # D-CD5: 177 (the old cave's walkable cells) +- 15 %
-# pass S1 (S1-4d, D-S9): the warrens roll FF1's dungeon chance, 8/256 a step; the map carries the same chance but no
+# pass S1 (S1-4d, D-S9): the warrens roll the original's dungeon chance, 8/256 a step; the map carries the same chance but no
 # table, and a step where no table applies rolls nothing, so the village stays quiet
 WARREN_CHANCE = 8
 WILD = "_"                                     # CS-L271: the warren floor (the set's floor; `%` its rubble scatter)
