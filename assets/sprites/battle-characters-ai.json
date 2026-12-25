@@ -92538,7 +92538,8 @@
                 "x": 6.75,
                 "y": 31.77,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_lash_k3": {
                 "x": 18.12,
@@ -92649,7 +92650,8 @@
                 "x": 7.95,
                 "y": 32.05,
                 "a": 30,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_lash_b3": {
                 "x": 18.12,
@@ -112319,19 +112321,22 @@
                 "x": 16.61,
                 "y": 18.69,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k2": {
                 "x": 5.5,
                 "y": 37.29,
                 "a": 0,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k3": {
                 "x": 21.36,
                 "y": 56.94,
                 "a": 29,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "idle_b": {
                 "x": 25.48,
@@ -112412,13 +112417,15 @@
                 "x": 7.83,
                 "y": 38.83,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_b3": {
                 "x": 22.0,
                 "y": 54.67,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "attack": {
                 "x": 13.84,
@@ -112593,19 +112600,22 @@
                 "x": 16.61,
                 "y": 18.69,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k2": {
                 "x": 5.5,
                 "y": 37.29,
                 "a": 0,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k3": {
                 "x": 21.36,
                 "y": 56.94,
                 "a": 29,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "idle_b": {
                 "x": 25.48,
@@ -112686,13 +112696,15 @@
                 "x": 7.83,
                 "y": 38.83,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_b3": {
                 "x": 22.0,
                 "y": 54.67,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "attack": {
                 "x": 13.84,
@@ -112862,19 +112874,22 @@
                 "x": 16.61,
                 "y": 18.69,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k2": {
                 "x": 5.5,
                 "y": 37.29,
                 "a": 0,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k3": {
                 "x": 21.36,
                 "y": 56.94,
                 "a": 29,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "idle_b": {
                 "x": 25.48,
@@ -112955,13 +112970,15 @@
                 "x": 7.83,
                 "y": 38.83,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_b3": {
                 "x": 22.0,
                 "y": 54.67,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "attack": {
                 "x": 13.84,
@@ -113134,19 +113151,22 @@
                 "x": 16.61,
                 "y": 18.69,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k2": {
                 "x": 5.5,
                 "y": 37.29,
                 "a": 0,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k3": {
                 "x": 21.36,
                 "y": 56.94,
                 "a": 29,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "idle_b": {
                 "x": 25.48,
@@ -113227,13 +113247,15 @@
                 "x": 7.83,
                 "y": 38.83,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_b3": {
                 "x": 22.0,
                 "y": 54.67,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "attack": {
                 "x": 13.84,
@@ -113406,19 +113428,22 @@
                 "x": 16.61,
                 "y": 18.69,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k2": {
                 "x": 5.5,
                 "y": 37.29,
                 "a": 0,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k3": {
                 "x": 21.36,
                 "y": 56.94,
                 "a": 29,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "idle_b": {
                 "x": 25.48,
@@ -113499,13 +113524,15 @@
                 "x": 7.83,
                 "y": 38.83,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_b3": {
                 "x": 22.0,
                 "y": 54.67,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "attack": {
                 "x": 13.84,
@@ -113678,19 +113705,22 @@
                 "x": 16.61,
                 "y": 18.69,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k2": {
                 "x": 5.5,
                 "y": 37.29,
                 "a": 0,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k3": {
                 "x": 21.36,
                 "y": 56.94,
                 "a": 29,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "idle_b": {
                 "x": 25.48,
@@ -113771,13 +113801,15 @@
                 "x": 7.83,
                 "y": 38.83,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_b3": {
                 "x": 22.0,
                 "y": 54.67,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "attack": {
                 "x": 13.84,
@@ -114263,19 +114295,22 @@
                 "x": 16.61,
                 "y": 18.69,
                 "a": 12,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k2": {
                 "x": 5.5,
                 "y": 37.29,
                 "a": 0,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_k3": {
                 "x": 21.36,
                 "y": 56.94,
                 "a": 29,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "idle_b": {
                 "x": 25.48,
@@ -114356,13 +114391,15 @@
                 "x": 7.83,
                 "y": 38.83,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "mv_cut_b3": {
                 "x": 22.0,
                 "y": 54.67,
                 "a": 31,
-                "z": "back"
+                "z": "front",
+                "over": true
               },
               "attack": {
                 "x": 13.84,
