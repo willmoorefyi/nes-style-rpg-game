@@ -41,6 +41,8 @@ describe('the shared rod: the rule (weapon-motion.yaml sharedRod)', () => {
       fencing: { guard, layer: { reach: 22, show: 0.15 } },
       longgun: { mid: 0.3, level: ['idle', 'walk', 'walk4'], copy: ['musket', 'crossbow'] },
       bow: { mid: 0.5, upright: ['idle', 'walk', 'walk4'] },
+      // factory bead tf-47s7 (2026-12-24): a claw takes the layer rule too; 16 px / 0.15 moved no atlas row at its landing
+      fist: { layer: { reach: 16, show: 0.15 } },
       // the user's choice of 2026-12-23 (RA-I-223): the bard pair's instrument lies back across the body
       object: { turn: { classes: ['bard', 'virtuoso'], angles: { idle: 20 }, moves: { strum: 19, windmill_strum: 19 } } },
     });
@@ -74,6 +76,12 @@ describe('the shared rod: the rule (weapon-motion.yaml sharedRod)', () => {
     expect(() => validateWeaponMotion(layered({ reach: 14 }))).toThrow(/sharedRod\.knife\.layer\.show/);
     expect(() => validateWeaponMotion(layered({ reach: 14, show: 1.5 }))).toThrow(/sharedRod\.knife\.layer\.show/);
     expect(() => validateWeaponMotion(layered({ reach: 14, show: 0.15, z: 'front' }))).toThrow(/sharedRod\.knife\.layer\.z: unknown key/);
+    // the fist group (a claw) is not placed by a rule: its row may carry a layer and nothing else
+    const fisted = (r: unknown): unknown => withRule({ ...RULES, fist: r });
+    expect(() => validateWeaponMotion(fisted({ layer: { reach: 16, show: 0.15 } }))).not.toThrow();
+    expect(() => validateWeaponMotion(fisted({ mid: 0.2, layer: { reach: 16, show: 0.15 } }))).toThrow(/sharedRod\.fist\.mid: the fist group takes only a layer/);
+    expect(() => validateWeaponMotion(fisted({ upright: ['idle'] }))).toThrow(/sharedRod\.fist\.upright: the fist group takes only a layer/);
+    expect(() => validateWeaponMotion(fisted({ layer: { reach: 16 } }))).toThrow(/sharedRod\.fist\.layer\.show/);
     expect(() => validateWeaponMotion(withRule({}))).not.toThrow();
   });
 });
@@ -125,6 +133,33 @@ describe('the shared rod: the atlas is the base rod plus the rule', () => {
       }
     });
   }
+
+  it('the fist group (a claw) is the base rod as it is, but for its layer row: only from behind the figure to in front, never on a mount base (tf-47s7)', () => {
+    const layer = MOTION.sharedRod?.fist?.layer;
+    expect(layer).toEqual({ reach: 16, show: 0.15 });
+    const lifted: string[] = [];
+    for (const cls of SHARED) {
+      const scheme = schemeOf(cls)!;
+      const hold = ATLAS.sheets[`${cls}@hw`].bladeHold!;
+      const base = hold.groups!.find((g) => g.name === scheme.base)!;
+      const fist = hold.groups!.find((g) => g.name === 'fist')!;
+      expect(fist.mid, cls).toBeUndefined();
+      expect(Object.keys(fist.frames).sort()).toEqual(Object.keys(base.frames).sort());
+      for (const [f, row] of Object.entries(fist.frames)) {
+        const b = base.frames[f];
+        const up = row.z === 'front' && b.z === 'back';
+        if (up) {
+          lifted.push(`${cls} ${f}`);
+          expect(scheme.base, `${cls} ${f}`).not.toBe('mount');
+        }
+        const { over, ...placed } = row as typeof row & { over?: boolean };
+        expect(placed, `${cls} ${f}`).toEqual({ x: b.x, y: b.y, z: up ? 'front' : b.z, a: b.a });
+        if (!up) expect(over, `${cls} ${f} over`).toBe(b.over ? true : undefined);
+      }
+    }
+    // the rows the rule lifts today (a new one is a change of look: show it to the user before it lands here)
+    expect(lifted).toEqual([]);
+  });
 
   it('the turn (RA-I-223, the user\'s choice of 2026-12-23): the bard pair hold an instrument back across the body on READY and every strum frame; no other row moves', () => {
     const turn = MOTION.sharedRod!.object!.turn!;

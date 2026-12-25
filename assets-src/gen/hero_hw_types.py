@@ -477,6 +477,7 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
                 row["mid"] = HEAVY_MID      # a two-handed swing: the staff held near its butt, as the mages' drawn heavy keys
             rows[name][n] = row
     layers = {name: r["layer"] for name, r in shared.items() if r.get("layer")} if base != "mount" else {}
+    layers.update(NG.fist_layer(scheme or {}, rules))      # a claw: no rule but the layer (factory bead tf-47s7)
     if layers:
         # RA-I-102: a short derived group goes in front where the base rod is behind and the weapon would be hidden
         from gen import hero_hw as HW
