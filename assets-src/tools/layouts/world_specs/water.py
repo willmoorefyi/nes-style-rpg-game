@@ -30,7 +30,7 @@ from worldgen.bundle import (Approach, ClimateHint, Continent, DryDisc, Gorge, H
 from .common import sites
 from .scale import at, moved
 
-# pass S1 (5.3.2): Onrac's local move to FF1's offset, (+2, -6) world cells after the k scale, carries the region's
+# pass S1 (5.3.2): Onrac's local move to the original's offset, (+2, -6) world cells after the k scale, carries the region's
 # ground with it (its bay, the spine, the meadows); the waterfall and the caravan then move by their own remainders
 SHIFT = (2, -6)
 
@@ -38,7 +38,7 @@ ONRAC_W = ((-110, -128), (-98, -136), (-84, -138), (-70, -132), (-62, -122), (-6
          (-71, -90), (-73, -82), (-80, -73), (-92, -70), (-104, -74), (-114, -80), (-122, -92), (-124, -106),
          (-120, -120))
 ONRAC = moved(ONRAC_W, SHIFT)
-# pass S1 (5.3.5, onrac - waterfall: FF1 59 steps, entered from the south): the stream from the falls' ledge runs
+# pass S1 (5.3.5, onrac - waterfall: the original 59 steps, entered from the south): the stream from the falls' ledge runs
 # south, then east down its walled valley to the downs north-east of Onrac (world cells); the falls' airship landing
 # lies beyond the valley's mouth, more than the hike floor from Onrac
 R_WATERFALL = ((49, 23), (49, 31), (50, 33), (55, 35), (60, 34), (66, 36), (71, 37))
@@ -70,7 +70,7 @@ def spec() -> RegionSpec:
         hikes=[Hike(site, name) for name, site, _off in NW.HIKES],     # NW2-W (7): the three hikes
         north=("wat_onrac", "wat_waterfall", "wat_caravan"),
         # pass S1 (5.3.5): the stream's valley walled from below the falls to the meadow, so the ledge is reached up
-        # the whole stream by canoe (FF1: the falls reached up the river from Onrac, entered from the south)
+        # the whole stream by canoe (the original: the falls reached up the river from Onrac, entered from the south)
         gorges=[Gorge("R-waterfall", 3, -8, "wat_waterfall", "S21")],
         approaches=[Approach("onrac-waterfall", "wat_waterfall", "wat_onrac", ("canoe", "walking"), "S", 59, 1.69,
                              ("R-waterfall", "Onrac's spine"),

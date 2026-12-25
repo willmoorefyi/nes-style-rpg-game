@@ -1,6 +1,6 @@
 /**
  * Gurgu Volcano on the compiled maps (docs/WORLD_PLAN.md 4.0.2, 4.4; FIR-D1): the chests per floor (7 / 7 / 10 / 10 / 5
- * since pass S1's S1-4c, FF1's size)
+ * since pass S1's S1-4c, the original's size)
  * and EXIT; B1's rim walk round a rock crater with its two stairs on opposite sides; the two galleries that cross (B2
  * west to east, B3 north to south), B2's east stair to B3's north gallery and its west stair to the sealed forge, a
  * dead end with treasure; B4's two routes; B5's queen due south of the arrival, her battle and `fir_ashen_falls`

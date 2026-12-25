@@ -13,12 +13,12 @@
  * C6 (pool 6000, no arrival turn, no gated crack) this file was RED: 4 rounds, no form acted twice in every win,
  * and the crack was skipped in 363 / 362 of the runs that reached F4 (2.2).
  *
- * Pass EQ (docs/EQUIP_FF1_PLAN.md D-EQ5, D-EQ17) re-measured it: the party's explicit gear now has FF1's numbers (the
+ * Pass EQ (docs/EQUIP_ORIG_PLAN.md D-EQ5, D-EQ17) re-measured it: the party's explicit gear now has the original's numbers (the
  * Masamune hits at 50 %, not 10 %, so the Knight and the Ninja land about two more hits a turn), and the Chaos fight
  * ends sooner: win 100 / 100, median 10 rounds, every form acts twice in only 31.8 / 32.3 % of wins. The bounds that
  * broke their intent are rewritten to the measured value and marked INTENT for the user (Chaos itself is unchanged).
  *
- * Pass S1 (S1-5, docs/STEPS_FF1_PLAN.md "S1-5 result") retuned the four forms for the FF1 gear (the pool stays 20000,
+ * Pass S1 (S1-5, docs/STEPS_ORIG_PLAN.md "S1-5 result") retuned the four forms for the original's gear (the pool stays 20000,
  * U-3): defense 100 / 160 / 140 / 110 -> 140 / 200 / 180 / 150, attack 50 / 50 / 35 / 45 -> 60 / 60 / 45 / 55. Every
  * bound is back at its pre-EQ target; MEASURED is S1-5's.
  */
@@ -41,7 +41,7 @@ const MEASURED: Record<ChaosPolicy, { all2: number; in10_16: number; median: num
   aggressive: { all2: 97.4, in10_16: 91.8, median: 14, win: 56.8, ko: 98.3, f1: 100, cmd: 100, hit: 547 },
 };
 /** Win-rate band per policy (2.5). */
-// S1-5: restored (EQ had 100 / 100). Re-baselined 2026-12-21 (guardrail): FAST now doubles the caster's hits (the FF1
+// S1-5: restored (EQ had 100 / 100). Re-baselined 2026-12-21 (guardrail): FAST now doubles the caster's hits (the original
 // hit multiplier; it did nothing before), and Chaos casts it: typical 94.8 -> 61.5, aggressive 91.8 -> 56.8. The
 // policies never cast FAST for the party. The old floors were 85 and 75.
 const WIN_BAND: Record<ChaosPolicy, [number, number]> = { typical: [55, 99.5], aggressive: [50, 97] };

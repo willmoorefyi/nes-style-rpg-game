@@ -1,5 +1,5 @@
 /**
- * QOL 2026-12-03: every spell list is in level order (then spells.yaml's FF1 order within a level), so a spell maps to
+ * QOL 2026-12-03: every spell list is in level order (then the original's order, as in spells.yaml, within a level), so a spell maps to
  * its level's charges at a glance: SpellRegistry.compare / sortIds, used by the field Magic list, the battle spell
  * menu and the Status screen.
  */

@@ -12,7 +12,7 @@ export function openShopScene(game: Game, shopId: string): void {
     return;
   }
   if (shopData.closed) {
-    // pass EQ D-EQ8: a shop FF1 lacks; its keeper's line has been said and nothing opens
+    // pass EQ D-EQ8: a shop the original lacks; its keeper's line has been said and nothing opens
     console.info(`Shop ${shopId} is closed`);
     return;
   }

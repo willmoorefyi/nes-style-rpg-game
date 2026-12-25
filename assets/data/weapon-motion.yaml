@@ -115,6 +115,8 @@ idleHold:
 # steps, at most `maxTurn` degrees, then slid along its axis by up to `slide` native px (src/scenes/battle/weapon/groundRule.ts).
 # hw-weapons-v2: tolerance 4 (was 1): the user, 2026-12-12, on dips of 2-4 px below the ground: "totally fine", so the
 # rule no longer turns a weapon that barely dips.
+# Bead tf-iqn: a flail's taut whole sprite on a move's hit key takes the rule with tolerance 0 (groundRule.ts
+# `tautRule`): a taut chain 1 to 2 px under the soles read as a flail driven into the ground (the pendulum).
 groundRule:
   tolerance: 4
   maxTurn: 67.5
@@ -183,6 +185,21 @@ twoStick:
   coiled: [whip]
   step: 2
   hang: {forward: 6, drop: 3, clear: 9}
+  # RA-I-222: a flail on a move's keys (src/scenes/battle/weapon/chainSwing.ts). The whole taut flail shows on the
+  # hit key only; on the other keys and bridges the head trails the handle's turn since the frame before: it points
+  # the way the handle did `lag` angle steps (of 32) ago, pulled down by `sag`, on `chain` px of links; a handle
+  # that turned less than `minTurn` steps lets the head hang as at rest. Never below the ground line.
+  # `heads` (factory bead tf-yp5, 2026-12-24): per sheet class, per move frame, the hand-set angle index (of 32;
+  # 24 = straight down) the head points from the handle's tip, in place of the trailing one. The plague doctor's
+  # wind-up holds the handle back and down across the dark coat, and the trailing head lay over the coat's hem:
+  # straight down it hangs with its chain in the gap between the legs.
+  swing:
+    lag: 6
+    sag: 0.5
+    chain: 6
+    minTurn: 2
+    heads:
+      plague_doctor: {mv_censer_swing_k1: 24}
   tuck:
     frames: [ready, idle_b]
     classes:
@@ -1631,8 +1648,15 @@ holdGroups:
 # `object` group: an instrument held as it is drawn), a weapon of this group takes the fencer's guard instead of the
 # base rod's angle: `angles`, per animation, the 32-angle index its frames hold the weapon at (0: at the enemy, 8:
 # straight up; the fencer's READY is 4, its walk 29; a later animation wins a frame two of them play). The
-# instrument itself keeps the drawn hold; a staff stands upright by its own row.
+# instrument itself is held by its own row's `turn`; a staff stands upright by its own row.
+# `turn` (the user's choice, 2026-12-23, RA-I-223: an instrument is turned round in the fist, not redrawn): on a
+# class of `classes` whose base group is this row's, the class's one rod is held at the 32-angle index given on the
+# frames of `angles`' animations and on every frame (keys and bridges) of `moves`' attack moves, in place of the
+# drawn angle. 16 is level, away from the enemy; 24 straight down: at 19 or 20 the instrument's neck stays in the
+# front fist and its body lies back and down across the chest and belly, under the strumming hand. The walk, DEFEND,
+# the victory poses and the kneel keep the drawn carry.
 sharedRod:
+  object: {turn: {classes: [bard, virtuoso], angles: {idle: 20}, moves: {strum: 19, windmill_strum: 19}}}
   pole: {mid: 0.45, upright: [idle, walk, walk4], copy: [staff]}
   heavy: {mid: 0.2, guard: &guard {base: [object], angles: {walk: 29, walk4: 29, idle: 4}}}
   sword: {guard: *guard}
@@ -2531,7 +2555,8 @@ attackMoves:
         effects: [{step: 2, effect: whip}]
         place: held
   # The bard pair on the shared rod (one object rod: the instrument held by its neck; no copies). The strum (the
-  # virtuoso's windmill strum) in place with an instrument, a blunt hit at the target; the flourish cut on a dash
+  # virtuoso's windmill strum) in place with an instrument, a blunt hit at the target (on READY and the strum's
+  # frames the instrument lies back across the body: `sharedRod.object.turn`); the flourish cut on a dash
   # with a rapier or a knife. Any other weapon and bare hands play the flourish cut on the fencing group's grips.
   bard:
     fallback: flourish_cut

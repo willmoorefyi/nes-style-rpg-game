@@ -181,7 +181,7 @@ def selftest() -> int:
         f = root / "src.json"
         f.write_text(json.dumps(edited))
         run = subprocess.run([sys.executable, "-s", str(Path(B.__file__).resolve()), "--hash", "--src", str(f),
-                              "--closure"], env={"PYTHONHASHSEED": "1", "FFG_WORLD_LOCK_HELD": "1"},
+                              "--closure"], env={"PYTHONHASHSEED": "1", "TF_WORLD_LOCK_HELD": "1"},
                              capture_output=True, text=True, check=True)
         cl = json.loads(run.stdout)["_closure"]
         assert cl["pre"] == cl["post"] and "assets-src/tools/build_map.py" in cl["pre"], cl

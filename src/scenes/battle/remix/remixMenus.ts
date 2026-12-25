@@ -14,16 +14,15 @@ import type { RemixAbility } from '../../../types/remix.js';
 import { Menu } from '../../../ui/Menu.js';
 import { NES_FONT } from '../../../ui/NESFont.js';
 import type { Window } from '../../../ui/Window.js';
-import type { ActiveHeroMarker } from '../ActiveHeroMarker.js';
 import type { BattleDisplayManager } from '../BattleDisplayManager.js';
-import type { BattleFieldTargeting } from '../BattleFieldTargeting.js';
+import { HeroAim, type AimHost } from './remixAim.js';
 import { AbilityMenu, abilityLabel, abilityVerb, listedAbilities, type AbilityFlowHost } from './remixAbilityMenu.js';
 import { BattleListMenus, canOpenItems, canOpenSpells } from '../BattleListMenus.js';
 import { PANEL_FONT, type BattleSceneConfig } from '../BattleSceneTypes.js';
 import { NOTICE_FRAMES, holdFrames } from '../battleTiming.js';
 
 export type MenuState = 'closed' | 'command' | 'side' | 'target' | 'spell_ui' | 'item_ui' | 'ability_ui' | 'notice';
-/** The commands on the root menu's side keys, as in FF6: left offers Row, right offers Defend. */
+/** The commands on the root menu's side keys, as in the 16-bit sequels: left offers Row, right offers Defend. */
 export type SideCommand = 'row' | 'defend';
 /** Frames after the menu opens during which confirm is ignored (a press meant for the hero before). */
 export const MENU_CONFIRM_GUARD = 10;
@@ -31,7 +30,7 @@ const TITLE_PITCH = 40;
 const HINT_Y = 196;   // under the four rows, inside the command window
 const DIM = 0x8888aa;
 
-export interface MenuHost {
+export interface MenuHost extends AimHost {
   machine: RemixBattleMachine;
   config: BattleSceneConfig;
   spells: SpellData[];
@@ -40,8 +39,6 @@ export interface MenuHost {
   commandWindow: Window;
   listWindow: Window;
   display: BattleDisplayManager;
-  targeting: BattleFieldTargeting;
-  activeHero: ActiveHeroMarker;
   /** A one-off line ("Silenced."), or null to take it down. */
   notice(text: string | null): void;
 }
@@ -62,9 +59,11 @@ export class RemixMenus {
   private readonly abilityList: AbilityMenu;
   private readonly abilityFlow: AbilityFlowHost;
   private readonly lists: BattleListMenus;
+  private readonly cursor: HeroAim;
 
   constructor(private readonly host: MenuHost) {
     const { commandWindow: w, machine, config } = host;
+    this.cursor = new HeroAim(host);
     this.title = new BitmapText({ text: '', style: { fontFamily: NES_FONT, fontSize: PANEL_FONT, fill: 0xffff88 } });
     this.title.position.set(w.contentX, w.contentY);
     this.menu = new Menu({
@@ -142,7 +141,7 @@ export class RemixMenus {
         if (input.isJustPressed('confirm') && this.hero && this.side) this.submit({ type: this.side, actorId: this.hero });
         else if (input.isJustPressed('cancel') || input.isJustPressed(this.side === 'row' ? 'right' : 'left')) this.offer(null);
         break;
-      case 'target': this.host.targeting.updateFieldTargeting(); this.host.targeting.updateTargetVisuals(); break;
+      case 'target': this.cursor.update(); break;
       case 'spell_ui': this.lists.updateSpells(input); break;
       case 'item_ui': this.lists.updateItems(input); break;
       case 'ability_ui': this.abilityList.update(input); break;
@@ -157,7 +156,7 @@ export class RemixMenus {
   close(): void {
     this.lists.closeAll();
     this.abilityList.close();
-    this.host.targeting.clearTargetArrow();
+    this.cursor.drop();
     if (this.phase === 'notice') this.host.notice(null);
     this.title.visible = this.menu.visible = this.hint.visible = this.sideRow.visible = false;
     this.side = null;
@@ -202,11 +201,9 @@ export class RemixMenus {
     else if (value === 'run') this.submit({ type: 'run', actorId: id });
   }
 
-  /** The target cursor (the active hero's arrow hides while it is up, as in Classic). */
+  /** The target cursor (remixAim.ts). */
   private aim(isParty: boolean, revive: boolean, onConfirm: (targetId: string) => void, onCancel: () => void, initialId?: string): void {
-    const done = (f: () => void): void => { this.host.activeHero.setArrowVisible(true); f(); };
-    this.host.activeHero.setArrowVisible(false);
-    if (this.host.targeting.enterFieldTargeting(isParty, revive, (id) => done(() => onConfirm(id)), () => done(onCancel), initialId)) this.phase = 'target';
+    if (this.cursor.start(this.hero, isParty, revive, onConfirm, onCancel, initialId)) this.phase = 'target';
   }
 
   /** Show one side command in place of the list (confirm takes it; cancel or the other direction returns), or the list again. */

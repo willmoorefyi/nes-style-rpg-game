@@ -1,7 +1,7 @@
 /**
  * Pass CG-5 (docs/CLASSIC_GAPS_PLAN.md 8): the cutscene `music` step plays its track through the host's `music`; a
  * host without it skips the step; the registry refuses a music step without a track; the bridge cutscene plays the
- * opening theme (FF1's bridge scene).
+ * opening theme (the original's bridge scene).
  */
 import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';

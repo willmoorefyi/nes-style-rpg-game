@@ -35,7 +35,7 @@ from a1 import world_a1_pins as P  # noqa: E402
 from world_sites_all import CSA1, CSW  # noqa: E402,F401  (pass CS: the Classic sites' world doors, by region)
 from world_api import (BARRIERS, CANOE_BARRIERS, DOCKS_ALLOWED, EXEMPT_CAP, G2_MIN, LAND_TARGET,  # noqa: E402
                           NORTH_REGIONS, REGIONS, SEA_CLASS, SEAM_MARGIN, TAIGA_MIN)
-from worldgen import (bundle, compose, gates, gates_berths, gates_canoe, gates_ff1, gates_fords, gates_hike, gates_ranges,  # noqa: E402
+from worldgen import (bundle, compose, gates, gates_berths, gates_canoe, gates_orig, gates_fords, gates_hike, gates_ranges,  # noqa: E402
                       gates_reach, gates_route, gates_sites, gates_wrap,
                       hikes, metrics, owners, prewalk, spots)
 from world_specs.common import hike  # noqa: E402
@@ -43,8 +43,8 @@ from worldgen import spec as S  # noqa: E402
 
 CHECKS = ("world", "basins", "docks", "walls", "barriers", "routes", "north", "landings", "straits", "prewalk", "act1",
           "walks", "detours", "pins", "coverage", "canoe_gates", "gorges", "relations", "duergar_south", "hikes",
-          "dock_towns", "taiga_share", "wrap", "ff1_legs", "approaches", "fords", "ranges", "berths", "sites",
-          "sites_basins")  # sites, sites_basins: pass CS (worldgen/gates_sites.py); berths: PT3 R4 (Rev 2.1); ranges: PT3 R3; fords: PT3 R2; ff1_legs: pass S1 (STEPS_FF1_PLAN 3.3); dock_towns and the five before it: NW2 (docs/NW2_EDITS_PLAN.md 8), over
+          "dock_towns", "taiga_share", "wrap", "orig_legs", "approaches", "fords", "ranges", "berths", "sites",
+          "sites_basins")  # sites, sites_basins: pass CS (worldgen/gates_sites.py); berths: PT3 R4 (Rev 2.1); ranges: PT3 R3; fords: PT3 R2; orig_legs: pass S1 (STEPS_ORIG_PLAN 3.3); dock_towns and the five before it: NW2 (docs/NW2_EDITS_PLAN.md 8), over
                                          # declared records only; taiga_share: NW2-T (D-NW2-8)
 
 
@@ -116,7 +116,7 @@ def run_checks(g, meta, b, doc, ent_map, sp, sp_err, blocked) -> dict:
             "dock_towns": prewalk.dock_towns(g, meta, ent_map),
             "taiga_share": metrics.taiga_share(g, meta["region"], REGIONS, NORTH_REGIONS, TAIGA_MIN),
             "wrap": gates_wrap.wrap_check(g, meta, SEAM_MARGIN),   # WR: the torus (docs/WORLD_WRAP_PLAN.md 6.1)
-            "ff1_legs": gates_ff1.ff1_legs(g, meta, doc["transitions"]),
+            "orig_legs": gates_orig.orig_legs(g, meta, doc["transitions"]),
             "approaches": gates_route.approaches(g, meta, b, doc["transitions"]),   # pass S1 5.3.5 (D-S13)
             "fords": gates_fords.fords(g, meta),
             "ranges": gates_ranges.ranges(g, meta["range_zone"], gates_ranges.route_cells(meta)),

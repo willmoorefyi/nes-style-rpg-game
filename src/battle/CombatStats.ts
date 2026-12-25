@@ -4,13 +4,13 @@ import type { WeaponRule } from '../types/classic.js';
 import type { EnemyInstance } from './BattleStateMachine.js';
 
 /**
- * FF1 combat numbers for party members and enemies (pure; no PixiJS). The battle formulas in
+ * The original's combat numbers for party members and enemies (pure; no PixiJS). The battle formulas in
  * `DamageFormula` read these. Missing data fields default to 0, except enemy hits (1) and crit (1).
  */
 
 const ARMOUR_SLOTS: EquipmentSlot[] = ['armor', 'shield', 'helmet', 'hands'];
 const ALL_SLOTS: EquipmentSlot[] = ['weapon', ...ARMOUR_SLOTS];
-/** FF1 base evade before agility and armour weight. */
+/** The original's base evade before agility and armour weight. */
 export const BASE_EVADE = 48;
 
 function grown(g: ClassGrowth | undefined, level: number): number {
@@ -25,16 +25,46 @@ export type MemberView = Pick<Character, 'baseStats' | 'level' | 'classData' | '
 
 /** `c` with `item` in `slot` (null: the slot emptied); `c` itself is not changed. */
 export function withEquipped(c: MemberView, slot: EquipmentSlot, item: ItemData | null): MemberView {
+  return { ...viewOf(c), getEquipped: (s: EquipmentSlot) => (s === slot ? item : c.getEquipped(s)) };
+}
+
+/** A plain view of `c` (a `Character`'s accessors and methods read through, so a field can be replaced). */
+function viewOf(c: MemberView): MemberView {
   return {
     baseStats: c.baseStats,
     level: c.level,
     classData: c.classData,
-    getEquipped: (s: EquipmentSlot) => (s === slot ? item : c.getEquipped(s)),
+    getEquipped: (s: EquipmentSlot) => c.getEquipped(s),
     getBuffAmount: (stat: string) => c.getBuffAmount(stat),
   };
 }
 
-/** A class with `unarmedMartial: true` in classes.yaml (FF1 Black Belt / Master). */
+/**
+ * Plan E13 of docs/REMIX_ATTACK_PLAN.md (D-RX36): what `get` returns for a member's off-hand strike, or null when it
+ * has none. The two hands are swapped: the second weapon (the shield slot of a two-weapon class) is the `weapon`, so
+ * its own attack, hit, crit, traits and the class's rule for its family apply (D-RG10), and the main-hand weapon is
+ * still worn. None for a class without `offhandStrike` (every Classic record) or with no weapon in that slot (the fan).
+ */
+export function offhandEquipped(c: Pick<MemberView, 'classData' | 'getEquipped'>): ((slot: EquipmentSlot) => ItemData | null) | null {
+  const second = c.getEquipped('shield');
+  if (c.classData.offhandStrike === undefined || second?.type !== 'weapon') return null;
+  return (slot) => (slot === 'weapon' ? second : slot === 'shield' ? c.getEquipped('weapon') : c.getEquipped(slot));
+}
+
+/** Plan E13: the attack of the off hand's strike under its factor (0: no second strike). */
+export function offhandAttack(c: MemberView): number {
+  const getEquipped = offhandEquipped(c);
+  return getEquipped ? Math.floor(partyAttack({ ...viewOf(c), getEquipped }) * (c.classData.offhandStrike ?? 0)) : 0;
+}
+
+/** Both hands' attack, for a comparison outside battle (the Equip screen, the shop): the Fight's first strike plus
+ *  the off hand's. Equal to `partyAttack` for a one-weapon member. `dual` false: the Fight's move is not a
+ *  `place: dual` one (the caller's knowledge, `fightIsDual` of src/data/attackMoves.ts), so the off hand does not strike. */
+export function fightAttack(c: MemberView, dual = true): number {
+  return partyAttack(c) + (dual ? offhandAttack(c) : 0);
+}
+
+/** A class with `unarmedMartial: true` in classes.yaml (the original's Black Belt / Master). */
 function isMartial(c: MemberView): boolean {
   return c.classData.unarmedMartial === true;
 }
@@ -106,10 +136,10 @@ export function partyHits(c: MemberView): number {
   return hitsUnder(isUnarmedMartial(c) ? hits * 2 : hits, c.getBuffAmount(HIT_MULT));
 }
 
-/** The battle buff FAST and SLOW write (FF1's hit multiplier, facts "Buffs/debuffs"): +1 per FAST, -1 per SLOW. */
+/** The battle buff FAST and SLOW write (the original's hit multiplier, facts "Buffs/debuffs"): +1 per FAST, -1 per SLOW. */
 export const HIT_MULT = 'hitMult';
 
-/** FF1's hit multiplier on a hit count: 1 by default, 2 under FAST (never more), 0 under SLOW; always at least one hit. */
+/** The original's hit multiplier on a hit count: 1 by default, 2 under FAST (never more), 0 under SLOW; always at least one hit. */
 export function hitsUnder(hits: number, buff: number): number {
   return Math.max(1, hits * Math.min(2, Math.max(0, 1 + buff)));
 }

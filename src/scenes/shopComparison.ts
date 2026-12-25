@@ -1,10 +1,11 @@
 import type { EquipmentSlot, ItemData } from '../types/index.js';
-import { partyAbsorb, partyAttack, partyHits, withEquipped, type MemberView } from '../battle/CombatStats.js';
+import { partyAbsorb, partyHits, withEquipped, type MemberView } from '../battle/CombatStats.js';
+import { fightMoves, previewAttack, type FightMoves } from './fightPreview.js';
 
 /** One member's before/after numbers for a piece of equipment in the shop. */
 export interface EquipComparison {
   label: 'ATK' | 'DEF';
-  /** The battle number now: `partyAttack` for a weapon, `partyAbsorb` for armour. */
+  /** The battle number now: `previewAttack` for a weapon (both hands of a two-weapon member on a dual move), `partyAbsorb` for armour. */
   now: number;
   /** The same number with the item equipped in `slot`. */
   next: number;
@@ -13,18 +14,22 @@ export interface EquipComparison {
   /** Hits per attack now and with the item (weapons only). */
   nowHits?: number;
   nextHits?: number;
+  /** A weapon taken in the off hand (Remix): the absorb change of what it replaces there, when there is one. */
+  defDiff?: number;
 }
 
 /**
- * The shop's comparison, on the battle formulas (FF1 `CombatStats`), so a Monk's unarmed attack and double hits, or
- * his absorb without body armour, are compared as they really fight.
+ * The shop's comparison, on the battle formulas (the original's `CombatStats`), so a Monk's unarmed attack and double hits, or
+ * his absorb without body armour, are compared as they really fight. `motion`: the attack moves (the loaded data).
  */
-export function compareEquip(c: MemberView, item: ItemData, slot: EquipmentSlot): EquipComparison {
+export function compareEquip(c: MemberView, item: ItemData, slot: EquipmentSlot, motion: FightMoves = fightMoves()): EquipComparison {
   const after = withEquipped(c, slot, item);
   if (item.type === 'weapon') {
-    const now = partyAttack(c);
-    const next = partyAttack(after);
-    return { label: 'ATK', now, next, diff: next - now, nowHits: partyHits(c), nextHits: partyHits(after) };
+    const now = previewAttack(c, motion);   // plan E13: a second weapon's strike counts on a dual move
+    const next = previewAttack(after, motion);
+    const cmp: EquipComparison = { label: 'ATK', now, next, diff: next - now, nowHits: partyHits(c), nextHits: partyHits(after) };
+    const defDiff = slot === 'weapon' ? 0 : partyAbsorb(after) - partyAbsorb(c);
+    return defDiff ? { ...cmp, defDiff } : cmp;
   }
   const now = partyAbsorb(c);
   const next = partyAbsorb(after);

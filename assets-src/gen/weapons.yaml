@@ -1,4 +1,4 @@
-# Pass HW (docs/HERO_WEAPON_PLAN.md 2.5): every FF1 weapon's overlay sprite: its drawn shape and its recolour.
+# Pass HW (docs/HERO_WEAPON_PLAN.md 2.5): the overlay sprite of every weapon of the original: its drawn shape and its recolour.
 # Read by gen/weapon_cut.py (the weapons_ai stage). `shape` names a cut of gen/weapon_shapes.yaml; a shape not drawn
 # yet falls back to its family stand-in (`stand_in`, logged, `standIn: true` in the atlas). `ramp` recolours the
 # shape's metal (its low-saturation, non-outline colours, by luma rank) onto a ramp of RAMPS in weapon_cut.py;
@@ -160,7 +160,7 @@ weapons:
   rowan_staff: {shape: rowan_staff, envelope: staff, length: staff}
   judgement_staff: {shape: judgement_staff, length: staff}   # the staff's length and grip; the scales head is taller than the envelope allows
   # pass RW (docs/REMIX_GEAR_PLAN.md 14): the harpoons and flasks (sheet w30) and the off-hand pieces a move shows as
-  # a weapon: instruments and tomes (w28), tools (w29), fans (w29b)
+  # a weapon: instruments and tomes (w28), tools (w29c since RA-I-225; were w29), fans (w29b)
   fishing_harpoon: {shape: fishing_harpoon}
   whalers_harpoon: {shape: whalers_harpoon}
   leviathan_spine: {shape: leviathan_spine}

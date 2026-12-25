@@ -173,22 +173,22 @@ def _lock_case() -> int:
     """Hold the lock here; a child that wants it prints the waiting line and exits 3 at its (short) timeout."""
     child = ("import sys; sys.path.insert(0, %r); from terrain.region import world_lock\n"
              "with world_lock():\n    print('got it')\n") % str(Path(__file__).resolve().parent.parent)
-    env = {k: v for k, v in os.environ.items() if k != "FFG_WORLD_LOCK_HELD"}
-    env["FFG_WORLD_LOCK_TIMEOUT"] = "1"
-    held = os.environ.get("FFG_WORLD_LOCK_HELD") == "1"
+    env = {k: v for k, v in os.environ.items() if k != "TF_WORLD_LOCK_HELD"}
+    env["TF_WORLD_LOCK_TIMEOUT"] = "1"
+    held = os.environ.get("TF_WORLD_LOCK_HELD") == "1"
     if held:                                       # inside a locked compile: the child would really wait for us
-        os.environ.pop("FFG_WORLD_LOCK_HELD")
+        os.environ.pop("TF_WORLD_LOCK_HELD")
     try:
         with world_lock():
             out = subprocess.run([sys.executable, "-I", "-c", child], env=env, capture_output=True, text=True,
                                  timeout=60)
     finally:
         if held:
-            os.environ["FFG_WORLD_LOCK_HELD"] = "1"
+            os.environ["TF_WORLD_LOCK_HELD"] = "1"
     assert out.returncode == 3, (out.returncode, out.stdout, out.stderr)
     assert "waiting for the world-compile lock" in out.stdout and "holder pid" in out.stdout, out.stdout
     assert f"holder pid {os.getpid()}" in out.stdout, out.stdout
-    env["FFG_WORLD_LOCK_HELD"] = "1"               # a child of a holder skips the lock
+    env["TF_WORLD_LOCK_HELD"] = "1"               # a child of a holder skips the lock
     out = subprocess.run([sys.executable, "-I", "-c", child], env=env, capture_output=True, text=True, timeout=60)
     assert out.returncode == 0 and "got it" in out.stdout, (out.returncode, out.stdout, out.stderr)
     print(f"lock: OK (a second compile waits, then exits 3 after its timeout; {LOCK_PATH})")

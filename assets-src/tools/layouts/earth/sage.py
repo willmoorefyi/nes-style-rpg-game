@@ -1,6 +1,6 @@
 """Sarda's cave on the coast beyond the western range (docs/WORLD_PLAN.md 4.0.1 small sites, 4.3; ERT-O) ->
 assets-src/maps/sage-cave.yaml. One 20x28 map: the hermit Sarda and his two pupils in a room at the top of a
-winding tide passage (pass S1, S1-4b: FF1's walk in, 41-55 steps). Once VAMPIRE_DEFEATED is set his
+winding tide passage (pass S1, S1-4b: the original's walk in, 41-55 steps). Once VAMPIRE_DEFEATED is set his
 cutscene `ert_sarda_rod` gives the `rod` (ERT_O_ROD_GIVEN); the flag check is non-load-bearing (6.3 GT-16: the cave is
 behind the giant, who needs the ruby, which needs the vampire).
 

@@ -1,16 +1,47 @@
 {
   "music": {
-    "overworld": "assets/audio/music/overworld.ogg",
-    "battle": "assets/audio/music/battle.ogg",
-    "boss": "assets/audio/music/boss.ogg",
+    "overworld": {
+      "path": "assets/audio/music/overworld.ogg",
+      "loopStart": 4.285714
+    },
+    "battle": {
+      "path": "assets/audio/music/battle.ogg",
+      "loopStart": 5.853651
+    },
+    "battle_remix": {
+      "path": "assets/audio/music/battle_remix.ogg",
+      "loopStart": 2.727279
+    },
+    "boss": {
+      "path": "assets/audio/music/boss.ogg",
+      "loopStart": 6.315782
+    },
+    "fiend": {
+      "path": "assets/audio/music/fiend.ogg",
+      "loopStart": 6.4
+    },
+    "chaos": {
+      "path": "assets/audio/music/chaos.ogg",
+      "loopStart": 14.545465
+    },
+    "chaos_final": {
+      "path": "assets/audio/music/chaos_final.ogg",
+      "loopStart": 11.162789
+    },
     "town": "assets/audio/music/town.ogg",
+    "town_elf": "assets/audio/music/town_elf.ogg",
+    "town_blight": "assets/audio/music/town_blight.ogg",
+    "town_far": "assets/audio/music/town_far.ogg",
     "dungeon": "assets/audio/music/dungeon.ogg",
     "victory": "assets/audio/music/victory.ogg",
     "gameover": "assets/audio/music/gameover.ogg",
     "title": "assets/audio/music/title.ogg",
     "shop": "assets/audio/music/shop.ogg",
     "ship": "assets/audio/music/ship.ogg",
-    "airship": "assets/audio/music/airship.ogg",
+    "airship": {
+      "path": "assets/audio/music/airship.ogg",
+      "loopStart": 6.315782
+    },
     "menu": "assets/audio/music/menu.ogg",
     "cave": "assets/audio/music/cave.ogg",
     "volcano": "assets/audio/music/volcano.ogg",
@@ -18,8 +49,19 @@
     "temple": "assets/audio/music/temple.ogg",
     "sky": "assets/audio/music/sky.ogg",
     "past": "assets/audio/music/past.ogg",
-    "opening": "assets/audio/music/opening.ogg",
-    "ending": "assets/audio/music/ending.ogg"
+    "opening": {
+      "path": "assets/audio/music/opening.ogg",
+      "loopStart": 10.434785
+    },
+    "ending": "assets/audio/music/ending.ogg",
+    "inn": "assets/audio/music/inn.ogg",
+    "keyitem": "assets/audio/music/keyitem.ogg",
+    "site_grave": "assets/audio/music/site_grave.ogg",
+    "site_wild": "assets/audio/music/site_wild.ogg",
+    "site_works": "assets/audio/music/site_works.ogg",
+    "sad": "assets/audio/music/sad.ogg",
+    "tension": "assets/audio/music/tension.ogg",
+    "crystal": "assets/audio/music/crystal.ogg"
   },
   "sfx": {
     "cursor-move": "assets/audio/sfx/cursor-move.ogg",

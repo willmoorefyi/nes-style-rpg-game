@@ -23,10 +23,12 @@ import { headOf } from './texturePixels.js';
 import type { StatusFx } from './index.js';
 import { colossusAt, colossusStatusAnchor } from '../colossus/colossusProxy.js';
 import { heroBounds } from '../heroBody.js';
+import { isMirrored } from '../fieldMirror.js';
 
 /** Frames an overlay takes to fade out after its status ends. */
 export const STATUS_FADE_FRAMES = 12;
-/** Screen px from a hero's head to its first icon (the icons sit behind the head). */
+/** Screen px from a hero's head to its first icon (the icons sit behind the head: on the side away from the enemies
+ *  it faces, so to the left of a hero that stands mirrored, ruling R5). */
 const PARTY_ICON_DX = 28;
 
 /** What the overlays read from the battle display. */
@@ -179,7 +181,7 @@ export class BattleStatusFx implements StatusFx {
       const plated = a.side === 'enemy' && colossusAt(sprite) && a.icons.length > 0 ? colossusRow(a.icons, anchor.head.x, anchor.head.y) : null;
       this.plate(a, plated?.plate ?? null);
       if (plated) draws.push(...plated.draws);
-      else if (a.side === 'party') draws.push(...iconDraws(a.icons, anchor.head.x + PARTY_ICON_DX + row / 2, anchor.head.y + ICON_PX + ICON_LIFT));
+      else if (a.side === 'party') draws.push(...iconDraws(a.icons, anchor.head.x - anchor.facing * (PARTY_ICON_DX + row / 2), anchor.head.y + ICON_PX + ICON_LIFT));
       else draws.push(...iconDraws(a.icons, anchor.head.x, anchor.head.y - ICON_LIFT));
       a.batch.render(draws);
     }
@@ -206,7 +208,8 @@ export class BattleStatusFx implements StatusFx {
     const box: FxBox = { x: tl.x + b.width * 0.15, y: tl.y + b.height * 0.33, w: b.width * 0.7, h: b.height * 0.62 };
     const h = sprite instanceof Sprite ? headOf(stoneTextures.coloured(sprite.texture)) : null;
     const head = h ? this.toLocal(sprite, h.x, h.y) : { x: box.x + box.w / 2, y: box.y };
-    return { head, box, facing: side === 'enemy' ? 1 : -1 };
+    // the side the actor faces on screen: an enemy the right, a hero the left; a mirrored actor (R5) the other
+    return { head, box, facing: (side === 'enemy') !== isMirrored(sprite) ? 1 : -1 };
   }
 
   private toLocal(sprite: Container, x: number, y: number): { x: number; y: number } {

@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { FULL_KIT, KITS, START_KIT, UPGRADED_PARTY, ZONE_TABLES, bossWinRate, floorRun, makeMember, makeParty } from '../helpers/balanceData.js';
 
 /**
- * The literals balanceData.ts held before F0, as pass EQ (docs/EQUIP_FF1_PLAN.md D-EQ12) changed them: FF1 Cornelia
+ * The literals balanceData.ts held before F0, as pass EQ (docs/EQUIP_ORIG_PLAN.md D-EQ12) changed them: the original's Cornelia
  * sells no Wooden Shield and no Cap, so the Fighter starts without the shield and `full` keeps the temple chest's one
  * Cap on the Fighter as `found`.
  */
@@ -63,6 +63,6 @@ describe('pass W balance helpers (QUEST_PLAN 4.4: bossWinRate, floorRun)', () =>
 
   it('the upgraded party equips the late kits', () => {
     expect(makeParty(30, 'w_s28', true, UPGRADED_PARTY).map((c) => c.getEquipped('weapon')?.id))
-      .toEqual(['dragon_claw', 'katana', 'thor_hammer', 'cat_claw']);   // pass EQ: FF1 jobs, rank ATK, hit, crit; CG-2: the Ninja's Sky Castle Katana
+      .toEqual(['dragon_claw', 'katana', 'thor_hammer', 'cat_claw']);   // pass EQ: the original's jobs, rank ATK, hit, crit; CG-2: the Ninja's Sky Castle Katana
   });
 });

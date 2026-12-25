@@ -1,5 +1,5 @@
 /**
- * The curve model's walk as a timeline (pass S1, docs/STEPS_FF1_PLAN.md 3.4, 5.5): `curveOf(ctx, { trace })` records
+ * The curve model's walk as a timeline (pass S1, docs/STEPS_ORIG_PLAN.md 3.4, 5.5): `curveOf(ctx, { trace })` records
  * it, and `replayCurve` re-derives every stage's point, fights and start gold from it for any per-stage `grind` and
  * any per-cell / per-map weighting, without re-routing (the routes do not depend on grind). With the identity
  * weighting and quest.yaml's grinds the replay equals `curveOf` (tests/progression/curveReplay.test.ts).

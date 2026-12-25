@@ -255,7 +255,7 @@ describe('pass RE1: the wired traits', () => {
     expect(rolls).toBe(0);   // a classic weapon draws nothing
   });
 
-  it('the Remix debug scenarios: every listed piece exists in the Remix world and fits its member, one per slot', () => {
+  it('the Remix debug scenarios: every listed piece exists in the Remix world and fits its member, one per slot (a two-weapon class: a second weapon in its off hand)', () => {
     RemixWorld.apply('remix');
     type Scenario = { id: string; gameMode?: string; party: Array<{ class: string; name: string; level?: number; equipment?: string[] }> };
     const scenarios = (read<Scenario[] | { scenarios: Scenario[] }>('assets/data/debug-scenarios.yaml'));
@@ -268,7 +268,9 @@ describe('pass RE1: the wired traits', () => {
         const item = ItemRegistry.getItem(id);
         expect(item, `${s.id}: ${id}`).toBeDefined();
         expect(c.canEquip(item!), `${s.id}: ${m.name} (${m.class}) can't use ${id}`).toBe(true);
-        const slot = item!.slot ?? (item!.type === 'weapon' ? 'weapon' : 'armor');
+        const own = item!.slot ?? (item!.type === 'weapon' ? 'weapon' : 'armor');
+        // task T2: a two-weapon class's second weapon is worn in its off-hand (shield) slot
+        const slot = own === 'weapon' && slots.has('weapon') && c.canEquipIn('shield', item!) ? 'shield' : own;
         expect(slots.has(slot), `${s.id}: ${m.name} has two items for ${slot}`).toBe(false);
         slots.add(slot);
       }

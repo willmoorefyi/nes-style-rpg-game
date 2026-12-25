@@ -50,7 +50,7 @@ describe('retargetIfDead', () => {
   });
 });
 
-describe('calculateRunChance (FF1 base, B9 cap and pack penalty)', () => {
+describe('calculateRunChance (the original\'s base, B9 cap and pack penalty)', () => {
   it('is min(0.75, luck / (level + 16)) − 0.05 per living enemy past the first', () => {
     expect(calculateRunChance(15, 1, 1)).toBeCloseTo(0.75); // 15/17 capped
     expect(calculateRunChance(18, 2, 3)).toBeCloseTo(0.65); // 18/18 capped, two extra enemies

@@ -2,7 +2,7 @@ import type { CharacterClassData, CharacterSaveData, EquipmentSlot, ItemData, St
 import { ClassRegistry } from '../data/ClassRegistry.js';
 import { ItemRegistry } from '../data/ItemRegistry.js';
 import { StatusTracker, type StatusEffect } from '../battle/StatusEffects.js';
-import { equipClassOf, slotOf } from './EquipmentRules.js';
+import { equipClassOf, fitsOffhand, OFFHAND_SLOT, slotOf } from './EquipmentRules.js';
 import { maxChargesFor, SPELL_LEVELS } from './SpellCharges.js';
 import { poolCasts, poolCost, poolMax } from './magicPool.js';
 import { levelForXp, MAX_LEVEL, xpToReach } from './ExperienceTable.js';
@@ -52,7 +52,7 @@ export class Character {
 
   get classData(): CharacterClassData { return this._classData; }
 
-  /** Upgrade character to a new class. Heals to full HP per FF1 behavior. */
+  /** Upgrade character to a new class. Heals to full HP per the original's behavior. */
   upgrade(newClassData: CharacterClassData): void {
     this._classData = newClassData;
     this._currentHp = this.maxHp;
@@ -90,7 +90,7 @@ export class Character {
 
   get maxHp(): number { return this.baseStats.hp + gearBonus(this, 'hp'); }
 
-  /** `attack` is the battle number (FF1 `partyAttack`); `defense` is the armour sum plus buffs. */
+  /** `attack` is the battle number (the original's `partyAttack`); `defense` is the armour sum plus buffs. */
   get stats(): StatBlock & { attack: number; defense: number } {
     let defense = this.getBuffAmount('defense');
     for (const item of this.equipment.values()) defense += item?.stats?.defense ?? 0;
@@ -102,7 +102,7 @@ export class Character {
   }
 
   /**
-   * True if this class may use the item: `usableBy` names FF1's 12 classic classes (pass EQ D-EQ3), a copy class
+   * True if this class may use the item: `usableBy` names the original's 12 classic classes (pass EQ D-EQ3), a copy class
    * equips as its `copyOf` source (D-EQ4), and an upgraded class also keeps its base class's gear.
    */
   canEquip(item: ItemData): boolean {
@@ -113,9 +113,10 @@ export class Character {
     return item.usableBy.includes(equipClassOf(this.classData)) || (!!inherited && item.usableBy.includes(inherited));
   }
 
-  /** True if this class may use the item and the item fits `slot` (a cap is never body armour). */
+  /** True if this class may use the item and the item fits `slot` (a cap is never body armour); a two-weapon class
+   *  (Remix, task T2) also holds a weapon of its off-hand families in the shield slot. */
   canEquipIn(slot: EquipmentSlot, item: ItemData): boolean {
-    return this.canEquip(item) && slotOf(item) === slot;
+    return this.canEquip(item) && (slotOf(item) === slot || (slot === OFFHAND_SLOT && fitsOffhand(this.classData, item)));
   }
 
   /** Equip `item` in `slot`. Returns the item it replaced (or null), or false if refused. */
@@ -142,7 +143,7 @@ export class Character {
       leveledUp = true;
     }
     if (leveledUp) {
-      // FF1: a level-up adds the max-HP gain, it doesn't heal fully (a KO'd member stays down)
+      // The original: a level-up adds the max-HP gain, it doesn't heal fully (a KO'd member stays down)
       if (this._currentHp > 0) this.currentHp = this._currentHp + this.maxHp - hpBefore;
       this.mp = this.mp + this.maxMp - mpBefore;
       // current charges rise by however much the max rose
@@ -154,12 +155,12 @@ export class Character {
     return leveledUp;
   }
 
-  /** Total XP to reach the next level (FF1 table). */
+  /** Total XP to reach the next level (the original's table). */
   xpForNextLevel(): number {
     return xpToReach(this._level + 1);
   }
 
-  /** Casts left at `level`: FF1's charges, or what the pool pays for. */
+  /** Casts left at `level`: the original's charges, or what the pool pays for. */
   getSpellCharges(level: number): number {
     const pool = this._classData.mp;
     return pool ? poolCasts(pool, level, this.mp) : this.spellCharges[level - 1] ?? 0;
@@ -236,7 +237,7 @@ export class Character {
     this.tempResist.add(element);
   }
 
-  /** A battle resistance (AFIR, ARUB, WALL) or one of the worn armour's FF1 resistances (pass EQ 7.2). */
+  /** A battle resistance (AFIR, ARUB, WALL) or one of the worn armour's resistances from the original (pass EQ 7.2). */
   hasTempResist(element: string): boolean {
     if (this.tempResist.has(element)) return true;
     for (const item of this.equipment.values()) if (item?.resist?.includes(element)) return true;

@@ -88,9 +88,9 @@ describe('FIRE on the NW world (NW-R FIRE; fir_o_world)', () => {
     expect(euclid('fir_ice', 'fir_volcano')).toBeGreaterThanOrEqual(60);
   });
 
-  // pass S1 (5.3.5): FF1's approach rule gates crescent-volcano (118 steps, 100-136, round the basin's north),
+  // pass S1 (5.3.5): the original's approach rule gates crescent-volcano (118 steps, 100-136, round the basin's north),
   // superseding WORLD 6.1's 2.5 x Euclidean detour
-  it('crescent-volcano by canoe walks inside FF1\'s window (crescent-ice and ice-desert go by ship: proof (g))', () => {
+  it('crescent-volcano by canoe walks inside the original\'s window (crescent-ice and ice-desert go by ship: proof (g))', () => {
     const boat = steps(g, E.fir_crescent, paddle);
     expect(dist(boat, E.fir_volcano)).toBeGreaterThanOrEqual(99);
     expect(dist(boat, E.fir_volcano)).toBeLessThanOrEqual(136);
@@ -169,7 +169,7 @@ describe('FIRE on the NW world (NW-R FIRE; fir_o_world)', () => {
     for (const z of fire) {
       expect(z.name, z.id).toBe(old.get(z.id)!.name);
       expect(z.modes, z.id).toEqual(old.get(z.id)!.modes);
-      // pass CG-10: the rivers also roll FF1's Piranha (CARIBE); the frozen pass-W fixture predates it
+      // pass CG-10: the rivers also roll the original's Piranha (CARIBE); the frozen pass-W fixture predates it
       const enc = (z as unknown as { encounters: Array<{ groups: Array<{ id: string }> }> }).encounters
         .filter((e) => !e.groups.some((g) => g.id === 'piranha'));
       expect(enc, z.id).toEqual((old.get(z.id) as unknown as { encounters: unknown }).encounters);

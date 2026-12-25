@@ -12,7 +12,7 @@
 # world_api.BASIN_SEEDS, WORLD 3.4), nonLoadBearing ([{map, kind, at, reason}]), optional, milestones (an ordered
 # list of the stage's own flags).
 goal: CHAOS_DEFEATED
-# pass S1 (docs/STEPS_FF1_PLAN.md D-S5, variant M; user ruling 2026-11-28): the maps whose one exploration in the
+# pass S1 (docs/STEPS_ORIG_PLAN.md D-S5, variant M; user ruling 2026-11-28): the maps whose one exploration in the
 # curve model is their clear tour (every chest, stair and boss per section), not every walkable cell; S1-4a adds the
 # Marsh Cave, S1-4e the Waterfall cave and the Sea Shrine, S1-4f Mirage and the Sky Castle, S1-5 the Temple of the
 # Past's floors 2 and 5 (their S1-4g halls put Chaos's door at L41.8 when explored cell by cell; S1-5 decisions log)
@@ -30,7 +30,7 @@ stages:
     kit: arrive
     maps: [cornelia, cornelia-*, temple-of-fiends]
     zones: [overworld:temple_approach, overworld:east_pocket]
-    grind: 1.0    # pass S1-2: FF1's temple (583 cells at 8/256) explores to Garland's band; was 2.0
+    grind: 1.0    # pass S1-2: the original's temple (583 cells at 8/256) explores to Garland's band; was 2.0
     walk: []
     basins: {}
     nonLoadBearing:
@@ -46,10 +46,10 @@ stages:
       - {map: cornelia-castle-2f, kind: npc, at: [21, 8], stage: S0, element: "cornelia-castle-2f npc king needs PRINCESS_RESCUED removed", reason: "stage scope: the King's line to the builders is S1's; the full run catches it"}
       - {map: cornelia-castle-2f, kind: npc, at: [22, 8], stage: S0, element: "cornelia-castle-2f npc princess needs PRINCESS_RESCUED removed", reason: "stage scope: the princess's gift waits for S0's own rescue; the full run catches it"}
       - {map: temple-of-fiends, kind: transition, at: [17, 18], stage: S0, element: "temple-of-fiends transition to past-temple-1 flags removed", reason: "stage scope: the stair to the past is S29's; the full run catches it"}
-      # pass CG-2 (docs/CLASSIC_GAPS_PLAN.md 5): FF1's Mystic Key room, optional loot only
-      - {map: temple-of-fiends, kind: gate, at: [14, 12], reason: "the Mystic Key room holds optional loot (the Were and Rune Swords, FF1's)"}
-      # PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L2): FF1's locked treasury in Cornelia Castle
-      - {map: cornelia-castle, kind: gate, at: [40, 23], reason: "PT3-R2: the royal vault, FF1's Mystic Key treasury, holds optional loot (a Cabin, a Phoenix Down)"}
+      # pass CG-2 (docs/CLASSIC_GAPS_PLAN.md 5): the original's Mystic Key room, optional loot only
+      - {map: temple-of-fiends, kind: gate, at: [14, 12], reason: "the Mystic Key room holds optional loot (the Were and Rune Swords, the original's)"}
+      # PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L2): the original's locked treasury in Cornelia Castle
+      - {map: cornelia-castle, kind: gate, at: [40, 23], reason: "PT3-R2: the royal vault, the original's Mystic Key treasury, holds optional loot (a Cabin, a Phoenix Down)"}
     status: built
   # === A1-O (pass W: owned by A1-O) ===
   - id: S1
@@ -98,7 +98,7 @@ stages:
     kit: w_s7
     maps: []
     zones: []
-    grind: 1.0    # PT3 R5: the sea at 6/256 re-fit 1.5 -> 1.0 (the grind floor); pass S1-3: FF1's world (scale, chances, routes) re-fit 1.0 -> 1.5
+    grind: 1.0    # PT3 R5: the sea at 6/256 re-fit 1.5 -> 1.0 (the grind floor); pass S1-3: the original's world (scale, chances, routes) re-fit 1.0 -> 1.5
     walk: [matoya-cave:npc:matoya]
     entry: {map: overworld, at: a1_s_matoya}
     basins: {}
@@ -159,7 +159,7 @@ stages:
       # GT-6 and the generic NPC elements at Astos's cell: MARSH_GUARD_DEFEATED is redundant with the crown, which only
       # the Marsh Cave guard's victory gives (D-W14); his hideIf only clears the beaten boss off the dais
       - {map: western-keep-2f, kind: npc, at: [14, 7], reason: "the crown, which Astos also requires, is given only by the guard's victory (D-W14); hideIf only clears the beaten boss off his dais"}
-      # PT3-R2 (R1 table L4, L5): FF1's locked room, the two niches behind Mystic Key doors
+      # PT3-R2 (R1 table L4, L5): the original's locked room, the two niches behind Mystic Key doors
       - {map: western-keep-2f, kind: gate, at: [4, 5], reason: "PT3-R2: the reliquary niche holds optional loot (the Gold Armlet)"}
       - {map: western-keep-2f, kind: gate, at: [29, 5], reason: "PT3-R2: the armoury niche holds optional loot (a Hi-Potion)"}
     status: built
@@ -196,7 +196,7 @@ stages:
     kit: w_s8
     maps: [elfheim-castle, elfheim-castle-chamber]
     zones: []
-    grind: 2.0    # PT3 R5: the sea at 6/256 re-fit 1.5 -> 2.0; pass S1-3: FF1's world (scale, chances, routes) re-fit 1.0 -> 1.5
+    grind: 2.0    # PT3 R5: the sea at 6/256 re-fit 1.5 -> 2.0; pass S1-3: the original's world (scale, chances, routes) re-fit 1.0 -> 1.5
     # the sleeping prince takes the herb (his cutscene elf_prince_wakes gives the Mystic Key, PRINCE_AWAKE)
     walk: ["elfheim-castle-chamber:npc:elfheim_prince"]
     entry: {map: overworld, at: elf_s_elfheim, mode: walking, vehicles: [{type: ship, map: overworld, at: elf_s_port_ship}]}
@@ -236,7 +236,7 @@ stages:
     kit: w_s5
     maps: [marsh-cave-*]
     zones: [overworld:elf_fen]
-    grind: 5.0    # PT3 R5: the sea at 6/256 re-fit 5.5 -> 5.0; pass S1-4a: the Marsh Cave at FF1's size, explored by its tour (exploreTour), re-fit 2.0 -> 5.5
+    grind: 5.0    # PT3 R5: the sea at 6/256 re-fit 5.5 -> 5.0; pass S1-4a: the Marsh Cave at the original's size, explored by its tour (exploreTour), re-fit 2.0 -> 5.5
     # S5 needs the ship (it is what carries the party to Elfland), so the proofs start where S2 leaves it: on foot on
     # Pravoka's quay, the ship at the `a1_pravoka` dock (withheld, Elfland is out of reach). Then across the Aldi, down
     # B1's west stair and B2's stair to the barrow, and the bier (the guard's fight; `elf_d_crown` gives the crown)
@@ -249,7 +249,7 @@ stages:
       - {map: marsh-cave-b3, kind: patch, at: [7, 3], reason: "classic pass A: the bier patch only swaps its art (the crown taken); its cells are the bier's own Wall either way, so forcing it on changes no cell"}
       # the bier's hideIf only clears the taken crown off the bier; the fight itself is once (its flag)
       - {map: marsh-cave-b3, kind: npc, at: [7, 4], reason: "hideIf only clears the taken crown off the bier; the guard's fight is once by its flag MARSH_GUARD_DEFEATED"}
-      # PT3-R2 (R1 table L6): FF1's locked door at the bottom of B3
+      # PT3-R2 (R1 table L6): the original's locked door at the bottom of B3
       - {map: marsh-cave-b3, kind: gate, at: [26, 17], reason: "PT3-R2: the vault and the embalmers' room hold optional loot (a Cabin)"}
     status: built
   # === end ELF-D ===
@@ -265,7 +265,7 @@ stages:
     kit: w_s10
     maps: [dwarf-hall]
     zones: [overworld:ert_isthmus, overworld:ert_aldi, overworld:ert_sea, overworld:a1_north_sea, overworld:elf_sea]
-    grind: 11.0    # PT3 R5: the sea at 6/256 re-fit 16.0 -> 11.0; pass S1-4b: re-fit with the dwarf hall's re-layout 16.5 -> 16.0; S1-3: FF1's world (scale, chances, routes) re-fit 6.0 -> 16.5
+    grind: 11.0    # PT3 R5: the sea at 6/256 re-fit 16.0 -> 11.0; pass S1-4b: re-fit with the dwarf hall's re-layout 16.5 -> 16.0; S1-3: the original's world (scale, chances, routes) re-fit 6.0 -> 16.5
     # on foot at the hall's mouth, the ship moored at the dwarves' landing cove (the `ert_dwarf` dock)
     entry: {map: overworld, at: ert_s_dwarf, mode: walking, vehicles: [{type: ship, map: overworld, at: ert_s_dwarf_ship}]}
     walk: [overworld:warp:dwarf-hall, dwarf-hall:npc:ert_nerrick]
@@ -273,7 +273,7 @@ stages:
     # NW2-E: the hall is north of the canal, walled off from Matoya (duergar_range) and from Elfland (duergar_south),
     # so the ert_dwarf dock is load-bearing (GT-14 caught)
     nonLoadBearing:
-      # PT3-R2 (R1 table L7): FF1's big locked room, the strongroom's double Mystic Key door
+      # PT3-R2 (R1 table L7): the original's big locked room, the strongroom's double Mystic Key door
       - {map: dwarf-hall, kind: gate, at: [38, 17], reason: "PT3-R2: the strongroom holds optional loot (the Dragon Sword and ten consumables)"}
       - {map: dwarf-hall, kind: gate, at: [38, 18], reason: "PT3-R2: the strongroom holds optional loot (the Dragon Sword and ten consumables)"}
       # CS-3 (CS-L63): the canal blast's two site-door icons; each patch swaps art only (its cells stay rock under the
@@ -295,7 +295,7 @@ stages:
     kit: w_s12
     maps: [giant-tunnel, sage-cave]
     zones: [overworld:ert_badlands, overworld:ert_sarda_coast]
-    grind: 2.5    # classic pass B (CS-L240): 2.0 -> 2.5, the converted Cavern of Earth B1-B3 left S12 at L14.97 (band [15, 17]); grind-fit --fit S12: L15.09 (base 15.06); pass S1-4b: FF1's tunnel (8/256, the badlands table) and Sarda's cave re-fit 4.0 -> 2.0; S1-3: FF1's world (scale, chances, routes) re-fit 5.0 -> 4.0; QW2: 7.0 -> 5.0 (Sarda's cave moved to the south cape, a 42-step walk from the tunnel)
+    grind: 2.5    # classic pass B (CS-L240): 2.0 -> 2.5, the converted Cavern of Earth B1-B3 left S12 at L14.97 (band [15, 17]); grind-fit --fit S12: L15.09 (base 15.06); pass S1-4b: the original's tunnel (8/256, the badlands table) and Sarda's cave re-fit 4.0 -> 2.0; S1-3: the original's world (scale, chances, routes) re-fit 5.0 -> 4.0; QW2: 7.0 -> 5.0 (Sarda's cave moved to the south cape, a 42-step walk from the tunnel)
     # on foot at the tunnel's east mouth, the ship moored at Melmond's harbour (the `ert_melmond` dock)
     entry: {map: overworld, at: ert_s_giant, mode: walking, vehicles: [{type: ship, map: overworld, at: ert_s_melmond_ship}]}
     walk: [overworld:warp:giant-tunnel, giant-tunnel:npc:ert_giant, giant-tunnel:warp:ert_giant_west,
@@ -372,7 +372,7 @@ stages:
     kit: w_s11
     maps: [cavern-earth-b1, cavern-earth-b2, cavern-earth-b3]
     zones: [overworld:ert_plain]
-    grind: 4.0    # pass S1-4b: FF1's Cavern of Earth B1-B3 re-fit 6.5 -> 4.0; S1-3: FF1's world (scale, chances, routes) re-fit 7.0 -> 6.5
+    grind: 4.0    # pass S1-4b: the original's Cavern of Earth B1-B3 re-fit 6.5 -> 4.0; S1-3: the original's world (scale, chances, routes) re-fit 7.0 -> 6.5
     # where S10 ends, on foot at the dwarf hall's mouth with the ship at the landing cove (the `ert_dwarf` dock): the
     # cavern lies beyond the canal, so withholding CANAL_OPEN strands it (GT-12, GT-13 read S11's SKIP)
     entry: {map: overworld, at: ert_s_dwarf, mode: walking, vehicles: [{type: ship, map: overworld, at: ert_s_dwarf_ship}]}
@@ -397,7 +397,7 @@ stages:
     kit: w_s13
     maps: [cavern-earth-b4, cavern-earth-b5]
     zones: [overworld:ert_badlands]
-    grind: 2.0    # pass S1-4b: FF1's Cavern of Earth B4-B5 re-fit 3.5 -> 2.0; S1-3: FF1's world (scale, chances, routes) re-fit 4.0 -> 3.5
+    grind: 2.0    # pass S1-4b: the original's Cavern of Earth B4-B5 re-fit 3.5 -> 2.0; S1-3: the original's world (scale, chances, routes) re-fit 4.0 -> 3.5
     entry: {map: overworld, at: ert_s_earth_cave, mode: walking, vehicles: [{type: ship, map: overworld, at: ert_s_melmond_ship}]}
     # the rod breaks B3's seal, the Sovereign falls on B5, his shade at the altar lights the crystal
     walk: [cavern-earth-b3:gate:EARTH_SEAL_BROKEN, cavern-earth-b5:battle:EARTH_CAVE_COMPLETE,
@@ -429,7 +429,7 @@ stages:
     kit: w_s17
     maps: []
     zones: [overworld:fir_desert]
-    grind: 1.5    # pass S1-3: FF1's world (scale, chances, routes) re-fit 3.0 -> 1.5; NW2-BAL: 4.0 -> 3.0 (the Cinder Gorge's canoe fights, D-NW2-10)
+    grind: 1.5    # pass S1-3: the original's world (scale, chances, routes) re-fit 3.0 -> 1.5; NW2-BAL: 4.0 -> 3.0 (the Cinder Gorge's canoe fights, D-NW2-10)
     # the hatch of the buried hull (overworld (143, 159)) takes the stone and plays fir_airship_rises
     walk: ["overworld:cutscene:fir_hull_hatch"]
     entry: {map: overworld, at: fir_s_desert, mode: walking}
@@ -449,7 +449,7 @@ stages:
     kit: w_s14
     maps: [crescent, crescent-*]
     zones: [overworld:fir_lakeshore, overworld:fir_rivers, overworld:fir_aldi, overworld:fir_sea]
-    grind: 11.5    # PT3 R5: the sea at 6/256 re-fit 12.5 -> 11.5; pass S1-3: FF1's world (scale, chances, routes) re-fit 6.0 -> 12.5
+    grind: 11.5    # PT3 R5: the sea at 6/256 re-fit 12.5 -> 11.5; pass S1-3: the original's world (scale, chances, routes) re-fit 6.0 -> 12.5
     # into Crescent by its land gate, up the grove lane through the gap in the north wall to the Circle in the Sages'
     # Grove, and the elder (crescent (30, 14); playtest 2026-12-03: the islet map crescent-circle retired), whose
     # cutscene fir_sages_canoe (requiredFlags EARTH_CRYSTAL_LIT, onceFlag CANOE_GIVEN) gives the canoe
@@ -477,7 +477,7 @@ stages:
     kit: w_s15
     maps: [gurgu-*]
     zones: [overworld:fir_ashlands]
-    grind: 1.0    # pass S1-4c: FF1's Gurgu B1-B5 (8/256) re-fit 2.5 -> 1.0; S1-3: FF1's world (scale, chances, routes) re-fit 3.0 -> 2.5
+    grind: 1.0    # pass S1-4c: the original's Gurgu B1-B5 (8/256) re-fit 2.5 -> 1.0; S1-3: the original's world (scale, chances, routes) re-fit 3.0 -> 2.5
     # on foot on Crescent's shore by the fir_crescent dock, the ship moored there; paddle R-volcano to the mouth,
     # then down the five floors (B2's east stair to B3's north gallery) to the queen
     entry: {map: overworld, at: fir_s_crescent_road, mode: walking, vehicles: [{type: ship, map: overworld, at: fir_s_crescent_ship}]}
@@ -504,7 +504,7 @@ stages:
     kit: w_s16
     maps: [ice-cavern-*]
     zones: [overworld:fir_tundra]
-    grind: 2.5    # pass S1-4c: FF1's Ice Cavern B1-B3 (8/256) re-fit 1.5 -> 2.5; NW2-BAL: 2.0 -> 1.5 (the Rime Gorge's canoe fights, D-NW2-10)
+    grind: 2.5    # pass S1-4c: the original's Ice Cavern B1-B3 (8/256) re-fit 1.5 -> 2.5; NW2-BAL: 2.0 -> 1.5 (the Rime Gorge's canoe fights, D-NW2-10)
     # S16 needs the canoe (only a boat reaches the Rime Hollow, by R-ice), so the proofs start on foot at Crescent
     # Lake's gate with the ship at the `fir_crescent` dock; NW2: aboard the ship round the peninsula's tip to the
     # `fir_ice` dock (the Frost Shore beyond ice_neck), up R-ice's gorge to the hollow, then B1's stair, the shelf
@@ -533,7 +533,7 @@ stages:
     kit: w_s18
     maps: [citadel-*]
     zones: [overworld:ord_heath]
-    grind: 2.5    # pass S1-4d: FF1's Citadel 1F-3F (8/256, the long approaches) re-fit 2.0 -> 2.5
+    grind: 2.5    # pass S1-4d: the original's Citadel 1F-3F (8/256, the long approaches) re-fit 2.0 -> 2.5
     # fly from the desert to the plateau's meadow; take the throne (1F), cross the pad lattice (2F), win (3F)
     walk: ["citadel-1f:cutscene:stone_steward", "citadel-3f:battle:trial_guardian"]
     entry: {map: overworld, at: fir_s_hull, mode: walking, vehicles: [{type: airship, map: overworld, at: fir_s_airship}, {type: ship, map: overworld, at: fir_s_crescent_ship}]}
@@ -559,7 +559,7 @@ stages:
     kit: w_s19
     maps: [cardia-deep]
     zones: [overworld:ord_isles]
-    grind: 2.0    # pass S1-4d: Cardia's warrens at FF1's 8/256 re-fit 1.0 -> 2.0; S1-3: FF1's world (scale, chances, routes) re-fit 2.0 -> 1.0
+    grind: 2.0    # pass S1-4d: Cardia's warrens at the original's 8/256 re-fit 1.0 -> 2.0; S1-3: the original's world (scale, chances, routes) re-fit 2.0 -> 1.0
     # fly from the citadel's meadow to Bahamut's isle (or any Cardia islet with a cave); down its stair, through the
     # warren into Cardia Deep; lay the seal before Bahamut in his Court (pass CD, docs/CARDIA_PLAN.md 4.1)
     walk: ["cardia-deep:cutscene:bahamut"]
@@ -581,7 +581,7 @@ stages:
     kit: w_s21
     maps: [waterfall-cave]
     zones: [overworld:wat_streams]
-    grind: 1.0    # pass S1-4e: the Waterfall cave at FF1's size with battles (8/256, exploreTour); 1.0 kept (the floor)
+    grind: 1.0    # pass S1-4e: the Waterfall cave at the original's size with battles (8/256, exploreTour); 1.0 kept (the floor)
     walk: [waterfall-cave:battle:WATERFALL_GUARD_DEFEATED, waterfall-cave:gift:cube]   # CS-L343: the vault's guardian fight first
     # Cornelia's south gate, the airship landed beside it: WATER is airship-only (2.8), so (b) sees the airship's part
     entry: {map: overworld, at: a1_s_cornelia, mode: walking, vehicles: [{type: airship, map: overworld, at: a1_s_airship}]}
@@ -602,7 +602,7 @@ stages:
     kit: w_s22
     maps: [caravan-camp]
     zones: [overworld:wat_dunes]
-    grind: 2.5    # pass S1-3: FF1's world (scale, chances, routes) re-fit 2.0 -> 2.5
+    grind: 2.5    # pass S1-3: the original's world (scale, chances, routes) re-fit 2.0 -> 2.5
     walk: [caravan-camp:gift:fairy_bottle]
     # Cornelia's south gate, the airship landed beside it (as S21)
     entry: {map: overworld, at: a1_s_cornelia, mode: walking, vehicles: [{type: airship, map: overworld, at: a1_s_airship}]}
@@ -643,7 +643,7 @@ stages:
     kit: w_s24
     maps: [sea-shrine-*]
     zones: []
-    grind: 4.5    # pass S1-4e: the Sea Shrine at FF1's size, explored by its tour (exploreTour), re-fit 2.5 -> 4.5
+    grind: 4.5    # pass S1-4e: the Sea Shrine at the original's size, explored by its tour (exploreTour), re-fit 2.5 -> 4.5
     # at Onrac's gate with the airship landed beside it (as S20 leaves it): into the town, through the dry dock's
     # oxyale gate (WAT-T's submarine) to the nave's pier on sea-shrine-b3, down the east stairwell to B4, the halls'
     # stair to B5, and the throne. Withholding the oxyale shuts the gate (proof (b))
@@ -672,7 +672,7 @@ stages:
     kit: w_s26
     maps: [lufenia, lufenia-*]
     zones: [overworld:wnd_lufen_moor]
-    grind: 1.0    # pass S1-3: FF1's world (scale, chances, routes) re-fit 2.0 -> 1.0
+    grind: 1.0    # pass S1-3: the original's world (scale, chances, routes) re-fit 2.0 -> 1.0
     # WND-O: the assumed start is Cornelia's south gate with the airship on the grass below it (S26 needs the flight
     # to the mesa); the ship (S2) rides at anchor off the mesa, out of reach of any shore, so no ancestor's pending
     # dock can strand the party in assume mode
@@ -695,7 +695,7 @@ stages:
     kit: w_s23
     maps: [gaia, gaia-*]
     zones: [overworld:wnd_highlands]
-    grind: 9.5    # pass S1-3: FF1's world (scale, chances, routes) re-fit 2.0 -> 9.5
+    grind: 9.5    # pass S1-3: the original's world (scale, chances, routes) re-fit 2.0 -> 9.5
     # WND-T: on foot at Gaia's land gate in the mountain bowl, the airship on the bowl's grass floor beside it (S17);
     # the ship (S2) rides at anchor far out at sea, out of reach of any shore, so no ancestor's pending dock can strand
     # the party in assume mode (WND-O's S26 practice). With every unbuilt stage's events open to a flying party, proof
@@ -721,7 +721,7 @@ stages:
     kit: w_s27
     maps: [mirage-*]
     zones: [overworld:wnd_mirage_sands]
-    grind: 2.5    # pass S1-4f: Mirage at FF1's size, explored by its tour (exploreTour), re-fit 1.0 -> 2.5
+    grind: 2.5    # pass S1-4f: Mirage at the original's size, explored by its tour (exploreTour), re-fit 1.0 -> 2.5
     # WND-D1: the assumed start is WND-O's for S26 (Cornelia's south gate, the airship on the grass below it, the
     # ship at anchor off the mesa where no shore reaches it); the walk flies to the sands, rings the vestibule door
     # (the chime) and climbs to the console (the cube)
@@ -756,7 +756,7 @@ stages:
     kit: w_s28
     maps: [sky-castle-*]
     zones: [sky-castle-4f:wnd_d2_engine]
-    grind: 3.0    # pass S1-4f: the Sky Castle at FF1's size, explored by its tour (exploreTour), re-fit 1.0 -> 3.0
+    grind: 3.0    # pass S1-4f: the Sky Castle at the original's size, explored by its tour (exploreTour), re-fit 1.0 -> 3.0
     # set down by the Mirage console's beam on 1F's south berth (mirage_ascent warps to sky-castle-1f `arrival`), the
     # airship on the sands' north meadow, the Mirage Tower's hike landing (NW2-N; the berth's beam drops back to the
     # tower's top); up the hub
@@ -921,7 +921,7 @@ towns:
   # === WND-T town (pass W: owned by WND-T) ===
   - id: gaia
     owner: WND-T
-    # proof (f): Gaia's price wall is 45 % of its kit's price, not 40 % (pass S1, user ruling 2026-11-29: FF1's
+    # proof (f): Gaia's price wall is 45 % of its kit's price, not 40 % (pass S1, user ruling 2026-11-29: the original's
     # longer dungeon walks raise the rusher's gold; questShops.WALL_SHARES): 50 % until S1-5, which measured 41.1 %
     maps: [gaia, gaia-*]
     opensAfter: [S17]

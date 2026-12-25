@@ -15,7 +15,8 @@ import { formChain } from '../battle/bossForms.js';
 import type { BattleConfig } from '../battle/BattleStateMachine.js';
 import { battleBoosts } from '../core/Boosts.js';
 import { openingFor } from '../battle/openingRound.js';
-import { formationFor } from '../battle/remix/remixRows.js';
+import { formationFor, type Formation } from '../battle/remix/remixRows.js';
+import { battleMusic } from './battleMusic.js';
 
 /** Loads the monster atlas pages a formation needs (BattleArt; tests inject their own). Never rejects. */
 export interface MonsterArtPreload {
@@ -48,6 +49,8 @@ export interface TriggerOptions {
   enemyHp?: Record<number, number>;
   /** Pass CG-4: a random encounter, which may open with an ambush or a first strike (openingRound.ts). */
   random?: boolean;
+  /** Debug scenarios (ruling R5): the Remix battle opens in this formation instead of the roll's. */
+  formation?: Formation;
 }
 
 /** A battle scene that counts the rounds that reached execution (for `TriggerOptions.onEnd`). */
@@ -136,14 +139,14 @@ export class BattleTrigger {
       typeHints: newTypeHints(enemies, RemixWorld.rules, this.game.gameFlags),
       enemyAi,
       enemyStatus,
-      music: bossConfig?.isBoss ? 'boss' : undefined,
+      music: battleMusic(enemies, !!bossConfig?.isBoss),
       boosts: remixRewards(battleBoosts(this.game.boosts), RemixWorld.rules),
       ...(forms.length > 0 ? { forms } : {}),
       ...(enemyHp ? { enemyHp } : {}),
     };
     // Remix: the ATB battle (docs/REMIX_ATB_CORE_PLAN.md 3); since step B6 a fight with a form chain (Chaos) too
     const atb = RemixWorld.atb;
-    const formation = atb ? formationFor(sceneConfig.opening ?? 'normal', this.openingRng) : undefined;   // step B4
+    const formation = atb ? options.formation ?? formationFor(sceneConfig.opening ?? 'normal', this.openingRng) : undefined;   // step B4
     const remix = atb ? openRemixScene(deps, { ...sceneConfig, atb, formation }) : null;
     const counting = !remix && onEnd ? new RoundCountingBattleScene(deps, sceneConfig) : null;
     const battleScene = remix ?? counting ?? new BattleScene(deps, sceneConfig);

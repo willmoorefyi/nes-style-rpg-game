@@ -14,7 +14,7 @@ export interface BattleCommand {
   abilityChoice?: string;
   /** No menu was shown: the member's turn is certain to be lost (play-test item 3); it never executes. */
   skip?: boolean;
-  /** A `magic` command cast by this worn item (FF1 item use, pass EQ 7.3: free, not stopped by silence). */
+  /** A `magic` command cast by this worn item (the original's item use, pass EQ 7.3: free, not stopped by silence). */
   viaItem?: string;
   /** Pass CG-9: a confused enemy's FIRE on its own side (confusion.ts). */
   confused?: boolean;
@@ -53,9 +53,9 @@ export const RUN_CAP = 0.75;
 export const PACK_PENALTY = 0.05;
 
 /**
- * FF1 run: the runner escapes if rand(0 .. level + 15) < luck, so the base chance is luck / (level + 16). B9 caps it at
+ * The original's run: the runner escapes if rand(0 .. level + 15) < luck, so the base chance is luck / (level + 16). B9 caps it at
  * RUN_CAP and takes PACK_PENALTY per living enemy past the first: a Thief escapes 75 % from one enemy and 65 % from
- * three at any level (FF1's formula gave a Lv2 Thief 100 %).
+ * three at any level (the original's formula gave a Lv2 Thief 100 %).
  */
 export function calculateRunChance(luck: number, level: number, livingEnemies = 1): number {
   const base = Math.min(RUN_CAP, luck / (level + 16));

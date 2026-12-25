@@ -1,6 +1,6 @@
 import type { StatusEffect, StatusTracker } from './StatusEffects.js';
 
-/** Wake roll after a lost turn: wakes if rand(0..80) < current HP (FF1-style, ≈). */
+/** Wake roll after a lost turn: wakes if rand(0..80) < current HP (classic-style, ≈). */
 const WAKE_ROLL_RANGE = 81;
 
 /** One combatant, party member or enemy, as the status tick sees it. */
@@ -69,7 +69,7 @@ export function losesTurn(s: Pick<TickSubject, 'tracker' | 'getHp'>): boolean {
 
 /**
  * Start-of-turn tick (durations count down here). A sleeping or paralysed actor loses the turn and then may wake
- * (damage never wakes, as in FF1); fear skips half the time. Poison is owed, not applied: `endTurn` applies it.
+ * (damage never wakes, as in the original); fear skips half the time. Poison is owed, not applied: `endTurn` applies it.
  */
 export function startTurn(s: TickSubject, rng: () => number, say: (text: string) => void): TurnStart {
   if (s.getHp() <= 0) return { canAct: false, poison: 0, poisonExpired: false };
@@ -93,7 +93,7 @@ export function startTurn(s: TickSubject, rng: () => number, say: (text: string)
 }
 
 /**
- * End-of-turn poison, after the action (or the lost turn), FF-style: the damage `startTurn` computed, unless the actor
+ * End-of-turn poison, after the action (or the lost turn), console-RPG style: the damage `startTurn` computed, unless the actor
  * fell or was cured meanwhile (an Antidote on themselves). Returns false when the actor is down.
  */
 export function endTurn(s: TickSubject, start: TurnStart, say: (text: string) => void): boolean {

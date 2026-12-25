@@ -166,9 +166,9 @@ describe('NW-R ELF: Elfland on the NW world source', () => {
     expect([[w.x, w.y], [w.x, w.y + 1]].some(([x, y]) => DIRS.some(([dx, dy]) => g[y + dy][x + dx] === ','))).toBe(true);
   });
 
-  // pass S1 (5.3.5): FF1's approach rules gate both walks (their windows: the keep 65-89, the marsh 87-117, round the
+  // pass S1 (5.3.5): the original's approach rules gate both walks (their windows: the keep 65-89, the marsh 87-117, round the
   // fen wall; `world.py`'s `approaches`), superseding the 2.5 x Euclidean detour
-  it('Elfheim-keep and Elfheim-marsh walk inside FF1\'s windows; the dwarves are off the arm on foot', () => {
+  it('Elfheim-keep and Elfheim-marsh walk inside the original\'s windows; the dwarves are off the arm on foot', () => {
     const d = bfs([E.elf_elfheim], walk);
     for (const [k, lo, hi] of [['elf_keep', 65, 89], ['elf_marsh', 87, 117]] as const) {
       const [x, y] = E[k];

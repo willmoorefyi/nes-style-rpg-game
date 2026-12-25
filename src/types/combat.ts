@@ -22,7 +22,7 @@ export interface BossPhase {
   arrivalTurn?: true;
 }
 
-/** Enemy combat numbers (FF1). The optional ones default to accuracy 0, evade 0, hits 1, crit 1 (out of 200). */
+/** Enemy combat numbers (the original). The optional ones default to accuracy 0, evade 0, hits 1, crit 1 (out of 200). */
 export interface EnemyCombatStats {
   attack: number;
   /** Absorb: subtracted from each hit. */
@@ -60,6 +60,8 @@ export interface EnemyData extends EnemyRosterFields {
   attackAnim?: 'heavy';
   /** A heavy attacker's tint pulse in the raised hold, "#rrggbb" (default #ffb0b0; lighter on pale art, the lich). */
   pulseTint?: string;
+  /** The battle track of a fight this enemy is in (an id of audio-manifest.json; battleMusic.ts). Missing: `boss` or `battle`. */
+  music?: string;
   /** A boss form record (CHAOS_FORMS_PLAN 2.2, 3.6): the id of the battle's first form. Such records have no `num`. */
   formOf?: string;
   /** A colossus form (ColossusView): its art id in assets/sprites/colossus.json. */
@@ -89,7 +91,7 @@ export interface SpellData extends ClassicSpellFields {
   element?: string;
   /** If set, spell only affects enemies with this family (e.g., 'undead' for HARM) */
   targetFamily?: string;
-  /** Added to the 148 base of the connect / status roll; missing means 24 (FF1). */
+  /** Added to the 148 base of the connect / status roll; missing means 24 (the original). */
   accuracy?: number;
   /** Shop price; when missing, the per-level price table applies. */
   price?: number;

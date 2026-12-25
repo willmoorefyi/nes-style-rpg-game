@@ -7,7 +7,7 @@ pit from B2's ledge drops into the fallen gallery (north-east). Two ways run wes
 in peat, to the burial gallery and its niches; or the fog-dark crypt of pillars in the middle. The burial gallery
 climbs north to the bier hall (north-west), where the crown lies and its three keepers wait (piscodemon x3; the
 cutscene `elf_d_crown` gives the crown). The crypt's north door leads to the vault and the embalmers' room, the
-fallen gallery's way down to the ossuary (pass S1, S1-4a: FF1's size; the bier stays at (7, 4)). The whole floor is
+fallen gallery's way down to the ossuary (pass S1, S1-4a: the original's size; the bier stays at (7, 4)). The whole floor is
 the boss approach (`canSave: false`).
 
 Classic pass tranche A (rule 37, CS-L22x): the bier hall is flooded. Its door opens on a strip of bank, and one
@@ -85,7 +85,7 @@ def build() -> Floor:
         chest("b3_niche", "scimitar", "a Scimitar", 1, 16),
         chest("b3_cist", "soft", "a Soft", 5, 53),
         chest("b3_fallen", "hi_potion", "a Hi-Potion", 57, 10),
-        chest("b3_niche_south", "iron_helm", "an Iron Helm", 1, 30),     # pass S1 (S1-4a): FF1's size
+        chest("b3_niche_south", "iron_helm", "an Iron Helm", 1, 30),     # pass S1 (S1-4a): the original's size
         chest("b3_vault", "cabin", "a Cabin", 26, 12),
         chest("b3_drain", "antidote", "an Antidote", 26, 41),
         chest("b3_ossuary", "iron_armor", "Iron Armor", 57, 31),
@@ -93,10 +93,10 @@ def build() -> Floor:
          "dialog": ["On the bier lies a slim crown of elven silver, green with marsh-rot."]},
         # CS-L330 (rule 44): the escort knight who warned of the keepers is gone; no people past the entryway
     ]
-    # PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L6): FF1's locked room at the bottom of B3, the vault and the
+    # PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L6): the original's locked room at the bottom of B3, the vault and the
     # embalmers' room behind one Mystic Key door at the foot of their passage
     f.room("vault", [(23, 12, 29, 15), (30, 13, 31, 14), (32, 4, 37, 14), (26, 16, 26, 16)], [(26, 17)])
-    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U11, U12): FF1's door rooms, unlocked
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U11, U12): the original's door rooms, unlocked
     f.room("bier_hall", [(2, 3, 13, 9)], [(5, 10), (6, 10)])
     f.room("ossuary", [(49, 18, 57, 31)], [(48, 20), (48, 21)])
     return f

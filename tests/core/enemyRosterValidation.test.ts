@@ -30,6 +30,12 @@ describe('enemy roster fields: schema', () => {
     bad({ baseEnemy: '', num: 129 }, /baseEnemy/);
   });
 
+  it('music (music tranche 2): a track id, lowercase with digits and underscores', () => {
+    ok({ music: 'fiend' });
+    ok({ music: 'chaos_final' });
+    for (const music of ['', 'Fiend', 'boss.ogg', 7, true, ['fiend']]) bad({ music }, /music/);
+  });
+
   it('protect / statusWeak / attackStatus: known values, no duplicates', () => {
     bad({ protect: ['sleep'] }, /protect\[0\]/);
     bad({ protect: 'status' }, /protect/);

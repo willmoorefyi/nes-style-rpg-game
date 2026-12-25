@@ -8,14 +8,14 @@ import { DEFAULT_SPELL_ACCURACY, statusHits } from './DamageFormula.js';
 import { partyMagicDefense } from './CombatStats.js';
 
 /**
- * Status, debuff and morale spells. Each target rolls `statusHits` on its own (FF1:
+ * Status, debuff and morale spells. Each target rolls `statusHits` on its own (the original:
  * (148 + accuracy − magic defence) / 200) and says "X is unaffected." on a miss.
  */
 
 type SpellTarget = Character | EnemyInstance;
 type Deps = Pick<SpellExecutorDeps, 'rng' | 'addMessage'>;
 
-// Fallback debuff amounts when a spell has no `power`: LOCK -20 evade, SLOW the hit multiplier (FF1: one hit)
+// Fallback debuff amounts when a spell has no `power`: LOCK -20 evade, SLOW the hit multiplier (the original: one hit)
 const DEBUFF_FALLBACK: Record<string, { stat: string; amount: number; label: string }> = {
   debuff_evade: { stat: 'evade', amount: -20, label: 'evasion' },
   debuff_speed: { stat: 'hitMult', amount: -1, label: 'speed' },
@@ -51,7 +51,7 @@ export function protectCategoryOf(spell: SpellData): ProtectCategory | null {
 
 /**
  * An enemy whose `protect` covers the spell, or a hero who resists its category: worn armour (the ProRing vs death,
- * the Aegis vs stone) or a battle resistance such as WALL's (pass EQ 7.2, FF1).
+ * the Aegis vs stone) or a battle resistance such as WALL's (pass EQ 7.2, the original).
  */
 export function isProtected(t: SpellTarget, spell: SpellData): boolean {
   const category = protectCategoryOf(spell);

@@ -6,16 +6,22 @@ import type { Character } from '../../entities/Character.js';
 import { mostHurtIndex } from '../../entities/partyTargets.js';
 import { NES_FONT } from '../../ui/NESFont.js';
 import { PANEL_FONT } from './BattleSceneTypes.js';
+import { glyphWidth } from './battleMessageUtils.js';
 import { iconsFor, tagsFor, type StatusVisuals } from './fx/statusRules.js';
 import { enemyIconRowTop } from './fx/statusIcons.js';
 import { headOf } from './fx/texturePixels.js';
 import { stoneTextures } from './fx/stoneTextures.js';
-import { heroAnchor, heroRect } from './heroBody.js';
+import { isMirrored, screenRect } from './fieldMirror.js';
+import type { HeroBox } from './heroBody.js';
+import { artRect, clearSpot } from './targetLabelPlace.js';
+import { acrossIndex, bySide, type TargetSides } from './targetSides.js';
 import { colossusArrowAt, colossusIconRowTop, drawColossusBracket, labelFloor, plateColossusLabel } from './colossus/colossusCursor.js';
 import { partyId } from '../../battle/battleIds.js';
 
 /** B10: the target arrow is yellow, so it never reads as the active hero's white arrow. */
 const TARGET_ARROW = 0xffff00;
+/** Px from an enemy's box to a label put under it (targetLabelPlace.ts). */
+const LABEL_UNDER = 6;
 /** Frames per blink of the target row's cursor in the party panel. */
 const BLINK_FRAMES = 15;
 
@@ -43,10 +49,14 @@ export class BattleFieldTargeting {
   targetArrow: Graphics | null = null;
   /** The enemy target line (name and status tags) beside the arrow. */
   targetLabel: BitmapText | null = null;
+  /** What the arrow points at: its sprite, the side, and whether status icons sit over the head. */
+  private arrowOn: { sprite: Container; isParty: boolean; iconed: boolean } | null = null;
   // L3: Outline around hovered target sprite
   targetOutline: Graphics | null = null;
   // L4: Shared flash timer for target selection effects
   targetFlashTimer: number = 0;
+  /** R5: a two-sided field (Surrounded): the cursor runs down one side, then the other; left / right cross over. */
+  sides: TargetSides | null = null;
   /** BA-7: true from `enterFieldTargeting` until confirm, cancel or no targets; the visuals draw only while set. */
   private active = false;
 
@@ -58,6 +68,9 @@ export class BattleFieldTargeting {
     /** I3: cursor sounds while choosing a target. */
     private readonly emit: (event: TargetingSound) => void = () => {},
   ) {}
+
+  /** The id under the cursor (null: no cursor is up). */
+  get targetId(): string | null { return this.active ? this.fieldTargetId : null; }
 
   /** Start choosing a target; the cursor starts on `initialId` when it is a valid target (B10), else on the first. */
   enterFieldTargeting(isParty: boolean, revive: boolean, onConfirm: (targetId: string) => void, onCancel: () => void,
@@ -89,10 +102,10 @@ export class BattleFieldTargeting {
         .filter(t => this.fieldTargetRevive ? t.hp <= 0 : t.hp > 0);
     }
     const allEnemies = this.battle.allEnemies;
-    return this.battle.livingEnemies.map(e => ({
+    return bySide(this.battle.livingEnemies.map(e => ({
       id: e.id,
       spriteIndex: allEnemies.indexOf(e),
-    }));
+    })), this.sides);
   }
 
   updateFieldTargeting(): void {
@@ -122,6 +135,15 @@ export class BattleFieldTargeting {
       this.fieldTargetId = targets[this.fieldTargetIndex].id;
       this.updateTargetArrow([], this.fieldTargetIsParty, this.fieldTargetIndex);
       this.emit('cursorMove');
+    } else if (this.sides && !this.fieldTargetIsParty && (this.input.isJustPressed('left') || this.input.isJustPressed('right'))) {
+      const next = acrossIndex(targets, this.fieldTargetIndex, this.input.isJustPressed('left') ? 'left' : 'right', this.sides,
+        (i) => { const s = this.display.enemySprites[i]; return s ? s.y + s.height : 0; });   // the feet line
+      if (next !== this.fieldTargetIndex) {
+        this.fieldTargetIndex = next;
+        this.fieldTargetId = targets[next].id;
+        this.updateTargetArrow([], false, next);
+        this.emit('cursorMove');
+      }
     } else if (this.input.isJustPressed('confirm')) {
       const target = targets[this.fieldTargetIndex];
       if (target) {
@@ -154,25 +176,52 @@ export class BattleFieldTargeting {
     if (!sprite) return;
     const arrow = new Graphics();
     arrow.poly([0, 0, 16, 0, 8, 12]).fill(TARGET_ARROW);
-    const offsetX = isParty ? 24 : 40;
-    const at = heroAnchor(sprite);                   // pass CL: an oversize hero's body, not its cell
-    arrow.position.set(...(colossusArrowAt(sprite) ?? [at.x + offsetX, at.y - 20]));
     this.mainContainer.addChild(arrow);
     this.targetArrow = arrow;
     const enemy = isParty ? undefined : this.battle.allEnemies[target.spriteIndex];
-    if (!enemy) return;
     const statuses = this.display.presented?.enemies[target.spriteIndex]?.statuses ?? [];
     const visuals = this.display.statusVisuals?.() ?? {};
-    const label = new BitmapText({ text: targetLine(`${enemy.displayName ?? enemy.data.name}${enemy.data.typeWord ? `: ${enemy.data.typeWord}` : ''}`, statuses, visuals),
-      style: { fontFamily: NES_FONT, fontSize: PANEL_FONT, fill: TARGET_ARROW } });
+    this.arrowOn = { sprite, isParty, iconed: !!enemy && iconsFor(statuses, visuals).length > 0 };
+    if (enemy) {
+      const label = new BitmapText({ text: targetLine(`${enemy.displayName ?? enemy.data.name}${enemy.data.typeWord ? `: ${enemy.data.typeWord}` : ''}`, statuses, visuals),
+        style: { fontFamily: NES_FONT, fontSize: PANEL_FONT, fill: TARGET_ARROW } });
+      this.mainContainer.addChild(label);
+      this.targetLabel = label;
+    }
+    this.placeArrow();
+    if (this.targetLabel) plateColossusLabel(this.targetLabel, sprite);   // C6-8: a dark plate on a colossus
+  }
+
+  /** Put the arrow and the label at their target as it stands now (the target may be moving: an ATB battle's cursor
+   *  opens while actions play). */
+  private placeArrow(): void {
+    const { targetArrow: arrow, targetLabel: label, arrowOn } = this;
+    if (!arrow || !arrowOn) return;
+    const { sprite, isParty, iconed } = arrowOn;
+    const offsetX = isParty ? 24 : 40;
+    const at = screenRect(sprite);                   // pass CL: an oversize hero's body, not its cell (R5: on screen)
+    const flipped = isMirrored(sprite);              // R5: a mirrored actor's arrow and label sit at its other shoulder
+    arrow.position.set(...(colossusArrowAt(sprite) ?? [flipped ? at.x + at.width - offsetX - 16 : at.x + offsetX, at.y - 20]));
+    if (!label) return;
     // play-test item 5: with status icons above the head, the label (and its arrow) sit above the icon row
-    const iconTop = iconsFor(statuses, visuals).length > 0 ? this.iconRowTop(sprite) : Infinity;
+    const iconTop = iconed ? this.iconRowTop(sprite) : Infinity;
     const labelY = Math.max(labelFloor(sprite), Math.min(Math.round(arrow.y - 10), Math.floor(iconTop - 4 - PANEL_FONT)));
     arrow.y = labelY + 10;
-    label.position.set(Math.round(arrow.x + 24), labelY);
-    this.mainContainer.addChild(label);
-    plateColossusLabel(label, sprite);   // C6-8: a dark plate on a colossus
-    this.targetLabel = label;
+    const width = label.text.length * glyphWidth(PANEL_FONT);
+    const above = { x: Math.round(flipped ? arrow.x - 8 - width : arrow.x + 24), y: labelY, width, height: PANEL_FONT };
+    const spot = this.crowded(sprite) ? clearSpot([above, { ...above, y: Math.round(at.y + at.height + LABEL_UNDER) }], this.otherEnemies(sprite)) : above;
+    label.position.set(spot.x, spot.y);
+  }
+
+  /** R5: a field with a mirrored enemy (a Back Attack, Surrounded) packs its sides: there the label keeps off the others. */
+  private crowded(sprite: Container): boolean {
+    return !colossusArrowAt(sprite) && this.display.enemySprites.some((s) => isMirrored(s));
+  }
+
+  /** The drawings of the other enemies that stand, in this container's space. */
+  private otherEnemies(sprite: Container): HeroBox[] {
+    return this.display.enemySprites.filter((s, i) => s !== sprite && s.visible && (this.battle.allEnemies[i]?.currentHp ?? 0) > 0)
+      .map((s) => artRect(s, this.mainContainer));
   }
 
   /** The top of an enemy's status icon row in this container's space (the head as statusFx finds it). */
@@ -186,6 +235,7 @@ export class BattleFieldTargeting {
   }
 
   clearTargetArrow(): void {
+    this.arrowOn = null;
     if (this.targetArrow) {
       this.mainContainer.removeChild(this.targetArrow);
       this.targetArrow = null;
@@ -222,9 +272,10 @@ export class BattleFieldTargeting {
           this.targetOutline = new Graphics();
           this.mainContainer.addChild(this.targetOutline);
         }
+        if (!colossusArrowAt(sprite)) this.placeArrow();   // the arrow and the label follow a target that moves
         this.targetOutline.clear();
         if (!drawColossusBracket(this.targetOutline, sprite)) {   // a colossus: the bracket, never an off-screen outline
-          const r = heroRect(sprite);                    // pass CL: the body box
+          const r = screenRect(sprite);                  // pass CL: the body box (R5: on screen)
           this.targetOutline.rect(-3, -3, r.width + 6, r.height + 6).stroke({ width: 2, color: 0xffffff });
           this.targetOutline.position.set(r.x, r.y);
         }

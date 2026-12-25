@@ -1,5 +1,5 @@
 /**
- * Pass CG-4 (docs/CLASSIC_GAPS_PLAN.md 7; NES FF1, DIS bank_0C plus the MECH "Ambush/Preemptive" rule): a random
+ * Pass CG-4 (docs/CLASSIC_GAPS_PLAN.md 7; the NES original, DIS bank_0C plus the MECH "Ambush/Preemptive" rule): a random
  * battle may open with the party surprised (it enters no commands in round 1; the enemies act) or striking first (the
  * enemies skip round 1, and Run always succeeds in it).
  *   S = (leader agility + luck) / 8, V = rand[S, 100] + S - rate (floored at 0); V <= 10 surprised, V >= 90 first.

@@ -1,6 +1,6 @@
 /**
- * `npm run travel [-- --json FILE] [--only id,id]` (docs/STEPS_FF1_PLAN.md 3.2): every leg and dungeon row of
- * `assets/data/ff1-travel.yaml` with FF1's figure, its window, the game's value and OK / OUT (an enforced OUT row
+ * `npm run travel [-- --json FILE] [--only id,id]` (docs/STEPS_ORIG_PLAN.md 3.2): every leg and dungeon row of
+ * `assets/data/orig-travel.yaml` with FF1's figure, its window, the game's value and OK / OUT (an enforced OUT row
  * exits 1).
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -21,10 +21,10 @@ const only = flag('--only') ? new Set(flag('--only')!.split(',')) : undefined;
 const rows = travelRows(ctx, targets, only);
 const win = (w: [number, number]): string => (w[1] === Infinity ? `>= ${w[0]}` : `${w[0]}-${w[1]}`);
 for (const r of rows) {
-  const ratio = r.value !== null && r.ff1 ? (r.value / r.ff1).toFixed(2) : '-';
+  const ratio = r.value !== null && r.orig ? (r.value / r.orig).toFixed(2) : '-';
   const state = r.exempt ? 'EXEMPT' : r.ok ? 'OK' : r.enforce ? 'OUT' : 'out (not enforced)';
   const btl = r.battles !== undefined ? ` battles ${r.battles.toFixed(2)}` : '';
-  console.log(`${r.kind.padEnd(6)} ${r.id.padEnd(24)} FF1 ${String(r.ff1).padStart(5)} window ${win(r.window).padEnd(10)} ` +
+  console.log(`${r.kind.padEnd(6)} ${r.id.padEnd(24)} FF1 ${String(r.orig).padStart(5)} window ${win(r.window).padEnd(10)} ` +
     `game ${String(r.value ?? 'none').padStart(5)} (${ratio}x) ${state}${btl}${r.detail ? `  ${r.detail}` : ''}`);
 }
 const json = flag('--json');

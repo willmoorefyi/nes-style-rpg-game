@@ -1,6 +1,6 @@
 /**
  * Classic fix (2026-12-21, found by pass TD): FAST and SLOW wrote an `agility` buff that nothing read. They now drive
- * FF1's hit multiplier (docs/ff1-facts/ff1_facts.md "Buffs/debuffs"): FAST doubles the hits (never more than twice),
+ * the original's hit multiplier (docs/orig-facts/facts.md "Buffs/debuffs"): FAST doubles the hits (never more than twice),
  * SLOW takes an attack down to one hit; both end with the battle.
  */
 import { describe, expect, it } from 'vitest';
@@ -20,7 +20,7 @@ const ogre = { id: 'ogre', name: 'Ogre', stats: { hp: 100, attack: 20, defense: 
 const foe = (data: EnemyData): EnemyInstance =>
   ({ id: 'enemy_0', data, currentHp: data.stats.hp, status: new StatusTracker(), buffs: new Map(), displayName: data.name });
 
-describe('FAST and SLOW: the FF1 hit multiplier', () => {
+describe('FAST and SLOW: the original\'s hit multiplier', () => {
   it('the rule: x1 by default, x2 under FAST (two casts are still x2), one hit under SLOW, FAST on SLOW is x1 (invariant)', () => {
     expect(hitsUnder(3, 0)).toBe(3);
     expect(hitsUnder(3, 1)).toBe(6);

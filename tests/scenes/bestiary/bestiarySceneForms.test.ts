@@ -23,7 +23,7 @@ import { visibleLabels } from '../../helpers/realData.js';
 import { fixtureIo } from '../../helpers/colossusFixture.js';
 
 const read = <T>(f: string): T => parse(readFileSync(f, 'utf-8')) as T;
-/** The title total: every top-level entry (FF1's 128 and the site bosses; CS-6 CS-L104: 148 on `cs-6` alone). */
+/** The title total: every top-level entry (the original's 128 and the site bosses; CS-6 CS-L104: 148 on `cs-6` alone). */
 const TOTAL = read<{ formOf?: string }[]>('assets/data/enemies.yaml').filter((e) => !e.formOf).length;
 const source = new TextureSource({ width: 4096, height: 4096 });
 

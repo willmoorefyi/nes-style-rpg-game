@@ -3,7 +3,7 @@ import type { EnemyData } from '../../types/index.js';
 import { battleArt, monsterSpriteKey, type MonsterFrames } from '../../rendering/BattleArt.js';
 import { layoutSizeOfArt, travelTopOf } from '../../rendering/monsterAnchors.js';
 import { setMeleeEdge } from './meleeEdge.js';
-import { computeEnemyLayoutAi, formationFits, type EnemyBox } from '../../rendering/EnemyLayoutAi.js';
+import { computeEnemyLayoutAi, formationFits, type EnemyBox, type EnemyBoxInput } from '../../rendering/EnemyLayoutAi.js';
 import { atlasLayout, colossusOf, formationWarning } from './formationCheck.js';
 import { EnemyActorPoses } from './colossus/enemyActorView.js';
 import type { AttackPlan, Posture, PoseCue } from './EnemyPoseController.js';
@@ -18,6 +18,8 @@ import { glintTip } from './glintPoint.js';
 import { readPixels, type Pixels } from './fx/texturePixels.js';
 import { kneelSinkPx } from './enemyOffsets.js';
 import { heroBounds } from './heroBody.js';
+import { EnemyDrawOrder } from './enemyDrawOrder.js';
+import { setRestOffset } from './restOffset.js';
 
 /** The heavy attack's red pulse during its held telegraph (actorTint `pulse`), on for 4 frames, off for 4; an enemy's
  *  `pulseTint` replaces it (the pale lich takes a lighter one, so it does not turn muddy). */
@@ -43,16 +45,21 @@ export interface MonsterArtSource {
  * and is drawn as the top actor meanwhile (D5'), below every effect and the message window; an in-place (ranged) attack
  * is drawn above the other enemy sprites only (D5). A heavy attack pulses red in its hold and shakes the screen on contact.
  */
+/** A battle's own enemy layout: the boxes in enemy order, and whether the formation fits it (else it is warned of). */
+export interface EnemyFieldLayout {
+  boxes(inputs: EnemyBoxInput[]): EnemyBox[];
+  fits(inputs: EnemyBoxInput[]): boolean;
+}
+
 export class AiEnemyView {
   readonly poses: EnemyActorPoses;
   private frames: (MonsterFrames | null)[] = [];
   private base: { x: number; y: number }[] = [];
   private boxes: EnemyBox[] = [];
-  private raised = -1;
+  /** D5 / D5': which enemy sprite is drawn on top during its attack. */
+  private readonly order: EnemyDrawOrder;
   /** F8: the refused-formation warning was logged (once per view). */
   private warned = false;
-  /** D5': the child slots the enemy sprites held before a travelling attacker was put on top (null: D5 or none). */
-  private homeSlots: number[] | null = null;
   /** The sprites of the last update, so a pose cue can name the sprite it belongs to. */
   private sprites: Container[] = [];
   /** Releases of the atlas pages this view's frames come from (dropped on rebuild and `release`). */
@@ -62,9 +69,12 @@ export class AiEnemyView {
   onCue: ((i: number, cue: PoseCue, sprite: Container, at?: FxCuePoint) => void) | null = null;
   /** Reads a frame's pixels (the glint's walk down the weapon; tests inject the atlas PNG). */
   pixels: (t: Texture) => Pixels | null = readPixels;
+  /** R5: a layout of its own (a Surrounded fight's two sides) with its own fit check; null: the battle's usual one. */
+  layout: EnemyFieldLayout | null = null;
 
   constructor(private readonly enemies: EnemyData[], private readonly art: MonsterArtSource = battleArt) {
     this.poses = new EnemyActorPoses(enemies.length);
+    this.order = new EnemyDrawOrder((i) => this.poses.attackKind(i));
     this.poses.onCue = (i, cue) => {
       const sprite = this.sprites[i];
       if (!sprite) return;
@@ -95,7 +105,9 @@ export class AiEnemyView {
     // the target's box in the actors layer's space (a running screen shake moves the layer, not the home positions);
     // toLocal reads the layer's current transform (its cached worldTransform lags a move made since the last render,
     // e.g. the bestiary's centring shift)
-    const corner = target.parent ? target.parent.toLocal({ x: t.x, y: t.y + t.height }) : { x: t.x, y: t.y + t.height };
+    const at = (x: number): { x: number; y: number } => (target.parent ? target.parent.toLocal({ x, y: t.y + t.height }) : { x, y: t.y + t.height });
+    const near = at(t.x), far = at(t.x + t.width);   // R5: in a mirrored group the box's left edge is the screen's right one
+    const corner = far.x < near.x ? far : near;
     const scale = f.scale * box.scaleFactor;
     return enemyReach({ opaqueRight: b.x + (f.opaqueRight ?? f.cell[0]) * scale, feetY: box.feetY,
       lunge: f.lungePx * box.scaleFactor, targetLeft: corner.x, targetFeetY: corner.y,
@@ -117,11 +129,11 @@ export class AiEnemyView {
     this.holds = holds;
     // a colossus form is placed by its ColossusView, never laid out or checked here (docs/CHAOS_FORMS_PLAN.md 4.2)
     const { inputs, boxesOf } = atlasLayout(this.enemies, this.frames);
-    if (!this.warned && inputs.length > 0 && !formationFits(inputs)) {
+    if (!this.warned && inputs.length > 0 && !(this.layout?.fits ?? formationFits)(inputs)) {
       this.warned = true;
       console.warn(formationWarning(this.enemies.map((e) => e.id)));
     }
-    const boxes = boxesOf(inputs.length > 0 ? computeEnemyLayoutAi(inputs) : []);
+    const boxes = boxesOf(inputs.length > 0 ? (this.layout?.boxes ?? computeEnemyLayoutAi)(inputs) : []);
     this.base = [];
     this.boxes = boxes;
     return this.enemies.map((e, i) => {
@@ -186,63 +198,12 @@ export class AiEnemyView {
       }
       const sink = f ? kneelSinkPx(f.kneelSink, this.poses.kneelAmount(i), f.scale * (this.boxes[i]?.scaleFactor ?? 1)) : 0;
       sprite.position.set(b.x + st.dx + (st.travelDx ?? 0), b.y + st.dy + (st.travelDy ?? 0) + sink);
+      // an attacker's lunge and travel are a motion, not its place: an effect started on it meanwhile draws at rest
+      setRestOffset(sprite, this.poses.isLunging(i) ? { dx: st.dx + (st.travelDx ?? 0), dy: st.dy + (st.travelDy ?? 0) } : null);
       const hold = this.poses.holdFrame(i);
       const pulse = hold !== null && Math.floor(hold / 4) % 2 === 0 ? pulseTintOf(this.enemies[i]) : null;
       if (tintOf(sprite, 'pulse') !== pulse) setTint(sprite, 'pulse', pulse);
     }
-    const lunging = sprites.findIndex((_, i) => this.poses.isLunging(i));
-    if (lunging >= 0 && (lunging !== this.raised || this.isOnTopNow(lunging, sprites))) {
-      if (this.raised >= 0 && lunging !== this.raised) this.restoreOrder(sprites);
-      this.raise(lunging, sprites);
-    } else if (lunging < 0 && this.raised >= 0) {
-      this.restoreOrder(sprites);
-    }
-  }
-
-  /** A travelling attacker that is not (any longer, e.g. after a sprite swap) the top child of its parent. */
-  private isOnTopNow(i: number, sprites: Container[]): boolean {
-    const s = sprites[i];
-    return this.homeSlots !== null && !!s?.parent && s.parent.getChildIndex(s) !== s.parent.children.length - 1;
-  }
-
-  /** D5': a travelling (melee) attacker becomes the top child of its parent, above every actor (the effects and the
-   *  message window are in later layers). D5: an in-place attacker takes the highest enemy slot only. */
-  raise(i: number, sprites: Container[]): void {
-    this.raised = i;
-    const s = sprites[i];
-    const parent = s?.parent;
-    if (parent && this.poses.attackKind(i) !== 'inplace' && this.poses.attackKind(i) !== null) {
-      this.homeSlots ??= sprites.filter((e) => e?.parent === parent).map((e) => parent.getChildIndex(e)).sort((a, b) => a - b);
-      parent.setChildIndex(s, parent.children.length - 1);
-      return;
-    }
-    this.reorder(sprites, (a, b) => (a === i ? 1 : b === i ? -1 : a - b));
-  }
-
-  /** Put the enemy sprites back in enemy-index order: into the slots they held before a D5' raise, else inside the
-   *  child slots they occupy. */
-  restoreOrder(sprites: Container[]): void {
-    this.raised = -1;
-    const slots = this.homeSlots;
-    this.homeSlots = null;
-    const parent = sprites.find((s) => s?.parent)?.parent;
-    if (slots && parent) {
-      const idx = sprites.map((_, i) => i).filter((i) => sprites[i]?.parent === parent);
-      for (const i of idx) parent.removeChild(sprites[i]);
-      idx.forEach((e, k) => parent.addChildAt(sprites[e], Math.min(slots[k] ?? parent.children.length, parent.children.length)));
-      return;
-    }
-    this.reorder(sprites, (a, b) => a - b);
-  }
-
-  private reorder(sprites: Container[], cmp: (a: number, b: number) => number): void {
-    const parent = sprites.find((s) => s?.parent)?.parent;
-    if (!parent) return;
-    const idx = sprites.map((_, i) => i).filter((i) => sprites[i]?.parent === parent);
-    const slots = idx.map((i) => parent.getChildIndex(sprites[i])).sort((a, b) => a - b);
-    const want = [...idx].sort(cmp);
-    if (want.every((e, k) => parent.getChildIndex(sprites[e]) === slots[k])) return;
-    for (const i of idx) parent.removeChild(sprites[i]);
-    want.forEach((e, k) => parent.addChildAt(sprites[e], slots[k]));
+    this.order.update(sprites.findIndex((_, i) => this.poses.isLunging(i)), sprites);
   }
 }

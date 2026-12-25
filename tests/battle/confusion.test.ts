@@ -1,5 +1,5 @@
 /**
- * Pass CG-9 (docs/CLASSIC_GAPS_PLAN.md 10; NES FF1, facts §3): CONF confuses enemies (black L4, accuracy 64). A
+ * Pass CG-9 (docs/CLASSIC_GAPS_PLAN.md 10; the NES original, facts §3): CONF confuses enemies (black L4, accuracy 64). A
  * confused enemy recovers with 25 % on its turn; otherwise it casts FIRE on a random monster of its own side, itself
  * included. Sleep and paralysis are checked first. Confusion ends with the battle; the last enemy felling itself ends
  * the battle at once (the NES hang is not copied, D-CG13).

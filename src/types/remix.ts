@@ -16,7 +16,7 @@ export interface SaveDataRemixFields {
 
 /** The fields of a Remix item record (remix/items.yaml). */
 export interface RemixItemFields {
-  /** D-RP12: `usableBy` names the classes themselves (their own ids), not FF1's twelve through the copy rule. */
+  /** D-RP12: `usableBy` names the classes themselves (their own ids), not the original's twelve through the copy rule. */
   ownClass?: true;
   /** Gear stage G1..G8 (docs/REMIX_GEAR_PLAN.md 4). */
   stage?: number;
@@ -33,6 +33,8 @@ export interface RemixItemFields {
   /** Pass RE1: what a worn piece adds (a wired trait): max HP, agility, evade, magic defence; hit%, crit and attack
    *  (an armour piece's, added to the weapon's). */
   bonus?: RemixBonus;
+  /** The tomes' trait: the wearer's own damage and heal spells are this many percent stronger (remixPotency.ts). */
+  potency?: number;
   /** Pass RE1, ammunition: the weapon families it works with (its bonus, element and bonusVsFamily count only then). */
   ammoFor?: string[];
   /** Pass RE1, weapons: a status the hit may leave (chance out of 100), the share of damage healed, absorb ignored,
@@ -76,6 +78,8 @@ export interface RemixAccessRow {
   /** With `all`: the lines left out (D-RG19: the barbarian's hands take rings only). */
   except?: string[];
 }
+/** A row of `offhand`: both classes of its `lines`, the promoted class of its `promoted`; `all`: every family. */
+export interface RemixOffhandRow { lines?: string[]; promoted?: string[]; families: string[] | 'all' }
 export interface RemixAccess {
   /** line -> [base class id, promoted class id] */
   lines: Record<string, [string, string]>;
@@ -83,6 +87,8 @@ export interface RemixAccess {
   armour: Record<string, RemixAccessRow>;
   /** Pass RP2: a classic armour piece's line (RG 6.3a); `only`: exactly these classes; `also`: extra lines. */
   classic: Record<string, { line: string; only?: string[]; also?: string[] }>;
+  /** Task T2 (D-RG19, D-RA3): who may hold a second weapon in the shield slot, and of which families. */
+  offhand?: RemixOffhandRow[];
   /** The lines that keep the monk's unarmed rule in Remix. */
   unarmed: string[];
   /** RG's Remix retunes of classic pieces. */
@@ -98,6 +104,8 @@ export interface RemixRules {
   enemyDamage: number;
   /** The most HP a poison tick takes from an enemy (the lesser of 5 % of its HP and this). */
   enemyPoisonCap?: number;
+  /** Plan E13 (D-RX36): the factor on the damage of the off-hand weapon's strike (absent: the off hand never strikes). */
+  offhand?: { strike: number };
   /** Story wording Remix replaces: [classic words, Remix words]. */
   text?: Array<[string, string]>;
   /** Each row gives its `lines` (both classes) a rule for its `families`. */
@@ -229,7 +237,7 @@ export interface RemixBattleRules {
   types: Record<EnemyType, EnemyTypeRule>;
   /** Item ids whose strike is enchanted (beside any piece with an element, a battle spell or a family bonus). */
   enchanted: string[];
-  /** Weapon family -> the type its pieces are strong against (the FF1 strong bonus). */
+  /** Weapon family -> the type its pieces are strong against (the original's strong bonus). */
   bonusVsType?: Record<string, EnemyType>;
   /** Step B4: rows and stagger (absent: neither). */
   rows?: RemixRowRules;

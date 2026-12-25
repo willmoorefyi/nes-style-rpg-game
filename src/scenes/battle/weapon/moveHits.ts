@@ -31,7 +31,7 @@ export function landEffect(effects: BattleEffects, party: PartySpriteView | unde
   const second = e.hand !== 'main' && !!off;
   for (const s of hits) {
     const box = targetBox(s);
-    if (main) effects.addFlash(hitEffect(e.effect, box, effectTint(party?.weaponOf(i) ?? null)), HIT_EFFECT_FRAMES);
-    if (second) effects.addFlash(hitEffect(e.effect, { ...box, x: box.x + ox, y: box.y + oy }, effectTint(off)), HIT_EFFECT_FRAMES);
+    if (main) effects.addFlash(hitEffect(e.effect, box, effectTint(party?.weaponOf(i) ?? null)), HIT_EFFECT_FRAMES, undefined, s);
+    if (second) effects.addFlash(hitEffect(e.effect, { ...box, x: box.x + ox, y: box.y + oy }, effectTint(off)), HIT_EFFECT_FRAMES, undefined, s);
   }
 }

@@ -40,7 +40,7 @@ and at the bottom the Delver, still digging round the Heart.
 - **Why the difficulty fits.** Boss level **L14** (index Q1). The dwarf hall is S10's story place (band [11, 14], its
   top 14), and the mine is 25 steps beyond it. The Vampire, the next story boss, is S11's (top 16). So L14 is the band
   top at this distance, and the nearer Millrace (12 steps, site 28) takes L13. The curve party leaves S10 at L11.4
-  (`steps_ff1_base.json`), and S10's grind is 11.0, so the party is here to fight: report the walk-in level (L9).
+  (`steps_orig_base.json`), and S10's grind is 11.0, so the party is here to fight: report the walk-in level (L9).
 - **Clues** (L5; the site has no world element, but every site gets one):
   - `ert_dwarf_miner_a` in the hall: "The Deepmine's up the north track, under the range. We left the powder in the
     magazine and the carts on the rails. The carts go where your legs can't, but they only go one way.";

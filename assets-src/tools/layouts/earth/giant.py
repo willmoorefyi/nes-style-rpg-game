@@ -1,6 +1,6 @@
 """The giant's tunnel under the western range (docs/WORLD_PLAN.md 4.3; ERT-O) -> assets-src/maps/giant-tunnel.yaml.
 One 32x20 cave map from the east mouth (`arrival`, overworld `ert_giant`) to the west mouth (`west`, overworld
-`ert_giant_west`, Sarda's coast). Pass S1 (S1-4b): FF1's battles (8/256, the badlands table) and four chests. Its
+`ert_giant_west`, Sarda's coast). Pass S1 (S1-4b): the original's battles (8/256, the badlands table) and four chests. Its
 only way through is the one-cell throat where the giant lies; he takes the ruby in his cutscene `ert_giant_feast`
 (TITAN_FED) and is gone after it (`hideIf: TITAN_FED`). GT-36 removes him; GT-15 his `requiredItem`.
 
@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from classic.classic_floor import ClassicFloor  # noqa: E402
 from props_ar import place  # noqa: E402
 from sites.site_floor import art  # noqa: E402
-from world_earth_sites import TABLES  # noqa: E402  (pass S1: the badlands roster, FF1's battles in the tunnel)
+from world_earth_sites import TABLES  # noqa: E402  (pass S1: the badlands roster, the original's battles in the tunnel)
 
 NOTE = ("Concept: a raw tunnel bored straight through the western range, two caverns joined by a gallery that "
         "narrows to a single bent throat where a hungry giant has wedged himself.\n"
@@ -96,7 +96,7 @@ def build() -> ClassicFloor:
         {"text": ["Don't wake him, friend. He only eats stones, but he likes the burning kind best.",
                   "The thing that rules the Cavern of Earth is said to keep such a stone."]}]})
     for cid, item, label, x, y in (("tunnel_axe", "great_axe", "a Great Axe", 4, 18),
-                                   ("tunnel_bore", "ether", "an Ether", 25, 18),     # pass S1 (S1-4b): FF1's 4 chests
+                                   ("tunnel_bore", "ether", "an Ether", 25, 18),     # pass S1 (S1-4b): the original's 4 chests
                                    ("tunnel_dig", "hi_potion", "a Hi-Potion", 30, 15),
                                    ("tunnel_spoil", "phoenix_down", "a Phoenix Down", 8, 12)):
         r.npcs.append({"id": f"chest_ert_o_{cid}", "sprite": "chest", "x": x, "y": y, "chestItem": item,

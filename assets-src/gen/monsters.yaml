@@ -159,7 +159,7 @@
     blue scales, green scales, violet, purple, pink, magenta, a ground line, a floor
   seeds: [1236]   # 1234 (ROSTER_LOG R310), 1235 (R311): the idle 126 native px, the horn tips clipped on row 0
 - id: garland
-  # FF1-homage knight boss; our own design (from the legacy sprite), one image per pose like the lich
+  # A knight boss in homage to the original; our own design (from the legacy sprite), one image per pose like the lich
   size: boss
   per_pose: true
   design_ref: false

@@ -96,7 +96,7 @@ describe('P1-1-06 and P3-07: gifts use the shared pickup line as their own messa
 // shown: no one sits it before the Marsh Cave's guard falls.
 describe('P1-1-07 / KEEP: the Western Keep is a ruin, the false king on his throne from the start', () => {
   it('1F holds no one but its chests and bats; 2F only its chests, bats, the false king and Astos', () => {
-    // FF1's Northwest Castle: bats and Astos, nobody else (the user's cave bat sheet, 2026-12-03)
+    // The original's Northwest Castle: bats and Astos, nobody else (the user's cave bat sheet, 2026-12-03)
     const people = (map: string) => npcs(map).filter((n) => !n.chestItem && n.sprite !== 'bat').map((n) => n.id).sort();
     expect(npcs('western-keep-1f').filter((n) => n.sprite === 'bat').length).toBe(2);
     expect(npcs('western-keep-2f').filter((n) => n.sprite === 'bat').length).toBe(2);
@@ -104,7 +104,7 @@ describe('P1-1-07 / KEEP: the Western Keep is a ruin, the false king on his thro
     expect(people('western-keep-2f')).toEqual(['astos', 'false_king']);
   });
 
-  it('the false king sits the throne from the start, as in FF1, and sends the party for his crown', () => {
+  it('the false king sits the throne from the start, as in the original, and sends the party for his crown', () => {
     const king = npcs('western-keep-2f').find((n) => n.id === 'false_king')!;
     expect(king.showIf).toBeUndefined();                       // 2026-12-03: no longer hidden before the Marsh Cave
     expect(say('western-keep-2f', 'false_king', 'MARSH_GUARD_DEFEATED')).toMatch(/crown/);

@@ -1,5 +1,6 @@
 import { stepPoison } from '../systems/fieldPoison.js';
 import { FieldMusic } from './exploration/fieldMusic.js';
+import { playPreBattleCue } from './exploration/preBattleCue.js';
 import { Container } from 'pixi.js';
 import { fieldBattleBackground } from './exploration/BattleBackdrop.js';
 import { FieldRooms } from './exploration/FieldRooms.js';
@@ -17,6 +18,7 @@ import { DialogBox } from '../ui/DialogBox.js';
 import { ErrorDisplay } from '../ui/ErrorDisplay.js';
 import { PlaceholderTextures } from '../rendering/PlaceholderTextures.js';
 import { battleArt } from '../rendering/BattleArt.js';
+import { loadFightMoves } from './fightPreview.js';
 import { MapLoader } from '../systems/MapLoader.js';
 import { DialogManager, DIALOG_CLOSE_HOLDOFF_FRAMES } from '../systems/DialogManager.js';
 import { BattleTrigger, type BattleEndData } from '../systems/BattleTrigger.js';
@@ -119,7 +121,7 @@ export class ExplorationScene implements Scene {
 
   constructor(game: Game) {
     this.game = game;
-    this.music = new FieldMusic({ play: (id) => game.audio.playMusic(id), loadYaml: game.assets?.loadYaml?.bind(game.assets) });
+    this.music = new FieldMusic({ play: (id) => game.audio.playMusic(id), playOnce: (id) => game.audio.playMusic(id, false), loadYaml: game.assets?.loadYaml?.bind(game.assets), inScene: () => this.cutsceneRunning });
     this.camera = new Camera(this.worldContainer);
     this.mapTransition = new MapTransitionSystem(game.data);
     this.npcInteraction = new NPCInteractionSystem();
@@ -200,7 +202,7 @@ export class ExplorationScene implements Scene {
     this.resetForEnter();
     await this.placeholders.loadArt();
     await this.music.init();
-    await battleArt.load();
+    await Promise.all([battleArt.load(), loadFightMoves()]);   // the Equip and shop numbers read a Fight's move
     this.encounterSystem.start();
     // the saved / retried / scenario map, or a new game: Cornelia's south gate
     const mapId = this.game.currentMapId || 'cornelia';
@@ -396,6 +398,7 @@ export class ExplorationScene implements Scene {
   private step(dt: number): void {
     if (this.paused || this.loading) return;
     this.ambient.update(dt); // loops under dialogs and the battle flash too
+    this.music.tick(this.game.inventory);   // music tranche 5: the key-item fanfare, under a dialog or a cutscene too
     // C5: Battle flash animation
     if (this.battleFlash.active) {
       this.battleFlash.update();
@@ -471,7 +474,7 @@ export class ExplorationScene implements Scene {
       // the NPC turns to face the heroes and keeps facing them until the conversation box is dismissed
       npc.faceToward(this.player.gridX, this.player.gridY);
       this.talkingNpc = npc;
-      if (this.npcActions.talk(npc)) return;
+      if (this.npcActions.talk(npc)) { playPreBattleCue(this.currentMapData, npc.id, this.game, (t) => this.music.override(t)); return; }
     }
     if (wasMoving && !this.player.isMoving && this.currentMapData && !this.sites.rideDone()) {   // CS-3: a ride's end is FieldSites'
       // the field rules decide the step just taken: a gate, a transition, a scripted encounter (fieldRules.fieldStep)
@@ -518,11 +521,9 @@ export class ExplorationScene implements Scene {
       }, this.battleBackground());
     };
 
-    if (encounter.message) {
-      this.dialogManager.start([encounter.message], startBattle);
-    } else {
-      startBattle();
-    }
+    if (!encounter.message) return startBattle();
+    if (encounter.preBattleMusic) this.music.override(encounter.preBattleMusic);   // kept if the NPC's talk started it
+    this.dialogManager.start([encounter.message], startBattle);
   }
 
   exit(): void {

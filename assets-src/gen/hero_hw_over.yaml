@@ -1,0 +1,84 @@
+# RA-I-229 (2026-12-24): fists the over band misses on a gun pose (gen/hero_hw_over.py; docs/agents/heroes.md).
+# <class>: {<frame>: {fist: true, also: [[x, y], ...], r: N}}; points are cell px.
+rifleman:
+  # the recorded fist is the forward hand; the rear hand holds the stock and was under the gun
+  ready: {also: [[48.8, 53.6]]}
+  idle_b: {also: [[48.8, 53.6]]}
+  cast_gather: {also: [[38.0, 37.1]]}
+  defend: {also: [[19.5, 37.5], [34.1, 39.3]]}
+  chant_b: {also: [[23.6, 36.2]]}
+  mv_kneel_fire_k1: {also: [[29, 41]], r: 3}     # the rear fist touches the chin: a small box keeps the face out
+  mv_kneel_fire_k2: {also: [[29, 41]], r: 3}
+  mv_kneel_fire_k3: {also: [[36.0, 40.7]]}
+  mv_kneel_fire_b1: {also: [[36.5, 42.1]]}
+  mv_kneel_fire_b2: {also: [[31.7, 41.5]]}
+  mv_kneel_fire_b3: {also: [[35.0, 37.7]]}
+arquebusier:
+  # the recorded fist is the trigger hand; the forward hand was under the fore-stock
+  ready: {also: [[51.1, 53.5]]}
+  idle_b: {also: [[51.1, 53.5]]}
+  defend: {also: [[48.9, 39.8]]}
+  chant_b: {also: [[25.2, 37.4]]}
+  mv_fire_k1: {also: [[22.8, 34.7]]}
+  mv_fire_k2: {also: [[16.8, 34.6]]}
+  mv_fire_k3: {also: [[34.2, 26.4]]}
+  mv_fire_b2: {also: [[22.6, 32.6]]}
+  kneel_in2: {also: [[52.6, 61.1]]}
+aeronaut:
+  # a sword base held behind the figure, the long gun's copy in front: the recorded fist had no patch
+  ready: {fist: true}
+  idle_b: {fist: true}
+  cast: {fist: true}
+  cast_gather: {fist: true}
+  cast_rise: {fist: true}
+  cast_release: {fist: true}
+  victory: {fist: true}
+  walk_a: {fist: true}
+  walk_b: {fist: true}
+  walk_c: {fist: true}
+  walk_d: {fist: true}
+  kneel_in1: {fist: true}
+  mv_swoop_cut_b1: {fist: true}
+  mv_fire_k1: {fist: true}
+  mv_fire_b1: {fist: true}
+hunter:
+  # a bow base held behind the figure, the crossbow's copy in front: the bow hand had no patch
+  ready: {fist: true}
+  idle_b: {fist: true}
+  ready_gauge: {fist: true}
+  walk_a: {fist: true}
+  walk_b: {fist: true}
+  walk_c: {fist: true}
+  walk_d: {fist: true}
+  offhand: {fist: true}
+  evade: {fist: true}
+  cast_gather: {fist: true}
+  kneel_in1: {fist: true}
+  mv_shoot_k1: {fist: true}
+  mv_shoot_k2: {fist: true}
+  mv_shoot_k3: {fist: true}
+  mv_shoot_b1: {fist: true}
+  mv_shoot_b2: {fist: true}
+  mv_shoot_b3: {fist: true}
+  mv_cut_b1: {fist: true}
+ranger:
+  # a bow base held behind the figure, the crossbow's copy in front: the bow hand had no patch
+  ready: {fist: true}
+  idle_b: {fist: true}
+  ready_gauge: {fist: true}
+  walk_a: {fist: true}
+  walk_b: {fist: true}
+  walk_c: {fist: true}
+  walk_d: {fist: true}
+  offhand: {fist: true}
+  evade: {fist: true}
+  cast_gather: {fist: true}
+  kneel_in1: {fist: true}
+  mv_kneel_shot_k1: {fist: true}
+  mv_kneel_shot_k2: {fist: true}
+  mv_kneel_shot_k3: {fist: true}
+  mv_kneel_shot_b1: {fist: true}
+  mv_kneel_shot_b2: {fist: true}
+  mv_kneel_shot_b3: {fist: true}
+  mv_cut_b1: {fist: true}
+  mv_throw_b1: {fist: true}

@@ -1417,9 +1417,9 @@ def hash_run(ids: list[str], src_file: str | None, placeholders: bool, seed: str
              region: str | None = None, src_dir: Path | None = None) -> dict[str, dict[str, str]]:
     """Compile in a subprocess under PYTHONHASHSEED=seed and return {id: hashes}. Runs without -I (which would
     ignore the variable) but with -s, and with an environment holding nothing but the seed (and
-    FFG_WORLD_LOCK_HELD=1: the parent holds the world-compile lock)."""
+    TF_WORLD_LOCK_HELD=1: the parent holds the world-compile lock)."""
     cmd = hash_cmd(ids, src_file, placeholders, region, src_dir)
-    out = subprocess.run(cmd, env={"PYTHONHASHSEED": seed, "FFG_WORLD_LOCK_HELD": "1"}, cwd=ROOT,
+    out = subprocess.run(cmd, env={"PYTHONHASHSEED": seed, "TF_WORLD_LOCK_HELD": "1"}, cwd=ROOT,
                          capture_output=True, text=True)
     if out.returncode:
         raise MapError(f"--hash under PYTHONHASHSEED={seed} failed: {out.stderr.strip() or out.stdout.strip()}")
