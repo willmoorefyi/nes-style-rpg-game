@@ -8433,3 +8433,20 @@
   items: { potion: 2, long_sword: 2, flintlock: 1, hammer: 1 }
   gold: 9000
   enemies: []
+- id: remix_matoya_brew
+  name: Remix - Matoya's brew (talk to her - her lines, then a Hi-Potion for 2 Potions and 1,000 G)
+  mode: field
+  gameMode: remix
+  map: matoya-cave
+  spawn: [13, 6]
+  facing: up
+  flags: [A1_O_HERB_GIVEN]
+  party:
+    - { class: warrior, name: WAR, level: 12, equipment: [iron_sword, chain_mail], spells: [] }
+    - { class: thief, name: THF, level: 12, equipment: [], spells: [] }
+    - { class: monk, name: MNK, level: 12, equipment: [], spells: [] }
+    - { class: white_mage, name: W.MAG, level: 12, equipment: [], spells: [{ id: cure, level: 1 }] }
+    - { class: black_mage, name: B.MAG, level: 12, equipment: [], spells: [{ id: fire, level: 1 }] }
+  items: { potion: 7 }
+  gold: 3200
+  enemies: []
