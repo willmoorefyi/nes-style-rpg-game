@@ -68,7 +68,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "hunter": "9dfdb445d5c11618285e264b787a940242938baf07cf9c6579ea95942c86f611",
                             "ranger": "d6aba062d49c940e0717595bbbca7bc3a5253b4baa5d9a779ea4efec287ead38",
                             "barbarian": "e2e6ff9783750c44e3359cd8a18133ee28f038a3c4ed36a1553050e46f3d479f",
-                            "berserker": "1149834d65bafdf849d57d532d18f65ce5b695a5d9d8826a73fe4aacf882a8cb",
+                            "berserker": "5b3c0154e63cdf5dc8274f7ba55400448dead84e653df4bfc689ec0b24ed1656",   # RA-I-110: the leap cross key 2 laid by the wide bare search, the grip in the fist
                             "beastmaster": "002e8e10e6eae389e936043fe48831bba98778267f25e2eeb42be64d2755aa59",
                             "summoner": "bd50158bc0e25983056051e99cd7d6c9bf766c4ad032e16025f80e05b5a45ecc",
                             "arquebusier": "09447d134f0aea065206777a7195db01ae0e288e2160036dce07b4f6625dd172",
@@ -77,7 +77,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "samurai": "5f2174e073393c18b0b9939c6178686a23a5d2ec497652cdc03b5e4b847d974e",
                             "fencer": "6831d7b75ff4656d53d23592cd7aec5c51a7c60c8245e41fdefa2183bcfd5fb0",
                             "duelist": "2f716e613cca5d818d053a060caff449d0934479b987066bc72fc941cee9d579",
-                            "aeronaut": "0269d02bdb4e148f098a5bc33f3739d6cf99746f3669f2ec32889725db3fb07c",
+                            "aeronaut": "d23bf99fe72455bfb3a8e1c1d73472a86f89c2133618e269ffde2a3733289c9d",   # RA-I-110: EVADE laid by the wide bare search, the grip in the fist
                             "sky_captain": "a4a0d948285433fecab6a7412f0fe9703db6d698581a009b38e04909c059ce90",
                             "witch_hunter": "af55e0af99ad0096d00e156ce70852833644046c35495b0afc828f3685c3f7d6",
                             "inquisitor": "a74e73abf2c5fc4385e7516f860f022d9defc01e0a1925cafed47283624807a3",

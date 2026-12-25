@@ -357,6 +357,7 @@ aeronaut:
       file: user_art/aeronaut/hw/hw-aeronaut-d-bare.png
       keys: [OFFHAND, CHANT_B, ITEM, EVADE]
       sha256: d47022f8773874c795d42a6b7a5109a1e920967c6d1f5def8d1e06e113001b47
+      wide: [EVADE]   # hand-set: the bare figure lies past the 8 px search of the rod drawing's (RA-I-110, RA-I-043): the wide search lays it
     copies: [knife, longgun]
     file: user_art/aeronaut/hw/hw-aeronaut-d.png
     fixes:
@@ -1774,6 +1775,7 @@ berserker:
       file: user_art/berserker/hw/hw-berserker-c-bare.png
       keys: [MV_LEAP_CROSS_K1, MV_LEAP_CROSS_K2, MV_LEAP_CROSS_K3, MV_LEAP_CROSS_K4, MV_LEAP_CROSS_K5, MV_LEAP_CROSS_K6]
       sha256: 0a822a19267c1b34db1509b033a2a8932f1d0d61728ab4081281893003c76f37
+      wide: [MV_LEAP_CROSS_K2]   # hand-set: the bare figure lies past the 8 px search of the rod drawing's (RA-I-110, RA-I-019): the wide search lays it
     copies: []
     file: user_art/berserker/hw/hw-berserker-c.png
     job: c
@@ -8714,7 +8716,7 @@ plague_doctor:
     walk_a: {z: front}
     mv_lob_k2: {z: front}   # as the apothecary's: read behind, the flask sat under the fist and only its tip showed (RA-I-227)
   types_z: {pole: {ready: front}}   # the kept staff copy's READY with the knife rod's
-  types: {pole: {walk_a: sword, walk_b: sword, walk_c: sword, walk_d: sword}}   # hand-set (`sword` names the base rod's drawing): sheet W's pole copy runs level through the fist and far out both sides of the figure, so its figures do not register on the base (IoU 0.50-0.56); the copy lies on the base rod's own line, so the base grip stands for the staff on the walk
+  types: {pole: {walk_a: sword, walk_b: sword, walk_c: sword, walk_d: sword}}   # hand-set (`sword` names the base rod's drawing): the base grip stands for the staff on the walk. Set when sheet W's pole copy (level through the fist, far out both sides) did not register on the base (IoU 0.50-0.56 bbox to bbox); since RA-I-115 the wide search lays it (IoU 0.97, the fist 0.3 px off), and the row is kept so the walk looks as approved: dropping it gives the staff the copy's own grip (a look to review)
   groups: [knife, nunchaku, pole]
   hand_colours:
   - [66, 57, 66]

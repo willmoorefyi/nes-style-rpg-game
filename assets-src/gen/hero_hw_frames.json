@@ -2468,7 +2468,7 @@
     "chant_b": "c3b90d07.b162e7f3.e0c68064",
     "defend": "7c553ca3.752046bc.01b4c7a5",
     "down": "4c6bc400.711da1fc.4eb7ec8a",
-    "evade": "0bf48f92.711da1fc.b6cfa662",
+    "evade": "0bf48f92.711da1fc.33671b42",
     "hurt": "02aa7fdb.711da1fc.-",
     "idle_b": "bd96e259.711da1fc.b7987a68",
     "item": "01aec16e.3087a3d5.2ca6d31b",
@@ -2498,8 +2498,8 @@
     "walk_c": "c29c815e.711da1fc.2490d31d",
     "walk_d": "09cbbdd4.711da1fc.ac62cc56"
    },
-   "hold": "3dec39953aee82f3f94fb15abc379e8490d5fa06",
-   "id": "ra-i-229-aeronaut"
+   "hold": "5c5905b88378771a2d34c1e155905163ad1dd65b",
+   "id": "ra-i110-aeronaut"
   },
   "android": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
@@ -2839,14 +2839,14 @@
    "id": "ra-h1-beastmaster"
   },
   "berserker": {
-   "doc": "h1 hand fix: OFFHAND and CHANT_B hold both weapons",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
    "entry": "f4a244478c9d547a387ecbcfd6d86ea9509988e7",
    "frames": {
     "atk_follow": "a1de3845.711da1fc.7b45be1a",
-    "atk_mid": "75f6f19b.711da1fc.8b38765d",
+    "atk_mid": "75f6f19b.711da1fc.8297ef33",
     "atk_wind1": "0606ef6f.711da1fc.e92acf30",
     "atk_wind2": "4bbb1fa7.711da1fc.e48442fe",
-    "attack": "9f1fc4b7.711da1fc.65bb9e56",
+    "attack": "9f1fc4b7.711da1fc.38f8604f",
     "cast": "69388946.711da1fc.a37d7e23",
     "cast_gather": "f9730b4c.711da1fc.2c5d79a2",
     "cast_release": "95ff1ad3.711da1fc.75f5b416",
@@ -2863,13 +2863,13 @@
     "kneel_in1": "790a46da.711da1fc.e91387c2",
     "kneel_in2": "956563c3.711da1fc.f3e318df",
     "mv_leap_cross_b1": "0606ef6f.711da1fc.e92acf30",
-    "mv_leap_cross_b2": "75f6f19b.711da1fc.8b38765d",
+    "mv_leap_cross_b2": "75f6f19b.711da1fc.8297ef33",
     "mv_leap_cross_b3": "71277305.711da1fc.717e0fd9",
     "mv_leap_cross_b4": "29f0ff10.711da1fc.9d5e87f3",
     "mv_leap_cross_b5": "e6948d2d.711da1fc.5e504cd1",
     "mv_leap_cross_b6": "e7762b86.711da1fc.43e81dd2",
     "mv_leap_cross_k1": "4bbb1fa7.711da1fc.e48442fe",
-    "mv_leap_cross_k2": "9f1fc4b7.711da1fc.65bb9e56",
+    "mv_leap_cross_k2": "9f1fc4b7.711da1fc.38f8604f",
     "mv_leap_cross_k3": "a1de3845.711da1fc.7b45be1a",
     "mv_leap_cross_k4": "ef8668ca.711da1fc.fe2bfe04",
     "mv_leap_cross_k5": "10628282.711da1fc.1e791361",
@@ -2884,8 +2884,8 @@
     "walk_c": "5af76b88.711da1fc.01360f70",
     "walk_d": "6dc122f9.711da1fc.4b02b046"
    },
-   "hold": "cad8fc03357d2e6a2cdcf08c5d1928c8c170a82d",
-   "id": "ra-h1-berserker"
+   "hold": "2898591be9ff26901ac1dc3ce9fe3ead9773337b",
+   "id": "ra-i110-berserker"
   },
   "black_mage": {
    "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (bare copies, fifth batch: ITEM / CAST)",

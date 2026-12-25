@@ -8,6 +8,7 @@ in. A render row names it:
     bare: {file: user_art/<class>/hw/hw-<class>-<job>-bare.png, sha256: ..., keys: [DEFEND, READY_GAUGE, ...]}
 
 (`key_scale: {KEY: f}` in the row sizes a bare figure drawn a little taller than the cell allows down by f.)
+(`wide: [KEY, ...]` in the row, hand-set: the figure of that key lies on the search bound; it is searched WIDE.)
 `bare` may be a list of such rows, one copy per group of keys (two renders of the same sheet, each better on some keys).
 A copy that came back smaller with the drawing's shape is sized to the rod copy's canvas (nearest).
 
@@ -34,6 +35,7 @@ from gen import monster_sheet_cut as C
 REACH = 8       # px either way the whole figure may sit off the rod figure's crop
 WIDE = 48       # a shared-rod class (ruling 2026-12-21): the rod figure's crop holds the erased rod's own reach (a long
                 # gun or a pole out past the body), so a shift found on REACH's bound is searched again this far
+                # (an older class: the bare row's hand-set `wide`, see `wide_key`)
 LOCAL = 4       # px either way the fist region is searched round the whole-figure shift
 WIN = 8         # half the fist region's side
 LIMIT = 2.0
@@ -103,6 +105,14 @@ def align(rod: np.ndarray, bare: np.ndarray, at=None, base=(0, 0), reach: int = 
             if best is None or key < best[0]:
                 best = (key, (sx, sy))
     return best[1]
+
+
+def wide_key(rec: dict, o: dict, key: str) -> bool:
+    """Whether key `key` of the bare copy row `o` is searched WIDE: every key of a shared-rod class, and the keys a
+    row names by hand (`bare.wide: [KEY, ...]`, or `true` for the whole copy: an older class's figure drawn on
+    REACH's bound, RA-I-110)."""
+    w = o.get("wide")
+    return bool(rec.get("shared_rod")) or w is True or key in (w or ())
 
 
 def swap(cls: str, name: str, figs: dict, bare: np.ndarray, grips: dict, hand_cols, log: list[str],

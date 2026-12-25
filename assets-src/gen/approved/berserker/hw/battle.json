@@ -616,8 +616,8 @@
   },
   "mv_leap_cross_k2": {
    "at": [
-    28.06,
-    47.98
+    27.56,
+    44.98
    ],
    "angle": 0.46,
    "hand": "n",
@@ -627,13 +627,13 @@
    "rod_length": 14.3,
    "two_hand": true,
    "second": [
-    24.06,
-    47.95
+    23.56,
+    44.95
    ],
    "off": {
     "at": [
      60.2,
-     21.58
+     18.58
     ],
     "angle": 134.84,
     "z": "back"
@@ -648,7 +648,7 @@
     "offset": 0.0,
     "align": "rod",
     "n": 20,
-    "slide": 3.5
+    "slide": 4.0
    },
    "fist": []
   },
@@ -1709,19 +1709,18 @@
   "mv_leap_cross_k2": {
    "shift": [
     0,
-    -8
+    -11
    ],
    "height": [
     61,
     61
    ],
-   "drift": 3.0,
-   "gap": 2.54,
+   "drift": 0.0,
+   "gap": 1.56,
    "at": [
     7.56,
-    33.01
-   ],
-   "flag": true
+    30.01
+   ]
   },
   "mv_leap_cross_k3": {
    "shift": [
