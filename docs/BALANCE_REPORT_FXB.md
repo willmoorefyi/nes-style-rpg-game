@@ -6,9 +6,9 @@ with the committed `fighter` policy and the balance tests.
 
 ## 0. Summary
 
-1. **Gold is FF1-faithful.** Enemy gold and xp are FF1's own values (INT-W2c: about 110 records copy FF1 exactly, the
-   seven low ones were restored, act-1 gold was doubled once by FB-1), and every shop price I can check is FF1's. The
-   "balloon" comes from FF1's own design (late enemies pay 500 to 5,000 G each; a dungeon is 15 to 40 fights) plus our
+1. **Gold is faithful to the original.** Enemy gold and xp are the original's own values (INT-W2c: about 110 records copy the original exactly, the
+   seven low ones were restored, act-1 gold was doubled once by FB-1), and every shop price I can check is the original's. The
+   "balloon" comes from the original's own design (late enemies pay 500 to 5,000 G each; a dungeon is 15 to 40 fights) plus our
    bigger dungeons. Nothing is wrongly high; the whole curve is high. Recommendation: **leave as designed** unless the
    user wants a global gold dial (section 4.5 gives its effect on every proof: none breaks).
 2. **The real balance defect is the test policy, not the data.** `sensible` knows only CURE / LIT / FIRE, so the Knight
@@ -17,18 +17,18 @@ with the committed `fighter` policy and the balance tests.
    playtests saw (P3-03, P3-04). Fixed in this branch (section 4.3, 4.4).
 3. Pirates and the piscodemon are as designed (the plan's own targets); one cheap hint and one price change are proposed.
 
-## 1. Our gold against FF1's
+## 1. Our gold against the original's
 
 ### 1.1 Sources and confidence
 
-I could not fetch an FF1 data sheet (the wiki hosts return 402 / 403 to WebFetch) and INT-W2c's
-`xp_compare.md` was lost with /tmp. The FF1 column therefore comes from (a) the tables already in the repo
-(`docs/FIX_PLAN_PENINSULA.md` section 1.1 and 1.2, binding decision "use the original FF1 numbers as the tuning baseline
+I could not fetch a data sheet of the original (the wiki hosts return 402 / 403 to WebFetch) and INT-W2c's
+`xp_compare.md` was lost with /tmp. The original's column therefore comes from (a) the tables already in the repo
+(`docs/FIX_PLAN_PENINSULA.md` section 1.1 and 1.2, binding decision "use the original's numbers as the tuning baseline
 for XP, gold, spell power ... and starting gold"), (b) INT-W2c's recorded result, and (c) my own recall of the NES data.
 **H** = repo-documented and matches my recall; **M** = my recall only, probably right; **?** = unsure or an original
 stand-in (about 18 records, the same set INT-W2c marked `?`).
 
-| Enemy | Ours xp / gold | FF1 xp / gold | Conf. | Note |
+| Enemy | Ours xp / gold | The original's xp / gold | Conf. | Note |
 |---|---|---|---|---|
 | goblin (IMP) | 6 / 12 | 6 / 6 | H | gold x2 by FB-1 (act 1 only) |
 | gr_imp | 18 / 30 | 18 / 18 | H | FB-1 |
@@ -44,17 +44,17 @@ stand-in (about 18 records, the same set INT-W2c marked `?`).
 | lich | 2200 / 3000 | 2200 / 3000 | H | |
 | astos | 2250 / 2000 | 2250 / 2000 | M | |
 | piscodemon | 276 / 300 | 276 / 300 | M | |
-| hill_gigas, ice_gigas | 879 / 879, 1752 / 1752 | gold = xp for the giants | M | the 879 G the playtest saw is FF1's |
-| fire_gigas, minotaur, ogre_mage, sphinx, wraith, bloodbones, evil_eye, deepeyes | gold = xp | FF1 pays gold = xp for these | M | |
-| chimera, green_dragon, black_knight, blue_dragon, stone_golem, guardian | 2064 / 2500, 4068 / 5000, 1263 / 1800, 3274 / 2000, 2385 / 1000, 1224 / 400 | the Mirage Tower pays like this in FF1 | M | P3-02's "about 5,000 G a fight" is FF1's |
+| hill_gigas, ice_gigas | 879 / 879, 1752 / 1752 | gold = xp for the giants | M | the 879 G the playtest saw is the original's |
+| fire_gigas, minotaur, ogre_mage, sphinx, wraith, bloodbones, evil_eye, deepeyes | gold = xp | The original pays gold = xp for these | M | |
+| chimera, green_dragon, black_knight, blue_dragon, stone_golem, guardian | 2064 / 2500, 4068 / 5000, 1263 / 1800, 3274 / 2000, 2385 / 1000, 1224 / 400 | the Mirage Tower pays like this in the original | M | P3-02's "about 5,000 G a fight" is the original's |
 | warmech | 32000 / 32000 | a rare 5-figure payer | ? | |
 | desert_baretta, death_eye, lich_2 and the other rematch bosses | gold 1 | n/a | - | pass-W stand-ins, harmless |
 | tyrannosaur | 7200 / 600 | ? | ? | xp-heavy original |
 
-Verdict by enemy: every enemy I can check equals FF1 except the act-1 gold, which FB-1 doubled on purpose. No record is
-above FF1; none needs a change.
+Verdict by enemy: every enemy I can check equals the original except the act-1 gold, which FB-1 doubled on purpose. No record is
+above the original; none needs a change.
 
-### 1.2 Expected gold per fight, by zone (ours; FF1 is the same table)
+### 1.2 Expected gold per fight, by zone (ours; the original's is the same table)
 
 Expected gold of one fight = sum over the zone's formations of weight x (mean group size x gold). Whole table:
 (`/tmp/fx-b/dump.txt`; re-run with the script in section 6). The stage rosters:
@@ -78,22 +78,22 @@ Expected gold of one fight = sum over the zone's formations of weight x (mean gr
 | S28 (Sky Castle) | 31-34 | 2784 / 4187 / 5342 | 4489 |
 | S30 (past temple) | 34-41 | 4350 / 5204 / 6486 | 6024 |
 
-Gold per fight is 0.5 to 1.0 times xp per fight all the way, which is FF1's ratio. The Western Keep: 4 fights x 343 +
+Gold per fight is 0.5 to 1.0 times xp per fight all the way, which is the original's ratio. The Western Keep: 4 fights x 343 +
 Astos 2000 + chests = the 1,200 to 7,061 G the playtest saw. The curve model's cumulative gold (no spending): 4,613 at
 S6 start on the rushing curve, 19,801 on the grinding one.
 
-### 1.3 Shop prices against FF1
+### 1.3 Shop prices against the original
 
-Our shops stock FF1's prices wherever the item exists in FF1: Potion 60, Antidote 75, Tent 75, Cabin 250, Soft 800,
+Our shops stock the original's prices wherever the item exists in the original: Potion 60, Antidote 75, Tent 75, Cabin 250, Soft 800,
 Phoenix Down 500, Short Sword 550, Hand Axe 550, Iron Nunchaku 200, Mythril Sword 4000, Great Axe 4500, Mythril Knife
 800, Iron Armor 800, Mythril Armor 7500, Mythril Mail 3500, Crescent's Flame Sword / Ice Brand / Coral Sword 10000,
 Falchion 8000, Defender 30000, Vorpal 28000, Diamond Armor 40000, the caravan bottle (40000 here). **M** for the
 armlets, shields and helms; **?** for Hi-Potion 150 and Ether 150. Inns 30 / 50 / 100 / 200 / 300 / 500 / 700 / 900 are
-the plan's (WORLD 3.6), not FF1's. Not FF1: **Iron Sword 175 G (attack 14)**, an original filler item (FIX_PLAN 1.2 left it
+the plan's (WORLD 3.6), not the original's. Not the original's: **Iron Sword 175 G (attack 14)**, an original filler item (FIX_PLAN 1.2 left it
 "as now"); it is the one price that does not follow power (P1-1-05).
 
-Is our gold economy FF1-faithful? **Yes.** FF1 itself ends with 100k+ gil, makes Crescent's 10,000 G gear cheap by
-the Ice Cavern, and pays 5,000 G a fight in the Mirage Tower. Our dungeons are bigger than FF1's (more fights per pass),
+Is our gold economy faithful to the original? **Yes.** The original itself ends with 100k+ gil, makes Crescent's 10,000 G gear cheap by
+the Ice Cavern, and pays 5,000 G a fight in the Mirage Tower. Our dungeons are bigger than the original's (more fights per pass),
 which is why 12 to 72 k G per pass looks large.
 
 ## 2. Measured seeded win rates (before any change)
@@ -185,12 +185,12 @@ need a re-proof; FX-E owns hint lines.
 
 ### 4.5 Gold economy (P1-1-12, P2-02, P3-02): leave; the dial if wanted
 
-Because it matches FF1 and the user's binding "FF1 baseline for gold" ruling, I changed nothing. Options with their
+Because it matches the original and the user's binding "the original's baseline for gold" ruling, I changed nothing. Options with their
 effect on the proofs (the curve model is xp-driven; gold enters only through (d)'s gold rules, (d3) and (f)):
 
 | Option | Effect | Proofs |
 |---|---|---|
-| A. leave (done) | as FF1 | all unchanged |
+| A. leave (done) | as in the original | all unchanged |
 | B. x0.5 on S11+ non-boss enemy gold | the cumulative rushing-curve gold at S22 drops 87,748 -> about 44,000, the grinding one 600,029 -> about 300,000 | (d) bands unchanged (xp only); (d3) bottle 40,000 <= 80 % of the stage-start gold needs >= 50,000: **holds on the grinding curve, would fail on a rushing curve**, but (d3) reads the grinding one; (e) unchanged; (f) walls get stronger (Crescent 13,082 -> about 6,500 of 60,240; Gaia 87,748 -> about 44,000 of 259,240) |
 | C. x1.5 prices from Crescent on | Crescent 10,000 -> 15,000 etc. | (d)'s 50 % rule at the kit prices (Crescent kit 60,240 -> 90,000 vs 13,082 / 54,408 gold) still passes on the grinding curve; (f) stronger; changes the plan's price columns, FIR-T / WAT-T / WND-T kits and `gearBands.test.ts` |
 

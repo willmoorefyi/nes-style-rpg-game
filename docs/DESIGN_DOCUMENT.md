@@ -1,4 +1,4 @@
-# FF1-Style NES RPG — Game Design Document
+# Terminal Fantasy — Game Design Document
 
 ## Quick Reference
 
@@ -16,13 +16,13 @@
 ## 1. Overview & Vision
 
 ### Concept
-A faithful homage to Final Fantasy I (1987), capturing the essence of early NES RPGs: a 4-member party, class-based progression, turn-based combat, and a world to explore via overworld, towns, and dungeons.
+Terminal Fantasy is a homage to the 8-bit console role-playing games of 1987, capturing the essence of early NES RPGs: a 4-member party, class-based progression, turn-based combat, and a world to explore via overworld, towns, and dungeons.
 
 ### Tone
 Heroic fantasy with a sense of mystery. The world is threatened by elemental chaos; four Warriors of Light must restore balance. Tone is earnest, not ironic—danger feels real, victories feel earned.
 
 ### Inspirations
-- Final Fantasy I (NES, 1987) — primary reference
+- The original: the 1987 NES game this one pays homage to — primary reference (its bibliography is `docs/orig-facts/`)
 - Dragon Quest I-III — simplicity and charm
 - 8-bit era constraints as aesthetic virtue
 
@@ -113,7 +113,7 @@ At a story milestone (after lighting the Earth Crystal), the party can upgrade c
 ### Battle Flow
 1. **Encounter Trigger**: Random encounter on overworld/dungeon tiles, or scripted boss.
 2. **Command Phase**: Player selects action for each party member (Fight, Magic, Item, Run).
-3. **Execution Phase**: Actions resolve in Agility order. If a target is dead before the attacker's turn, the attack auto-retargets to another valid enemy. (A classic FF1 "Ineffective" mode may be added as a toggle in the future.)
+3. **Execution Phase**: Actions resolve in Agility order. If a target is dead before the attacker's turn, the attack auto-retargets to another valid enemy. (The original's "Ineffective" mode may be added as a toggle in the future.)
 4. **Resolution**: Check for victory (all enemies dead) or defeat (all party dead).
 5. **Rewards**: XP and Gold distributed; return to exploration.
 
@@ -144,7 +144,7 @@ At a story milestone (after lighting the Earth Crystal), the party can upgrade c
 ## 5. Magic System
 
 ### Spell Charge System (NOT MP)
-FF1 uses a charge-based system:
+The original uses a charge-based system:
 - 8 spell levels (Lv1 = weakest, Lv8 = strongest)
 - Each level has a separate pool of charges
 - Charges restore at Inns or with specific items (Tent, Cabin, House)
@@ -152,10 +152,10 @@ FF1 uses a charge-based system:
 
 ### Charges per Level (by Character Level)
 
-FF1-style per-class tables, read from `spellCharges` in `assets/data/classes.yaml` (step breakpoints: a row holds
+classic-style per-class tables, read from `spellCharges` in `assets/data/classes.yaml` (step breakpoints: a row holds
 until the next one; a class without a table has no charges). The schema allows at most 8 spell levels per row,
-levels that go up, and counts from 0 to 9. The exact FF1 MP tables are not certain (fix plan T4 §1.4, ≈); the
-structure is FF1's: Lv1 starts with 2 L1 charges, a new spell level opens about every 2 levels for White and Black
+levels that go up, and counts from 0 to 9. The original's exact MP tables are not certain (fix plan T4 §1.4, ≈); the
+structure is the original's: Lv1 starts with 2 L1 charges, a new spell level opens about every 2 levels for White and Black
 Mages and every 3 for Red Mages, and the cap is 9.
 
 **White Mage, Black Mage, White Wizard, Black Wizard**
@@ -322,9 +322,9 @@ Story items that unlock progression:
 ### XP & Leveling
 - XP shared equally among living party members after battle (the victory line shows the share: "N XP each")
 - Level cap: 50
-- XP curve: FF1's (NES) experience table, in `src/entities/ExperienceTable.ts` (fix plan T4 §2.2). Values past
-  Lv30 may be off by one; FF1 adds about 32,800 per level there.
-- A level-up adds the max-HP gain to current HP; it does not heal fully (FF1)
+- XP curve: the original's (NES) experience table, in `src/entities/ExperienceTable.ts` (fix plan T4 §2.2). Values past
+  Lv30 may be off by one; the original adds about 32,800 per level there.
+- A level-up adds the max-HP gain to current HP; it does not heal fully (the original)
 
 Total XP needed to reach each level:
 
@@ -399,7 +399,7 @@ Lv10, 282 at Lv20 and 672 at Lv50; a Black Mage 25, 79, 139 and 319.
 
 ### Puzzle Philosophy
 - Puzzles are simple: find key, use item, push block
-- No complex logic puzzles (not FF1's style)
+- No complex logic puzzles (not the original's style)
 - Exploration and observation rewarded
 
 ---
@@ -446,7 +446,7 @@ Lv10, 282 at Lv20 and 672 at Lv50; a Black Mage 25, 79, 139 and 319.
 
 ### Window Chrome Style
 - Blue gradient background
-- White border with rounded corners (NES FF1 style)
+- White border with rounded corners (NES classic style)
 - Consistent across all menus
 
 ---

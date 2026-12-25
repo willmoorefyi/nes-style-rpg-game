@@ -599,7 +599,7 @@ C7). Spells use only ids that exist in `spells.yaml` (D-O9).
 ### 3.5 Originality (binding)
 
 None of these may be recreated, and the image-only review checks each one:
-- the classic final-fantasy Chaos looks (a horned, winged demon on a throne; a tree-like dark god)
+- the classic Chaos looks of the series (a horned, winged demon on a throne; a tree-like dark god)
 - a planet with a face (a living planet with a face carved on a sphere): **F3 has no face on a sphere; its head is an
   eclipse**
 - a world-devourer with a helmeted head
@@ -1407,7 +1407,7 @@ Every answer must be yes.
 | D-U12 | F4 retry (2026-11-16, C3') | up to **2 more masked inpaints** (f4_inpaint) with the reworded prompt (a deep jagged cavity split open down the centre of the stone chest, broken edges curling outward, a molten core deep inside, light spilling across the rock; negative face, eyes, mouth, teeth, skull, mask, head, figure); mask the chest band; `inpaint_merge`; review side by side with F3; stop if both fail |
 | D-U13 | F4 approval (2026-11-16, C3') | **approve F4 "Core Laid Bare" as is**: the C24 cavity candidate (`core_open_fix.png`) as the `core` layer's `open` frame, at F4's rest (-527, -285); the reviewer's remaining nits (bonfire-like flame rather than a molten mass, little cavity depth, little light on the pectorals, teardrop outline) are accepted |
 | U-1 | Pool (2026-11-16, C7 rev 2) | **B3: pool 12000** (overrides D-U3's 6000); thresholds 0.70 / 0.40 / 0.15 and the crack at 0.25 kept. **Superseded by U-3** |
-| U-2 | Target party level (2026-11-16, C7) | **level 40** (closer to FF1 end-game): the `chaos_forms` party (`&chaos_party`) is level 40 |
+| U-2 | Target party level (2026-11-16, C7) | **level 40** (closer to the original's end-game): the `chaos_forms` party (`&chaos_party`) is level 40 |
 | U-3 | Pool (2026-11-16, C7 rev 3) | **pool 20000** (overrides U-1), so party hits stay near the ~555 of the old fight at level 40; targets unchanged, plus **median party hit >= 500** (measured 577 / 568 with B3-20k, `CHAOS_FIX_PLAN.md` 2.3.1, 2.5) |
 
 **Note (rev 4, B2).** At the user-picked composition and scale 1, the halo ring's top arc lies under the message

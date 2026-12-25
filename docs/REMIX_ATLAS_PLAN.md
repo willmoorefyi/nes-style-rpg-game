@@ -4,7 +4,7 @@ Status: draft for user review, 2026-12-05. A plan only. No game code, data or ma
 
 ## 0. Summary
 
-Classic FF1 asks the player to grind, and the 256x256 world is large and sparse. The atlas adds 27 agreed optional places, and one more place (site 28, approved by D-AT24), to the one shared world map. In Classic they are optional dungeons with random, level-appropriate treasure drawn only from FF1's existing items and gold. In Remix they are also the targets of side quests and the sources of about 45 learnable abilities (plan 29.1 item 5).
+Classic, like the original, asks the player to grind, and the 256x256 world is large and sparse. The atlas adds 27 agreed optional places, and one more place (site 28, approved by D-AT24), to the one shared world map. In Classic they are optional dungeons with random, level-appropriate treasure drawn only from the original's existing items and gold. In Remix they are also the targets of side quests and the sources of about 45 learnable abilities (plan 29.1 item 5).
 
 Every Remix entry has one source. Entries come from three routes. Circuits send the player on small errands for teachers in several towns. Guild halls give a class line a 3 to 4 step questline that keeps sending the player to sites in later bands. Signature lairs end in a named Remix-only foe whose defeat unlocks one kind for one class.
 
@@ -12,7 +12,7 @@ Round 1 settles the rules (section 2), the three routes (section 3) and the 27 s
 
 ## 1. Purpose and measured pressure
 
-The quest curve (`assets/data/quest.yaml`, per-stage `grind`) states how many times the walk's own fights a stage must repeat to reach its boss at FF1's level. A high value marks a band with too little to do. The bands that matter:
+The quest curve (`assets/data/quest.yaml`, per-stage `grind`) states how many times the walk's own fights a stage must repeat to reach its boss at the original's level. A high value marks a band with too little to do. The bands that matter:
 
 | Stage | Title | Band (level) | Grind | Why it is high |
 |-------|-------|--------------|-------|----------------|
@@ -36,10 +36,10 @@ All other stages sit between 1.0 and 3.0. S31 (13.0) is the optional Excalibur s
 | D-AT3 (R2) | Every source sits in a stage band from `quest.yaml` and is reachable with that stage's vehicle. | user |
 | D-AT4 (R3) | Nothing is missable. Every guild step and site stays open to the end. | user |
 | D-AT5 (R4) | Remix content is mode-gated on the one shared world map (one world compile). In Classic the same places are scenery or optional dungeons. | user |
-| D-AT6 (R5) | Build new places freely: dungeons, caves, tombs, shrines. This replaces "reuse first" in plan 29.2. Classic gets random level-appropriate FF1 treasure. Remix also gets side-quest targets. | user |
+| D-AT6 (R5) | Build new places freely: dungeons, caves, tombs, shrines. This replaces "reuse first" in plan 29.2. Classic gets random level-appropriate treasure of the original. Remix also gets side-quest targets. | user |
 | D-AT7 (R6) | Complexity grows with the stage. Tier 1 (S0-S9): 1 to 2 floors and one simple mechanic. Tier 2 (S10-S19): 2 to 4 floors, one or two mechanics, sometimes a key from another site. Tier 3 (S20 and later): 4 to 6 floors, several mechanics, linked sites, vehicle-dependent approaches and a strong signature foe. No site is trivially simple (a plain cellar was cut). | user |
 | D-AT8 (R7) | One lair may serve several classes, but the actions must be distinct. At most one class per lair learns by beating the signature foe. Every other class it serves has its own task in the middle of the site. | user |
-| D-AT9 | Classic treasure draws only from FF1's existing items and gold, so the FF1 shop pins, the content manifest and the obtainability test keep passing. | user |
+| D-AT9 | Classic treasure draws only from the original's existing items and gold, so the original's shop pins, the content manifest and the obtainability test keep passing. | user |
 | D-AT10 | Entries come by three routes: circuits, guild halls and signature lairs (section 3). | user |
 | D-AT11 | Guild timing: a base class's guild gives its first new entry by about S6. A promoted class's steps come after S19, the optional promotion stage. The one exception is the flag-then-grant pattern of D-AT18. | user |
 | D-AT12 | Signature lairs (dens, tombs, spirit shrines) end in a Remix-only named foe. A defeat before promotion still counts and pays off later through a flag. In Classic the lair keeps a plain boss and treasure. | user |
@@ -217,13 +217,13 @@ Vehicles (D-AT3): sites 1, 2, 4 and 5 to 8 are on foot or by the ship granted at
 
 Every site exists in Classic. Only the Remix layer is mode-gated.
 
-1. **Treasure.** Chests hold random, level-appropriate FF1 gear and gold. The roll uses the injectable RNG at first open and records the result with the chest's opened flag, so a reload does not reroll. Items come only from FF1's existing list, so `tests/data/origShops.test.ts`, `tests/data/origManifest.test.ts` and `tests/data/obtainability.test.ts` stay green.
+1. **Treasure.** Chests hold random, level-appropriate gear of the original and gold. The roll uses the injectable RNG at first open and records the result with the chest's opened flag, so a reload does not reroll. Items come only from the original's existing list, so `tests/data/origShops.test.ts`, `tests/data/origManifest.test.ts` and `tests/data/obtainability.test.ts` stay green.
 2. **Bosses.** Each lair keeps a plain boss and treasure. The named signature foes, the Remix NPCs and tasks, the guild halls and the teachers' errands are gated on the Remix mode flag. In Classic the Rotting Row house and the hall stay a ruin and the teachers are absent.
 3. **Encounters.** Every new map gets an `encounterChance`. A dungeon floor takes its region's `CHANCE` constant (8 in the current tables), and quiet maps such as halls and shrines with no fights take 0. `tests/progression/origTravel.test.ts` requires one for every map.
-4. **Travel table.** Each new dungeon needs a row in `assets/data/orig-travel.yaml` with FF1-style targets, or an `exempt:` entry with a reason, as Cardia Deep has. These sites have no FF1 counterpart, so exemption with a reason is the expected route. The `chances.maps` list must include every new map.
+4. **Travel table.** Each new dungeon needs a row in `assets/data/orig-travel.yaml` with classic-style targets, or an `exempt:` entry with a reason, as Cardia Deep has. These sites have no counterpart in the original, so exemption with a reason is the expected route. The `chances.maps` list must include every new map.
 5. **Progression verifier.** New optional content is non-load-bearing for `npm run quest`. Like the optional stages S19 and S31, the sites carry `nonLoadBearing` rows. Mutation suite rows that gate a site must not fail uncaught.
 6. **Balance.** Optional sites add experience that the curve model does not walk today. D-AT17 credits only a site's first visit in a later curve-model change. The balance guardrails never block a build (AGENTS.md standing rule), so any bound that trips is re-baselined and logged.
-7. **Carried objects.** Elven lamps, tinker charges and the carried flame exist in Classic puzzles too. Model them as flags set at pickup (for example `CARRYING_LAMP`) so the FF1 item lists stay unchanged. This keeps the obtainability test and the manifest valid.
+7. **Carried objects.** Elven lamps, tinker charges and the carried flame exist in Classic puzzles too. Model them as flags set at pickup (for example `CARRYING_LAMP`) so the original's item lists stay unchanged. This keeps the obtainability test and the manifest valid.
 
 ## 9. Field mechanics this needs (proposal, for user review)
 
@@ -274,7 +274,7 @@ Constraints:
 
 | Round | Content | Depends on |
 |-------|---------|-----------|
-| 2 | Weapons and armour (plan 29.1 item 1). Treasure tables for Classic need the FF1 gear list per band | This atlas, for chest tiers |
+| 2 | Weapons and armour (plan 29.1 item 1). Treasure tables for Classic need the original's gear list per band | This atlas, for chest tiers |
 | 3 | Spells and late-game books, including the Star Vaults' books (site 24) | Round 1 |
 | 4 | Detailed repertoire assignments: entry effects, costs, cooldowns, final names, starter dances and families | Sections 5 and 6 |
 | Later (curve model) | The quest curve credits a site's first visit as optional XP (D-AT17), then `npm run grind-fit` re-fits the targeted bands | Any wave landed, the curve model |

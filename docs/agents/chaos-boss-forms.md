@@ -40,7 +40,7 @@ one shared HP pool (**20000**, user ruling U-3, which overrides D-U3's 6000 and 
   step (`tests/data/interludes.test.ts`).
 - **Run:** `canRun` is false for a battle with a form chain unless its `bossConfig.canRun` says otherwise
   (`BattleTrigger`, D-C7-6).
-- **Stats (B3-20k, re-tuned by pass S1's S1-5 for pass EQ's FF1 gear, `tests/balance/chaos.test.ts`):** all four
+- **Stats (B3-20k, re-tuned by pass S1's S1-5 for pass EQ's gear of the original, `tests/balance/chaos.test.ts`):** all four
   records hp 20000; defense 140 / 200 / 180 / 150 (was 100 / 160 / 140 / 110), agility 22 (roster rule) / 160 / 160 /
   160, attack 60 / 60 / 45 / 55 (was 50 / 50 / 35 / 45) (F1 / F2 / F3 / F4; strength and vitality derived by the
   rosterData rule). Measured at level 40 (typical / aggressive policy): win 94.8 / 91.8 %, median 13 rounds, every form
@@ -69,7 +69,7 @@ one shared HP pool (**20000**, user ruling U-3, which overrides D-U3's 6000 and 
   the first round start, then the next hit reaches i3), `chaos_final` F3 at 0.26; each reaches its interlude within 2
   rounds.
 - **Bestiary:** the three form records are sub-entries listed right after "128 Chaos", in chain order ("128 Chaos
-  (Orrery)", "128 Chaos (Horizon)"), sharing number 128; the title total counts top-level entries only (150: FF1's 128 plus pass CS's site bosses, 129 Grave Warden .. 150 Jarl Hrimgar, each its own entry, `docs/CLASSIC_SITES_PLAN.md` D-CS8). **Site-boss looks (CS-L30, user ruling 2026-12-06, option A+C):** each site boss (`baseEnemy`) wears its own sheet, a `monsters.yaml` palette `variant` of its base's sprite (one or two ramps, 15-bit) at a scale in `monster_scale.yaml` big enough to read above its escorts (A1 about 1.2x: 2.4 for a scale-2 base, 2.95 for a 2.5 one, exactly 3 would leave the tier layout rule; CS-2's Barrow King 2.95 and Gloam Gaoler 3.5 on scale-2 bases, CS-L47), smoothed by the EF rule; `tests/data/siteBossLook.test.ts` pins the ramps, the scales, each boss's height over its escorts and each boss fight's `formationFits`. F4 is not an
+  (Orrery)", "128 Chaos (Horizon)"), sharing number 128; the title total counts top-level entries only (150: the original's 128 plus pass CS's site bosses, 129 Grave Warden .. 150 Jarl Hrimgar, each its own entry, `docs/CLASSIC_SITES_PLAN.md` D-CS8). **Site-boss looks (CS-L30, user ruling 2026-12-06, option A+C):** each site boss (`baseEnemy`) wears its own sheet, a `monsters.yaml` palette `variant` of its base's sprite (one or two ramps, 15-bit) at a scale in `monster_scale.yaml` big enough to read above its escorts (A1 about 1.2x: 2.4 for a scale-2 base, 2.95 for a 2.5 one, exactly 3 would leave the tier layout rule; CS-2's Barrow King 2.95 and Gloam Gaoler 3.5 on scale-2 bases, CS-L47), smoothed by the EF rule; `tests/data/siteBossLook.test.ts` pins the ramps, the scales, each boss's height over its escorts and each boss fight's `formationFits`. F4 is not an
   entry: it is the Horizon entry's last pages (F3 stats, info, lore, then F4 stats and info, title "128 Chaos (Core)",
   preview `colossus/chaos_horizon_core/preview.png`). In `mode: seen` a sub-entry and the F4 pages show `???` until
   `SEEN:<id>` is set at the swap. All four stand on the `rim` background, and a form phase's line reads "At 70% HP

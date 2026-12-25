@@ -1,105 +1,49 @@
 /**
- * The rename guard's allowlist (pass RN, docs/RENAME_PLAN.md section 6): every path that still carries the old
- * name, to its number of occurrences (matching lines, plus one when the file's or folder's own name matches; a
- * folder is keyed with a trailing slash). Written by `npx vite-node scripts/rename-guard.ts --record`, never by
- * hand. It only shrinks: a step of the pass lowers it as it cleans, and tests/data/renameGuard.test.ts fails on a
- * count above or below the tree's.
+ * The rename guard's exemptions (pass RN, docs/RENAME_PLAN.md section 6, "Its end state"): the few places where the
+ * old name stays, each with its reason. Everything else in the checkout is clean, and tests/data/renameGuard.test.ts
+ * fails on any occurrence these do not cover, and on an exemption that no longer covers anything (so the ones marked
+ * `until` are removed by the step that makes them idle).
  *
- * Now: 1164 occurrences in 94 paths.
+ * This file is not scanned (it spells the patterns it exempts). Until step 7 of the pass it was a map from each
+ * path to its count; the history of that list is in the plan's step results.
  */
-export const RENAME_ALLOW: Readonly<Record<string, number>> = {
-  '.claude/agents/sprite-reviewer.md': 1,
-  'AGENTS.md': 5,
-  'ASSET_RESEARCH.md': 7,
-  'README.md': 3,
-  'assets-src/gen/user_art/black_mage/hwc/pack/gemini-bm-walk/PROMPT_WALK.md': 1,
-  'assets/data/orig-manifest.yaml': 3,
-  'assets/maps/overworld.yaml': 1,
-  'docs/ART_2X_PLAN.md': 1,
-  'docs/BALANCE_REPORT_FXB.md': 22,
-  'docs/BESTIARY_PLAN.md': 2,
-  'docs/CARDIA_PLAN.md': 1,
-  'docs/CHAOS_FIX_PLAN.md': 1,
-  'docs/CHAOS_FORMS_PLAN.md': 2,
-  'docs/CLASSIC_GAPS_PLAN.md': 20,
-  'docs/CLASSIC_SITES_PLAN.md': 18,
-  'docs/CLASS_BARBARIAN_PLAN.md': 2,
-  'docs/CODE_AUDIT_RECOMMENDATIONS.md': 2,
-  'docs/CONTENT_GUIDE.md': 1,
-  'docs/DESIGN_DOCUMENT.md': 13,
-  'docs/DRAGON_CITY_BRIEF.md': 1,
-  'docs/EQUIP_ORIG_PLAN.md': 70,
-  'docs/FEEDBACK_PLAN_2026-11-14.md': 10,
-  'docs/FIX_PLAN_PENINSULA.md': 92,
-  'docs/HERO_NEW_CLASS_ART_PLAN.md': 1,
-  'docs/HERO_WEAPON_PLAN.md': 7,
-  'docs/IMPROVEMENT_PLAN_2026-04-27.md': 2,
-  'docs/KNEEL_PLAN.md': 1,
-  'docs/MODE7_PLAN.md': 3,
-  'docs/NATURAL_WORLD_PLAN.md': 3,
-  'docs/PHASE_13_FIXES.md': 2,
-  'docs/PHASE_PLAN.md': 8,
-  'docs/PLAYTEST_ART_PLAN.md': 1,
-  'docs/PLAYTEST_FIXLIST_PLAY3.md': 1,
-  'docs/PLAYTEST_FIX_PLAN.md': 1,
-  'docs/PLAYTEST_PENINSULA_2026-11-13.md': 5,
-  'docs/PLAYTEST_PENINSULA_2_2026-11-14.md': 6,
-  'docs/PLAYTEST_PENINSULA_3_2026-11-14.md': 2,
-  'docs/PLAYTEST_PT3_PLAN.md': 31,
-  'docs/PLAYTEST_RESULTS.md': 3,
-  'docs/PROGRESS.md': 10,
-  'docs/PROJECT_STATUS.md': 5,
-  'docs/QUEST_PLAN.md': 2,
-  'docs/REDESIGN_FIX_PLAN.md': 1,
-  'docs/REDESIGN_PLAN.md': 10,
-  'docs/REMEDIATION_PLAN.md': 2,
-  'docs/REMIX_ABILITIES_PLAN.md': 2,
-  'docs/REMIX_ATB_CORE_PLAN.md': 3,
-  'docs/REMIX_ATLAS_PLAN.md': 8,
-  'docs/REMIX_ATTACK_PLAN.md': 1,
-  'docs/REMIX_BATTLE_SYSTEM_PLAN.md': 4,
-  'docs/REMIX_MODE_PLAN.md': 17,
-  'docs/REMIX_PLACEMENT_PLAN.md': 1,
-  'docs/RENAME_PLAN.md': 63,
-  'docs/ROSTER_FIX_PLAN.md': 1,
-  'docs/ROSTER_FIX_PLAN_2.md': 1,
-  'docs/ROSTER_PLAN.md': 4,
-  'docs/RUN_AWAY.md': 3,
-  'docs/STATUS_2026-11-18.md': 1,
-  'docs/STEPS_ORIG_PLAN.md': 126,
-  'docs/TEST_SPEED_PLAN_2.md': 6,
-  'docs/TEST_SPEED_PLAN_2_FILES.md': 7,
-  'docs/TODO.md': 4,
-  'docs/WORLD_PLAN.md': 11,
-  'docs/WORLD_WRAP_PLAN.md': 3,
-  'docs/agents/chaos-boss-forms.md': 2,
-  'docs/agents/classic-dungeons.md': 1,
-  'docs/agents/classic-sites.md': 1,
-  'docs/agents/engine-types.md': 6,
-  'docs/agents/factory.md': 1,
-  'docs/agents/gameplay-rules.md': 9,
-  'docs/agents/landmarks-npc-art.md': 1,
-  'docs/agents/maps.md': 1,
-  'docs/agents/progression.md': 3,
-  'docs/agents/steps-encounters.md': 6,
-  'docs/agents/test-tiers.md': 2,
-  'docs/agents/towns.md': 1,
-  'docs/agents/world.md': 8,
-  'docs/orig-facts/README.md': 7,
-  'docs/orig-facts/equipment_reference.yaml': 10,
-  'docs/orig-facts/equipment_stats_report.md': 138,
-  'docs/orig-facts/facts.md': 34,
-  'docs/orig-facts/shop_report.md': 212,
-  'docs/orig-facts/shops_reference.yaml': 6,
-  'docs/orig-facts/steps_report.md': 46,
-  'docs/sites/design/site_08.md': 1,
-  'docs/sites/design/site_09.md': 2,
-  'docs/sites/design/site_10.md': 1,
-  'docs/sites/design/site_11.md': 1,
-  'docs/sites/design/site_12.md': 1,
-  'docs/sop/hw-weapon-pose-review.sop.md': 3,
-  'scripts/grind-fit.ts': 4,
-  'scripts/travel-report.ts': 2,
-  'scripts/verify.sh': 1,
-  'tests/data/wipDir.test.ts': 1,
-};
+import type { RenameExemption } from '../helpers/renameScan.js';
+
+export const RENAME_EXEMPT: readonly RenameExemption[] = [
+  {
+    id: 'bibliography',
+    path: 'docs/orig-facts/',
+    reason: 'The bibliography (ruling 1A, replacement row 12): the research files behind the tables, kept as written, '
+      + 'with the real title, the outside tools\' names and the URLs of their sources.',
+  },
+  {
+    id: 'manifest-header',
+    path: 'assets/data/orig-manifest.yaml',
+    headerOnly: true,
+    reason: 'The manifest\'s header names its sources (the second half of the bibliography, replacement row 12); '
+      + 'the rows below it are data and are not exempt.',
+  },
+  {
+    id: 'rename-plan',
+    path: 'docs/RENAME_PLAN.md',
+    reason: 'The plan of the pass: its inventory and the "old" column of its replacement table name what was renamed.',
+  },
+  {
+    id: 'retired-scratch-path',
+    inScanner: true,
+    reason: 'The retired scratch folder under ~/temp (ruling 5A, replacement row 13): recorded provenance of a folder '
+      + 'that no longer exists, mostly in approved art recipes. Rule 5 of tests/helpers/renameScan.ts does not match it.',
+  },
+  {
+    id: 'launchd-labels',
+    phrase: /dev\.ffgame\.[a-z-]+/g,
+    until: 'step 8 (the tools repo renames and reinstalls the three launchd agents)',
+    reason: 'The launchd agents\' labels (replacement row 15) are the labels installed on the machine today.',
+  },
+  {
+    id: 'repo-folder',
+    phrase: /personal\/ff-game/g,
+    until: 'step 9 (the user moves the repo folder)',
+    reason: 'The repo\'s folder on disk (replacement row 14) has this name until the user moves it.',
+  },
+];

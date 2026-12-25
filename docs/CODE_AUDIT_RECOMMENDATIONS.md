@@ -1,4 +1,4 @@
-# FF1-Style NES RPG — Code Audit & Recommendations
+# Terminal Fantasy — Code Audit & Recommendations
 
 | Field | Detail |
 |-------|--------|
@@ -164,7 +164,7 @@ intro → command_select → execution → resolution → victory/defeat
 
 - Clean state transitions with guard clauses
 - Injectable RNG for deterministic testing — excellent
-- FF1-faithful damage formula: `damage = attack - defense + random(1, level)`
+- A damage formula faithful to the original: `damage = attack - defense + random(1, level)`
 
 ### Magic System Readiness (Phase 9)
 

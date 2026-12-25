@@ -1,4 +1,4 @@
-# Agent Instructions — FF1-Style NES RPG
+# Agent Instructions — Terminal Fantasy
 
 This document provides concrete instructions for AI agents working on this codebase. Read this before making any changes.
 
@@ -18,7 +18,7 @@ npm run test:fast    # Kept: play + verify projects (the old fast tier; test:fas
 npm run test:full    # Kept: every project (= npm test; part of nothing now: verify runs test:verify)
 npm run test:world   # The heavy tier alone (tests/tiers.ts): the real-world mutation suite through its cache and questGraph
 npm test             # = test:full (all tests)
-npm run travel       # pass S1: every leg and dungeon of assets/data/orig-travel.yaml against FF1's steps (seconds)
+npm run travel       # pass S1: every leg and dungeon of assets/data/orig-travel.yaml against the original's steps (seconds)
 npm run grind-fit -- --check docs/steps_orig_base.json   # pass S1: every stage within ±0.5 level / ±15 % gold of the base
 npm run sites        # pass CS: the per-site solver (S1-S6) over every Classic site of assets/data/sites.yaml (seconds)
 npm run sites:walk   # CS-1L (L8): the fresh-save browser walkthrough of every site (its own dev server on 5199, Playwright; about a minute a site; not in vitest)
@@ -46,7 +46,7 @@ This file holds only what every session needs. The detail of each area lives in 
 | Main-quest dungeons on `ClassicFloor`, pins, tranches A-E | `docs/agents/classic-dungeons.md` | Classic dungeons on the site path |
 | Town art, set pieces, houses, town dress, town landmarks | `docs/agents/towns.md` | Town themes (AR-W2), Town dress, Cardia Deep art, Town landmarks |
 | Cutscenes, input hold-offs, typed text, rooms with doors, gates, NPC presence, smoke / flame ambient, diagnostics, pickup text, inspect cells | `docs/agents/field-engine.md` | New Cutscene, Input Hold-offs, Typed text, Field engine notes (FX-C), Shared helpers (U), New Inspect Cell |
-| FF1 rule fidelity (statuses, ambush, poison, spells, music), Boosts, Game Over, the escape run | `docs/agents/gameplay-rules.md` | Classic FF1 rules (pass CG), Boosts (pass CHT), Game Over, Escape run |
+| Fidelity to the original's rules (statuses, ambush, poison, spells, music), Boosts, Game Over, the escape run | `docs/agents/gameplay-rules.md` | Classic rules of the original (pass CG), Boosts (pass CHT), Game Over, Escape run |
 | Boss forms, the Chaos fight, the colossus view | `docs/agents/chaos-boss-forms.md` | Boss Forms and the Chaos Fight (pass C) |
 | Any generated art or audio: stages, palettes, Gemini / Bedrock rules, the gen selftests, runtime atlas wiring | `docs/agents/art-pipeline.md` | Art & Audio Pipeline, AI sprite generation, Adding art for new content, Runtime wiring |
 | **Hero battle / field sprites**: user sheets, oversize and replaced poses, puppet in-betweens, facing fixes, a new class pair | `docs/agents/heroes.md` (+ `docs/HERO_WEAPON_PLAN.md` for pass HW) | the hero rows of the stage table, Adding a hero class, Sprite review files (review sheets, HW pose review, weapon placement, rod copies) |
@@ -78,13 +78,13 @@ Standing rules that apply everywhere (the detail is in the guides):
 | **The work folder** `~/personal/terminal-fantasy-wip` (`TF_WIP_DIR`) | Verify reports (`verify/`), review pages (`review/<pipeline>/`), in-flight packs and renders (`packs/<pipeline>/`, `renders/<pipeline>/`), parked material (`archive/`). Nothing there is a source of truth; never commit from it. |
 
 - Every tool of this repo writes its untracked output under `$TF_WIP_DIR` (default `$HOME/personal/terminal-fantasy-wip`, overridable by the environment): `scripts/verify.sh`, and the Python tools through `assets-src/gen/wip.py` (`wip_dir("review", "<pipeline>", ...)`). Never build a path under the home directory in code; `tests/data/wipDir.test.ts` fails on the old scratch folder's name.
-- `~/temp/ff-game` (the old scratch folder) is retired. Paths under it in the pass notes below and in older plan documents are historical: a tool that was `~/temp/ff-game/tools/<x>` is in the tools repo, a job pack is parked under `$TF_WIP_DIR/archive/job-packs/<same path>` (deletable), the FF1 fact references are `docs/orig-facts/` and the site design sheets `docs/sites/design/`.
+- `~/temp/ff-game` (the old scratch folder) is retired. Paths under it in the pass notes below and in older plan documents are historical: a tool that was `~/temp/ff-game/tools/<x>` is in the tools repo, a job pack is parked under `$TF_WIP_DIR/archive/job-packs/<same path>` (deletable), the original's fact references are `docs/orig-facts/` and the site design sheets `docs/sites/design/`.
 
 ---
 
 ## Project Overview
 
-A Final Fantasy I (1987) homage built with PixiJS 8 + TypeScript 5.3 + Vite 5. Turn-based RPG with 4-member party, 6 base classes (upgradeable to 12), spell charge system, tile-based exploration, boss battles, vehicles, and data-driven content in YAML.
+Terminal Fantasy: a homage to the 8-bit console role-playing games of 1987 ("the original" in these documents is the 1987 NES game it follows, `docs/DESIGN_DOCUMENT.md` "Inspirations"), built with PixiJS 8 + TypeScript 5.3 + Vite 5. Turn-based RPG with 4-member party, 6 base classes (upgradeable to 12), spell charge system, tile-based exploration, boss battles, vehicles, and data-driven content in YAML.
 
 **All 18 phases are complete.** See `docs/PHASE_PLAN.md` for detailed plans and `docs/PROGRESS.md` for post-phase-18 improvements (battle decomposition, lazy loading, FEAR spell, battle UX).
 

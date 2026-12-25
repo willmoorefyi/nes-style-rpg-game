@@ -10,7 +10,7 @@ so one hold of a pair is choked with sifting sand and the other is clear. Plan r
 
 ## 1. Concept and story
 
-FF1's airship lies buried in the desert south of Crescent (`fir_s_hull`, the levistone hull; untouched). It did not
+The original's airship lies buried in the desert south of Crescent (`fir_s_hull`, the levistone hull; untouched). It did not
 fall alone. A sister ship of the same lost fleet, the **Sand-Keel**, foundered keel-up a few cells east of it, and only
 its broken stern and a rib of its keel stand out of the dune. The Sand-Keel was a heavy hauler: it trimmed itself with
 **ballast sand** in paired holds, moved between them by brass valves on its gun deck. The valves still turn. When the

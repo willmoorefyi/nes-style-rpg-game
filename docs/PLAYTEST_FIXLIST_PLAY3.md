@@ -90,7 +90,7 @@ too soft at L34) and the gold note P3-02; everything else is P3.
   moved to the map from the console, because no scenario exists for S31 (nothing else was altered).
 - Originality (QUEST 4.6): all text of this segment (Gaia, spring, Sea Shrine, Unne, Lufenia, Mirage, sky castle, past
   temple, ending) is original wording; the only classic echoes are names and the "Warriors of Light" prophecy in act 1.
-  A grep for famous FF1 lines found none in the segment.
+  A grep for famous lines of the original found none in the segment.
 - Console and performance: zero `console.error`, page errors or missing-art warnings in the whole run (only the
   headless GL "GPU stall due to ReadPixels" warning). No visible hitch during the Chaos F3/F4 view or the interludes in
   headless SwiftShader; real-GPU performance not measured.

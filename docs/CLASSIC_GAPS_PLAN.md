@@ -7,11 +7,11 @@ branch, one tranche at a time.
 
 - The audit: `~/temp/ff-game/audit-classic-2026-11-28.md`. It was written on a192fe00, before pass S1.
 - Its assessment on 6f79db9c: `~/temp/ff-game/classic-gaps/assessment.md`, with a verdict and evidence per claim.
-- The NES facts: `~/temp/ff-game/classic-gaps/ff1_facts.md`. Every fact there carries its URL and a VERIFIED /
+- The NES facts: `docs/orig-facts/facts.md` (written in the retired scratch folder's `classic-gaps/`). Every fact there carries its URL and a VERIFIED /
   SINGLE-SOURCE / UNVERIFIABLE mark. The sources:
-  - **DIS**: Disch's commented disassembly, Entroper/FF1Disassembly.
-  - **MECH**: the GameFAQs NES mechanics FAQ 57009.
-  - **FFR**: the FF1 Randomizer's table of original chest contents, `ItemLocations.cs`.
+  - **DIS**: the commented disassembly (`docs/orig-facts/facts.md`, source DIS).
+  - **MECH**: the NES mechanics FAQ (`docs/orig-facts/facts.md`, source MECH).
+  - **RND**: the randomizer's table of original chest contents, `ItemLocations.cs` (`docs/orig-facts/facts.md`, where its source key is the randomizer's initials).
   - **FAN**: fandom pages, read through Wayback copies.
   This plan cites them as "facts §n".
 - **Scope** (coordinator, 2026-11-29): every gap the assessment marked AGREE or PARTLY, plus its findings N1-N4.
@@ -65,14 +65,14 @@ branch, one tranche at a time.
 
 | # | Tranche | Size | Balance touched |
 |---|---|---|---|
-| CG-0 | FF1 manifest + absence test (the structural fix) | S | none |
+| CG-0 | The original's manifest + absence test (the structural fix) | S | none |
 | CG-1 | Post-battle statuses per NES; N1 MUTE blocks Item; N4 the paralysis roll | S | multi-battle balance runs |
-| CG-2 | The 16 missing FF1 gear items and their chests; the Mystic Key room; monster-in-a-box | L | late-game kits and boss tests |
+| CG-2 | The 16 missing gear items of the original and their chests; the Mystic Key room; monster-in-a-box | L | late-game kits and boss tests |
 | CG-3 | N2 enemy touch statuses | M | every balance file |
 | CG-4 | Surprise / first-strike rounds | M | none (field-only roll; report-only measure) |
 | CG-5 | Audio: the missing NES-equivalent tracks, wired by place, vehicle, menu, ending | L | none |
 | CG-6 | N3 field poison (every map; the world map on foot only) | S | none (curve has no field HP) |
-| CG-7 | FF1 per-spell learn lists | M | kits |
+| CG-7 | The original's per-spell learn lists | M | kits |
 | CG-8 | NES charge caps (Knight / Ninja 4) | S | S19+ kits with Kn / Ni casts |
 | CG-9 | Confusion: CONF confuses enemies (NES behaviour) | S | Wizard Staff / CONF users |
 | CG-10 | Bestiary slot 51: the Piranha (enemy, recolour sprite, river tables, user pack) | M | river zones, curve |
@@ -81,16 +81,16 @@ branch, one tranche at a time.
 Sizes: S is under a day of agent work, M one to two days, L more. The numbering is the implementation order, and the
 tranches are independent except that every one shrinks CG-0's pending list.
 
-## 3. CG-0: the FF1 manifest (structural fix)
+## 3. CG-0: the original's manifest (structural fix)
 
-**`assets/data/orig-manifest.yaml`.** It has a header `source:` naming MECH, FFR and FAN with their URLs (facts
+**`assets/data/orig-manifest.yaml`.** It has a header `source:` naming MECH, RND and FAN with their URLs (facts
 §sources), and these lists:
 
-- `gear`: FF1's 80 equippables, 40 weapons and 40 armours, from facts §4 / §13 and the EQ reference yaml.
+- `gear`: the original's 80 equippables, 40 weapons and 40 armours, from facts §4 / §13 and the EQ reference yaml.
   - Each row is `{orig: <key>, nes: <NES name>, slot, game: <items.yaml id | [ids]>}`.
   - A row may instead carry `pending: CG-n`.
 - `consumables`: Heal (`potion`), Pure (`antidote`), Soft, Tent, Cabin, House.
-- `keyItems`: the 17 FF1 key items, each mapped to the game's renamed id. The renames are noted, e.g. Floater ->
+- `keyItems`: the original's 17 key items, each mapped to the game's renamed id. The renames are noted, e.g. Floater ->
   `levistone`, Tail -> `ordeal_seal`.
 - `spells`: the 64 rows `{orig, level, school, game, learnBy: [12 classic ids]}`, from facts §4. `learnBy` is filled
   now, but only CG-7 enforces it.
@@ -113,7 +113,7 @@ tranches are independent except that every one shrinks CG-0's pending list.
 4. The other direction: every items.yaml gear item maps to a manifest row or sits in `ADDED_GEAR`, the list of the game's
    extra gear (`iron_sword`, `robe`, `rune_knife`, `dragon_claw`, the duplicates). So new gear needs a decision.
 
-The adopted `classic-gear/tests/data/ff1Classic.test.ts` (hard-coded lists) is folded into this data-driven test and
+The adopted `classic-gear` branch's test of hard-coded classic lists is folded into this data-driven test and
 not added as a file. Its chest table moves to CG-2's test.
 
 **Gates:** build and test:fast.
@@ -177,7 +177,7 @@ not added as a file. Its chest table moves to CG-2's test.
 **Balance:** re-run `w_pst` (four refights in a row), `garland` (after N temple battles), `fieldPacing`, `economy` and
 `questCurve`. Those runs carry one party through several battles.
 
-## 5. CG-2: the missing FF1 gear
+## 5. CG-2: the original's missing gear
 
 **The 16 items** (facts §6, §7, §13; the reference yaml):
 
@@ -204,7 +204,7 @@ not added as a file. Its chest table moves to CG-2's test.
 | ice_shield | shield | 12/0 | Fi Kn Ni | resist `fire` |
 | procape | shield | 8/2 | all but BB / Ma (reference) | none (NES) |
 | heal_helmet | helmet | 6/3 | Kn Ni (MECH) | battleSpell `heal` |
-| ribbon | helmet | 1/1 | all 12 | resist all 8 FF1 categories + the game's holy / dark / water / wind (D-CG4) |
+| ribbon | helmet | 1/1 | all 12 | resist all 8 categories of the original + the game's holy / dark / water / wind (D-CG4) |
 
 ProCape's jobs: the adopted row lists all 12 classes. The reference says Fi Kn Th Ni RM RW WM WW BM BW, without the
 monks. The reference is used.
@@ -213,7 +213,7 @@ monks. The reference is used.
 keeps EQ 7.2's rule, under which a resisted status misses (the Pixel Remaster's immunity). That rule already governs
 ProRing and Aegis. Logged.
 
-**Chests (D-CG5).** The NES floors are FFR's (facts §10). Each placement is a new chest in a carved dead-end nook,
+**Chests (D-CG5).** The NES floors are RND's (facts §10). Each placement is a new chest in a carved dead-end nook,
 adopted from classic-gear where the floor matches, or else a swap of an existing consumable chest on that floor. A
 swap takes a new chest id, so a new `CHEST_*` flag, as in EQ D-EQ10.
 
@@ -260,7 +260,7 @@ sky-castle-3f, past-temple-2.
 **Changes from classic-gear's placements:**
 
 - Its `ice_b2.py`, `shrine_b1.py`, `citadel-1f`, `mirage-2f` and `sky-castle-4f` edits are dropped: those are not the
-  FFR floors.
+  RND floors.
 - Four of its five guards are dropped: they were unverified.
 
 **The Mystic Key room (C1 / C2)** is adopted: `a1/temple.py`'s treasury and its `keyItemGate` (`mystic_key`,
@@ -281,7 +281,7 @@ sky-castle-3f, past-temple-2.
 - `tests/systems/guardedChest.test.ts`.
 
 The verifier ignores guards (battles are assumed winnable, as for every other fight), so no proof changes. The guard
-reads as FF1's fixed encounter by the Ice Armor.
+reads as the original's fixed encounter by the Ice Armor.
 
 **Kits (D-CG7).** `kitSources.test.ts`'s D-EQ11 rule decides. Each new item becomes a `found` entry in a kit where the
 rule admits it: it sits in a chest on the stage's maps or an ancestor's, and it ranks strictly before that slot's
@@ -648,8 +648,8 @@ CG-10`.
 |---|---|---|---|
 | classic-gear `items.yaml` / `origTables.ts` 16 rows | stats, jobs, effects, descriptions | prices -> facts §16; ProCape jobs -> reference | the prices were guesses; MECH and the reference disagree with the 12-class ProCape |
 | classic-gear guard mechanism + tests | all | used on C8 only | four of the five guards are unverified; the Ice Armor is "guarded by Frost Dragons" |
-| classic-gear chest edits | temple key room, dwarf hall, gurgu-b2, gurgu-b4/b5 nooks, waterfall, shrine-b4 nooks, sky-2f, past-2 | ice_b2, shrine_b1, citadel-1f, mirage-2f, sky-1f katana, sky-4f bane dropped; the gurgu-b4/b5 and shrine-b4 items re-assigned | FFR floors (facts §10) |
-| classic-gear `ff1Classic.test.ts` | its lists | folded into the CG-0 manifest test | data-driven, covers enemies and music |
+| classic-gear chest edits | temple key room, dwarf hall, gurgu-b2, gurgu-b4/b5 nooks, waterfall, shrine-b4 nooks, sky-2f, past-2 | ice_b2, shrine_b1, citadel-1f, mirage-2f, sky-1f katana, sky-4f bane dropped; the gurgu-b4/b5 and shrine-b4 items re-assigned | RND floors (facts §10) |
+| classic-gear's classic lists test | its lists | folded into the CG-0 manifest test | data-driven, covers enemies and music |
 | classic-gear AGENTS.md | none | dropped | it reverted the BasicAI / KeyItemGateSystem fix |
 | classic-piranha variant, zones, tests, ROSTER_PLAN | all | stats -> NES; family none | facts §11 |
 | classic-piranha atlas pages | none (rebuilt) | rebuilt here | the pages depend on the build order; never hand-merge |
@@ -664,7 +664,7 @@ CG-10`.
 | D-CG2 | Hero paralysis 25 %/turn; enemy sleep and paralysis rolls kept | NES enemy sleep is a bug |
 | D-CG3 | A resisted status misses (EQ 7.2, Pixel Remaster-style), not the NES's lowered odds | consistency with ProRing / Aegis |
 | D-CG4 | Ribbon also resists the game's extra elements (holy, dark, water, wind) | "all elements" |
-| D-CG5 | Chest placements C1-C22 on FFR's floors; new nooks or consumable swaps | facts §10 |
+| D-CG5 | Chest placements C1-C22 on RND's floors; new nooks or consumable swaps | facts §10 |
 | D-CG6 | Monster-in-a-box kept for the Ice Armor only (`white_dragon`) | the only verified guard |
 | D-CG7 | New gear enters kits only by the D-EQ11 rule; the Ribbon's effect is report-only | the kit rule is the honest party |
 | D-CG8 | Formation surprise rate = the highest `surprise` of its enemies, default 4 | the game's tables are not NES formations |
@@ -682,7 +682,7 @@ CG-10`.
 | D-CG21 | The Rune Sword is strong vs `magical` only (MECH: Magical and Mage) | the game has no `mage` family |
 | D-CG16 | The NES jingles (key item, save, HP) are not new tracks | minor; `shared` in the manifest |
 
-| D-CG22 | FF1's learn lists bind the 12 classic classes and their copies; the other homage classes (bard, tinker, ...) keep the level rule | FF1 has no list for them |
+| D-CG22 | The original's learn lists bind the 12 classic classes and their copies; the other homage classes (bard, tinker, ...) keep the level rule | The original has no list for them |
 | D-CG23 | The balance replays' inn clears every status and a stoned member sends the party to it, as the game's inn does (`questCurve`, `fieldCampaign`) | without it CG-3 counted 5.7 wipes per S11 run, a model gap, not the game's |
 | D-CG24 | A party all fallen or stone is defeated | NES rule; CG-3's stone touches made it reachable (a real defect fixed) |
 | D-CG25 | The audio `.ogg` bytes differ between builds (Ogg stream serial); the decoded PCM is identical | the existing tracks behave the same |

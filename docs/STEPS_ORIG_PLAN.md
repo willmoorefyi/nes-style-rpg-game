@@ -1,29 +1,29 @@
-# Steps and encounters to FF1 (pass S1) — plan, rev 6 (user rulings 2026-11-28)
+# Steps and encounters to the original (pass S1) — plan, rev 6 (user rulings 2026-11-28)
 
-Status: **Momus OKAY (rev 6 amendment; rev 5 4/5)**; its three minor notes applied. Rev 4 folded in the user's rulings of 2026-11-28 (section 10) and adds the route rules (5.3.5); rev 3 was **Momus OKAY (4/5)** after rev 1 (REJECT, 7 blocking) and rev 2 (REJECT, 1 blocking); every finding fixed, lists at the end; rev 3's two notes applied. Branch `steps-ff1`, re-cut from `mainline` f191ba48 (`class-copynote` in). S1-0 (no game
-change) runs on it; S1-1 onward is based on `mainline` after `equip-ff1` lands (the integrator names the commit), and
+Status: **Momus OKAY (rev 6 amendment; rev 5 4/5)**; its three minor notes applied. Rev 4 folded in the user's rulings of 2026-11-28 (section 10) and adds the route rules (5.3.5); rev 3 was **Momus OKAY (4/5)** after rev 1 (REJECT, 7 blocking) and rev 2 (REJECT, 1 blocking); every finding fixed, lists at the end; rev 3's two notes applied. The pass S1 branch, re-cut from `mainline` f191ba48 (`class-copynote` in). S1-0 (no game
+change) runs on it; S1-1 onward is based on `mainline` after the pass EQ branch lands (the integrator names the commit), and
 S1-0's figures are re-measured on that base before S1-1.
 
 The measurement this plan rests on is `~/temp/ff-game/steps/steps_report.md` (phase 1) and its raw data
 (`world_pairs.json`, `dungeons.json`, `game_dungeons.json`, `anchors_cmp.json`, `curve.json`,
-`curve_by_stage.json`, `grind_estimate.txt`, scripts in `scripts/`). FF1 figures were derived in scratch from the
-public disassembly (github.com/Entroper/FF1Disassembly) and FF1Randomizer's vanilla tables
-(github.com/FiendsOfTheElements/FF1Randomizer); only derived numbers (step counts, cell and chest counts, rates,
+`curve_by_stage.json`, `grind_estimate.txt`, scripts in `scripts/`). The original's figures were derived in scratch from the
+public disassembly and the randomizer's vanilla tables (both named in the bibliography,
+`docs/orig-facts/README.md`, the row of `steps_report.md`); only derived numbers (step counts, cell and chest counts, rates,
 entrance offsets) enter the repo (3.1). No ROM data, no AI image calls.
 
 ## 0. Summary and success criteria
 
-The user's request: travel distance and the random-encounter rate should mirror NES FF1 (story routes and full
-clears: every chest, every cave), and the game must stay balanced. Phase 1 found overworld legs at 0.73x FF1's steps
-(Cornelia - Temple of Fiends 0.38x), combat dungeons at 0.60x FF1's floor area, 0.60x its chests and 0.61-0.64x its
-steps, and encounters per step at 1.5-2.8x FF1's, so battles per route are about FF1's (1.07x overworld, 0.93x / 1.05x
-dungeons). This pass makes the steps FF1's and the rates FF1's, and re-fits the curve so every boss is met at the same
+The user's request: travel distance and the random-encounter rate should mirror the NES original (story routes and full
+clears: every chest, every cave), and the game must stay balanced. Phase 1 found overworld legs at 0.73x the original's steps
+(Cornelia - Temple of Fiends 0.38x), combat dungeons at 0.60x the original's floor area, 0.60x its chests and 0.61-0.64x its
+steps, and encounters per step at 1.5-2.8x the original's, so battles per route are about the original's (1.07x overworld, 0.93x / 1.05x
+dungeons). This pass makes the steps the original's and the rates the original's, and re-fits the curve so every boss is met at the same
 level and gold as today.
 
 Success (all measured by committed tools, section 3):
 
 - **S-1 Travel.** Every leg of table 4.1 and every dungeon figure of table 4.2 within its window.
-- **S-2 Rates.** Every map and zone rolls a per-step chance equal to FF1's for its kind (table 4.3); the fixed
+- **S-2 Rates.** Every map and zone rolls a per-step chance equal to the original's for its kind (table 4.3); the fixed
   countdown is gone.
 - **S-3 Balance.** `npm run quest -- --strict` OK; each boss's curve level (and each boss-less stage's end level)
   within its band and within ±0.5 of its base level (`docs/steps_orig_base.json`, 4.4); every stage's start gold within
@@ -39,19 +39,19 @@ S1-2 or S1-3 starts. The rest are the plan's, open to veto at review.
 
 | Id | Decision |
 |---|---|
-| D-S1 | FF1's encounter mechanics: one independent roll per counted step, battle when `rng() < p`. Data field `encounterChance` (integer 0-255, the chance out of 256) on `MapData` and `EncounterZone`; `encounterRate` ({min, max}) is retired from the data and still read for legacy sources (the frozen `tests/fixtures/passW/overworld.yaml`; maps not yet re-authored) with `p = 1 / mean` exactly (5.1). |
-| D-S2 | FF1's chances (table 4.3): world on foot and by canoe 10, by ship 3, airship 0; dungeon floors 8; Sky Castle 5F 24; the Temple of the Past fiend floors 9 / 10 / 11 / 12; no battles in the Western Keep (FF1's Northwest Castle), towns, castles, Sea Shrine B1, the Chaos floor, Matoya's, the Sage's and the Dwarves' caves; the Waterfall cave and the Giant's tunnel get battles (8). The canoe's mode multiplier goes from 0.5 to 1.0 (FF1 rolls rivers at the land chance); the ship's sea zones carry 3. **Ruled 2026-11-28**: the Western Keep has no random battles. **Amended 2026-11-30 (PT3 R5, user ruling; docs/PLAYTEST_PT3_PLAN.md item 4)**: the ship's sea zones carry 6, twice FF1's 3 (at 3 the Pravoka -> Elfheim voyage of 133 sea steps averaged 1.6 battles and was calm about 1 time in 5; at 6, 3.1 and about 1 in 25); `world_balance.SHIP_CHANCE`, `orig-travel.yaml` `chances.world.ship`, the grind re-fit of the stages with ship steps (S1 decisions log). |
-| D-S3 | Travel targets are FF1's steps: legs and dungeon story / full-clear routes within 0.85-1.15x FF1 (±6 steps for an FF1 figure under 40); dungeon walkable cells at least 0.8x FF1; chests at least FF1's count minus max(1, 10 %). No dungeon's cell count shrinks and no chest is removed (the Temple of the Past keeps its 20, the Western Keep its 4): a dungeon whose story is too long (Western Keep 59 against 17-29, Mirage + Sky 397 against 292-394) shortens its story path by re-layout at equal or larger area. **Ruled 2026-11-28**: this replaces act 1's "walks within ±10 % of pass W" promise (`TODAY_WALKS`) and the pass-W act-1 pin comparisons with FF1's figures. |
-| D-S4 | The world moves to FF1's scale and offsets (5.3): `S_STAR` 0.86 -> 1.0; every region spec's Cornelia-relative geometry is scaled by k = 1 / 0.86 about Cornelia (5.3.1); the anchors take FF1's real offsets (table 5.3.2) except those ruled otherwise (the NW2 rulings D-NW2-5 for the dwarves and the Ice Cavern; Bahamut / Cardia and Sarda keep their places, ruled 2026-11-28; Lufenia moves to FF1's offset, ruled 2026-11-28). Fit band [0.75, 0.95] -> [0.95, 1.05]; `distanceExempt` cornelia-temple removed. |
+| D-S1 | The original's encounter mechanics: one independent roll per counted step, battle when `rng() < p`. Data field `encounterChance` (integer 0-255, the chance out of 256) on `MapData` and `EncounterZone`; `encounterRate` ({min, max}) is retired from the data and still read for legacy sources (the frozen `tests/fixtures/passW/overworld.yaml`; maps not yet re-authored) with `p = 1 / mean` exactly (5.1). |
+| D-S2 | The original's chances (table 4.3): world on foot and by canoe 10, by ship 3, airship 0; dungeon floors 8; Sky Castle 5F 24; the Temple of the Past fiend floors 9 / 10 / 11 / 12; no battles in the Western Keep (the original's Northwest Castle), towns, castles, Sea Shrine B1, the Chaos floor, Matoya's, the Sage's and the Dwarves' caves; the Waterfall cave and the Giant's tunnel get battles (8). The canoe's mode multiplier goes from 0.5 to 1.0 (the original rolls rivers at the land chance); the ship's sea zones carry 3. **Ruled 2026-11-28**: the Western Keep has no random battles. **Amended 2026-11-30 (PT3 R5, user ruling; docs/PLAYTEST_PT3_PLAN.md item 4)**: the ship's sea zones carry 6, twice the original's 3 (at 3 the Pravoka -> Elfheim voyage of 133 sea steps averaged 1.6 battles and was calm about 1 time in 5; at 6, 3.1 and about 1 in 25); `world_balance.SHIP_CHANCE`, `orig-travel.yaml` `chances.world.ship`, the grind re-fit of the stages with ship steps (S1 decisions log). |
+| D-S3 | Travel targets are the original's steps: legs and dungeon story / full-clear routes within 0.85-1.15x the original (±6 steps for a figure of the original under 40); dungeon walkable cells at least 0.8x the original; chests at least the original's count minus max(1, 10 %). No dungeon's cell count shrinks and no chest is removed (the Temple of the Past keeps its 20, the Western Keep its 4): a dungeon whose story is too long (Western Keep 59 against 17-29, Mirage + Sky 397 against 292-394) shortens its story path by re-layout at equal or larger area. **Ruled 2026-11-28**: this replaces act 1's "walks within ±10 % of pass W" promise (`TODAY_WALKS`) and the pass-W act-1 pin comparisons with the original's figures. |
+| D-S4 | The world moves to the original's scale and offsets (5.3): `S_STAR` 0.86 -> 1.0; every region spec's Cornelia-relative geometry is scaled by k = 1 / 0.86 about Cornelia (5.3.1); the anchors take the original's real offsets (table 5.3.2) except those ruled otherwise (the NW2 rulings D-NW2-5 for the dwarves and the Ice Cavern; Bahamut / Cardia and Sarda keep their places, ruled 2026-11-28; Lufenia moves to the original's offset, ruled 2026-11-28). Fit band [0.75, 0.95] -> [0.95, 1.05]; `distanceExempt` cornelia-temple removed. |
 | D-S5 | **Ruled 2026-11-28 (variant M)**: exploration in the curve model is "each walkable cell of a map once, the first time it is entered" (INT-W2c), except for the maps of the Marsh Cave, the Waterfall cave, the Sea Shrine and Mirage + Sky Castle, whose exploration is their clear tour (3.2: every chest, stair and the goal, per section): `quest.yaml` gets a top-level `exploreTour: [map globs]` read by `questExplore` (the tour's steps x the cell's chance instead of the cell count). S1-1 adds the mechanism with an empty list (neutral); S1-4a (the Marsh Cave), S1-4e (the Waterfall cave, the Sea Shrine) and S1-4f (Mirage + Sky) add their maps when they re-author them. |
 | D-S6 | `world_balance.py`'s step-mean factors are retired: `STEP_FACTOR` and `CAP` go; `apply` writes each zone's `encounterChance` (3 for a `modes: [ship]` zone, else 10; the world default 10). The balance levers are `grind` and geometry, plus the ruled fallbacks of 5.5. |
 | D-S7 | Saves: a new `SAVE_VERSION` = the base's + 1, appended to `ACCEPTED_VERSIONS`; earlier versions are relocated by 5.7 (world-map party, every parked vehicle, interior cells), after the NW2 revalidation for v4 and the D-NW8 reset for v1-v3 as today. |
-| D-S8 | Step time unchanged (walk 200 ms per cell; FF1's is 267 ms; ship and airship already match FF1's 133 / 67 ms). **Ruled 2026-11-28**: no walk-speed change. |
-| D-S9 | Cardia Deep (pass CD, user-approved village) keeps its layout; its warrens roll the dungeon chance 8 (FF1's Bahamut cave has no battles; the warrens are this game's own). Exempt from the dungeon windows. |
-| D-S10 | No minimum gap after a battle (FF1 has none; option O-6). |
-| D-S11 | The `land` band of `world.py` moves from [26,000, 31,800] to [33,000, 40,000] (scaling the land by k gives about 27,000 x k² = 36,500 cells). **Ruled 2026-11-28**: the land may grow, and FF1-style routing (mountains, rivers and other impassable ground forcing detours round landmarks) is added as gated route rules (D-S13, 5.3.5). |
+| D-S8 | Step time unchanged (walk 200 ms per cell; the original's is 267 ms; ship and airship already match the original's 133 / 67 ms). **Ruled 2026-11-28**: no walk-speed change. |
+| D-S9 | Cardia Deep (pass CD, user-approved village) keeps its layout; its warrens roll the dungeon chance 8 (the original's Bahamut cave has no battles; the warrens are this game's own). Exempt from the dungeon windows. |
+| D-S10 | No minimum gap after a battle (the original has none; option O-6). |
+| D-S11 | The `land` band of `world.py` moves from [26,000, 31,800] to [33,000, 40,000] (scaling the land by k gives about 27,000 x k² = 36,500 cells). **Ruled 2026-11-28**: the land may grow, and classic-style routing (mountains, rivers and other impassable ground forcing detours round landmarks) is added as gated route rules (D-S13, 5.3.5). |
 | D-S12 | **Ruled 2026-11-28: no grind cap for now** ("lift all grinding caps for now"). S1-1 removes the 7.0 upper bound from `src/core/schemaValidationQuest.ts`, proof (d)'s `GRIND_RANGE` (`src/progression/questProofsLate.ts`) and `tests/progression/questLate.test.ts` (grind >= 1.0 and the 0.5-step grid stay); no `grindCap` field. The fitter picks whatever each stage needs (S1-0: S6 about 13.5, S10 about 12) and every tranche reports every grind it sets. |
-| D-S13 | **Route rules (ruled 2026-11-28)**: every leg of table 4.1 except Melmond - Crescent (exempt, ruled) and each FF1 approach named in 5.3.5 is a recorded `Approach` in its region's spec, gated by `world.py`'s `approaches` line and its verifier twin: the shortest path is FF1-length, enters the site from FF1's side (or the game's own side where 5.3.5 records it), and is forced by the named impassable barrier. |
+| D-S13 | **Route rules (ruled 2026-11-28)**: every leg of table 4.1 except Melmond - Crescent (exempt, ruled) and each approach of the original named in 5.3.5 is a recorded `Approach` in its region's spec, gated by `world.py`'s `approaches` line and its verifier twin: the shortest path is original-length, enters the site from the original's side (or the game's own side where 5.3.5 records it), and is forced by the named impassable barrier. |
 
 ## 2. Baseline (phase 1, at mainline 9b07bab7; re-measured on the base in S1-0)
 
@@ -63,20 +63,20 @@ S1-2 or S1-3 starts. The rest are the plan's, open to veto at review.
   S20 (Onrac, grind 7.0) has no witness segment today (its walk is charged to neighbouring stages), so its
   grind is inert; S1-0 records which stage each world-map segment is charged to.
 
-## 3. Tools (S1-0; committed, no FF1 data)
+## 3. Tools (S1-0; committed, none of the original's data)
 
 ### 3.1 `assets/data/orig-travel.yaml` (new)
 
 The targets, with their source line. Shape:
 
 ```yaml
-source: "derived in scratch from Entroper/FF1Disassembly and FF1Randomizer vanilla tables (STEPS_ORIG_PLAN 0)"
+source: "derived in scratch from the disassembly and the randomizer's vanilla tables (STEPS_ORIG_PLAN 0; docs/orig-facts/README.md)"
 tolerance: {ratio: [0.85, 1.15], shortSteps: 6, shortBelow: 40, cellsMin: 0.8, chestsSlack: {ratio: 0.1, min: 1}}
 legs:      # door cell to door cell, BFS in the leg's modes, every patch open (the late state)
-  - {id: cornelia-temple, from: cornelia, to: temple, modes: [walking], ff1: 65, enforce: false}
+  - {id: cornelia-temple, from: cornelia, to: temple, modes: [walking], orig: 65, enforce: false}
 dungeons:  # entrance arrival to the boss (story); every chest, stair and the boss (clear)
-  - {id: temple_of_fiends, maps: [temple-of-fiends], boss: {map: temple-of-fiends}, ff1: {cells: 591, chests: 6, story: 8, clear: 184}, enforce: false}
-chances:   # FF1's chance x/256 per map kind (table 4.3); kinds per map id
+  - {id: temple_of_fiends, maps: [temple-of-fiends], boss: {map: temple-of-fiends}, orig: {cells: 591, chests: 6, story: 8, clear: 184}, enforce: false}
+chances:   # the original's chance x/256 per map kind (table 4.3); kinds per map id
   world: {walking: 10, canoe: 10, ship: 3}
   maps: {temple-of-fiends: 8, western-keep-1f: 0, sky-castle-5f: 24}   # every map with a table, listed
 exceptions:      # window exceptions by user ruling
@@ -98,14 +98,14 @@ Pure, reads the compiled maps through the verifier's `QuestWorld`:
   item held, `hideIf` NPCs gone); the story route (BFS through the stairs to the boss); the clear tour per section
   (arrival, the open cell of every chest, every stair, the boss) by nearest neighbour then 2-opt on BFS distances,
   deterministic (ties by cell index); expected battles on both.
-- `scripts/travel-report.ts` (`npm run travel [-- --json FILE]`): every row of tables 4.1 / 4.2 with FF1, today, ratio
+- `scripts/travel-report.ts` (`npm run travel [-- --json FILE]`): every row of tables 4.1 / 4.2 with the original, today, ratio
   and OK / OUT.
 
 Tests (fast tier, budget < 30 s, measured in S1-0): `tests/progression/origTravel.test.ts` (every `enforce: true`
 entry in its window; every map's and zone's chance equals its kind's), and a fixture world
 (`tests/fixtures/quest/travel.yaml`: a world leg forced round a rock column and a two-floor site, with hand-computed
 steps, cells, chests, story, clear and battle sums). The tour is the same nearest neighbour + 2-opt that measured
-FF1's figures (phase 1's `tour.py`), so both sides are measured alike; the test checks it within 10 % of the brute-force
+The original's figures (phase 1's `tour.py`), so both sides are measured alike; the test checks it within 10 % of the brute-force
 optimum on seeded grids. As built in S1-0: `travelMeasure.ts` (legs), `travelDungeon.ts` (dungeons, the tour),
 `travelTargets.ts` (the yaml and the rows), `scripts/travel-report.ts`; dungeons are measured on foot (a dungeon's
 water is not crossed by the canoe ability).
@@ -127,18 +127,18 @@ records, the default call is unchanged) and replays the trace for each grind vec
 (`replayCurve`; `tests/progression/curveReplay.test.ts`: the identity replay equals `curveOf`). `--estimate` weighs
 today's walk with these scalings instead of new geometry:
 
-- **World steps**: each witness route cell on `overworld` is weighted by its owner region's factor = Σ FF1 steps /
+- **World steps**: each witness route cell on `overworld` is weighted by its owner region's factor = Σ the original's steps /
   Σ today's steps over that region's legs in table 4.1 (measured at S1-0 with `legSteps`: a1 1.44, elf 1.49, earth 1.72,
   fire 1.83 (Crescent's two canoe legs; Melmond - Crescent is exempt and its sea zones `ert_sea`, `fir_sea` keep factor
   1.0), water 1.48; ordeal and wind, which have no leg: k = 1.16, the scale change); a cell's region is its zone id's
   prefix (act 1's fields and the map default: a1); airship cells 1.0 (no battles either way).
-- **Interior story steps**: each route cell in a dungeon map weighted by its dungeon's FF1 story / today's story
+- **Interior story steps**: each route cell in a dungeon map weighted by its dungeon's story in the original / today's story
   (table 4.2); towns and castles 1.0.
-- **Exploration**: each map's explored cells weighted by its dungeon's FF1 cells / today's cells (table 4.2; never
+- **Exploration**: each map's explored cells weighted by its dungeon's cells in the original / today's cells (table 4.2; never
   below 1.0, D-S3); towns 1.0.
 - **Chances**: table 4.3; the canoe multiplier 1.0.
 - **New tables**: a map that gains a table (the Waterfall cave, the Giant's tunnel) counts its explored cells at
-  chance 8 (about 1,069 x 8 / 256 = 33 fights for the Waterfall at FF1's size); a map that loses its table (the
+  chance 8 (about 1,069 x 8 / 256 = 33 fights for the Waterfall at the original's size); a map that loses its table (the
   Western Keep) counts none. (Phase 1's rough script missed the new tables: its S21 shows no exploration.)
 - S3 and S4 have no witness segment today (like S20), so their `grind` is inert; S1-2's re-fit of S3 changes nothing
   unless S1-0 finds a segment charged to it.
@@ -151,9 +151,9 @@ on `--estimate` replaces these figures in S1-0.
 
 ## 4. Targets
 
-### 4.1 Overworld legs (door to door; FF1 BFS on its decoded map with the bridge and canal open)
+### 4.1 Overworld legs (door to door; the original's BFS on its decoded map with the bridge and canal open)
 
-| Leg | Modes | FF1 | Window | Today |
+| Leg | Modes | The original | Window | Today |
 |---|---|---|---|---|
 | cornelia - temple | walk | 65 | 55-75 | 25 |
 | cornelia - pravoka | walk | 104 | 88-120 | 83 |
@@ -176,14 +176,14 @@ The act-1 rows are `a1/world_a1_checks.py`'s `ORIG_WALKS` (keys `cornelia south 
 gate -> pravoka gate`, `cornelia south gate -> matoya door`, `pravoka gate -> matoya door`, measured with the bridge
 patch open), replacing `TODAY_WALKS`' bridge-relative keys.
 
-Airship hikes stay governed by the NW2 rules (K 25 floor, U 50 cap); report-only (FF1: Ordeals 96, Lufenia 83,
+Airship hikes stay governed by the NW2 rules (K 25 floor, U 50 cap); report-only (the original: Ordeals 96, Lufenia 83,
 Waterfall 82, Onrac 49, Mirage 25, Caravan 17, Gaia 1, Bahamut 5). O-3 raises the Citadel's hike (1 today).
 
 ### 4.2 Dungeons
 
 Story and clear within the window; cells at least the min; chests at least the min (D-S3).
 
-| Dungeon (maps; owning tranche) | Cells FF1 (min) / today | Chests FF1 (min) / today | Story FF1 (window) / today | Clear FF1 (window) / today |
+| Dungeon (maps; owning tranche) | Cells: the original (min) / today | Chests: the original (min) / today | Story: the original (window) / today | Clear: the original (window) / today |
 |---|---|---|---|---|
 | Temple of Fiends (`temple-of-fiends`; S1-2) | 591 (473) / 228 | 6 (5) / 4 | 8 (2-14) / 14 | 184 (156-212) / 70 |
 | Matoya's cave (S1-2) | 182 (146) / 91 | 3 (2) / 0 | 22 (16-28) / 11 | 34 (28-40) / 13 |
@@ -256,7 +256,7 @@ Eye 24.59, Dragon Zombie 26.39, Drowned Sovereign 28.90, Hollow Seraph 34.28, Li
   fields on one map or zone.
 - `build_map.py` passes `encounterChance` through. The 39 layout files that write `encounterRate` (`grep -rln
   encounterRate assets-src/tools`) write `encounterChance` through one helper, `layouts/common.py`
-  `ff1_chance(kind)` (kinds of table 4.3), in the tranche that owns their maps (S1-2 act-1 interiors, S1-3 the world
+  `orig_chance(kind)` (planned under the old token's name) (kinds of table 4.3), in the tranche that owns their maps (S1-2 act-1 interiors, S1-3 the world
   and every town, castle and house map (their 999 rates become `encounterChance: 0`, a data-only recompile of each),
   S1-4a-g their dungeons).
 - `world_balance.py` (D-S6) writes zone chances. `world.py`'s `gorges` (E_canoe >= 1.0) and `hikes` (E_hike >= 1.0)
@@ -310,35 +310,35 @@ Every region spec point is a Cornelia-relative offset in world cells, made absol
 
 #### 5.3.2 Anchors (`assets/data/world-anchors.yaml`)
 
-FF1's offsets (from Coneria town's door; the FF1 map wraps, so the wrapped offsets of the Waterfall and Gaia are
+The original's offsets (from Coneria town's door; the original's map wraps, so the wrapped offsets of the Waterfall and Gaia are
 written unwrapped, north of Cornelia). Targets = `CORNELIA_NW + ref` at s 1.0 (±2 window as today).
 
 | Anchor | Ref today | New ref | Change (after the k scale) | Why |
 |---|---|---|---|---|
 | cornelia | (0, 0) | (0, 0) | - | origin |
-| temple | (-20, -36) | (-22, -39) | act-1 redraw | FF1 (leg 0.38x today) |
-| matoya | (-40, -36) | (16, -45) | act-1 redraw | FF1: north-east of Cornelia, across the bridge |
-| pravoka | (56, -12) | (58, -12) | act-1 redraw | FF1 |
+| temple | (-20, -36) | (-22, -39) | act-1 redraw | The original (leg 0.38x today) |
+| matoya | (-40, -36) | (16, -45) | act-1 redraw | The original: north-east of Cornelia, across the bridge |
+| pravoka | (56, -12) | (58, -12) | act-1 redraw | The original |
 | dwarf | (-54, -40) | (-54, -40) | keep | ruling D-NW2-5 |
-| keep | (-48, 24) | (-49, 24) | within ±3 | FF1 |
-| elfheim | (-16, 48) | (-16, 60) | local move (0, +12) | FF1 |
-| marsh | (-56, 76) | (-50, 74) | local move (+6, -2) | FF1 |
-| melmond | (-72, 4) | (-71, -2) | local move (+1, -6) | FF1 |
-| earth_cave | (-88, 24) | (-87, 25) | within ±3 | FF1 |
-| giant | (-92, 4) | (-110, 12) | local move (-18, +8) | FF1 (leg 0.39x today) |
+| keep | (-48, 24) | (-49, 24) | within ±3 | The original |
+| elfheim | (-16, 48) | (-16, 60) | local move (0, +12) | The original |
+| marsh | (-56, 76) | (-50, 74) | local move (+6, -2) | The original |
+| melmond | (-72, 4) | (-71, -2) | local move (+1, -6) | The original |
+| earth_cave | (-88, 24) | (-87, 25) | within ±3 | The original |
+| giant | (-92, 4) | (-110, 12) | local move (-18, +8) | The original (leg 0.39x today) |
 | sarda | (-109, 44) | (-109, 44) | keep (QW2; ruled again 2026-11-28) | the giant's local move carries its `extra` west entrance `ert_giant_west` (`earth.py:58`) and the tunnel `Corridor` (-88, 30); the west mouth lands at about (-87, 3) x k + (-18, 8) = (-119, 12), about 33 cells straight from Sarda, so the leg's window 37-49 is met by the cape's coast path (checked by `orig_legs`) |
-| crescent | (68, 20) | (67, 56) | local move (-1, +36) | FF1 (FIRE re-layout: the ring, the lake and the dock move south) |
-| volcano | (36, 56) | (36, 43) | local move (0, -13) | FF1 (the Cinder Gorge is re-routed from the new lake) |
-| ice | (79, -55) | (79, -55) | keep | ruling D-NW2-5 (its leg takes FF1's steps through the Rime Gorge) |
-| desert | (56, 60) | (69, 75) | local move (+13, +15) | FF1; kept at (56, 60) it would sit about 11 cells from Crescent's new gate, where the moved ring and lake land. At (69, 75) it lies south of the lake, outside `crescent_ring`, on the southern lands reached on foot from Crescent's dock; the pairs [ice, desert], [desert, citadel], [desert, onrac] are re-checked by proof (g) |
-| citadel | (-24, -116) | (-22, -117) | within ±3 | FF1 |
-| bahamut | (20, -80) | (20, -80) | keep (ruled 2026-11-28) | pass CD's isles and Cardia Deep's several underground mouths (FF1 (-56, -111)) |
-| onrac | (-92, -100) | (-90, -106) | local move (+2, -6) | FF1 |
-| waterfall | (-88, -140) | (-98, -133) | local move (-10, +7) | FF1 (unwrapped) |
-| caravan | (-120, -116) | (-123, -113) | within ±3 | FF1 |
-| gaia | (72, -132) | (69, -134) | within ±3 | FF1 (unwrapped) |
-| mirage | (40, -104) | (42, -103) | within ±3 | FF1 |
-| lufenia | (84, -92) | (83, -63) | local move (-1, +29) | FF1 (ruled 2026-11-28); WIND's east coast, its moor zone and the hike landing `wnd_s_lufenia_airship` move with it (K 25 / U 50 re-checked) |
+| crescent | (68, 20) | (67, 56) | local move (-1, +36) | The original (FIRE re-layout: the ring, the lake and the dock move south) |
+| volcano | (36, 56) | (36, 43) | local move (0, -13) | The original (the Cinder Gorge is re-routed from the new lake) |
+| ice | (79, -55) | (79, -55) | keep | ruling D-NW2-5 (its leg takes the original's steps through the Rime Gorge) |
+| desert | (56, 60) | (69, 75) | local move (+13, +15) | The original; kept at (56, 60) it would sit about 11 cells from Crescent's new gate, where the moved ring and lake land. At (69, 75) it lies south of the lake, outside `crescent_ring`, on the southern lands reached on foot from Crescent's dock; the pairs [ice, desert], [desert, citadel], [desert, onrac] are re-checked by proof (g) |
+| citadel | (-24, -116) | (-22, -117) | within ±3 | The original |
+| bahamut | (20, -80) | (20, -80) | keep (ruled 2026-11-28) | pass CD's isles and Cardia Deep's several underground mouths (the original (-56, -111)) |
+| onrac | (-92, -100) | (-90, -106) | local move (+2, -6) | The original |
+| waterfall | (-88, -140) | (-98, -133) | local move (-10, +7) | The original (unwrapped) |
+| caravan | (-120, -116) | (-123, -113) | within ±3 | The original |
+| gaia | (72, -132) | (69, -134) | within ±3 | The original (unwrapped) |
+| mirage | (40, -104) | (42, -103) | within ±3 | The original |
+| lufenia | (84, -92) | (83, -63) | local move (-1, +29) | The original (ruled 2026-11-28); WIND's east coast, its moor zone and the hike landing `wnd_s_lufenia_airship` move with it (K 25 / U 50 re-checked) |
 
 "Local move" means that after the k scale the site's pins, doors, spots and its immediate ground (town site, the
 dock, the landing) are translated by the difference between the new and old refs, and the region's geometry around it
@@ -348,7 +348,7 @@ stay; `distanceExempt` is empty.
 
 #### 5.3.3 Act 1 (`a1/world_a1_pins.py`, hand-edited under review)
 
-`TEMPLATE` is redrawn at FF1's offsets with FF1's topology: the temple north-west on Cornelia's own land (reachable
+`TEMPLATE` is redrawn at the original's offsets with the original's topology: the temple north-west on Cornelia's own land (reachable
 without the bridge, as today), the bridge at about (0, -10), the mainland north of the sound with Matoya north-east
 and Pravoka east. The promises kept: the bridge the only way off Cornelia's land before `BRIDGE_BUILT`, the tomb only
 over the east footbridge, Pravoka's channel, the 2 key-item gates; `ORIG_WALKS` (4.1) replaces `TODAY_WALKS` (D-S3).
@@ -372,11 +372,11 @@ lines passing together with `walks` and `approaches` (5.3.5).
 - Mutation suite: S1-3 runs `npm run quest -- --strict --mutate` only if it edits a gate-table row or a
   `nonLoadBearing` entry (AGENTS); otherwise the integrator's batch run covers it.
 
-#### 5.3.5 Route rules: FF1's approaches (D-S13)
+#### 5.3.5 Route rules: the original's approaches (D-S13)
 
-FF1 lengthens its walks with impassable ground round its landmarks: phase 1's FF1 paths run 1.07-4.83 times their
+The original lengthens its walks with impassable ground round its landmarks: phase 1's paths of the original run 1.07-4.83 times their
 Manhattan distance and touch 10-71 mountain or water cells on the way, where this game's run 1.02-1.25 (except the
-north-sea voyage). Each rule below is recorded and gated, so the shortest path is the FF1-length one.
+north-sea voyage). Each rule below is recorded and gated, so the shortest path is the original-length one.
 
 **The record.** A region spec gets `Approach` records (`worldgen/spec.py`, beside `Gorge`, `Hike`, `Relation`):
 
@@ -386,7 +386,7 @@ Approach(leg="elfheim-marsh", site="elf_marsh", start="elf_elfheim", modes=("wal
          about="round the mountains south of Elfland, entering the fens from the west")
 ```
 
-`start` / `site` are entrance names, `side` the compass side the path's last 8 steps come from, `orig_detour` FF1's
+`start` / `site` are entrance names, `side` the compass side the path's last 8 steps come from, `orig_detour` the original's
 steps over Manhattan distance (torus), and `barrier` the names of the spec's ridges, walls, rings, rivers or lakes that
 force the detour (impassable in the leg's modes: mountain, rock, water without the canoe; forest is walkable in both
 games, so it never counts as a barrier).
@@ -395,12 +395,12 @@ games, so it never counts as a barrier).
 `tests/progression/origApproaches.test.ts` on the compiled world):
 
 1. the shortest path in the leg's modes is within the leg's window (table 4.1);
-2. report only: its steps over the game's Manhattan distance, beside FF1's `orig_detour` (Manhattan depends on where
-   the anchors sit, so a leg whose ends are off FF1's offsets, such as Crescent - Ice (the Ice Cavern kept by
-   D-NW2-5) or the giant's west mouth - Sarda (Sarda kept), cannot match FF1's ratio and its window together; the
+2. report only: its steps over the game's Manhattan distance, beside the original's `orig_detour` (Manhattan depends on where
+   the anchors sit, so a leg whose ends are off the original's offsets, such as Crescent - Ice (the Ice Cavern kept by
+   D-NW2-5) or the giant's west mouth - Sarda (Sarda kept), cannot match the original's ratio and its window together; the
    window of check 1 is the gate);
 3. its last 8 steps come from `side` (the larger of the x and y displacement, as phase 1's `approach.py` measures);
-   where a site's position makes FF1's side unreachable (S1-3 checks Crescent - Ice and giant west - Sarda first), the
+   where a site's position makes the original's side unreachable (S1-3 checks Crescent - Ice and giant west - Sarda first), the
    record's `side` is the game's own, with an `about` note saying why;
 4. the barrier is load-bearing: with every cell of the named barriers made passable in the leg's modes (the leg's
    other patches and gates unchanged, so no quest gate opens with it), the shortest path is at most Manhattan + 0.5 x
@@ -409,12 +409,12 @@ games, so it never counts as a barrier).
 5. a mutated fixture for each of checks 1, 3 and 4 fails in `selftest_gates.py`.
 
 `detours` (`world-anchors.yaml`, steps <= 2.5 x Euclidean) is superseded for a pair that has an approach rule (Crescent
-- Ice is 4.0x Manhattan in FF1); the other pairs keep it.
+- Ice is 4.0x Manhattan in the original); the other pairs keep it.
 
-**The rules** (FF1's detour and side from phase 1's `approach.py` on the decoded map; the barrier is this game's own
+**The rules** (the original's detour and side from phase 1's `approach.py` on the decoded map; the barrier is this game's own
 ground, named in the spec):
 
-| Leg | FF1 steps | FF1 detour (steps / Manhattan) | Side | Barrier to build (own design, FF1's idea) | Today (detour, side) |
+| Leg | The original's steps | The original's detour (steps / Manhattan) | Side | Barrier to build (own design, the original's idea) | Today (detour, side) |
 |---|---|---|---|---|---|
 | cornelia - temple | 65 | 1.07 | S | the temple's forest-and-rock hollow, opened to the south | 1.19, S |
 | cornelia - pravoka | 104 | 1.49 | W | the bridge and the mainland's hills, Pravoka's range | 1.69, W |
@@ -441,8 +441,8 @@ with its figures (5.5 step 3's form).
 ### 5.4 Dungeons (S1-2, S1-4a-g)
 
 Each floor is re-authored in its layout script toward table 4.2, in the script's own style (the 2x kits and AR props;
-no new art): larger maps (FF1's floors are 64x64 maps; a floor may grow to 64x64), more branches and dead ends ending
-at the new chests, FF1's floor count only where the steps need it (the Temple of the Past may add `past-temple-6` /
+no new art): larger maps (the original's floors are 64x64 maps; a floor may grow to 64x64), more branches and dead ends ending
+at the new chests, the original's floor count only where the steps need it (the Temple of the Past may add `past-temple-6` /
 `-7`; new ids, nothing retired). New chests hold items already in the game, chosen from the owning stage's `kit` and
 the region's drops; no gold chests (gold moves only by battles). Per floor: `props_ar_maps.DRESS` and flame ambients
 re-placed (`arProps.test.ts`), `map_checks` pass, each script under 250 lines (a floor splits into two files if it
@@ -451,7 +451,7 @@ entrance names or updated.
 
 The **Temple of Fiends** (S1-2) is first-class. It is hand-written today (`assets-src/maps/temple-of-fiends.yaml`);
 S1-2 creates `layouts/a1/temple.py` (writing the source with a `GENERATED by` header, listed in AGENTS' table) and
-replaces the YAML with its output: a 64x64-class map with FF1's shape in our own words (a long entry hall, Garland
+replaces the YAML with its output: a 64x64-class map with the original's shape in our own words (a long entry hall, Garland
 close inside with the princess behind him, four corner rooms through doors, 6 chests); story 2-14, clear 156-212,
 cells >= 473; the hour-keeper's `time_gate` to the past, the scripted Garland encounter cells and the princess stay.
 
@@ -467,9 +467,9 @@ cells >= 473; the hour-keeper's `time_gate` to the past, the scripted Garland en
    tranche (step 3). S1-3 and S1-5 restore ±0.5 everywhere.
 3. **Stop** (report the figures, wait for a ruling) when a stage's best grind leaves it outside ±0.5 (surplus: even
    1.0 is too high, or one 0.5 step jumps across the window; a short stage raises its grind, D-S12), or its gold leaves ±15 %. The
-   options, each an FF1 deviation or a ruling, chosen per stage by the user:
+   options, each a deviation from the original or a ruling, chosen per stage by the user:
    - short: the grind rises as far as needed (D-S12: no cap), so no short stop remains; (a) the Western Keep keeping
-     battles and (b) the voyages keeping a chance above 3 are ruled out (FF1 fidelity);
+     battles and (b) the voyages keeping a chance above 3 are ruled out (fidelity to the original);
    - surplus: (e) a dungeon chance below 8 for the named maps; (f) variant B exploration (the clear tour, D-S5) for
      the named maps;
    - either: (d) a band and base shift for the bosses after the gap (the user accepts the new level).
@@ -523,7 +523,7 @@ or `nonLoadBearing`. `--from-reset`, `test:full` and the full world determinism 
 
 | Tranche | Content | Owns stages | Failing-first test |
 |---|---|---|---|
-| **S1-0** Tools, base, feasibility | 3.1-3.4; `docs/steps_orig_base.json`; the feasibility fit (5.5) on `--estimate`, its table appended here; ends by collecting the rulings of section 10 | - | `origTravel.test.ts` fixture cases; `selftest_gates.py` ff1 case |
+| **S1-0** Tools, base, feasibility | 3.1-3.4; `docs/steps_orig_base.json`; the feasibility fit (5.5) on `--estimate`, its table appended here; ends by collecting the rulings of section 10 | - | `origTravel.test.ts` fixture cases; `selftest_gates.py` orig case |
 | **S1-1** Encounter engine | 5.1; 5.2 types, validators, compiler pass-through; the grind cap removed (D-S12); the `exploreTour` mechanism, empty (D-S5: its type in `src/types/quest.ts`, its schema in `schemaValidationQuest.ts`, a list of map globs each matching a map); no data change | - | `EncounterSystem.test.ts` per-step cases; the countdown-coupled assertions (about 54 lines: `stepsRemaining`, `setRate`, `restart`) rewritten; gate: `quest --strict --json` byte-equal to S1-0's |
 | **S1-2** Act-1 interiors | Temple of Fiends (`layouts/a1/temple.py`), Matoya's cave; chances 8 / 0 | S0, S3 | both dungeons' `enforce: true` |
 | **S1-3** The world (one compile) | 5.3 (transform, anchors, act 1, checks, the route rules 5.3.5), world and town chances, canoe 1.0, `world_balance` retired, saves 5.7, every leg of 4.1 enforced; grind re-fit of every stage to ±0.5 | S0-S31 (route) | `orig_legs`, `approaches` and `walks` enforced (fail on the base world); `origApproaches.test.ts`; `worldSteps.test.ts`; `origLegsAgree.test.ts` |
@@ -557,11 +557,11 @@ stage (5.5 step 2); S1-5 does. The integrator merges each as a batch (or neighbo
 | R2 | Act 1's redraw breaks play-tested act-1 content (scripted battles, spots, cutscene warps, the bridge cutscene) | names not cells everywhere (AGENTS rule); act-1 suites (`tests/quest/a1/`, the peninsula tests) in S1-3's touched tests; a browser walk of the act-1 previews (`act1_overworld`, the `r_*` field starts) with `?mute=1` |
 | R3 | The world compile fails late (determinism, seam, land band, art coverage, G-NW1 on clipped coasts) | `world.py --check` and `orig_legs` first; the compile budget of 3 (section 6) |
 | R4 | The countdown-coupled assertions and seeded suites change numbers | S1-1 rewrites them with scripted rngs; seeded bounds re-measured or kept (5.6) |
-| R5 | Per-step rolls feel streakier than the countdown (D-S10) | FF1's behaviour; the Encounters boost stays; O-6 if the user's play-test asks |
+| R5 | Per-step rolls feel streakier than the countdown (D-S10) | The original's behaviour; the Encounters boost stays; O-6 if the user's play-test asks |
 | R6 | Saves land in the wrong place or with a stranded vehicle | 5.7's pure function and its tests; the integrator's `--from-reset` relocated saves |
 | R7 | Bigger dungeons exceed file ceilings or break prop dressing (`arProps`, art coverage) | split floors per file; DRESS re-placed in the same tranche |
 | R8 | Extra chests shift the economy (price walls (f), (d3)) | no gold chests; S-3's gold check per tranche |
-| R9 | `equip-ff1` and `class-copynote` change chest items and classes | S1-0 re-measures on the merged base; S1-4* rebase before re-authoring |
+| R9 | The pass EQ branch and `class-copynote` change chest items and classes | S1-0 re-measures on the merged base; S1-4* rebase before re-authoring |
 | R10 | Melmond - Crescent cannot shorten without breaking the NW2 basins or gorges | resolved: exempt by the 2026-11-28 ruling (`orig-travel.yaml` `exceptions`) |
 | R11 | Memory and time: the world compile (about 6 min, 15 GB), `--mutate` (about 16 min, 11.6 GB), and S1-3's `--check-determinism --changed`, which falls back to the full check because every chunk is repainted (about 7 min, 13 GB; AGENTS allows the fallback) | one at a time under their locks |
 | R12 | The k scale moves FIRE's east coast and WATER's north coast into the seam band | the clip and the hand re-draw (5.3.1); the `wrap` gate |
@@ -578,18 +578,18 @@ stage (5.5 step 2); S1-5 does. The integrator merges each as a batch (or neighbo
 
 | Id | Option | Cost |
 |---|---|---|
-| O-3 | The Citadel's hike to FF1's length (96) | removes NW2's stamped meadow; S18's walk |
-| O-6 | A minimum gap of N steps after a battle | an FF1 deviation; one constant in EncounterSystem |
+| O-3 | The Citadel's hike to the original's length (96) | removes NW2's stamped meadow; S18's walk |
+| O-6 | A minimum gap of N steps after a battle | a deviation from the original; one constant in EncounterSystem |
 
 ## 10. Rulings (user, 2026-11-28)
 
-1. D-S3: yes, FF1's figures replace act 1's pass-W walk promise and the pass-W pin comparisons.
+1. D-S3: yes, the original's figures replace act 1's pass-W walk promise and the pass-W pin comparisons.
 2. D-S2: yes, the Western Keep has no random battles; D-S12: the grind cap is lifted (2026-11-28, "lift all grinding caps for now"); D-S5: variant M
    ("yes count it").
 3. D-S8: no walk-speed change (200 ms kept).
-4. D-S11: yes, the land may grow (about 36,500 cells); and D-S13, FF1-style routing round landmarks as gated rules
+4. D-S11: yes, the land may grow (about 36,500 cells); and D-S13, classic-style routing round landmarks as gated rules
    (5.3.5).
-5. Bahamut / Cardia stays; Lufenia moves to FF1's position; Sarda keeps his cave; Melmond - Crescent stays at 1.33x
+5. Bahamut / Cardia stays; Lufenia moves to the original's position; Sarda keeps his cave; Melmond - Crescent stays at 1.33x
    (exempt).
 6. Still open: O-3 (the Citadel's hike), O-6 (a minimum gap), and any stop of S1-0's feasibility fit.
 
@@ -617,7 +617,7 @@ stages (4.4), the Waterfall's unwrapped offset (5.3.2).
 - B1 (the scale mechanism, 5.3.1): explicit `world_k` / `poly_k` instead of a global region switch; the content-time
   callers named with their form; `CARDIA_NORTH` re-derived; `selftest_scale.py` (k = 1 byte-equality, act 1 never
   scaled).
-- Notes: the legacy curve keeps its division (5.1); `restart()`'s callers corrected; the airship desert moves to FF1's
+- Notes: the legacy curve keeps its division (5.1); `restart()`'s callers corrected; the airship desert moves to the original's
   offset by default with its pairs re-checked (5.3.2; O-8 is Lufenia only); "within ±3" sites translate their stamp;
   act 1's redraw accepted by the neighbour checks (5.3.3); the giant's west entrance and corridor move with it; the
   estimate counts new tables and notes the inert S3 / S4 (3.4); the full determinism fallback in R11; a later stage
@@ -634,18 +634,18 @@ O-4, O-5, O-7, O-8 resolved and removed; the branch re-cut from f191ba48.
 - B1: the raised cap is a per-stage `grindCap` with a `grindCapRuling`, changed in the validator, proof (d) and
   `questLate.test.ts` by S1-1; the caps are confirmed once by the user with their cost from S1-0's fit; S-3 reads
   [1.0, cap].
-- B2: route rule check 2 is report-only (the window of check 1 gates); check 3's side may be the game's own where FF1's
+- B2: route rule check 2 is report-only (the window of check 1 gates); check 3's side may be the game's own where the original's
   is unreachable, noted per record.
 - Notes: R10 points to the ruled exception; check 4 keeps the leg's other gates; act 1's acceptance includes
   `approaches`; S1-0 reports each cap's extra fights.
 
-## S1-0 result: the feasibility fit (2026-11-28, base f191ba48; re-measured on a192fe00 after `equip-ff1`)
+## S1-0 result: the feasibility fit (2026-11-28, base f191ba48; re-measured on a192fe00 after the pass EQ branch)
 
 `npm run grind-fit -- --base docs/steps_orig_base.json` wrote the base (32 points). `npm run grind-fit -- --estimate
 --variant A|B|M` gave (full tables: `docs/steps_orig_feasibility.md`):
 
 - **Variant A** (exploration every cell, D-S5's default): the short stages fit with raised caps (S6 6.5, S10 12), but
-  the FF1-size dungeons over-level the party from the Marsh Cave on even at grind 1.0: S5 +1.10, S21 +1.45, S24 +0.86,
+  the original-size dungeons over-level the party from the Marsh Cave on even at grind 1.0: S5 +1.10, S21 +1.45, S24 +0.86,
   S28 +3.14, S30 +3.52 levels over the base, and start gold up to +39 % (S5, S6) and +24 % (S29, S30). Not feasible
   without a surplus ruling.
 - **Variant B** (exploration = the clear tour everywhere): every banded stage within ±0.5 and gold within ±10 %, with
@@ -657,7 +657,7 @@ O-4, O-5, O-7, O-8 resolved and removed; the branch re-cut from f191ba48.
   fewer than today's model's 50). S14 lands at 7.0, the cap. S31 (optional, no band) ends 1.5 levels under its base,
   reported only.
 
-Re-measured on mainline a192fe00 (`equip-ff1` merged): `npm run travel` unchanged (80 rows, 17 in window); the base's
+Re-measured on mainline a192fe00 (the pass EQ branch merged): `npm run travel` unchanged (80 rows, 17 in window); the base's
 levels unchanged, start gold 10,000 G lower from S19 on (one price of the equipment overhaul); every variant's fit
 table unchanged (same grinds, levels, gold deltas within rounding).
 
@@ -716,12 +716,12 @@ in the seam work.
 ## S1-3 result (2026-11-28, on 69a0f84e)
 
 **The scale.** `GEOM_K` = 1 / 0.86 and `S_STAR` 1.0 (`world_specs/scale.py`, the k = 1 refactor 69a0f84e proven
-byte-identical first); continents clamped off the seam; `world-anchors.yaml` at FF1's refs (Lufenia moved; dwarf, ice,
+byte-identical first); continents clamped off the seam; `world-anchors.yaml` at the original's refs (Lufenia moved; dwarf, ice,
 Sarda, Bahamut kept), fit band [0.95, 1.05], `distanceExempt` empty; proof (g) s* = 1.005. Land 33,126 in the new band
 [33,000, 40,000] (per-continent `grow` knob, 7.0-9.0, on EARTH's Melmond land, FIRE, ELF, WATER, WIND's arm, ORDEAL);
 G-NW1 6, G-NW2 30.7, G-NW3 6 (NW-0's measure 6), exempt 444, every `world.py` line OK, 0 ford cuts.
 
-**Act 1** redrawn at FF1's offsets (`a1/world_a1_pins.py`, `TEMPLATE_AT` (-34, -58)): the temple (-22, -39) on an arm of
+**Act 1** redrawn at the original's offsets (`a1/world_a1_pins.py`, `TEMPLATE_AT` (-34, -58)): the temple (-22, -39) on an arm of
 Cornelia's land west of a channel cut from the bridge bay to the north sea; Matoya (16, -45) in a cliff horseshoe
 behind the north shore ridge (its pass the junction of the three mainland ways), Pravoka (58, -10) on the Aldi's new
 north-east arm, W_east moved east to FIRE's coast (the outer fjord dropped), W_south carried north to the Aldi's south
@@ -747,7 +747,7 @@ the keep's and Sarda's last steps from the west (`compiledSide`, orig-travel.yam
 without a rule; ice-desert's factor 2.5 -> 3.5 (the Cinder Gorge's long canoe way). New spec records: `Approach`,
 `DryDisc` (no generated river or tarn; `fill` makes ponds land), `Template.named`, the `grow` knob.
 
-**Chances.** `world_balance.py` writes FF1's chances (10, ship zones 3; `STEP_FACTOR` / `CAP` retired); the canoe's
+**Chances.** `world_balance.py` writes the original's chances (10, ship zones 3; `STEP_FACTOR` / `CAP` retired); the canoe's
 rate 1.0 (`CanoeMode`, `MODE_RATE`, `world_api.MODE_RATE`). Not done in S1-3: the 120 town, castle and house maps'
 `encounterRate 999` -> `encounterChance: 0` (no encounter tables, so no battles either way; left for S1-5).
 
@@ -848,7 +848,7 @@ road winds from the pillar hall to the stair chamber, the pool branch off the ro
 pockets kept), B2 44x38 (the safe necks at opposite ends, the south ridge's west and the north ridge's east, so the safe
 way snakes the field; 16 neck and 7 loose cracks; the shelf patch (20, 7) and Hesk kept), B3 40x44 (a new south-west
 landing and the rime steps up to the old hub; the stone (33, 4) kept). 5 new chests (6 / 5 / 4). Cells 1,704
-(>= 1,017), chests 15 (>= 14), story 274 (236-320), clear 477 (377-509). The FF1 chest rows C3 and C13 moved with
+(>= 1,017), chests 15 (>= 14), story 274 (236-320), clear 477 (377-509). The original's chest rows C3 and C13 moved with
 their rooms (`origChests.test.ts`). Props of `props_ar_maps.DRESS` re-placed on all 8 floors (same props, same counts).
 Both dungeons `enforce: true`; `npm run travel`: 80 rows, 65 in window, 0 enforced OUT.
 
@@ -856,7 +856,7 @@ Both dungeons `enforce: true`; `npm run travel`: 80 rows, 65 in window, 0 enforc
 1.0 is the floor, so the queen sits +0.13 over the base), S16 1.5 -> 2.5 (the Evil Eye L24.60, base 24.59; -2.3 %).
 Every later stage within 0.11 of its base. `--check` OK.
 
-**Price wall (user ruling 2026-11-29, "option 2")**: the rushing curve walks the story only, so FF1's longer Gurgu
+**Price wall (user ruling 2026-11-29, "option 2")**: the rushing curve walks the story only, so the original's longer Gurgu
 and Ice Cavern walks raised the gold at Gaia from 110,284 (base) to 119,560, over 40 % of Gaia's kit (116,396).
 Gaia's share in proof (f) is now 50 % (`questShops.WALL_SHARES`, noted in `quest.yaml`); Crescent keeps 40 % (9,883 of
 78,670). Re-measured at S1-5. `quest --strict` OK (c: 934,509 states; (f) `gaia 119560/290990`). No gate row or
@@ -941,7 +941,7 @@ battle at 8/256 on the waterfall backdrop) and `s1_shrine_b4` (the deep gallery 
 
 **Mirage Tower** (`layouts/wind/mirage_floors.py`, `mirage_common.CHANCE` 8): 1F 52x40 (the outer ring open both ways
 from the chime door to a stair-cut at its north side, the inner ring blocked just east of it so the walker winds the
-long way to the core: one turn shorter than before, FF1's story; the bronze store off the east side, the lamp room off
+long way to the core: one turn shorter than before, the original's story; the bronze store off the east side, the lamp room off
 the vestibule), 2F 52x40 (the windlass room east of the east hall, the gallery of winds under the west half; the two
 half-floors still meet only on the bridge), 3F 28x30 (two orrery rooms off the stairwell's bay). 14 new chests
 (consumables), 8 / 8 / 6 per floor; `origChests` C4 unchanged.
@@ -963,7 +963,7 @@ decisions log). S29 L34.48 (+0.08), S30 (Lich 2) L35.77 (+0.08). `--check` OK. `
 (f) `crescent 9883/78670`, `gaia 119560/290990`). No gate row or `nonLoadBearing` changed (no `--mutate`).
 
 **Tests and data**: the chest counts in `wnd_d1_tower` / `wnd_d2_sites`; the 1F spiral's walk bound 150 -> 100
-(measured 110: one turn shorter, FF1's story); `questCurve`'s Chaos-door median back to [38, 41] (S1-4e's relaxation
+(measured 110: one turn shorter, the original's story); `questCurve`'s Chaos-door median back to [38, 41] (S1-4e's relaxation
 undone); scenarios `s1_mirage_1f`, `s1_sky_1f`.
 
 **Gates**: the three layout scripts re-run byte-equal; `build_map.py` and `--check-determinism` on the 8 maps; `npm run
@@ -981,7 +981,7 @@ narthex, which climbs to the narthex's east end), 4F unchanged (the spiral), 5F 
 west end of a lower hall of piers, which climbs to the south hall's east end; the two routes to the landing
 unchanged), the shrine 30x42 (the fiends' vault below the vestibule, four plinths and an inspect line, a dead end
 with no battles). Only the arrival stairs moved (1F, 3F, 5F); every chest, NPC, boss, gate, inspect cell and prop
-stands where it was, so S30's `nonLoadBearing` cells are unchanged (no `--mutate`). No chest added (20, FF1 7).
+stands where it was, so S30's `nonLoadBearing` cells are unchanged (no `--mutate`). No chest added (20, the original 7).
 Cells 3,874 (>= 3,756; was 2,836), chests 20, story 572 (475-643; was 461), clear 916 (793-1,073; was 785).
 `enforce: true`; `npm run travel`: 80 rows, 80 in window, 0 enforced OUT.
 
@@ -1002,12 +1002,12 @@ now carries an `encounterChance` and none an `encounterRate` (`origTravel.test.t
 `chances` are `enforce: true` (0 mismatches), so every entry is enforced but the ruled Melmond - Crescent exemption.
 
 **The enemy retune (folded in from pass EQ, D-EQ17).** Stats and boss-phase overrides only, no new mechanic, no reward
-changed (so the curve model, which reads XP and gold, is unchanged). FF1's numbers guided the direction where the
-game had drifted above them (Garland, the Vampire, the Lich, the zombie dragon move toward FF1); the late bosses
-already sat at FF1's numbers and FF1's gear made them easy, so they move past FF1 (defense, the lever that holds a
+changed (so the curve model, which reads XP and gold, is unchanged). The original's numbers guided the direction where the
+game had drifted above them (Garland, the Vampire, the Lich, the zombie dragon move toward the original); the late bosses
+already sat at the original's numbers and the original's gear made them easy, so they move past the original (defense, the lever that holds a
 fight's length against the late weapons' hit counts):
 
-| enemy | before | after | FF1 |
+| enemy | before | after | The original |
 |---|---|---|---|
 | garland | HP 360 | HP 305 | HP 106 |
 | vampire | HP 280, phase attack 90 (4 hits) | HP 240, phase attack 72 | HP 156, ATK 76 |
@@ -1022,7 +1022,7 @@ fight's length against the late weapons' hit counts):
 | ashen_queen_2 | DEF 60, phase attack 80 | DEF 130, phase attack 95 | |
 | drowned_sovereign_2 | DEF 70, phase attack 82 | DEF 140, phase attack 97 | |
 | hollow_seraph_2 | DEF 90, phase attack 92 | DEF 160, phase attack 107 | |
-| death_eye | DEF 60, phase attack 125 | DEF 130, phase attack 140 | (not in FF1) |
+| death_eye | DEF 60, phase attack 125 | DEF 130, phase attack 140 | (not in the original) |
 | chaos F1-F4 | DEF 100 / 160 / 140 / 110, ATK 50 / 50 / 35 / 45 | DEF 140 / 200 / 180 / 150, ATK 60 / 60 / 45 / 55 | Chaos: HP 2000, DEF 50 |
 
 Vitality and strength follow the roster rule where it applies (`rosterData.test.ts`; its rematch rows now pin the
@@ -1071,7 +1071,7 @@ kept as the tranches set it: every stage within 0.29 of its base but S31 (-0.43,
 +8.5 % / -9.9 %; `--check` OK.
 
 **Price wall.** Re-measured: Gaia 119,560 of 290,990 (41.1 %) at its first keeper, Crescent 9,883 of 78,670 (12.6 %).
-Gaia's share 50 % -> 45 % (the minimal relaxation of FF1's 40 % with a 3.9-point margin); Crescent keeps 40 %.
+Gaia's share 50 % -> 45 % (the minimal relaxation of the original's 40 % with a 3.9-point margin); Crescent keeps 40 %.
 
 **Gates**: `npm run build` OK; `quest --strict` OK (c: 937,893 states; (f) `crescent 9883/78670 gaia 119560/290990`);
 `grind-fit --check` OK; `npm run travel` 80 rows, 80 in window, 0 enforced OUT; the 115 changed maps' scripts re-run
@@ -1081,49 +1081,49 @@ stat pins of `actOneBalance`, `bestiaryModel`, `bestiarySceneForms` and `rosterD
 
 ## The end-of-pass findings report (pass S1, for the user)
 
-**What the pass did.** Every overworld leg and dungeon now has FF1's step count (80 of 80 rows of `npm run travel` in
-window; Melmond - Crescent exempt by ruling) and every map and zone rolls FF1's per-step chance (world 10, ship 3,
+**What the pass did.** Every overworld leg and dungeon now has the original's step count (80 of 80 rows of `npm run travel` in
+window; Melmond - Crescent exempt by ruling) and every map and zone rolls the original's per-step chance (world 10, ship 3,
 dungeons 8, Sky Castle 5F 24, Temple of the Past 9-12, towns and the keep 0). The curve was re-fitted so every boss
 is met at its base level (within 0.29; the optional S31 -0.43) with its base gold (within +8.5 / -9.9 %), and the
-enemies were re-tuned so the balance tests' targets of before pass EQ hold again under FF1's gear.
+enemies were re-tuned so the balance tests' targets of before pass EQ hold again under the original's gear.
 
 **Every decisions-log entry, in short** (the table below has the numbers):
 1. Gaia's price wall: 40 % tripped at S1-4c (119,560 vs 116,396); ruled 50 %; re-measured here at 41.1 %: 45 %.
-2. Grind floor 1.0: S15 (+0.13), S21 (+0.29), S30 (+0.20) sit at the floor with a small surplus: FF1-size dungeons
+2. Grind floor 1.0: S15 (+0.13), S21 (+0.29), S30 (+0.20) sit at the floor with a small surplus: original-size dungeons
    give more fights than the old model; no grind below 1.0 exists, so the surplus is kept (all inside ±0.5).
 3. S31 (optional, the Warmech) grind 13.0, L32.98 (-0.43): raising it pushes the required S28-S30 out, so it stays.
 4. Chaos's door: relaxed to 42 at S1-4e, restored at S1-4f; at S1-5 two Temple of the Past floors joined the clear
    tour to keep it at L39.8.
-5. The Mirage 1F spiral bound 150 -> 100 (110): FF1's shorter story.
+5. The Mirage 1F spiral bound 150 -> 100 (110): the original's shorter story.
 6. Enemy retune bounds: all INTENT bounds back to their pre-EQ targets except the Ashen Queen at Lv21 (<= 52, was 45:
-   48.5; one curve cannot give the pre-EQ 41 at Lv21 and 64 at Lv23 under FF1's gear), and three non-INTENT bounds
+   48.5; one curve cannot give the pre-EQ 41 at Lv21 and 64 at Lv23 under the original's gear), and three non-INTENT bounds
    re-measured (Garland careless Lv2 2-25, Garland sensible Lv2 400 G 60-85, the Evil Eye at Lv22 65-90).
 
 **What we learned about grinding, levelling, gold, loot and XP.**
-- **Grinding is the lever, and FF1 needs a lot of it where it has no battles.** The stages that cross quiet ground
-  need large grinds to meet the old levels: S6 13.5 (the Western Keep has no battles in FF1, so Elfland's moor
+- **Grinding is the lever, and the original needs a lot of it where it has no battles.** The stages that cross quiet ground
+  need large grinds to meet the old levels: S6 13.5 (the Western Keep has no battles in the original, so Elfland's moor
   carries Astos's level), S10 16.0 (the dwarves' voyage at the ship's 3/256), S14 12.5 (the north-sea voyage), S23
-  9.5, S31 13.0. These are the stages a player of this game will grind on the world map, as in FF1. With no cap
+  9.5, S31 13.0. These are the stages a player of this game will grind on the world map, as in the original. With no cap
   (D-S12) the fitter never stops; a cap of 7 would have left S6, S10, S14, S23 and S31 1-3 levels short.
-- **FF1-size dungeons are surplus, not short.** Exploring every cell of a 3,000-5,000-cell FF1 dungeon at 8/256
+- **original-size dungeons are surplus, not short.** Exploring every cell of a 3,000-5,000-cell the original's dungeon at 8/256
   over-levels the party by 1-3.5 levels (S1-0's variant A); the clear tour (the walk a player takes to open every
   chest, D-S5 variant M) is the right model for the five largest (now also two Temple of the Past floors). Stages
   right after a big dungeon sit at the grind floor (2 above).
 - **Levels match the base; the curve's shape held.** Every boss is met at the base's level within 0.29 (required
   stages); the questCurve replay puts every boss inside its band and Chaos's door at L39.8 (was 40.4-40.7).
-- **Gold is slightly lower mid-game, higher in act 1.** Start gold runs -9.9 % (S11, Melmond) to +8.5 % (S1): FF1's
+- **Gold is slightly lower mid-game, higher in act 1.** Start gold runs -9.9 % (S11, Melmond) to +8.5 % (S1): the original's
   longer act-1 walks pay a little more, the grinds that restore levels in S7-S11 earn a little less gold per level
   (the moor's and the sea's foes pay less than the old keep's). Every town's kit stays affordable ((d), (d3)); the
   rusher reaches Gaia with 41 % of its kit, so the wall is 45 %.
 - **Loot.** No chest was removed; the re-authored dungeons gained about 110 chests of consumables (no gold chests,
-  so gold moves only by battles); the Temple of the Past keeps its 20 (FF1 7). Loot did not move the curve (the model
-  reads no items) but makes the long FF1 dungeons self-supplying.
+  so gold moves only by battles); the Temple of the Past keeps its 20 (the original 7). Loot did not move the curve (the model
+  reads no items) but makes the original's long dungeons self-supplying.
 - **XP.** No enemy's XP or gold changed in the retune, so the curve, the grinds and the bands are independent of
-  it; the retune moved only the boss fights' difficulty. FF1's equipment (pass EQ) is what made the late game easy:
+  it; the retune moved only the boss fights' difficulty. The original's equipment (pass EQ) is what made the late game easy:
   its late weapons' hit counts (Masamune 50 %) roughly double the party's damage, so the late bosses needed more
-  defense than FF1's (the Warmech 145 against FF1's 80); act 1 and Melmond got harder with FF1's shops, so their
-  bosses moved toward FF1's own, lower numbers (Garland 305 HP against FF1's 106 would be far too easy here: this
-  game's party and formulas are not FF1's).
+  defense than the original's (the Warmech 145 against the original's 80); act 1 and Melmond got harder with the original's shops, so their
+  bosses moved toward the original's own, lower numbers (Garland 305 HP against the original's 106 would be far too easy here: this
+  game's party and formulas are not the original's).
 
 ## S1 decisions log
 
@@ -1132,19 +1132,19 @@ re-baselined with its measured value, logged here and reported at the end.
 
 | Tranche | What tripped | Measured | Done | Why |
 |---|---|---|---|---|
-| S1-4c | proof (f), Gaia's price wall (40 %) | 119,560 G vs 116,396 | share 50 % (user ruling, option 2) | FF1's story walks in Gurgu and the Ice Cavern; the rushing curve walks the story only |
-| S1-4c | S15 at the grind floor 1.0 | the queen L22.17 (base 22.03, +0.13) | kept | inside ±0.5; Gurgu at FF1's size is surplus, no grind below 1.0 |
+| S1-4c | proof (f), Gaia's price wall (40 %) | 119,560 G vs 116,396 | share 50 % (user ruling, option 2) | The original's story walks in Gurgu and the Ice Cavern; the rushing curve walks the story only |
+| S1-4c | S15 at the grind floor 1.0 | the queen L22.17 (base 22.03, +0.13) | kept | inside ±0.5; Gurgu at the original's size is surplus, no grind below 1.0 |
 | S1-4d | none | S18 L26.36 (-0.04), S19 L26.66 (-0.01), gold -3.2 / -2.4 %, Gaia 119,560 (50 % wall 145,495) | - | every guardrail held |
 | S1-4e | S21 at the grind floor 1.0 | L29.51 (base 29.22, +0.29), gold -3.1 % | kept | inside ±0.5; the Waterfall cave's new battles are surplus, no grind below 1.0 |
 | S1-4e | `questCurve.test.ts` Chaos-door median [38, 41] | 41.23 (S27-S30 +0.45 until S1-4f re-fits them) | top 41 -> 42 | later stages may drift inside their bands (5.5 step 2); re-checked at S1-4f |
 | S1-4f | S31 (optional, no band) under ±0.5 | L32.03 at grind 1.0 (base 33.41, -1.38): the Sky Castle's tour no longer charges 1F-3F's every cell to its walk | grind 1.0 -> 13.0 (L32.98, -0.43), S28 re-fit to 3.0 | `--check` covers S31; no cap (D-S12); S28, S29, S30 stay within 0.08 |
-| S1-4f | `wnd_d1_tower` 1F spiral walk > 150 | 110 | bound 100 | the story cut FF1 asks for (397 -> 325) is the spiral's second turn |
+| S1-4f | `wnd_d1_tower` 1F spiral walk > 150 | 110 | bound 100 | the story cut the original asks for (397 -> 325) is the spiral's second turn |
 | S1-4f | S1-4e's Chaos-door relaxation | back within [38, 41] | bound restored to 41 | S27-S30 re-fit |
-| S1-4g | S30 at the grind floor 1.0 | the Lich's refight L35.89 (base 35.69, +0.20), gold -1.8 % | kept | inside ±0.5; the temple's FF1-size floors are surplus before the first refight, no grind below 1.0 |
+| S1-4g | S30 at the grind floor 1.0 | the Lich's refight L35.89 (base 35.69, +0.20), gold -1.8 % | kept | inside ±0.5; the temple's original-size floors are surplus before the first refight, no grind below 1.0 |
 | S1-5 | Chaos's door in `questCurve.test.ts` [38, 41] | L41.76 after S1-4g's new halls (unchanged by the retune) | floors 2 and 5 of the Temple of the Past join `exploreTour`: L39.84 | variant M, as the big dungeons; all four floors gave L38.24; floor 1 (the S30 point) stays cell by cell |
 | S1-5 | the cumulative re-fit | greedy over every stage: S30 +0.61 (out); S31 alone 13 -> 17.5: S29, S30 out | every grind kept as the tranches set it | every stage already within ±0.5 (largest S31 -0.43, required S21 +0.29) |
 | S1-5 | proof (f), Gaia's wall (50 % since S1-4c) | 119,560 of 290,990 (41.1 %) | 45 % | the minimal relaxation of 40 % with a 3.9-point margin |
-| S1-5 | the enemy retune's Ashen Queen at Lv21 (pre-EQ <= 45) | 48.5 at the attack that restores Lv23 (66) | bound <= 52 | the Lv21-Lv23 slope under FF1's gear is flatter than before EQ |
+| S1-5 | the enemy retune's Ashen Queen at Lv21 (pre-EQ <= 45) | 48.5 at the attack that restores Lv23 (66) | bound <= 52 | the Lv21-Lv23 slope under the original's gear is flatter than before EQ |
 | S1-5 | Garland careless Lv2 (2-15), sensible Lv2 400 G (55-75), the Evil Eye Lv22 (70-90) | 22 / 76.75 / 71.5 | 2-25 / 60-85 / 65-90 | re-measured by the 3-point rule after the retune restored the INTENT bounds |
-| S1-5 | the rematch spec rows in `rosterData.test.ts` (FF1's numbers) | ashen_queen_2 / drowned_sovereign_2 / lich_2 defense 60 / 70 / 25 | 130 / 140 / 95 | the refights at L37 won 97 % (pre-EQ 78.5); defense restores 68.25 |
+| S1-5 | the rematch spec rows in `rosterData.test.ts` (the original's numbers) | ashen_queen_2 / drowned_sovereign_2 / lich_2 defense 60 / 70 / 25 | 130 / 140 / 95 | the refights at L37 won 97 % (pre-EQ 78.5); defense restores 68.25 |
 | PT3-W2 | the sea at 6/256 (D-S2 amended 2026-11-30): S7 at the grind floor 1.0 | re-fit of the 8 stages with ship steps (S5, S7, S8, S10, S11, S14, S16, S17): S7 L10.83 (base 10.86, -0.03), gold -8.7 % | grind S5 5.5 -> 5.0, S7 1.5 -> 1.0, S8 1.5 -> 2.0, S10 16.0 -> 11.0, S14 12.5 -> 11.5 (S11, S16, S17 kept); `--check` OK | inside ±0.5; the extra sea battles are surplus for S7, no grind below 1.0 |

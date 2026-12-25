@@ -724,7 +724,7 @@ the gear and the staff ring: `width: false`, `shear: false`, `u: [0.35, 0.15]`, 
 (a smaller squash above the belt flattened both hands and left the in1 -> in2 swap at 0.74 of the motion). The
 bridge knobs cannot confine the dropped rows to the lower robe (`keep_top` / `keep_bot` are each < 0.5), and the
 kneel bridge has no alias fallback, so the round 2 settings stay: the clocks, gear, hands and staff ring keep their
-shapes and the swap is 0.59; kneel_in1 (60 ms) fragments the buckle, kept as a known note for the user. Note for the `equip-ff1` merge: every copy class still carries its own copied `usableEquipment` and its
+shapes and the swap is 0.59; kneel_in1 (60 ms) fragments the buckle, kept as a known note for the user. Note for the merge of the pass EQ branch: every copy class still carries its own copied `usableEquipment` and its
 items' `usableBy` entries; `copyOf` names its source so a later pass can derive them.
 
 ### 18.7 Witch hunter / inquisitor result (2026-11-27, branch class-copynote, ninth commit)
@@ -841,7 +841,7 @@ overflow list; 12 rows, 2880 x 1920; the pages' earlier rows byte-identical). Fi
 (the spear upright in the right hand; the android's stand-in is the knight, as for the sage).
 
 **Equipment by `copyOf` (pass EQ D-EQ4):** the pair has **no `usableBy` rows** in items.yaml; it equips as its
-`copyOf` source through mainline's `equipClassOf` (the FF1 lists of the red mage / red wizard). Its kits.yaml rows
+`copyOf` source through mainline's `equipClassOf` (the original's lists of the red mage / red wizard). Its kits.yaml rows
 equal the red mage's / red wizard's (`kitSources.test.ts`); `origItems.test.ts` counts 50 copy classes. Spell learners
 come from `spellLevels` as before (the magic shop lines gain AUT).
 
