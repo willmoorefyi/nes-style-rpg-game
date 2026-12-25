@@ -597,8 +597,9 @@ apothecary:
   fallback_group: knife
   form: newclass
   grips:   # hand-set: READY read behind, the four walk keys in front: one layer through the walk (ruling R24)
-    ready: {z: front}
     mv_lob_k2: {z: front}   # the arm is out in front at head height: read behind, the flask sat under the fist and only its tip showed (RA-I-227)
+    ready: {z: front}
+    walk_c: {z: front}   # the redrawn WALK_C (fix u2, 2026-12-25) read behind; the other three walk keys read in front (ruling R24)
   groups: [knife]
   hand_colours:
   - [239, 198, 156]
@@ -741,6 +742,18 @@ apothecary:
         model_heights: {WALK_C: 70}
         scale: 4.0
       sha256: d2acac79ce23f4ea8c248497bba70b496f8e39edeeec4ed054048fe813f3c6c2
+    - bare: {file: user_art/apothecary/hw/hw-apothecary-w-fix_walk_c-u2-bare.png, sha256: c97e84f3e930b1a7fd2dc8191a60edc08ef18e8ced4930499035ef6120d109fb}
+      file: user_art/apothecary/hw/hw-apothecary-w-fix_walk_c-u2.png
+      keys: [WALK_C]
+      layout:
+        boxes:
+          WALK_C: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {WALK_C: front}
+        keys: [WALK_C]
+        model_heights: {WALK_C: 70}
+        scale: 4.0
+      sha256: debafa3e2fa946552e900326e189aea23757957cf0b128d8a84a3f61051694e1
     job: w
     key_copies:
       WALK_A: []
