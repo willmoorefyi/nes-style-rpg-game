@@ -1,7 +1,9 @@
 """Pass HW rule H9: the selftest of the visibility check (hero_weapon_visible.py --selftest), split out for the
-module's line guideline. The real cases the check once missed, held to fail as they were, and the hidden() rule."""
+module's line guideline. The real cases the check once missed, held to fail as they were, the hidden() rule, and a two-piece weapon
+counted from its pieces (plainly drawn: passed; behind the body: failed)."""
 from __future__ import annotations
 
+from gen import hero_hw_moves as M
 from gen import hero_hw_poses as HP
 from gen import hero_weapon_moves_visible as MV
 from gen.hero_weapon_visible import check_class, hidden, visible
@@ -42,6 +44,45 @@ def _fallback_case() -> list[str]:
     return errs
 
 
+# The cases of factory task tf-48yd (2026-12-24): a two-piece weapon is counted from the pieces the game draws. Both
+# are held at a raised fist behind the body, the far piece clear of it, and the whole-sprite count called them hidden:
+# the ranger's nunchaku on its fallback move's key 1 (two sticks and a chain) and the clockmaker's flail on its own
+# move's key 1 (a handle, links and a swung head). (class, frame, weapon)
+TWO_PIECE = (("ranger", "mv_cut_k1", "wooden_nunchaku"), ("clockmaker", "mv_pendulum_k1", "threshing_flail"))
+TORSO = {"x": 40.0, "y": 50.0, "a": 12}    # a grip at the middle of the body, the weapon up along the trunk
+
+
+def _two_piece_cases() -> list[str]:
+    """V1 passes TWO_PIECE as committed and fails each with its row moved behind the middle of the body."""
+    errs = []
+    at = HP.HoldAtlas()
+    motion = M.motion()
+    for cls, frame, weapon in TWO_PIECE:
+        mrow = (motion.get("attackMoves") or {}).get(cls)
+        if f"{cls}@hw" not in at.a["sheets"] or not mrow or "twoStick" not in at.w["weapons"].get(weapon, {}):
+            errs.append(f"{cls} {frame} {weapon}: the case is gone: pick another")
+            continue
+        at.via = MV.via_of(mrow, at.families.get(weapon))
+        try:
+            row = at.blade(cls, frame, weapon)       # the row the game places it by (the table's own dict)
+        finally:
+            at.via = None
+        if row is None:
+            errs.append(f"{cls} {frame} {weapon}: no hold row (the case is gone: pick another)")
+            continue
+        if any(weapon in f["msg"] for f in check_class(cls, at).get(frame, [])):
+            errs.append(f"{cls} {frame} {weapon}: plainly drawn and flagged")
+        was = dict(row)
+        row.update(TORSO, z="back")
+        try:
+            if not any(weapon in f["msg"] for f in check_class(cls, at).get(frame, [])):
+                errs.append(f"{cls} {frame} {weapon}: behind the body and not flagged")
+        finally:
+            row.clear()
+            row.update(was)
+    return errs
+
+
 def run() -> int:
     """V1 fails the MISSED cases as they were, and the hidden() rule itself: 0 when it holds, else 1."""
     errs = []
@@ -78,7 +119,7 @@ def run() -> int:
                                   (20, 186, True, False), (18, 186, True, True)):
         if hidden(vis, tot, guard) != want:
             errs.append(f"hidden({vis}, {tot}, {guard}) is {not want}")
-    errs += [f"moves: {what}" for what in MV.selftest()] + _fallback_case()
+    errs += [f"moves: {what}" for what in MV.selftest()] + _fallback_case() + _two_piece_cases()
     for e in errs:
         print("FAIL", e)
     print(f"hero_weapon_visible selftest: {len(MISSED)} missed cases, {len(errs)} failures")
