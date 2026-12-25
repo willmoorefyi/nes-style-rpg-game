@@ -52,8 +52,8 @@ Base: `mainline` 08b9a35d, plus the work in flight:
 
 Conflicts are in 13.
 
-Request: the user, 2026-11-22: "the edge of the world is weird from the airship, in classic FF I think you could fly
-from north to south and east to west (and vice versa). Can we do something similar?" Classic FF1's world is a torus.
+Request: the user, 2026-11-22: "the edge of the world is weird from the airship, in [the classic games] I think you could fly
+from north to south and east to west (and vice versa). Can we do something similar?" The original's world is a torus.
 
 Planning only: this document changes no code, data or map. Probes ran from `/tmp/pw/` against the committed compile.
 
@@ -214,7 +214,7 @@ Edits to these files must be line-neutral, or extract first.
 
 | Id | Decision | Source |
 |---|---|---|
-| D-WR-1 | **Every mode wraps** (Q1, ruled: the default). The map is a torus, as in FF1. The ship gains only shortcuts (1.2). The canoe and walking never reach an edge. An airship-only wrap would clamp the camera again at a landing near an edge (a jump at (249, 31)), and would show a ship a far side it cannot reach | Q1 |
+| D-WR-1 | **Every mode wraps** (Q1, ruled: the default). The map is a torus, as in the original. The ship gains only shortcuts (1.2). The canoe and walking never reach an edge. An airship-only wrap would clamp the camera again at a landing near an edge (a jump at (249, 31)), and would show a ship a far side it cannot reach | Q1 |
 | D-WR-2 | **The seam stays open ocean** (Q2, ruled: the default). `sealed_edges` stays. A new margin rule: no non-Water cell within `SEAM_MARGIN` = 4 cells of an edge (today's least margin is 5). The generator stays planar | Q2 |
 | D-WR-3 | **Canonical cells everywhere except drawing.** The hero's drawn target may be unwrapped during a step. At the step's end the tile, the sprite and the camera normalise together. That is a whole-period jump, invisible because everything draws relative to the camera. No new save version | 4 |
 | D-WR-4 | **Proof (g) stays planar** (Q3, ruled: the default). Anchors, distance ratios, bearings and s* are unchanged. Detours use the real (wrapped) path length, which can only shorten. A report-only line gives the wrapped distances | Q3 |

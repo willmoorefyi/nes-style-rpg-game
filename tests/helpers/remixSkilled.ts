@@ -1,13 +1,14 @@
 /**
  * The `skilled` ATB policy (docs/REMIX_ABILITIES_PLAN.md 15): a boss fight played with everything the party has. The
  * mages cast the strongest spell their MP pays for (LIFE on the fallen, a party heal when two are hurt, a cure on the
- * most hurt, else damage on the largest foe); a potion goes to a hero in danger when no healer can reach it; the rest
- * Fight the weakest foe. `sensible` (level-1 spells only) stays the policy of a random fight, where MP is saved.
+ * most hurt, else damage on the largest foe); the bag is used as `remixItems.ts` says (a Phoenix Down, a potion on a
+ * hero in danger, an Ether for a dry mage); the rest Fight the weakest foe. `sensible` (level-1 spells only) stays the policy of a random fight, where MP is saved.
  */
 import type { BattleCommand } from '../../src/battle/BattleCommands.js';
 import type { RemixBattleMachine } from '../../src/battle/remix/RemixBattleMachine.js';
 import type { Character } from '../../src/entities/Character.js';
 import { SPELLS } from './balanceData.js';
+import { chooseItem, type ItemPlan } from './remixItems.js';
 
 const BY_LEVEL = [...SPELLS].sort((a, b) => b.level - a.level);
 const DAMAGE = BY_LEVEL.filter((s) => s.effect === 'damage' || s.effect === 'damage_holy');
@@ -18,7 +19,7 @@ const best = (c: Character, list: typeof SPELLS): string | undefined =>
   list.find((s) => c.getLearnedSpells().some((l) => l.spellId === s.id) && c.hasCharges(s.level))?.id;
 
 /** `heals` false: nobody casts a heal or LIFE (the party lives on its items; the sustain invariant of step A3). */
-export function chooseSkilled(m: RemixBattleMachine, id: string, heals = true): BattleCommand {
+export function chooseSkilled(m: RemixBattleMachine, id: string, heals = true, plan?: ItemPlan): BattleCommand {
   const party = m.allParty, actor = party[Number(id.split('_')[1])];
   const pid = (c: Character): string => m.getPartyId(party.indexOf(c));
   const coming = m.waitingActions.map((q) => q.command).filter((c): c is BattleCommand => !!c);
@@ -31,10 +32,9 @@ export function chooseSkilled(m: RemixBattleMachine, id: string, heals = true): 
   if (fallen && life) return { type: 'magic', actorId: id, targetId: pid(fallen), spellId: life };
   if (all && living.filter((c) => c.currentHp < c.maxHp * 0.55).length >= 2 && !coming.some((q) => q.spellId === all)) return { type: 'magic', actorId: id, spellId: all };
   if (one && share < 0.5 && !tended(hurt)) return { type: 'magic', actorId: id, targetId: pid(hurt), spellId: one };
-  const healer = heals && living.some((c) => c !== actor && !!best(c, HEAL_ONE));
-  if (!one && !healer && share < 0.4 && !tended(hurt) && m.freeItems('potion') > 0 && m.itemReadyIn('potion') <= 0) {
-    return { type: 'item', actorId: id, targetId: pid(hurt), itemId: 'potion' };
-  }
+  const healer = heals && living.some((c) => !!best(c, HEAL_ONE) || !!best(c, HEAL_ALL));
+  const item = chooseItem(m, id, healer, plan);
+  if (item) return item;
   const foes = m.livingEnemies;
   const nuke = best(actor, DAMAGE);
   if (nuke) return { type: 'magic', actorId: id, targetId: [...foes].sort((a, b) => b.currentHp - a.currentHp)[0].id, spellId: nuke };

@@ -195,7 +195,7 @@ load or connect, a broken save or load, a scene that throws.
 
 **`npm run verify`** (`scripts/verify.sh`) is the nightly or on-demand suite. It proves the design properties: the
 main quest can be completed and not skipped, the balance bounds, the world-generation geography, the Classic-site
-rules, the committed art's pixels, FF1 fidelity, and determinism.
+rules, the committed art's pixels, fidelity to the original, and determinism.
 - **Checks:**
 
   | Check | What it runs |
@@ -238,7 +238,7 @@ suite and why. By group, with the summed file time at 2 workers before and after
 | `quest` | verify | 50 | 267 | 170 |
 | `progression` | verify | 20 | 184 | 104 |
 | `rendering` (hero and monster art) | verify | 29 | 183 | 15 |
-| `data` (site rules, world geography, art, FF1 tables, balance) | verify | 79 | 142 | 55 |
+| `data` (site rules, world geography, art, the original's tables, balance) | verify | 79 | 142 | 55 |
 | `sites` | verify | 38 | 65 | 30 |
 | `balance` | verify | 17 | 48 | 21 |
 | `scenes` (battle-art geometry, bestiary content), `systems` (debug scenarios), `helpers` (the rebuild cache) | verify | 8 | 64 | 28 |
@@ -252,7 +252,7 @@ The rules, in order (`tests/tiers.ts`):
    - committed sheet properties (palettes, cuts, sizes);
    - Classic-site construction rules;
    - world-generation geography;
-   - FF1 fidelity tables;
+   - Fidelity to the original's tables;
    - story and hint content;
    - balance;
    - battle-art geometry;
@@ -303,7 +303,7 @@ These kinds of defect now reach `mainline` and stay there until the next nightly
 5. **Classic-site design rules** (hints, bypassable bosses, state pairs) and **world geography** (fords, ranges,
    harbours, hikes).
 6. **Determinism of the full world compile.** The changed-chunk check stays in play for world edits.
-7. **FF1 fidelity tables:** shops, chests, learn lists.
+7. **Fidelity to the original's tables:** shops, chests, learn lists.
 
 **Tracing a nightly failure to a commit:**
 - Every batch is one fast-forward of `mainline`, so a day is a few first-parent commits.

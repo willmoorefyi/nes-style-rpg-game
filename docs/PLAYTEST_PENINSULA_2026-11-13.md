@@ -44,10 +44,10 @@
 | NG-2 | B | **New Game after a Game Over keeps the old dead party.** `party.add` fails silently because the party is full. Gold stacks (old + 100). Flags, inventory and play time carry over, and the player spawns where they died. | `PartyCreationScene.ts:256-262`; `PartyManager.ts:9` |
 | NG-3 | M | **Characters can't be named, and duplicate classes share a name** (two "FGHTR"). Battle animation finds sprites by name, so the second Warrior's attacks animate the first. | `PartyCreationScene.ts:15-22`; `BattleAnimationController.ts:56-58` |
 | NG-4 | M | **Mages start with 0 spell charges, and a spell bought in a shop has 0 charges until you rest at the inn.** | `Character.ts:34`; `MagicShopScene.confirmPurchase` |
-| NG-5 | M | **Starting resources are very thin:** 100 G for the whole party, no gear, no spells. One Lv1 spell costs 100 G and a basic kit about 620 G. FF1-style starts give 400 G. | `PartyCreationScene.ts:24` |
+| NG-5 | M | **Starting resources are very thin:** 100 G for the whole party, no gear, no spells. One Lv1 spell costs 100 G and a basic kit about 620 G. classic-style starts give 400 G. | `PartyCreationScene.ts:24` |
 | NG-6 | m | The confirm screen header reads "Choose class for slot 5/4". | `06-after-party.png` |
 | NG-7 | m | The opening is two lines of text. Nothing tells the player to see the King, and there are no portraits. | `02-party.png` |
-| NG-8 | M | **Not original content:** the title reads "FINAL FANTASY" (trademark), and Garland's line "I, Garland, will knock you all down!" is quoted from the original game. | `TitleScene.ts:30`; Temple NPC dialog |
+| NG-8 | M | **Not original content:** the title is the 1987 game's trademarked name, and Garland's line "I, Garland, will knock you all down!" is quoted from the original game. | `TitleScene.ts:30`; Temple NPC dialog |
 | NG-9 | m | **Very short key taps are dropped:** keydown and keyup within one frame never register on the title or menus. | `InputManager.ts`; `03-tap.png` |
 
 ## 2. Story, flags and progression
@@ -203,15 +203,15 @@
 | NG-2 (Game Over) | Add a "Retry battle" option that restores the party, inventory, map and position as they were when the battle started. Keep Load and Title as the other choices. |
 | CT-1 | Build real interiors for all 10 houses. |
 | EB-2 | No encounters on warp (transition) or gate tiles. Roads and bridges keep them. |
-| EB-3 to EB-10, NG-4, NG-5 | Use the original FF1 numbers as the tuning baseline for XP, gold, spell power, status hit rates and starting gold. |
+| EB-3 to EB-10, NG-4, NG-5 | Use the original's numbers as the tuning baseline for XP, gold, spell power, status hit rates and starting gold. |
 | CT-6 | Make every walkable edge cell of the town map an exit to the overworld. |
-| Minors (default) | Plain bugs: fix as proposed in the review. NG-7, ST-8, ST-11, CT-7 and EB-9 are covered by the NG-1, ST-1, EB-2, CT-6 and FF1-baseline decisions. |
+| Minors (default) | Plain bugs: fix as proposed in the review. NG-7, ST-8, ST-11, CT-7 and EB-9 are covered by the NG-1, ST-1, EB-2, CT-6 and the decisions on the original's baseline. |
 | OW-8, OW-9 | Generate new art with Gemini: a temple icon that fills its 2x2 footprint, and broken-bridge stubs with snapped planks and debris. |
 | OW-10 | **Deferred, still open.** The ship and canoe are on the wrong terrain. Fix it when vehicles are used in a later act. |
 | OW-11 | Put a small landmark in the east pocket: a tomb that, when interacted with, says "Here lies Erdrick". |
 | MS-7 | A modern-style field menu redesign: a party panel with HP/MP, level and XP to next level, plus gold and play time, and real descriptions. No portraits for now; show the data. |
 | BA-8 | Bigger battle text, plus a compact party HP panel. |
-| Polish (default) | Fix as proposed in the review. EB-10 and BA-10 are covered by the FF1 baseline, which includes enemies preferring the front slots. |
+| Polish (default) | Fix as proposed in the review. EB-10 and BA-10 are covered by the original's baseline, which includes enemies preferring the front slots. |
 | CT-8 | Connect the dead-end paths to a garden or a gate. Not every path needs a real destination. |
 | CT-9, UI-2 | Market vendors become townsfolk with market chatter. Generate a few new townsfolk sprites for variety. |
 | IN-5, CA-7 | Give each shop its own layout, and give empty rooms a purpose: real chests in the cellar, treasure in the treasury, a library in the 1F gallery. |

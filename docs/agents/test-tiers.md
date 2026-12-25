@@ -9,7 +9,7 @@ Three vitest projects (`vitest.workspace.ts`) built from one list, `tests/tiers.
 | Tier | Command | What | Time (at TS2, default workers) |
 |------|---------|------|------|
 | play | `npm run test:play` | every test file not matched by `VERIFY_DIRS`, `VERIFY_GROUPS` or `HEAVY_TESTS`: the tests that catch broken play (a crash, a bad reference, a missing asset, a map that does not load or connect, a broken save) | 21 s, 432 files, 14,044 tests |
-| verify | `npm run test:verify` (with world) | `VERIFY_DIRS` (`tests/progression/`, `tests/quest/`, `tests/balance/`, `tests/sites/`) and the files of `VERIFY_GROUPS`, each group with its reason (art pixels, site and world rules, FF1 fidelity, balance, art geometry) | about 15 min with the world tier on a mutation-cache miss |
+| verify | `npm run test:verify` (with world) | `VERIFY_DIRS` (`tests/progression/`, `tests/quest/`, `tests/balance/`, `tests/sites/`) and the files of `VERIFY_GROUPS`, each group with its reason (art pixels, site and world rules, fidelity to the original, balance, art geometry) | about 15 min with the world tier on a mutation-cache miss |
 | world | `npm run test:world` | the files in `HEAVY_TESTS`: `tests/progression/questMutateWorld.test.ts` (through the mutation cache) and `questGraph.test.ts`; forks with an 8 GB heap | a cache hit: the audit 287 s (inside test:full); a miss 895 s |
 | (aliases) | `npm run test:fast` = play + verify; `npm run test:full` = `npm test` = `vitest run` = all three | | test:fast 215 s cold, 182 s warm, 310 s at 2 workers; test:full 320 s with a mutation-cache hit |
 

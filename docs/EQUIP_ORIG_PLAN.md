@@ -1,34 +1,34 @@
-# Pass EQ: the fifth equipment slot, FF1 equipment and the FF1 shops
+# Pass EQ: the fifth equipment slot, the original's equipment and the original's shops
 
-Status: plan (2026-11-27). Branch `equip-ff1` from `mainline` 9b07bab7.
+Status: plan (2026-11-27). The pass EQ branch, from `mainline` 9b07bab7.
 
 ## 0. Rulings and inputs
 
 **User rulings, verbatim (2026-11-27):**
 
-- R1: "For 1. let's map to FF1 exactly for now, we can expand this later as we do a remix game version with the new
-  character classes." Every shop sells exactly what NES FF1's does, town by town. Spell shops follow FF1's levels.
-  Onrac has no weapon or armor shop. Gaia sells three items. For the item shops FF1 lacks, see D-EQ8.
+- R1: "For 1. let's map to the original exactly for now, we can expand this later as we do a remix game version with the new
+  character classes." Every shop sells exactly what the NES original's does, town by town. Spell shops follow the original's levels.
+  Onrac has no weapon or armor shop. Gaia sells three items. For the item shops the original lacks, see D-EQ8.
 - R2: "for now I want to focus on 2 - that is critical to the game. Let's come up with a plan to add them, create items
   for them, and then add them to the shop." Item 2 was the missing glove slot: Gloves, Copper / Iron / Silver
   Gauntlet, ProRing, Zeus / Power / Opal Gauntlet.
 - R3: "keep duplicates for now, I like having more items!"
-- R4: "I generally find gold plentiful so I'd defer to the NES FF1 prices - scimitar & falchion are early game weapons
+- R4: "I generally find gold plentiful so I'd defer to the NES original's prices - scimitar & falchion are early game weapons
   so they should get baselines to the early game prices."
-- R5 (the follow-ups of rev 1 of this plan): "1. yes, 2. yes, 3. original FF1 equip list including promoted classes
+- R5 (the follow-ups of rev 1 of this plan): "1. yes, 2. yes, 3. original [the original's] equip list including promoted classes
   gaining own gear, 4. retune them, 5. yes make them work. Plan, review, and implement". The coordinator relayed R5 as
   five points:
   1. Scimitar and Falchion get NES stats.
-  2. Every item with an FF1 counterpart gets NES stats: ATK, hit, crit, DEF and weight.
-  3. FF1's exact equip lists for each of the 12 classic classes, the promoted classes included, with Cat Claw per
-     FF1. The copy classes follow their source.
-  4. The non-FF1 items and the duplicates are retuned to the power curve where they are found. Every item that leaves
+  2. Every item with a counterpart in the original gets NES stats: ATK, hit, crit, DEF and weight.
+  3. The original's exact equip lists for each of the 12 classic classes, the promoted classes included, with Cat Claw per
+     the original. The copy classes follow their source.
+  4. The not in the original's items and the duplicates are retuned to the power curve where they are found. Every item that leaves
      the shops gets a chest.
-  5. Equipment effects work: weapon elements and slayer bonuses (FF1), armour resistances, and item-use spells in
+  5. Equipment effects work: weapon elements and slayer bonuses (the original), armour resistances, and item-use spells in
      battle.
 
 **Inputs** (read-only research, in `docs/orig-facts/` since the closeout; `game_equipment.yaml` was not copied): `shop_report.md`, `shops_reference.yaml`,
-`equipment_stats_report.md`, `equipment_reference.yaml` (80 FF1 items: stats, jobs, specials, finds) and
+`equipment_stats_report.md`, `equipment_reference.yaml` (the original's 80 items: stats, jobs, specials, finds) and
 `game_equipment.yaml`. Where the sources conflict, this plan uses `equipment_reference.yaml`'s value (the
 majority value) and notes the conflict.
 
@@ -44,19 +44,19 @@ majority value) and notes the conflict.
 The scratch scripts that derive this plan's tables are `/tmp/equip-plan/spec.py`, `table.py`, `kits.py`,
 `shops_new.py` and `diff.py`. They are outside the repo; T2 / T4 turn them into repo data.
 
-## 1. FF1 facts followed
+## 1. The original's facts followed
 
-- **Equipment slots.** FF1 NES has a weapon slot and four armour slots: body, shield, helmet and glove. The bracelets
+- **Equipment slots.** The NES original has a weapon slot and four armour slots: body, shield, helmet and glove. The bracelets
   are body armour. The glove slot holds 7 gloves and gauntlets plus the ProRing, 8 items in all: 16 body + 9 shields +
-  7 helmets + 8 gloves = FF1's 40 armours. No other FF1 item uses the hand slot.
+  7 helmets + 8 gloves = the original's 40 armours. No other the original's item uses the hand slot.
 - **Physical-attack bonus.** A weapon is "strong against" a monster category, or the monster is weak to the weapon's
-  element. Then the attack gets Attack +4 and Hit% +40 (FF1 battle mechanics). The NES never applies it because of a
+  element. Then the attack gets Attack +4 and Hit% +40 (the original's battle mechanics). The NES never applies it because of a
   bug; the remakes do. R5.5 asks for it to work, so this pass applies it. The game today has a ×1.5 damage family bonus
   instead (`PhysicalAttack.FAMILY_BONUS`). It goes.
 - **Armour resistance.** An element or status a hero's armour resists works as the AFIR / ARUB-style resistances do
   today (`Character.hasTempResist`): resisted elemental spell damage is reduced by `magicDamage`'s resist path, and
   a resisted status / death / stone effect misses.
-- **Item use.** In FF1's battle Item command, a worn item with a spell casts it for free, with unlimited uses. The
+- **Item use.** In the original's battle Item command, a worn item with a spell casts it for free, with unlimited uses. The
   item is not used up, and it needs no charges.
 
 ## 2. Decisions
@@ -65,20 +65,20 @@ The scratch scripts that derive this plan's tables are `/tmp/equip-plan/spec.py`
 |---|----------|
 | D-EQ1 | **Slot `hands`**, label **"Hands"** (`SLOT_LABELS`). `EquipmentSlot = 'weapon' \| 'armor' \| 'shield' \| 'helmet' \| 'hands'`; items set `slot: hands`. The slot order is the same everywhere: weapon, armor, shield, helmet, hands. |
 | D-EQ2 | **The maths.** `hands` joins `ARMOUR_SLOTS` (CombatStats), so absorb = Σ DEF and evade = 48 + AGI − Σ weight + buffs. `Character.stats.defense` already sums every slot. The hands slot is not body armour, so the Monk / Master rule `!getEquipped('armor')` still applies with gloves on. |
-| D-EQ3 | **FF1's equip lists, exactly.** `usableBy` holds FF1's job list as the 12 classic ids: Fi warrior, Kn knight, Th thief, Ni ninja, BB monk, Ma master, RM red_mage, RW red_wizard, WM white_mage, WW white_wizard, BM black_mage, BW black_wizard. The promoted classes are named for their own gear (Kn-only Opal Armor, Ni Katana-class lists, ...). In FF1 every list that names a base class also names its promoted class (checked by `/tmp/equip-plan/check_inherit.py`), so the `upgradeFrom` inheritance in `canEquip` changes nothing for real data and stays for fixtures. |
+| D-EQ3 | **The original's equip lists, exactly.** `usableBy` holds the original's job list as the 12 classic ids: Fi warrior, Kn knight, Th thief, Ni ninja, BB monk, Ma master, RM red_mage, RW red_wizard, WM white_mage, WW white_wizard, BM black_mage, BW black_wizard. The promoted classes are named for their own gear (Kn-only Opal Armor, Ni Katana-class lists, ...). In the original every list that names a base class also names its promoted class (checked by `/tmp/equip-plan/check_inherit.py`), so the `upgradeFrom` inheritance in `canEquip` changes nothing for real data and stays for fixtures. |
 | D-EQ4 | **The copy classes derive from their source through `copyOf`.** `Character.canEquip` resolves `equipId = classData.copyOf ?? classData.id`, and the inheritance uses the `upgradeFrom` class's own `copyOf ?? id`. `copyOf` lands here as the exact lines of class-copynote's 843cb6fc for `classes.yaml`, the `CharacterClassData.copyOf` type line and the `schemaValidation` assert (applied with `git apply`, so a later merge sees identical hunks). The other files of 843cb6fc stay with class-copynote. `usableBy` then lists only the 12 classic ids; T2 removes every copy id. When class-copynote merges, its added `- shieldmaiden`-style `usableBy` lines conflict with this pass. The resolution is to drop them, because the copies are derived. The 12 class-copy tests keep their equality checks (`canEquip` lists equal), and their pinned `usableBy` counts become `canEquip` counts. |
-| D-EQ5 | **NES stats for every item with an FF1 counterpart (R5.2):** ATK, hit, crit for weapons; DEF and weight for armour. That includes Scimitar 10 / 10 / 8 and Falchion 15 / 10 / 15 (R5.1). The duplicates (R3) take their FF1 item's stats: `wooden_armor` = `leather_armor` = Wooden Armor; `diamond_armor` = `opal_armor` = Opal Armor; `diamond_armlet` = `opal_armlet` = Opal Bracelet; `diamond_helm` = `opal_helm` = Opal Helmet; `diamond_shield` = Opal Shield. Appendix A has the full table. |
-| D-EQ6 | **The non-FF1 items are retuned to the curve where they are found (R5.4).** Section 3.3 has each target. |
+| D-EQ5 | **NES stats for every item with a counterpart in the original (R5.2):** ATK, hit, crit for weapons; DEF and weight for armour. That includes Scimitar 10 / 10 / 8 and Falchion 15 / 10 / 15 (R5.1). The duplicates (R3) take the stats of their item in the original: `wooden_armor` = `leather_armor` = Wooden Armor; `diamond_armor` = `opal_armor` = Opal Armor; `diamond_armlet` = `opal_armlet` = Opal Bracelet; `diamond_helm` = `opal_helm` = Opal Helmet; `diamond_shield` = Opal Shield. Appendix A has the full table. |
+| D-EQ6 | **The not in the original's items are retuned to the curve where they are found (R5.4).** Section 3.3 has each target. |
 | D-EQ7 | **NES prices (R4)** for every item a shop sells. Chest-only items keep their price, so selling gives half of it (`sellPrice`). The three chest-only gauntlets are priced at twice RPGClassics' sale value (Zeus 15000, Power 10000, Opal 20000). The Bottle's `takeGold` becomes 50000. |
-| D-EQ8 | **Shops FF1 lacks are kept but closed:** `melmond_item`, `dwarf_item`, `onrac_weapon`, `onrac_armor`. Each record stays, with `inventory: []` and `closed: true`. The keeper keeps its `shopId` and says a closed line. `openShopScene` opens nothing for a closed shop. Why closed rather than removed: the maps, `townTargets.ts`, `quest.yaml` `towns` (the dwarf town), gate row GT-42 and proofs (e) / (f) all stay valid, with no `--mutate` re-proof of a gate row. Removing the buildings is a follow-up. |
+| D-EQ8 | **Shops the original lacks are kept but closed:** `melmond_item`, `dwarf_item`, `onrac_weapon`, `onrac_armor`. Each record stays, with `inventory: []` and `closed: true`. The keeper keeps its `shopId` and says a closed line. `openShopScene` opens nothing for a closed shop. Why closed rather than removed: the maps, `townTargets.ts`, `quest.yaml` `towns` (the dwarf town), gate row GT-42 and proofs (e) / (f) all stay valid, with no `--mutate` re-proof of a gate row. Removing the buildings is a follow-up. |
 | D-EQ9 | **Hi-Potion, Ether and Phoenix Down leave every shop (R1).** Chests keep them (35 / 29 / 25 today, less the 17 swaps of 4.2). |
 | D-EQ10 | **Obtainability.** Every weapon, armour and consumable is sold by an open shop, or held by a chest or a gift on a compiled map, or forged (`excalibur`). No chest is added. An existing hi_potion / ether chest gets new contents and a new id (so a new `CHEST_*` flag): a save that opened it sees it closed again and finds the new item. The pinned chest counts and the layout geometry stay as they are. |
 | D-EQ11 | **Kits.** A kit row becomes `{ gear, found?, spells }`. `gear` is what the party buys: the best shop gear the class may use, sold up to its tier's town, one item per slot. **Best** is the first by rank: weapons by ATK, then hit, then crit (higher first); armour by DEF (higher first), then weight (lower first); then the id. A stage kit's `gear` equals its tier's town kit `gear`, row by row. The one exception is the Monk / Master weapon, judged by each kit's own band low level (below). `found` lists chest items that rank strictly before that slot's `gear` item (e.g. `gold_armlet` 24 / 1 before `iron_armor` 24 / 23). They are equipped after `gear` and replace the item in their slot. A found item must sit in a chest on a map of the stage or of an ancestor (`after`, transitively, with `maps` globs). It is given to no more members than there are such chests, in the order W, T, WM, BM, Mo, RM. The promoted rows (Kn, Ni, WW, BW, Ma, RW, from S19 on) are a second party and draw from their own copy of the same chest pool, because a kit describes one party at a time. The new `kitSources.test.ts` enforces the rule. `kitPrice` sums `gear` only, so found gear costs nothing. A Monk / Master takes no weapon when 2 × the band's low level ≥ the weapon's ATK (unarmed is better). Spells stay as they are; every kit spell is still sold by its band. The tier of each stage is today's alias: S1-S2 cornelia, S3 pravoka, S4-S10 elfheim, S11-S13 melmond, S14-S17 crescent, S18-S22 onrac, S23-S30 gaia. |
 | D-EQ12 | **Act 1 (R1).** Cornelia sells Cloth, Wooden (`leather_armor`) and Chain Armor only. The kits `start`, `lv2`, `arrive` and `full` lose `wooden_shield`. Their caps are replaced: `arrive` / `full` keep one `cap` (the temple chest) on the warrior, as `found`. `fieldCampaign.SHOPPING` drops its four caps. The balance tests are re-measured (section 9.2). |
-| D-EQ13 | **HOUSE** is a new consumable `house` (3000 G; sold at Elfheim, Crescent, Onrac and Gaia). It gives a full rest like the Cabin, then opens `saveMenu`, as FF1's HOUSE does. The camp rules apply. `ItemEffects.isPartyItem` gains `house`. |
-| D-EQ14 | **WORLD_PLAN 3.6's band caps are retired** (`gearBands.test.ts`): FF1 sells Steel Armor at Melmond, gold bracelets at Gaia and nothing at Onrac. `tests/data/origShops.test.ts` pins the exact FF1 table instead. `gearBands.test.ts` keeps its kit and key-item parts; its `FOUND` list becomes every chest-only gear item. WORLD_PLAN 3.6 gets a "superseded" note. |
+| D-EQ13 | **HOUSE** is a new consumable `house` (3000 G; sold at Elfheim, Crescent, Onrac and Gaia). It gives a full rest like the Cabin, then opens `saveMenu`, as the original's HOUSE does. The camp rules apply. `ItemEffects.isPartyItem` gains `house`. |
+| D-EQ14 | **WORLD_PLAN 3.6's band caps are retired** (`gearBands.test.ts`): the original sells Steel Armor at Melmond, gold bracelets at Gaia and nothing at Onrac. `tests/data/origShops.test.ts` pins the original's exact table instead. `gearBands.test.ts` keeps its kit and key-item parts; its `FOUND` list becomes every chest-only gear item. WORLD_PLAN 3.6 gets a "superseded" note. |
 | D-EQ18 | **Debug scenarios.** A scenario item the new jobs refuse is replaced by the best item (D-EQ11 rank) of the same slot that the class may use and whose ATK / DEF is at most the refused item's; with none, it is dropped (`/tmp/equip-plan/scenarios.py`: 55 entries, e.g. white_mage `white_robe` → `gold_armlet`, black_mage `wizard_staff` → `power_staff`). `crossFileValidation`'s scenario-gear check uses `canEquip`'s rule (`copyOf`, then `upgradeFrom`). |
-| D-EQ15 | **Effects (R5.5), in section 7:** the FF1 attack bonus, armour `resist`, and worn-item `battleSpell` in the battle Item command. |
+| D-EQ15 | **Effects (R5.5), in section 7:** the original's attack bonus, armour `resist`, and worn-item `battleSpell` in the battle Item command. |
 | D-EQ16 | **Test-first, green commits.** Each tranche adds its failing tests (section 9.1) before the change. Each commit passes `npm run build` and `npm run test:fast`. Items, shops, chests, kits and debug scenarios read each other, so they land in one data tranche (T2). |
 | D-EQ17 | **Balance.** Every balance bound is re-measured and rewritten ≥ 3 points (rounds: ≥ 2) from its new measured value, with old → new in the test name (AGENTS.md). No enemy, formula (beyond section 7), `grind` or step-mean factor changes. A bound whose *intent* breaks is reported to the user with the numbers in the EQ result: a boss leaving its band in `questCurve.test.ts`, Garland's sensible-Lv2 window, or the Chaos win rate. The implementer does not silently retune. **Procedure (the user asked for an implementation):** the commit rewrites such a bound to its measured value by the 3-point rule, names it "INTENT" in the test name (old → new), and lists it in the EQ result and the final report for the user to decide on. Only a failing verifier proof ((a)-(h) of `quest --strict`) stops the tranche. |
 
@@ -86,19 +86,19 @@ The scratch scripts that derive this plan's tables are `/tmp/equip-plan/spec.py`
 
 ### 3.1 New items (17 ids)
 
-All at FF1 NES stats (`equipment_reference.yaml`):
+All at the NES original's stats (`equipment_reference.yaml`):
 
 - **Weapons:** `large_dagger`, `iron_staff`, `sabre`, `long_sword`, `silver_axe`.
-- **Armour:** `copper_bracelet` (body), `buckler` (shield), `great_helm` ("Great Helm", FF1's Iron Helmet; the
+- **Armour:** `copper_bracelet` (body), `buckler` (shield), `great_helm` ("Great Helm", the original's Iron Helmet; the
   remake name avoids a clash with "Iron Helm").
 - **Hands:** `gloves`, `copper_gauntlet`, `iron_gauntlet`, `silver_gauntlet`, `zeus_gauntlet`, `power_gauntlet`,
   `opal_gauntlet`, `pro_ring`.
 - **Consumable:** `house`.
 
-Existing items fill two FF1 slots: FF1's Steel Armor is `mythril_armor` (it already has DEF 34 / WT 33), and FF1's
+Existing items fill two slots of the original: the original's Steel Armor is `mythril_armor` (it already has DEF 34 / WT 33), and the original's
 Wooden Helmet is `iron_helm` (DEF 3 / WT 3, 100 G). Stats, prices and jobs are in Appendix A.
 
-### 3.2 Effects (FF1 specials; everything else has none)
+### 3.2 Effects (the original's specials; everything else has none)
 
 | item | effect |
 |---|---|
@@ -117,31 +117,31 @@ Wooden Helmet is `iron_helm` (DEF 3 / WT 3, 100 G). Stats, prices and jobs are i
 | opal_armor, diamond_armor | resist lightning |
 | dragon_armor | resist fire, ice, lightning |
 | diamond_shield (Opal Shield) | resist lightning |
-| aegis_shield | resist poison_stone (FF1: stone) |
+| aegis_shield | resist poison_stone (the original: stone) |
 | pro_ring | resist death |
-| rune_knife (non-FF1, 3.3) | strong vs magical |
-| dragon_claw (non-FF1, 3.3) | strong vs dragon |
+| rune_knife (not in the original, 3.3) | strong vs magical |
+| dragon_claw (not in the original, 3.3) | strong vs dragon |
 
 These effects go: the extra slayers (mythril_sword, mythril_knife and mythril_hammer vs undead, great_axe vs giant,
-masamune vs dragon) and the elements FF1 lacks (coral_sword and thor_hammer lightning, excalibur holy).
+masamune vs dragon) and the elements the original lacks (coral_sword and thor_hammer lightning, excalibur holy).
 
 The descriptions of the items with effects: "Fire blade, strong vs undead. ATK 26, hit +20.", "Ice blade of frozen steel. ATK 29, hit +25.", "Coral blade, strong vs sea foes. ATK 19, hit +15.", "Shines like noon, strong vs undead. ATK 32, hit +30.", "The holy sword, strong vs all. ATK 45, hit +35.", "Use: RUSE. ATK 30, hit +35.", "Use: LIT2. ATK 18, hit +15.", "Use: CONF. ATK 15, hit +15.", "Use: INV2. Wards fire, death. DEF 24, evade -2.", "Use: ICE2. Wards ice, time. DEF 24, evade -2.", "Opal plate. Wards lightning. DEF 42, evade -10.", "Dragon scale. Wards fire, ice, lightning. DEF 42, evade -10.", "Polished bronze. Wards stone. DEF 16.", "A ring that wards death. DEF 8, evade -1." (all under 60 characters).
 
-FF1 items with item spells that the game does not have stay out of scope: Heal Staff, Mage Staff, Light Axe, Bane
+The original's items with item spells that the game does not have stay out of scope: Heal Staff, Mage Staff, Light Axe, Bane
 Sword, Heal Helmet. They would be new chest items (follow-up 12.2).
 
-### 3.3 Non-FF1 items, retuned (R5.4)
+### 3.3 Not in the original: items, retuned (R5.4)
 
-Each target is the stats report's curve check: the FF1 best for the same class at the curve level where the item is
+Each target is the stats report's curve check: the original's best for the same class at the curve level where the item is
 found.
 
 | item | where found (stage, curve L) | was | new | target |
 |---|---|---|---|---|
-| iron_sword | marsh-cave-b1 chest (S5, L8.6) | 13 / 10 / 10, Fi RM | 13 / 10 / 10, Fi Kn RM RW | between Sabre 13 and Short Sword 15, the Fighter's shop tier then. Stats kept, jobs made FF1-style. |
+| iron_sword | marsh-cave-b1 chest (S5, L8.6) | 13 / 10 / 10, Fi RM | 13 / 10 / 10, Fi Kn RM RW | between Sabre 13 and Short Sword 15, the Fighter's shop tier then. Stats kept, jobs made classic-style. |
 | robe | cornelia-castle-cellar chest (S0) | DEF 2 / WT 2, WM BM RM | same; jobs RM RW WM WW BM BW | between Cloth 1 and Wooden Armor 4 for a mage at L2 |
-| mythril_armor | Melmond shop (the Steel Armor slot) | 34 / 33, 7500 G | 34 / 33, Fi Kn, 45000 G | = FF1 Steel Armor |
-| rune_knife | waterfall-cave chest (S21, L29) | 26 / 10 / 24 | 18 / 15 / 27, strong vs magical; Th Ni RM RW BM BW | FF1's Rune Sword tier. It was 2.2× the Black Mage's best (Power Staff 12) and 1.4× the Thief's (Dragon Sword 19). Now under the Thief's FF1 best and about the Black Wizard's Cat Claw 22. |
-| dragon_claw | sky-castle-4f chest (S28, L34) | 30 / 10 / 24, Monk only | 30 / 35 / 35, strong vs dragon; Kn Ni RW BW | a trap for the Monk (unarmed is 2 × L); now a late claw for Cat Claw's jobs, under the Ninja's FF1 Katana 33 at Sky Castle |
+| mythril_armor | Melmond shop (the Steel Armor slot) | 34 / 33, 7500 G | 34 / 33, Fi Kn, 45000 G | = the original's Steel Armor |
+| rune_knife | waterfall-cave chest (S21, L29) | 26 / 10 / 24 | 18 / 15 / 27, strong vs magical; Th Ni RM RW BM BW | The original's Rune Sword tier. It was 2.2× the Black Mage's best (Power Staff 12) and 1.4× the Thief's (Dragon Sword 19). Now under the Thief's best in the original and about the Black Wizard's Cat Claw 22. |
+| dragon_claw | sky-castle-4f chest (S28, L34) | 30 / 10 / 24, Monk only | 30 / 35 / 35, strong vs dragon; Kn Ni RW BW | a trap for the Monk (unarmed is 2 × L); now a late claw for Cat Claw's jobs, under the Ninja's Katana 33 of the original at Sky Castle |
 
 Prices of these items are unchanged.
 
@@ -170,24 +170,24 @@ Only the item, the pickup label and the id change. The script is the map's `GENE
 | # | item | map (stage) | cell, old item | script: chest id → new id |
 |---|---|---|---|---|
 | C1 | iron_sword | marsh-cave-b1 (S5) | (4, 8) hi_potion | `elf/marsh_b1.py` `b1_west` → `b1_west_sword` |
-| C2 | great_axe | giant-tunnel (S12) | (4, 18) hi_potion | `earth/giant.py` `chest_ert_o_tunnel` → `chest_ert_o_tunnel_axe` (FF1 Titan's Tunnel) |
-| C3 | flame_sword | ice-cavern-b1 (S16) | (2, 4) hi_potion | `fire/ice_b1.py` `b1_grotto` → `b1_grotto_sword` (FF1 Ice Cave) |
-| C4 | thor_hammer | mirage-2f (S27) | (36, 28) hi_potion | `wind/mirage_floors.py` `south_nook` → `south_nook_hammer` (FF1 Mirage) |
+| C2 | great_axe | giant-tunnel (S12) | (4, 18) hi_potion | `earth/giant.py` `chest_ert_o_tunnel` → `chest_ert_o_tunnel_axe` (the original's Titan's Tunnel) |
+| C3 | flame_sword | ice-cavern-b1 (S16) | (2, 4) hi_potion | `fire/ice_b1.py` `b1_grotto` → `b1_grotto_sword` (the original's Ice Cave) |
+| C4 | thor_hammer | mirage-2f (S27) | (36, 28) hi_potion | `wind/mirage_floors.py` `south_nook` → `south_nook_hammer` (the original's Mirage) |
 | C5 | rune_knife | waterfall-cave (S21) | (27, 6) hi_potion | `water/waterfall.py` `chest_wat_o_falls_east` → `chest_wat_o_falls_east_knife` |
 | C6 | dragon_claw | sky-castle-4f (S28) | (20, 1) hi_potion | `wind/sky_upper.py` `bay_north` → `bay_north_claw` |
-| C7 | diamond_armor | sea-shrine-b3 (S24) | (39, 5) hi_potion | `water/shrine_b3.py` `b3_vestry` → `b3_vestry_armor` (FF1 Opal Armor: Sea Shrine) |
-| C8 | zeus_gauntlet | citadel-2f (S18) | (34, 5) hi_potion | `ordeal/citadel.py` `hall_east` → `hall_east_zeus` (FF1 Ordeal) |
+| C7 | diamond_armor | sea-shrine-b3 (S24) | (39, 5) hi_potion | `water/shrine_b3.py` `b3_vestry` → `b3_vestry_armor` (the original's Opal Armor: Sea Shrine) |
+| C8 | zeus_gauntlet | citadel-2f (S18) | (34, 5) hi_potion | `ordeal/citadel.py` `hall_east` → `hall_east_zeus` (the original's Ordeal) |
 | C9 | power_gauntlet | sea-shrine-b2 (S24) | (24, 27) hi_potion | `water/shrine_b2.py` `b2_chapter` → `b2_chapter_power` |
 | C10 | opal_gauntlet | sea-shrine-b5 (S24) | (28, 27) hi_potion | `water/shrine_b5.py` `b5_niche_e` → `b5_niche_e_opal` |
-| C11 | copper_gauntlet | elfheim-vault (S9) | (2, 6) ether | `elf/town_elfheim_castle.py` `ether` → `ether_gauntlet` (FF1 Elf Castle, Mystic Key) |
-| C12 | iron_gauntlet | citadel-3f (S18) | (12, 19) hi_potion | `ordeal/citadel.py` `niche_west` → `niche_west_gauntlet` (FF1 Ordeal) |
+| C11 | copper_gauntlet | elfheim-vault (S9) | (2, 6) ether | `elf/town_elfheim_castle.py` `ether` → `ether_gauntlet` (the original's Elf Castle, Mystic Key) |
+| C12 | iron_gauntlet | citadel-3f (S18) | (12, 19) hi_potion | `ordeal/citadel.py` `niche_west` → `niche_west_gauntlet` (the original's Ordeal) |
 | C13 | silver_gauntlet | gurgu-b1 (S15) | (10, 4) hi_potion | `fire/gurgu_upper.py` `rim_northwest` → `rim_northwest_gauntlet` |
 | C14 | silver_gauntlet | ice-cavern-b3 (S16) | (38, 8) hi_potion | `fire/ice_b3.py` `b3_niche` → `b3_niche_gauntlet` |
 | C15 | opal_gauntlet | sky-castle-2f (S28) | (41, 14) hi_potion | `wind/sky_lower.py` `bridge_east` → `bridge_east_opal` |
 | C16 | pro_ring | sky-castle-1f (S28) | (20, 1) hi_potion | `wind/sky_lower.py` `berth_north` → `berth_north_ring` |
 | C17 | pro_ring | past-temple-2 (S30) | (33, 28) hi_potion | `past/past_upper.py` `cross_east` → `cross_east_ring` |
 
-C11-C17 are FF1's other finds of the hand items. FF1's Western Keep Mystic-Key Iron Gauntlet is left out (the game's
+C11-C17 are the original's other finds of the hand items. The original's Western Keep Mystic-Key Iron Gauntlet is left out (the game's
 keep is S6, and its chests are not behind a key door).
 
 Every changed map is regenerated by its script and compiled with `build_map.py <ids>`. It must pass
@@ -197,7 +197,7 @@ assets-src/maps` clean. The world map is not touched. Region tests that pin a sw
 and an entrance on citadel-2f (`citadel.py` lines 140 and 153, pinned in `ord_o_sites.test.ts`), so only the chest's
 id changes and `origChests.test.ts`'s "old id gone" check looks at chest NPCs only.
 
-## 5. Shops (`assets/data/shops.yaml`), exactly FF1 (`/tmp/equip-plan/shops_new.py`)
+## 5. Shops (`assets/data/shops.yaml`), exactly the original's (`/tmp/equip-plan/shops_new.py`)
 
 | town | weapon | armor | item | white | black |
 |---|---|---|---|---|---|
@@ -271,7 +271,7 @@ The Bottle: `water/caravan.py` `BOTTLE_PRICE = 50000`. Then `caravan-camp` is re
 
 ## 7. Mechanics (R5.5)
 
-### 7.1 The FF1 attack bonus
+### 7.1 The original's attack bonus
 
 `src/battle/PhysicalAttack.ts` (49 lines): `resolvePartyAttack` computes `strong`, which is true when any of these
 holds:
@@ -295,7 +295,7 @@ attacks have no weapon, so no bonus.
 - the late spells' hero protection (`spellEffectsLate`)
 - `SpellStatus.isProtected`, which today says "heroes have no protections yet". It now asks a hero
   `hasTempResist(protectCategoryOf(spell))`, so death, stone and status spells miss a protected hero, as AFIR / ARUB
-  do in FF1.
+  do in the original.
 
 ### 7.3 Item-use spells
 
@@ -311,7 +311,7 @@ attacks have no weapon, so no bonus.
 new `src/battle/itemCast.ts` (under 250 lines). That checks the actor still wears it and casts the spell through
 `SpellExecutor` with `viaItem: true`. Then:
 
-- No charge is spent or needed. Silence does not block it, because FF1 items work under MUTE.
+- No charge is spent or needed. Silence does not block it, because the original's items work under MUTE.
 - The message reads "<Hero> uses <Item>! <SPELL>", and the cast's results follow as a spell's do.
 - The item stays worn.
 - `reservedItems` ignores worn rows.
@@ -334,7 +334,7 @@ new `src/battle/itemCast.ts` (under 250 lines). That checks the actor still wear
 | `src/systems/debugParty.ts`, `tests/helpers/balanceData.ts`, `tests/balance/questCurve.test.ts`, `src/progression/questLateData.ts` | kit `found` (D-EQ11); `kitPrice` counts `gear` only (no logic change: it already reads `gear`; its doc comment's figures are updated) |
 | data | `items.yaml` (Appendix A + 3.1-3.4; every copy id out of `usableBy`), `shops.yaml` (5), `kits.yaml` (6), `classes.yaml` (`copyOf` lines), `debug-scenarios.yaml` (9.4) |
 | layout scripts | 4.2 and 5 (the closed lines, `BOTTLE_PRICE`); their regenerated sources and compiled maps |
-| docs | AGENTS.md (the `hands` slot, `copyOf` for equipment, kit `found`, the FF1 shop table pointer), WORLD_PLAN 3.6 note, this plan's "EQ result" |
+| docs | AGENTS.md (the `hands` slot, `copyOf` for equipment, kit `found`, the original's shop table pointer), WORLD_PLAN 3.6 note, this plan's "EQ result" |
 
 The verifier's code is unchanged. Its inputs change (items, kits, shops, maps), so the mutation cache misses, and the
 integrator's `--mutate` refills it.
@@ -381,7 +381,7 @@ integrator's `--mutate` refills it.
 - **Balance (re-measured, D-EQ17):**
   - `garland`, `fieldPacing`, `economy`, `fieldCampaign.ts`, `zones`
   - `w_a1_t`, `w_elf_d`, `w_elf_o`, `w_ert_d`, `w_fir_d1`, `w_fir_d2`, `w_ord_o`, `w_wat_d`, `w_wnd_d2`, `w_pst`
-  - `questCurve.test.ts`, `chaos.test.ts` (`chaos_party`'s explicit gear gets FF1 stats: masamune hit 50)
+  - `questCurve.test.ts`, `chaos.test.ts` (`chaos_party`'s explicit gear gets the original's stats: masamune hit 50)
   - the kit-built boss tests (`tests/battle/BossAI*.test.ts`, `BossPhase`, `enemyAiPattern`, `BlindSilence`,
     `tests/scenes/battle/dataEnemyAi.test.ts`, the sandbox tests)
 
@@ -420,7 +420,7 @@ The check list:
 6. A battle with item spells: the Zeus Gauntlet casts LIT2 from the Item list, and the charges are unchanged.
 7. An old save loads with Hands "-".
 
-## 10. Tranches (one commit each on `equip-ff1`)
+## 10. Tranches (one commit each on the pass EQ branch)
 
 | # | content | gates |
 |---|---|---|
@@ -432,14 +432,14 @@ The check list:
 As built, T2 and T3 landed as one commit: the balance re-measure is the long part of both, and measuring once on the
 final rules (instead of on T2's and again on T3's) gives the same end state with half the runs. The 7.3 route is a
 `magic` command with `viaItem` (`itemCast.wornCastCommand`), which needs no change to `executeItemCommand`.
-| T4 | the debug scenarios of 9.4, the browser check, docs, the EQ result (measured (d) / (f), every re-measured bound old → new, the INTENT list, the gates' times) | all of 9.3; the integrator gates at the end, on `equip-ff1` itself, as the coordinator asked |
+| T4 | the debug scenarios of 9.4, the browser check, docs, the EQ result (measured (d) / (f), every re-measured bound old → new, the INTENT list, the gates' times) | all of 9.3; the integrator gates at the end, on the pass EQ branch itself, as the coordinator asked |
 
 ## 11. Risks
 
 - **R-1b, the hero protections of 7.2.** `isProtected` reading `hasTempResist` also lets the temporary resistances
   of AFIR, AICE and WALL block status spells cast at heroes (WALL adds `status`, `poison_stone`, `death` and `time`).
-  That is FF1's rule, but it moves the late balance; `armourResist.test.ts` covers WALL vs a status spell too.
-- **R-1, balance moves a lot.** FF1 hit% on late weapons (masamune hit 50, defender 35 ...) adds about one hit per
+  That is the original's rule, but it moves the late balance; `armourResist.test.ts` covers WALL vs a status spell too.
+- **R-1, balance moves a lot.** The original's hit% on late weapons (masamune hit 50, defender 35 ...) adds about one hit per
   attack. The armlets grow (34 vs 22). The S18-S22 stage kits lose today's Gurgu / Onrac gear (ancestry, D-EQ11). Boss
   bands in `questCurve.test.ts` and the region boss tests may move both ways. Re-measure per D-EQ17. A broken intent is
   reported with its numbers, not retuned.
@@ -455,11 +455,11 @@ final rules (instead of on T2's and again on T3's) gives the same end state with
 ## 12. Follow-ups (not in this pass)
 
 1. Removing the closed shops' rooms (D-EQ8).
-2. Done in pass CG-2 (`docs/CLASSIC_GAPS_PLAN.md` 5). FF1's chest items the game lacks (14 weapons, 11 armours: Were / Rune / Dragon / Giant / Bane Sword, Katana, Light
+2. Done in pass CG-2 (`docs/CLASSIC_GAPS_PLAN.md` 5). The original's chest items the game lacks (14 weapons, 11 armours: Were / Rune / Dragon / Giant / Bane Sword, Katana, Light
    Axe, Heal / Mage Staff, Flame / Ice Armor and Shield, ProCape, Ribbon, Heal Helmet), with their spells and
    resistances.
 3. Renaming `iron_helm` "Iron Helm" to "Wooden Helm" (name only).
-4. Inn and clinic prices (FF1: Melmond 100, Crescent 200, Onrac 300, Gaia 300-500).
+4. Inn and clinic prices (the original: Melmond 100, Crescent 200, Onrac 300, Gaia 300-500).
 
 ## 13. Open questions
 
@@ -475,10 +475,10 @@ defaults, each named in its decision and reversible:
 
 ## Appendix A: every gear item, was → new
 
-Stats are ATK / hit / crit for weapons and DEF / weight for armour. Jobs use FF1 codes for the 12 classic ids. Prices
+Stats are ATK / hit / crit for weapons and DEF / weight for armour. Jobs use the original's codes for the 12 classic ids. Prices
 are only the shop prices; chest items keep theirs.
 
-| id | FF1 | was ATK/hit/crit or DEF/WT | new | price | FF1 jobs (12 classic ids) | effects was → new |
+| id | The original | was ATK/hit/crit or DEF/WT | new | price | The original's jobs (12 classic ids) | effects was → new |
 |---|---|---|---|---|---|---|
 | `small_knife` | small_dagger | 5/10/2 | **5/10/2** | 5 → 5 | Fi Kn Th Ni RM RW BM BW | - → - |
 | `wooden_nunchaku` | wooden_nunchuck | 12/0/1 | **12/0/1** | 10 → 10 | Ni BB Ma | - → - |
@@ -488,7 +488,7 @@ are only the shop prices; chest items keep theirs.
 | `hammer` | iron_hammer | 9/0/5 | **9/0/5** | 10 → 10 | Fi Kn Ni WM WW | - → - |
 | `hand_axe` | hand_axe | 16/5/7 | **16/5/7** | 550 → 550 | Fi Kn Ni | - → - |
 | `iron_nunchaku` | iron_nunchuck | 16/0/9 | **16/0/9** | 200 → 200 | Ni BB Ma | - → - |
-| `iron_sword` | non-FF1 | 13/10/10 | **13/10/10** | 300 → 300 | Fi Kn RM RW | - → - |
+| `iron_sword` | not in the original | 13/10/10 | **13/10/10** | 300 → 300 | Fi Kn RM RW | - → - |
 | `mythril_sword` | silver_sword | 23/10/12 | **23/15/17** | 4000 → 4000 | Fi Kn Ni RM RW | bonusVsFamily=undead → - |
 | `mythril_knife` | silver_knife | 15/10/12 | **10/15/16** | 800 → 800 | Fi Kn Th Ni RM RW BM BW | bonusVsFamily=undead → - |
 | `great_axe` | great_axe | 22/10/14 | **22/5/14** | 4500 → 4500 | Fi Kn Ni | bonusVsFamily=giant → - |
@@ -499,7 +499,7 @@ are only the shop prices; chest items keep theirs.
 | `coral_sword` | coral_sword | 26/10/16 | **19/15/25** | 10000 → 10000 | Fi Kn Th Ni RM RW | element=lightning,bonusVsFamily=aquatic → bonusVsFamily aquatic |
 | `masamune` | masmune | 56/10/20 | **56/50/40** | 0 → 0 | Fi Kn Th Ni BB Ma RM RW WM WW BM BW | bonusVsFamily=dragon → - |
 | `cloth` | cloth | 1/2 | **1/2** | 10 → 10 | Fi Kn Th Ni BB Ma RM RW WM WW BM BW | - → - |
-| `robe` | non-FF1 | 2/2 | **2/2** | 20 → 20 | RM RW WM WW BM BW | - → - |
+| `robe` | not in the original | 2/2 | **2/2** | 20 → 20 | RM RW WM WW BM BW | - → - |
 | `leather_armor` | wooden_armor | 4/8 | **4/8** | 50 → 50 | Fi Kn Th Ni BB Ma RM RW | - → - |
 | `wooden_armor` | wooden_armor | 4/8 | **4/8** | 50 → 50 | Fi Kn Th Ni BB Ma RM RW | - → - |
 | `chain_mail` | chain_armor | 15/15 | **15/15** | 80 → 80 | Fi Kn Ni RM RW | - → - |
@@ -523,14 +523,14 @@ are only the shop prices; chest items keep theirs.
 | `black_robe` | black_shirt | 24/2 | **24/2** | 9000 → 9000 | BW | - → battleSpell ice2, resist ice+time |
 | `sun_blade` | sun_sword | 30/10/16 | **32/30/24** | 15000 → 15000 | Fi Kn Ni RM RW | - → bonusVsFamily undead |
 | `thor_hammer` | thors_hammer | 24/10/14 | **18/15/36** | 14000 → 14000 | Kn Ni WW | element=lightning → battleSpell lit2 |
-| `rune_knife` | non-FF1 | 26/10/18 | **18/15/27** | 12000 → 12000 | Th Ni RM RW BM BW | - → bonusVsFamily magical |
+| `rune_knife` | not in the original | 26/10/18 | **18/15/27** | 12000 → 12000 | Th Ni RM RW BM BW | - → bonusVsFamily magical |
 | `opal_armor` | opal_armor | 38/30 | **42/10** | 20000 → 20000 | Kn | - → resist lightning |
 | `opal_armlet` | opal_bracelet | 22/1 | **34/1** | 15000 → 15000 | Fi Kn Th Ni BB Ma RM RW WM WW BM BW | - → - |
 | `aegis_shield` | aegis_shield | 12/0 | **16/0** | 16000 → 16000 | Kn | - → resist poison_stone |
 | `opal_helm` | opal_helmet | 8/3 | **8/3** | 9000 → 9000 | Kn | - → - |
 | `defender` | defense | 34/10/18 | **30/35/32** | 30000 → 30000 | Kn Ni RW | - → battleSpell ruse |
 | `vorpal_sword` | vorpal | 32/10/24 | **24/25/34** | 28000 → 28000 | Kn Ni RW | - → - |
-| `dragon_claw` | non-FF1 | 30/10/20 | **30/35/35** | 26000 → 26000 | Kn Ni RW BW | - → bonusVsFamily dragon |
+| `dragon_claw` | not in the original | 30/10/20 | **30/35/35** | 26000 → 26000 | Kn Ni RW BW | - → bonusVsFamily dragon |
 | `diamond_armor` | opal_armor | 40/28 | **42/10** | 40000 → 40000 | Kn | - → resist lightning |
 | `diamond_armlet` | opal_bracelet | 30/1 | **34/1** | 30000 → 30000 | Fi Kn Th Ni BB Ma RM RW WM WW BM BW | - → - |
 | `diamond_shield` | opal_shield | 14/0 | **16/0** | 25000 → 25000 | Kn | - → resist lightning |
@@ -596,7 +596,7 @@ are only the shop prices; chest items keep theirs.
 | w_s29 | silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring, *sun_blade*, *diamond_armlet* | falchion, gold_armlet, buckler, cap, pro_ring, *coral_sword*, *diamond_armlet* | mythril_hammer, gold_armlet, cap, pro_ring, *diamond_armlet* | mythril_knife, gold_armlet, cap, pro_ring, *rune_knife*, *opal_armlet* | gold_armlet, cap, pro_ring, *opal_armlet* | mythril_sword, gold_armlet, buckler, cap, pro_ring, *ice_brand*, *opal_armlet* | silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring, *sun_blade*, *diamond_armor*, *aegis_shield*, *diamond_helm* | silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring, *dragon_claw*, *diamond_armlet* | mythril_hammer, gold_armlet, cap, pro_ring, *thor_hammer*, *diamond_armlet* | cat_claw, gold_armlet, cap, pro_ring, *diamond_armlet* | gold_armlet, cap, pro_ring, *opal_armlet* | mythril_sword, gold_armlet, buckler, cap, pro_ring, *defender*, *opal_armlet* |
 | w_s30 | silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring, *masamune*, *diamond_armlet* | falchion, gold_armlet, buckler, cap, pro_ring, *coral_sword*, *diamond_armlet* | mythril_hammer, gold_armlet, cap, pro_ring, *diamond_armlet* | mythril_knife, gold_armlet, cap, pro_ring, *rune_knife*, *opal_armlet* | gold_armlet, cap, pro_ring, *opal_armlet* | mythril_sword, gold_armlet, buckler, cap, pro_ring, *sun_blade*, *opal_armlet* | silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring, *masamune*, *diamond_armor*, *aegis_shield*, *diamond_helm* | silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring, *sun_blade*, *diamond_armlet* | mythril_hammer, gold_armlet, cap, pro_ring, *thor_hammer*, *diamond_armlet* | cat_claw, gold_armlet, cap, pro_ring, *dragon_claw*, *diamond_armlet* | gold_armlet, cap, pro_ring, *opal_armlet* | mythril_sword, gold_armlet, buckler, cap, pro_ring, *defender*, *opal_armlet* |
 
-## EQ result (2026-11-27, branch `equip-ff1`)
+## EQ result (2026-11-27, on the pass EQ branch)
 
 Commits: T0 the plan (c1e55375, rev 3 0ee63900 / b69d2fba after Momus round 1; Momus round 2: OKAY 4/5), T1 the slot
 (70b86c6f), T2+T3 data and mechanics (fe32aa0b), T4 scenarios, the battle announcement for worn items, docs (this
@@ -608,7 +608,7 @@ commit).
 - 22 maps regenerated and compiled; `build_map.py --check-determinism` deterministic on all 22; a second run of the
   19 layout scripts leaves `assets-src/maps` byte-identical; `build_map.py --selftest` 156 checks passed (262 s).
   (`map_selftest.py` run directly under `-I` cannot import `kit`, on mainline too; its checks run inside `--selftest`.)
-- Browser (`?mute=1`, screenshots `~/temp/ff-game/equip/`): Pravoka's armour shop lists FF1's five items with Gloves
+- Browser (`?mute=1`, screenshots `~/temp/ff-game/equip/`): Pravoka's armour shop lists the original's five items with Gloves
   60 G and the DEF +1 comparison; the Equip screen shows five rows ending "Hands: Gloves"; the battle Item command
   opens with no consumables and lists "Defender (worn)" / "Zeus Gauntlet (worn)"; "W.WIZ uses the White Robe: INV2!"
   and "W.WIZ uses the Thor Hammer: LIT2!" (EVA+ on both heroes); Onrac's closed weapon shop says its line and opens
@@ -617,7 +617,7 @@ commit).
 ### Balance (D-EQ17): bounds rewritten to the new measured values; INTENT = the old bound's intent no longer holds
 
 The direction is consistent: act 1 is harder (no Wooden Shield, no Caps in Cornelia), the Melmond tier (S11-S13) is
-harder (the Mythril weapons and armlets moved to Crescent / Gaia, FF1), and the late game is much easier (FF1's hit%
+harder (the Mythril weapons and armlets moved to Crescent / Gaia, the original), and the late game is much easier (the original's hit%
 on late weapons: Masamune 50, Defender 35, Opal Bracelet 34 ...). For the user to decide:
 
 | test | was (measured) | now (measured) |
@@ -642,7 +642,7 @@ Lv2 400 G kit 62 % (55-75), the Trial guardian at Lv27 91.75 % (>= 85), Chaos's 
 command phase 99.3 % (>= 95); the other region bounds kept with their new values in the names. The tests that passed
 unchanged (zones, fieldPacing, economy, questCurve and the act-1 helpers) were not re-measured.
 
-### Integrator gates (run on `equip-ff1` at 3cb57012, as the coordinator asked)
+### Integrator gates (run on the pass EQ branch at 3cb57012, as the coordinator asked)
 
 - `npm run quest -- --strict --mutate --jobs 6`: OK, mutations OK (68 gate rows, 114 elements), 117 jobs on 6 workers,
   wall 1120 s (21 min with the strict proofs), cache stored `4efecb61aefd`.

@@ -25,7 +25,7 @@ wall cracks, `town_theme_clean.py`).
 
 ### Town landmarks (LANDMARKS, user ruling 2026-12-03)
 
-FF1 landmark nods, all on generated sources (test: `tests/data/townLandmarks.test.ts`; previews `?mute=1&scenario=lm_elf_graves | lm_matoya_broom | lm_queen | lm_queen_rescued | lm_melmond_ruins | lm_lufenia_signs | lm_lufenia_read`):
+The original's landmark nods, all on generated sources (test: `tests/data/townLandmarks.test.ts`; previews `?mute=1&scenario=lm_elf_graves | lm_matoya_broom | lm_queen | lm_queen_rescued | lm_melmond_ruins | lm_lufenia_signs | lm_lufenia_read`):
 - **Elfheim's graveyard** (`elf/town_elfheim.py` `GRAVES`): six pale-stone markers (Melmond's `mel_cross` / `mel_stone`, style `pale_stone`) on the rise east of the castle apron, a dirt path and an elf lamp; inspect cells "Here lies Link.", an Erdrick nod pointing to his tomb east of Cornelia, four elven epitaphs.
 - **Matoya's backwards broom** (`a1/matoya.py` `backwards`): `broom_2` says a true world-map hint spelt backwards (the wrap; after the herb, the airship's grass-only landing). There is no world-map key in this game, so no broom mentions one.
 - **Queen Jane** (`castle_rooms.py` `QUEEN`, Cornelia Castle 2F (20, 8), west of the King; the plant there is gone and the dais pillars are `behind_rows: 0`): lines for the captive princess, the rescue, the intro's end, the bridge, Bikke's ship and the airship. She wears her own sheet `queen` (the user's ChatGPT render, imported 2026-12-04 by `gen/field_user.py`, untinted).

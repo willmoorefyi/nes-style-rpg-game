@@ -78,7 +78,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "fencer": "6831d7b75ff4656d53d23592cd7aec5c51a7c60c8245e41fdefa2183bcfd5fb0",
                             "duelist": "2f716e613cca5d818d053a060caff449d0934479b987066bc72fc941cee9d579",
                             "aeronaut": "e5272362cde8fb5bf14991a8758be8a9d90fbe86d0e38c593d4101fead8f2f5f",   # tf-k5ii: the shot's key 1 in front (the pistol in the raised fist)
-                            "sky_captain": "a4a0d948285433fecab6a7412f0fe9703db6d698581a009b38e04909c059ce90",
+                            "sky_captain": "c08e55e8450f9c837884ab50a86215ad86155966793128bed0f6ed2415af9253",   # tf-0cx: KNEEL redrawn with one rod in each fist (the key and its three derived frames gain an off grip; kneel_in1 in front)
                             "witch_hunter": "af55e0af99ad0096d00e156ce70852833644046c35495b0afc828f3685c3f7d6",
                             "inquisitor": "4ec238a5a74c3a12c3b352cf8a27eb5d9d13e5cbdd5f6a35a37f89c5d746dd3f",   # tf-t01g: the lash's key 2 handle row in front, with the fist
                             "dancer_hero": "727e0f6100a90426194cd23920a7ac4972e39c7ab6ab0e3c434274a025fd6848",
@@ -96,7 +96,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "clockmaker": "e9b94dc046fa7cd6b8b53b3b15688ab2c5747f0e9db9027984f87c11d6cbb5ba",
                             "chronomancer": "53acbed2fb0ed0d7a97f7901d46e057010ba9f98a4123866975da3727ed97c0b",
                             "apothecary": "a57eb3852263b52f89927fa85f9cada7347adad2bf4a2e777ba419a4ba19f22a",   # RA-I-227: the lob key 2 in front
-                            "plague_doctor": "6874609124a4ca51bde707870547e2f70bda04ae74d3af1ae683c8612fa66a52",   # tf-k5ii: the flick's key 3 in front (the knife fist before the chest)
+                            "plague_doctor": "17f7fd514e423b8ab715cce2d12df85b1af317f68b37a1b723f48d285df73c9b",   # tf-5wyq: the staff takes sheet W's pole copy's own grip on the walk (RA-I-083; the types hand-set dropped; the pole group's mid kept at 0.4 by types_mid)
                             "shaman": "5d0c6195928499adb0a2ef1ebcd4626950a078f28efea1731128351ec094ed4a",
                             "bard": "fd38561f0020a1c6f61bfa17fd995c156aaf937af8f625bf9dae1718f24f8907",   # tf-k5ii: the flourish cut's key 1 in front (the blade fist before the cap)
                             "druid": "e807db8eb273f51a44e9bf2e0f6b52d51c411d5bf696c82a5d13c66b612c33cc",

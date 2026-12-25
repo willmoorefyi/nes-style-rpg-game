@@ -1,15 +1,15 @@
-# Classic FF1 rules, Boosts, Game Over, escape run
+# Classic rules of the original, Boosts, Game Over, escape run
 
 > Moved verbatim from `AGENTS.md` on 2026-12-17 (the split by topic). The index is `AGENTS.md` "Topic guides"; new pass notes go here, not in `AGENTS.md`.
 
-### Classic FF1 rules (pass CG, `docs/CLASSIC_GAPS_PLAN.md`)
+### Classic rules of the original (pass CG, `docs/CLASSIC_GAPS_PLAN.md`)
 
-The NES FF1 facts behind them are cited in the plan (DIS: Disch's disassembly; MECH: the GameFAQs mechanics FAQ).
+The NES original's facts behind them are cited in the plan (DIS: the disassembly; MECH: the mechanics FAQ; both in the bibliography, `docs/orig-facts/facts.md`).
 
-- **The manifest.** `assets/data/orig-manifest.yaml` lists FF1's content: the 80 gear, the consumables, the key items,
+- **The manifest.** `assets/data/orig-manifest.yaml` lists the original's content: the 80 gear, the consumables, the key items,
   the 64 spells with their learn lists, the 128 bestiary enemies and the music tracks.
   - Each row is mapped to a game id. `tests/data/origManifest.test.ts` fails on any absent row.
-  - New gear without an FF1 counterpart goes in that test's `ADDED_GEAR` list.
+  - New gear without a counterpart in the original goes in that test's `ADDED_GEAR` list.
 - **Statuses after a battle.** Only dead, stone and poison leave a battle, one of them, by dead > stone > poison; a
   0-HP member counts as dead (`StatusTracker.leaveBattle`, called in `BattleStateMachine.finish` and on save load).
   - A mid-battle dispel (`clearBattleState`) leaves ailments alone.
@@ -21,12 +21,12 @@ The NES FF1 facts behind them are cited in the plan (DIS: Disch's disassembly; M
 - **Ambush and first strike.** Only random battles that can be run from roll (`src/battle/openingRound.ts`,
   `TriggerOptions.random`). A formation's rate is the highest `surprise` of its enemies (`enemies.yaml`, default 4).
 - **Field poison.** 1 HP per step, never below 1, on every map; on the world map only on foot (`fieldPoison.ts`).
-- **Spells and charges.** `spells.yaml` `learnBy` is FF1's per-spell list, and `canLearn` honours it for the classic
+- **Spells and charges.** `spells.yaml` `learnBy` is the original's per-spell list, and `canLearn` honours it for the classic
   classes and their copies; the other homage classes keep the level rule. `classes.yaml` `maxCharges` (4) caps the
   Knight, the Ninja and their copies.
 - **CONF.** It confuses enemies (`src/battle/confusion.ts`): 25 % recovery each turn, else FIRE on a monster of its own
   side.
-- **Gear.** FF1's 16 missing items are in their FFR chests (`tests/data/cgChests.test.ts`). The Ice Armor's chest is
+- **Gear.** The original's 16 missing items are in their chests of the original (facts §10, the randomizer's table) (`tests/data/cgChests.test.ts`). The Ice Armor's chest is
   a monster-in-a-box (`MapNPC.guard`, `FieldNpcActions`).
 - **Music.** `assets/data/music-map.yaml` gives the track by NES place group, and on the world map by vehicle.
   `src/scenes/exploration/fieldMusic.ts` resolves it every free field frame.
@@ -41,7 +41,7 @@ The NES FF1 facts behind them are cited in the plan (DIS: Disch's disassembly; M
   red piranha is shown at 2.5 (Scale2x, its sheet untouched; open for the user's veto). Its pack is the tools repo's
   `specs/piranha_pack/`.
 
-- **FAST and SLOW (fixed 2026-12-21, found by pass TD).** They wrote an `agility` buff that nothing read, so they did nothing. They now drive FF1's hit multiplier (`HIT_MULT`, `hitsUnder` in `CombatStats.ts`; facts "Buffs/debuffs"): FAST doubles the target's hits (two casts are still x2), SLOW and SLO2 take an attack down to one hit; both end with the battle and work for either side. Lich, Astos, the Clay Golem and Chaos cast FAST on themselves, so those fights are harder: the Chaos win bands were re-baselined (typical 94.8 -> 61.5 %, aggressive 91.8 -> 56.8 %; the test's policies never cast FAST for the party); the other balance bounds held. `tests/battle/hitMultiplier.test.ts`.
+- **FAST and SLOW (fixed 2026-12-21, found by pass TD).** They wrote an `agility` buff that nothing read, so they did nothing. They now drive the original's hit multiplier (`HIT_MULT`, `hitsUnder` in `CombatStats.ts`; facts "Buffs/debuffs"): FAST doubles the target's hits (two casts are still x2), SLOW and SLO2 take an attack down to one hit; both end with the battle and work for either side. Lich, Astos, the Clay Golem and Chaos cast FAST on themselves, so those fights are harder: the Chaos win bands were re-baselined (typical 94.8 -> 61.5 %, aggressive 91.8 -> 56.8 %; the test's policies never cast FAST for the party); the other balance bounds held. `tests/battle/hitMultiplier.test.ts`.
 
 ### Boosts (pass CHT)
 
@@ -80,4 +80,4 @@ steps live in the pure `src/core/Boosts.ts` (no PixiJS); the values are `Game.bo
 
 ### Escape run (RUN-AWAY, `docs/RUN_AWAY.md`)
 
-A successful Run plays the escape run before the end prompt (UI state `escaping`): the living, non-stone heroes turn (a horizontal mirror of the ready pose about the body box; the atlas has no right-facing or run frames) and scurry off the right edge nearly together with a quick bob and dust (user ruling 2026-12-07: the later games' scurry, not FF1's turn only). Pure timing `src/scenes/battle/runAwayChoreography.ts`, view `RunAwayView.ts`; on the scene's `dt` (the Battle speed boost scales it), confirm skips it, capped at `RUN_MAX_FRAMES`; a failed Run is unchanged and `src/battle/` is untouched. Preview `?mute=1&scenario=run_away` (a scenario may set `boosts`, e.g. `{ alwaysEscape: true }`). Tests: `tests/scenes/battle/runAwayChoreography.test.ts`, `runAwayScene.test.ts`.
+A successful Run plays the escape run before the end prompt (UI state `escaping`): the living, non-stone heroes turn (a horizontal mirror of the ready pose about the body box; the atlas has no right-facing or run frames) and scurry off the right edge nearly together with a quick bob and dust (user ruling 2026-12-07: the later games' scurry, not the original's turn only). Pure timing `src/scenes/battle/runAwayChoreography.ts`, view `RunAwayView.ts`; on the scene's `dt` (the Battle speed boost scales it), confirm skips it, capped at `RUN_MAX_FRAMES`; a failed Run is unchanged and `src/battle/` is untouched. Preview `?mute=1&scenario=run_away` (a scenario may set `boosts`, e.g. `{ alwaysEscape: true }`). Tests: `tests/scenes/battle/runAwayChoreography.test.ts`, `runAwayScene.test.ts`.

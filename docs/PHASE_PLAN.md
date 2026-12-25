@@ -1,4 +1,4 @@
-# FF1-Style RPG — Implementation Phases 9-18 (Revised)
+# Terminal Fantasy — Implementation Phases 9-18 (Revised)
 
 | Field | Detail |
 |-------|--------|
@@ -432,7 +432,7 @@ interface SaveData {
   encounterSteps: number;
 }
 ```
-- Explicitly NOT saved: scene stack, UI state, battle state (can't save mid-battle in FF1), audio state
+- Explicitly NOT saved: scene stack, UI state, battle state (can't save mid-battle in the original), audio state
 
 **3. Implement Character.fromJSON (2-3 hrs)**
 [Resolves momus CRITICAL #20]
@@ -448,11 +448,11 @@ interface SaveData {
 - `Inventory.fromJSON()` already added in Phase 10 — verify it works with SaveManager
 
 **5. Implement SaveManager save/load logic (3-4 hrs)**
-- `SaveManager.save(slot: number, game: Game): void` — serialize all state to `SaveData`, write to `localStorage` key `ff1_save_${slot}`
+- `SaveManager.save(slot: number, game: Game): void` — serialize all state to `SaveData`, write to `localStorage` key `tf.save.${slot}`
 - `SaveManager.load(slot: number, game: Game): boolean` — read from localStorage, deserialize, reconstruct all game state, return false if slot empty
 - `SaveManager.getSlotInfo(slot: number): SaveSlotInfo | null` — return summary for UI (party level, play time, location name, timestamp)
 - `SaveManager.deleteSlot(slot: number): void`
-- 3 save slots (FF1-standard)
+- 3 save slots (the original's standard)
 - Wrap localStorage writes in try/catch for quota exceeded errors with user-facing message
 [Resolves momus MINOR #25]
 
@@ -578,7 +578,7 @@ interface ShopData {
 - Flow: show available spells for sale → select spell → select character (filtered by class access) → select spell slot (max 3 per level) → confirm purchase → deduct gold, call `character.learnSpell()`
 - Show which characters can learn each spell (based on `classData.spellLevels`)
 - Show "FULL" if character already has 3 spells at that level
-- Spells cannot be sold back (permanent purchase, per FF1)
+- Spells cannot be sold back (permanent purchase, per the original)
 
 **5. Implement Inn mechanic (2-3 hrs)**
 [Resolves momus MAJOR #18]
@@ -855,7 +855,7 @@ interface BossPattern {
 
 **3. Implement multi-phase boss system (4-6 hrs)**
 [Resolves momus CRITICAL #39]
-- Design: HP-threshold behavior changes (most FF1-faithful)
+- Design: HP-threshold behavior changes (most faithful to the original)
 - Extend `EnemyData` with optional boss fields:
 ```typescript
 interface BossPhase {
@@ -1168,7 +1168,7 @@ get classData(): CharacterClassData { return this._classData; }
 ```
 - Add `upgrade(newClassData: CharacterClassData): void` method:
   - Replace `_classData` with new class data
-  - Recalculate maxHp from new class; if `currentHp > newMaxHp`, cap it; if `currentHp < newMaxHp`, heal to full (FF1 heals on upgrade) [Resolves momus MINOR #47]
+  - Recalculate maxHp from new class; if `currentHp > newMaxHp`, cap it; if `currentHp < newMaxHp`, heal to full (the original heals on upgrade) [Resolves momus MINOR #47]
   - Spell access expansion is automatic — new `spellLevels` enables purchasing higher-level spells at magic shops [Resolves momus MINOR #48]
   - No automatic spell learning — player must visit magic shops to buy newly accessible spells
 - Update `toJSON()` to serialize current classId (which may be upgraded)
@@ -1212,7 +1212,7 @@ get classData(): CharacterClassData { return this._classData; }
 | Risk | Mitigation |
 |------|-----------|
 | Changing `readonly` to getter breaks existing code | Getter returns same type — no API change for consumers. Only internal mutation is new |
-| Stat recalculation on upgrade causes HP issues | Heal to full on upgrade (FF1 behavior) — simplest and most player-friendly |
+| Stat recalculation on upgrade causes HP issues | Heal to full on upgrade (the original's behavior) — simplest and most player-friendly |
 
 ### Effort Estimate
 

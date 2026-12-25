@@ -701,7 +701,7 @@ ground curve, which uses the stages' `grind`.
 
 ### 3.6 Level, gear and magic bands (replaces QUEST 6.1)
 
-> **Superseded for the shops by pass EQ** (docs/EQUIP_ORIG_PLAN.md D-EQ14, user ruling 2026-11-27: "map to FF1 exactly"): every shop sells NES FF1's inventory at NES prices, the gear caps below no longer hold (Steel Armor at Melmond, a Gold Bracelet at Gaia, no arms at Onrac), and the spell shops follow FF1's levels. The level bands and inn prices stand.
+> **Superseded for the shops by pass EQ** (docs/EQUIP_ORIG_PLAN.md D-EQ14, user ruling 2026-11-27: "map to the original exactly"): every shop sells the NES original's inventory at NES prices, the gear caps below no longer hold (Steel Armor at Melmond, a Gold Bracelet at Gaia, no arms at Onrac), and the spell shops follow the original's levels. The level bands and inn prices stand.
 
 The caps are the highest stats sold. Found gear may exceed them by at most 1 band, as in pass Q.
 
@@ -1218,8 +1218,8 @@ K (kneel) merged -> W1-0a | W1-0b contract (parallel)
 - **Branches and worktrees:**
 
   ```
-  git worktree add ../ff-game-w-<id> -b w-<id> <head>
-  cd ../ff-game-w-<id>
+  git worktree add ../terminal-fantasy-w-<id> -b w-<id> <head>
+  cd ../terminal-fantasy-w-<id>
   npm ci
   ```
 
@@ -5011,14 +5011,14 @@ not change these counts: they are the same with and without it. Two changes:
 
 **The last round: the XP comparison and every region built (`mainline` 51102ccd, all region tranches merged).**
 - **The XP comparison** (the user's direction): `/tmp/int-w2c/xp_compare.md` has every S2-S30 roster enemy, every
-  encounter zone and the level table. The level table equals FF1's (L2-L30; L31-L50 may be off by one). About 110
-  roster records copy FF1's xp and gold exactly. Seven pre-pass-W records are materially lower: ogre 120 against FF1's
+  encounter zone and the level table. The level table equals the original's (L2-L30; L31-L50 may be off by one). About 110
+  roster records copy the original's xp and gold exactly. Seven pre-pass-W records are materially lower: ogre 120 against the original's
   195, troll 100 / 621, mummy 80 / 300, cockatrice 90 / 276, the red dragon 500 / 2904, vampire 400 / 1200 and lich
-  2000 / 2200. They bring the Earth Cave tables down to 34-67 % of FF1's. About 18 records are marked `?`: I am not
-  sure of their FF1 value, or they are original stand-ins.
-- **The decision: both, the model mostly.** The seven records now carry FF1's xp and gold (`enemies.yaml`). Enemy
+  2000 / 2200. They bring the Earth Cave tables down to 34-67 % of the original's. About 18 records are marked `?`: I am not
+  sure of their value in the original, or they are original stand-ins.
+- **The decision: both, the model mostly.** The seven records now carry the original's xp and gold (`enemies.yaml`). Enemy
   rewards are not used in battle, and the boss balance tests do not change. With those values the S11-S22 curve rose
-  by only 0.2-0.4 levels. So the data is not the cause: our encounter xp is FF1's, and so are the bands, and the model
+  by only 0.2-0.4 levels. So the data is not the cause: our encounter xp is the original's, and so are the bands, and the model
   undercounted play. The curve model now explores each map that is not the world map once, the first time the walk
   enters it: one pass over every walkable cell of its walking encounter zones, at its own rate (`1 / mean steps` a
   cell), not multiplied by `grind`, charged to the event's stage (`explorationRewards`, the new module
@@ -5084,12 +5084,12 @@ one today (scan at INT); the fixture `tests/fixtures/quest/a_plain_gift.yaml` an
 **The curve (QUEST 6.4).** `curveOf` now records its walk as `segments` (per event: expected fights per table, then
 the battle). `tests/balance/questCurve.test.ts` replays them on the real `BattleStateMachine` (60 seeds, sensible
 policy, the stage kits, the upgrade after S19, fieldCampaign's inn rule, scripted battles assumed won). First run:
-Chaos's door at L42.4 (above [38, 41]) and S22's desert grind wiping 0.28 a run (Desert Barettas, FF1's Ankylo, on a
+Chaos's door at L42.4 (above [38, 41]) and S22's desert grind wiping 0.28 a run (Desert Barettas, the original's Ankylo, on a
 L24 base party). Grinds retuned (all <= 7.0): S17 2.0 -> 4.0, S22 7.0 -> 2.0, S27 2.0 -> 1.0, S28 2.0 -> 1.0, S30
 2.0 -> 1.0. Measured (60 seeds): every boss in band (tightest evil_eye L24.6 [21, 24]), Chaos's door L40.4, wipes at
 most 0.10 a run (S31: the Warmech's rare formation in the engine halls on the way back down).
 
-**(d3) the bottle.** 40000 G (FF1's price; was 4.6's 5000): 46 % of the rushing curve's gold at S22's start, under
+**(d3) the bottle.** 40000 G (the original's price; was 4.6's 5000): 46 % of the rushing curve's gold at S22's start, under
 7 % of the ground curve's. `w_s22_start` carries 41000 G.
 
 **Engine: `game.playerPosition` after a gate push-back** (WND-D1): the shut gate's step-back now records the tile at
