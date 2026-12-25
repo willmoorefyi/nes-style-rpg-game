@@ -564,7 +564,33 @@ The abilities tests give party S five plain potions and no bag, so their win rat
 | Selling back | 75 G a bottle, as now |
 | Chaos | stays as fitted (the user gave no note that it should take the refit) |
 
-A full batch costs 5,000 G and 10 Potions. It is not built in this pass: the brew is its own task (the factory's queue), and when it lands `STAGE_STOCK` in `tests/helpers/remixItems.ts` is to be checked against what a party can then carry (5 Hi-Potions every 20 battles on top of chests and Steal) and the reference fights re-measured if the bag changes.
+A full batch costs 5,000 G and 10 Potions. **It is built** (factory task tf-6iju, 2026-12-24; guide: `docs/agents/remix-world.md`, "Matoya's brew"). The numbers are `assets/data/remix/brew.yaml` (read through `RemixWorld.brew`, null in Classic), the rules `src/systems/brew.ts`, the offer in the field `src/scenes/exploration/FieldBrew.ts`, the tests `tests/systems/brew.test.ts`. The decisions that task logged in the guide: the 20 battles count from the first bottle sold of a batch, and a partly sold batch refills too (bottles bought later do not restart the count, and battles won before the first bottle are not banked: at most 5 bottles every 20 battles); she brews only once she sees again (flag `A1_O_HERB_GIVEN`, after Astos, so a blind witch sells nothing and her plea and the eye's cutscene are untouched); the state is three numbers among the game flags (`REMIX_BATTLES_WON`, `REMIX_BREW_SOLD`, `REMIX_BREW_SINCE`), so a save, a load and a battle retry carry it; Classic counts no battles and writes none of them.
+
+**The bag after Matoya's brew (factory task tf-j5cr, 2026-12-25).** `STAGE_STOCK` was checked against what a careful party can now carry, and its Hi-Potions changed from stage 4 on. Tests only: no game number changed.
+
+| Stage | Hi-Potions before | Now | Why |
+|---|---|---|---|
+| 1, 2 | 0 | 0 | none in a chest yet, and she is blind |
+| 3 | 1 | 1 | the brew opens after Astos, the stage's boss: the one chest bottle |
+| 4 | 2 | 5 | a party with the ship sails back for one batch (5,000 G and 10 Potions, of about 55,000 G earned by then in Remix gold, before spending); the chest bottles go on the way |
+| 5 | 3 | 8 | gold is no limit from here (over 150,000 G earned): a batch and a half kept, since the limit is the trip to her cave and 5 bottles every 20 battles |
+| 6 | 4 | 10 | two batches |
+| 7 | 5 | 12 | the airship makes the trip short |
+| 8 | 6 | 15 | three batches before a last dungeon |
+
+Potions, Ethers and Phoenix Downs are as before (a batch's 10 Potions are 600 G at any item shop). The numbers are a guess at a careful player, as the first bag was.
+
+Re-measured (`ATB_REPORT=1`, `tests/balance/remixAtb.test.ts`, `remixAbilities.test.ts`, `remixChaos.test.ts`; same seeds). **The bigger bag changes next to nothing**, because the bag was not what limited the Hi-Potion: its cooldown is 18 s (`items.cooldown` of `access.yaml`), a boss fight's median is 16 to 65 s, and the parties drank 0.5 to 2.6 a fight from bags of 2 to 6. Only stage 4, where the bag held 2, moved at all:
+
+| Test | Pin | Old | New |
+|---|---|---|---|
+| `remixAtb` reference fights, Lich, party S | win % | 75.5 | 76 (Hi-Potions a fight 1.2 to 1.24) |
+| `remixAtb` every stage, G4, party S | items a fight | 0.45 | 0.47 |
+| `remixAtb` every stage, G4, party N | win %, items a fight | 100, 0.41 | 99.5, 0.51 |
+
+Every other pin measured its old value and stands: `remixAtb` on-level (G2, G5, G8), the other 23 reference fights (win % and seconds, parties S, R, N; Lich's parties R and N at 72.5 and 90 %), the other 22 every-stage rows; `remixChaos` typical 93.25 % and aggressive 84.75 % (pins 93 and 84.25, the values measured after the refit; 1.35 and 1.26 Hi-Potions a fight from a bag of 15). `remixAbilities` gives its parties plain potions and no bag, so none of its pins (Defend, sustain, abilities off / on, a line at a time, Steal) can move, and none did.
+
+Finding for the user: **the late bosses stay where the refit left them** with the bigger bag. Party S wins 92.5 / 93 / 90 % at the Ashen Queen, the Tusk King and Lord Nocturne (the top of its 75 to 90 % band or just over it, as reported at the refit), parties R and N 68 to 80.5 %. The brew is therefore a comfort and a gold sink across many fights (attrition, which this harness does not measure: one fight at a time, full HP and MP), not a lever on a single boss fight; a boss fight would feel it only if the Hi-Potion's cooldown were shortened.
 
 **Decisions log**
 
@@ -576,3 +602,4 @@ A full batch costs 5,000 G and 10 Potions. It is not built in this pass: the bre
 6. Chaos does not take the refit: its own factors are moved against stage 8's three tables (the precedent of 2026-12-23, and `docs/agents/remix-world.md`: "a Chaos change of `bossHp[8]` needs `OWN`'s `hp` moved against it"). The proposal's sims did not measure Chaos; applied to it the refit gave 86.5 % typical and 64.5 % aggressive.
 7. The x1.12 factors are written to two decimals (3.36, 3.81, 6.94, 2.69): the reference fights measure what the sims gave.
 8. The line band's ceiling (a line at a time) is relaxed from +12 to +13 points. A guardrail.
+9. The bag after Matoya's brew (factory task tf-j5cr, 2026-12-25): Hi-Potions 5 / 8 / 10 / 12 / 15 at stages 4 to 8, the task's suggested numbers, kept because the measurement gives no reason to prefer others (the parties drink at most 2.6 a fight, held by the 18 s cooldown; smaller bags were not measured); stage 3 stays at 1. Three `remixAtb` pins re-baselined, all at stage 4 (the table above). The first bag's table at the head of this section is the bag its measurements were taken with.
