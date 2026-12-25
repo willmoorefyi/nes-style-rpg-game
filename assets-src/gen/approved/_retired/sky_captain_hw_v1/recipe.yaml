@@ -1,0 +1,219 @@
+sky_captain:
+  base: sword
+  fallback_group: sword
+  form: newclass
+  grips:   # hand-set (RA5 import)
+    mv_swoop_cut_k1: {z: front}   # the rod is raised in front of the cap; read behind, a nunchaku vanished there (weapon lint H9)
+  types_z:   # hand-set: one layer on the walk (a copy read in front on one frame only)
+    knife: {walk_a: back}
+    longgun: {walk_c: back}
+  groups: [sword, knife, longgun]
+  hand_colours:
+  - [231, 189, 123]
+  - [148, 99, 57]
+  - [247, 222, 148]
+  - [222, 156, 82]
+  moves: [swoop_cut, point_fire, flourish_fire]
+  palette:
+  - [222, 156, 82]
+  - [41, 33, 41]
+  - [156, 132, 99]
+  - [148, 99, 57]
+  - [82, 82, 90]
+  - [115, 74, 49]
+  - [74, 49, 41]
+  - [6, 4, 10]
+  - [198, 173, 132]
+  - [99, 57, 49]
+  - [181, 123, 74]
+  - [231, 189, 123]
+  - [247, 222, 148]
+  - [247, 239, 214]
+  - [66, 66, 66]
+  - [99, 107, 115]
+  renders:
+  - bare:
+      file: user_art/sky_captain/hw/hw-sky_captain-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 489e8768354f0108c0a3ad02e535e4986718453d88476fc962c01b6c28a3106e
+    copies: [knife, longgun]
+    file: user_art/sky_captain/hw/hw-sky_captain-a1.png
+    oversize: [CAST]   # hand-set: CAST stands upright with the arm raised, 1.13x taller than the cell holds (the limit is 1.1): sized to fit until a fix render replaces it
+    job: a1
+    key_copies:
+      CAST: [knife, longgun]
+      DEFEND: [knife, longgun]
+      DOWN: [knife, longgun]
+      HURT: []
+      KNEEL: [knife, longgun]
+      READY: [knife, longgun]
+      READY_GAUGE: [knife, longgun]
+      VICTORY: [knife, longgun]
+      VICTORY_B: [knife, longgun]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {DEFEND: 64, DOWN: 28, HURT: 72, KNEEL: 55, READY: 69, READY_GAUGE: 67, VICTORY: 74, VICTORY_B: 74}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 45.8, DEFEND: 179.8, DOWN: 6.4, KNEEL: 269.9, READY: 45.8, READY_GAUGE: 132.0, VICTORY: 90.1, VICTORY_B: 158.1}
+    rods:
+      knife: {file: user_art/sky_captain/hw/hw-sky_captain-a1-rod_knife.png, sha256: 386f965ceb659ff94201d41ef97ee1df1f19814f8d8110d2a6dfc9d7836617e3}
+      longgun: {file: user_art/sky_captain/hw/hw-sky_captain-a1-rod_longgun.png, sha256: 564804592388c3d8366c7f6d8f2d0b937b928e82d476cf150a8fbce7e9588557}
+    second_rod:
+      keys: [READY, VICTORY, READY_GAUGE, VICTORY_B, DEFEND]   # hand-set: KNEEL left out: it trails both rods from ONE fist (open defect, a fix candidate), so the off weapon is not drawn on it
+      shaft: '#FFFF00'
+      tip: '#0000FF'
+    sha256: 5992a3eba7d872325671bde7c4f63d2960e89c80997fd11ac7a6b08b6736cfd9
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/sky_captain/hw/hw-sky_captain-c-bare.png
+      keys: [MV_SWOOP_CUT_K1, MV_SWOOP_CUT_K2, MV_SWOOP_CUT_K3, MV_POINT_FIRE_K1, MV_POINT_FIRE_K2, MV_POINT_FIRE_K3, MV_FLOURISH_FIRE_K1,
+        MV_FLOURISH_FIRE_K2, MV_FLOURISH_FIRE_K3]
+      sha256: 5d00400dfcb91bc3e7fcb3770c9780fa04832fee91f325be12ad7bb5f29a0fe9
+    copies: [knife]
+    file: user_art/sky_captain/hw/hw-sky_captain-c.png
+    fixes:   # the user-ordered redraw of 2026-12-22 (swoop cut key 1, the rod raised in the forward arm); recorded without its knife copy (not rendered): a knife takes the sword rod's grip on this key
+    - bare: {file: user_art/sky_captain/hw/hw-sky_captain-c-fix_mv_swoop_cut_k1-u1-bare.png, sha256: 5d1ee6ba8b2e1f043be27139964df8524b67b636b8d7d0fbb6c3ea7cccf6b4d9}
+      file: user_art/sky_captain/hw/hw-sky_captain-c-fix_mv_swoop_cut_k1-u1.png
+      keys: [MV_SWOOP_CUT_K1]
+      layout:
+        boxes:
+          MV_SWOOP_CUT_K1: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {MV_SWOOP_CUT_K1: front}
+        keys: [MV_SWOOP_CUT_K1]
+        model_heights: {MV_SWOOP_CUT_K1: 68}
+        scale: 4.0
+      rod_angles: {MV_SWOOP_CUT_K1: 136.3}
+      sha256: 4aa8d1beda52457548be11c870b8208051bbd5f200c14b099bbbee738d3904fd
+    job: c
+    key_copies:
+      MV_FLOURISH_FIRE_K1: []
+      MV_FLOURISH_FIRE_K2: []
+      MV_FLOURISH_FIRE_K3: []
+      MV_POINT_FIRE_K1: [knife]
+      MV_POINT_FIRE_K2: [knife]
+      MV_POINT_FIRE_K3: [knife]
+      MV_SWOOP_CUT_K1: [knife]
+      MV_SWOOP_CUT_K2: [knife]
+      MV_SWOOP_CUT_K3: [knife]
+    key_groups: {MV_FLOURISH_FIRE_K1: longgun, MV_FLOURISH_FIRE_K2: longgun, MV_FLOURISH_FIRE_K3: longgun}
+    layout:
+      boxes:
+        MV_FLOURISH_FIRE_K1: [6, 1030, 506, 1530]
+        MV_FLOURISH_FIRE_K2: [518, 1030, 1018, 1530]
+        MV_FLOURISH_FIRE_K3: [1030, 1030, 1530, 1530]
+        MV_POINT_FIRE_K1: [6, 518, 506, 1018]
+        MV_POINT_FIRE_K2: [518, 518, 1018, 1018]
+        MV_POINT_FIRE_K3: [1030, 518, 1530, 1018]
+        MV_SWOOP_CUT_K1: [6, 6, 506, 506]
+        MV_SWOOP_CUT_K2: [518, 6, 1018, 506]
+        MV_SWOOP_CUT_K3: [1030, 6, 1530, 506]
+      canvas: [1536, 1536]
+      grips: {MV_FLOURISH_FIRE_K1: front, MV_FLOURISH_FIRE_K2: front, MV_FLOURISH_FIRE_K3: front, MV_POINT_FIRE_K1: front,
+        MV_POINT_FIRE_K2: front, MV_POINT_FIRE_K3: front, MV_SWOOP_CUT_K1: front, MV_SWOOP_CUT_K2: front, MV_SWOOP_CUT_K3: front}
+      keys: [MV_SWOOP_CUT_K1, MV_SWOOP_CUT_K2, MV_SWOOP_CUT_K3, MV_POINT_FIRE_K1, MV_POINT_FIRE_K2, MV_POINT_FIRE_K3, MV_FLOURISH_FIRE_K1,
+        MV_FLOURISH_FIRE_K2, MV_FLOURISH_FIRE_K3]
+      model_heights: {MV_SWOOP_CUT_K1: 69, MV_SWOOP_CUT_K2: 65, MV_SWOOP_CUT_K3: 60}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_SWOOP_CUT_K1: 137.9, MV_SWOOP_CUT_K2: 335.9, MV_SWOOP_CUT_K3: 332.5}
+    rods:
+      knife: {file: user_art/sky_captain/hw/hw-sky_captain-c-rod_knife.png, sha256: adfbd244f455fdf0456c6c448121d8645a5bf049a3efd2c626724960dbda1dda}
+    second_rod:
+      keys: [MV_POINT_FIRE_K1, MV_POINT_FIRE_K2, MV_POINT_FIRE_K3]
+      shaft: '#FFFF00'
+      tip: '#0000FF'
+    sha256: aa071414ca194e5cb85af64930cf18132017e9a132188fce8fca70f50b6f4b4f
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/sky_captain/hw/hw-sky_captain-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 10844ba3d5fd82c4cde45cf9c3e60c86260548cf46e35ad3815491ba2ddd4810
+    copies: [knife, longgun]
+    file: user_art/sky_captain/hw/hw-sky_captain-d.png
+    job: d
+    key_copies:
+      CHANT_B: [knife, longgun]
+      EVADE: [knife, longgun]
+      ITEM: [knife, longgun]
+      OFFHAND: [knife, longgun]
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      key_scale: {CHANT_B: 1.08, EVADE: 1.08, ITEM: 1.08}   # hand-set: sheet D's upright figures are drawn 77 px tall (READY 68) and did not fit the cell
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {EVADE: 72, OFFHAND: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 45.8, EVADE: 23.5, ITEM: 45.8, OFFHAND: 46.1}
+    rods:
+      knife: {file: user_art/sky_captain/hw/hw-sky_captain-d-rod_knife.png, sha256: f8e1698b4c0cffeb8d35ee57b141a1d30bd17d2b6fe6d5197f9d7eb922639132}
+      longgun: {file: user_art/sky_captain/hw/hw-sky_captain-d-rod_longgun.png, sha256: 549aed339e52bbd5e6939618848f55eac0d56af6e8cae85b282c8b6ef24a7dfc}
+    second_rod:
+      keys: [EVADE]
+      shaft: '#FFFF00'
+      tip: '#0000FF'
+    sha256: 1d69055c7d4af0852a6e2611ebd4c143394782f3b857331bad416314c05fbb97
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/sky_captain/hw/hw-sky_captain-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 5a43370758fff20a702b16aafc949f4b77bc6be188d092db2e57093d4d84e32e
+    copies: [knife, longgun]
+    file: user_art/sky_captain/hw/hw-sky_captain-w.png
+    job: w
+    key_copies:
+      WALK_A: [knife, longgun]
+      WALK_B: [knife, longgun]
+      WALK_C: [knife, longgun]
+      WALK_D: [knife, longgun]
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 74, WALK_B: 72, WALK_C: 72, WALK_D: 73}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 330.9, WALK_B: 330.6, WALK_C: 327.9, WALK_D: 329.5}
+    rods:
+      knife: {file: user_art/sky_captain/hw/hw-sky_captain-w-rod_knife.png, marker_tol: 140.0, sha256: 4881003ea420697adc3242b31c7508dc16ec5f10bc8d395ec0de233faa7cc097}
+      longgun: {file: user_art/sky_captain/hw/hw-sky_captain-w-rod_longgun.png, sha256: e1f3cd2b1134397988ac48911aee20fe0c3b619a234404b9d63026c7a7e83e8c}
+    second_rod:
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      shaft: '#FFFF00'
+      tip: '#0000FF'
+    sha256: c146db4a3be7ce32d96f1d33b0a7f89e62ca1e63c789029c95d0312f1c8665c8
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]
+  types:
+    # hand-set (RA5 import): the knife copy drew another figure on these keys (IoU 0.56-0.70): the sword rod's row stands
+    knife: {evade: sword, kneel: sword, mv_point_fire_k2: sword, victory_b: sword}

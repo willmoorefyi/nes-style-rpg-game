@@ -11595,10 +11595,8 @@ sky_captain:
   fallback_group: sword
   form: newclass
   grips:   # hand-set (RA5 import)
+    kneel_in1: {z: front}   # hand-set (tf-0cx): the first kneel bridge raises the fist before the face; behind (READY's layer), a sword hid behind the cap
     mv_swoop_cut_k1: {z: front}   # the rod is raised in front of the cap; read behind, a nunchaku vanished there (weapon lint H9)
-  types_z:   # hand-set: one layer on the walk (a copy read in front on one frame only)
-    knife: {walk_a: back}
-    longgun: {walk_c: back}
   groups: [sword, knife, longgun]
   hand_colours:
   - [231, 189, 123]
@@ -11630,7 +11628,23 @@ sky_captain:
       sha256: 489e8768354f0108c0a3ad02e535e4986718453d88476fc962c01b6c28a3106e
     copies: [knife, longgun]
     file: user_art/sky_captain/hw/hw-sky_captain-a1.png
-    oversize: [CAST]   # hand-set: CAST stands upright with the arm raised, 1.13x taller than the cell holds (the limit is 1.1): sized to fit until a fix render replaces it
+    fixes:   # the user-ordered redraw of 2026-12-25 (factory task tf-0cx, RA-I-045): KNEEL with one rod in each fist (Gemini), so the key carries an off grip; recorded without its knife and long-gun copies (not rendered): both take the sword rod's grip on this key
+    - bare: {file: user_art/sky_captain/hw/hw-sky_captain-a1-fix_kneel-bare.png, sha256: ff5e56d3e10b6e38c6361fe5e70c8c6edf15000dca8944729e913dae1072319b}
+      file: user_art/sky_captain/hw/hw-sky_captain-a1-fix_kneel.png
+      keys: [KNEEL]
+      layout:
+        boxes:
+          KNEEL: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {KNEEL: front}
+        keys: [KNEEL]
+        model_heights: {KNEEL: 55}
+        scale: 4.0
+      second_rod:
+        keys: [KNEEL]
+        shaft: '#FFFF00'
+        tip: '#0000FF'
+      sha256: b7144171f36af4a91ebf420650f01db18c7ee2c70a93ae74ffec57cfc4ad760a
     job: a1
     key_copies:
       CAST: [knife, longgun]
@@ -11660,12 +11674,13 @@ sky_captain:
       model_heights: {DEFEND: 64, DOWN: 28, HURT: 72, KNEEL: 55, READY: 69, READY_GAUGE: 67, VICTORY: 74, VICTORY_B: 74}
       scale: 4.0
     marker: rod
+    oversize: [CAST]   # hand-set: CAST stands upright with the arm raised, 1.13x taller than the cell holds (the limit is 1.1): sized to fit until a fix render replaces it
     rod_angles: {CAST: 45.8, DEFEND: 179.8, DOWN: 6.4, KNEEL: 269.9, READY: 45.8, READY_GAUGE: 132.0, VICTORY: 90.1, VICTORY_B: 158.1}
     rods:
       knife: {file: user_art/sky_captain/hw/hw-sky_captain-a1-rod_knife.png, sha256: 386f965ceb659ff94201d41ef97ee1df1f19814f8d8110d2a6dfc9d7836617e3}
       longgun: {file: user_art/sky_captain/hw/hw-sky_captain-a1-rod_longgun.png, sha256: 564804592388c3d8366c7f6d8f2d0b937b928e82d476cf150a8fbce7e9588557}
     second_rod:
-      keys: [READY, VICTORY, READY_GAUGE, VICTORY_B, DEFEND]   # hand-set: KNEEL left out: it trails both rods from ONE fist (open defect, a fix candidate), so the off weapon is not drawn on it
+      keys: [READY, VICTORY, READY_GAUGE, VICTORY_B, DEFEND]   # hand-set: KNEEL left out of the sheet's own figure (it trails both rods from ONE fist); the fix above replaces it and lists KNEEL itself
       shaft: '#FFFF00'
       tip: '#0000FF'
     sha256: 5992a3eba7d872325671bde7c4f63d2960e89c80997fd11ac7a6b08b6736cfd9
@@ -11809,6 +11824,9 @@ sky_captain:
   types:
     # hand-set (RA5 import): the knife copy drew another figure on these keys (IoU 0.56-0.70): the sword rod's row stands
     knife: {evade: sword, kneel: sword, mv_point_fire_k2: sword, victory_b: sword}
+  types_z:   # hand-set: one layer on the walk (a copy read in front on one frame only)
+    knife: {walk_a: back}
+    longgun: {walk_c: back}
 summoner:
   base: nunchaku
   fallback_group: knife

@@ -6330,6 +6330,18 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# Factory task tf-0cx (RA-I-045, the redrawn KNEEL): the sky captain kneels from battle start with a weapon in each
+# fist (poison kneels a hero; it rises to act and kneels again): SKYC a sabre and the flintlock, SKYC2 two knives,
+# SKYC3 asleep with a sabre and a knife. Capture: ?mute=1&scenario=ra_sky_captain_kneel (&kneel=loop toggles in / hold / out).
+- id: ra_sky_captain_kneel
+  name: "RA - sky captains kneeling (poisoned, asleep) with a weapon in each fist"
+  party:
+    - { class: sky_captain, name: SKYC, level: 30, equipment: [long_sword, leather_armor], spells: [], offhand: flintlock, status: [poison] }
+    - { class: sky_captain, name: SKYC2, level: 30, equipment: [small_knife, leather_armor], spells: [], offhand: small_knife, status: [poison] }
+    - { class: sky_captain, name: SKYC3, level: 30, equipment: [long_sword, leather_armor], spells: [], offhand: small_knife, status: [sleep] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 # Pass RA5, the witch hunter pair: a crossbow fired in place, a backhand cut on a dash; the inquisitor's overhead blow
 # and its lash. WTCH and INQS loop their moves.
 - id: ra_witch_hunter
