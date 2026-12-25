@@ -7,12 +7,12 @@
 - {id: mythril_spear, name: Mythril Spear, type: weapon, family: spear, stage: 5, stats: {attack: 23}, price: 4600, hit: 20, crit: 17}
 - {id: trident, name: Trident, type: weapon, family: spear, stage: 7, stats: {attack: 22}, trait: Bonus against aquatic enemies, price: 14000, hit: 50, crit: 18, bonusVsFamily: aquatic}
 - {id: gungnir, name: Gungnir, type: weapon, family: spear, stage: 8, stats: {attack: 30}, price: 38000, hit: 60, crit: 25}
-- {id: fishing_harpoon, name: Fishing Harpoon, type: weapon, family: harpoon, stage: 2, stats: {attack: 12}, price: 180, hit: 15, crit: 8}
-- {id: whalers_harpoon, name: Whaler's Harpoon, type: weapon, family: harpoon, stage: 5, stats: {attack: 23}, price: 4600, hit: 20, crit: 17}
+- {id: fishing_harpoon, name: Fishing Harpoon, type: weapon, family: harpoon, stage: 2, stats: {attack: 12}, trait: Bonus against aquatic enemies, price: 180, hit: 15, crit: 8, bonusVsFamily: aquatic}
+- {id: whalers_harpoon, name: Whaler's Harpoon, type: weapon, family: harpoon, stage: 5, stats: {attack: 23}, trait: Bonus against aquatic enemies, price: 4600, hit: 20, crit: 17, bonusVsFamily: aquatic}
 - {id: leviathan_spine, name: Leviathan Spine, type: weapon, family: harpoon, stage: 8, stats: {attack: 30}, trait: Bonus against aquatic enemies, price: 38000, hit: 60, crit: 25, bonusVsFamily: aquatic}
-- {id: acid_flask, name: Acid Flask, type: weapon, family: flask, stage: 2, stats: {attack: 9}, price: 150, hit: 15, crit: 5}
+- {id: acid_flask, name: Acid Flask, type: weapon, family: flask, stage: 2, stats: {attack: 9}, trait: Ignores part of the target's defence, price: 150, hit: 15, crit: 5, pierce: 5}
 - {id: fire_flask, name: Fire Flask, type: weapon, family: flask, stage: 5, stats: {attack: 20}, trait: Fire, price: 4200, hit: 20, crit: 15, element: fire}
-- {id: philosophers_flask, name: Philosopher's Flask, type: weapon, family: flask, stage: 8, stats: {attack: 30}, price: 34000, hit: 45, crit: 25}
+- {id: philosophers_flask, name: Philosopher's Flask, type: weapon, family: flask, stage: 8, stats: {attack: 30}, trait: Ignores part of the target's defence, price: 34000, hit: 45, crit: 25, pierce: 25}
 - {id: pike, name: Pike, type: weapon, family: polearm, stage: 1, stats: {attack: 12}, price: 30, hit: 10, crit: 7}
 - {id: halberd, name: Halberd, type: weapon, family: polearm, stage: 4, stats: {attack: 22}, price: 1500, hit: 10, crit: 16}
 - {id: naginata, name: Naginata, type: weapon, family: polearm, stage: 5, stats: {attack: 27}, price: 5400, hit: 15, crit: 19}
