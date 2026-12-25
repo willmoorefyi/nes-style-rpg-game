@@ -260,7 +260,7 @@ describe('BattleStateMachine', () => {
   });
 });
 
-describe('BattleStateMachine: FF1 maths wiring (T4a)', () => {
+describe('BattleStateMachine: the original\'s maths wiring (T4a)', () => {
   /** One round in which only `enemy` fights `target`; returns the damage it dealt. */
   function enemyHit(rng: () => number): number {
     const tank = new Character({ name: 'Tank', classData: testClass('warrior', { baseStats: { hp: 999, strength: 1, agility: 1, intelligence: 1, vitality: 1, luck: 1 } }) });

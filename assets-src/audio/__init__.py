@@ -1,4 +1,4 @@
-"""Procedural SNES-flavoured game audio for the FF-style RPG (numpy only, no samples).
+"""Procedural SNES-flavoured game audio for the console-RPG style game (numpy only, no samples).
 
 Public API
     build(out_root, only=None, verbose=False)

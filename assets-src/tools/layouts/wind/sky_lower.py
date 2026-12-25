@@ -76,9 +76,9 @@ f1.npcs += [
     chest("berth_north_ring", "pro_ring", "a ProRing", 20, 3),
     chest("berth_west", "phoenix_down", "a Phoenix Down", 1, 18),
     chest("berth_southeast", "ether", "an Ether", 38, 26),
-    chest("chandlery_helmet", "heal_helmet", "a Heal Helmet", 16, 37),             # pass CG-2 (C16): FF1's Sky 1F
+    chest("chandlery_helmet", "heal_helmet", "a Heal Helmet", 16, 37),             # pass CG-2 (C16): the original's Sky 1F
     chest("chandlery_b", "phoenix_down", "a Phoenix Down", 13, 36),
-    chest("loft_sword", "bane_sword", "a Bane Sword", 23, 37),   # pass CG-2 (C17): FF1's Sky 1F
+    chest("loft_sword", "bane_sword", "a Bane Sword", 23, 37),   # pass CG-2 (C17): the original's Sky 1F
     chest("loft_b", "cabin", "a Cabin", 26, 36),
 ]
 for x, y in ((5, 41), (6, 41), (35, 41)):
@@ -88,7 +88,7 @@ for pid, x, y in (("light_pylon", 12, 6), ("pipes", 32, 10), ("light_pylon", 8, 
     place(f1, pid, x, y)
 f1.npcs.append({"id": "wnd_sentry_hub", "sprite": "robot_sentry", "x": 23, "y": 17, "dialog": [   # AR: flavour only
     "The sentry's lens turns to follow you. A thin voice crackles: \"BERTH... UNASSIGNED. AWAIT... THE STEWARD.\""]})
-# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U26, U27): FF1's door rooms, unlocked
+# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U26, U27): the original's door rooms, unlocked
 f1.room("chandlery", [(4, 36, 16, 42)], [(15, 35), (16, 35)])
 f1.room("loft", [(23, 36, 36, 42)], [(23, 35), (24, 35)])
 # the berth's ward opens for those the console sent up (it is always open in play: mirage_ascent sets the flag before
@@ -144,7 +144,7 @@ for x, y in [(4, 25), (10, 25), (34, 25), (42, 25), (17, 13), (23, 13)]:
     f2.deco([["brazier"]], x, y)
 f2.npcs += [
     chest("bridge_south", "diamond_helm", "a Diamond Helm", 22, 31),
-    chest("bridge_ribbon", "ribbon", "a Ribbon", 10, 18),   # pass CG-2 (C18): FF1's Sky 2F Ribbon (was a Cabin)
+    chest("bridge_ribbon", "ribbon", "a Ribbon", 10, 18),   # pass CG-2 (C18): the original's Sky 2F Ribbon (was a Cabin)
     chest("bridge_east_opal", "opal_gauntlet", "an Opal Gauntlet", 41, 14),
     chest("lantern_a", "hi_potion", "a Hi-Potion", 37, 4),                          # S1-4f
     chest("lantern_b", "ether", "an Ether", 37, 7),
@@ -153,7 +153,7 @@ for pid, x, y in (("light_pylon", 40, 24), ("console", 8, 29), ("robot_husk", 4,
     place(f2, pid, x, y)
 f2.npcs.append({"id": "wnd_sentry_east", "sprite": "robot_sentry", "x": 41, "y": 30, "dialog": [  # AR: flavour only
     "Rust has fused the sentry's joints. Somewhere inside it a gear ticks once, and stops."]})
-# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U28): FF1's door rooms, unlocked
+# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U28): the original's door rooms, unlocked
 f2.room("lantern_room", [(36, 3, 43, 8)], [(35, 5)])
 # a pad carries one way only: chart them before trusting one (no pad is named here)
 f2.look(10, 25, "Amber light runs from pad to pad like water in a gutter. The glyphs at this brazier say: \"Each pad "

@@ -9,7 +9,7 @@ import { spellPrice } from '../../systems/SpellPurchase.js';
 import { canLearn, learnersLine } from './spellLearners.js';
 import { DETAIL_RECT, columns } from './shopLayout.js';
 
-/** Spells per spell level (FF1: filled in order, no slot choice). */
+/** Spells per spell level (the original: filled in order, no slot choice). */
 export const SPELLS_PER_LEVEL = 3;
 const GREY = 0x808080;
 const LINE_STEP = FONT_SIZE + 8;

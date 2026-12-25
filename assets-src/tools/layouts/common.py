@@ -90,7 +90,7 @@ class Room:
 
     @staticmethod
     def door_gate(x: int, y: int, message, item: str = "mystic_key") -> dict:
-        """PT3-R1: the key-item gate of a locked door (FF1's Mystic Key doors; `permanent: false`)."""
+        """PT3-R1: the key-item gate of a locked door (the original's Mystic Key doors; `permanent: false`)."""
         return {"x": x, "y": y, "requiredItem": item, "permanent": False, "message": message}
 
     def deco(self, parts, x, y, **kw):

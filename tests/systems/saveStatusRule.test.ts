@@ -1,5 +1,5 @@
 /**
- * Pass CG-1 (docs/CLASSIC_GAPS_PLAN.md 4): a save loads by FF1's out-of-battle rule, so a save written while a member
+ * Pass CG-1 (docs/CLASSIC_GAPS_PLAN.md 4): a save loads by the original's out-of-battle rule, so a save written while a member
  * was asleep, silenced or blind (possible before CG-1) loads clean; poison and stone stay.
  */
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';

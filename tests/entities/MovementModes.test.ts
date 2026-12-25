@@ -75,7 +75,7 @@ describe('CanoeMode', () => {
     expect(mode.getSpeedMultiplier(TerrainType.Water)).toBe(1.2);
   });
 
-  it('has 1x encounter rate (pass S1: FF1 rolls rivers at the land chance; NW: 0.5)', () => {
+  it('has 1x encounter rate (pass S1: the original rolls rivers at the land chance; NW: 0.5)', () => {
     expect(mode.getEncounterRateMultiplier()).toBe(1);
   });
 });

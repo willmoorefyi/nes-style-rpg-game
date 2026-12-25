@@ -27,7 +27,7 @@ from sites.site_floor import art  # noqa: E402
 
 EXIT = ("overworld", "wat_onrac")
 DONE = "WATER_CRYSTAL_LIT"
-CHANCE = 8                                   # pass S1 (S1-4e): FF1's dungeon chance, 8/256; B1 has none (D-S2)
+CHANCE = 8                                   # pass S1 (S1-4e): the original's dungeon chance, 8/256; B1 has none (D-S2)
 SHRINE_BG = "water_temple"
 THRONE_BG = "throne_kraken"
 WALL = 1                                     # TerrainType.Wall: a patch that keeps a repainted prop's cells solid

@@ -1,8 +1,8 @@
 /**
  * Gear, magic and inn bands of pass W (docs/WORLD_PLAN.md 3.6, which replaces QUEST_PLAN 6.1; QUEST 4.4's done-when;
- * W1-F), as pass EQ left them (docs/EQUIP_ORIG_PLAN.md D-EQ14, user ruling R1: every shop sells exactly NES FF1's
+ * W1-F), as pass EQ left them (docs/EQUIP_ORIG_PLAN.md D-EQ14, user ruling R1: every shop sells exactly the NES original's
  * inventory, pinned by `origShops.test.ts`). WORLD_PLAN 3.6's per-band gear caps, "every band adds an upgrade for each
- * base class" and "no item stronger than its band earlier" are retired: FF1 sells Steel Armor at Melmond, a Gold
+ * base class" and "no item stronger than its band earlier" are retired: the original sells Steel Armor at Melmond, a Gold
  * Bracelet at Gaia and nothing at Onrac. It still checks:
  * - every shop is `<town>_<kind>` of a band town and every inn charges its band's price;
  * - the found gear (every gear item no open shop sells) is never sold;
@@ -47,7 +47,7 @@ const spellsUpTo = (b: number): Set<string> => new Set(OPEN.filter((s) => s.type
 const gearUpTo = (b: number): Set<string> => new Set(OPEN.filter((s) => (s.type === 'weapon' || s.type === 'armor')
   && bandOfShop(s.id) <= b).flatMap((s) => s.inventory));
 
-describe('WORLD_PLAN 3.6: shops by band (pass EQ: the FF1 shops)', () => {
+describe('WORLD_PLAN 3.6: shops by band (pass EQ: the original\'s shops)', () => {
   it('every shop is <town>_<kind> of a band town', () => {
     for (const s of SHOPS) expect(bandOfShop(s.id), s.id).toBeGreaterThanOrEqual(0);
   });
@@ -68,7 +68,7 @@ describe('WORLD_PLAN 3.6: shops by band (pass EQ: the FF1 shops)', () => {
   it('found gear is never sold; Masamune, Dragon Armor and Excalibur are among it', () => {
     for (const id of ['masamune', 'dragon_armor', 'excalibur']) expect(FOUND).toContain(id);
     for (const s of OPEN) for (const id of s.inventory) expect(FOUND, `${s.id} sells found gear ${id}`).not.toContain(id);
-    // found gear may exceed the last shops by a wide margin (FF1), but Excalibur stays under the Masamune
+    // found gear may exceed the last shops by a wide margin (the original), but Excalibur stays under the Masamune
     expect(item('excalibur').stats.attack).toBeLessThanOrEqual(item('masamune').stats.attack!);
   });
 });

@@ -13,7 +13,7 @@ import { ValidationError, assertArray, assertNumber, assertObject, assertString,
 
 export { ValidationError };
 
-/** Each listed key, when present, must be a number (the optional FF1 combat fields). */
+/** Each listed key, when present, must be a number (the optional combat fields of the original). */
 function assertOptionalNumbers(path: string, obj: Record<string, unknown>, keys: string[]): void {
   for (const key of keys) {
     if (obj[key] !== undefined) assertNumber(`${path}.${key}`, obj[key]);
@@ -28,7 +28,7 @@ function assertOptionalGrowth(path: string, value: unknown): void {
   assertNumber(`${path}.growth`, value.growth);
 }
 
-/** FF1 has eight spell levels, and a charge count runs 0-9. */
+/** The original has eight spell levels, and a charge count runs 0-9. */
 const MAX_SPELL_LEVELS = 8;
 const MAX_CHARGES = 9;
 
@@ -308,7 +308,7 @@ export function validateSpellData(data: unknown): import('../types/index.js').Sp
   }
   assertString('SpellData.description', data.description);
   assertOptionalNumbers('SpellData', data, ['accuracy', 'price']);
-  if (data.learnBy !== undefined) {   // pass CG-7: FF1's learn list (class ids)
+  if (data.learnBy !== undefined) {   // pass CG-7: the original's learn list (class ids)
     assertArray('SpellData.learnBy', data.learnBy);
     (data.learnBy as unknown[]).forEach((c, i) => assertString(`SpellData.learnBy[${i}]`, c));
   }

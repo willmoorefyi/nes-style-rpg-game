@@ -1,6 +1,6 @@
 /**
  * The escape run, pure (no PixiJS). On a successful Run the living heroes turn their backs on the enemies and scurry
- * off the right edge, as in the later Final Fantasy games (user ruling 2026-12-07; FF1 itself only turned them):
+ * off the right edge, as in the later games of the series (user ruling 2026-12-07; the original itself only turned them):
  * nearly together (a small stagger in party order), a quick ramp to a run faster than a walk, a short quick bob per
  * step and a puff of dust at each footfall. `runAwayPlan` picks the runners (living, not stone); `runnerFrame` is a
  * runner's offset at time t and `dustPuffs` its live puffs, in frames of 60 Hz `dt` (BattleScene.update has already

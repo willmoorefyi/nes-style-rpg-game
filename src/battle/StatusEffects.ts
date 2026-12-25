@@ -1,6 +1,6 @@
 export type StatusEffect = 'poison' | 'stun' | 'sleep' | 'blind' | 'silence' | 'death' | 'stone' | 'fear' | 'confuse';
 
-/** The ailments that outlast a battle, by FF1's priority (DIS `lut_AilmentIbToOb`). */
+/** The ailments that outlast a battle, by the original's priority (DIS `lut_AilmentIbToOb`). */
 export const OUT_OF_BATTLE: readonly StatusEffect[] = ['death', 'stone', 'poison'];
 
 export class StatusTracker {
@@ -28,7 +28,7 @@ export class StatusTracker {
   }
 
   /**
-   * Pass CG-1 (NES FF1, DIS `ConvertIBAilmentToOB`): out of battle a character holds one ailment, dead > stone >
+   * Pass CG-1 (the NES original, DIS `ConvertIBAilmentToOB`): out of battle a character holds one ailment, dead > stone >
    * poison; sleep, paralysis, mute, dark, fear and confusion end with the battle. `knockedOut` (0 HP) counts as dead,
    * so such a member keeps no other ailment. Called at battle end and on save load only (a mid-battle dispel calls
    * `Character.clearBattleState`, which leaves ailments alone).
@@ -71,7 +71,7 @@ export class StatusTracker {
   }
 
   /**
-   * Not called by the battle: as in FF1, damage does not wake a sleeper. Sleepers wake by the HP roll in
+   * Not called by the battle: as in the original, damage does not wake a sleeper. Sleepers wake by the HP roll in
    * `rollWake` (StatusTick) after losing a turn. Kept for callers that want the wake-on-hit rule.
    */
   onHit(): void {

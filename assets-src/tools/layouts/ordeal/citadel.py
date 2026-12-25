@@ -10,7 +10,7 @@
   citadel-3f  the trial hall: the arrival in the east, the guardian (dragon_zombie) far to the west inside a ring of
               statues; its fall gives the ordeal seal (`ord_seal_won`) and opens the stair behind it down to 1F
 
-Pass S1 (S1-4d, docs/STEPS_ORIG_PLAN.md 4.2): FF1's walk (the gate to the guardian 149-201 steps, the clear 251-339),
+Pass S1 (S1-4d, docs/STEPS_ORIG_PLAN.md 4.2): the original's walk (the gate to the guardian 149-201 steps, the clear 251-339),
 chance 8/256: 1F's approach from the gate runs east under the court and climbs into the east hall (the old gate
 passage is the court's south porch); 2F's north hall and ring alcoves drawn in nearer the stairs; 3F's landing lies
 beyond an east gallery that doubles back to the hall. The throne arch, the guardian and the stair behind the dais stay
@@ -47,7 +47,7 @@ ENCOUNTERS = [{"groups": [{"id": "minotaur_zombie", "min": 1, "max": 2}], "weigh
               {"groups": [{"id": "medusa", "min": 1, "max": 2}], "weight": 2},
               {"groups": [{"id": "clay_golem", "min": 1}, {"id": "king_mummy", "min": 0, "max": 1}], "weight": 2},
               {"groups": [{"id": "rakshasa", "min": 1, "max": 2}], "weight": 1}]
-CHANCE = 8                                    # pass S1 (S1-4d): FF1's 8/256
+CHANCE = 8                                    # pass S1 (S1-4d): the original's 8/256
 BACKDROP = "abandoned_castle"
 EXIT = ("overworld", "ord_citadel")
 WON = "ORDEALS_GUARD_DEFEATED"
@@ -227,7 +227,7 @@ for pid, x, y in [("standing_torch", 6, 12), ("standing_torch", 51, 6), ("candel
     place(f3, pid, x, y)                 # the AR props (moved from props_ar_dress/citadel.py, CS-L263)
 f3.npcs += [
     chest("niche_west_gauntlet", "iron_gauntlet", "an Iron Gauntlet", 12, 19),
-    chest("niche_east_staff", "heal_staff", "a Heal Staff", 22, 19),   # pass CG-2 (C9): FF1's Ordeals 3F
+    chest("niche_east_staff", "heal_staff", "a Heal Staff", 22, 19),   # pass CG-2 (C9): the original's Ordeals 3F
     chest("landing", "aegis_shield", "an Aegis Shield", 34, 10),
     # the keeper of the trial, a robed mummy, kneels in the wall's one gap before the dragon's bones; talking to it
     # starts the fight

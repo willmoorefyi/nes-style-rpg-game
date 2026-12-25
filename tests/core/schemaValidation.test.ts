@@ -208,7 +208,7 @@ describe('schemaValidation', () => {
   });
 });
 
-describe('schemaValidation: optional FF1 combat fields (T4a)', () => {
+describe('schemaValidation: optional combat fields of the original (T4a)', () => {
   const stats = { hp: 8, strength: 0, agility: 6, intelligence: 1, vitality: 0, luck: 0, attack: 4, defense: 4, magicDefense: 16 };
   const enemy = { id: 'goblin', name: 'Goblin', stats, xpReward: 6, goldReward: 6, sprite: 'goblin' };
   const item = { id: 'rapier', name: 'Rapier', type: 'weapon', stats: { attack: 9 }, price: 10, usableBy: ['warrior'] };
@@ -247,7 +247,7 @@ describe('schemaValidation: optional FF1 combat fields (T4a)', () => {
   describe('spellCharges rows', () => {
     const charges = (spellCharges: unknown): unknown => validateCharacterClassData({ ...cls, spellCharges });
 
-    it('accepts a full FF1 row (8 levels, 0-9 each) and an empty table', () => {
+    it('accepts a full row of the original (8 levels, 0-9 each) and an empty table', () => {
       expect(() => charges([[1, [2]], [15, [9, 7, 6, 5, 4, 3, 2, 1]], [50, [9, 9, 9, 9, 9, 9, 9, 9]]])).not.toThrow();
       expect(() => charges([[1, [0, 0]]])).not.toThrow();
       expect(() => charges([])).not.toThrow();

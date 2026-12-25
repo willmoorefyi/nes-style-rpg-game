@@ -26,7 +26,7 @@ const raw = parse(readFileSync(join(root, 'assets-src/maps/overworld.yaml'), 'ut
 const source = raw;
 const ground = raw.ground.trimEnd().split('\n');
 const ch = (x: number, y: number) => ground[y]?.[x] ?? 'o';
-/** Act 1's cells: its template's box since pass S1's redraw at FF1's offsets (x 108-218, y 94-190, a margin round its template; `nwA1.inS1Act1`),
+/** Act 1's cells: its template's box since pass S1's redraw at the original's offsets (x 108-218, y 94-190, a margin round its template; `nwA1.inS1Act1`),
  * less the land of another region (`nwA1.act1Cell`'s rule). */
 const [AX0, AY0, AX1, AY1] = [108, 94, 218, 190];
 const otherLand = Object.entries(raw.regions ?? {}).filter(([r]) => r !== 'a1').flatMap(([, v]) => v.land ?? []);
@@ -317,11 +317,11 @@ describe('overworld layout (T3c)', () => {
     }
   });
 
-  it('act-1 distances: the south gate to the temple door in FF1\'s window (pass S1, D-S3), to the bridge foot as before', () => {
+  it('act-1 distances: the south gate to the temple door in the original\'s window (pass S1, D-S3), to the bridge foot as before', () => {
     const foot: Cell = [gates[0].x, gates[0].y + 1];
     const temple = steps(start, entrance('temple'));
     const bridge = steps(start, foot);
-    expect(temple).toBeGreaterThanOrEqual(55);           // pass S1: FF1's 65 steps (55-75; W6's 23 retired)
+    expect(temple).toBeGreaterThanOrEqual(55);           // pass S1: the original's 65 steps (55-75; W6's 23 retired)
     expect(temple).toBeLessThanOrEqual(75);
     expect(bridge).toBeGreaterThanOrEqual(18);
     expect(bridge).toBeLessThanOrEqual(30);

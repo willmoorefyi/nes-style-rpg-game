@@ -1,6 +1,6 @@
 /**
  * Roster pass R (docs/ROSTER_PLAN.md 7.2, FW-D): the enemy fields that come from the bestiary spec
- * ($TF_WIP_DIR/archive/ffgame-assets/Final_Fantasy_I_Complete_Bestiary.md). `EnemyData` (types/index.ts) carries them.
+ * (the bestiary specification parked in the work folder's archive). `EnemyData` (types/index.ts) carries them.
  */
 
 /**
@@ -74,14 +74,14 @@ export interface EnemyRosterFields {
   row?: 'rear';
   /** Pass CG-4: the NES formation surprise rate of the groups it leads (default 4; openingRound.ts, D-CG8). */
   surprise?: number;
-  /** The bestiary number and order: FF1's spec number 1-128, or 129 on for a site boss (`baseEnemy`). */
+  /** The bestiary number and order: the original's spec number 1-128, or 129 on for a site boss (`baseEnemy`). */
   num?: number;
   /** The 14 pre-roster entries keep their tuned numbers (D4) and are exempt from the derived-stat rules. */
   tuned?: boolean;
   /** A fiend rematch (D1): the first battle's enemy id. Its name ends in " II" and it shares that sprite. */
   rematchOf?: string;
   /** Pass CS (docs/CLASSIC_SITES_PLAN.md D-CS8, user ruling 2026-12-06): a site boss, a named stat-scaled variant of
-   *  this ordinary FF1 enemy. It wears the base's sprite and size for now (the field stays when it gets its own art)
+   *  this ordinary enemy of the original. It wears the base's sprite and size for now (the field stays when it gets its own art)
    *  and is its own top-level bestiary entry with a `num` after Chaos (129, 130, ... in site order). */
   baseEnemy?: string;
   /** One or two in-world lines for the bestiary's Info page (ASCII). */

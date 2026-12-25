@@ -33,7 +33,7 @@ MATS = {"carpet": {"from": "clt_marsh_bog_floor", "shade": 0.72},
         "swamp": {"from": "clt_marsh_bog_floor", "shade": 0.58, "sat": 1.15}}
 EXIT = ("overworld", "elf_marsh")
 DONE = "MARSH_GUARD_DEFEATED"
-CHANCE = 8                               # pass S1 (S1-4a): FF1's dungeon chance, 8/256 per step
+CHANCE = 8                               # pass S1 (S1-4a): the original's dungeon chance, 8/256 per step
 BACKDROP = "swamp_cave"
 
 

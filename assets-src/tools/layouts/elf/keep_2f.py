@@ -78,7 +78,7 @@ def floor_2f() -> Floor:
         # event even with his crown requirement removed (mutation GT-7).
         # classic playtest fix (CS-L340): the cutscene's `fight` starts the Astos battle as soon as it ends (no second
         # talk); the astos NPC below stays for the verifier's no-skip proof and a "Return to field" after a defeat
-        {"id": "false_king", "sprite": "false_king", "x": 14, "y": 7, "hideIf": "ELF_O_CROWN_GIVEN",   # on his throne from the start, as in FF1 (2026-12-03)
+        {"id": "false_king", "sprite": "false_king", "x": 14, "y": 7, "hideIf": "ELF_O_CROWN_GIVEN",   # on his throne from the start, as in the original (2026-12-03)
          "requiredItem": "crown", "cutscene": {"id": "elf_o_crown_taken", "requiredFlag": "MARSH_GUARD_DEFEATED",
                                                "onceFlag": "ELF_O_CROWN_GIVEN", "fight": "astos"},
          "dialog": [
@@ -98,7 +98,7 @@ def floor_2f() -> Floor:
         place(f, pid, x, y)
     f.look(6, 21, "A cage on the floor, its bars bent outward from inside.")
     f.look(27, 21, "A barrel on its side, its staves sprung. Whatever was in it has long since run out.")
-    # PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L4, L5): FF1's locked room, as the two niches behind Mystic Key doors
+    # PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L4, L5): the original's locked room, as the two niches behind Mystic Key doors
     f.room("reliquary", [(4, 3, 4, 4)], [(4, 5)])
     f.room("armoury", [(29, 3, 29, 4)], [(29, 5)])
     f.gates += [Room.door_gate(x, 5, "An iron door shuts the niche. Its lock is of a curious make, finer than the keep's.")

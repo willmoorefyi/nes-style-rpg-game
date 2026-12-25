@@ -1655,13 +1655,21 @@ holdGroups:
 # drawn angle. 16 is level, away from the enemy; 24 straight down: at 19 or 20 the instrument's neck stays in the
 # front fist and its body lies back and down across the chest and belly, under the strumming hand. The walk, DEFEND,
 # the victory poses and the kneel keep the drawn carry.
+# `layer` (RA-I-102, 2026-12-24: a derived group's own layer): a long base rod read behind the figure still shows
+# past it, a short weapon in the same fist can lie wholly under it (weapon lint H9). On a frame whose base rod is
+# behind the figure, a weapon of this group (placed from the base rod, no drawn copy) is drawn in front, the fist
+# over it, when less than `show` (a share, 0 to 1) of the first `reach` px of its line from the fist, past the 4 px
+# the fist covers, lie off the figure. The walk is one decision (ruling R24): when one of its frames goes in front,
+# the group's other walk frames that are behind follow. A row drawn with the group's own rod, a floating or mounted
+# weapon and the base group are never touched. `reach` is about the group's shortest weapon as drawn (a knife 14 px,
+# a sword or a rapier 22 px).
 sharedRod:
   object: {turn: {classes: [bard, virtuoso], angles: {idle: 20}, moves: {strum: 19, windmill_strum: 19}}}
   pole: {mid: 0.45, upright: [idle, walk, walk4], copy: [staff]}
   heavy: {mid: 0.2, guard: &guard {base: [object], angles: {walk: 29, walk4: 29, idle: 4}}}
-  sword: {guard: *guard}
-  knife: {guard: *guard}
-  fencing: {guard: *guard}
+  sword: {guard: *guard, layer: {reach: 22, show: 0.15}}
+  knife: {guard: *guard, layer: {reach: 14, show: 0.15}}
+  fencing: {guard: *guard, layer: {reach: 22, show: 0.15}}
   longgun: {mid: 0.3, level: [idle, walk, walk4], copy: [musket, crossbow]}
   bow: {mid: 0.5, upright: [idle, walk, walk4]}
 

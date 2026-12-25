@@ -185,7 +185,7 @@ export class NPC {
     this.showFrame(0);
   }
 
-  /** An `idleAnim` sheet cycles its walk frames in place at walking pace (one step per WALK_FRAMES), as FF1's bats do. */
+  /** An `idleAnim` sheet cycles its walk frames in place at walking pace (one step per WALK_FRAMES), as the original's bats do. */
   private idleFlap(dt: number): void {
     this.idleTime += dt;
     const step = Math.floor(this.idleTime / WALK_FRAMES);

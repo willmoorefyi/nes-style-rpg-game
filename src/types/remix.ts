@@ -16,7 +16,7 @@ export interface SaveDataRemixFields {
 
 /** The fields of a Remix item record (remix/items.yaml). */
 export interface RemixItemFields {
-  /** D-RP12: `usableBy` names the classes themselves (their own ids), not FF1's twelve through the copy rule. */
+  /** D-RP12: `usableBy` names the classes themselves (their own ids), not the original's twelve through the copy rule. */
   ownClass?: true;
   /** Gear stage G1..G8 (docs/REMIX_GEAR_PLAN.md 4). */
   stage?: number;
@@ -237,7 +237,7 @@ export interface RemixBattleRules {
   types: Record<EnemyType, EnemyTypeRule>;
   /** Item ids whose strike is enchanted (beside any piece with an element, a battle spell or a family bonus). */
   enchanted: string[];
-  /** Weapon family -> the type its pieces are strong against (the FF1 strong bonus). */
+  /** Weapon family -> the type its pieces are strong against (the original's strong bonus). */
   bonusVsType?: Record<string, EnemyType>;
   /** Step B4: rows and stagger (absent: neither). */
   rows?: RemixRowRules;

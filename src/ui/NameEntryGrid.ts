@@ -44,7 +44,7 @@ export interface NameEntryGridConfig {
 }
 
 /**
- * FF-style letter grid: A-Z, a-z, 0-9, `.`, `-`, space, then Back / End.
+ * Console-RPG style letter grid: A-Z, a-z, 0-9, `.`, `-`, space, then Back / End.
  *
  * Two ways in (QOL names, 2026-12-03). **Typing:** a typed character the grid has is entered (case as typed; others
  * are ignored) and the cursor jumps to its key; Backspace deletes (and stops at an empty name); Escape is cancel

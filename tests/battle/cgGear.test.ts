@@ -1,5 +1,5 @@
 /**
- * Pass CG-2 (docs/CLASSIC_GAPS_PLAN.md 5): the FF1 gear the game lacked works as FF1's. The Ribbon wards every element
+ * Pass CG-2 (docs/CLASSIC_GAPS_PLAN.md 5): the original's gear the game lacked works as the original's. The Ribbon wards every element
  * and status (a resisted status misses, D-CG3; a resisted element is halved), the Flame gear wards ice and the Ice gear
  * fire, and the item spells cast from the battle Item command (Heal Staff / Heal Helmet HEAL, Mage Staff FIR2, Light
  * Axe HRM2, Bane Sword BANE).
@@ -41,7 +41,7 @@ function useWorn(c: Character, itemId: string): string {
   return b.currentMessages.map((m) => m.text).join(' | ');
 }
 
-describe('CG-2: the FF1 gear works', () => {
+describe('CG-2: the original\'s gear works', () => {
   beforeAll(async () => {
     await loadRealRegistries();
     SPELLS = parse(readFileSync('assets/data/spells.yaml', 'utf-8')) as SpellData[];
@@ -69,7 +69,7 @@ describe('CG-2: the FF1 gear works', () => {
     expect(useWorn(c, item)).toContain(`uses the ${ItemRegistry.getItem(item)!.name}: ${name}!`);
   });
 
-  it('only the Ninja wields the Katana; the monks take no ProCape (FF1 lists)', () => {
+  it('only the Ninja wields the Katana; the monks take no ProCape (the original\'s lists)', () => {
     expect(wearer('ninja').canEquip(ItemRegistry.getItem('katana')!)).toBe(true);
     expect(wearer('knight').canEquip(ItemRegistry.getItem('katana')!)).toBe(false);
     expect(wearer('master').canEquip(ItemRegistry.getItem('procape')!)).toBe(false);

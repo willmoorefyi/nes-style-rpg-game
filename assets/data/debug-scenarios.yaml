@@ -379,7 +379,7 @@
   items: { potion: 3 }
   gold: 100
   enemies: []
-# PT3-R1 (docs/PLAYTEST_PT3_PLAN.md R1): the Temple of Fiends' treasury, FF1's Mystic Key room. `pt3_temple_room`
+# PT3-R1 (docs/PLAYTEST_PT3_PLAN.md R1): the Temple of Fiends' treasury, the original's Mystic Key room. `pt3_temple_room`
 # stands before its locked door without the key (up: "Locked", no bounce); `_key` holds the key (walk in: the roof
 # lifts, the outside goes black); `_inside` loads inside the room (the inside view at once).
 - id: pt3_temple_room
@@ -3230,7 +3230,7 @@
   gold: 100
   enemies: []
 - id: s1_marsh_b1
-  name: S1-4a - Marsh Cave B1 (FF1 size)
+  name: S1-4a - Marsh Cave B1 (the original's size)
   mode: field
   map: marsh-cave-b1
   spawn: [31, 46]
@@ -3241,7 +3241,7 @@
   gold: 100
   enemies: []
 - id: s1_earth_b1
-  name: S1-4b - Cavern of Earth B1 (FF1 size)
+  name: S1-4b - Cavern of Earth B1 (the original's size)
   mode: field
   map: cavern-earth-b1
   spawn: [23, 39]
@@ -3263,7 +3263,7 @@
   gold: 100
   enemies: []
 - id: s1_gurgu_b1
-  name: S1-4c - Gurgu Volcano B1 (FF1 size)
+  name: S1-4c - Gurgu Volcano B1 (the original's size)
   mode: field
   map: gurgu-b1
   spawn: [41, 42]
@@ -3274,7 +3274,7 @@
   gold: 100
   enemies: []
 - id: s1_ice_b1
-  name: S1-4c - Ice Cavern B1 (FF1 size)
+  name: S1-4c - Ice Cavern B1 (the original's size)
   mode: field
   map: ice-cavern-b1
   spawn: [19, 36]
@@ -4357,7 +4357,7 @@
   enemies: [goblin, goblin, wolf]
   background: assets/backgrounds/forest.webp
 
-# Pass EQ (docs/EQUIP_ORIG_PLAN.md 9.4): the hands slot, the FF1 shops and worn-item spells. ?mute=1&scenario=eq_*
+# Pass EQ (docs/EQUIP_ORIG_PLAN.md 9.4): the hands slot, the original's shops and worn-item spells. ?mute=1&scenario=eq_*
 - id: eq_pravoka_armor
   name: EQ - Pravoka armour shop (Gloves, the fifth slot)
   mode: field
@@ -5983,7 +5983,7 @@
   enemies: []
 # pass HW P1 (docs/HERO_WEAPON_PLAN.md 3): the warrior / knight pilot; the overlay is on by default since 2026-12-18, &weapons=0 turns it off (the redrawn sheets and
 # the weapon overlay). heroAnim loops every redrawn hero in place: profiles = one weapon per motion, weapons = every
-# FF1 weapon the class can equip, then bare hands.
+# weapon of the original the class can equip, then bare hands.
 - id: hw_profiles
   name: "HW P1 - warrior and knight, every motion looping (slash, heavy, thrust, bludgeon, punch)"
   party:
@@ -5994,7 +5994,7 @@
   enemies: [goblin]
   heroAnim: profiles
 - id: hw_weapons
-  name: "HW P1 - the warrior cycling every FF1 weapon it can equip, then bare hands"
+  name: "HW P1 - the warrior cycling every weapon of the original it can equip, then bare hands"
   party:
     - { class: warrior, name: WARR, level: 20, equipment: [long_sword, iron_armor], spells: [] }
   items: { potion: 5 }

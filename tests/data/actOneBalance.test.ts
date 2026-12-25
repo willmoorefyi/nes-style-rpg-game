@@ -1,5 +1,5 @@
 /**
- * T4d act-1 data on the FF1 baseline (docs/FIX_PLAN_PENINSULA.md T4 §1, §3 "T4d (data)", revisions 1, 9 and 10).
+ * T4d act-1 data on the original's baseline (docs/FIX_PLAN_PENINSULA.md T4 §1, §3 "T4d (data)", revisions 1, 9 and 10).
  * T4e adds the "no pirate in an act-1 table" check on the map tables (revision 3).
  */
 import { describe, it, expect } from 'vitest';
@@ -27,7 +27,7 @@ const ORIGINAL_UP = ['knight', 'ninja', 'master', 'white_wizard', 'black_wizard'
 /** Each copy class and the original it copies, read from classes.yaml's `copyOf` (plan 17). */
 const COPY_OF = Object.fromEntries(CLASSES.filter((c) => c.copyOf).map((c) => [c.id, c.copyOf!]));
 
-describe('T4d Cornelia shops (FF1 Coneria lists)', () => {
+describe('T4d Cornelia shops (the original\'s Coneria lists)', () => {
   it('sell a body armour that both mages can wear (EB-7: Cloth)', () => {
     const body = shop('cornelia_armor').inventory.filter(isBodyArmour);
     for (const mage of ['white_mage', 'black_mage']) {
@@ -119,8 +119,8 @@ describe('T4d starting kit (NG-5, revision 10)', () => {
   });
 });
 
-describe('T4d act-1 enemies (FF1 counterparts)', () => {
-  it('Garland (pass F item 2, FB-2; U1 had 340 HP and 0.25; pass S1 S1-5: 360 -> 305 HP for FF1 gear): 305 HP, attack 9, two hits, accuracy 15, no weakness; 3 hits at <= 75 % HP (play-test fix: 400 / 0.5 took 11-13 rounds)', () => {
+describe('T4d act-1 enemies (the original\'s counterparts)', () => {
+  it('Garland (pass F item 2, FB-2; U1 had 340 HP and 0.25; pass S1 S1-5: 360 -> 305 HP for the original\'s gear): 305 HP, attack 9, two hits, accuracy 15, no weakness; 3 hits at <= 75 % HP (play-test fix: 400 / 0.5 took 11-13 rounds)', () => {
     const g = enemy('garland');
     expect(g.stats.hp).toBe(305);
     expect(g.stats.attack).toBe(9);
@@ -146,7 +146,7 @@ describe('T4d act-1 enemies (FF1 counterparts)', () => {
     expect(enemy('gr_wolf').family).toBe('were');
   });
 
-  it('pays gold proportionate to XP in act 1 (pass F item 1, FB-1, and the play-test fix: wolf and gr_wolf about 1 G per XP; FF1: 6 / 6 / 18 / 3 / 22)', () => {
+  it('pays gold proportionate to XP in act 1 (pass F item 1, FB-1, and the play-test fix: wolf and gr_wolf about 1 G per XP; the original: 6 / 6 / 18 / 3 / 22)', () => {
     const want: Record<string, number> = { goblin: 12, wolf: 26, gr_imp: 30, skeleton: 10, gr_wolf: 100 };
     for (const [id, gold] of Object.entries(want)) expect(enemy(id).goldReward, id).toBe(gold);
     // no act-1 enemy levels the party faster than it pays (the play test's wolves: 24 XP for 12 G)
@@ -172,7 +172,7 @@ describe('T4d spells and classes', () => {
     expect(hit(0, 0.9999)).toBe(60);      // the most it can ever do
   });
 
-  it('gives every class an FF1 hit% and magic defence', () => {
+  it('gives every class the original\'s hit% and magic defence', () => {
     for (const c of CLASSES) {
       expect(c.hitPercent, c.id).toBeDefined();
       expect(c.magicDefense, c.id).toBeDefined();

@@ -24,7 +24,7 @@ TARGETS = Path(__file__).resolve().parents[3] / "assets" / "data" / "orig-travel
 
 
 def window(orig: int, tol: dict) -> tuple[int, int]:
-    """FF1's step window (the TS `stepWindow`): the ratio window, or +-shortSteps under shortBelow."""
+    """The original's step window (the TS `stepWindow`): the ratio window, or +-shortSteps under shortBelow."""
     if orig < tol["shortBelow"]:
         return max(0, orig - tol["shortSteps"]), orig + tol["shortSteps"]
     return round(orig * tol["ratio"][0]), round(orig * tol["ratio"][1])
@@ -100,7 +100,7 @@ def orig_legs(g, meta, transitions, targets: dict | None = None) -> dict:
         inside += ok
         legs[leg["id"]] = {"steps": n, "window": [lo, hi], "orig": leg["orig"], "ok": ok, "exempt": leg["id"] in exempt}
         if leg.get("enforce") and leg["id"] not in exempt and not ok:
-            why.append(f"leg {leg['id']}: {n} steps, window {lo}-{hi} (FF1 {leg['orig']})")
+            why.append(f"leg {leg['id']}: {n} steps, window {lo}-{hi} (the original {leg['orig']})")
     note = (f"{len(legs)} legs, {inside} in window, {sum(1 for x in t['legs'] if x.get('enforce'))} enforced, "
             f"{len(exempt)} exempt")
     return {"ok": not why, "why": why, "note": note, "legs": legs}

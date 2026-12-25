@@ -1475,8 +1475,8 @@
   },
   "evade": {
    "at": [
-    46.57,
-    56.51
+    30.5,
+    47.5
    ],
    "angle": 24.27,
    "hand": "n",
@@ -1484,6 +1484,8 @@
    "residual": 0.898,
    "rod": true,
    "rod_length": 38.3,
+   "hand_marked": true,
+   "lock": true,
    "types": {
     "knife": {
      "angle": 24.27,
@@ -1502,15 +1504,14 @@
    },
    "fit": {
     "ok": true,
-    "forearm": 127.82,
+    "forearm": null,
     "prox": [
-     51.1,
-     52.1
+     30.5,
+     47.5
     ],
     "offset": 0.0,
-    "align": "rod",
-    "n": 66,
-    "slide": -1.0
+    "align": "locked",
+    "n": 0
    },
    "fist": []
   },

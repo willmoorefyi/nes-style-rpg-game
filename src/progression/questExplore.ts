@@ -31,7 +31,7 @@ export function tableRewards(data: LateData, table: readonly EncounterEntry[]): 
 }
 
 /** The table and odds in force on a cell in a mode (the first zone whose rects hold it and whose modes allow it):
- *  the legacy rate, or FF1's chance out of 256 (pass S1: a zone's own chance or rate, else the map's). */
+ *  the legacy rate, or the original's chance out of 256 (pass S1: a zone's own chance or rate, else the map's). */
 export function encounterAt(map: MapData, x: number, y: number, mode: FieldMode):
   { table: readonly EncounterEntry[]; rate: EncounterRate; chance?: number } | null {
   const zones = map.encounterZones ?? [];

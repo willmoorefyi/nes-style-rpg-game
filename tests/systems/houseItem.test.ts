@@ -1,5 +1,5 @@
 /**
- * Pass EQ D-EQ13: FF1's HOUSE. A camp item like the Cabin (full HP and charges for the living, consumed, world map
+ * Pass EQ D-EQ13: the original's HOUSE. A camp item like the Cabin (full HP and charges for the living, consumed, world map
  * only), after which the Save screen opens.
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';

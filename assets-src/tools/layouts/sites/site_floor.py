@@ -17,7 +17,7 @@ from sites import site_rules as RULES, site_walls as WALLS  # noqa: E402
 from sites import site_registry as REG  # noqa: E402  (T0, CS-L203: every site_places_<pack>.py, *.json fragments)
 
 KITS = ["temple", "castle", "interior", "town"]
-CHANCE = 8                                # FF1's dungeon chance, 8/256 per step (plan 6, Q7)
+CHANCE = 8                                # The original's dungeon chance, 8/256 per step (plan 6, Q7)
 # CS-1L (lesson L10): the materials of each place type (site_places.json lists what each type may use; sites.yaml
 # names every map's type; siteMaterials.test.ts). Every ground a site floor draws (- _ + % W F) has its entry.
 # CS art (2026-12-08): A1's crypt and cellar on their matched texture sets (09_crypt, 10_cellar; gen/cs2_tex_cut.py):

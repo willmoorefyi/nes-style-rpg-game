@@ -1,5 +1,5 @@
 /**
- * The Western Keep's bats (playtest 2026-12-03: FF1's Northwest Castle holds bats and Astos, nobody else): the user's
+ * The Western Keep's bats (playtest 2026-12-03: the original's Northwest Castle holds bats and Astos, nobody else): the user's
  * ChatGPT cave bat field sheet `bat`, imported with `hover: true` (each frame keeps its drawn height, so the bat flies
  * above the ground row instead of standing on it) and `walk: hop` (it flaps through its three frames, no leg cut-outs).
  */

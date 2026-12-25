@@ -23,7 +23,7 @@ from worldgen import spec as S
 from worldgen.bundle import (Approach, Barrier, ClimateHint, Continent, Corridor, Dock, DryDisc, InlandSea, IsleField, RegionSpec,
                              Ridge, Road, SeaLine, SpotDef, Template, WallLine)
 
-# pass S1 (5.3.3): act 1 redrawn at FF1's offsets (never scaled): the temple arm (Cornelia's land north of the old
+# pass S1 (5.3.3): act 1 redrawn at the original's offsets (never scaled): the temple arm (Cornelia's land north of the old
 # sound, the temple at (-22, -39)) west of the channel, the mainland east of it (Matoya (16, -45) behind the north
 # shore ridge, Pravoka (58, -12) on the Aldi's new north-east arm); the mainland's north coast reaches past Matoya
 EXT_A1 = ((-25, -34), (-26, -40), (-28, -47), (-28, -52), (-20, -51), (-12, -54), (-2, -55), (6, -57),
@@ -32,7 +32,7 @@ EXT_A1 = ((-25, -34), (-26, -40), (-28, -47), (-28, -52), (-20, -51), (-12, -54)
 # NW2-E (docs/NW2_EDITS_PLAN.md 5): the mainland east of the Duergar range, a fjord-free field beside EARTH's lobe so
 # the owner line follows the range's crest (EXT_A1's fjord warp folds there, so it is trimmed east of the crest)
 DUERGAR_EAST = ((-32, -47), (-22, -47), (-22, -32), (-29, -30), (-32, -32))
-# pass S1: Pravoka's range, the Aldi's east wall, moved east with Pravoka (FF1's offset): from the mainland's
+# pass S1: Pravoka's range, the Aldi's east wall, moved east with Pravoka (the original's offset): from the mainland's
 # north-east corner (R1's east end) south to the Aldi's south-east corner, where FIRE's land meets it
 W_EAST = ((68, -29), (69, -22), (68, -15), (70, -8), (69.5, -1), (69, 6), (68, 13), (69, 20), (69, 32))
 RIDGES = (

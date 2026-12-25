@@ -85,7 +85,7 @@ def B(*pts: tuple[float, float]) -> tuple[tuple[float, float], ...]:
     return tuple((CX + (x - CX) / S.GEOM_K, CY + (y - CY) / S.GEOM_K) for x, y in pts)
 
 
-# pass S1 (5.3.2, ruled 2026-11-28): Lufenia moves to FF1's offset (83, -63), world (229, 92): the tail runs on south
+# pass S1 (5.3.2, ruled 2026-11-28): Lufenia moves to the original's offset (83, -63), world (229, 92): the tail runs on south
 # along the east coast to its new tip, a strait (TIP_STRAIT) away from FIRE's Rime Hollow
 ARM_LINE = ((196, 46), (203, 43), (210, 39), (218, 35), (226, 31), (232, 36), (231, 46), (228, 58), (226, 70),
             (224, 80), (222, 87)) + B((233, 80), (231, 86), (229, 92))

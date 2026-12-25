@@ -82,7 +82,7 @@ describe('pass CB: dancer_hero / blade_dancer are a shallow copy of monk / maste
 
   it('a blade_dancer with its gear survives a save round trip', () => {
     const c = new Character({ name: 'ENH', classData: ClassRegistry.getClass('blade_dancer')!, level: 30 });
-    const sword = ItemRegistry.getItem('iron_nunchaku')!;   // pass EQ: Cat Claw is FF1's (Kn Ni RW BW)
+    const sword = ItemRegistry.getItem('iron_nunchaku')!;   // pass EQ: Cat Claw is the original's (Kn Ni RW BW)
     expect(c.canEquip(sword)).toBe(true);
     c.equip('weapon', sword);
     const back = Character.fromJSON(JSON.parse(JSON.stringify(c.toJSON())))!;

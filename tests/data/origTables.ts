@@ -1,9 +1,9 @@
 /**
  * Pass EQ (docs/EQUIP_ORIG_PLAN.md Appendix A, 5, 4.2): the literal tables the EQ tests pin. Generated once from the
- * plan's spec (FF1 NES stats and jobs from docs/orig-facts/equipment_reference.yaml); edit by hand from here on.
+ * plan's spec (the NES original's stats and jobs from docs/orig-facts/equipment_reference.yaml); edit by hand from here on.
  */
 
-/** Every gear item: FF1 NES stats (or the plan 3.3 retune), the shop price, FF1 jobs, FF1 effects. */
+/** Every gear item: the NES original's stats (or the plan 3.3 retune), the shop price, the original's jobs, the original's effects. */
 export interface GearRow {
   id: string; orig: string | null; attack?: number; hit?: number; crit?: number; defense?: number; weight?: number;
   price: number; usableBy: string[]; element?: string; bonusVsFamily?: string; battleSpell?: string; resist?: string[];
@@ -101,7 +101,7 @@ export const GEAR: readonly GearRow[] = [
   {'id': 'ribbon', 'orig': 'ribbon', 'defense': 1, 'weight': 1, 'price': 2, 'usableBy': ['warrior', 'knight', 'thief', 'ninja', 'monk', 'master', 'red_mage', 'red_wizard', 'white_mage', 'white_wizard', 'black_mage', 'black_wizard'], 'resist': ['fire', 'ice', 'lightning', 'earth', 'holy', 'dark', 'water', 'wind', 'status', 'poison_stone', 'death', 'time']},
 ];
 
-/** Every shop's inventory, in FF1's order (plan 5); `CLOSED` sell nothing (D-EQ8). */
+/** Every shop's inventory, in the original's order (plan 5); `CLOSED` sell nothing (D-EQ8). */
 export const SHOPS: Readonly<Record<string, readonly string[]>> = {
   cornelia_weapon: ['wooden_nunchaku', 'small_knife', 'staff', 'rapier', 'hammer'],
   cornelia_armor: ['cloth', 'leather_armor', 'chain_mail'],

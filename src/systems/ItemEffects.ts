@@ -19,7 +19,7 @@ export class ItemEffects {
     return itemId === 'phoenix_down';
   }
 
-  /** FF1's HOUSE (pass EQ D-EQ13): the Cabin's rest, then the game offers a save. */
+  /** The original's HOUSE (pass EQ D-EQ13): the Cabin's rest, then the game offers a save. */
   static offersSave(itemId: string): boolean {
     return itemId === 'house';
   }
@@ -32,7 +32,7 @@ export class ItemEffects {
   ): ItemEffectResult {
     if (!inventory.has(itemId)) return { success: false, message: 'Item not in inventory' };
 
-    // resting doesn't revive the fallen (that's Phoenix Down's job, as in FF1): they get no HP or charges
+    // resting doesn't revive the fallen (that's Phoenix Down's job, as in the original): they get no HP or charges
     const resting = party.filter((m) => !isFallen(m));
     if (itemId === 'tent') {
       for (const member of resting) {

@@ -44,7 +44,7 @@ export function isFieldSpell(spell: SpellData): boolean {
 /**
  * Apply a field spell. Does not spend the charge: the caller spends it only when `used` is true,
  * so a CURE on a full-HP ally ("No effect.") costs nothing. The caster's stats do not change the
- * amount (FF1: INT has no effect), so `_caster` is only the caller's record of who cast it.
+ * amount (the original: INT has no effect), so `_caster` is only the caller's record of who cast it.
  */
 export function castFieldSpell(
   spell: SpellData,
