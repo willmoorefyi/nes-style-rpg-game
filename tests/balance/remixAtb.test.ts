@@ -118,7 +118,9 @@ const ATB_FIGHTS: Array<{ win: [number, number, number]; seconds: [number, numbe
   // The last three re-baselined at the boss refit of 2026-12-24 (the user's ruling on that pass: `bossHp` 5.4 at stage 5
   // and 3.6 at stages 6 to 8, `bossAttack` and `bossSpell` x1.12 at stages 5 to 8). With the bag and before the refit,
   // S / R / N: 95 / 87.5 / 89, 99 / 97.5 / 96, 97 / 90.5 / 88 % in 41 / 30 / 28, 48 / 50 / 44, 53 / 56 / 46 s.
-  { win: [100, 97.5, 100], seconds: [16, 19, 17] }, { win: [75.5, 72.5, 90], seconds: [43, 41, 37] }, { win: [92.5, 73, 80.5], seconds: [46, 32, 29] },
+  // Lich, party S re-baselined at the check of the bag against Matoya's brew (2026-12-25, plan section 17: Hi-Potions
+  // 5 / 8 / 10 / 12 / 15 at stages 4 to 8, were 2 to 6): was 75.5 %. No other reference fight moved.
+  { win: [100, 97.5, 100], seconds: [16, 19, 17] }, { win: [76, 72.5, 90], seconds: [43, 41, 37] }, { win: [92.5, 73, 80.5], seconds: [46, 32, 29] },
   { win: [93, 79.5, 78.5], seconds: [57, 59, 50] }, { win: [90, 68, 68.5], seconds: [60, 65, 52] },
 ];
 describe('the reference fights on ATB with the bag of the stage, beside the turn-based reference (guardrails)', () => {
@@ -151,7 +153,7 @@ const EVERY_STAGE: Array<[Stage, ...number[]]> = [
   [1, 99.5, 19.7, 0.19, 100, 17.2, 0.54, 100, 17.4, 0.57],
   [2, 100, 14.6, 0.01, 100, 16.2, 0.25, 100, 12.7, 0.09],
   [3, 100, 22.7, 0.1, 100, 19, 0.38, 100, 18.9, 0.32],
-  [4, 98.5, 25, 0.45, 100, 20.3, 0.4, 100, 20.3, 0.41],
+  [4, 98.5, 25, 0.47, 100, 20.3, 0.4, 99.5, 20.3, 0.51],   // the bag after Matoya's brew (2026-12-25): was S 0.45 items; N 100 %, 0.41 items
   [5, 99.5, 21.7, 0.28, 100, 18.5, 0.4, 100, 19.1, 0.56],
   [6, 99.5, 24.1, 0.25, 100, 15.1, 0.14, 100, 20.4, 0.4],
   [7, 100, 22, 0.06, 100, 16.4, 0.09, 100, 19.7, 0.11],

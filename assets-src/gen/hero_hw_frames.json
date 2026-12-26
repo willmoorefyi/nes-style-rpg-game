@@ -4342,7 +4342,7 @@
    "id": "ra-rd-paladin"
   },
   "plague_doctor": {
-   "doc": "H9 on a move key (factory task tf-k5ii, 2026-12-24): the flick's key 3 in front (the knife fist before the chest); layer hand-set, the art unchanged",
+   "doc": "RA-I-083 (factory task tf-5wyq, 2026-12-25; docs/REMIX_ATTACK_OPEN_ISSUES_ART.md): the walk's types hand-set dropped, the staff takes sheet W's pole copy's own grip on the four walk keys (held about 0.69 along the pole), on READY's layer (types_z front, ruling R24); the pole group's mid stays 0.4 for the keys with none of their own (types_mid, hand-set: the cast, attack, lob, flick and censer keys hold a staff as before); the art unchanged",
    "entry": "f97ab6d1a9cf3e1424f593f7af4c2444c5c361d9",
    "frames": {
     "atk_follow": "33a9d499.711da1fc.-",
@@ -4399,8 +4399,8 @@
     "walk_c": "6c442438.13f7d661.6b05b911",
     "walk_d": "e9692bae.ff87a372.7d820d59"
    },
-   "hold": "7e6d89f30633be436f0107af9f77e0cfa82dbf44",
-   "id": "tf-k5ii-plague_doctor"
+   "hold": "acaa81c5756a18fa96f252825cd1ceb4e04c1e04",
+   "id": "tf-5wyq-plague_doctor-walk-staff"
   },
   "ranger": {
    "doc": "docs/REMIX_ATTACK_OPEN_ISSUES.md",
@@ -4964,8 +4964,8 @@
    "id": "ra-sr-shieldmaiden"
   },
   "sky_captain": {
-   "doc": "docs/REMIX_GEAR_PLAN.md",
-   "entry": "48f5c50c80b4a145a247f4e37c4c2a21b7327979",
+   "doc": "docs/REMIX_ATTACK_OPEN_ISSUES_ART.md",
+   "entry": "ac14b3e958755b3453f9840731ec5ec32b931157",
    "frames": {
     "atk_follow": "16d54d2b.711da1fc.81b61a0f",
     "atk_mid": "9f1b7f02.711da1fc.a5d234d6",
@@ -4983,10 +4983,10 @@
     "hurt": "a852e433.711da1fc.-",
     "idle_b": "0e965934.711da1fc.31706ec0",
     "item": "4c02c1d0.711da1fc.2f2e0558",
-    "kneel": "83407dd3.c01568e3.4c3eabff",
-    "kneel_b": "13865359.c01568e3.4c3eabff",
-    "kneel_in1": "fe8f7e55.711da1fc.76860400",
-    "kneel_in2": "a2e4f3e9.fb2434e4.f66340b2",
+    "kneel": "23694fd0.d98db633.42254ef4",
+    "kneel_b": "ccf5e0c3.d98db633.42254ef4",
+    "kneel_in1": "4551ea65.fc50101e.b1d0ddd3",
+    "kneel_in2": "23694fd0.d98db633.42254ef4",
     "mv_flourish_fire_b1": "932cb2ca.711da1fc.da258229",
     "mv_flourish_fire_b2": "630c2ac9.e76c8a2c.3f12b739",
     "mv_flourish_fire_b3": "8f6fc143.711da1fc.77ae8433",
@@ -5015,8 +5015,8 @@
     "walk_c": "cec3d77e.711da1fc.3f237753",
     "walk_d": "03a7f1a9.711da1fc.bd1f90aa"
    },
-   "hold": "1fa7195dff69f36de3a692a104b062ad0dca90ff",
-   "id": "ra-rg-merge-sky_captain"
+   "hold": "4e2499631adad71d013333277fa9ef9523aab45d",
+   "id": "tf-0cx-sky_captain-kneel"
   },
   "summoner": {
    "doc": "RA-I-116: the unplayed cut's keys and bridges left out of the import (recipe unplayed); every other frame as it was",

@@ -4,7 +4,7 @@
  * (tests/data/renameAllow.ts) are the few places where the old name stays, each with its reason.
  *
  * It fails on any occurrence outside the exemptions (use the new wording of the plan's replacement table, section 3)
- * and on an exemption that covers nothing any more (remove it: the two marked `until` end with steps 8 and 9).
+ * and on an exemption that covers nothing any more (remove it: the one marked `until` ends with step 9; step 8 removed the one of the launchd labels).
  * `npx vite-node scripts/rename-guard.ts --list` prints every occurrence with the exemption that covers it.
  *
  * The patterns are built from parts here and in the scanner, so that these files hold none of them (the scan reads
@@ -38,11 +38,11 @@ describe('the rename guard: the tree', () => {
     expect(problems, `\n${problems.join('\n')}\n`).toEqual([]);
   });
 
-  it('the exemptions are the plan\'s end state: each has a reason, and only the two that end with steps 8 and 9 are temporary', () => {
+  it('the exemptions are the plan\'s end state: each has a reason, and only the one that ends with step 9 is temporary (step 8 removed the one of the launchd labels)', () => {
     expect(RENAME_EXEMPT.map((e) => e.id)).toEqual(
-      ['bibliography', 'manifest-header', 'rename-plan', 'retired-scratch-path', 'launchd-labels', 'repo-folder']);
+      ['bibliography', 'manifest-header', 'rename-plan', 'retired-scratch-path', 'repo-folder']);
     for (const e of RENAME_EXEMPT) expect(e.reason.length, e.id).toBeGreaterThan(40);
-    expect(RENAME_EXEMPT.filter((e) => e.until !== undefined).map((e) => e.id)).toEqual(['launchd-labels', 'repo-folder']);
+    expect(RENAME_EXEMPT.filter((e) => e.until !== undefined).map((e) => e.id)).toEqual(['repo-folder']);
   });
 
   it('does not exempt the guard\'s own files', () => {

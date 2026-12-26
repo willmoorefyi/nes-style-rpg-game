@@ -316,8 +316,8 @@ These kinds of defect now reach `mainline` and stay there until the next nightly
 ### 6.4 The nightly on this Mac
 
 - **Install.** `terminal-fantasy-tools/nightly/nightly-install.sh install` (the tools repo, since the closeout)
-  writes and loads the launchd user agent `dev.ffgame.verify`
-  (`~/Library/LaunchAgents/dev.ffgame.verify.plist`).
+  writes and loads the launchd user agent `dev.terminalfantasy.verify`
+  (`~/Library/LaunchAgents/dev.terminalfantasy.verify.plist`).
   - It fires at 02:30, and launchd starts a missed run at the next wake.
   - Its `PATH` is captured at install time (mise's node and python).
   - Logs go to `$TF_WIP_DIR/verify/launchd.*.log`.
