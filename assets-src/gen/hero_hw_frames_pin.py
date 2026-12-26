@@ -95,7 +95,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "paladin": "dd76cac9d5e2acdd24d5bf2843b013767a6826709b418fc5e44d01ba9c38c99b",
                             "clockmaker": "e9b94dc046fa7cd6b8b53b3b15688ab2c5747f0e9db9027984f87c11d6cbb5ba",
                             "chronomancer": "53acbed2fb0ed0d7a97f7901d46e057010ba9f98a4123866975da3727ed97c0b",
-                            "apothecary": "a57eb3852263b52f89927fa85f9cada7347adad2bf4a2e777ba419a4ba19f22a",   # RA-I-227: the lob key 2 in front
+                            "apothecary": "396f2c53477a289de9559e52792cd2e9ef3f3e90c131e2ec94a2a2f068f4a39f",   # tf-cqt: WALK_C redrawn, the far leg forward (RA-I-081)
                             "plague_doctor": "17f7fd514e423b8ab715cce2d12df85b1af317f68b37a1b723f48d285df73c9b",   # tf-5wyq: the staff takes sheet W's pole copy's own grip on the walk (RA-I-083; the types hand-set dropped; the pole group's mid kept at 0.4 by types_mid)
                             "shaman": "5d0c6195928499adb0a2ef1ebcd4626950a078f28efea1731128351ec094ed4a",
                             "bard": "fd38561f0020a1c6f61bfa17fd995c156aaf937af8f625bf9dae1718f24f8907",   # tf-k5ii: the flourish cut's key 1 in front (the blade fist before the cap)
